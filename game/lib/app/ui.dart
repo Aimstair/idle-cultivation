@@ -2,7 +2,6 @@
 // Matches the ★ Hub and ★ Battle boards (rosewood + gold UI, Baloo 2 / Nunito / Ma Shan Zheng).
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/data.dart';
 import '../core/model.dart';
 import 'controller.dart';
@@ -15,10 +14,10 @@ const kQi1 = Color(0xFFC8FBFF), kQi2 = Color(0xFF5FD3E0), kQi3 = Color(0xFF1A8E9
 const kJade = Color(0xFF3FC79A), kLacquer = Color(0xFFC21E10);
 
 TextStyle baloo(double size, {Color color = Colors.white, FontWeight w = FontWeight.w800, double? height}) =>
-    GoogleFonts.baloo2(fontSize: size, color: color, fontWeight: w, height: height ?? 1.0);
+    TextStyle(fontFamily: 'Baloo2', fontSize: size, color: color, fontWeight: w, height: height ?? 1.0);
 TextStyle nunito(double size, {Color color = kCream, FontWeight w = FontWeight.w700, double? height}) =>
-    GoogleFonts.nunito(fontSize: size, color: color, fontWeight: w, height: height ?? 1.3);
-TextStyle brush(double size, {Color color = kGoldLight}) => GoogleFonts.maShanZheng(fontSize: size, color: color, height: 1.0);
+    TextStyle(fontFamily: 'Nunito', fontSize: size, color: color, fontWeight: w, height: height ?? 1.3);
+TextStyle brush(double size, {Color color = kGoldLight}) => TextStyle(fontFamily: 'MaShanZheng', fontSize: size, color: color, height: 1.0);
 
 /// White (or coloured) game text with a thick rosewood outline and drop, like the boards' `.st`.
 class St extends StatelessWidget {

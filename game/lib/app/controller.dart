@@ -40,9 +40,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
-    final prefs = await SharedPreferences.getInstance();
     final demo = Uri.base.queryParameters['demo'];
-    final raw = demo != null ? null : prefs.getString(saveKey);
+    String? raw;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      raw = demo != null ? null : prefs.getString(saveKey);
+    } catch (e) {
+      storageError = '$e';
+    }
     if (demo != null) _demo(demo);
     if (raw != null) {
       try {
@@ -112,6 +117,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   bool demoMode = false;
+  String? storageError;
 
   void _onTick(Duration elapsed) {
     var dt = (elapsed - _last).inMicroseconds / 1e6;
@@ -257,8 +263,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> save() async {
     if (demoMode) return;
     state.lastSaveMs = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(saveKey, jsonEncode(state.toJson()));
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(saveKey, jsonEncode(state.toJson()));
+    } catch (e) {
+      storageError = '$e';
+    }
   }
 
   Future<void> resetSave() async {

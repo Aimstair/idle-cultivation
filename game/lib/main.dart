@@ -49,7 +49,8 @@ class _GameRootState extends State<GameRoot> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      body: SafeArea(
+        child: Center(
         child: FittedBox(
           child: SizedBox(
             width: 390,
@@ -71,6 +72,7 @@ class _GameRootState extends State<GameRoot> with TickerProviderStateMixin {
               ),
             ),
           ),
+        ),
         ),
       ),
     );

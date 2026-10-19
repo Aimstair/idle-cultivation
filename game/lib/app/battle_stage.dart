@@ -9,7 +9,6 @@ import 'dart:ui' as ui;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../core/data.dart';
 import '../core/model.dart';
 import '../core/sim.dart';
@@ -250,7 +249,7 @@ class _FloatText extends PositionComponent {
   double life = 0;
   late final TextPainter _stroke, _fill;
   _FloatText(this.text, Vector2 at, this.color, this.fontSize, this.pop) : super(position: at, priority: 50) {
-    final style = GoogleFonts.baloo2(fontSize: fontSize, fontWeight: FontWeight.w800);
+    final style = TextStyle(fontFamily: 'Baloo2', fontSize: fontSize, fontWeight: FontWeight.w800);
     _stroke = TextPainter(
         text: TextSpan(text: text, style: style.copyWith(foreground: Paint()..style = PaintingStyle.stroke..strokeWidth = 3.4..color = const Color(0xFF2A1008))),
         textDirection: TextDirection.ltr)
