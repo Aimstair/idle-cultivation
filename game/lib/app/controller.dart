@@ -68,7 +68,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// `?demo=hub|train|battle|boss|offline` loads a prepared state (for screenshots; never saved over).
+  /// `?demo=hub|train|battle|boss|offline|gate|character|realm|fail` loads a prepared state (for screenshots; never saved over).
   void _demo(String which) {
     demoMode = true;
     final st = GameState()
@@ -110,6 +110,24 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         st.activity = Activity.battle;
       case 'offline':
         pendingOffline = sim.simulateOffline(3 * 3600);
+      case 'gate':
+        st.realm = 2;
+        st.level = 9;
+        st.qiMax = qiCap(2, 9);
+        st.qi = st.qiMax;
+        st.insight = 1;
+        st.activity = Activity.meditate;
+        sim.addItem('foundation_pill');
+      case 'character':
+        st.activity = Activity.meditate;
+        overlay = 'character';
+      case 'realm':
+        st.realm = 1;
+        result = {'type': 'realm', 'realm': 1, 'from': 0};
+      case 'fail':
+        st.activity = Activity.meditate;
+        st.injuries.add(Injury(InjuryType.qiDeviation, 300));
+        result = {'type': 'fail', 'kind': 'pool', 'had': 290.0, 'need': 370.0};
       default:
         st.activity = Activity.meditate;
         st.injuries.add(Injury(InjuryType.qiDeviation, 184));
@@ -117,6 +135,22 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   bool demoMode = false;
+  /// Full-screen views inside the phone frame: 'character' (Gear) or null.
+  String? overlay;
+  /// Breakthrough result screen: {'type': 'realm'|'body'|'fail'|'roll'|'bodyFail', ...}
+  Map<String, dynamic>? result;
+
+  void openOverlay(String? o) {
+    overlay = o;
+    audio.sfx('ui_tap');
+    notifyListeners();
+  }
+
+  void closeResult() {
+    result = null;
+    audio.sfx('ui_tap');
+    notifyListeners();
+  }
   String? storageError;
 
   void _onTick(Duration elapsed) {
@@ -197,14 +231,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.sfx('prg_level');
         case 'realmUp':
           audio.stinger('stg_realm');
-          _toast('realm', 'Breakthrough! ${realms[e.d['realm']].name}');
+          result = {'type': 'realm', 'realm': e.d['realm'], 'from': e.d['from']};
         case 'bodyUp':
           audio.sfx('prg_level');
         case 'bodyStageUp':
           audio.stinger('stg_breakthrough');
-          _toast('realm', 'Body breakthrough! ${bodyStages[e.d['stage']].name}');
+          result = {'type': 'body', 'stage': e.d['stage']};
         case 'btFail':
           audio.stinger('stg_fail');
+          final k = e.d['kind'];
+          result = {'type': k == 'pool' ? 'fail' : k == 'roll' ? 'roll' : 'bodyFail', ...e.d};
         case 'phase2':
           battleEvents.add(e);
           audio.sfx('boss_phase2');

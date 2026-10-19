@@ -1,6 +1,7 @@
 // Panels: bag & equipment, breakthrough, body confirm, injuries, grounds, combat settings,
 // combat-art slots, debug, and the welcome-back (offline) screen.
 
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/data.dart';
 import '../core/model.dart';
@@ -165,36 +166,193 @@ Future<void> showItem(BuildContext context, GameController g, Item it) => _panel
     });
 
 // ------------------------------------------------------------------ breakthroughs
-Future<void> showBreakthrough(BuildContext context, GameController g) => _panel(context, g, 'Breakthrough', (c) {
-      final sim = g.sim, s = g.state;
-      final st = sim.qiStatus;
-      final gate = s.level >= 9;
-      final next = gate ? realms[s.realm + 1] : null;
-      final chance = sim.gateChance;
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Text(gate ? next!.hanzi : '突破', style: brush(48))),
-        Center(child: St(gate ? '${realms[s.realm].name} → ${next!.name}' : '${realmShort(s)} → ${realms[s.realm].id} ${s.level + 1}', size: 15)),
-        const SizedBox(height: 10),
-        _line('Qi needed', '${fmt(sim.qiCost)} (${gate ? '100%' : '80%'} of the cap)'),
-        _line('Your Qi', fmt(s.qi), c: s.qi >= sim.qiCost - 1e-6 ? kQi1 : kHp1),
-        if (next?.gatePill != null) _line(items[next!.gatePill]!.name, '${sim.count(next.gatePill!)} / 1', c: sim.count(next.gatePill!) > 0 ? kQi1 : kHp1),
-        if (chance != null) ...[
-          _line('Base chance', '${(next!.gateChance! * 100).round()}%'),
-          if (s.insight > 0) _line('Insight ×${s.insight}', '+${s.insight * 5}%'),
-          _line('Success chance', '${(chance * 100).round()}%', c: kGoldLight),
-          Text('A failed roll spends half the Qi, keeps the pill, gives +1 Insight and no injury.', style: nunito(11.5, color: kDim)),
-        ] else if (gate)
-          Text('A tutorial gate: a full Qi pool is all it takes.', style: nunito(11.5, color: kDim)),
-        if (st == BtStatus.short) Padding(padding: const EdgeInsets.only(top: 8),
-            child: Text('Not enough Qi — this attempt will fail: Qi drains to 0 and you take Qi Deviation (−20% Qi rate for 5 min).', style: nunito(12.5, color: kHp1))),
-        const SizedBox(height: 12),
-        _button(st == BtStatus.short ? 'Try anyway' : 'Break Through', st == BtStatus.ready || st == BtStatus.short ? () {
-          String r = '';
-          g.act((sm) => r = sm.attemptQi());
-          if (r != 'failRoll') Navigator.of(c).pop();
-        } : null),
-      ]);
-    });
+/// The "Breakthrough modal" board: a hanging scroll (rosewood rollers, parchment) with
+/// Step 1 · vessel check, Step 2 · Heaven's roll, notes, Attempt, and the ad / close row.
+const kInk = Color(0xFF3A1A0C), kInkSoft = Color(0xFF7A5A44), kParch = Color(0xFFFBF1DC), kOk = Color(0xFF1F7A5C), kBad = Color(0xFFB0281A);
+
+Widget _roller() => SizedBox(height: 22, child: Stack(clipBehavior: Clip.none, children: [
+      Positioned(left: 8, right: 8, top: 0, bottom: 0, child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), border: Border.all(color: kRose, width: 2),
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9A5A30), Color(0xFF6A3418), Color(0xFF4A2210)])))),
+      for (final l in [true, false])
+        Positioned(left: l ? 0 : null, right: l ? null : 0, top: -1, child: Container(width: 22, height: 24, decoration: BoxDecoration(borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: kRose, width: 2), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [kGoldLight, kGoldDeep])))),
+    ]));
+
+/// A parchment hanging scroll. Used by the breakthrough modal.
+Widget scrollPanel({required Widget child, double width = 340}) => SizedBox(width: width + 20, child: Column(mainAxisSize: MainAxisSize.min, children: [
+      _roller(),
+      Container(
+        width: width, padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: const BoxDecoration(border: Border.symmetric(vertical: BorderSide(color: Color(0xFFD9C29A), width: 3)),
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF2E2C0), kParch, kParch, Color(0xFFF2E2C0)], stops: [0, 0.06, 0.94, 1])),
+        child: child,
+      ),
+      _roller(),
+    ]));
+
+/// A square seal stamp with two hanzi stacked.
+Widget redSeal(String hz, {double size = 54, Color ink = kBad, Color paper = kParch}) => Transform.rotate(angle: -0.05, child: Container(
+      width: size, height: size, alignment: Alignment.center,
+      decoration: BoxDecoration(color: paper, borderRadius: BorderRadius.circular(5), border: Border.all(color: ink, width: 2.5)),
+      child: Container(margin: const EdgeInsets.all(3), alignment: Alignment.center, decoration: BoxDecoration(border: Border.all(color: ink.withValues(alpha: 0.5), width: 1)),
+          child: Text('${hz[0]}\n${hz[1]}', textAlign: TextAlign.center, style: brush(size * 0.34, color: ink).copyWith(height: 0.95))),
+    ));
+
+Widget _card({required Widget child, Color? fill}) => Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(color: fill ?? Colors.white.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(12), border: Border.all(color: kInk, width: 2)),
+      child: child,
+    );
+
+Widget _step(String t) => Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(t, style: baloo(10.5, color: kInkSoft).copyWith(letterSpacing: 1)));
+
+Widget _check(bool ok, Widget label, String right) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(children: [
+        Container(width: 24, height: 24, decoration: BoxDecoration(shape: BoxShape.circle, color: ok ? kOk : kBad, border: Border.all(color: kInk, width: 2)),
+            child: Icon(ok ? Icons.check : Icons.close, size: 14, color: Colors.white)),
+        const SizedBox(width: 9),
+        Expanded(child: label),
+        Text(right, style: baloo(12, color: ok ? kOk : kInkSoft)),
+      ]),
+    );
+
+/// Round ink-outlined button with an optional tag under it (the boards' ✓ / ad / × buttons).
+Widget roundBtn(Widget icon, {Color fill = Colors.white, VoidCallback? onTap, String? tag, double size = 52, Color tagFill = kOk}) => GestureDetector(
+      onTap: onTap,
+      child: Opacity(opacity: onTap == null ? 0.55 : 1, child: SizedBox(width: size + 16, height: size + 14, child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+        Container(width: size, height: size, alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: fill, border: Border.all(color: kInk, width: 2.5), boxShadow: const [BoxShadow(color: kInk, offset: Offset(0, 3))]),
+            child: icon),
+        if (tag != null) Positioned(top: size - 8, child: Container(padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+            decoration: BoxDecoration(color: tagFill, borderRadius: BorderRadius.circular(9), border: Border.all(color: kInk, width: 1.5)),
+            child: Text(tag, style: baloo(10, color: Colors.white)))),
+      ]))),
+    );
+
+Future<void> showBreakthrough(BuildContext context, GameController g) => showDialog(
+      context: context,
+      barrierColor: const Color(0xB0100608),
+      builder: (c) => Center(child: Material(color: Colors.transparent, child: ListenableBuilder(listenable: g, builder: (c, _) {
+        final sim = g.sim, s = g.state;
+        final st = sim.qiStatus;
+        final gate = s.level >= 9;
+        final next = gate && s.realm + 1 < realms.length ? realms[s.realm + 1] : null;
+        final chance = sim.gateChance;
+        final cost = sim.qiCost;
+        final full = s.qi >= cost - 1e-6;
+        final pill = next?.gatePill;
+        final pillOk = pill == null || sim.count(pill) > 0;
+        final can = st == BtStatus.ready || st == BtStatus.short;
+        final rows = <(String, String)>[
+          if (chance != null) ('Base', '${(next!.gateChance! * 100).round()}%'),
+          if (chance != null && s.insight > 0) ('Insight ×${s.insight}', '+${(s.insight * insightBonus * 100).round()}%'),
+        ];
+        return scrollPanel(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            redSeal(next != null ? next.hanzi : '突破', size: 58),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(next != null ? 'REALM BREAKTHROUGH' : 'BREAKTHROUGH', style: baloo(10.5, color: kInkSoft).copyWith(letterSpacing: 1)),
+              Text(next != null ? next.name : '${realms[s.realm].name} ${s.level + 1}', style: baloo(next != null && next.name.length > 16 ? 18 : 21, color: kInk, height: 1.1)),
+              Text(next != null ? '${realmLabel(s)} → ${next.name} 1' : '${realmLabel(s)} → ${s.level + 1}', style: nunito(12, color: kInkSoft)),
+            ])),
+          ]),
+          const SizedBox(height: 12),
+          _card(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _step('STEP 1 · VESSEL CHECK'),
+            _check(full, Text.rich(TextSpan(style: nunito(13, color: kInk), children: [
+              TextSpan(text: full ? 'Qi is full: ' : 'Qi: '),
+              TextSpan(text: '${fmt(s.qi)} / ${fmt(cost)}', style: baloo(13, color: kInk)),
+            ])), gate ? '100% needed' : '80% needed'),
+            if (pill != null) _check(pillOk, Text.rich(TextSpan(style: nunito(13, color: kInk), children: [
+              const TextSpan(text: 'Gate pill: '),
+              TextSpan(text: items[pill]!.name, style: baloo(13, color: kInk)),
+            ])), '×${sim.count(pill)} owned'),
+          ])),
+          const SizedBox(height: 10),
+          _card(child: Row(children: [
+            SizedBox(width: 96, height: 96, child: CustomPaint(painter: _RollRing(chance ?? 1.0), child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('${((chance ?? 1.0) * 100).round()}%', style: baloo(24, color: kInk, height: 1)),
+              Text('success', style: nunito(9.5, color: kInkSoft)),
+            ])))),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              _step("STEP 2 · HEAVEN'S ROLL"),
+              if (rows.isEmpty) Text(gate ? 'A tutorial gate: no roll. A full vessel is all it takes.' : 'A minor level: no roll. Spend 80% of the cap and rise.',
+                  style: nunito(12, color: kInk)),
+              for (final r in rows) Padding(padding: const EdgeInsets.symmetric(vertical: 1.5), child: Row(children: [
+                Expanded(child: Text(r.$1, style: nunito(12, color: kInk))),
+                Text(r.$2, style: baloo(12, color: r.$1 == 'Base' ? kInk : kOk)),
+              ])),
+            ])),
+          ])),
+          const SizedBox(height: 10),
+          if (!full) _note(Icons.warning_amber_rounded, kBad, 'Not enough Qi: this attempt fails. Qi drains to 0 and you take Qi Deviation (Qi rate ×0.8 for 5 min). Level and Max Qi are safe.'),
+          if (chance != null) _note(Icons.warning_amber_rounded, kBad, 'If the roll fails: lose half the Qi spent, gain +1 Insight (+5% next time). No injury.'),
+          if (next != null && s.realm + 1 == m0MaxRealm) _note(Icons.auto_awesome, const Color(0xFF6E5DC0), 'Foundation is the last realm in this prototype. Golden Core and its tribulation arrive in M1.'),
+          const SizedBox(height: 8),
+          GestureDetector(
+            onTap: can ? () {
+              Navigator.of(c).pop();
+              g.act((sm) => sm.attemptQi());
+            } : null,
+            child: Opacity(opacity: can ? 1 : 0.5, child: Container(
+              height: 56, alignment: Alignment.center,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: kInk, width: 2.5),
+                  color: st == BtStatus.short ? kBad : kOk, boxShadow: const [BoxShadow(color: kInk, offset: Offset(0, 4))]),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text('突破', style: brush(22, color: kGoldLight)),
+                const SizedBox(width: 10),
+                Text(st == BtStatus.short ? 'Try Anyway' : 'Attempt Breakthrough', style: baloo(17, color: Colors.white)),
+              ]),
+            )),
+          ),
+          const SizedBox(height: 12),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            roundBtn(const Icon(Icons.smart_display_outlined, color: kInk), fill: const Color(0xFFE8B23A), tag: '+10%'),
+            const SizedBox(width: 10),
+            roundBtn(const Icon(Icons.close, color: kInk, size: 26), onTap: () => Navigator.of(c).pop()),
+          ]),
+          Center(child: Text('The ad boost arrives in M1', style: nunito(10, color: kInkSoft))),
+        ]));
+      }))),
+    );
+
+Widget _note(IconData icon, Color c, String text) => Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.only(top: 1), child: Icon(icon, size: 14, color: c)),
+        const SizedBox(width: 6),
+        Expanded(child: Text(text, style: nunito(11.5, color: kInk))),
+      ]),
+    );
+
+class _RollRing extends CustomPainter {
+  final double p;
+  _RollRing(this.p);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero), r = size.width / 2 - 12;
+    canvas.drawCircle(c, r + 6, Paint()..color = kInk);
+    canvas.drawCircle(c, r + 4, Paint()..color = const Color(0xFFE9DCC0));
+    canvas.drawArc(Rect.fromCircle(center: c, radius: r), -math.pi / 2, 2 * math.pi * p, false,
+        Paint()..color = kOk..style = PaintingStyle.stroke..strokeWidth = 8);
+    canvas.drawCircle(c, r - 4, Paint()..color = kParch);
+    final tick = Paint()..color = kInk..strokeWidth = 2;
+    for (var i = 0; i < 4; i++) {
+      final a = i * math.pi / 2;
+      final d = Offset(math.cos(a), math.sin(a));
+      for (var k = -1; k <= 1; k++) {
+        final n = Offset(-d.dy, d.dx) * (k * 3.0);
+        canvas.drawLine(c + d * (r + 7) + n, c + d * (r + 11) + n, tick);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RollRing o) => o.p != p;
+}
 
 Future<void> showBodyConfirm(BuildContext context, GameController g) => _panel(context, g, 'Temper the body', (c) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -378,47 +536,124 @@ Future<void> showDebug(BuildContext context, GameController g) => _panel(context
     });
 
 // ------------------------------------------------------------------ welcome back
+/// The "Offline earnings" board: open jade chest, 闭关 seal, how the time burned (incense bar),
+/// Max Qi / Max HP cards, spoils grid, ready line, ✓ and ×2 (ad, M1).
 class OfflineDialog extends StatelessWidget {
   final GameController g;
   final OfflineSummary sum;
   const OfflineDialog(this.g, this.sum, {super.key});
   @override
   Widget build(BuildContext context) {
-    final acts = sum.activityTime.entries.where((e) => e.value > 30).map((e) =>
-        '${e.key == Activity.battle ? 'Battle' : e.key == Activity.meditate ? 'Meditate' : 'Train'} ${fmtTime(e.value)}').join(' · ');
+    const colors = {Activity.battle: Color(0xFFD9452E), Activity.train: Color(0xFF8C7BD9), Activity.meditate: Color(0xFF2E9E8C)};
+    const names = {Activity.battle: 'Battle', Activity.train: 'Train', Activity.meditate: 'Meditate'};
+    final acts = [for (final a in [Activity.battle, Activity.train, Activity.meditate]) if ((sum.activityTime[a] ?? 0) > 1) a];
+    final total = acts.fold<double>(0, (t, a) => t + sum.activityTime[a]!);
+    final spoils = <(String, String)>[
+      if (sum.stonesGained > 0) ('cur_stone', '+${fmt(sum.stonesGained)}'),
+      for (final e in sum.itemsGained.entries) (items[e.key]!.icon, '${items[e.key]!.name.split(' (').first} ×${e.value}'),
+    ];
+    final extras = [
+      if (sum.retreats > 0) 'Retreated ${sum.retreats == 1 ? 'once' : '${sum.retreats} times'} to train',
+      if (sum.injuriesHealed > 0) '${sum.injuriesHealed} ${sum.injuriesHealed == 1 ? 'injury' : 'injuries'} healed',
+      if (sum.capped) 'Seclusion is capped at 8 h',
+    ];
+    final mins = (sum.seconds / 60).floor();
+    final away = mins >= 60 ? '${mins ~/ 60}h ${mins % 60}m' : '${mins}m';
+    final routine = acts.length > 1 ? 'Grind & Grow' : acts.isEmpty ? 'Rest' : names[acts.first]!;
+    final s = g.state;
     return Container(
-      color: const Color(0xC0100608),
+      color: const Color(0xD0100608),
       alignment: Alignment.center,
-      child: Container(
-        width: 350,
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [kRoseMid, kRose]),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: kRose, width: 2.5),
-          boxShadow: const [BoxShadow(color: kGoldDeep, spreadRadius: 2.5)],
-        ),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Center(child: Text('归来', style: brush(44))),
-          Center(child: St('Welcome back', size: 20, color: kGoldLight)),
-          const SizedBox(height: 4),
-          Center(child: Text('While you were away for ${fmtTime(sum.seconds)}${sum.capped ? ' (8 h cap)' : ''}…', style: nunito(13, color: kMuted))),
-          if (acts.isNotEmpty) Center(child: Text(acts, style: nunito(12, color: kDim))),
-          const SizedBox(height: 10),
-          if (sum.qiMaxGained > 0) _line('Max Qi grown', '+${fmt(sum.qiMaxGained)}', c: kQi1),
-          if (sum.hpMaxGained > 0) _line('Max HP grown', '+${fmt(sum.hpMaxGained)}', c: kHp1),
-          if (sum.kills > 0) _line('Monsters defeated', '${sum.kills}'),
-          if (sum.stonesGained > 0) _line('Spirit Stones', '+${fmt(sum.stonesGained)}', c: kGoldLight),
-          for (final e in sum.itemsGained.entries) _line(items[e.key]!.name, '+${e.value}'),
-          if (sum.retreats > 0) _line('Retreats to train', '${sum.retreats}', c: kDim),
-          if (sum.injuriesHealed > 0) _line('Injuries healed', '${sum.injuriesHealed}', c: kJade),
-          if (g.sim.qiStatus == BtStatus.ready) Padding(padding: const EdgeInsets.only(top: 6), child: Center(child: St('Ready to break through!', size: 14, color: kGoldLight))),
-          const SizedBox(height: 14),
-          _button('Collect', g.collectOffline, color: const Color(0xFF1F8F6E)),
-          const SizedBox(height: 6),
-          Center(child: Text('Collect ×2 with an ad arrives in M1', style: nunito(11, color: kDim))),
-        ]),
-      ),
+      child: SizedBox(width: 350, child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+        Padding(padding: const EdgeInsets.only(top: 140), child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+          decoration: BoxDecoration(color: kParch, borderRadius: BorderRadius.circular(20), border: Border.all(color: kInk, width: 3),
+              boxShadow: const [BoxShadow(color: kInk, offset: Offset(0, 6))]),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              redSeal('闭关', size: 50),
+              const SizedBox(width: 10),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Welcome back from seclusion', style: baloo(18, color: kInk, height: 1.1)),
+                Text('You were away $away · Routine: $routine', style: nunito(12, color: kInkSoft)),
+              ])),
+            ]),
+            const SizedBox(height: 12),
+            if (total > 0) ...[
+              _step('HOW THE TIME BURNED'),
+              Row(children: [
+                Expanded(child: Container(height: 16, clipBehavior: Clip.antiAlias, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: kInk, width: 2)),
+                    child: Row(children: [for (final a in acts) Expanded(flex: (1000 * sum.activityTime[a]! / total).round().clamp(1, 1000), child: Container(color: colors[a]))]))),
+                const SizedBox(width: 3),
+                Container(width: 8, height: 8, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFE8603A))),
+              ]),
+              const SizedBox(height: 4),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                for (final a in acts) Text('${names[a]} ${fmtTime(sum.activityTime[a]!)}', style: baloo(11, color: colors[a]!)),
+              ]),
+              const SizedBox(height: 10),
+            ],
+            Row(children: [
+              Expanded(child: _gainCard('MAX QI GREW', '+${fmt(sum.qiMaxGained)}', const Color(0xFFE6F4EF), kOk)),
+              const SizedBox(width: 8),
+              Expanded(child: _gainCard('MAX HP GREW', '+${fmt(sum.hpMaxGained)}', const Color(0xFFEFEAFB), const Color(0xFF6E5DC0))),
+            ]),
+            if (spoils.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              _step('SPOILS${sum.kills > 0 ? ' · ${sum.kills} KILLS IN ${map1.name.toUpperCase()}' : ''}'),
+              Wrap(spacing: 5, runSpacing: 6, children: [
+                for (final sp in spoils.take(10)) SizedBox(width: 59, child: Column(children: [
+                  Container(width: 54, height: 54, padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFF9A9A9A), width: 2)), child: img(sp.$1)),
+                  const SizedBox(height: 2),
+                  Text(sp.$2, textAlign: TextAlign.center, maxLines: 2, style: baloo(10, color: kInk, height: 1.1)),
+                ])),
+              ]),
+            ],
+            if (g.sim.qiStatus == BtStatus.ready) ...[
+              const SizedBox(height: 10),
+              Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(color: const Color(0xFFFFF4CF), borderRadius: BorderRadius.circular(10), border: Border.all(color: const Color(0xFFE8B23A), width: 2)),
+                  child: Row(children: [
+                    const Icon(Icons.auto_awesome, size: 16, color: Color(0xFFC08A1A)), const SizedBox(width: 6),
+                    Expanded(child: Text('Ready to break through (Qi, ${realmShort(s)} → ${s.level >= 9 && s.realm + 1 < realms.length ? realms[s.realm + 1].id : s.level + 1})', style: baloo(12, color: kInk))),
+                  ])),
+            ],
+            if (extras.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(extras.join(' · '), style: nunito(11.5, color: kInkSoft))),
+            const SizedBox(height: 12),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              roundBtn(const Icon(Icons.check, color: Colors.white, size: 34), fill: kOk, onTap: g.collectOffline, size: 66),
+              const SizedBox(width: 8),
+              roundBtn(const Icon(Icons.smart_display_outlined, color: kInk, size: 30), fill: const Color(0xFFE8B23A), tag: '×2 · M1', size: 66, tagFill: kBad),
+            ]),
+          ]),
+        )),
+        Positioned(top: 0, child: IgnorePointer(child: SizedBox(width: 240, height: 160, child: Stack(alignment: Alignment.center, children: [
+          Container(width: 240, height: 160, decoration: const BoxDecoration(gradient: RadialGradient(colors: [Color(0x80FFE7A0), Color(0x00FFE7A0)]))),
+          img('chest_jade_open', w: 170, h: 150),
+        ])))),
+      ])),
     );
   }
+
+  Widget _gainCard(String label, String value, Color fill, Color ink) => Container(
+        padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+        decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(10), border: Border.all(color: kInk, width: 2)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label, style: baloo(10, color: ink).copyWith(letterSpacing: 0.8)),
+          Text(value, style: baloo(20, color: ink, height: 1.1)),
+        ]),
+      );
 }
+
+/// A system that is planned but not built in the M0 prototype.
+Future<void> showSoon(BuildContext context, GameController g, String title, String text) => _panel(context, g, title, (c) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(child: Text('未开', style: brush(40))),
+        const SizedBox(height: 4),
+        Text(text, textAlign: TextAlign.center, style: nunito(13, color: kMuted)),
+        const SizedBox(height: 12),
+        _button('Got it', () => Navigator.of(c).pop(), color: kRoseMid),
+      ],
+    ), width: 320);

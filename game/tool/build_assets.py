@@ -13,7 +13,8 @@ os.makedirs(IMG, exist_ok=True)
 os.makedirs(AUD, exist_ok=True)
 
 # 1. vector art -> PNG (headless Chrome keeps the blur filters)
-subprocess.run([sys.executable, os.path.join(ROOT, "tools", "export_png.py"), os.path.join(GAME, "tool", "assets_m0.txt"), IMG], check=True)
+if "--no-svg" not in sys.argv:
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "export_png.py"), os.path.join(GAME, "tool", "assets_m0.txt"), IMG], check=True)
 
 
 # 2. painted characters: trim to the alpha box, scale to 2x their on-screen height
@@ -29,6 +30,9 @@ H = "art/masters/hero_official/"
 sprite(H + "m_battle_cutout.png", "hero_m_battle", 340)
 sprite(H + "m_meditate_cutout.png", "hero_m_meditate", 640)
 sprite(H + "m_stand_cutout.png", "hero_m_stand", 520)
+# untrimmed stand for the portrait crop (the boards place a 150x225 image at -46,-14 in a 58x56 window)
+_p = Image.open(os.path.join(ROOT, H + "m_stand_cutout.png")).convert("RGBA").resize((300, 450), Image.LANCZOS)
+_p.save(os.path.join(IMG, "hero_m_portrait.png"), optimize=True)
 sprite(H + "f_battle_cutout.png", "hero_f_battle", 340)
 sprite(H + "f_meditate_cutout.png", "hero_f_meditate", 640)
 M = "art/monsters/"

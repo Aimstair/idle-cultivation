@@ -243,9 +243,10 @@ class Sim {
     if (st == BtStatus.growing || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
     final cost = qiCost;
     if (st == BtStatus.short) {
+      final had = s.qi;
       s.qi = 0;
       s.injuries.add(Injury(InjuryType.qiDeviation, injuryStackSeconds));
-      emit('btFail', {'kind': 'pool'});
+      emit('btFail', {'kind': 'pool', 'had': had, 'need': cost});
       notice('injury', 'Qi Deviation · not enough Qi');
       return 'failPool';
     }
@@ -260,7 +261,7 @@ class Sim {
     if (chance != null && !s.rng.chance(chance)) {
       s.qi -= 0.5 * cost;
       s.insight++;
-      emit('btFail', {'kind': 'roll'});
+      emit('btFail', {'kind': 'roll', 'chance': chance});
       notice('btFail', 'The breakthrough slipped away · +1 Insight');
       return 'failRoll';
     }
@@ -271,7 +272,7 @@ class Sim {
     s.level = 1;
     s.qiMax = qiStartMax(next);
     s.insight = 0;
-    emit('realmUp', {'realm': next});
+    emit('realmUp', {'realm': next, 'from': next - 1});
     if (next == 1 && !bodyUnlocked) {
       s.bodyStage = 0;
       s.bodyLayer = 1;
@@ -300,9 +301,10 @@ class Sim {
     if (st == BtStatus.growing || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
     final cap = hpCap(s.bodyStage, s.bodyLayer);
     if (st == BtStatus.short) {
+      final had = s.hp;
       s.hp = 1;
       s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
-      emit('btFail', {'kind': 'body'});
+      emit('btFail', {'kind': 'body', 'had': had, 'need': levelSpend * cap});
       notice('injury', 'Internal Injury · not enough HP');
       return 'failPool';
     }

@@ -1,6 +1,7 @@
 // Shared look: palette, outlined game text, kit images, pool bars, the activity tiles, toasts.
 // Matches the ★ Hub and ★ Battle boards (rosewood + gold UI, Baloo 2 / Nunito / Ma Shan Zheng).
 
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/data.dart';
 import '../core/model.dart';
@@ -39,6 +40,15 @@ class St extends StatelessWidget {
     ]);
   }
 }
+
+/// Brush hanzi with a rosewood outline and a gold gradient fill, on one line (the Break Through plaque).
+Widget goldHanzi(String text, double size) => Stack(children: [
+      Text(text, maxLines: 1, softWrap: false, style: brush(size).copyWith(foreground: Paint()..style = PaintingStyle.stroke..strokeWidth = 6..color = kRose)),
+      ShaderMask(
+        shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFF6C8), Color(0xFFFFD45A), Color(0xFFD69A2A)]).createShader(r),
+        child: Text(text, maxLines: 1, softWrap: false, style: brush(size, color: Colors.white)),
+      ),
+    ]);
 
 Widget img(String name, {double? w, double? h, BoxFit fit = BoxFit.contain, double opacity = 1, Color? tint}) {
   Widget i = Image.asset('assets/img/$name.png', width: w, height: h, fit: fit, filterQuality: FilterQuality.medium,
@@ -160,32 +170,48 @@ class Chip2 extends StatelessWidget {
       );
 }
 
-/// Bottom activity tiles, the same geometry on the hub, train and battle screens.
-class ActivityTiles extends StatelessWidget {
+/// Bottom activity tiles, the exact geometry of the Hub and Battle boards: side tiles 88x102 with
+/// 80 px icons, a centre Cultivate tile 104x114 with a 92 px icon; the active one glows and has a
+/// spinning dashed ring.
+class ActivityTiles extends StatefulWidget {
   final GameController g;
   const ActivityTiles(this.g, {super.key});
   @override
+  State<ActivityTiles> createState() => _ActivityTilesState();
+}
+
+class _ActivityTilesState extends State<ActivityTiles> with SingleTickerProviderStateMixin {
+  late final AnimationController spin = AnimationController(vsync: this, duration: const Duration(seconds: 10))..repeat();
+  @override
+  void dispose() {
+    spin.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final s = g.state, sim = g.sim;
+    final g = widget.g, s = g.state, sim = g.sim;
     final a = s.activity;
-    Widget tile(Activity act, String icon, String label, String chip, Color col, {double w = 88, double h = 102, double icon_ = 80, bool locked = false}) {
-      final active = a == act;
+    final routineTrain = a == Activity.train && s.routineReturnToBattle;
+    Widget tile(Activity act, String icon, String label, String chip, Color col, {required double w, required double h, required double iconSize, bool locked = false, bool big = false}) {
+      final active = a == act && !(act == Activity.train && routineTrain) || (act == Activity.battle && routineTrain);
+      final glow = act == Activity.battle ? const Color(0xFFFF967A) : act == Activity.meditate ? const Color(0xFFA0FFD6) : const Color(0xFFC8B8FF);
       return GestureDetector(
-        onTap: locked ? null : () => g.setActivity(act),
-        child: SizedBox(
-          width: w,
-          height: h,
-          child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-            if (active)
-              Positioned(
-                  top: -6,
-                  child: Container(width: icon_ + 16, height: icon_ + 16, decoration: BoxDecoration(shape: BoxShape.circle,
-                      gradient: RadialGradient(colors: [col.withValues(alpha: 0.85), col.withValues(alpha: 0.25), col.withValues(alpha: 0)])))),
-            Positioned(top: 2, child: img(icon, w: icon_, h: icon_, opacity: locked ? 0.45 : 0.97)),
-            Positioned(right: -6, top: 0, child: Chip2(chip, color: col.withValues(alpha: 1))),
-            Positioned(bottom: 2, child: St(label, size: active ? 16 : 15, color: active ? Colors.white : col)),
-          ]),
-        ),
+        onTap: locked ? () => g.audio.sfx('ui_error') : () => g.setActivity(act),
+        child: SizedBox(width: w, height: h, child: Stack(clipBehavior: Clip.none, children: [
+          if (active)
+            Positioned(left: big ? 2 : -4, top: big ? 2 : -6, child: AnimatedBuilder(animation: spin, builder: (c, _) {
+              final p = 0.7 + 0.3 * math.sin(spin.value * math.pi * 2 * 4.5);
+              return Container(width: big ? 100 : 96, height: big ? 100 : 96, decoration: BoxDecoration(shape: BoxShape.circle,
+                  gradient: RadialGradient(colors: [glow.withValues(alpha: 0.9 * p), glow.withValues(alpha: 0.35 * p), glow.withValues(alpha: 0)], stops: const [0, 0.6, 1])));
+            })),
+          if (active)
+            Positioned(left: big ? 10 : 6, top: big ? 10 : 4, child: AnimatedBuilder(animation: spin, builder: (c, _) => Transform.rotate(
+                angle: spin.value * math.pi * 2, child: CustomPaint(size: Size.square(big ? 84 : 76), painter: _DashedRing(const Color(0xE6FFE7A0)))))),
+          Positioned(left: big ? 6 : 4, top: 2, child: img(icon, w: iconSize, h: iconSize, opacity: locked ? 0.45 : 0.95)),
+          Positioned(right: big ? -8 : -4, top: big ? 6 : 0, child: Chip2(chip, color: col)),
+          Positioned(left: 0, right: 0, bottom: big ? 0 : 2, child: St(label, size: big ? 16 : 15, color: col, align: TextAlign.center)),
+        ])),
       );
     }
 
@@ -194,20 +220,38 @@ class ActivityTiles extends StatelessWidget {
     return SizedBox(
       height: 126,
       child: Stack(clipBehavior: Clip.none, children: [
-        Positioned.fill(
-            child: DecoratedBox(
-                decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                    colors: [kRoseDark.withValues(alpha: 0), kRoseDark.withValues(alpha: 0.85), kRoseDark], stops: const [0, 0.4, 1])))),
-        Positioned(left: 0, right: 0, top: 6, child: img('ledge_divider', w: 390, h: 16, fit: BoxFit.fill)),
-        Positioned(left: 22, bottom: 8,
-            child: tile(Activity.battle, 'act_battle', 'Battle', sim.battleUnlocked ? 'Grove ${s.zone >= 3 ? 'Boss' : 'Z${s.zone + 1}'}' : 'MO 5',
-                const Color(0xFFFFD9C8), locked: !sim.battleUnlocked)),
-        Positioned(left: 143, bottom: 10, child: tile(Activity.meditate, 'act_cultivate', 'Cultivate', '×${medMult.toStringAsFixed(2)}', const Color(0xFFB8FFE0), w: 104, h: 114, icon_: 92)),
-        Positioned(right: 22, bottom: 8,
-            child: tile(Activity.train, 'act_train', 'Train', sim.bodyUnlocked ? '×${trMult.toStringAsFixed(2)}' : 'Heal', const Color(0xFFDCD6F5))),
+        Positioned(left: 0, right: 0, bottom: 0, height: 118, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+            colors: [kRoseDark.withValues(alpha: 0), kRoseDark.withValues(alpha: 0.82), kRoseDark], stops: const [0, 0.4, 1])))),
+        Positioned(left: 0, right: 0, bottom: 98, child: img('ledge_divider', w: 390, h: 16, fit: BoxFit.fill)),
+        Positioned(left: 22, bottom: 8, child: tile(Activity.battle, 'act_battle', 'Battle',
+            sim.battleUnlocked ? 'Grove ${s.zone >= 3 ? 'Boss' : 'Z${s.zone + 1}'}' : 'MO 5', const Color(0xFFFFD9C8), w: 88, h: 102, iconSize: 80, locked: !sim.battleUnlocked)),
+        Positioned(left: 143, bottom: 10, child: tile(Activity.meditate, 'act_cultivate', 'Cultivate', '×${medMult.toStringAsFixed(2)}', const Color(0xFFC8FFE6), w: 104, h: 114, iconSize: 92, big: true)),
+        Positioned(right: 22, bottom: 8, child: tile(Activity.train, 'act_train', 'Train', '×${trMult.toStringAsFixed(2)}', const Color(0xFFDCD6F5), w: 88, h: 102, iconSize: 80)),
       ]),
     );
   }
+}
+
+class _DashedRing extends CustomPainter {
+  final Color color;
+  _DashedRing(this.color);
+  @override
+  void paint(Canvas c, Size s) {
+    final p = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+    final r = s.width / 2 - 1.5;
+    const n = 22;
+    for (var i = 0; i < n; i++) {
+      final a0 = i / n * math.pi * 2;
+      c.drawArc(Rect.fromCircle(center: Offset(s.width / 2, s.height / 2), radius: r), a0, math.pi * 2 / n * 0.55, false, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRing o) => false;
 }
 
 class ToastLayer extends StatelessWidget {

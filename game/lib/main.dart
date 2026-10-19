@@ -3,8 +3,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app/battle_screen.dart';
+import 'app/body_screen.dart';
+import 'app/character_screen.dart';
 import 'app/controller.dart';
 import 'app/hub_screen.dart';
+import 'app/result_screen.dart';
 import 'app/sheets.dart';
 import 'core/model.dart';
 
@@ -63,8 +66,11 @@ class _GameRootState extends State<GameRoot> with TickerProviderStateMixin {
                   builder: (context, _) {
                     if (!g.ready) return const ColoredBox(color: Color(0xFF1A0804));
                     final battle = g.state.activity == Activity.battle || (g.state.activity == Activity.train && g.state.routineReturnToBattle);
+                    final train = g.state.activity == Activity.train && !battle;
                     return Stack(children: [
-                      Positioned.fill(child: battle ? BattleScreen(g) : HubScreen(g)),
+                      Positioned.fill(child: battle ? BattleScreen(g) : train ? BodyScreen(g) : HubScreen(g)),
+                      if (g.overlay == 'character') Positioned.fill(child: CharacterScreen(g)),
+                      if (g.result != null) Positioned.fill(child: ResultScreen(g, key: ValueKey(g.result))),
                       if (g.pendingOffline != null) Positioned.fill(child: OfflineDialog(g, g.pendingOffline!)),
                     ]);
                   },
