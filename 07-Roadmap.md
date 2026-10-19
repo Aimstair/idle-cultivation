@@ -14,12 +14,13 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 
 ## M0: Prototype (2–3 weeks)
 **Goal:** prove the core loop is satisfying with placeholder art.
-- [ ] Cultivation: Qi bar, level up, meditation boost
-- [ ] Realms 1–4 (Meridian Opening → Foundation Establishment) + breakthrough (success chance, pity)
-- [ ] 1 map with auto-combat, 3 zones, boss, loot drops
-- [ ] Basic inventory + equip
-- [ ] Save/load + offline gains + return screen
-- [ ] Debug menu (time acceleration, grants)
+- [x] Cultivation: Qi bar, level up, meditation boost
+- [x] Realms 1–4 (Meridian Opening → Foundation Establishment) + breakthrough (success chance, pity)
+- [x] 1 map with auto-combat, 3 zones, boss, loot drops
+- [x] Basic inventory + equip
+- [x] Save/load + offline gains + return screen
+- [x] Debug menu (time acceleration, grants)
+- *Built 2026-10-19 in `game/` (also: Copper Skin body track, injuries, default routine, combat arts, audio). Waiting on playtest feedback for the exit criteria.*
 - **Exit criteria:** testers voluntarily keep playing for 30+ min, and offline return feels rewarding.
 
 ## M1: Alpha (internal, 6–8 weeks)

@@ -103,14 +103,14 @@ const grounds = <GroundDef>[
 GroundDef groundById(String id) => grounds.firstWhere((g) => g.id == id);
 
 // ------------------------------------------------------------------ elements (Wu Xing)
-enum Element { none, metal, wood, water, fire, earth }
+enum Elem { none, metal, wood, water, fire, earth }
 
 /// Overcoming cycle: Wood > Earth > Water > Fire > Metal > Wood.
-double elementMod(Element attacker, Element target) {
-  if (attacker == Element.none || target == Element.none) return 1.0;
+double elementMod(Elem attacker, Elem target) {
+  if (attacker == Elem.none || target == Elem.none) return 1.0;
   const beats = {
-    Element.wood: Element.earth, Element.earth: Element.water, Element.water: Element.fire,
-    Element.fire: Element.metal, Element.metal: Element.wood,
+    Elem.wood: Elem.earth, Elem.earth: Elem.water, Elem.water: Elem.fire,
+    Elem.fire: Elem.metal, Elem.metal: Elem.wood,
   };
   if (beats[attacker] == target) return 1.25;
   if (beats[target] == attacker) return 0.80;
@@ -134,20 +134,20 @@ const archetypes = <String, Archetype>{
 
 class MonsterDef {
   final String id, name, sprite, archetype;
-  final Element element;
+  final Elem element;
   final double height; // on-stage height (px at 390-wide stage)
   final bool standIn; // art not generated yet
   const MonsterDef(this.id, this.name, this.sprite, this.archetype, this.element, this.height, {this.standIn = false});
 }
 
 const monsters = <String, MonsterDef>{
-  'bamboo_snake': MonsterDef('bamboo_snake', 'Green Bamboo Snake', 'mon_bamboo_snake', 'Swift', Element.wood, 95),
-  'wild_boar': MonsterDef('wild_boar', 'Wild Boar', 'mon_wild_boar', 'Brute', Element.earth, 120),
-  'bamboo_rats': MonsterDef('bamboo_rats', 'Bamboo Rat Swarm', 'mon_bamboo_rats', 'Swarm', Element.wood, 90),
-  'mist_fox': MonsterDef('mist_fox', 'Mist Fox', 'mon_mist_fox', 'Swift', Element.water, 95),
-  'venom_viper': MonsterDef('venom_viper', 'Venom Viper', 'mon_bamboo_snake', 'Caster', Element.wood, 100, standIn: true),
-  'shell_tortoise': MonsterDef('shell_tortoise', 'Stone-Shell Tortoise', 'mon_standin_tank', 'Tank', Element.earth, 110, standIn: true),
-  'viper_king': MonsterDef('viper_king', 'Bamboo Viper King', 'mon_viper_king', 'Boss', Element.wood, 190),
+  'bamboo_snake': MonsterDef('bamboo_snake', 'Green Bamboo Snake', 'mon_bamboo_snake', 'Swift', Elem.wood, 95),
+  'wild_boar': MonsterDef('wild_boar', 'Wild Boar', 'mon_wild_boar', 'Brute', Elem.earth, 120),
+  'bamboo_rats': MonsterDef('bamboo_rats', 'Bamboo Rat Swarm', 'mon_bamboo_rats', 'Swarm', Elem.wood, 90),
+  'mist_fox': MonsterDef('mist_fox', 'Mist Fox', 'mon_mist_fox', 'Swift', Elem.water, 95),
+  'venom_viper': MonsterDef('venom_viper', 'Venom Viper', 'mon_bamboo_snake', 'Caster', Elem.wood, 100, standIn: true),
+  'shell_tortoise': MonsterDef('shell_tortoise', 'Stone-Shell Tortoise', 'mon_standin_tank', 'Tank', Elem.earth, 110, standIn: true),
+  'viper_king': MonsterDef('viper_king', 'Bamboo Viper King', 'mon_viper_king', 'Boss', Elem.wood, 190),
 };
 
 class ZoneDef {
@@ -160,7 +160,7 @@ class ZoneDef {
 
 class MapDef {
   final String id, name, bg;
-  final Element element;
+  final Elem element;
   final double baseHp, baseAtk, baseDef, baseSpd;
   final double stonesPerKill;
   final List<ZoneDef> zones;
@@ -176,7 +176,7 @@ class MapDef {
 // Tuned so a player at the intended realm clears a zone fight in ~3-5 s (03-Combat-Maps A11):
 // zone 1 ~MO 5, zone 2 ~QC 1, zone 3 ~QC 5, boss ~QC 8 with a Copper Skin body.
 const map1 = MapDef(
-  id: 'map01', name: 'Misty Bamboo Grove', bg: 'bg_map01', element: Element.wood,
+  id: 'map01', name: 'Misty Bamboo Grove', bg: 'bg_map01', element: Elem.wood,
   baseHp: 40, baseAtk: 4.5, baseDef: 4, baseSpd: 100, stonesPerKill: 0.5,
   zones: [
     ZoneDef('Bamboo Edge', '一', ['bamboo_snake', 'wild_boar'], 1.0, 1.0),
@@ -255,15 +255,15 @@ const bagSize = 100;
 // ------------------------------------------------------------------ combat arts
 class ArtDef {
   final String id, name, icon;
-  final Element element;
+  final Elem element;
   final double mult, qiCost, cooldown;
   final double rootChance;
   const ArtDef(this.id, this.name, this.icon, this.element, this.mult, this.qiCost, this.cooldown, {this.rootChance = 0});
 }
 
 const arts = <String, ArtDef>{
-  'vine_bind': ArtDef('vine_bind', 'Vine Bind', 'art_vine_bind', Element.wood, 1.0, 0.03, 6, rootChance: 0.25),
-  'flying_sword': ArtDef('flying_sword', 'Flying Sword', 'art_flying_sword', Element.metal, 1.5, 0.03, 4),
+  'vine_bind': ArtDef('vine_bind', 'Vine Bind', 'art_vine_bind', Elem.wood, 1.0, 0.03, 6, rootChance: 0.25),
+  'flying_sword': ArtDef('flying_sword', 'Flying Sword', 'art_flying_sword', Elem.metal, 1.5, 0.03, 4),
 };
 
 /// Combat-art slots open at: slot 1 from the start, slot 2 at FE 1, slot 3 at SF 1 (00-Registry).

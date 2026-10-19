@@ -1,0 +1,424 @@
+// Panels: bag & equipment, breakthrough, body confirm, injuries, grounds, combat settings,
+// combat-art slots, debug, and the welcome-back (offline) screen.
+
+import 'package:flutter/material.dart';
+import '../core/data.dart';
+import '../core/model.dart';
+import '../core/sim.dart';
+import 'controller.dart';
+import 'ui.dart';
+
+Future<void> _panel(BuildContext context, GameController g, String title, Widget Function(BuildContext) body, {double width = 360}) {
+  return showDialog(
+    context: context,
+    barrierColor: const Color(0xA0100608),
+    builder: (c) => Center(
+      child: Material(
+        color: Colors.transparent,
+        child: ListenableBuilder(
+          listenable: g,
+          builder: (c, _) => Container(
+            width: width,
+            constraints: const BoxConstraints(maxHeight: 700),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [kRoseMid, kRose]),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: kRose, width: 2.5),
+              boxShadow: const [BoxShadow(color: kGoldDeep, spreadRadius: 2), BoxShadow(color: Colors.black54, blurRadius: 30, offset: Offset(0, 10))],
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(child: St(title, size: 18, color: kGoldLight)),
+                GestureDetector(
+                  onTap: () => Navigator.of(c).pop(),
+                  child: Container(width: 34, height: 34, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: kRose, width: 2),
+                      gradient: const RadialGradient(colors: [Color(0xFFF04A30), Color(0xFF9E1208)])),
+                      child: const Icon(Icons.close, color: kCream, size: 18)),
+                ),
+              ]),
+              const SizedBox(height: 10),
+              Flexible(child: SingleChildScrollView(child: body(c))),
+            ]),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _button(String label, VoidCallback? onTap, {Color color = kLacquer, double width = double.infinity}) => GestureDetector(
+      onTap: onTap,
+      child: Opacity(
+        opacity: onTap == null ? 0.45 : 1,
+        child: Container(
+          width: width,
+          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: kRose, width: 2),
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(color, Colors.white, 0.25)!, color]),
+            boxShadow: const [BoxShadow(color: kGoldDeep, spreadRadius: 1), BoxShadow(color: Color(0x80140804), offset: Offset(0, 3))],
+          ),
+          child: St(label, size: 14, align: TextAlign.center),
+        ),
+      ),
+    );
+
+Widget _line(String a, String b, {Color c = kCream}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(children: [Expanded(child: Text(a, style: nunito(13, color: kMuted))), Text(b, style: baloo(14, color: c))]),
+    );
+
+// ------------------------------------------------------------------ bag & equipment
+String statText(Item it) {
+  final s = it.stats;
+  switch (it.def.kind) {
+    case ItemKind.sword:
+      return 'Damage ×${s['dmg']!.toStringAsFixed(2)}${s.containsKey('critDmg') ? ' · Crit Dmg +20%' : ''}';
+    case ItemKind.robe:
+      return 'HP +${s['hp']!.toStringAsFixed(0)} · DEF +${s['def']!.toStringAsFixed(1)}';
+    case ItemKind.bracers:
+      return 'ATK +${s['atk']!.toStringAsFixed(1)} · Crit +${(s['crit']! * 100).toStringAsFixed(1)}%';
+    case ItemKind.boots:
+      return 'SPD +${s['spd']!.toStringAsFixed(0)} · Dodge +${(s['dodge']! * 100).toStringAsFixed(1)}%';
+    default:
+      return '';
+  }
+}
+
+Widget itemSlot(Item? it, {double size = 54, VoidCallback? onTap, bool equipped = false}) => GestureDetector(
+      onTap: onTap,
+      child: SizedBox(width: size, height: size, child: Stack(clipBehavior: Clip.none, children: [
+        img(it == null ? 'slot_empty' : 'rarity_${rarityNames[it.rarity.index].toLowerCase()}', w: size, h: size),
+        if (it != null) Positioned(left: size * 0.17, top: size * 0.17, child: img(it.def.icon, w: size * 0.66, h: size * 0.66)),
+        if (it != null && it.count > 1)
+          Positioned(right: -4, bottom: -4, child: Container(padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+              decoration: BoxDecoration(color: kRose, borderRadius: BorderRadius.circular(8), border: Border.all(color: kGold, width: 1.5)),
+              child: Text('${it.count}', style: baloo(11, color: kCream, height: 1.35)))),
+        if (equipped) Positioned(left: -3, top: -3, child: Container(width: 14, height: 14,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: kJade, border: Border.all(color: Colors.white, width: 2)))),
+      ])),
+    );
+
+Future<void> showBag(BuildContext context, GameController g) => _panel(context, g, 'Gear & Bag', (c) {
+      final sim = g.sim, s = g.state;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          for (final k in gearSlots)
+            Column(children: [
+              itemSlot(sim.equippedItem(k), size: 62, onTap: () {
+                final it = sim.equippedItem(k);
+                if (it != null) showItem(context, g, it);
+              }),
+              const SizedBox(height: 4),
+              St(gearKindNames[k]!, size: 11, color: kMuted),
+            ]),
+        ]),
+        const SizedBox(height: 10),
+        Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: const Color(0x40000000), borderRadius: BorderRadius.circular(10)),
+            child: Column(children: [
+              _line('ATK', fmt(sim.atk)), _line('DEF', fmt(sim.def)), _line('Max HP', fmt(sim.hpMaxEff)),
+              _line('SPD · Crit · Dodge', '${sim.spd.toStringAsFixed(0)} · ${(sim.crit * 100).toStringAsFixed(1)}% · ${(sim.dodge * 100).toStringAsFixed(1)}%'),
+              _line('Sword', '×${sim.swordMult.toStringAsFixed(2)}'),
+            ])),
+        const SizedBox(height: 10),
+        Row(children: [St('Bag ${sim.bagUsed}/$bagSize', size: 13, color: kGoldLight), const Spacer(), St('${fmt(s.stones)} stones', size: 12, color: kMuted)]),
+        const SizedBox(height: 8),
+        Wrap(spacing: 10, runSpacing: 10, children: [
+          for (final it in s.bag)
+            itemSlot(it, equipped: s.equipped.values.contains(it.uid), onTap: () => showItem(context, g, it)),
+        ]),
+      ]);
+    });
+
+Future<void> showItem(BuildContext context, GameController g, Item it) => _panel(context, g, it.def.name, (c) {
+      final sim = g.sim, s = g.state;
+      final equipped = s.equipped.values.contains(it.uid);
+      final cur = it.isGear ? sim.equippedItem(it.def.kind) : null;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [itemSlot(it, size: 72), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          St('${rarityNames[it.rarity.index]} ${it.isGear ? gearKindNames[it.def.kind] : it.def.kind == ItemKind.pill ? 'pill' : 'material'}', size: 13, color: kGoldLight),
+          const SizedBox(height: 4),
+          Text(it.isGear ? statText(it) : '×${it.count}', style: nunito(13)),
+          if (cur != null && !equipped) Text('Equipped: ${statText(cur)}', style: nunito(11.5, color: kDim)),
+        ]))]),
+        const SizedBox(height: 14),
+        if (it.isGear)
+          Row(children: [
+            Expanded(child: _button(equipped ? 'Unequip' : 'Equip', () {
+              g.act((sm) => equipped ? sm.unequip(it.def.kind) : sm.equip(it.uid), sfx: 'ui_equip');
+              Navigator.of(c).pop();
+            }, color: const Color(0xFF1F8F6E))),
+            const SizedBox(width: 10),
+            Expanded(child: _button('Salvage +${fmt(salvageStones[it.rarity.index])}', () {
+              g.act((sm) => sm.salvage(it.uid), sfx: 'loot_common');
+              Navigator.of(c).pop();
+            }, color: kRoseMid)),
+          ]),
+        if (it.defId == 'mending_pill')
+          _button('Use · clear all injuries', s.injuries.isEmpty ? null : () {
+            g.act((sm) => sm.usePill('mending_pill'), sfx: 'ui_claim');
+            Navigator.of(c).pop();
+          }),
+      ]);
+    });
+
+// ------------------------------------------------------------------ breakthroughs
+Future<void> showBreakthrough(BuildContext context, GameController g) => _panel(context, g, 'Breakthrough', (c) {
+      final sim = g.sim, s = g.state;
+      final st = sim.qiStatus;
+      final gate = s.level >= 9;
+      final next = gate ? realms[s.realm + 1] : null;
+      final chance = sim.gateChance;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Center(child: Text(gate ? next!.hanzi : '突破', style: brush(48))),
+        Center(child: St(gate ? '${realms[s.realm].name} → ${next!.name}' : '${realmShort(s)} → ${realms[s.realm].id} ${s.level + 1}', size: 15)),
+        const SizedBox(height: 10),
+        _line('Qi needed', '${fmt(sim.qiCost)} (${gate ? '100%' : '80%'} of the cap)'),
+        _line('Your Qi', fmt(s.qi), c: s.qi >= sim.qiCost - 1e-6 ? kQi1 : kHp1),
+        if (next?.gatePill != null) _line(items[next!.gatePill]!.name, '${sim.count(next.gatePill!)} / 1', c: sim.count(next.gatePill!) > 0 ? kQi1 : kHp1),
+        if (chance != null) ...[
+          _line('Base chance', '${(next!.gateChance! * 100).round()}%'),
+          if (s.insight > 0) _line('Insight ×${s.insight}', '+${s.insight * 5}%'),
+          _line('Success chance', '${(chance * 100).round()}%', c: kGoldLight),
+          Text('A failed roll spends half the Qi, keeps the pill, gives +1 Insight and no injury.', style: nunito(11.5, color: kDim)),
+        ] else if (gate)
+          Text('A tutorial gate: a full Qi pool is all it takes.', style: nunito(11.5, color: kDim)),
+        if (st == BtStatus.short) Padding(padding: const EdgeInsets.only(top: 8),
+            child: Text('Not enough Qi — this attempt will fail: Qi drains to 0 and you take Qi Deviation (−20% Qi rate for 5 min).', style: nunito(12.5, color: kHp1))),
+        const SizedBox(height: 12),
+        _button(st == BtStatus.short ? 'Try anyway' : 'Break Through', st == BtStatus.ready || st == BtStatus.short ? () {
+          String r = '';
+          g.act((sm) => r = sm.attemptQi());
+          if (r != 'failRoll') Navigator.of(c).pop();
+        } : null),
+      ]);
+    });
+
+Future<void> showBodyConfirm(BuildContext context, GameController g) => _panel(context, g, 'Temper the body', (c) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('Not enough HP — this attempt will fail: HP drops to 1 and you take an Internal Injury (−20% Tempering for 5 min).', style: nunito(13, color: kHp1)),
+        const SizedBox(height: 12),
+        _button('Try anyway', () {
+          g.act((sm) => sm.attemptBody());
+          Navigator.of(c).pop();
+        }),
+      ]);
+    });
+
+Future<void> showInjuries(BuildContext context, GameController g) => _panel(context, g, 'Injuries', (c) {
+      final s = g.state, sim = g.sim;
+      final qd = sim.stacks(InjuryType.qiDeviation), ii = sim.stacks(InjuryType.internalInjury);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (qd > 0) _line('Qi Deviation ×$qd', 'Qi rate ×${(0.8 * 1.0).toStringAsFixed(1)}^$qd · ATK −${qd * 5}%', c: kQi1),
+        if (ii > 0) _line('Internal Injury ×$ii', 'Tempering ×0.8^$ii · DEF −${ii * 5}%', c: kHp1),
+        for (final i in s.injuries) _line(i.type == InjuryType.qiDeviation ? '· Qi Deviation' : '· Internal Injury', fmtTime(i.remaining)),
+        const SizedBox(height: 10),
+        _button('Use Meridian Mending Pill (${sim.count('mending_pill')})', sim.count('mending_pill') > 0 ? () {
+          g.act((sm) => sm.usePill('mending_pill'), sfx: 'ui_claim');
+          Navigator.of(c).pop();
+        } : null),
+      ]);
+    });
+
+// ------------------------------------------------------------------ grounds & settings
+Future<void> showGrounds(BuildContext context, GameController g) => _panel(context, g, 'Cultivation Grounds', (c) {
+      final s = g.state;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final gr in grounds)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Builder(builder: (_) {
+              final unlocked = s.unlockedGrounds.contains(gr.id) && s.realm >= gr.minRealm;
+              final active = gr.kind == 'meditate' ? s.meditateGround == gr.id : s.trainGround == gr.id;
+              return GestureDetector(
+                onTap: unlocked ? () => g.act((sm) => gr.kind == 'meditate' ? sm.s.meditateGround = gr.id : sm.s.trainGround = gr.id, sfx: 'ui_tap') : null,
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: active ? const Color(0x553FC79A) : const Color(0x33000000),
+                      border: Border.all(color: active ? kJade : kRoseMid, width: 1.5)),
+                  child: Row(children: [
+                    ClipRRect(borderRadius: BorderRadius.circular(6), child: Opacity(opacity: unlocked ? 1 : 0.4, child: img(gr.image!, w: 48, h: 72, fit: BoxFit.cover))),
+                    const SizedBox(width: 10),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      St(gr.name, size: 14, color: unlocked ? Colors.white : kDim),
+                      Text('${gr.kind == 'meditate' ? 'Meditation Site' : 'Training Ground'} · ×${gr.mult.toStringAsFixed(2)}', style: nunito(12, color: kMuted)),
+                      if (!unlocked) Text(gr.id == 'bamboo_hermitage' ? 'Defeat the Bamboo Viper King' : 'Reach ${realms[gr.minRealm].name}', style: nunito(11.5, color: kHp1)),
+                    ])),
+                    if (active) const Icon(Icons.check_circle, color: kJade),
+                  ]),
+                ),
+              );
+            }),
+          ),
+      ]);
+    });
+
+Future<void> showCombatSettings(BuildContext context, GameController g) => _panel(context, g, 'Combat settings', (c) {
+      final s = g.state;
+      Widget slider(String label, String help, double v, double min, double max, void Function(double) set) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [Expanded(child: St(label, size: 13)), St('${(v * 100).round()}%', size: 13, color: kHp1)]),
+            SliderTheme(
+              data: SliderTheme.of(c).copyWith(activeTrackColor: kHp2, inactiveTrackColor: kRoseDark, thumbColor: kGoldLight, overlayColor: kGold.withValues(alpha: 0.2)),
+              child: Slider(value: v, min: min, max: max, divisions: ((max - min) * 20).round(), onChanged: (x) => g.act((sm) => set(x))),
+            ),
+            Text(help, style: nunito(11.5, color: kMuted)),
+            const SizedBox(height: 8),
+          ]);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        slider('Retreat point', 'The HP % where your cultivator stops fighting to avoid dying.', s.retreatPct, 0.1, 0.9, (x) => s.retreatPct = x),
+        slider('Resume point', 'With Auto on, your cultivator Trains back up to this HP before fighting again.', s.resumePct, 0.5, 1.0, (x) => s.resumePct = x),
+        slider('Qi floor', 'Combat arts stop below this Qi. Set to 100% to never spend Qi in battle.', s.qiFloor, 0, 1.0, (x) => s.qiFloor = x),
+        Row(children: [
+          Expanded(child: St('Auto routine (Battle → Train → Battle)', size: 13)),
+          Switch(value: s.autoRoutine, activeThumbColor: kJade, onChanged: (v) => g.act((sm) => sm.s.autoRoutine = v)),
+        ]),
+      ]);
+    });
+
+Future<void> showArts(BuildContext context, GameController g, int slot) => _panel(context, g, 'Combat art · slot ${slot + 1}', (c) {
+      final s = g.state, sim = g.sim;
+      if (slot >= sim.openArtSlots) {
+        return Text('This slot opens at ${slot == 1 ? 'Foundation Establishment' : 'Soul Formation'}.', style: nunito(13));
+      }
+      if (s.knownArts.isEmpty) return Text('No combat arts yet. Defeat the Bamboo Viper King to learn Vine Bind.', style: nunito(13));
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final id in s.knownArts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: GestureDetector(
+              onTap: () {
+                g.act((sm) => sm.slotArt(slot, id), sfx: 'ui_equip');
+                Navigator.of(c).pop();
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: s.artSlots[slot] == id ? const Color(0x553FC79A) : const Color(0x33000000)),
+                child: Row(children: [img(arts[id]!.icon, w: 46, h: 46), const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  St(arts[id]!.name, size: 14),
+                  Text('${(arts[id]!.mult * 100).round()}% ATK · ${(arts[id]!.qiCost * 100).round()}% Max Qi · ${arts[id]!.cooldown.round()} s${arts[id]!.rootChance > 0 ? ' · 25% Root' : ''}', style: nunito(12, color: kMuted)),
+                ]))]),
+              ),
+            ),
+          ),
+        _button('Clear slot', () {
+          g.act((sm) => sm.slotArt(slot, null));
+          Navigator.of(c).pop();
+        }, color: kRoseMid),
+      ]);
+    });
+
+// ------------------------------------------------------------------ debug
+Future<void> showDebug(BuildContext context, GameController g) => _panel(context, g, 'Menu · debug', (c) {
+      final s = g.state;
+      Widget row(List<Widget> ws) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Row(children: [for (final w in ws) Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: w))]));
+      void jump(int realm, int level) => g.act((sm) {
+            sm.s.realm = realm;
+            sm.s.level = level;
+            sm.s.qiMax = qiCap(realm, level);
+            sm.s.qi = sm.s.qiMax;
+            if (realm >= 1 && sm.s.bodyStage < 0) {
+              sm.s.bodyStage = 0;
+              sm.s.bodyLayer = 1;
+              sm.s.hpMax = hpStartMax(0);
+              sm.s.hp = sm.s.hpMax;
+            }
+          });
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        St('Time ×${g.timeScale.toStringAsFixed(0)}', size: 13, color: kGoldLight),
+        const SizedBox(height: 6),
+        row([for (final t in [1.0, 10.0, 100.0]) _button('×${t.toStringAsFixed(0)}', () => g.act((_) => g.timeScale = t), color: g.timeScale == t ? const Color(0xFF1F8F6E) : kRoseMid)]),
+        row([
+          _button('Fill Qi', () => g.act((sm) => sm.s.qi = sm.s.qiMax), color: const Color(0xFF1A8E98)),
+          _button('Fill HP', () => g.act((sm) => sm.s.hp = sm.hpMaxEff)),
+          _button('Max Qi → cap', () => g.act((sm) {
+                sm.s.qiMax = qiCap(sm.s.realm, sm.s.level);
+                sm.s.qi = sm.s.qiMax;
+              }), color: const Color(0xFF1A8E98)),
+        ]),
+        row([
+          _button('+1K stones', () => g.act((sm) => sm.s.stones += 1000), color: kRoseMid),
+          _button('+Foundation', () => g.act((sm) => sm.addItem('foundation_pill')), color: kRoseMid),
+          _button('+Mending', () => g.act((sm) => sm.addItem('mending_pill')), color: kRoseMid),
+        ]),
+        row([
+          _button('Gear drop', () => g.act((sm) => sm.addGear(sm.s.rng.pick(['iron_jian', 'bamboo_saber', 'hemp_robe', 'leather_bracers', 'cloth_boots']), Rarity.values[sm.s.rng.weighted(bossRarityWeights)])), color: kRoseMid),
+          _button('Learn arts', () => g.act((sm) {
+                for (final a in arts.keys) {
+                  if (!sm.s.knownArts.contains(a)) sm.s.knownArts.add(a);
+                }
+                if (sm.s.artSlots[0] == null) sm.s.artSlots[0] = 'vine_bind';
+              }), color: kRoseMid),
+          _button('Clear zones', () => g.act((sm) => sm.s.zoneWins = [winsToClear, winsToClear, winsToClear]), color: kRoseMid),
+        ]),
+        St('Jump to realm', size: 13, color: kGoldLight),
+        const SizedBox(height: 6),
+        row([_button('MO 5', () => jump(0, 5), color: kRoseMid), _button('QC 5', () => jump(1, 5), color: kRoseMid), _button('QS 9', () => jump(2, 9), color: kRoseMid), _button('FE 1', () => jump(3, 1), color: kRoseMid)]),
+        row([
+          _button('Away 1 h', () {
+            Navigator.of(c).pop();
+            g.debugOffline(3600);
+          }, color: const Color(0xFF6E5DC0)),
+          _button('Away 8 h', () {
+            Navigator.of(c).pop();
+            g.debugOffline(8 * 3600);
+          }, color: const Color(0xFF6E5DC0)),
+        ]),
+        row([
+          _button(g.audio.muted ? 'Sound on' : 'Mute', () => g.act((_) => g.audio.toggleMute()), color: kRoseMid),
+          _button('Save now', () => g.save(), color: kRoseMid),
+          _button('Reset save', () {
+            Navigator.of(c).pop();
+            g.resetSave();
+          }),
+        ]),
+        Text('Played ${fmtTime(s.playSeconds)} · ${s.kills} kills · seed ${s.rng.s}', style: nunito(11, color: kDim)),
+      ]);
+    });
+
+// ------------------------------------------------------------------ welcome back
+class OfflineDialog extends StatelessWidget {
+  final GameController g;
+  final OfflineSummary sum;
+  const OfflineDialog(this.g, this.sum, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final acts = sum.activityTime.entries.where((e) => e.value > 30).map((e) =>
+        '${e.key == Activity.battle ? 'Battle' : e.key == Activity.meditate ? 'Meditate' : 'Train'} ${fmtTime(e.value)}').join(' · ');
+    return Container(
+      color: const Color(0xC0100608),
+      alignment: Alignment.center,
+      child: Container(
+        width: 350,
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [kRoseMid, kRose]),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: kRose, width: 2.5),
+          boxShadow: const [BoxShadow(color: kGoldDeep, spreadRadius: 2.5)],
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Center(child: Text('归来', style: brush(44))),
+          Center(child: St('Welcome back', size: 20, color: kGoldLight)),
+          const SizedBox(height: 4),
+          Center(child: Text('While you were away for ${fmtTime(sum.seconds)}${sum.capped ? ' (8 h cap)' : ''}…', style: nunito(13, color: kMuted))),
+          if (acts.isNotEmpty) Center(child: Text(acts, style: nunito(12, color: kDim))),
+          const SizedBox(height: 10),
+          if (sum.qiMaxGained > 0) _line('Max Qi grown', '+${fmt(sum.qiMaxGained)}', c: kQi1),
+          if (sum.hpMaxGained > 0) _line('Max HP grown', '+${fmt(sum.hpMaxGained)}', c: kHp1),
+          if (sum.kills > 0) _line('Monsters defeated', '${sum.kills}'),
+          if (sum.stonesGained > 0) _line('Spirit Stones', '+${fmt(sum.stonesGained)}', c: kGoldLight),
+          for (final e in sum.itemsGained.entries) _line(items[e.key]!.name, '+${e.value}'),
+          if (sum.retreats > 0) _line('Retreats to train', '${sum.retreats}', c: kDim),
+          if (sum.injuriesHealed > 0) _line('Injuries healed', '${sum.injuriesHealed}', c: kJade),
+          if (g.sim.qiStatus == BtStatus.ready) Padding(padding: const EdgeInsets.only(top: 6), child: Center(child: St('Ready to break through!', size: 14, color: kGoldLight))),
+          const SizedBox(height: 14),
+          _button('Collect', g.collectOffline, color: const Color(0xFF1F8F6E)),
+          const SizedBox(height: 6),
+          Center(child: Text('Collect ×2 with an ad arrives in M1', style: nunito(11, color: kDim))),
+        ]),
+      ),
+    );
+  }
+}

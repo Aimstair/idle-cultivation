@@ -3,7 +3,7 @@
 Mobile idle cultivation (xianxia / murim) RPG. Solo developer using AI for code and art. Stack decided: **Flutter + Flame + Supabase** (RevenueCat, google_mobile_ads, Firebase). Start with `README.md`, which indexes every planning doc.
 
 ## Standing rules
-- **No game code yet.** The user said: "don't write any code until I say so, we need to plan everything first." Planning docs, spreadsheets, design boards and SVG art are fine. **Ask before writing any code**, including tooling scripts (the existing `tools/` scripts were approved).
+- **Coding has started (2026-10-19): the user said "you can start with the prototype".** M0 lives in `game/` (see `game/README.md`). Keep asking before *new* tooling outside the game and audio pipelines, and before starting a new milestone (M1).
 - The user wants top-tier game, UI/UX, visual and VFX design work. Check art in context (rendered at real size, on its real background, with the hero) before calling it done.
 - Keep docs consistent: names, tiers and unlocks come from `content/00-Registry.md`.
 
@@ -54,4 +54,4 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 - **Combat-art VFX done (19 arts):** 38 illustrated SVG sprites in `art/vfx/arts/` + one timeline recipe per art in `art/vfx/recipes/<art>.json`, drawn by 4 Fable agents from `art/vfx/VFX-BRIEF.md` and reviewed at real size on map01 (light) and map03 (dark); canvas board **★ Combat art VFX (19, Fable)**. Recipe gaps to formalise when coding: multiple hit times, motion offsets/arcs, status hooks (Root, Freeze, shield break), hero tint (Demon Flame HP cost).
 - **New UI asset:** `node_boss_locked.svg`, the locked variant of `node_boss`, assembled from existing kit pieces (stone and iron palette from `node_stage_locked`, padlock from `lock_badge`). It hasn't been added to the UI kit board yet.
 - **This PC:** Python 3.13 via `py`, with Pillow and openpyxl (`pycel`, needed by `tools/balancing/verify.py`, isn't installed). Flutter 3.47.6 is installed at `C:\src\flutter`. `tools/prompt-pack/build_doc.py` still writes to a Mac path, and `build_pack.py` still holds the old prompt wording, so don't re-run them without fixing both.
-- **Next milestone:** M0 prototype (see `07-Roadmap.md`), only when the user says to start coding. Accounts the user must create: Apple Developer, Google Play, Supabase, Firebase, AdMob, RevenueCat.
+- **M0 prototype built (2026-10-19):** `game/` (Flutter + Flame). Pure-Dart core in `game/lib/core/` with 9 passing tests (pacing: QC at 5.0 min, FE at 39.5 min of meditation); Hub, Train, Battle (as on the board), Bag, breakthrough, offline return, debug menu, audio. Runs on web now; Windows desktop needs Developer Mode on. Verify visually with the web build + puppeteer screenshots (`?demo=hub|train|battle|boss|offline`). Next: the user plays M0 and gives feedback; then M1. Accounts the user must create: Apple Developer, Google Play, Supabase, Firebase, AdMob, RevenueCat.

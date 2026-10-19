@@ -1,16 +1,78 @@
+// Idle Cultivation · M0 prototype. Shows the phone-sized game (390 x 844) scaled to the window.
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'app/battle_screen.dart';
+import 'app/controller.dart';
+import 'app/hub_screen.dart';
+import 'app/sheets.dart';
+import 'core/model.dart';
 
 void main() {
-  runApp(const MainApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  runApp(const IdleCultivationApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class IdleCultivationApp extends StatelessWidget {
+  const IdleCultivationApp({super.key});
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'Idle Cultivation',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF120806)),
+        home: const GameRoot(),
+      );
+}
+
+class GameRoot extends StatefulWidget {
+  const GameRoot({super.key});
+  @override
+  State<GameRoot> createState() => _GameRootState();
+}
+
+class _GameRootState extends State<GameRoot> with TickerProviderStateMixin {
+  final g = GameController();
+
+  @override
+  void initState() {
+    super.initState();
+    g.init(this);
+  }
+
+  @override
+  void dispose() {
+    g.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return Scaffold(
+      body: Center(
+        child: FittedBox(
+          child: SizedBox(
+            width: 390,
+            height: 844,
+            child: ClipRect(
+              child: Listener(
+                onPointerDown: (_) => g.audio.unlock(),
+                child: ListenableBuilder(
+                  listenable: g,
+                  builder: (context, _) {
+                    if (!g.ready) return const ColoredBox(color: Color(0xFF1A0804));
+                    final battle = g.state.activity == Activity.battle || (g.state.activity == Activity.train && g.state.routineReturnToBattle);
+                    return Stack(children: [
+                      Positioned.fill(child: battle ? BattleScreen(g) : HubScreen(g)),
+                      if (g.pendingOffline != null) Positioned.fill(child: OfflineDialog(g, g.pendingOffline!)),
+                    ]);
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
