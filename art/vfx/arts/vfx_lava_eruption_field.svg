@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 520 300">
+  <defs>
+    <radialGradient id="vfx_lava_eruption_field-heat" gradientUnits="userSpaceOnUse" cx="250" cy="200" r="250" gradientTransform="matrix(1 0 0 .6 0 80)">
+      <stop offset="0" stop-color="#FFB040" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#F2643B" stop-opacity=".22"/>
+      <stop offset=".8" stop-color="#B41A10" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity="0"/>
+    </radialGradient>
+    <!-- column across its width: dark red edges, orange, yellow core -->
+    <linearGradient id="vfx_lava_eruption_field-col" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8E1810"/>
+      <stop offset=".2" stop-color="#E8401C"/>
+      <stop offset=".42" stop-color="#FFA020"/>
+      <stop offset=".52" stop-color="#FFF2A0"/>
+      <stop offset=".62" stop-color="#FFA020"/>
+      <stop offset=".82" stop-color="#E8401C"/>
+      <stop offset="1" stop-color="#8E1810"/>
+    </linearGradient>
+    <!-- molten blob (glossy drop) -->
+    <radialGradient id="vfx_lava_eruption_field-blob" cx=".38" cy=".32" r=".7">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#FFF2A0"/>
+      <stop offset=".55" stop-color="#FFA020"/>
+      <stop offset=".85" stop-color="#E8401C"/>
+      <stop offset="1" stop-color="#8E1810"/>
+    </radialGradient>
+    <!-- base pool: white centre, orange, red rim -->
+    <radialGradient id="vfx_lava_eruption_field-pool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF2A0"/>
+      <stop offset=".65" stop-color="#FFA020"/>
+      <stop offset=".9" stop-color="#E8401C"/>
+      <stop offset="1" stop-color="#8E1810" stop-opacity=".6"/>
+    </radialGradient>
+    <!-- splash arc: hot at the root, cooling at the falling tip -->
+    <linearGradient id="vfx_lava_eruption_field-arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".45" stop-color="#FFA020"/>
+      <stop offset=".85" stop-color="#E8401C"/>
+      <stop offset="1" stop-color="#8E1810"/>
+    </linearGradient>
+    <linearGradient id="vfx_lava_eruption_field-crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A4452"/>
+      <stop offset=".5" stop-color="#3E2030"/>
+      <stop offset="1" stop-color="#1E0C16"/>
+    </linearGradient>
+    <linearGradient id="vfx_lava_eruption_field-plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6072"/>
+      <stop offset=".5" stop-color="#4A2838"/>
+      <stop offset="1" stop-color="#2A1220"/>
+    </linearGradient>
+    <!-- cooling crust streak on a column -->
+    <linearGradient id="vfx_lava_eruption_field-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E0C16" stop-opacity=".2"/>
+      <stop offset=".4" stop-color="#3E2030"/>
+      <stop offset="1" stop-color="#1E0C16" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="vfx_lava_eruption_field-dropTrail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB030" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFF2A0" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="vfx_lava_eruption_field-smoke" cx=".45" cy=".45" r=".55">
+      <stop offset="0" stop-color="#3A2230" stop-opacity=".8"/>
+      <stop offset=".6" stop-color="#2A1220" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#1E0C16" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="vfx_lava_eruption_field-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="vfx_lava_eruption_field-blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+
+    <!-- a falling molten drop with a trail above it -->
+    <g id="vfx_lava_eruption_field-drop">
+      <path d="M-2 -34H2V-4H-2Z" fill="url(#vfx_lava_eruption_field-dropTrail)"/>
+      <path d="M0 -10C0 -10 7 -2 7 2A7 7 0 0 1 -7 2C-7 -2 0 -10 0 -10Z" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <ellipse cx="-2.6" cy="-1" rx="1.4" ry="2.4" fill="#FFFFFF" opacity=".8" transform="rotate(20 -2.6 -1)"/>
+    </g>
+    <!-- splash arc: root at origin, curving out to +x and falling; droplets at the end -->
+    <g id="vfx_lava_eruption_field-splash">
+      <path d="M0 0C14 -22 40 -30 62 -16C74 -8 80 6 82 20C76 6 68 -4 56 -8C38 -14 20 -8 4 6Z" fill="#8E1810"/>
+      <path d="M1 0C14 -19 38 -26 58 -14C69 -7 75 4 78 16C72 4 65 -3 54 -6C38 -11 21 -6 5 5Z" fill="url(#vfx_lava_eruption_field-arc)"/>
+      <path d="M6 -4C18 -16 36 -20 50 -12" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+      <circle cx="80" cy="24" r="6" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="70" cy="34" r="4" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="88" cy="40" r="3" fill="url(#vfx_lava_eruption_field-blob)"/>
+    </g>
+    <!-- one eruption: base at origin, column rising to about y=-200 -->
+    <g id="vfx_lava_eruption_field-geyser">
+      <!-- smoke behind the crown -->
+      <circle cx="-30" cy="-214" r="30" fill="url(#vfx_lava_eruption_field-smoke)"/>
+      <circle cx="34" cy="-222" r="34" fill="url(#vfx_lava_eruption_field-smoke)"/>
+      <circle cx="6" cy="-240" r="26" fill="url(#vfx_lava_eruption_field-smoke)"/>
+      <!-- column: dark edge, ragged molten body -->
+      <path d="M-36 0C-44 -26 -26 -44 -34 -72C-40 -96 -22 -108 -30 -134C-36 -156 -20 -168 -22 -188C-14 -196 -6 -200 0 -202C6 -198 12 -194 18 -186C30 -170 26 -150 34 -130C42 -108 24 -92 34 -70C42 -48 24 -28 38 0Z" fill="#7A0A08" transform="scale(1.1 1.02)"/>
+      <path d="M-36 0C-44 -26 -26 -44 -34 -72C-40 -96 -22 -108 -30 -134C-36 -156 -20 -168 -22 -188C-14 -196 -6 -200 0 -202C6 -198 12 -194 18 -186C30 -170 26 -150 34 -130C42 -108 24 -92 34 -70C42 -48 24 -28 38 0Z" fill="url(#vfx_lava_eruption_field-col)"/>
+      <!-- dark cooling crust streaks -->
+      <path d="M-26 -20C-30 -50 -18 -70 -24 -100C-26 -112 -20 -118 -18 -126C-14 -118 -16 -108 -14 -96C-10 -70 -20 -48 -16 -20Z" fill="url(#vfx_lava_eruption_field-streak)"/>
+      <path d="M22 -40C28 -70 16 -96 26 -124C28 -134 24 -142 22 -150C18 -142 20 -132 18 -122C10 -96 22 -70 14 -40Z" fill="url(#vfx_lava_eruption_field-streak)"/>
+      <path d="M-4 -120C-8 -140 2 -156 -2 -176C0 -170 6 -160 4 -146C2 -136 0 -128 2 -118Z" fill="url(#vfx_lava_eruption_field-streak)"/>
+      <path d="M8 -10C4 -30 14 -46 8 -64C12 -56 18 -44 16 -30C14 -22 14 -16 16 -8Z" fill="url(#vfx_lava_eruption_field-streak)"/>
+      <!-- glowing cracks through the crust -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#FFF6C0" stroke-width="2" opacity=".85">
+          <path d="M-22 -40L-18 -58L-24 -74L-18 -92"/>
+          <path d="M22 -60L18 -80L24 -100L18 -118"/>
+          <path d="M-2 -130L2 -146L-2 -162"/>
+          <path d="M10 -20L14 -36L10 -52"/>
+        </g>
+        <g stroke="#FFFFFF" stroke-width="1" opacity=".9">
+          <path d="M-22 -40L-18 -58L-24 -74"/>
+          <path d="M22 -60L18 -80L24 -100"/>
+        </g>
+      </g>
+      <!-- white-hot core, ragged -->
+      <path d="M-6 0C-8 -30 -2 -60 -6 -90C-8 -116 0 -140 -4 -166C-2 -176 0 -184 0 -190C2 -182 4 -172 6 -162C10 -140 2 -116 8 -90C10 -60 4 -30 8 0Z" fill="#FFF6C0" opacity=".9"/>
+      <path d="M-2 -20C-3 -60 1 -100 -1 -140C0 -160 1 -172 0 -186C2 -170 3 -150 2 -130C4 -100 1 -60 3 -20Z" fill="#FFFFFF"/>
+      <!-- crown: bursting splash arcs left and right, molten blobs flung up -->
+      <use href="#vfx_lava_eruption_field-splash" transform="translate(6 -192) rotate(-8)"/>
+      <use href="#vfx_lava_eruption_field-splash" transform="translate(-4 -190) rotate(18) scale(-.8 .85)"/>
+      <use href="#vfx_lava_eruption_field-splash" transform="translate(4 -172) rotate(34) scale(.6 .8)"/>
+      <use href="#vfx_lava_eruption_field-splash" transform="translate(-6 -184) rotate(-4) scale(-1.05 .7)"/>
+      <circle cx="0" cy="-206" r="13" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="-16" cy="-226" r="7" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="14" cy="-232" r="6" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="2" cy="-250" r="4.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="-30" cy="-244" r="3.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="30" cy="-250" r="3.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <!-- ember sparks around the crown -->
+      <g fill="#FFF2A0">
+        <circle cx="-44" cy="-206" r="2.2"/><circle cx="48" cy="-200" r="2.2"/><circle cx="-10" cy="-262" r="2"/><circle cx="24" cy="-268" r="1.8"/><circle cx="-56" cy="-236" r="1.8"/><circle cx="60" cy="-232" r="1.8"/><circle cx="40" cy="-150" r="1.6"/><circle cx="-42" cy="-160" r="1.6"/>
+      </g>
+      <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(-22 -252) scale(5)" fill="#FFF8E4"/>
+      <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(40 -214) scale(4)" fill="#FFF8E4"/>
+      <!-- glowing base pool with ripples and splash blobs -->
+      <ellipse cx="0" cy="-2" rx="78" ry="16" fill="url(#vfx_lava_eruption_field-pool)"/>
+      <ellipse cx="0" cy="-2" rx="60" ry="11" fill="none" stroke="#FFF6C0" stroke-width="2" opacity=".75"/>
+      <ellipse cx="0" cy="-2" rx="40" ry="7" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".8"/>
+      <circle cx="-54" cy="-10" r="9" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="56" cy="-8" r="8" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="-42" cy="-4" r="6" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="46" cy="-2" r="6" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="-68" cy="-2" r="4.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="70" cy="-3" r="4.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="-62" cy="-20" r="3.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+      <circle cx="64" cy="-18" r="3.5" fill="url(#vfx_lava_eruption_field-blob)"/>
+    </g>
+  </defs>
+
+  <!-- 1 heat haze -->
+  <ellipse cx="250" cy="200" rx="250" ry="150" fill="url(#vfx_lava_eruption_field-heat)"/>
+
+  <!-- 2 split ground: cracked mound, plates tilted outward, glow in the gaps -->
+  <path d="M40 300C60 268 120 256 190 252C260 248 340 250 400 256C450 262 490 278 496 300Z" fill="#120610" opacity=".7" filter="url(#vfx_lava_eruption_field-soft)"/>
+  <ellipse cx="262" cy="282" rx="200" ry="22" fill="#FFA020" opacity=".55" filter="url(#vfx_lava_eruption_field-soft)"/>
+  <path d="M44 300C64 272 120 260 190 256C260 252 340 254 400 260C450 266 488 282 494 300Z" fill="url(#vfx_lava_eruption_field-crust)"/>
+  <g fill="url(#vfx_lava_eruption_field-plate)">
+    <path d="M60 300L72 274L110 266L128 282L118 300Z"/>
+    <path d="M150 300L158 270L196 262L214 280L208 300Z"/>
+    <path d="M306 300L312 276L350 266L372 284L366 300Z"/>
+    <path d="M400 300L404 272L440 268L468 288L464 300Z"/>
+    <path d="M228 300L236 286L262 280L288 288L292 300Z"/>
+  </g>
+  <g fill="none" stroke="#A47C92" stroke-width="2" stroke-linecap="round" opacity=".7">
+    <path d="M74 274L110 267"/><path d="M160 270L196 263"/><path d="M314 276L350 267"/><path d="M406 272L440 269"/><path d="M238 286L262 281"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#E8401C" stroke-width="7" opacity=".95"><path d="M128 282L140 300M214 280L226 300M288 288L300 300M372 284L390 300M118 268L132 250M402 272L394 250"/></g>
+    <g stroke="#FFB030" stroke-width="4"><path d="M128 282L140 300M214 280L226 300M288 288L300 300M372 284L390 300M118 268L132 250M402 272L394 250"/></g>
+    <g stroke="#FFF6C0" stroke-width="1.8"><path d="M128 282L140 300M214 280L226 300M288 288L300 300M372 284L390 300"/></g>
+  </g>
+
+  <!-- 3 three eruptions of different heights and shapes; the tallest sits left of the enemy centre -->
+  <use href="#vfx_lava_eruption_field-geyser" transform="translate(108 298) scale(.78 .6)"/>
+  <use href="#vfx_lava_eruption_field-geyser" transform="translate(406 298) scale(-.95 .46)"/>
+  <use href="#vfx_lava_eruption_field-geyser" transform="translate(224 298) scale(1.0 1.08)"/>
+  <!-- the fat right one bursts sideways: an extra arc thrown outward -->
+  <use href="#vfx_lava_eruption_field-splash" transform="translate(372 196) rotate(18) scale(1.1 .9)"/>
+  <use href="#vfx_lava_eruption_field-splash" transform="translate(150 182) rotate(-6) scale(-.8 .7)"/>
+
+  <!-- 4 molten droplets arcing out and falling, flung rock chunks -->
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(176 44) rotate(-24) scale(1.1)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(286 46) rotate(22) scale(1.1)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(66 150) rotate(-20)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(456 150) rotate(20)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(140 126) rotate(-12) scale(.9)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(340 134) rotate(14) scale(.9)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(32 232) rotate(-10) scale(.8)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(492 226) rotate(10) scale(.8)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(222 14) rotate(-6) scale(.9)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(252 24) rotate(8) scale(.8)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(98 86) rotate(-30) scale(.75)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(430 96) rotate(30) scale(.75)"/>
+  <use href="#vfx_lava_eruption_field-drop" transform="translate(316 90) rotate(26) scale(.7)"/>
+  <g>
+    <path d="M-10 -6L4 -10L12 -2L8 8L-6 8L-12 2Z" transform="translate(196 104) rotate(20)" fill="#2A1220"/>
+    <path d="M-10 -6L4 -10L12 -2L-2 0Z" transform="translate(196 104) rotate(20)" fill="#8A6072"/>
+    <path d="M-6 8L8 8" transform="translate(196 104) rotate(20)" stroke="#FFA020" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-10 -6L4 -10L12 -2L8 8L-6 8L-12 2Z" transform="translate(300 112) rotate(-25) scale(.9)" fill="#2A1220"/>
+    <path d="M-10 -6L4 -10L12 -2L-2 0Z" transform="translate(300 112) rotate(-25) scale(.9)" fill="#8A6072"/>
+    <path d="M-6 8L8 8" transform="translate(300 112) rotate(-25) scale(.9)" stroke="#FFA020" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-10 -6L4 -10L12 -2L8 8L-6 8L-12 2Z" transform="translate(60 200) rotate(40) scale(.8)" fill="#2A1220"/>
+    <path d="M-10 -6L4 -10L12 -2L-2 0Z" transform="translate(60 200) rotate(40) scale(.8)" fill="#8A6072"/>
+    <path d="M-10 -6L4 -10L12 -2L8 8L-6 8L-12 2Z" transform="translate(462 196) rotate(-40) scale(.8)" fill="#2A1220"/>
+    <path d="M-10 -6L4 -10L12 -2L-2 0Z" transform="translate(462 196) rotate(-40) scale(.8)" fill="#8A6072"/>
+  </g>
+  <!-- stray ember sparks over the whole field -->
+  <g fill="#FFF2A0">
+    <circle cx="48" cy="112" r="2"/><circle cx="130" cy="60" r="2"/><circle cx="362" cy="62" r="2"/><circle cx="478" cy="120" r="2"/><circle cx="270" cy="150" r="1.8"/><circle cx="196" cy="160" r="1.8"/><circle cx="412" cy="180" r="1.8"/><circle cx="90" cy="236" r="1.6"/>
+  </g>
+  <g fill="#FFF8E4">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(160 96) scale(6)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(344 112) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(56 154) scale(4)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(474 164) scale(4)"/>
+  </g>
+</svg>

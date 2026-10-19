@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_water_mirror_shield_impact-flash" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="78">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".3" stop-color="#E6F8FF" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#8FDCFF" stop-opacity=".4"/>
+      <stop offset=".85" stop-color="#3FA7D6" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#3FA7D6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_water_mirror_shield_impact-mist" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="118">
+      <stop offset=".55" stop-color="#1E5FA8" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#1E5FA8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#12306E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_water_mirror_shield_impact-rim" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="180" y2="180">
+      <stop offset="0" stop-color="#F4FCFF"/>
+      <stop offset=".4" stop-color="#8FDCFF"/>
+      <stop offset=".75" stop-color="#3FA7D6"/>
+      <stop offset="1" stop-color="#1E5FA8"/>
+    </linearGradient>
+    <linearGradient id="vfx_water_mirror_shield_impact-pane" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="12">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#C8F4FF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#3FA7D6" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="vfx_water_mirror_shield_impact-drop" gradientUnits="userSpaceOnUse" cx="-2.5" cy="2" r="11">
+      <stop offset="0" stop-color="#E6F8FF"/>
+      <stop offset=".35" stop-color="#8FDCFF"/>
+      <stop offset=".75" stop-color="#3B7FE0"/>
+      <stop offset="1" stop-color="#1E3FA8"/>
+    </radialGradient>
+    <linearGradient id="vfx_water_mirror_shield_impact-gold" gradientUnits="userSpaceOnUse" x1="0" y1="-7" x2="2" y2="7">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".45" stop-color="#FFD45A"/>
+      <stop offset=".8" stop-color="#D69A2A"/>
+      <stop offset="1" stop-color="#9A5E14"/>
+    </linearGradient>
+    <filter id="vfx_water_mirror_shield_impact-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <g id="vfx_water_mirror_shield_impact-droplet">
+      <path d="M0 -15C0 -15 8.5 -3.5 8.5 3A8.5 8.5 0 0 1 -8.5 3C-8.5 -3.5 0 -15 0 -15Z" fill="url(#vfx_water_mirror_shield_impact-drop)" stroke="#1A3A8E" stroke-width="1.4" stroke-opacity=".75"/>
+      <path d="M-5.6 6.4A6.6 6.6 0 0 0 6.5 4C6.6 7.2 3.4 10.4 0 10.4C-2.4 10.4 -4.5 8.6 -5.6 6.4Z" fill="#C8F4FF" opacity=".6"/>
+      <ellipse cx="-3.2" cy="1" rx="1.7" ry="3.4" fill="#FFFFFF" opacity=".9" transform="rotate(-16 -3.2 1)"/>
+    </g>
+    <!-- curved glass sliver: a broken piece of the mirror, bowed, bright edge up -->
+    <g id="vfx_water_mirror_shield_impact-sliver">
+      <path d="M-22 6C-12 -8 10 -12 24 -2C12 -4 -6 0 -18 10Z" fill="url(#vfx_water_mirror_shield_impact-pane)" stroke="#1A3A8E" stroke-width="1.3" stroke-opacity=".7" stroke-linejoin="round"/>
+      <path d="M-16 2C-6 -5 8 -7 18 -2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".9"/>
+    </g>
+    <path id="vfx_water_mirror_shield_impact-star" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" fill="#FFFFFF"/>
+  </defs>
+
+  <!-- deep-blue mist ring gives the burst a shape on pale maps -->
+  <circle cx="120" cy="120" r="118" fill="url(#vfx_water_mirror_shield_impact-mist)"/>
+  <!-- splash ring -->
+  <circle cx="120" cy="120" r="101" fill="none" stroke="#1E5FA8" stroke-width="3" stroke-opacity=".55"/>
+  <circle cx="120" cy="120" r="97" fill="none" stroke="#8FDCFF" stroke-width="7" stroke-opacity=".5" filter="url(#vfx_water_mirror_shield_impact-soft)"/>
+  <circle cx="120" cy="120" r="97" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity=".85"/>
+
+  <!-- white-hot flash -->
+  <circle cx="120" cy="120" r="78" fill="url(#vfx_water_mirror_shield_impact-flash)"/>
+
+  <!-- broken rim arcs flying out -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#12306E" stroke-width="9" stroke-opacity=".45">
+      <path d="M62 70A78 78 0 0 1 108 44"/>
+      <path d="M176 52A80 80 0 0 1 198 98"/>
+      <path d="M200 150A82 82 0 0 1 166 194"/>
+      <path d="M128 200A78 78 0 0 1 72 186"/>
+      <path d="M44 150A80 80 0 0 1 42 100"/>
+    </g>
+    <g stroke="url(#vfx_water_mirror_shield_impact-rim)" stroke-width="6">
+      <path d="M62 70A78 78 0 0 1 108 44"/>
+      <path d="M176 52A80 80 0 0 1 198 98"/>
+      <path d="M200 150A82 82 0 0 1 166 194"/>
+      <path d="M128 200A78 78 0 0 1 72 186"/>
+      <path d="M44 150A80 80 0 0 1 42 100"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="1.6" stroke-opacity=".8">
+      <path d="M64 67A75 75 0 0 1 106 42"/>
+      <path d="M178 50A77 77 0 0 1 196 96"/>
+      <path d="M198 148A79 79 0 0 1 164 192"/>
+    </g>
+  </g>
+  <!-- a gold stud still riding one rim piece -->
+  <g transform="translate(187 70)">
+    <circle r="7" fill="#9A5E14" opacity=".9"/>
+    <circle cy="-.5" r="5.8" fill="url(#vfx_water_mirror_shield_impact-gold)"/>
+    <circle cx="-2" cy="-2.6" r="1.5" fill="#FFFFFF" opacity=".9"/>
+  </g>
+
+  <!-- glass slivers -->
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(88 78) rotate(-40)"/>
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(156 72) rotate(30) scale(.85)"/>
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(170 142) rotate(110) scale(.9)"/>
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(96 168) rotate(220) scale(.8)"/>
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(64 120) rotate(260) scale(.7)"/>
+  <use href="#vfx_water_mirror_shield_impact-sliver" transform="translate(132 176) rotate(160) scale(.65)"/>
+
+  <!-- droplets thrown outward -->
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(-12 120 120) translate(120 28)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(34 120 120) translate(120 34) scale(.8)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(72 120 120) translate(120 24) scale(.9)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(118 120 120) translate(120 32) scale(.75)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(150 120 120) translate(120 26)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(196 120 120) translate(120 36) scale(.7)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(232 120 120) translate(120 24) scale(.95)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(272 120 120) translate(120 34) scale(.8)"/>
+  <use href="#vfx_water_mirror_shield_impact-droplet" transform="rotate(312 120 120) translate(120 28) scale(.85)"/>
+  <!-- tiny spray -->
+  <g fill="#C8F4FF" opacity=".9">
+    <circle cx="48" cy="60" r="2.4"/><circle cx="196" cy="42" r="2"/><circle cx="214" cy="128" r="2.2"/>
+    <circle cx="166" cy="212" r="2"/><circle cx="36" cy="162" r="2.4"/><circle cx="90" cy="214" r="1.8"/>
+  </g>
+
+  <!-- core cross-flash and sparkles -->
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(120 120) scale(34 26)"/>
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(120 120) rotate(45) scale(16)"/>
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(60 48) scale(7)"/>
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(206 176) scale(6)"/>
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(190 206) scale(4.5)"/>
+  <use href="#vfx_water_mirror_shield_impact-star" transform="translate(32 110) scale(5)"/>
+</svg>

@@ -96,8 +96,10 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 | Mode | Behavior |
 |---|---|
 | **Auto-Advance** (default) | After 20 fights in a zone with ≥90% win rate, move to the next zone. At zone 3, attempt the boss when the Power Check is green |
-| **Farm** | Stay in the chosen zone forever (for a specific drop) |
+| **Farm** | Stay in the chosen zone forever (for a specific drop). The zone is chosen on the stage map (**Battle here**); the Battle screen itself has no zone selector |
 | **Boss Farm** (after first clear) | Zone 3 + the boss respawns every 10 min and is auto-fought (see A10) |
+
+- **Zone clear rule (decided 2026-10-19):** 20 wins clears a zone and opens the next one; clearing Zone 3 unlocks the boss. Until then the boss button shows the locked shield. Progress shows on the Battle screen's zone progress rail ([14-UI-Tutorial §2.2](14-UI-Tutorial.md)).
 
 ## A10. Boss Respawn
 - After the first clear, each map boss **respawns every 10 minutes** while you battle in that map's zone 3, and is fought automatically, including offline (only during Battle steps).

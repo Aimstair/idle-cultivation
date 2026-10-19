@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_void_collapse_impact-gloom" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="118">
+      <stop offset="0" stop-color="#2C2A6B" stop-opacity=".2"/>
+      <stop offset=".55" stop-color="#2C2A6B" stop-opacity=".5"/>
+      <stop offset=".85" stop-color="#1A1650" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#1A1650" stop-opacity="0"/>
+    </radialGradient>
+    <!-- implosion flash: white-violet core -->
+    <radialGradient id="vfx_void_collapse_impact-flash" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="62">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#F0E8FF"/>
+      <stop offset=".45" stop-color="#C8B4FF" stop-opacity=".85"/>
+      <stop offset=".7" stop-color="#8C6BE0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#2C2A6B" stop-opacity="0"/>
+    </radialGradient>
+    <!-- collapsing ring: dark outer edge, violet, pale inner -->
+    <radialGradient id="vfx_void_collapse_impact-ring" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="100">
+      <stop offset="0" stop-color="#8C6BE0" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#8C6BE0" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#EAD8FF" stop-opacity=".8"/>
+      <stop offset=".86" stop-color="#8C6BE0"/>
+      <stop offset=".93" stop-color="#2C2A6B" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1A1650" stop-opacity="0"/>
+    </radialGradient>
+    <!-- inward streak, points +x toward the centre -->
+    <linearGradient id="vfx_void_collapse_impact-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8C6BE0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8C6BE0" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="vfx_void_collapse_impact-stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4DEEC"/>
+      <stop offset=".5" stop-color="#A69EB8"/>
+      <stop offset="1" stop-color="#6E6684"/>
+    </linearGradient>
+    <filter id="vfx_void_collapse_impact-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- tapered inward streak, tail at origin, head at (56,0) -->
+    <path id="vfx_void_collapse_impact-sliver" d="M0 -5C20 -4 40 -2 56 0C40 2 20 4 0 5Z" fill="url(#vfx_void_collapse_impact-streak)"/>
+    <g id="vfx_void_collapse_impact-chunk">
+      <path d="M-12 -7L4 -12L14 -4L10 8L-6 10L-14 2Z" fill="#3A3450"/>
+      <path d="M-10 -6L4 -10L12 -4L8 6L-5 8L-12 2Z" fill="url(#vfx_void_collapse_impact-stone)"/>
+      <path d="M-10 -6L4 -10L12 -4L0 -2Z" fill="#F4F0F8" opacity=".8"/>
+      <path d="M0 -2L8 6L-5 8" fill="none" stroke="#6E6684" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <path id="vfx_void_collapse_impact-star4" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z"/>
+  </defs>
+
+  <!-- 1 gloom and the collapsing ring -->
+  <circle cx="120" cy="120" r="118" fill="url(#vfx_void_collapse_impact-gloom)"/>
+  <circle cx="120" cy="120" r="100" fill="url(#vfx_void_collapse_impact-ring)"/>
+  <circle cx="120" cy="120" r="84" fill="none" stroke="#1A1650" stroke-width="4" opacity=".7"/>
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#EAD8FF" stroke-width="1.6" opacity=".9"/>
+
+  <!-- 2 cracks in space, jagged, radiating -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#1A1650" stroke-width="8" opacity=".85">
+      <path d="M120 120L104 76L112 54L100 30M120 120L162 92L184 90L206 70M120 120L164 136L192 130L220 142M120 120L130 166L118 190L128 214M120 120L78 142L52 140L30 156M120 120L82 100L60 104L36 88M120 120L138 72L150 58"/>
+    </g>
+    <g stroke="#8C6BE0" stroke-width="4">
+      <path d="M120 120L104 76L112 54L100 30M120 120L162 92L184 90L206 70M120 120L164 136L192 130L220 142M120 120L130 166L118 190L128 214M120 120L78 142L52 140L30 156M120 120L82 100L60 104L36 88M120 120L138 72L150 58"/>
+    </g>
+    <g stroke="#F0E8FF" stroke-width="1.6" opacity=".95">
+      <path d="M120 120L104 76L112 54M120 120L162 92L184 90M120 120L164 136L192 130M120 120L130 166L118 190M120 120L78 142L52 140M120 120L82 100L60 104"/>
+    </g>
+  </g>
+
+  <!-- 3 inward streaks rushing to the centre -->
+  <g>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(22 120) rotate(0)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(218 120) rotate(180)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(120 22) rotate(90)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(120 218) rotate(-90)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(50 50) rotate(45) scale(.9)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(190 50) rotate(135) scale(.9)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(190 190) rotate(225) scale(.9)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(50 190) rotate(-45) scale(.9)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(32 84) rotate(20) scale(.7)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(208 84) rotate(160) scale(.7)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(208 156) rotate(200) scale(.7)"/>
+    <use href="#vfx_void_collapse_impact-sliver" transform="translate(32 156) rotate(-20) scale(.7)"/>
+  </g>
+
+  <!-- 4 rubble crushed inward -->
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(86 84) rotate(30) scale(.9)"/>
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(156 86) rotate(-40) scale(.8)"/>
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(160 150) rotate(50) scale(.85)"/>
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(84 156) rotate(-30) scale(.75)"/>
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(120 72) rotate(10) scale(.6)"/>
+  <use href="#vfx_void_collapse_impact-chunk" transform="translate(122 168) rotate(-10) scale(.6)"/>
+
+  <!-- 5 the flash and a jagged crack-star -->
+  <circle cx="120" cy="120" r="62" fill="url(#vfx_void_collapse_impact-flash)"/>
+  <path d="M120 70L126 108L150 90L134 116L170 120L134 124L150 150L126 132L120 170L114 132L90 150L106 124L70 120L106 116L90 90L114 108Z" fill="#8C6BE0" opacity=".6" filter="url(#vfx_void_collapse_impact-soft)"/>
+  <path d="M120 74L125 109L148 92L133 116L166 120L133 124L148 148L125 131L120 166L115 131L92 148L107 124L74 120L107 116L92 92L115 109Z" fill="#FFFFFF" opacity=".95"/>
+  <circle cx="120" cy="120" r="14" fill="#FFFFFF"/>
+  <circle cx="120" cy="120" r="7" fill="#2C2A6B"/>
+  <circle cx="120" cy="120" r="3" fill="#FFFFFF"/>
+
+  <!-- 6 star specks and violet motes -->
+  <g fill="#FFFFFF">
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(196 60) scale(6)"/>
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(44 70) scale(5)"/>
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(60 196) scale(5)"/>
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(192 190) scale(4.5)"/>
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(120 30) scale(4)"/>
+    <use href="#vfx_void_collapse_impact-star4" transform="translate(124 212) scale(3.5)"/>
+  </g>
+  <g fill="#C8B4FF">
+    <circle cx="36" cy="120" r="2.4"/><circle cx="206" cy="124" r="2.4"/><circle cx="74" cy="40" r="2"/><circle cx="170" cy="36" r="2"/><circle cx="68" cy="204" r="2"/><circle cx="176" cy="206" r="2"/><circle cx="30" cy="166" r="1.8"/><circle cx="214" cy="84" r="1.8"/>
+  </g>
+</svg>

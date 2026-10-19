@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_flame_palm_impact-heat" gradientUnits="userSpaceOnUse" cx="120" cy="116" r="118">
+      <stop offset="0" stop-color="#FFC050" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#F2643B" stop-opacity=".22"/>
+      <stop offset=".75" stop-color="#B41A10" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity="0"/>
+    </radialGradient>
+    <!-- centre flash: white hot, falls to nothing quickly so the enemy shows through -->
+    <radialGradient id="vfx_flame_palm_impact-flash" gradientUnits="userSpaceOnUse" cx="120" cy="118" r="54">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF6C0" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#FFC040" stop-opacity=".55"/>
+      <stop offset=".8" stop-color="#F2643B" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#B41A10" stop-opacity="0"/>
+    </radialGradient>
+    <!-- flame tongue ramps -->
+    <linearGradient id="vfx_flame_palm_impact-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF9A2A"/>
+      <stop offset=".45" stop-color="#F2643B"/>
+      <stop offset=".8" stop-color="#B41A10"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="vfx_flame_palm_impact-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".5" stop-color="#FFB030"/>
+      <stop offset="1" stop-color="#FF7A28" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="vfx_flame_palm_impact-tCore" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#FFF6C0"/>
+      <stop offset="1" stop-color="#FFF2A0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vfx_flame_palm_impact-ember" cx=".45" cy=".6" r=".55">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF2A0"/>
+      <stop offset=".7" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#B41A10"/>
+    </radialGradient>
+    <linearGradient id="vfx_flame_palm_impact-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF2A0" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#FFB030" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="vfx_flame_palm_impact-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- tongue with a dark-red shadow copy behind it for pale maps -->
+    <g id="vfx_flame_palm_impact-tongue">
+      <path d="M0 0C-15 -4 -21 -22 -14 -36C-10 -44 -13 -52 -5 -60C-2 -66 4 -70 6 -78C9 -66 5 -58 11 -50C19 -38 17 -22 9 -10C7 -5 4 -2 0 0Z" fill="#7A0A08" opacity=".42" transform="scale(1.1) translate(0 2)"/>
+      <path d="M0 0C-15 -4 -21 -22 -14 -36C-10 -44 -13 -52 -5 -60C-2 -66 4 -70 6 -78C9 -66 5 -58 11 -50C19 -38 17 -22 9 -10C7 -5 4 -2 0 0Z" fill="url(#vfx_flame_palm_impact-tOuter)"/>
+      <path d="M0 0C-9 -3 -13 -16 -8 -27C-5 -34 -7 -40 -2 -46C0 -50 3 -53 4 -58C6 -50 3 -44 7 -38C12 -29 10 -17 5 -8C3 -4 2 -1 0 0Z" fill="url(#vfx_flame_palm_impact-tMid)"/>
+      <path d="M0 0C-5 -2 -7 -10 -4 -17C-2 -22 -3 -26 0 -30C1 -32 2 -34 2 -37C3 -32 2 -28 4 -24C7 -18 5 -10 3 -5C2 -2 1 -1 0 0Z" fill="url(#vfx_flame_palm_impact-tCore)"/>
+    </g>
+    <g id="vfx_flame_palm_impact-fly">
+      <rect x="-30" y="-1.6" width="30" height="3.2" rx="1.6" fill="url(#vfx_flame_palm_impact-streak)"/>
+      <path d="M-6 0C-6 0 1 -5 4 -5A5 5 0 0 1 4 5C1 5 -6 0 -6 0Z" fill="url(#vfx_flame_palm_impact-ember)"/>
+    </g>
+  </defs>
+
+  <!-- 1 heat haze -->
+  <circle cx="120" cy="116" r="118" fill="url(#vfx_flame_palm_impact-heat)"/>
+
+  <!-- 2 burst tongues: big and rising at the top, short below; uneven on purpose -->
+  <g>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(112 82) rotate(-8) scale(1.35)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(146 86) rotate(34) scale(1.1)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(86 92) rotate(-42) scale(1.0)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(166 112) rotate(74) scale(.9)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(72 118) rotate(-82) scale(.8)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(160 146) rotate(126) scale(.7)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(84 150) rotate(-130) scale(.65)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(126 160) rotate(172) scale(.6)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(132 78) rotate(14) scale(.6)"/>
+    <use href="#vfx_flame_palm_impact-tongue" transform="translate(100 80) rotate(-24) scale(.55)"/>
+  </g>
+
+  <!-- 3 broken shock ring (three arcs), dark edge under a white-hot edge -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#9C1A10" stroke-width="7" opacity=".55" filter="url(#vfx_flame_palm_impact-soft)">
+      <path d="M58 150A66 60 0 0 1 78 70"/>
+      <path d="M118 56A66 60 0 0 1 182 96"/>
+      <path d="M184 136A66 60 0 0 1 134 178"/>
+    </g>
+    <g stroke="#FFB030" stroke-width="4.5" opacity=".95">
+      <path d="M58 150A66 60 0 0 1 78 70"/>
+      <path d="M118 56A66 60 0 0 1 182 96"/>
+      <path d="M184 136A66 60 0 0 1 134 178"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="2" opacity=".95">
+      <path d="M60 146A62 56 0 0 1 80 74"/>
+      <path d="M120 60A62 56 0 0 1 178 98"/>
+      <path d="M180 136A62 56 0 0 1 134 174"/>
+    </g>
+  </g>
+
+  <!-- 4 centre flash + tall star glint -->
+  <circle cx="120" cy="118" r="54" fill="url(#vfx_flame_palm_impact-flash)"/>
+  <path d="M120 68Q122 116 156 118Q122 120 120 168Q118 120 84 118Q118 116 120 68Z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M120 100Q121 117 138 118Q121 119 120 136Q119 119 102 118Q119 117 120 100Z" fill="#FFFFFF" transform="rotate(45 120 118)" opacity=".75"/>
+
+  <!-- 5 flying embers with streaks -->
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(204 70) rotate(-34) scale(1.1)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(220 134) rotate(10)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(44 62) rotate(-146)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(24 128) rotate(170) scale(.9)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(88 22) rotate(-106) scale(.9)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(158 20) rotate(-64) scale(.8)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(70 206) rotate(124) scale(.75)"/>
+  <use href="#vfx_flame_palm_impact-fly" transform="translate(178 204) rotate(52) scale(.8)"/>
+  <g fill="url(#vfx_flame_palm_impact-ember)">
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(190 40) rotate(20)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(48 184) rotate(-30) scale(.8)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(210 186) rotate(30) scale(.8)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(34 34) rotate(-20) scale(.9)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(124 212) scale(.7)"/>
+  </g>
+  <g fill="#FFF8E4">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(194 110) scale(6)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(46 100) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(132 30) scale(4.5)"/>
+  </g>
+</svg>

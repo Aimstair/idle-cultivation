@@ -1,0 +1,190 @@
+{
+  "art": "lightning_spear",
+  "name": "Lightning Spear",
+  "element": "Metal",
+  "target": "single",
+  "parts": {
+    "proj": {
+      "file": "vfx_lightning_spear_proj.svg",
+      "display": [
+        130,
+        65
+      ],
+      "anchor": [
+        0.85,
+        0.5
+      ]
+    },
+    "impact": {
+      "file": "vfx_lightning_spear_impact.svg",
+      "display": [
+        120,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 160,
+      "part": "kit:fx_glow",
+      "at": "hero.hand",
+      "tint": "#8C7BFF",
+      "scale": [
+        0.3,
+        1.2
+      ],
+      "opacity": [
+        0,
+        1
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 40,
+      "dur": 140,
+      "part": "kit:fx_lightning",
+      "at": "hero.hand",
+      "tint": "#FFFFFF",
+      "scale": [
+        0.25,
+        0.6
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 100,
+      "dur": 120,
+      "part": "kit:fx_lightning",
+      "at": "hero.hand",
+      "tint": "#FFFFFF",
+      "scale": [
+        0.3,
+        0.7
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 160,
+      "dur": 160,
+      "part": "proj",
+      "from": "hero.hand",
+      "to": "enemy.center",
+      "scale": [
+        0.9,
+        1.0
+      ],
+      "opacity": [
+        1,
+        1
+      ],
+      "ease": "easeIn",
+      "trail": {
+        "count": 2,
+        "gapMs": 30
+      }
+    },
+    {
+      "t": 320,
+      "dur": 80,
+      "part": "kit:fx_glow",
+      "at": "enemy.center",
+      "tint": "#FFFFFF",
+      "scale": [
+        0.5,
+        1.8
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 320,
+      "dur": 340,
+      "part": "impact",
+      "at": "enemy.center",
+      "scale": [
+        0.5,
+        1.25
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 340,
+      "dur": 140,
+      "part": "kit:fx_lightning",
+      "at": "enemy.center",
+      "tint": "#C8BEFF",
+      "scale": [
+        0.7,
+        1.0
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 420,
+      "dur": 160,
+      "part": "kit:fx_lightning",
+      "at": "enemy.center",
+      "tint": "#C8BEFF",
+      "scale": [
+        0.6,
+        0.9
+      ],
+      "opacity": [
+        0.8,
+        0
+      ],
+      "ease": "easeOut"
+    }
+  ],
+  "hitAt": 320,
+  "hitStopMs": 60,
+  "shakePx": 2,
+  "particles": [
+    {
+      "kit": "fx_spark",
+      "count": 10,
+      "tint": "#C8BEFF",
+      "at": "enemy.center",
+      "spread": 52,
+      "dur": 360
+    },
+    {
+      "kit": "fx_shard",
+      "count": 4,
+      "tint": "#D8DDE6",
+      "at": "enemy.center",
+      "spread": 40,
+      "dur": 300
+    }
+  ],
+  "heroPose": "cast",
+  "sfx": [
+    "cast_metal",
+    "hit_metal"
+  ],
+  "notes": "Thrown flat and fast (160 ms flight). The two fx_lightning hits at the enemy use random rotations (0-360) and a 1-frame flicker (toggle opacity every 33 ms). On Stun: for the 1 s stun, orbit kit:fx_ring (tint #B8A8FF, scale 0.35, opacity 0.7) around enemy.top with 3 fx_spark riding the ring, one lap per 0.8 s, and play st_stun. Impact bolts and core additive."
+}

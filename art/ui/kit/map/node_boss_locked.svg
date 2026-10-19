@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 72 72">
+  <!-- Locked variant of node_boss: same shield, horns and crossed swords, in the dull stone/iron of
+       node_stage_locked, with the lock_badge padlock hung on the front. Unlocks into node_boss. -->
+  <defs>
+    <radialGradient id="node_boss_locked-stone" gradientUnits="userSpaceOnUse" cx="30" cy="22" r="40">
+      <stop offset="0" stop-color="#B9B3C6"/>
+      <stop offset=".5" stop-color="#857E96"/>
+      <stop offset="1" stop-color="#4E4860"/>
+    </radialGradient>
+    <linearGradient id="node_boss_locked-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9CFDB"/>
+      <stop offset=".35" stop-color="#9AA2B4"/>
+      <stop offset="1" stop-color="#4E5566"/>
+    </linearGradient>
+    <linearGradient id="node_boss_locked-iron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9CFDB"/>
+      <stop offset=".45" stop-color="#8C93A6"/>
+      <stop offset="1" stop-color="#4E5566"/>
+    </linearGradient>
+    <linearGradient id="node_boss_locked-blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DDE1EA"/>
+      <stop offset=".5" stop-color="#A9B0C0"/>
+      <stop offset="1" stop-color="#666D80"/>
+    </linearGradient>
+    <linearGradient id="node_boss_locked-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".3" stop-color="#FFD45A"/>
+      <stop offset=".7" stop-color="#D69A2A"/>
+      <stop offset="1" stop-color="#9A5E14"/>
+    </linearGradient>
+    <linearGradient id="node_boss_locked-goldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".5" stop-color="#FFD45A"/>
+      <stop offset="1" stop-color="#B8812A"/>
+    </linearGradient>
+    <radialGradient id="node_boss_locked-red" cx=".35" cy=".25" r=".9">
+      <stop offset="0" stop-color="#FF6A44"/>
+      <stop offset=".55" stop-color="#C21E10"/>
+      <stop offset="1" stop-color="#5A0A04"/>
+    </radialGradient>
+    <path id="node_boss_locked-shield" d="M36 12 C44 14.5 50 16.5 56 17.5 C57.5 36 51 52 36 64 C21 52 14.5 36 16 17.5 C22 16.5 28 14.5 36 12 Z"/>
+    <clipPath id="node_boss_locked-clip"><use href="#node_boss_locked-shield"/></clipPath>
+    <g id="node_boss_locked-horn">
+      <path d="M18 18 C13 16 9 11 10.5 5.5 C13.5 8.5 15 11 16 14.5 C13 11.5 9.5 10 6.5 10.5 C10 11.5 13.5 14.5 16.5 19" fill="url(#node_boss_locked-iron)" stroke="#2A1008" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M11.5 8 C13.2 10 14 11.6 14.7 13.6" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <g id="node_boss_locked-sword">
+      <path d="M22.5 22.5 L26 22.2 L45 42.5 L43 44.5 Z" fill="url(#node_boss_locked-blade)" stroke="#2A1008" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M41.2 46.4 L47.6 40" fill="none" stroke="#2A1008" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M41.2 46.4 L47.6 40" fill="none" stroke="url(#node_boss_locked-iron)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44.6 43.4 L49 48" fill="none" stroke="#2A1008" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M44.6 43.4 L49 48" fill="none" stroke="#3A3446" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="50" cy="49" r="2.4" fill="url(#node_boss_locked-iron)" stroke="#2A1008" stroke-width="1.4"/>
+    </g>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="36" cy="66.5" rx="17" ry="2.6" fill="#2A1008" opacity=".3"/>
+
+  <!-- horns -->
+  <use href="#node_boss_locked-horn"/>
+  <use href="#node_boss_locked-horn" transform="matrix(-1 0 0 1 72 0)"/>
+
+  <!-- stone shield plaque -->
+  <use href="#node_boss_locked-shield" fill="url(#node_boss_locked-stone)" stroke="#2A1008" stroke-width="2.8" stroke-linejoin="round"/>
+  <g clip-path="url(#node_boss_locked-clip)">
+    <path d="M12 44 C20 58 30 63 40 70 L8 70 Z" fill="#1A0F24" opacity=".3"/>
+  </g>
+  <!-- iron rim -->
+  <path d="M36 15.5 C43 17.7 48.5 19.5 52.8 20.3 C53.9 36 48.3 50 36 60.3 C23.7 50 18.1 36 19.2 20.3 C23.5 19.5 29 17.7 36 15.5 Z" fill="none" stroke="#2A1008" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M36 15.5 C43 17.7 48.5 19.5 52.8 20.3 C53.9 36 48.3 50 36 60.3 C23.7 50 18.1 36 19.2 20.3 C23.5 19.5 29 17.7 36 15.5 Z" fill="none" stroke="url(#node_boss_locked-rim)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M21.5 22.5 C26 21.5 30 20 33.5 18.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+
+  <!-- crossed swords, sheathed in shadow -->
+  <g opacity=".85">
+    <use href="#node_boss_locked-sword"/>
+    <use href="#node_boss_locked-sword" transform="matrix(-1 0 0 1 72 0)"/>
+  </g>
+
+  <!-- crest gem, dull -->
+  <path d="M36 9 L39.5 13 L36 17 L32.5 13 Z" fill="url(#node_boss_locked-iron)" stroke="#2A1008" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- padlock (lock_badge) hung on the shield -->
+  <g transform="translate(36 41) scale(1.05) translate(-16 -21)">
+    <path d="M10.5 15 V10.5 A5 5 0 0 1 20.5 10.5 V15" fill="none" stroke="#2A1008" stroke-width="5.4" stroke-linecap="round"/>
+    <path d="M10.5 15 V10.5 A5 5 0 0 1 20.5 10.5 V15" fill="none" stroke="url(#node_boss_locked-goldH)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M11.6 12.4 A4 4 0 0 1 14.6 7.2" fill="none" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".9"/>
+    <path d="M21 9.5 C26.5 10.5 27.5 16 26.8 21.5" fill="none" stroke="#2A1008" stroke-width="3" stroke-linecap="round"/>
+    <path d="M21 9.5 C26.5 10.5 27.5 16 26.8 21.5" fill="none" stroke="#C21E10" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M25.2 23.2 H28.4 L29.6 29.6 H24 Z" fill="url(#node_boss_locked-red)" stroke="#2A1008" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M25.6 25 L25.2 28.6 M26.8 25 L26.8 28.6 M28 25 L28.4 28.6" fill="none" stroke="#5A0A04" stroke-width=".7" stroke-linecap="round" opacity=".8"/>
+    <circle cx="26.8" cy="22.6" r="1.9" fill="url(#node_boss_locked-gold)" stroke="#2A1008" stroke-width="1.1"/>
+    <rect x="6.5" y="14.5" width="18" height="13.5" rx="2.8" fill="url(#node_boss_locked-gold)" stroke="#2A1008" stroke-width="1.3"/>
+    <path d="M8.6 17 H14" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+    <path d="M8.8 25.6 H22.4" fill="none" stroke="#7A4A10" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+    <circle cx="15.5" cy="20" r="1.7" fill="#2A1008"/>
+    <path d="M15.5 20.5 V24" fill="none" stroke="#2A1008" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+</svg>

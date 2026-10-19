@@ -1,0 +1,26 @@
+{
+  "art": "water_mirror_shield", "name": "Water Mirror Shield", "element": "Water", "target": "self",
+  "parts": {
+    "aura":   { "file": "vfx_water_mirror_shield_aura.svg",   "display": [150, 190], "anchor": [0.48, 0.5] },
+    "impact": { "file": "vfx_water_mirror_shield_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 160, "part": "kit:fx_glow",  "at": "hero.hand",   "tint": "#3FA7D6", "scale": [0.3, 1.1], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 60,  "dur": 260, "part": "kit:fx_swirl", "at": "hero.center", "tint": "#8FDCFF", "scale": [1.4, 0.5], "opacity": [0, 0.9], "ease": "easeIn", "rotate": [0, 180] },
+    { "t": 160, "dur": 260, "part": "aura",         "at": "hero.center", "scale": [0.55, 1.0], "opacity": [0, 1], "ease": "easeOutBack" },
+    { "t": 400, "dur": 320, "part": "kit:fx_ring",  "at": "hero.center", "tint": "#8FDCFF", "scale": [0.7, 1.4], "opacity": [0.9, 0], "ease": "easeOut" }
+  ],
+  "loop": { "part": "aura", "durationMs": 10000, "pulse": { "scale": [0.98, 1.02], "opacity": [0.85, 1.0], "periodMs": 1600 }, "rotateDegPerSec": 12 },
+  "onBreak": [
+    { "t": 0, "dur": 90,  "part": "aura",   "at": "hero.center", "scale": [1.0, 1.1], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 0, "dur": 360, "part": "impact", "at": "hero.center", "scale": [0.6, 1.25], "opacity": [1, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 400, "hitStopMs": 0, "shakePx": 0,
+  "particles": [
+    { "kit": "fx_droplet", "count": 8, "at": "hero.center", "spread": 70, "dur": 320, "converge": true },
+    { "kit": "fx_droplet", "count": 10, "at": "hero.center", "spread": 90, "dur": 420, "when": "onBreak" },
+    { "kit": "fx_spark",   "count": 6,  "tint": "#FFFFFF", "at": "hero.center", "spread": 60, "dur": 300, "when": "onBreak" }
+  ],
+  "heroPose": "cast", "sfx": ["cast_water", "shield_up", "shield_break"],
+  "notes": "Aura is translucent in the middle so the hero stays readable; loop it slowly rotating (droplet ring orbits) with a gentle pulse. onBreak fires when the shield HP is gone or expires (play shield_break only on a real break); 'converge' means droplets fly inward to the anchor."
+}

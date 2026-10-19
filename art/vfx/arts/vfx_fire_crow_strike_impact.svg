@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_fire_crow_strike_impact-heat" gradientUnits="userSpaceOnUse" cx="124" cy="120" r="116">
+      <stop offset="0" stop-color="#FFC050" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#F2643B" stop-opacity=".22"/>
+      <stop offset=".75" stop-color="#B41A10" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_fire_crow_strike_impact-flash" gradientUnits="userSpaceOnUse" cx="124" cy="120" r="50">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF6C0" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#FFC040" stop-opacity=".55"/>
+      <stop offset=".8" stop-color="#F2643B" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#B41A10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_fire_crow_strike_impact-wing" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".3" stop-color="#FFB030"/>
+      <stop offset=".65" stop-color="#F2643B"/>
+      <stop offset="1" stop-color="#9C1A10"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_impact-wingIn" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".4" stop-color="#FFF2A0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFA020" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_impact-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF9A2A"/>
+      <stop offset=".45" stop-color="#F2643B"/>
+      <stop offset=".8" stop-color="#B41A10"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_impact-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".5" stop-color="#FFB030"/>
+      <stop offset="1" stop-color="#FF7A28" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="vfx_fire_crow_strike_impact-ember" cx=".45" cy=".6" r=".55">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF2A0"/>
+      <stop offset=".7" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#B41A10"/>
+    </radialGradient>
+    <linearGradient id="vfx_fire_crow_strike_impact-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF2A0" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#FFB030" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="vfx_fire_crow_strike_impact-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- a burning feather flying +x (root at origin, tip to the right) -->
+    <g id="vfx_fire_crow_strike_impact-feather">
+      <path d="M0 0C8 -6 20 -9 30 -9L28 -5L40 -8L38 -4L50 -6L60 0L50 6L38 4L40 8L28 5L30 9C20 9 8 6 0 0Z" fill="#8E1810"/>
+      <path d="M2 0C9 -5 20 -7.5 29 -7.5L27.5 -4L39 -6.5L37.5 -3L48 -4.5L56 0L48 4.5L37.5 3L39 6.5L27.5 4L29 7.5C20 7.5 9 5 2 0Z" fill="url(#vfx_fire_crow_strike_impact-wing)"/>
+      <path d="M14 0C22 -3 36 -3.5 50 -1.5L50 1.5C36 3.5 22 3 14 0Z" fill="url(#vfx_fire_crow_strike_impact-wingIn)"/>
+      <!-- the feather burns away at the root -->
+      <path d="M8 -2C2 -8 4 -16 12 -20C8 -13 12 -9 14 -4Z" fill="#E8401C" opacity=".9"/>
+      <path d="M9 -3C6 -8 8 -13 12 -16C10 -11 12 -8 14 -4Z" fill="#FFB030"/>
+    </g>
+    <g id="vfx_fire_crow_strike_impact-tongue">
+      <path d="M0 0C-12 -3 -16 -18 -10 -30C-7 -36 -9 -42 -3 -48C0 -54 4 -58 5 -64C7 -54 4 -48 9 -40C15 -30 13 -18 7 -8C5 -4 3 -1 0 0Z" fill="url(#vfx_fire_crow_strike_impact-tOuter)"/>
+      <path d="M0 0C-7 -2 -10 -13 -6 -22C-4 -28 -5 -32 -1 -37C1 -41 3 -43 3 -47C5 -41 2 -36 6 -31C10 -24 8 -14 4 -6C2 -3 1 -1 0 0Z" fill="url(#vfx_fire_crow_strike_impact-tMid)"/>
+      <path d="M0 0C-4 -2 -5 -8 -3 -14C-1 -18 -2 -21 0 -24C1 -26 2 -28 2 -30C3 -26 1 -22 3 -19C6 -14 4 -8 2 -4C1 -2 1 -1 0 0Z" fill="#FFF6C0"/>
+    </g>
+    <g id="vfx_fire_crow_strike_impact-fly">
+      <rect x="-26" y="-1.6" width="26" height="3.2" rx="1.6" fill="url(#vfx_fire_crow_strike_impact-streak)"/>
+      <path d="M-6 0C-6 0 1 -5 4 -5A5 5 0 0 1 4 5C1 5 -6 0 -6 0Z" fill="url(#vfx_fire_crow_strike_impact-ember)"/>
+    </g>
+  </defs>
+
+  <!-- 1 heat -->
+  <circle cx="124" cy="120" r="116" fill="url(#vfx_fire_crow_strike_impact-heat)"/>
+
+  <!-- 2 short tongues bursting up and out from the hit -->
+  <g>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(112 96) rotate(-10) scale(1.1)"/>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(140 100) rotate(36) scale(.9)"/>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(92 106) rotate(-50) scale(.85)"/>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(154 128) rotate(96) scale(.7)"/>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(90 136) rotate(-110) scale(.65)"/>
+    <use href="#vfx_fire_crow_strike_impact-tongue" transform="translate(130 150) rotate(166) scale(.55)"/>
+  </g>
+
+  <!-- 3 scattered burning feathers, flung outward from the hit point -->
+  <g>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(146 92) rotate(-42) scale(1.05)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(160 118) rotate(8) scale(1.0)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(150 148) rotate(52) scale(.9)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(96 150) rotate(132) scale(.85)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(86 120) rotate(186) scale(.95)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(98 90) rotate(-130) scale(.9)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(122 84) rotate(-84) scale(.8)"/>
+    <use href="#vfx_fire_crow_strike_impact-feather" transform="translate(126 156) rotate(92) scale(.7)"/>
+  </g>
+
+  <!-- 4 broken shock ring -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#9C1A10" stroke-width="6" opacity=".5" filter="url(#vfx_fire_crow_strike_impact-soft)">
+      <path d="M68 150A60 56 0 0 1 84 76"/>
+      <path d="M124 64A60 56 0 0 1 182 104"/>
+      <path d="M180 144A60 56 0 0 1 136 176"/>
+    </g>
+    <g stroke="#FFB030" stroke-width="4" opacity=".95">
+      <path d="M68 150A60 56 0 0 1 84 76"/>
+      <path d="M124 64A60 56 0 0 1 182 104"/>
+      <path d="M180 144A60 56 0 0 1 136 176"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="1.8" opacity=".95">
+      <path d="M70 146A56 52 0 0 1 86 80"/>
+      <path d="M126 68A56 52 0 0 1 178 106"/>
+      <path d="M176 142A56 52 0 0 1 136 172"/>
+    </g>
+  </g>
+
+  <!-- 5 flash + glint -->
+  <circle cx="124" cy="120" r="50" fill="url(#vfx_fire_crow_strike_impact-flash)"/>
+  <path d="M124 76Q126 118 156 120Q126 122 124 164Q122 122 92 120Q122 118 124 76Z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M124 104Q125 119 140 120Q125 121 124 136Q123 121 108 120Q123 119 124 104Z" fill="#FFFFFF" transform="rotate(45 124 120)" opacity=".7"/>
+
+  <!-- 6 embers with streaks, loose embers, glints -->
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(206 66) rotate(-36) scale(1.05)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(222 138) rotate(12)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(40 68) rotate(-144)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(26 142) rotate(168) scale(.9)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(94 24) rotate(-104) scale(.9)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(164 22) rotate(-62) scale(.8)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(74 208) rotate(122) scale(.75)"/>
+  <use href="#vfx_fire_crow_strike_impact-fly" transform="translate(186 206) rotate(54) scale(.8)"/>
+  <g fill="url(#vfx_fire_crow_strike_impact-ember)">
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(196 38) rotate(20)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(50 190) rotate(-30) scale(.8)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(214 192) rotate(30) scale(.8)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(34 36) rotate(-20) scale(.9)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(128 214) scale(.7)"/>
+  </g>
+  <g fill="#FFF8E4">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(198 112) scale(6)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(48 104) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(136 32) scale(4.5)"/>
+  </g>
+</svg>

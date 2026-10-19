@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 520 300">
+  <defs>
+    <linearGradient id="vfx_tidal_wave_field-body" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="300">
+      <stop offset="0" stop-color="#E6F8FF"/>
+      <stop offset=".16" stop-color="#8FDCFF"/>
+      <stop offset=".4" stop-color="#3FA7D6"/>
+      <stop offset=".72" stop-color="#1E5FA8"/>
+      <stop offset="1" stop-color="#12306E"/>
+    </linearGradient>
+    <linearGradient id="vfx_tidal_wave_field-face" gradientUnits="userSpaceOnUse" x1="300" y1="120" x2="420" y2="250">
+      <stop offset="0" stop-color="#C8F4FF" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#3FA7D6" stop-opacity="0"/>
+      <stop offset="1" stop-color="#12306E" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="vfx_tidal_wave_field-tube" gradientUnits="userSpaceOnUse" cx="400" cy="150" r="90">
+      <stop offset="0" stop-color="#0E2258" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#12306E" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#12306E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_tidal_wave_field-glow" gradientUnits="userSpaceOnUse" cx="330" cy="190" r="200" gradientTransform="matrix(1 0 0 .6 0 76)">
+      <stop offset="0" stop-color="#3FA7D6" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#3FA7D6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_tidal_wave_field-foam" gradientUnits="userSpaceOnUse" cx="-3" cy="-3" r="14">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#F4FCFF"/>
+      <stop offset="1" stop-color="#B8E4FF"/>
+    </radialGradient>
+    <radialGradient id="vfx_tidal_wave_field-drop" gradientUnits="userSpaceOnUse" cx="-2.5" cy="2" r="11">
+      <stop offset="0" stop-color="#E6F8FF"/>
+      <stop offset=".35" stop-color="#8FDCFF"/>
+      <stop offset=".75" stop-color="#3B7FE0"/>
+      <stop offset="1" stop-color="#1E3FA8"/>
+    </radialGradient>
+    <filter id="vfx_tidal_wave_field-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="vfx_tidal_wave_field-fine" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <clipPath id="vfx_tidal_wave_field-clip">
+      <path d="M0 300C50 268 120 236 190 196C250 156 282 100 322 62C352 34 410 36 446 66C476 92 474 134 446 146C432 152 420 142 428 132C410 112 372 110 352 134C340 160 362 206 404 244C430 268 476 284 520 300Z"/>
+    </clipPath>
+    <g id="vfx_tidal_wave_field-foamball">
+      <circle r="13" fill="#1E5FA8" opacity=".35" transform="translate(2 4)"/>
+      <circle r="13" fill="url(#vfx_tidal_wave_field-foam)"/>
+      <circle cx="-4" cy="-4" r="4" fill="#FFFFFF"/>
+    </g>
+    <g id="vfx_tidal_wave_field-droplet">
+      <path d="M0 -15C0 -15 8.5 -3.5 8.5 3A8.5 8.5 0 0 1 -8.5 3C-8.5 -3.5 0 -15 0 -15Z" fill="url(#vfx_tidal_wave_field-drop)" stroke="#1A3A8E" stroke-width="1.4" stroke-opacity=".75"/>
+      <ellipse cx="-3.2" cy="1" rx="1.7" ry="3.4" fill="#FFFFFF" opacity=".9" transform="rotate(-16 -3.2 1)"/>
+    </g>
+    <!-- cloud-wave spiral curl (white with a blue shadow) -->
+    <g id="vfx_tidal_wave_field-curl" fill="none" stroke-linecap="round">
+      <path d="M-18 10C-6 -14 24 -12 24 6C24 20 6 24 2 12C0 4 10 0 14 6" stroke="#1E5FA8" stroke-width="8" stroke-opacity=".5" transform="translate(2 3)"/>
+      <path d="M-18 10C-6 -14 24 -12 24 6C24 20 6 24 2 12C0 4 10 0 14 6" stroke="#FFFFFF" stroke-width="6"/>
+      <path d="M-14 6C-4 -8 16 -8 18 4" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity=".8" transform="translate(0 -4)"/>
+    </g>
+    <g id="vfx_tidal_wave_field-scalerow" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity=".4">
+      <path d="M0 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0a9 7 0 0 1 18 0"/>
+    </g>
+    <path id="vfx_tidal_wave_field-star" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" fill="#FFFFFF"/>
+  </defs>
+
+  <!-- sea-mist glow behind the wave -->
+  <ellipse cx="330" cy="190" rx="200" ry="120" fill="url(#vfx_tidal_wave_field-glow)"/>
+
+  <!-- low back swell behind the main wave -->
+  <path d="M40 300C120 262 220 238 300 236C370 234 440 252 520 300Z" fill="#1E5FA8" opacity=".4"/>
+  <path d="M60 300C130 272 220 252 300 250C370 248 430 262 500 300Z" fill="#3FA7D6" opacity=".25"/>
+
+  <!-- main wave body with a dark edge -->
+  <path d="M0 300C50 268 120 236 190 196C250 156 282 100 322 62C352 34 410 36 446 66C476 92 474 134 446 146C432 152 420 142 428 132C410 112 372 110 352 134C340 160 362 206 404 244C430 268 476 284 520 300Z" fill="#12306E" opacity=".35" transform="translate(3 3)"/>
+  <g opacity=".72">
+  <path d="M0 300C50 268 120 236 190 196C250 156 282 100 322 62C352 34 410 36 446 66C476 92 474 134 446 146C432 152 420 142 428 132C410 112 372 110 352 134C340 160 362 206 404 244C430 268 476 284 520 300Z" fill="url(#vfx_tidal_wave_field-body)" stroke="#12306E" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <g clip-path="url(#vfx_tidal_wave_field-clip)">
+    <!-- face lighting and the dark hollow under the curl -->
+    <rect x="0" y="0" width="520" height="300" fill="url(#vfx_tidal_wave_field-face)"/>
+    <circle cx="400" cy="150" r="90" fill="url(#vfx_tidal_wave_field-tube)"/>
+    <path d="M428 132C410 112 372 110 352 134" fill="none" stroke="#0E2258" stroke-width="10" stroke-opacity=".5" filter="url(#vfx_tidal_wave_field-soft)"/>
+    <!-- scale pattern on the crest and upper face -->
+    <g transform="translate(150 70)">
+      <use href="#vfx_tidal_wave_field-scalerow"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(9 12)"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(0 24)"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(9 36)"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(0 48)"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(9 60)"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(0 72)" stroke-opacity=".25"/>
+      <use href="#vfx_tidal_wave_field-scalerow" transform="translate(9 84)" stroke-opacity=".18"/>
+    </g>
+    <!-- water streaks following the face -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M60 272C130 236 190 200 236 150" stroke="#8FDCFF" stroke-width="5" stroke-opacity=".55"/>
+      <path d="M110 268C170 236 220 196 262 140" stroke="#C8F4FF" stroke-width="3.5" stroke-opacity=".55"/>
+      <path d="M190 262C230 230 262 192 290 148" stroke="#1E5FA8" stroke-width="4" stroke-opacity=".45"/>
+      <path d="M286 114C300 96 316 78 340 62" stroke="#FFFFFF" stroke-width="6" stroke-opacity=".9"/>
+      <path d="M350 58C376 44 408 46 434 70" stroke="#FFFFFF" stroke-width="5" stroke-opacity=".85"/>
+      <path d="M452 92C462 108 462 126 450 138" stroke="#FFFFFF" stroke-width="3.5" stroke-opacity=".7"/>
+      <path d="M366 150C356 176 376 212 410 240" stroke="#C8F4FF" stroke-width="3.5" stroke-opacity=".55"/>
+      <path d="M380 140C372 162 384 196 420 230" stroke="#12306E" stroke-width="4" stroke-opacity=".4"/>
+      <path d="M420 258C450 270 480 282 506 296" stroke="#8FDCFF" stroke-width="4" stroke-opacity=".5"/>
+    </g>
+    <!-- deep ink shade at the bottom of the back slope -->
+    <path d="M0 300C60 286 140 268 220 262C300 256 380 268 420 300Z" fill="#0E2258" opacity=".3"/>
+    <!-- cloud curls on the body -->
+    <use href="#vfx_tidal_wave_field-curl" transform="translate(372 94) scale(1.15)"/>
+    <use href="#vfx_tidal_wave_field-curl" transform="translate(262 176) rotate(-20) scale(.9)"/>
+    <use href="#vfx_tidal_wave_field-curl" transform="translate(150 236) rotate(-24) scale(.75)"/>
+    <use href="#vfx_tidal_wave_field-curl" transform="translate(460 246) rotate(10) scale(.7)"/>
+  </g>
+  </g>
+  <!-- foam fingers hanging from the lip -->
+  <g fill="#FFFFFF" stroke="#1E5FA8" stroke-width="1.2" stroke-opacity=".5" stroke-linejoin="round">
+    <path d="M440 150C446 156 444 166 436 170C438 162 434 156 430 152Z"/>
+    <path d="M456 142C464 150 462 162 452 166C456 158 452 150 448 146Z"/>
+    <path d="M424 150C428 156 426 162 420 164C422 158 418 154 416 152Z"/>
+    <path d="M470 126C476 132 476 142 468 146C470 138 466 132 462 130Z"/>
+  </g>
+
+  <!-- foam along the crest lip -->
+  <g>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(326 60) scale(.9)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(350 44)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(376 36) scale(1.15)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(404 36) scale(1.05)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(430 46) scale(1.1)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(452 66)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(466 92) scale(.95)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(466 120) scale(.85)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(452 144) scale(.8)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(432 150) scale(.6)"/>
+    <!-- small foam beads between -->
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(338 52) scale(.45)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(392 30) scale(.5)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(444 54) scale(.5)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(474 106) scale(.45)"/>
+  </g>
+  <!-- froth at the foot of the wave and along the back -->
+  <g>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(500 290) scale(.8)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(478 282) scale(.6)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(514 274) scale(.5)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(448 272) scale(.45)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(20 292) scale(.55)"/>
+    <use href="#vfx_tidal_wave_field-foamball" transform="translate(44 286) scale(.4)"/>
+  </g>
+  <!-- sea mist lifting off the crest -->
+  <g fill="#FFFFFF" filter="url(#vfx_tidal_wave_field-soft)">
+    <ellipse cx="380" cy="28" rx="60" ry="10" opacity=".45"/>
+    <ellipse cx="470" cy="60" rx="24" ry="14" opacity=".35"/>
+  </g>
+  <!-- spray thrown forward (right) -->
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(488 40) rotate(70)"/>
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(504 76) rotate(84) scale(.85)"/>
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(496 118) rotate(96) scale(.75)"/>
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(466 22) rotate(50) scale(.7)"/>
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(508 160) rotate(110) scale(.6)"/>
+  <use href="#vfx_tidal_wave_field-droplet" transform="translate(432 18) rotate(30) scale(.55)"/>
+  <g fill="#C8F4FF" stroke="#1E5FA8" stroke-width=".8" stroke-opacity=".5">
+    <circle cx="512" cy="52" r="3"/><circle cx="478" cy="134" r="2.6"/><circle cx="500" cy="196" r="2.4"/><circle cx="450" cy="10" r="2.2"/><circle cx="516" cy="106" r="2"/>
+  </g>
+  <!-- sparkles -->
+  <use href="#vfx_tidal_wave_field-star" transform="translate(300 86) scale(8)"/>
+  <use href="#vfx_tidal_wave_field-star" transform="translate(420 20) scale(6)"/>
+  <use href="#vfx_tidal_wave_field-star" transform="translate(490 150) scale(5)"/>
+  <use href="#vfx_tidal_wave_field-star" transform="translate(200 206) scale(6)"/>
+  <use href="#vfx_tidal_wave_field-star" transform="translate(100 254) scale(4.5)"/>
+</svg>

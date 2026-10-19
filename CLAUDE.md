@@ -13,27 +13,45 @@ Mobile idle cultivation (xianxia / murim) RPG. Solo developer using AI for code 
 | Characters, monsters, bosses, pets | The user generates them in **ChatGPT (GPT Image)**. **Official style = the GPT set** (chosen over Gemini). Masters: `art/masters/hero_official/`, `art/masters/monsters/` |
 | UI kit, item icons, effect sprites (vector) | Drawn as hand-written SVG by **Fable** subagents (`model: "fable"`) from `art/ui/UI-STYLE-SPEC.md`. Opus sets rules and reviews at real size. Run at most ~3–4 agents at once (usage limits) |
 | Battle backgrounds, Cultivation Grounds, world/region/stage maps | Hand-written SVG by **Opus** subagents, ink-wash vector style. Briefs: `art/bg/MAPS-BRIEF.md`, `art/bg/GROUNDS-BRIEF.md`, `art/bg/MAPSCREENS-BRIEF.md` |
-| Audio | User generates (Suno for music, ElevenLabs for SFX); plan in `11-Audio.md` |
+| Audio | **Synthesised by Claude in code** (decided 2026-10-19): `tools/audio/synth.py` (physical models of guqin, guzheng, pipa, xiao, dizi, bowls, bells, gong, Chinese drums, hall reverb, seamless-loop wrap) + one build script per set (`tools/audio/build_m0.py` → `audio/m0/`, listen via `audio/m0/index.html`). No licence questions. Plan and ids in `11-Audio.md`; Suno/ElevenLabs remain a fallback. No ffmpeg here, so files are WAV (convert to .m4a later) |
 
 Character prompt rules (already baked into `10-Character-Prompt-Pack.md` and `art/character_manifest.csv`):
 - NEW monsters attach **only the Ember Wolf** as a style reference; NEW human enemies attach the hero stand + Ember Wolf; EDIT rows attach **only their base**. Never attach the hero to a monster prompt.
 - Element details on the body only; **no floating rocks, shards, sparks or lightning** around the creature (effects are added in code).
 - Ask for a **real transparent background**: GPT often bakes in a fake checkerboard or solid white/black. `tools/inbox.py` keys these out.
+- Never ask for effects *around* the creature in the description either ("magic swirling around it", "sparks", "bubbles rising", "sound waves", "ink drops in the air"). Keep them on the body ("a soft magic glow on its body or focus only"). The element suffix sets colours ("Water: blues"), so a base whose colour must differ says so explicitly (Bog Lizard: "mostly green with only small teal accents").
 
 ## Drop-folder workflow (characters)
-- `python tools/inbox.py next` builds `art/_review/next.html` (cards with Copy image / Copy prompt).
-- The user saves picks into `art/_inbox/` and says **"check inbox"** → run `python tools/inbox.py process`, then look at `art/_review/index.html` (each image staged in its battle scene with the hero) and approve/redo with the user: `approve ID ...` / `redo ID --note "why"`.
-- State lives in `art/character_manifest.csv` (status: todo / review / done / redo / code). 195 rows; 4 done at handoff.
+- On this Windows PC run Python as **`py`** (`python`/`python3` are Microsoft Store stubs). Commands below are written with `py`.
+- `py tools/inbox.py next` builds `art/_review/next.html` (cards with Copy image / Copy prompt).
+- The user saves picks into `art/_inbox/` (ideally named by row id, e.g. `m01_boar.png`) and says **"check inbox"** → run `py tools/inbox.py process`, then look at `art/_review/index.html` (each image staged in its battle scene with the hero) and approve/redo with the user: `approve ID ...` / `redo ID --note "why"`.
+- State lives in `art/character_manifest.csv` (status: todo / review / done / redo / code). 195 rows; `py tools/inbox.py status` gives live counts.
+- The review page stages each sprite tighter than the real Battle screen (hero centre x 110, enemy pushed right of x 200). Judge spacing on the Battle board, not there.
 - Needs Python 3 + Pillow (`pip install pillow`) and Chrome or Edge (set `CHROME_PATH` if not found).
 
 ## Design canvas
-All screen boards live on the claude.ai canvas artifact: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (private to the user's account). The board sources are mirrored in `design/canvas/` (`*.dc.html` + `canvas.json`); images on the boards are artifact assets (`/_blob/...`), so edit and republish through the Artifact tool, reading the artifact first.
+All screen boards live on the claude.ai canvas artifact: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (private to the user's claude.ai account). The user has more than one claude.ai account: if a read says "artifact not found", Claude Code is signed into the wrong one, so stop and ask them to `/login`; never publish a substitute artifact. The board sources are mirrored in `design/canvas/` (`*.dc.html` + `canvas.json`); images on the boards are artifact assets (`/_blob/...`), so edit and republish through the Artifact tool, reading the artifact first.
 
-Key boards: ★ Hub · visual target (live hub with the official hero), Hero master sheet, UI kit + item icons, Background pilots, Battle backgrounds (17 maps, D1–D5, Trial Tower), Cultivation Grounds (19), World/region/stage maps, Hero art · Gemini vs GPT, Cast · official GPT style.
+Key boards: ★ Hub · visual target (live hub with the official hero), **★ Battle · live sim (Moonlit Lake)** (interactive Battle screen, the reference for the Battle view in `content/14-UI-Tutorial.md` §2.2), Hero master sheet, UI kit + item icons, Background pilots, Battle backgrounds (17 maps, D1–D5, Trial Tower), Cultivation Grounds (19), World/region/stage maps, Hero art · Gemini vs GPT, Cast · official GPT style. The older "Adventure · Battle" board is the superseded wireframe.
 
 ## State at handoff (2026-10-19)
 - **Done:** all planning docs; Balancing.xlsx; wireframes; UI kit (154 SVG) + 230 item icons (M1+M2); 23 battle scenes (69 layers); 19 Cultivation Grounds; world map, 6 region maps, 23 islands, 17 stage maps; official hero set (M/F); 4 monsters; prompt pack; drop-folder tool; audio plan.
 - **In progress (user):** generating the 190 remaining characters in ChatGPT (M1 first: 58 images). Two made, waiting for cleanup: Wild Boar, Bandit Thug (had floating debris; user to remove via a ChatGPT edit).
-- **Still to make:** hero training pose + plain Mortal robe (M/F); ~19 combat-art signature sprites (Fable) + VFX recipes; audio; SVG→PNG export pipeline (1×/2×/3×; SVGs use blur filters Flutter may not support).
-- **Open decisions:** appearance presets (recommend male/female + robe dyes only); zone-clear rule (recommend "20 wins clears a zone", boss unlocks after zone 3); how far to split the hero into layers (recommend whole-sprite tweens + separate sword for combat).
+- **Audio done (2026-10-19):** all 104 files of the v1.0 plan, synthesised in code; the user approved the sound of the M0 pilot. Listen via `audio/index.html`; build steps in `11-Audio.md` (top note). WAVs are git-ignored and rebuilt from `tools/audio/`; convert to .m4a when ffmpeg is available.
+- **Still to make:** hero training pose + plain Mortal robe (M/F); SVG→PNG export pipeline (1×/2×/3×; SVGs use blur filters Flutter may not support).
+- **Open decisions:** appearance presets (recommend male/female + robe dyes only); how far to split the hero into layers (recommend whole-sprite tweens + separate sword for combat).
+
+## Update 2026-10-19 (moved from the MacBook to this Windows PC)
+- **Characters:** 22 done (B1–B4 + 18 approved: all M1 family bases except the 4 below, plus Wild Boar and Bandit Thug). **Redo (prompts already fixed in the manifest):** m06_hawk (wings too wide → tall V), m08_witch and m06_wisp (floating snowflakes / loose arcs → ChatGPT edit to remove), m07_lizard (came out icy blue → swamp green). 31 Caster prompts and 5 others were fixed so they no longer ask for detached effects.
+- **Battle screen decided** (spec in `content/14-UI-Tutorial.md` §2.2, live on the canvas):
+  - No top bar.
+  - A zone progress rail with hanging medallions.
+  - Nameplates on both fighters.
+  - The equipped combat arts as cooldown medallions in the row above the loot feed (where zone buttons used to be), with no zone selector.
+  - A boss button that shows `art/ui/kit/map/node_boss_locked.svg` until Zone 3 is cleared.
+  - Activity tiles identical to the hub's.
+- **Zone clear rule decided:** 20 wins clears a zone; clearing Zone 3 opens the boss (`content/03-Combat-Maps.md` A9).
+- **Combat-art VFX done (19 arts):** 38 illustrated SVG sprites in `art/vfx/arts/` + one timeline recipe per art in `art/vfx/recipes/<art>.json`, drawn by 4 Fable agents from `art/vfx/VFX-BRIEF.md` and reviewed at real size on map01 (light) and map03 (dark); canvas board **★ Combat art VFX (19, Fable)**. Recipe gaps to formalise when coding: multiple hit times, motion offsets/arcs, status hooks (Root, Freeze, shield break), hero tint (Demon Flame HP cost).
+- **New UI asset:** `node_boss_locked.svg`, the locked variant of `node_boss`, assembled from existing kit pieces (stone and iron palette from `node_stage_locked`, padlock from `lock_badge`). It hasn't been added to the UI kit board yet.
+- **This PC:** Python 3.13 via `py`, with Pillow and openpyxl (`pycel`, needed by `tools/balancing/verify.py`, isn't installed). Flutter 3.47.6 is installed at `C:\src\flutter`. `tools/prompt-pack/build_doc.py` still writes to a Mac path, and `build_pack.py` still holds the old prompt wording, so don't re-run them without fixing both.
 - **Next milestone:** M0 prototype (see `07-Roadmap.md`), only when the user says to start coding. Accounts the user must create: Apple Developer, Google Play, Supabase, Firebase, AdMob, RevenueCat.

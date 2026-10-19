@@ -46,5 +46,5 @@ Still open: story details (S1–S3 in that file: the past-life title, the betray
 ## Working on another machine
 1. `git clone https://github.com/Aimstair/idle-cultivation.git` and open the folder in Claude Code. `CLAUDE.md` carries the rules, decisions and current state.
 2. Install **Python 3** and Pillow (`pip install pillow`), plus Chrome or Edge (the drop-folder tool uses it to render battle scenes; set `CHROME_PATH` if it isn't found).
-3. Run `python tools/inbox.py next` to rebuild the "Next up" page, then carry on generating.
+3. Run `python tools/inbox.py next` (on Windows: `py tools/inbox.py next`) to rebuild the "Next up" page, then carry on generating. The "Next up" page and its slot order are per-machine (git-ignored), so rebuild it before saving images without ids in their names.
 4. The design canvas stays at https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (sign in with the same claude.ai account). Board sources are mirrored in `design/canvas/`.

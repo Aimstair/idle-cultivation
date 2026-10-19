@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_lightning_spear_impact-flash" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".16" stop-color="#E9E2FF" stop-opacity=".85"/>
+      <stop offset=".42" stop-color="#8C7BFF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4E3FB8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_lightning_spear_impact-core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#C8BEFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_lightning_spear_impact-ray" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#C8BEFF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#6C5CE0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="vfx_lightning_spear_impact-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="vfx_lightning_spear_impact-blur5" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <!-- one radiating bolt (points +x from the centre), three layers plus a dark edge pass -->
+    <g id="vfx_lightning_spear_impact-bolt" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 0L34 -7L48 4L66 -4L84 3L100 -2" stroke="#6C5CE0" stroke-width="12" opacity=".5" filter="url(#vfx_lightning_spear_impact-blur)"/>
+      <path d="M14 0L34 -7L48 4L66 -4L84 3L100 -2" stroke="#4E3FB8" stroke-width="7" opacity=".75"/>
+      <path d="M14 0L34 -7L48 4L66 -4L84 3L100 -2" stroke="#B8A8FF" stroke-width="4.6"/>
+      <path d="M14 0L34 -7L48 4L66 -4L84 3L100 -2" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M48 4L54 18L52 20L58 30" stroke="#4E3FB8" stroke-width="4.5" opacity=".7"/>
+      <path d="M48 4L54 18L52 20L58 30" stroke="#B8A8FF" stroke-width="2.6"/>
+      <path d="M48 4L54 18L52 20L58 30" stroke="#FFFFFF" stroke-width="1.2" opacity=".9"/>
+      <path d="M66 -4L72 -16L70 -18L78 -26" stroke="#4E3FB8" stroke-width="4" opacity=".6"/>
+      <path d="M66 -4L72 -16L70 -18L78 -26" stroke="#B8A8FF" stroke-width="2.2"/>
+      <path d="M66 -4L72 -16L70 -18L78 -26" stroke="#FFFFFF" stroke-width="1.1" opacity=".8"/>
+    </g>
+    <g id="vfx_lightning_spear_impact-boltS" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 0L26 5L38 -4L52 3L64 -1" stroke="#4E3FB8" stroke-width="5" opacity=".7"/>
+      <path d="M12 0L26 5L38 -4L52 3L64 -1" stroke="#B8A8FF" stroke-width="3"/>
+      <path d="M12 0L26 5L38 -4L52 3L64 -1" stroke="#FFFFFF" stroke-width="1.3"/>
+    </g>
+  </defs>
+
+  <!-- flash -->
+  <circle cx="120" cy="120" r="104" fill="url(#vfx_lightning_spear_impact-flash)"/>
+
+  <!-- shock ring: violet rim with a white inner line -->
+  <circle cx="120" cy="120" r="74" fill="none" stroke="#4E3FB8" stroke-width="6" opacity=".55" filter="url(#vfx_lightning_spear_impact-blur)"/>
+  <circle cx="120" cy="120" r="74" fill="none" stroke="#C8BEFF" stroke-width="3" opacity=".95"/>
+  <circle cx="120" cy="120" r="74" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".9"/>
+  <!-- broken crackle arcs riding the ring -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 86L52 96L58 102L50 114" stroke="#4E3FB8" stroke-width="4.5" opacity=".7"/>
+    <path d="M58 86L52 96L58 102L50 114" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M176 140L186 146L182 156L192 162" stroke="#4E3FB8" stroke-width="4.5" opacity=".7"/>
+    <path d="M176 140L186 146L182 156L192 162" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M132 44L142 50L138 58" stroke="#4E3FB8" stroke-width="4" opacity=".7"/>
+    <path d="M132 44L142 50L138 58" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+
+  <!-- radiating bolts -->
+  <g transform="translate(120 120)">
+    <use href="#vfx_lightning_spear_impact-bolt" transform="rotate(-18)"/>
+    <use href="#vfx_lightning_spear_impact-bolt" transform="rotate(62) scale(.9)"/>
+    <use href="#vfx_lightning_spear_impact-bolt" transform="rotate(148)"/>
+    <use href="#vfx_lightning_spear_impact-bolt" transform="rotate(-112) scale(.92)"/>
+    <use href="#vfx_lightning_spear_impact-bolt" transform="rotate(-62) scale(.8)"/>
+    <use href="#vfx_lightning_spear_impact-boltS" transform="rotate(24)"/>
+    <use href="#vfx_lightning_spear_impact-boltS" transform="rotate(104)"/>
+    <use href="#vfx_lightning_spear_impact-boltS" transform="rotate(-156)"/>
+    <use href="#vfx_lightning_spear_impact-boltS" transform="rotate(178) scale(.8)"/>
+  </g>
+
+  <!-- centre starburst: violet halo, violet star, white star, white-hot core -->
+  <g transform="translate(120 120)">
+    <path d="M0 -70Q3 -3 70 0Q3 3 0 70Q-3 3 -70 0Q-3 -3 0 -70Z" fill="#8C7BFF" opacity=".7" filter="url(#vfx_lightning_spear_impact-blur5)"/>
+    <path d="M0 -46Q2 -2 46 0Q2 2 0 46Q-2 2 -46 0Q-2 -2 0 -46Z" fill="#4E3FB8" opacity=".8" transform="rotate(45)"/>
+    <path d="M0 -40Q1.6 -1.6 40 0Q1.6 1.6 0 40Q-1.6 1.6 -40 0Q-1.6 -1.6 0 -40Z" fill="#C8BEFF" transform="rotate(45)"/>
+    <path d="M0 -66Q2.6 -2.6 66 0Q2.6 2.6 0 66Q-2.6 2.6 -66 0Q-2.6 -2.6 0 -66Z" fill="#4E3FB8" opacity=".85"/>
+    <path d="M0 -60Q2.2 -2.2 60 0Q2.2 2.2 0 60Q-2.2 2.2 -60 0Q-2.2 -2.2 0 -60Z" fill="#C8BEFF"/>
+    <path d="M0 -46Q1.4 -1.4 46 0Q1.4 1.4 0 46Q-1.4 1.4 -46 0Q-1.4 -1.4 0 -46Z" fill="#FFFFFF"/>
+    <circle r="16" fill="url(#vfx_lightning_spear_impact-core)"/>
+  </g>
+
+  <!-- sparks -->
+  <g fill="#FFFFFF">
+    <circle cx="190" cy="78" r="2.4"/><circle cx="44" cy="150" r="2.2"/><circle cx="150" cy="206" r="2"/><circle cx="88" cy="36" r="2"/><circle cx="206" cy="128" r="1.8"/>
+  </g>
+  <g fill="#B8A8FF">
+    <circle cx="202" cy="100" r="2"/><circle cx="34" cy="108" r="2"/><circle cx="112" cy="214" r="1.8"/><circle cx="60" cy="52" r="1.8"/><circle cx="176" cy="196" r="1.8"/><circle cx="130" cy="26" r="1.6"/>
+  </g>
+</svg>

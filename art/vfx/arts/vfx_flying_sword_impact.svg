@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_flying_sword_impact-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".18" stop-color="#F2F6FF" stop-opacity=".7"/>
+      <stop offset=".45" stop-color="#C5D0E4" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8C96AC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_flying_sword_impact-core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#D8DDE6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_flying_sword_impact-shard" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".45" stop-color="#D8DDE6"/>
+      <stop offset="1" stop-color="#6C768C"/>
+    </linearGradient>
+    <linearGradient id="vfx_flying_sword_impact-shardB" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F7FC"/>
+      <stop offset=".5" stop-color="#AEB8CC"/>
+      <stop offset="1" stop-color="#4F586C"/>
+    </linearGradient>
+    <linearGradient id="vfx_flying_sword_impact-ray" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".5" stop-color="#E6ECF8" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#8C96AC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vfx_flying_sword_impact-star" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".4" stop-color="#F0F4FB"/>
+      <stop offset="1" stop-color="#C2CCDE"/>
+    </radialGradient>
+    <filter id="vfx_flying_sword_impact-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="vfx_flying_sword_impact-blur5" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <!-- one steel shard: a triangle with a bevel, points +x -->
+    <g id="vfx_flying_sword_impact-sh">
+      <path d="M0 -5L34 0L0 5Z" fill="#3E4658"/>
+      <path d="M1.5 -3.6L31 0L1.5 0Z" fill="url(#vfx_flying_sword_impact-shard)"/>
+      <path d="M1.5 0H31L1.5 3.6Z" fill="url(#vfx_flying_sword_impact-shardB)"/>
+      <path d="M4 -2L24 -0.6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <g id="vfx_flying_sword_impact-shs">
+      <path d="M0 -3.5L22 0L0 3.5Z" fill="#3E4658"/>
+      <path d="M1.2 -2.3L19.5 0L1.2 0Z" fill="url(#vfx_flying_sword_impact-shard)"/>
+      <path d="M1.2 0H19.5L1.2 2.3Z" fill="url(#vfx_flying_sword_impact-shardB)"/>
+    </g>
+  </defs>
+
+  <!-- soft flash -->
+  <circle cx="120" cy="120" r="100" fill="url(#vfx_flying_sword_impact-glow)"/>
+
+  <!-- shock ring: steel rim with a white inner line -->
+  <circle cx="120" cy="120" r="78" fill="none" stroke="#6C768C" stroke-width="5" opacity=".55" filter="url(#vfx_flying_sword_impact-blur)"/>
+  <circle cx="120" cy="120" r="78" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".9"/>
+  <circle cx="120" cy="120" r="70" fill="none" stroke="#D8DDE6" stroke-width="1.6" opacity=".5"/>
+
+  <!-- crossing slash rays (steel halo under white) -->
+  <g transform="translate(120 120)">
+    <g stroke="#6C768C" stroke-width="7" opacity=".5" fill="none" stroke-linecap="round" filter="url(#vfx_flying_sword_impact-blur)">
+      <path d="M-96 -52L96 52"/><path d="M-70 78L70 -78"/>
+    </g>
+    <path d="M-100 -54C-50 -32 50 32 100 54C50 24 -50 -24 -100 -54Z" fill="url(#vfx_flying_sword_impact-ray)" transform="rotate(180)"/>
+    <path d="M-100 -54C-50 -32 50 32 100 54C50 24 -50 -24 -100 -54Z" fill="url(#vfx_flying_sword_impact-ray)"/>
+    <path d="M-72 80C-36 36 36 -36 72 -80C40 -32 -40 32 -72 80Z" fill="url(#vfx_flying_sword_impact-ray)"/>
+    <path d="M-72 80C-36 36 36 -36 72 -80C40 -32 -40 32 -72 80Z" fill="url(#vfx_flying_sword_impact-ray)" transform="rotate(180)"/>
+  </g>
+
+  <!-- fan of steel shards flung outward (biased right, the sword's direction) -->
+  <g transform="translate(120 120)">
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(-14) translate(44 0)"/>
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(22) translate(40 0)"/>
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(-52) translate(38 0)"/>
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(58) translate(42 0)"/>
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(118) translate(36 0)"/>
+    <use href="#vfx_flying_sword_impact-sh"  transform="rotate(-124) translate(40 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(4) translate(70 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(-34) translate(66 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(40) translate(68 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(86) translate(56 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(-88) translate(58 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(158) translate(52 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(-160) translate(54 0)"/>
+    <use href="#vfx_flying_sword_impact-shs" transform="rotate(176) translate(30 0) scale(.7)"/>
+  </g>
+
+  <!-- the pierce glint: big four-point star, steel halo, white core, rotated secondary -->
+  <g transform="translate(120 120)">
+    <path d="M0 -92Q4 -4 92 0Q4 4 0 92Q-4 4 -92 0Q-4 -4 0 -92Z" fill="#8C96AC" opacity=".6" filter="url(#vfx_flying_sword_impact-blur5)"/>
+    <!-- secondary star, rotated -->
+    <path d="M0 -54Q2.2 -2.2 54 0Q2.2 2.2 0 54Q-2.2 2.2 -54 0Q-2.2 -2.2 0 -54Z" fill="#7E8AA4" opacity=".8" transform="rotate(45)"/>
+    <path d="M0 -48Q1.8 -1.8 48 0Q1.8 1.8 0 48Q-1.8 1.8 -48 0Q-1.8 -1.8 0 -48Z" fill="url(#vfx_flying_sword_impact-star)" transform="rotate(45)"/>
+    <!-- main star: crisp steel silhouette, gradient body, white core star -->
+    <path d="M0 -90Q3.2 -3.2 90 0Q3.2 3.2 0 90Q-3.2 3.2 -90 0Q-3.2 -3.2 0 -90Z" fill="#6C768C" opacity=".85"/>
+    <path d="M0 -84Q2.6 -2.6 84 0Q2.6 2.6 0 84Q-2.6 2.6 -84 0Q-2.6 -2.6 0 -84Z" fill="url(#vfx_flying_sword_impact-star)"/>
+    <path d="M0 -62Q1.5 -1.5 62 0Q1.5 1.5 0 62Q-1.5 1.5 -62 0Q-1.5 -1.5 0 -62Z" fill="#FFFFFF"/>
+    <circle r="30" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+    <circle r="18" fill="url(#vfx_flying_sword_impact-core)"/>
+  </g>
+
+  <!-- stray sparks -->
+  <g fill="#FFFFFF">
+    <circle cx="178" cy="66" r="2.6"/><circle cx="196" cy="140" r="2"/><circle cx="60" cy="176" r="2.2"/>
+    <circle cx="54" cy="70" r="1.8"/><circle cx="150" cy="198" r="1.8"/><circle cx="104" cy="40" r="2"/>
+  </g>
+  <g fill="#8C96AC" opacity=".8">
+    <circle cx="186" cy="92" r="1.8"/><circle cx="44" cy="124" r="2"/><circle cx="132" cy="212" r="1.6"/><circle cx="86" cy="30" r="1.6"/>
+  </g>
+</svg>

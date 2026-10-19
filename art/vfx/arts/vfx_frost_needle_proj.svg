@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 200 100">
+  <defs>
+    <linearGradient id="vfx_frost_needle_proj-trail" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="150" y2="0">
+      <stop offset="0" stop-color="#8FDCFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C8F4FF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="vfx_frost_needle_proj-top" gradientUnits="userSpaceOnUse" x1="0" y1="-5" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C8F4FF"/>
+    </linearGradient>
+    <linearGradient id="vfx_frost_needle_proj-bot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="5.5">
+      <stop offset="0" stop-color="#8FDCFF"/>
+      <stop offset=".6" stop-color="#3FA7D6"/>
+      <stop offset="1" stop-color="#1E5FA8"/>
+    </linearGradient>
+    <linearGradient id="vfx_frost_needle_proj-len" gradientUnits="userSpaceOnUse" x1="-130" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#3FA7D6" stop-opacity=".55"/>
+      <stop offset=".35" stop-color="#3FA7D6" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="vfx_frost_needle_proj-tipglow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="14">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#C8F4FF" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8FDCFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="vfx_frost_needle_proj-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="vfx_frost_needle_proj-fine" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="1"/></filter>
+    <!-- faceted ice needle: tip at (0,0), pointing +x, length L=130, half-thickness 5.5 -->
+    <g id="vfx_frost_needle_proj-needle">
+      <circle cx="-2" cy="0" r="14" fill="url(#vfx_frost_needle_proj-tipglow)"/>
+      <!-- cold mist trail -->
+      <path d="M-128 0C-100 -7 -60 -8 -18 -2L-18 2C-60 8 -100 7 -128 0Z" fill="url(#vfx_frost_needle_proj-trail)" filter="url(#vfx_frost_needle_proj-soft)"/>
+      <!-- dark edge under the crystal -->
+      <path d="M-130 0L-120 -5.5L-16 -5.5L0 0L-16 5.5L-120 5.5Z" fill="none" stroke="#1E5FA8" stroke-width="2.4" stroke-linejoin="round" stroke-opacity=".85"/>
+      <!-- upper facet / lower facet -->
+      <path d="M-130 0L-120 -5.5L-16 -5.5L0 0Z" fill="url(#vfx_frost_needle_proj-top)"/>
+      <path d="M-130 0L-16 5.5L-120 5.5Z" fill="url(#vfx_frost_needle_proj-bot)"/>
+      <path d="M-130 0L0 0L-16 5.5Z" fill="url(#vfx_frost_needle_proj-bot)"/>
+      <!-- lengthwise tint: blue near the butt, white at the point -->
+      <path d="M-130 0L-120 -5.5L-16 -5.5L0 0L-16 5.5L-120 5.5Z" fill="url(#vfx_frost_needle_proj-len)"/>
+      <!-- internal refraction lines -->
+      <path d="M-116 0L-6 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity=".95"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7">
+        <path d="M-96 -4L-88 3"/><path d="M-70 -4L-62 3"/><path d="M-44 -4L-36 3"/>
+      </g>
+      <g fill="none" stroke="#1E5FA8" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".5">
+        <path d="M-92 -4L-84 3"/><path d="M-66 -4L-58 3"/>
+      </g>
+      <!-- butt facet -->
+      <path d="M-130 0L-120 -5.5L-116 0L-120 5.5Z" fill="#8FDCFF" opacity=".9"/>
+      <!-- tip glint -->
+      <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(-2 0) scale(9 6)" fill="#FFFFFF"/>
+    </g>
+    <path id="vfx_frost_needle_proj-star" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" fill="#FFFFFF"/>
+  </defs>
+
+  <!-- shared frost haze behind the fan -->
+  <ellipse cx="110" cy="50" rx="80" ry="24" fill="#8FDCFF" opacity=".22" filter="url(#vfx_frost_needle_proj-soft)"/>
+
+  <!-- the fan: two side needles slightly shorter, centre needle leads -->
+  <use href="#vfx_frost_needle_proj-needle" transform="translate(184 25) rotate(-9) scale(.86)"/>
+  <use href="#vfx_frost_needle_proj-needle" transform="translate(184 75) rotate(9) scale(.86)"/>
+  <use href="#vfx_frost_needle_proj-needle" transform="translate(196 50)"/>
+
+  <!-- ice sparkles and chips in the slipstream -->
+  <use href="#vfx_frost_needle_proj-star" transform="translate(40 36) scale(5)"/>
+  <use href="#vfx_frost_needle_proj-star" transform="translate(66 64) scale(4)"/>
+  <use href="#vfx_frost_needle_proj-star" transform="translate(24 54) scale(3)"/>
+  <use href="#vfx_frost_needle_proj-star" transform="translate(96 20) scale(3.5)"/>
+  <g fill="#C8F4FF" stroke="#1E5FA8" stroke-width=".8" stroke-opacity=".6">
+    <path d="M52 44L58 41L56 47Z"/><path d="M82 60L88 58L85 64Z"/><path d="M118 22L123 20L121 25Z"/><path d="M110 80L116 78L113 84Z"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".85">
+    <circle cx="34" cy="46" r="1.2"/><circle cx="74" cy="34" r="1"/><circle cx="90" cy="72" r="1.1"/><circle cx="140" cy="88" r="1"/>
+  </g>
+</svg>

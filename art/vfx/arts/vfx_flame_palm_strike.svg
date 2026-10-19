@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <!-- heat haze behind the print -->
+    <radialGradient id="vfx_flame_palm_strike-heat" gradientUnits="userSpaceOnUse" cx="120" cy="138" r="112">
+      <stop offset="0" stop-color="#FFB040" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#F2643B" stop-opacity=".32"/>
+      <stop offset=".78" stop-color="#B41A10" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity="0"/>
+    </radialGradient>
+    <!-- the burning hand: white-hot palm centre to dark red fingertips -->
+    <radialGradient id="vfx_flame_palm_strike-hand" gradientUnits="userSpaceOnUse" cx="-4" cy="-4" r="96">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".22" stop-color="#FFF6C0"/>
+      <stop offset=".5" stop-color="#FFD050"/>
+      <stop offset=".78" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#F2643B"/>
+    </radialGradient>
+    <!-- inner molten sheen on the palm -->
+    <radialGradient id="vfx_flame_palm_strike-sheen" gradientUnits="userSpaceOnUse" cx="-16" cy="-18" r="46">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#FFF6C0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFF6C0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- flame tongue ramps (bottom hot, top dark and fading) -->
+    <linearGradient id="vfx_flame_palm_strike-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF9A2A"/>
+      <stop offset=".45" stop-color="#F2643B"/>
+      <stop offset=".8" stop-color="#B41A10"/>
+      <stop offset="1" stop-color="#7A0A08" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="vfx_flame_palm_strike-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".5" stop-color="#FFB030"/>
+      <stop offset="1" stop-color="#FF7A28" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="vfx_flame_palm_strike-tCore" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#FFF6C0"/>
+      <stop offset="1" stop-color="#FFF2A0" stop-opacity="0"/>
+    </linearGradient>
+    <!-- ember -->
+    <radialGradient id="vfx_flame_palm_strike-ember" cx=".45" cy=".6" r=".55">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF2A0"/>
+      <stop offset=".7" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#B41A10"/>
+    </radialGradient>
+    <filter id="vfx_flame_palm_strike-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="vfx_flame_palm_strike-rim" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+
+    <!-- hand silhouette, origin at palm centre -->
+    <g id="vfx_flame_palm_strike-handshape">
+      <rect x="-9" y="-74" width="18" height="62" rx="9" transform="rotate(-34)"/>
+      <rect x="-9" y="-91" width="18" height="76" rx="9" transform="rotate(-12)"/>
+      <rect x="-9" y="-96" width="18" height="80" rx="9" transform="rotate(8)"/>
+      <rect x="-9" y="-86" width="18" height="70" rx="9" transform="rotate(27)"/>
+      <rect x="-9.5" y="-62" width="19" height="50" rx="9.5" transform="rotate(-72)"/>
+      <circle cx="0" cy="0" r="35"/>
+      <path d="M-30 -6H30V40Q30 56 14 56H-14Q-30 56 -30 40Z"/>
+    </g>
+    <!-- one licking flame tongue, base at origin, rising ~70 -->
+    <g id="vfx_flame_palm_strike-tongue">
+      <path d="M0 0C-15 -4 -21 -22 -14 -36C-10 -44 -13 -52 -5 -60C-2 -66 4 -70 6 -78C9 -66 5 -58 11 -50C19 -38 17 -22 9 -10C7 -5 4 -2 0 0Z" fill="url(#vfx_flame_palm_strike-tOuter)"/>
+      <path d="M0 0C-9 -3 -13 -16 -8 -27C-5 -34 -7 -40 -2 -46C0 -50 3 -53 4 -58C6 -50 3 -44 7 -38C12 -29 10 -17 5 -8C3 -4 2 -1 0 0Z" fill="url(#vfx_flame_palm_strike-tMid)"/>
+      <path d="M0 0C-5 -2 -7 -10 -4 -17C-2 -22 -3 -26 0 -30C1 -32 2 -34 2 -37C3 -32 2 -28 4 -24C7 -18 5 -10 3 -5C2 -2 1 -1 0 0Z" fill="url(#vfx_flame_palm_strike-tCore)"/>
+    </g>
+  </defs>
+
+  <!-- 1 heat haze + scorch shock arcs -->
+  <circle cx="120" cy="138" r="112" fill="url(#vfx_flame_palm_strike-heat)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M30 170A96 96 0 0 1 44 76" stroke="#9C1A10" stroke-width="4" opacity=".5"/>
+    <path d="M30 170A96 96 0 0 1 44 76" stroke="#FFB040" stroke-width="2" opacity=".75"/>
+    <path d="M196 76A96 96 0 0 1 210 170" stroke="#9C1A10" stroke-width="4" opacity=".5"/>
+    <path d="M196 76A96 96 0 0 1 210 170" stroke="#FFB040" stroke-width="2" opacity=".75"/>
+    <path d="M44 198A104 104 0 0 0 76 222" stroke="#B41A10" stroke-width="3" opacity=".35"/>
+    <path d="M164 222A104 104 0 0 0 196 198" stroke="#B41A10" stroke-width="3" opacity=".35"/>
+  </g>
+
+  <!-- 2a blaze behind the print -->
+  <g opacity=".85">
+    <use href="#vfx_flame_palm_strike-tongue" transform="translate(120 206) scale(2.2 2.0)"/>
+    <use href="#vfx_flame_palm_strike-tongue" transform="translate(94 198) rotate(-20) scale(1.3 1.3)"/>
+    <use href="#vfx_flame_palm_strike-tongue" transform="translate(150 198) rotate(18) scale(1.3 1.3)"/>
+  </g>
+  <!-- 2 dark ember rim under the hand (keeps the print on light maps) + soft orange bloom -->
+  <g transform="translate(120 150)">
+    <use href="#vfx_flame_palm_strike-handshape" fill="#F2643B" opacity=".7" filter="url(#vfx_flame_palm_strike-soft)" transform="scale(1.1)"/>
+    <use href="#vfx_flame_palm_strike-handshape" fill="#7A0A08" opacity=".95" filter="url(#vfx_flame_palm_strike-rim)" transform="scale(1.06)"/>
+    <use href="#vfx_flame_palm_strike-handshape" fill="#8E1810" stroke="#8E1810" stroke-width="5" stroke-linejoin="round"/>
+    <!-- 3 the burning hand -->
+    <use href="#vfx_flame_palm_strike-handshape" fill="url(#vfx_flame_palm_strike-hand)"/>
+    <use href="#vfx_flame_palm_strike-handshape" fill="url(#vfx_flame_palm_strike-sheen)"/>
+  </g>
+
+  <!-- 4 crackle veins and palm lines, white-hot (gloss) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#E03A1C" stroke-width="4" opacity=".55">
+      <path d="M102 128C90 142 88 166 98 190"/>
+      <path d="M94 152C112 142 134 144 152 154"/>
+      <path d="M96 170C114 164 132 168 148 178"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="2.4" opacity=".95">
+      <path d="M102 128C90 142 88 166 98 190"/>
+      <path d="M94 152C112 142 134 144 152 154"/>
+      <path d="M96 170C114 164 132 168 148 178"/>
+    </g>
+    <!-- finger highlights (top-left light) -->
+    <g stroke="#FFFFFF" stroke-width="3" opacity=".8">
+      <path d="M104 118V84"/>
+      <path d="M126 114V76"/>
+      <path d="M148 120L156 92"/>
+      <path d="M84 128L70 104"/>
+      <path d="M76 150L58 142"/>
+    </g>
+    <!-- hot cracks between fingers -->
+    <g stroke="#FFF2A0" stroke-width="2" opacity=".9">
+      <path d="M113 120L116 104"/>
+      <path d="M139 122L142 108"/>
+    </g>
+  </g>
+
+  <!-- 5 licking flames curling off fingertips and the palm heel -->
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(104 72) rotate(-14)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(133 66) rotate(6) scale(1.1)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(156 84) rotate(26) scale(.85)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(86 98) rotate(-34) scale(.8)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(70 134) rotate(-62) scale(.7)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(176 150) rotate(40) scale(.6)"/>
+  <use href="#vfx_flame_palm_strike-tongue" transform="translate(66 174) rotate(-48) scale(.55)"/>
+
+  <!-- 6 embers and glints -->
+  <g>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(40 68) rotate(-20) scale(1.3)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(198 60) rotate(18) scale(1.1)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(206 128) rotate(30) scale(.9)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(34 136) rotate(-30) scale(.9)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(172 36) rotate(10) scale(.8)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(58 214) rotate(-10) scale(.75)" fill="url(#vfx_flame_palm_strike-ember)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(190 206) rotate(14) scale(.75)" fill="url(#vfx_flame_palm_strike-ember)"/>
+  </g>
+  <g fill="#FFF8E4">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(70 48) scale(7)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(186 104) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(44 196) scale(4.5)"/>
+  </g>
+</svg>

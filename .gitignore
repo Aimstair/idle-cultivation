@@ -21,3 +21,6 @@ art/_inbox/processed/*
 !art/_inbox/processed/.gitkeep
 __pycache__/
 *.pyc
+
+# audio: WAVs are rebuilt from tools/audio/ (deterministic seeds); ~250 MB, so not committed
+audio/**/*.wav

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="vfx_mountain_fist_strike-face" gradientUnits="userSpaceOnUse" x1="100" y1="44" x2="190" y2="210"><stop offset="0" stop-color="#E2DCEC"/><stop offset=".45" stop-color="#B4ABC8"/><stop offset="1" stop-color="#746A88"/></linearGradient>
+    <linearGradient id="vfx_mountain_fist_strike-arm" gradientUnits="userSpaceOnUse" x1="0" y1="88" x2="0" y2="186"><stop offset="0" stop-color="#F6F2FB"/><stop offset=".22" stop-color="#C4BBD4"/><stop offset=".62" stop-color="#7E7492"/><stop offset="1" stop-color="#4A425E"/></linearGradient>
+    <linearGradient id="vfx_mountain_fist_strike-topband" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="92"><stop offset="0" stop-color="#F6F2FB"/><stop offset="1" stop-color="#F6F2FB" stop-opacity="0"/></linearGradient>
+    <linearGradient id="vfx_mountain_fist_strike-botband" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="216"><stop offset="0" stop-color="#4A425E" stop-opacity="0"/><stop offset="1" stop-color="#4A425E"/></linearGradient>
+    <radialGradient id="vfx_mountain_fist_strike-knuckle" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#D6CFE2"/><stop offset=".72" stop-color="#8E849E"/><stop offset="1" stop-color="#4A425E"/></radialGradient>
+    <radialGradient id="vfx_mountain_fist_strike-aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".9"/><stop offset=".45" stop-color="#C9954C" stop-opacity=".5"/><stop offset=".8" stop-color="#7A5520" stop-opacity=".2"/><stop offset="1" stop-color="#7A5520" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vfx_mountain_fist_strike-streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9954C" stop-opacity="0"/><stop offset=".55" stop-color="#C9954C" stop-opacity=".75"/><stop offset=".85" stop-color="#FFD27A" stop-opacity=".95"/><stop offset="1" stop-color="#FFF1C0"/></linearGradient>
+    <radialGradient id="vfx_mountain_fist_strike-ember" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1C0" stop-opacity=".95"/><stop offset=".4" stop-color="#FFD27A" stop-opacity=".6"/><stop offset="1" stop-color="#C9954C" stop-opacity="0"/></radialGradient>
+    <clipPath id="vfx_mountain_fist_strike-clipHand"><path d="M100 74C122 54 150 40 174 44A25 25 0 0 1 184 90A25 25 0 0 1 186 132A25 25 0 0 1 184 172A25 25 0 0 1 174 208C150 216 120 212 100 198Z"/></clipPath>
+    <clipPath id="vfx_mountain_fist_strike-clipThumb"><path d="M104 132C110 120 128 120 144 132C156 140 166 152 166 162C166 171 158 175 150 172C136 166 118 154 106 144C100 139 100 136 104 132Z"/></clipPath>
+    <filter id="vfx_mountain_fist_strike-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="vfx_mountain_fist_strike-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <filter id="vfx_mountain_fist_strike-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+<ellipse cx="150" cy="126" rx="106" ry="96" fill="url(#vfx_mountain_fist_strike-aura)" filter="url(#vfx_mountain_fist_strike-blur)"/>
+<path d="M-2 100L74 94.0L74 106.0Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="0.9" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M-24 124L74 113.0L74 135.0Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="1" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M-18 148L74 138.0L74 158.0Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="1" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M2 170L74 164.0L74 176.0Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="0.9" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M26 82L74 78.5L74 85.5Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="0.7" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M34 190L74 186.5L74 193.5Z" fill="url(#vfx_mountain_fist_strike-streak)" opacity="0.7" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M-16.0 86L12.0 86" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M6.9 79.7 L14.6 78.8 L19.8 85.1 L16.2 92.8 L9.4 93.2 L4.6 87.8Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M6.9 79.7 L14.6 78.8 L19.8 85.1 L11.6 85.1Z" fill="#F6F2FB"/>
+<path d="M6.9 79.7 L11.6 85.1 L9.4 93.2 L4.6 87.8Z" fill="#B4ABC8"/>
+<path d="M19.8 85.1 L16.2 92.8 L9.4 93.2 L11.6 85.1Z" fill="#4A425E"/>
+<path d="M11.6 85.1 L9.4 93.2 L16.2 92.8Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="10.1" cy="80.9" r="1.1" fill="#FFF6D8" opacity=".8"/>
+<path d="M-22.0 170L6.0 170" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M-1.6 169.9 L2.4 163.8 L10 163.9 L13.3 171 L9.6 176.2 L2.9 176.3Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-1.6 169.9 L2.4 163.8 L10 163.9 L5.1 169.8Z" fill="#F6F2FB"/>
+<path d="M-1.6 169.9 L5.1 169.8 L9.6 176.2 L2.9 176.3Z" fill="#B4ABC8"/>
+<path d="M10 163.9 L13.3 171 L9.6 176.2 L5.1 169.8Z" fill="#4A425E"/>
+<path d="M5.1 169.8 L9.6 176.2 L13.3 171Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="1.2" cy="168.2" r="1" fill="#FFF6D8" opacity=".8"/>
+<path d="M0.0 206L28.0 206" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M27 199.7 L32.6 202.1 L33.6 208.4 L28.2 212.3 L23.4 209.9 L22.3 204.3Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M27 199.7 L32.6 202.1 L33.6 208.4 L28.1 205.2Z" fill="#F6F2FB"/>
+<path d="M27 199.7 L28.1 205.2 L23.4 209.9 L22.3 204.3Z" fill="#B4ABC8"/>
+<path d="M33.6 208.4 L28.2 212.3 L23.4 209.9 L28.1 205.2Z" fill="#4A425E"/>
+<path d="M28.1 205.2 L23.4 209.9 L28.2 212.3Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="28.8" cy="201.8" r="0.9" fill="#FFF6D8" opacity=".8"/>
+<path d="M18.0 60L46.0 60" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M41.6 56.2 L47 54.6 L51.4 58.4 L49.8 64.2 L45 65.4 L41 62.2Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M41.6 56.2 L47 54.6 L51.4 58.4 L45.6 59.4Z" fill="#F6F2FB"/>
+<path d="M41.6 56.2 L45.6 59.4 L45 65.4 L41 62.2Z" fill="#B4ABC8"/>
+<path d="M51.4 58.4 L49.8 64.2 L45 65.4 L45.6 59.4Z" fill="#4A425E"/>
+<path d="M45.6 59.4 L45 65.4 L49.8 64.2Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="44.1" cy="56.6" r="0.8" fill="#FFF6D8" opacity=".8"/>
+<path d="M-26.0 130L2.0 130" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M3.1 124.3 L7.2 128.1 L6.1 133.8 L0.3 135.4 L-3.2 131.9 L-2.4 126.8Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M3.1 124.3 L7.2 128.1 L6.1 133.8 L2.3 129.4Z" fill="#F6F2FB"/>
+<path d="M3.1 124.3 L2.3 129.4 L-3.2 131.9 L-2.4 126.8Z" fill="#B4ABC8"/>
+<path d="M6.1 133.8 L0.3 135.4 L-3.2 131.9 L2.3 129.4Z" fill="#4A425E"/>
+<path d="M2.3 129.4 L-3.2 131.9 L0.3 135.4Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="4" cy="126.6" r="0.8" fill="#FFF6D8" opacity=".8"/>
+<path d="M34.0 214L62.0 214" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M59.5 209.4 L64.5 209.7 L67 214.3 L63.9 218.8 L59.5 218.3 L57.1 214.3Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M59.5 209.4 L64.5 209.7 L67 214.3 L61.8 213.4Z" fill="#F6F2FB"/>
+<path d="M59.5 209.4 L61.8 213.4 L59.5 218.3 L57.1 214.3Z" fill="#B4ABC8"/>
+<path d="M67 214.3 L63.9 218.8 L59.5 218.3 L61.8 213.4Z" fill="#4A425E"/>
+<path d="M61.8 213.4 L59.5 218.3 L63.9 218.8Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="61.4" cy="210.5" r="0.7" fill="#FFF6D8" opacity=".8"/>
+<path d="M12.0 44L40.0 44" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M35.4 43.1 L38.5 39.9 L43.1 40.8 L44.3 45.4 L41.5 48.1 L37.4 47.5Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M35.4 43.1 L38.5 39.9 L43.1 40.8 L39.5 43.8Z" fill="#F6F2FB"/>
+<path d="M35.4 43.1 L39.5 43.8 L41.5 48.1 L37.4 47.5Z" fill="#B4ABC8"/>
+<path d="M43.1 40.8 L44.3 45.4 L41.5 48.1 L39.5 43.8Z" fill="#4A425E"/>
+<path d="M39.5 43.8 L41.5 48.1 L44.3 45.4Z" fill="#1F1A30" opacity=".5"/>
+<circle cx="37.3" cy="42.4" r="0.6" fill="#FFF6D8" opacity=".8"/>
+<g opacity=".96">
+<path d="M30 98 L100 88 L100 186 L32 176 L18 160 L28 138 L16 116Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="7" stroke-linejoin="round"/>
+<path d="M30 98 L100 88 L100 186 L32 176 L18 160 L28 138 L16 116Z" fill="url(#vfx_mountain_fist_strike-arm)"/>
+<path d="M34 100L98 90L98 96L34 106Z" fill="#FFFFFF" opacity=".55"/>
+<path d="M0 96 L28 92 L30 118 L12 124 L-2 110Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="5" stroke-linejoin="round"/><path d="M0 96 L28 92 L30 118 L12 124 L-2 110Z" fill="url(#vfx_mountain_fist_strike-arm)"/>
+<path d="M0 96 L28 92 L30 118Z" fill="#F6F2FB" opacity=".85"/><path d="M30 118 L12 124 L-2 110Z" fill="#4A425E" opacity=".85"/>
+<path d="M-6 130 L26 126 L30 152 L8 158 L-8 144Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="5" stroke-linejoin="round"/><path d="M-6 130 L26 126 L30 152 L8 158 L-8 144Z" fill="url(#vfx_mountain_fist_strike-arm)"/>
+<path d="M-6 130 L26 126 L30 152Z" fill="#F6F2FB" opacity=".85"/><path d="M30 152 L8 158 L-8 144Z" fill="#4A425E" opacity=".85"/>
+<path d="M6 162 L32 160 L36 182 L18 190 L2 178Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="5" stroke-linejoin="round"/><path d="M6 162 L32 160 L36 182 L18 190 L2 178Z" fill="url(#vfx_mountain_fist_strike-arm)"/>
+<path d="M6 162 L32 160 L36 182Z" fill="#F6F2FB" opacity=".85"/><path d="M36 182 L18 190 L2 178Z" fill="#4A425E" opacity=".85"/>
+<circle cx="56" cy="138" r="30" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".85"/>
+<path d="M36 108 L38.9 112.5 L43.2 115.8 L47.4 119.2 L50 124 L48.2 128.4 L46.2 132.7 L46.6 137.9 L44 142 L46.9 146.1 L50.4 149.6 L55.2 151.8 L58 156" fill="none" stroke="#C9954C" stroke-width="11.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#vfx_mountain_fist_strike-glow)"/>
+<path d="M50 124 L54.3 122.6 L58.6 121.2 L62.6 119.3 L66 116 L66.7 112.6 L69.2 110.1 L69.6 106.6 L72 104" fill="none" stroke="#1F1A30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 124 L54.3 122.6 L58.6 121.2 L62.6 119.3 L66 116 L66.7 112.6 L69.2 110.1 L69.6 106.6 L72 104" fill="none" stroke="#FFD27A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 108 L38.9 112.5 L43.2 115.8 L47.4 119.2 L50 124 L48.2 128.4 L46.2 132.7 L46.6 137.9 L44 142 L46.9 146.1 L50.4 149.6 L55.2 151.8 L58 156" fill="none" stroke="#1F1A30" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 108 L38.9 112.5 L43.2 115.8 L47.4 119.2 L50 124 L48.2 128.4 L46.2 132.7 L46.6 137.9 L44 142 L46.9 146.1 L50.4 149.6 L55.2 151.8 L58 156" fill="none" stroke="#FFD27A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 108 L38.9 112.5 L43.2 115.8 L47.4 119.2 L50 124 L48.2 128.4 L46.2 132.7 L46.6 137.9 L44 142 L46.9 146.1 L50.4 149.6 L55.2 151.8 L58 156" fill="none" stroke="#FFF1C0" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<path d="M82 150 L81.2 153.6 L79.3 156.8 L79 160.5 L78 164 L80.4 167.6 L82.9 171.1 L85.6 174.4 L88 178" fill="none" stroke="#C9954C" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#vfx_mountain_fist_strike-glow)"/>
+<path d="M82 150 L81.2 153.6 L79.3 156.8 L79 160.5 L78 164 L80.4 167.6 L82.9 171.1 L85.6 174.4 L88 178" fill="none" stroke="#1F1A30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 150 L81.2 153.6 L79.3 156.8 L79 160.5 L78 164 L80.4 167.6 L82.9 171.1 L85.6 174.4 L88 178" fill="none" stroke="#FFD27A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 150 L81.2 153.6 L79.3 156.8 L79 160.5 L78 164 L80.4 167.6 L82.9 171.1 L85.6 174.4 L88 178" fill="none" stroke="#FFF1C0" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<path d="M94 90L96 186" stroke="#1F1A30" stroke-width="4" stroke-linecap="round"/><path d="M99 91L100 185" stroke="#F6F2FB" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+<path d="M100 74C122 54 150 40 174 44A25 25 0 0 1 184 90A25 25 0 0 1 186 132A25 25 0 0 1 184 172A25 25 0 0 1 174 208C150 216 120 212 100 198Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="8" stroke-linejoin="round"/>
+<path d="M100 74C122 54 150 40 174 44A25 25 0 0 1 184 90A25 25 0 0 1 186 132A25 25 0 0 1 184 172A25 25 0 0 1 174 208C150 216 120 212 100 198Z" fill="url(#vfx_mountain_fist_strike-face)"/>
+<g clip-path="url(#vfx_mountain_fist_strike-clipHand)">
+<rect x="94" y="36" width="130" height="56" fill="url(#vfx_mountain_fist_strike-topband)"/><rect x="94" y="156" width="130" height="64" fill="url(#vfx_mountain_fist_strike-botband)"/>
+<path d="M100 78L146 62L156 100L104 112Z" fill="#F6F2FB" opacity=".4"/><path d="M104 112L156 100L152 150L102 156Z" fill="#D2CADF" opacity=".3"/><path d="M102 156L152 150L156 196L104 200Z" fill="#4A425E" opacity=".4"/>
+<circle cx="196" cy="66" r="33.0" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".6"/>
+<circle cx="196" cy="66" r="22" fill="url(#vfx_mountain_fist_strike-knuckle)"/>
+<path d="M175.1 73.7A22 22 0 0 0 208.1 84.5A17.2 17.2 0 0 1 175.1 73.7Z" fill="#4A425E" opacity=".75"/>
+<path d="M179.7 57.2A18.5 18.5 0 0 1 200.0 48.4" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity=".95"/>
+<circle cx="202" cy="110" r="34.5" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".6"/>
+<circle cx="202" cy="110" r="23" fill="url(#vfx_mountain_fist_strike-knuckle)"/>
+<path d="M180.2 118.0A23 23 0 0 0 214.7 129.3A17.9 17.9 0 0 1 180.2 118.0Z" fill="#4A425E" opacity=".75"/>
+<path d="M185.0 100.8A19.3 19.3 0 0 1 206.1 91.6" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity=".95"/>
+<circle cx="202" cy="152" r="34.5" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".6"/>
+<circle cx="202" cy="152" r="23" fill="url(#vfx_mountain_fist_strike-knuckle)"/>
+<path d="M180.2 160.1A23 23 0 0 0 214.7 171.3A17.9 17.9 0 0 1 180.2 160.1Z" fill="#4A425E" opacity=".75"/>
+<path d="M185.0 142.8A19.3 19.3 0 0 1 206.1 133.6" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity=".95"/>
+<circle cx="194" cy="190" r="31.5" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".6"/>
+<circle cx="194" cy="190" r="21" fill="url(#vfx_mountain_fist_strike-knuckle)"/>
+<path d="M174.1 197.3A21 21 0 0 0 205.6 207.6A16.4 16.4 0 0 1 174.1 197.3Z" fill="#4A425E" opacity=".75"/>
+<path d="M178.5 181.6A17.6 17.6 0 0 1 197.8 173.2" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity=".95"/>
+</g>
+<path d="M184 90C164 96 132 100 102 94" fill="none" stroke="#C9954C" stroke-width="9.0" stroke-linecap="round" opacity=".6" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M184 90C164 96 132 100 102 94" fill="none" stroke="#F6F2FB" stroke-width="6.0" stroke-linecap="round" opacity=".6" transform="translate(0 -2.6)"/>
+<path d="M184 90C164 96 132 100 102 94" fill="none" stroke="#1F1A30" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M184 90C164 96 132 100 102 94" fill="none" stroke="#FFD27A" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+<path d="M186 132C166 138 134 142 104 136" fill="none" stroke="#C9954C" stroke-width="9.0" stroke-linecap="round" opacity=".6" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M186 132C166 138 134 142 104 136" fill="none" stroke="#F6F2FB" stroke-width="6.0" stroke-linecap="round" opacity=".6" transform="translate(0 -2.6)"/>
+<path d="M186 132C166 138 134 142 104 136" fill="none" stroke="#1F1A30" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M186 132C166 138 134 142 104 136" fill="none" stroke="#FFD27A" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+<path d="M184 172C164 178 132 182 102 176" fill="none" stroke="#C9954C" stroke-width="9.0" stroke-linecap="round" opacity=".6" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M184 172C164 178 132 182 102 176" fill="none" stroke="#F6F2FB" stroke-width="6.0" stroke-linecap="round" opacity=".6" transform="translate(0 -2.6)"/>
+<path d="M184 172C164 178 132 182 102 176" fill="none" stroke="#1F1A30" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M184 172C164 178 132 182 102 176" fill="none" stroke="#FFD27A" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+<path d="M160 52Q152 68 160 84" fill="none" stroke="#1F1A30" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M163 54Q155 68 163 82" fill="none" stroke="#F6F2FB" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+<path d="M166 96Q158 111 166 126" fill="none" stroke="#1F1A30" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M169 98Q161 111 169 124" fill="none" stroke="#F6F2FB" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+<path d="M166 138Q158 152 166 166" fill="none" stroke="#1F1A30" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M169 140Q161 152 169 164" fill="none" stroke="#F6F2FB" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+<path d="M158 178Q150 191 158 204" fill="none" stroke="#1F1A30" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M161 180Q153 191 161 202" fill="none" stroke="#F6F2FB" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+<circle cx="128" cy="92" r="28" fill="url(#vfx_mountain_fist_strike-ember)" opacity=".8"/>
+<path d="M112 58 L113.9 63.6 L117.5 68.3 L120.2 73.5 L124 78 L122.8 82.8 L118.9 86.5 L118.7 91.8 L116 96 L119.4 99.6 L122.1 103.9 L126.9 106.1 L130 110 L127.4 114.1 L128 119.3 L125.8 123.6 L124 128" fill="none" stroke="#C9954C" stroke-width="12.0" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#vfx_mountain_fist_strike-glow)"/>
+<path d="M124 78 L128 77.6 L131.2 75.4 L134.5 73.4 L138 72 L137.8 68.6 L140.7 66.2 L140.6 62.9 L142 60" fill="none" stroke="#1F1A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124 78 L128 77.6 L131.2 75.4 L134.5 73.4 L138 72 L137.8 68.6 L140.7 66.2 L140.6 62.9 L142 60" fill="none" stroke="#FFD27A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 58 L113.9 63.6 L117.5 68.3 L120.2 73.5 L124 78 L122.8 82.8 L118.9 86.5 L118.7 91.8 L116 96 L119.4 99.6 L122.1 103.9 L126.9 106.1 L130 110 L127.4 114.1 L128 119.3 L125.8 123.6 L124 128" fill="none" stroke="#1F1A30" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 58 L113.9 63.6 L117.5 68.3 L120.2 73.5 L124 78 L122.8 82.8 L118.9 86.5 L118.7 91.8 L116 96 L119.4 99.6 L122.1 103.9 L126.9 106.1 L130 110 L127.4 114.1 L128 119.3 L125.8 123.6 L124 128" fill="none" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 58 L113.9 63.6 L117.5 68.3 L120.2 73.5 L124 78 L122.8 82.8 L118.9 86.5 L118.7 91.8 L116 96 L119.4 99.6 L122.1 103.9 L126.9 106.1 L130 110 L127.4 114.1 L128 119.3 L125.8 123.6 L124 128" fill="none" stroke="#FFF1C0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<path d="M106 168 L109 171 L111.8 174.2 L114.4 177.6 L118 180 L116.6 184.7 L113.6 188.8 L111.9 193.4 L110 198" fill="none" stroke="#C9954C" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#vfx_mountain_fist_strike-glow)"/>
+<path d="M106 168 L109 171 L111.8 174.2 L114.4 177.6 L118 180 L116.6 184.7 L113.6 188.8 L111.9 193.4 L110 198" fill="none" stroke="#1F1A30" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 168 L109 171 L111.8 174.2 L114.4 177.6 L118 180 L116.6 184.7 L113.6 188.8 L111.9 193.4 L110 198" fill="none" stroke="#FFD27A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 168 L109 171 L111.8 174.2 L114.4 177.6 L118 180 L116.6 184.7 L113.6 188.8 L111.9 193.4 L110 198" fill="none" stroke="#FFF1C0" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<path d="M192 96 L194.9 99.1 L197.5 102.5 L200.9 105.1 L204 108 L202.6 111.8 L200.2 115.1 L197.7 118.3 L196 122" fill="none" stroke="#C9954C" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85" filter="url(#vfx_mountain_fist_strike-glow)"/>
+<path d="M192 96 L194.9 99.1 L197.5 102.5 L200.9 105.1 L204 108 L202.6 111.8 L200.2 115.1 L197.7 118.3 L196 122" fill="none" stroke="#1F1A30" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 96 L194.9 99.1 L197.5 102.5 L200.9 105.1 L204 108 L202.6 111.8 L200.2 115.1 L197.7 118.3 L196 122" fill="none" stroke="#FFD27A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 96 L194.9 99.1 L197.5 102.5 L200.9 105.1 L204 108 L202.6 111.8 L200.2 115.1 L197.7 118.3 L196 122" fill="none" stroke="#FFF1C0" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<path d="M104 132C110 120 128 120 144 132C156 140 166 152 166 162C166 171 158 175 150 172C136 166 118 154 106 144C100 139 100 136 104 132Z" fill="#1F1A30" stroke="#1F1A30" stroke-width="7" stroke-linejoin="round"/>
+<path d="M104 132C110 120 128 120 144 132C156 140 166 152 166 162C166 171 158 175 150 172C136 166 118 154 106 144C100 139 100 136 104 132Z" fill="url(#vfx_mountain_fist_strike-face)"/>
+<g clip-path="url(#vfx_mountain_fist_strike-clipThumb)"><path d="M100 134C110 118 130 118 146 130C158 138 168 150 168 160C158 146 146 136 134 130C120 124 108 126 100 134Z" fill="#F6F2FB" opacity=".95"/><path d="M100 142C112 154 130 166 148 174C160 178 168 170 168 160C164 170 156 172 148 168C132 160 116 150 104 140Z" fill="#4A425E" opacity=".92"/></g>
+<path d="M126 124Q122 136 130 152" fill="none" stroke="#C9954C" stroke-width="6.3" stroke-linecap="round" opacity=".6" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M126 124Q122 136 130 152" fill="none" stroke="#F6F2FB" stroke-width="4.2" stroke-linecap="round" opacity=".6" transform="translate(0 -2.6)"/>
+<path d="M126 124Q122 136 130 152" fill="none" stroke="#1F1A30" stroke-width="5.0" stroke-linecap="round"/>
+<path d="M126 124Q122 136 130 152" fill="none" stroke="#FFD27A" stroke-width="0.8" stroke-linecap="round" opacity=".7"/>
+<path d="M150 154C158 148 166 152 166 160C166 166 160 170 154 166C148 162 146 158 150 154Z" fill="#1F1A30" opacity=".9"/><path d="M152 156C158 152 163 155 163 160C163 164 159 167 155 164C151 161 150 158 152 156Z" fill="#D6CFE2"/>
+<path d="M150 42L162 40L156 52Z" fill="#1F1A30" opacity=".85"/><path d="M112 206L124 210L110 214Z" fill="#1F1A30" opacity=".85"/><path d="M100 74L108 72L102 82Z" fill="#F6F2FB" opacity=".8"/>
+<g fill="#1F1A30" opacity=".45"><circle cx="140" cy="146" r="1.8"/><circle cx="160" cy="72" r="1.6"/><circle cx="120" cy="188" r="1.5"/><circle cx="62" cy="122" r="1.6"/><circle cx="72" cy="162" r="1.4"/><circle cx="170" cy="196" r="1.5"/></g>
+<g fill="#FFFFFF" opacity=".6"><circle cx="136" cy="140" r="1.6"/><circle cx="156" cy="66" r="1.4"/><circle cx="58" cy="116" r="1.4"/></g>
+<path d="M106 70C128 54 152 44 172 46" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+</g>
+<circle cx="214" cy="104" r="12" fill="#FFF6D8" opacity=".9" filter="url(#vfx_mountain_fist_strike-soft)"/>
+<path d="M0 -1Q0.12 -0.12 1 0Q0.12 0.12 0 1Q-0.12 0.12 -1 0Q-0.12 -0.12 0 -1Z" transform="translate(216 102) scale(20)" fill="#FFFFFF" opacity="0.95"/>
+<circle cx="54" cy="48" r="3.5" fill="#F2DEB0" opacity=".85"/>
+<circle cx="230" cy="46" r="3" fill="#F2DEB0" opacity=".85"/>
+<circle cx="230" cy="200" r="3" fill="#F2DEB0" opacity=".85"/>
+<circle cx="72" cy="222" r="3.5" fill="#F2DEB0" opacity=".85"/>
+<circle cx="236" cy="140" r="2.5" fill="#F2DEB0" opacity=".85"/>
+</svg>

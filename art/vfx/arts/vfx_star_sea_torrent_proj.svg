@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 200 100">
+  <defs>
+    <linearGradient id="vfx_star_sea_torrent_proj-ribbon" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="186" y2="0">
+      <stop offset="0" stop-color="#12306E" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#12306E" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#2A78C8"/>
+      <stop offset=".8" stop-color="#5CC0E8"/>
+      <stop offset="1" stop-color="#C8F4FF"/>
+    </linearGradient>
+    <linearGradient id="vfx_star_sea_torrent_proj-edge" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="186" y2="0">
+      <stop offset="0" stop-color="#0E2258" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#0E2258" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1E5FA8" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="vfx_star_sea_torrent_proj-topline" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="180" y2="0">
+      <stop offset="0" stop-color="#8FDCFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C8F4FF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="vfx_star_sea_torrent_proj-head" gradientUnits="userSpaceOnUse" cx="178" cy="52" r="24">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset=".3" stop-color="#E6F8FF" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#8FDCFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#3FA7D6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_star_sea_torrent_proj-haze" gradientUnits="userSpaceOnUse" cx="110" cy="52" r="90" gradientTransform="matrix(1 0 0 .32 0 35)">
+      <stop offset="0" stop-color="#3FA7D6" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#1E5FA8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="vfx_star_sea_torrent_proj-soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <path id="vfx_star_sea_torrent_proj-star" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" fill="#FFFFFF"/>
+  </defs>
+
+  <!-- deep-sea haze behind the stream -->
+  <ellipse cx="110" cy="52" rx="90" ry="30" fill="url(#vfx_star_sea_torrent_proj-haze)"/>
+
+  <!-- two thin companion wisps -->
+  <path d="M30 32C70 18 110 44 150 30C164 25 174 30 182 40L180 44C172 36 164 32 152 36C112 50 72 24 34 36Z" fill="#3FA7D6" opacity=".55"/>
+  <path d="M40 72C80 84 120 58 156 68C168 71 176 66 184 60L185 64C176 72 166 76 154 73C118 64 80 90 42 76Z" fill="#1E5FA8" opacity=".6"/>
+
+  <!-- main ribbon of starry water: thin tail at left, swelling to the head at right -->
+  <path d="M6 56C50 24 80 70 118 44C150 22 172 30 190 46C194 52 194 56 188 62C170 56 150 50 120 60C85 82 55 40 10 60Z" fill="url(#vfx_star_sea_torrent_proj-edge)" transform="translate(1.5 2)"/>
+  <path d="M6 56C50 24 80 70 118 44C150 22 172 30 190 46C194 52 194 56 188 62C170 56 150 50 120 60C85 82 55 40 10 60Z" fill="url(#vfx_star_sea_torrent_proj-ribbon)" stroke="url(#vfx_star_sea_torrent_proj-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- inner current: a lighter band inside the ribbon -->
+  <path d="M40 46C70 36 90 62 120 48C148 36 166 40 180 50" fill="none" stroke="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-opacity=".7"/>
+  <!-- top light line -->
+  <path d="M20 52C56 30 84 68 118 46C148 26 168 32 184 46" fill="none" stroke="url(#vfx_star_sea_torrent_proj-topline)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- dark under-current -->
+  <path d="M50 62C80 60 96 68 122 58C146 50 164 50 180 58" fill="none" stroke="#0E2258" stroke-width="2" stroke-linecap="round" stroke-opacity=".55"/>
+
+  <!-- stars riding in the water -->
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(150 42) scale(8)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(126 52) scale(5.5)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(98 56) scale(7)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(72 46) scale(5)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(48 52) scale(6)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(28 58) scale(4)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(166 60) scale(4.5)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(112 36) scale(4)"/>
+  <!-- stardust: white and faint gold motes -->
+  <g fill="#FFFFFF" opacity=".95">
+    <circle cx="140" cy="54" r="1.6"/><circle cx="86" cy="50" r="1.4"/><circle cx="60" cy="42" r="1.3"/><circle cx="36" cy="64" r="1.2"/><circle cx="160" cy="36" r="1.4"/><circle cx="176" cy="64" r="1.3"/>
+  </g>
+  <g fill="#FFF6C8" opacity=".9">
+    <circle cx="132" cy="46" r="1.2"/><circle cx="80" cy="62" r="1.1"/><circle cx="110" cy="60" r="1"/><circle cx="56" cy="56" r="1"/><circle cx="18" cy="56" r=".9"/>
+  </g>
+
+  <!-- head: white-hot star with a halo -->
+  <circle cx="178" cy="52" r="24" fill="url(#vfx_star_sea_torrent_proj-head)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(180 52) scale(20 14)" fill="#8FDCFF" opacity=".8"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(180 52) scale(15 11)"/>
+  <use href="#vfx_star_sea_torrent_proj-star" transform="translate(180 52) rotate(45) scale(7)"/>
+  <circle cx="180" cy="52" r="4" fill="#FFFFFF"/>
+</svg>

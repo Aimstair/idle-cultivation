@@ -134,6 +134,13 @@
 | 77 | Sect-owned shared site? | **Yes, when Sects arrive** |
 | 78 | Which Immortal Plane realm does the Fire & Wind Calamity gate? | **Earth Immortal → Heaven Immortal** |
 
+## Battle screen (decided 2026-10-19, user)
+| # | Question | Decision |
+|---|---|---|
+| 79 | When is a zone cleared? | **20 wins** clears a zone and opens the next; clearing Zone 3 unlocks the boss (locked shield until then) |
+| 80 | Top bar on the Battle screen? | **None.** The fighters' nameplates and HP/Qi bars replace it |
+| 81 | Zone selector on the Battle screen? | **No.** A zone progress rail at the top shows progress; zones auto-advance; farming a specific zone is chosen on the stage map. That row holds the equipped combat arts (cooldown medallions) and the boss button instead |
+
 ## Already resolved (will be removed from the docs)
 - Prestige layer (Rebirth is in) · body breakthrough failure (HP check, no roll) · a second Training slot (Karma perk) · healer pets (allowed) · Master Smith bonus · Qi overflow (#7) · Planes 5–10 length (shorter, with deep systems) · post-breakthrough retreat loop (Consolidating).
 

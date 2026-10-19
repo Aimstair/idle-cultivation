@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="vfx_demon_flame_impact-halo" gradientUnits="userSpaceOnUse" cx="120" cy="118" r="118">
+      <stop offset="0" stop-color="#9A6AE8" stop-opacity=".4"/>
+      <stop offset=".4" stop-color="#B0102A" stop-opacity=".3"/>
+      <stop offset=".75" stop-color="#2A0840" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_demon_flame_impact-flash" gradientUnits="userSpaceOnUse" cx="120" cy="118" r="54">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#E6D6FF" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#9A6AE8" stop-opacity=".6"/>
+      <stop offset=".8" stop-color="#B0102A" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#5A0A24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_demon_flame_impact-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D8204A"/>
+      <stop offset=".4" stop-color="#B0102A"/>
+      <stop offset=".75" stop-color="#5A0A24"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_impact-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C890FF"/>
+      <stop offset=".5" stop-color="#9A6AE8"/>
+      <stop offset="1" stop-color="#7A1458" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_impact-tCore" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#E6D6FF"/>
+      <stop offset="1" stop-color="#C890FF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- a jagged crimson-black shard flying +x -->
+    <linearGradient id="vfx_demon_flame_impact-shard" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1A0410"/>
+      <stop offset=".45" stop-color="#B0102A"/>
+      <stop offset="1" stop-color="#FF6AA8"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_impact-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9A6AE8" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#C890FF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="vfx_demon_flame_impact-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="vfx_demon_flame_impact-blur1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <g id="vfx_demon_flame_impact-tongue">
+      <path d="M0 0C-15 -4 -21 -22 -14 -36C-10 -44 -13 -52 -5 -60C-2 -66 4 -70 6 -78C9 -66 5 -58 11 -50C19 -38 17 -22 9 -10C7 -5 4 -2 0 0Z" fill="#1A0410" opacity=".6" transform="scale(1.12) translate(0 2)"/>
+      <path d="M0 0C-15 -4 -21 -22 -14 -36C-10 -44 -13 -52 -5 -60C-2 -66 4 -70 6 -78C9 -66 5 -58 11 -50C19 -38 17 -22 9 -10C7 -5 4 -2 0 0Z" fill="url(#vfx_demon_flame_impact-tOuter)"/>
+      <path d="M0 0C-9 -3 -13 -16 -8 -27C-5 -34 -7 -40 -2 -46C0 -50 3 -53 4 -58C6 -50 3 -44 7 -38C12 -29 10 -17 5 -8C3 -4 2 -1 0 0Z" fill="url(#vfx_demon_flame_impact-tMid)"/>
+      <path d="M0 0C-5 -2 -7 -10 -4 -17C-2 -22 -3 -26 0 -30C1 -32 2 -34 2 -37C3 -32 2 -28 4 -24C7 -18 5 -10 3 -5C2 -2 1 -1 0 0Z" fill="url(#vfx_demon_flame_impact-tCore)"/>
+    </g>
+    <g id="vfx_demon_flame_impact-shardShape">
+      <path d="M0 -6L22 -4L38 0L22 5L0 7L8 0Z" fill="url(#vfx_demon_flame_impact-shard)"/>
+      <path d="M8 -3L24 -2L34 0" fill="none" stroke="#FFD0E8" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="vfx_demon_flame_impact-fly">
+      <rect x="-28" y="-1.5" width="28" height="3" rx="1.5" fill="url(#vfx_demon_flame_impact-streak)"/>
+      <circle cx="2" cy="0" r="4" fill="#E6D6FF"/>
+      <circle cx="2" cy="0" r="2" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- 1 halo + black smoke curls at the rim -->
+  <circle cx="120" cy="118" r="118" fill="url(#vfx_demon_flame_impact-halo)"/>
+  <g fill="none" stroke="#1A0410" stroke-linecap="round" opacity=".7" filter="url(#vfx_demon_flame_impact-blur1)">
+    <path d="M40 90C26 78 30 58 48 54C34 62 34 76 46 84" stroke-width="7"/>
+    <path d="M198 82C214 70 210 50 192 46C206 54 206 68 194 76" stroke-width="7"/>
+    <path d="M56 190C44 198 48 214 62 214C50 210 50 198 60 194" stroke-width="6"/>
+    <path d="M186 186C198 194 194 210 180 210C192 206 192 194 182 190" stroke-width="6"/>
+    <path d="M120 26C112 18 116 6 128 6" stroke-width="5"/>
+  </g>
+
+  <!-- 2 crimson-black tongues bursting out, uneven -->
+  <g>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(110 80) rotate(-10) scale(1.4)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(146 84) rotate(36) scale(1.1)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(84 90) rotate(-44) scale(1.0)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(168 112) rotate(76) scale(.9)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(70 118) rotate(-84) scale(.8)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(162 146) rotate(128) scale(.7)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(82 150) rotate(-132) scale(.65)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(126 162) rotate(174) scale(.6)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(134 76) rotate(16) scale(.6)"/>
+    <use href="#vfx_demon_flame_impact-tongue" transform="translate(98 78) rotate(-26) scale(.55)"/>
+  </g>
+
+  <!-- 3 jagged shards flung out -->
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(150 96) rotate(-40)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(162 124) rotate(10) scale(1.1)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(150 150) rotate(58) scale(.9)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(92 154) rotate(128) scale(.85)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(80 122) rotate(186) scale(1.0)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(92 94) rotate(-134) scale(.9)"/>
+  <use href="#vfx_demon_flame_impact-shardShape" transform="translate(120 84) rotate(-90) scale(.8)"/>
+
+  <!-- 4 broken ring: black edge, crimson, pink inner line -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#1A0410" stroke-width="8" opacity=".7" filter="url(#vfx_demon_flame_impact-soft)">
+      <path d="M58 150A66 60 0 0 1 78 70"/>
+      <path d="M118 56A66 60 0 0 1 182 96"/>
+      <path d="M184 136A66 60 0 0 1 134 178"/>
+    </g>
+    <g stroke="#B0102A" stroke-width="4.5">
+      <path d="M58 150A66 60 0 0 1 78 70"/>
+      <path d="M118 56A66 60 0 0 1 182 96"/>
+      <path d="M184 136A66 60 0 0 1 134 178"/>
+    </g>
+    <g stroke="#FF6AA8" stroke-width="1.8" opacity=".95">
+      <path d="M60 146A62 56 0 0 1 80 74"/>
+      <path d="M120 60A62 56 0 0 1 178 98"/>
+      <path d="M180 136A62 56 0 0 1 134 174"/>
+    </g>
+  </g>
+
+  <!-- 5 violet flash + tall star glint -->
+  <circle cx="120" cy="118" r="54" fill="url(#vfx_demon_flame_impact-flash)"/>
+  <path d="M120 66Q122 116 158 118Q122 120 120 170Q118 120 82 118Q118 116 120 66Z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M120 100Q121 117 138 118Q121 119 120 136Q119 119 102 118Q119 117 120 100Z" fill="#E6D6FF" transform="rotate(45 120 118)" opacity=".8"/>
+
+  <!-- 6 violet sparks with streaks, pink embers -->
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(204 70) rotate(-34) scale(1.1)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(220 134) rotate(10)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(44 62) rotate(-146)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(24 128) rotate(170) scale(.9)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(88 22) rotate(-106) scale(.9)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(158 20) rotate(-64) scale(.8)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(70 206) rotate(124) scale(.75)"/>
+  <use href="#vfx_demon_flame_impact-fly" transform="translate(178 204) rotate(52) scale(.8)"/>
+  <g fill="#FF6AA8">
+    <circle cx="190" cy="40" r="3"/><circle cx="48" cy="184" r="2.6"/><circle cx="210" cy="186" r="2.6"/><circle cx="34" cy="34" r="2.8"/><circle cx="124" cy="212" r="2.2"/>
+  </g>
+  <g fill="#EAD8FF">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(194 110) scale(6)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(46 100) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(132 30) scale(4.5)"/>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="760" viewBox="0 0 300 380">
+  <defs>
+    <!-- translucent bell body: strong gold at the edges (fresnel), nearly clear in the middle so the hero stays readable -->
+    <linearGradient id="vfx_golden_bell_guard_aura-body" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0">
+      <stop offset="0" stop-color="#FFE9A0" stop-opacity=".8"/>
+      <stop offset=".1" stop-color="#FFD45A" stop-opacity=".42"/>
+      <stop offset=".3" stop-color="#FFE7A0" stop-opacity=".06"/>
+      <stop offset=".7" stop-color="#FFD45A" stop-opacity=".06"/>
+      <stop offset=".9" stop-color="#D69A2A" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#9A5E14" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="vfx_golden_bell_guard_aura-shade" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="340">
+      <stop offset="0" stop-color="#FFF6C8" stop-opacity=".22"/>
+      <stop offset=".2" stop-color="#FFD45A" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#B8781C" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#7A4A10" stop-opacity=".22"/>
+    </linearGradient>
+    <!-- cast bronze-gold bands -->
+    <linearGradient id="vfx_golden_bell_guard_aura-band" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".35" stop-color="#FFD45A"/>
+      <stop offset=".75" stop-color="#D69A2A"/>
+      <stop offset="1" stop-color="#8A5010"/>
+    </linearGradient>
+    <linearGradient id="vfx_golden_bell_guard_aura-bandH" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".3" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#7A4A10" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5A3008" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="vfx_golden_bell_guard_aura-stud" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".45" stop-color="#FFD45A"/>
+      <stop offset="1" stop-color="#8A5010"/>
+    </radialGradient>
+    <radialGradient id="vfx_golden_bell_guard_aura-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE7A0" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#FFE7A0" stop-opacity=".04"/>
+      <stop offset=".8" stop-color="#FFD45A" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#D69A2A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vfx_golden_bell_guard_aura-floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE7A0" stop-opacity=".0"/>
+      <stop offset=".72" stop-color="#FFD45A" stop-opacity=".25"/>
+      <stop offset=".9" stop-color="#FFE7A0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#D69A2A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vfx_golden_bell_guard_aura-spec" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="310">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#FFFFFF" stop-opacity=".75"/>
+      <stop offset=".7" stop-color="#FFFFFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="vfx_golden_bell_guard_aura-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="vfx_golden_bell_guard_aura-blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+    <!-- bell silhouette, reused for glow, body and edge -->
+    <path id="vfx_golden_bell_guard_aura-bell" d="M150 36C112 42 86 62 80 96C74 130 66 190 54 256C48 290 40 316 30 334C70 346 230 346 270 334C260 316 252 290 246 256C234 190 226 130 220 96C214 62 188 42 150 36Z"/>
+    <!-- ruyi cloud scroll (one motif of the pattern band) -->
+    <g id="vfx_golden_bell_guard_aura-cloud" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-14 4C-18 -2 -12 -8 -6 -5C-4 -11 6 -11 7 -5C13 -8 19 -2 14 4C18 8 12 13 7 9C6 14 -4 14 -6 9C-11 13 -17 9 -14 4Z" stroke="#7A4A10" stroke-width="3.2" opacity=".75"/>
+      <path d="M-14 4C-18 -2 -12 -8 -6 -5C-4 -11 6 -11 7 -5C13 -8 19 -2 14 4C18 8 12 13 7 9C6 14 -4 14 -6 9C-11 13 -17 9 -14 4Z" stroke="#FFF1B8" stroke-width="1.6"/>
+      <circle r="2.4" fill="#FFF6C8" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- ambient gold glow behind the bell -->
+  <ellipse cx="150" cy="200" rx="150" ry="180" fill="url(#vfx_golden_bell_guard_aura-glow)"/>
+  <use href="#vfx_golden_bell_guard_aura-bell" fill="none" stroke="#FFD45A" stroke-width="14" opacity=".6" filter="url(#vfx_golden_bell_guard_aura-blur)"/>
+
+  <!-- floor ring: the resonance circle at the bell's mouth -->
+  <ellipse cx="150" cy="346" rx="146" ry="26" fill="url(#vfx_golden_bell_guard_aura-floor)"/>
+  <ellipse cx="150" cy="346" rx="124" ry="19" fill="none" stroke="#FFE7A0" stroke-width="2.4" opacity=".7"/>
+
+  <!-- bell body (translucent cast bronze-gold) -->
+  <use href="#vfx_golden_bell_guard_aura-bell" fill="url(#vfx_golden_bell_guard_aura-body)"/>
+  <use href="#vfx_golden_bell_guard_aura-bell" fill="url(#vfx_golden_bell_guard_aura-shade)"/>
+
+  <!-- specular stripe (light from top-left) -->
+  <path d="M96 92C92 150 82 220 68 300" fill="none" stroke="url(#vfx_golden_bell_guard_aura-spec)" stroke-width="14" stroke-linecap="round" filter="url(#vfx_golden_bell_guard_aura-blur2)"/>
+  <path d="M100 96C96 150 88 215 76 290" fill="none" stroke="url(#vfx_golden_bell_guard_aura-spec)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- shoulder band -->
+  <path d="M77 112C108 104 192 104 223 112L226 128C192 120 108 120 74 128Z" fill="url(#vfx_golden_bell_guard_aura-band)" opacity=".66"/>
+  <path d="M77 112C108 104 192 104 223 112L226 128C192 120 108 120 74 128Z" fill="url(#vfx_golden_bell_guard_aura-bandH)"/>
+  <path d="M79 113C110 106 190 106 221 113" fill="none" stroke="#FFF6C8" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+
+  <!-- studs (mei), two rows following the bell's curve -->
+  <g stroke="#7A4A10" stroke-width="1.6" transform="translate(0 16)">
+    <circle cx="92" cy="138" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="121" cy="131" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="150" cy="128" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="179" cy="131" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="208" cy="138" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="86" cy="166" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="118" cy="159" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="150" cy="156" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="182" cy="159" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+    <circle cx="214" cy="166" r="6" fill="url(#vfx_golden_bell_guard_aura-stud)"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".9" transform="translate(0 16)">
+    <circle cx="90" cy="136" r="1.8"/><circle cx="119" cy="129" r="1.8"/><circle cx="148" cy="126" r="1.8"/><circle cx="177" cy="129" r="1.8"/><circle cx="206" cy="136" r="1.8"/>
+    <circle cx="84" cy="164" r="1.8"/><circle cx="116" cy="157" r="1.8"/><circle cx="148" cy="154" r="1.8"/><circle cx="180" cy="157" r="1.8"/><circle cx="212" cy="164" r="1.8"/>
+  </g>
+
+  <!-- cloud pattern band (middle) -->
+  <g transform="translate(0 12)">
+  <path d="M74 192C110 182 190 182 226 192L230 222C190 212 110 212 70 222Z" fill="url(#vfx_golden_bell_guard_aura-band)" opacity=".3"/>
+  <path d="M75 193C110 184 190 184 225 193" fill="none" stroke="#7A4A10" stroke-width="2.2" opacity=".7"/>
+  <path d="M71 221C110 211 190 211 229 221" fill="none" stroke="#7A4A10" stroke-width="2.2" opacity=".7"/>
+  <path d="M76 191C110 182 190 182 224 191" fill="none" stroke="#FFF6C8" stroke-width="1.8" opacity=".8"/>
+  <use href="#vfx_golden_bell_guard_aura-cloud" transform="translate(92 208) scale(.95)"/>
+  <use href="#vfx_golden_bell_guard_aura-cloud" transform="translate(121 204)"/>
+  <use href="#vfx_golden_bell_guard_aura-cloud" transform="translate(150 203)"/>
+  <use href="#vfx_golden_bell_guard_aura-cloud" transform="translate(179 204)"/>
+  <use href="#vfx_golden_bell_guard_aura-cloud" transform="translate(208 208) scale(.95)"/>
+  </g>
+
+  <!-- lower band + flared mouth rim -->
+  <path d="M46 286C100 274 200 274 254 286L258 302C200 290 100 290 42 302Z" fill="url(#vfx_golden_bell_guard_aura-band)" opacity=".66"/>
+  <path d="M46 286C100 274 200 274 254 286L258 302C200 290 100 290 42 302Z" fill="url(#vfx_golden_bell_guard_aura-bandH)"/>
+  <path d="M48 287C100 276 200 276 252 287" fill="none" stroke="#FFF6C8" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  <!-- mouth lip: thick ring seen slightly from above -->
+  <path d="M30 334C70 318 230 318 270 334C262 352 234 358 150 358C66 358 38 352 30 334Z" fill="url(#vfx_golden_bell_guard_aura-band)" opacity=".95"/>
+  <path d="M30 334C70 318 230 318 270 334C262 352 234 358 150 358C66 358 38 352 30 334Z" fill="url(#vfx_golden_bell_guard_aura-bandH)"/>
+  <path d="M38 332C78 320 222 320 262 332" fill="none" stroke="#FFF6C8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  <path d="M44 344C90 352 210 352 256 344" fill="none" stroke="#7A4A10" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <!-- dark bronze edge on the silhouette (keeps the bell crisp on pale maps) -->
+  <use href="#vfx_golden_bell_guard_aura-bell" fill="none" stroke="#7A4A10" stroke-width="3" stroke-linejoin="round" opacity=".85"/>
+  <path d="M30 334C70 318 230 318 270 334C262 352 234 358 150 358C66 358 38 352 30 334Z" fill="none" stroke="#7A4A10" stroke-width="2.6" stroke-linejoin="round" opacity=".85"/>
+
+  <!-- crown loop (handle) -->
+  <path d="M150 36C140 34 136 26 136 20C136 12 142 6 150 6C158 6 164 12 164 20C164 26 160 34 150 36Z" fill="url(#vfx_golden_bell_guard_aura-band)" stroke="#7A4A10" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="150" cy="20" r="5" fill="none" stroke="#7A4A10" stroke-width="2.4" opacity=".8"/>
+  <path d="M142 14C144 10 148 8 152 9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M128 42C136 36 164 36 172 42" fill="none" stroke="#FFF6C8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+
+  <!-- glints -->
+  <g fill="#FFFFFF">
+    <path d="M232 112Q233.3 122.7 244 124Q233.3 125.3 232 136Q230.7 125.3 220 124Q230.7 122.7 232 112Z"/>
+    <path d="M70 250Q71 258 78 259Q71 260 70 268Q69 260 62 259Q69 258 70 250Z"/>
+    <path d="M236 300Q236.8 306.2 243 307Q236.8 307.8 236 314Q235.2 307.8 229 307Q235.2 306.2 236 300Z" opacity=".9"/>
+  </g>
+</svg>

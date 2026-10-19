@@ -1,0 +1,29 @@
+{
+  "art": "earth_wall", "name": "Earth Wall", "element": "Earth", "target": "self",
+  "parts": {
+    "ground": { "file": "vfx_earth_wall_ground.svg", "display": [160, 80],  "anchor": [0.5, 1.0] },
+    "aura":   { "file": "vfx_earth_wall_aura.svg",   "display": [150, 190], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 200, "part": "kit:fx_glow", "at": "hero.feet", "offset": [34, 0], "tint": "#FFB84A", "scale": [0.4, 1.4], "opacity": [0, 0.9], "ease": "easeOut", "squashY": 0.4 },
+    { "t": 60,  "dur": 260, "part": "kit:fx_ring", "at": "hero.feet", "offset": [34, 0], "tint": "#C9954C", "scale": [0.3, 1.3], "opacity": [0.9, 0], "ease": "easeOut", "squashY": 0.3 },
+    { "t": 140, "dur": 220, "part": "ground", "at": "hero.feet", "offset": [34, 0], "scale": [0.6, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 200, "dur": 240, "part": "aura", "from": "hero.center", "fromOffset": [0, 70], "to": "hero.center", "toOffset": [0, 0], "scale": [1, 1], "opacity": [0, 1], "ease": "easeOutBack", "clipBelow": "ground" },
+    { "t": 440, "dur": 420, "part": "ground", "at": "hero.feet", "offset": [34, 0], "scale": [1.0, 1.08], "opacity": [1, 0], "ease": "easeOut" }
+  ],
+  "loop": { "part": "aura", "durationMs": 14000, "pulse": { "opacity": [0.92, 1.0], "periodMs": 2200 } },
+  "onEnd": [
+    { "t": 0,   "dur": 120, "part": "aura",   "at": "hero.center", "scale": [1.0, 1.03], "opacity": [1, 1], "ease": "easeOut" },
+    { "t": 120, "dur": 360, "part": "aura",   "from": "hero.center", "fromOffset": [0, 0], "to": "hero.center", "toOffset": [0, 40], "scale": [1.0, 0.9], "opacity": [1, 0], "ease": "easeIn", "clipBelow": "ground" },
+    { "t": 120, "dur": 420, "part": "ground", "at": "hero.feet", "offset": [34, 0], "scale": [0.8, 1.15], "opacity": [1, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 440, "hitStopMs": 40, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_shard", "count": 8,  "tint": "#C9954C", "at": "hero.feet", "spread": 70, "dur": 420, "gravity": true },
+    { "kit": "fx_smoke", "count": 5,  "tint": "#E9D3A8", "at": "hero.feet", "spread": 80, "dur": 640 },
+    { "kit": "fx_shard", "count": 10, "tint": "#A69EB8", "at": "hero.center", "spread": 80, "dur": 460, "gravity": true, "when": "onEnd" },
+    { "kit": "fx_smoke", "count": 4,  "tint": "#E9D3A8", "at": "hero.feet", "spread": 90, "dur": 600, "when": "onEnd" }
+  ],
+  "heroPose": "cast", "sfx": ["cast_earth", "hit_earth", "shield_up"],
+  "notes": "A rampart of basalt columns bursts up out of the ground (clipBelow: hide the aura below the ground line while it rises) and lands at hitAt with a 2 px thud; it stands in the aura's right half (canvas x 160-300), tops below the hero's chest, so it sits between the hero and the enemy without hiding his face. Taunt: draw the pet behind the wall. onEnd fires on break or expiry: the columns sink and crumble into stone shards (gravity: particles fall)."
+}

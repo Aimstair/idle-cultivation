@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="vfx_verdant_heal_cast-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset=".2" stop-color="#E8FFF2" stop-opacity=".85"/><stop offset=".5" stop-color="#5CD9A8" stop-opacity=".3"/><stop offset=".8" stop-color="#157A58" stop-opacity=".1"/><stop offset="1" stop-color="#0B4A36" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vfx_verdant_heal_cast-rim" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#157A58" stop-opacity="0"/><stop offset=".86" stop-color="#2BA37A" stop-opacity=".35"/><stop offset=".92" stop-color="#C8FFE6" stop-opacity=".75"/><stop offset="1" stop-color="#0B4A36" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vfx_verdant_heal_cast-petalO" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0E5A44"/><stop offset=".45" stop-color="#2BA37A"/><stop offset="1" stop-color="#8FEAC2"/></linearGradient>
+    <linearGradient id="vfx_verdant_heal_cast-petalI" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5CD9A8"/><stop offset=".55" stop-color="#C8FFE6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <radialGradient id="vfx_verdant_heal_cast-core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFFBE0"/><stop offset="1" stop-color="#9CEFC4" stop-opacity="0"/></radialGradient>
+    <filter id="vfx_verdant_heal_cast-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    
+    <linearGradient id="vfx_verdant_heal_cast-leafL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4FCF95"/><stop offset=".55" stop-color="#9CEFC4"/><stop offset="1" stop-color="#F4FFF6"/></linearGradient>
+    <linearGradient id="vfx_verdant_heal_cast-leafD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0B4A36"/><stop offset=".5" stop-color="#157A58"/><stop offset="1" stop-color="#2BA37A"/></linearGradient>
+    <g id="vfx_verdant_heal_cast-leaf">
+      <path d="M0 -30C14 -22 19 -4 14 14C10 24 4 29 0 30C-4 29 -10 24 -14 14C-19 -4 -14 -22 0 -30Z" fill="#0B4A36"/>
+      <path d="M0 -27C12 -20 16 -4 12 13C8 21 3 26 0 27Z" fill="url(#vfx_verdant_heal_cast-leafD)"/>
+      <path d="M0 -27C-12 -20 -16 -4 -12 13C-8 21 -3 26 0 27Z" fill="url(#vfx_verdant_heal_cast-leafL)"/>
+      <path d="M0 -24V26" stroke="#EAFFF4" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".9"/>
+      <path d="M0 -12C-5 -11 -8 -8 -10 -4M0 -2C-5 0 -9 3 -11 8M0 8C-4 10 -7 13 -9 18M0 -12C5 -11 8 -8 10 -4M0 -2C5 0 9 3 11 8M0 8C4 10 7 13 9 18" stroke="#EAFFF4" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+      <path d="M-4 -20C-9 -14 -11 -6 -10 2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".5"/>
+    </g>
+    <g id="vfx_verdant_heal_cast-petO"><path d="M0 0C15 -12 17 -36 0 -50C-17 -36 -15 -12 0 0Z" fill="#0B4A36"/><path d="M0 -2C12 -12 14 -33 0 -46C-14 -33 -12 -12 0 -2Z" fill="url(#vfx_verdant_heal_cast-petalO)"/><path d="M0 -6V-40" stroke="#C8FFE6" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M-5 -16C-8 -24 -7 -32 -3 -38" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55"/></g>
+    <g id="vfx_verdant_heal_cast-petI"><path d="M0 0C11 -8 12 -24 0 -34C-12 -24 -11 -8 0 0Z" fill="#157A58"/><path d="M0 -1.5C9 -8 10 -22 0 -31C-10 -22 -9 -8 0 -1.5Z" fill="url(#vfx_verdant_heal_cast-petalI)"/><path d="M0 -4V-26" stroke="#5CD9A8" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></g>
+  </defs>
+<circle cx="80" cy="80" r="78" fill="url(#vfx_verdant_heal_cast-glow)" filter="url(#vfx_verdant_heal_cast-blur)"/>
+<circle cx="80" cy="80" r="76" fill="url(#vfx_verdant_heal_cast-rim)"/>
+<use href="#vfx_verdant_heal_cast-leaf" transform="translate(52 128.5) rotate(-150) scale(0.5)"/>
+<use href="#vfx_verdant_heal_cast-leaf" transform="translate(52 31.5) rotate(-30) scale(0.5)"/>
+<use href="#vfx_verdant_heal_cast-leaf" transform="translate(136 80) rotate(90) scale(0.5)"/>
+<use href="#vfx_verdant_heal_cast-leaf" transform="translate(99.2 132.6) rotate(160) scale(0.4)"/>
+<use href="#vfx_verdant_heal_cast-leaf" transform="translate(99.2 27.4) rotate(20) scale(0.4)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(22.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(67.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(112.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(157.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(202.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(247.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(292.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petO" transform="translate(80 80) rotate(337.5) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(0) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(60) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(120) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(180) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(240) scale(1.3)"/>
+<use href="#vfx_verdant_heal_cast-petI" transform="translate(80 80) rotate(300) scale(1.3)"/>
+<circle cx="80" cy="80" r="16" fill="url(#vfx_verdant_heal_cast-core)"/>
+<circle cx="80" cy="80" r="7" fill="#FFFFFF"/>
+<path d="M0 -1Q0.12 -0.12 1 0Q0.12 0.12 0 1Q-0.12 0.12 -1 0Q-0.12 -0.12 0 -1Z" transform="translate(80 80) scale(22)" fill="#FFFFFF" opacity="0.95"/>
+<circle cx="44" cy="36" r="7.700000000000001" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(44 36) scale(6)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="122" cy="44" r="6.6000000000000005" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(122 44) scale(5.1)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="128" cy="118" r="6.6000000000000005" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(128 118) scale(5.1)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="40" cy="124" r="5.5" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(40 124) scale(4.2)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="80" cy="20" r="5.5" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(80 20) scale(4.2)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="142" cy="80" r="5.5" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(142 80) scale(4.2)" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="22" cy="78" r="5.5" fill="#C8FFE6" opacity=".35"/>
+<path d="M0 -1Q0.18 -0.18 1 0Q0.18 0.18 0 1Q-0.18 0.18 -1 0Q-0.18 -0.18 0 -1Z" transform="translate(22 78) scale(4.2)" fill="#FFFFFF" opacity="0.9"/>
+</svg>

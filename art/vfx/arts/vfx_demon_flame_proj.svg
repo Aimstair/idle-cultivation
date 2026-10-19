@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 200 100">
+  <defs>
+    <!-- black-crimson trail fading left -->
+    <linearGradient id="vfx_demon_flame_proj-trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1A0410" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#5A0A24" stop-opacity=".5"/>
+      <stop offset=".75" stop-color="#B0102A" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#9A6AE8" stop-opacity=".8"/>
+    </linearGradient>
+    <radialGradient id="vfx_demon_flame_proj-halo" gradientUnits="userSpaceOnUse" cx="140" cy="50" r="62">
+      <stop offset="0" stop-color="#9A6AE8" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#B0102A" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity="0"/>
+    </radialGradient>
+    <!-- lance body across its width: black-plum edges, crimson, violet, white core -->
+    <linearGradient id="vfx_demon_flame_proj-lance" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A0410"/>
+      <stop offset=".18" stop-color="#5A0A24"/>
+      <stop offset=".36" stop-color="#B0102A"/>
+      <stop offset=".5" stop-color="#D8204A"/>
+      <stop offset=".64" stop-color="#B0102A"/>
+      <stop offset=".82" stop-color="#5A0A24"/>
+      <stop offset="1" stop-color="#1A0410"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_proj-core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A6AE8" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#C890FF"/>
+      <stop offset=".5" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#C890FF"/>
+      <stop offset="1" stop-color="#9A6AE8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_proj-coreX" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C890FF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#E6D6FF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <!-- tongues licking back (left) off the shaft -->
+    <linearGradient id="vfx_demon_flame_proj-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D8204A"/>
+      <stop offset=".4" stop-color="#B0102A"/>
+      <stop offset=".75" stop-color="#5A0A24"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_proj-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C890FF"/>
+      <stop offset=".5" stop-color="#9A6AE8"/>
+      <stop offset="1" stop-color="#7A1458" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_proj-tCore" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#E6D6FF"/>
+      <stop offset="1" stop-color="#C890FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="vfx_demon_flame_proj-soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="vfx_demon_flame_proj-blur1" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <g id="vfx_demon_flame_proj-tongue">
+      <path d="M0 0C-12 -3 -16 -18 -10 -30C-7 -36 -9 -42 -3 -48C0 -54 4 -58 5 -64C7 -54 4 -48 9 -40C15 -30 13 -18 7 -8C5 -4 3 -1 0 0Z" fill="url(#vfx_demon_flame_proj-tOuter)"/>
+      <path d="M0 0C-7 -2 -10 -13 -6 -22C-4 -28 -5 -32 -1 -37C1 -41 3 -43 3 -47C5 -41 2 -36 6 -31C10 -24 8 -14 4 -6C2 -3 1 -1 0 0Z" fill="url(#vfx_demon_flame_proj-tMid)"/>
+      <path d="M0 0C-4 -2 -5 -8 -3 -14C-1 -18 -2 -21 0 -24C1 -26 2 -28 2 -30C3 -26 1 -22 3 -19C6 -14 4 -8 2 -4C1 -2 1 -1 0 0Z" fill="url(#vfx_demon_flame_proj-tCore)"/>
+    </g>
+  </defs>
+
+  <!-- 1 trail, halo and black smoke curls -->
+  <rect x="0" y="26" width="140" height="48" rx="24" fill="url(#vfx_demon_flame_proj-trail)" filter="url(#vfx_demon_flame_proj-soft)"/>
+  <circle cx="140" cy="50" r="62" fill="url(#vfx_demon_flame_proj-halo)"/>
+  <g fill="none" stroke="#1A0410" stroke-linecap="round" opacity=".6">
+    <path d="M28 30C18 24 14 12 26 8C18 14 20 22 30 26" stroke-width="4"/>
+    <path d="M44 78C32 82 30 92 40 96C34 90 36 84 46 82" stroke-width="4"/>
+    <path d="M70 18C64 12 66 4 74 4C68 8 70 14 74 16" stroke-width="3"/>
+    <path d="M12 54C4 52 2 44 8 40" stroke-width="3"/>
+  </g>
+
+  <!-- 2 crimson-black flames streaming back off the shaft -->
+  <g>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(96 38) rotate(-100) scale(1.1 1)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(118 36) rotate(-118) scale(.85)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(70 40) rotate(-96) scale(.8)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(100 62) rotate(100) scale(1.0 .95)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(126 64) rotate(118) scale(.8)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(74 60) rotate(96) scale(.75)"/>
+    <use href="#vfx_demon_flame_proj-tongue" transform="translate(50 50) rotate(-90) scale(.9 1.1)"/>
+  </g>
+
+  <!-- 3 the lance: black-plum edge, crimson shaft, violet-white core, barbs near the head -->
+  <path d="M34 50C60 36 110 30 150 36L198 50L150 64C110 70 60 64 34 50Z" fill="#1A0410" transform="translate(0 1)"/>
+  <path d="M38 50C62 38 110 32 150 38L196 50L150 62C110 68 62 62 38 50Z" fill="url(#vfx_demon_flame_proj-lance)"/>
+  <!-- back-swept demon barbs -->
+  <path d="M146 38L132 18L156 34Z" fill="#1A0410"/>
+  <path d="M147 39L138 24L155 36Z" fill="#B0102A"/>
+  <path d="M146 62L132 82L156 66Z" fill="#1A0410"/>
+  <path d="M147 61L138 76L155 64Z" fill="#B0102A"/>
+  <!-- dark fold shadows along the shaft (gives the crimson body volume) -->
+  <g fill="none" stroke="#5A0A24" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <path d="M76 56C100 60 130 62 160 60"/>
+    <path d="M70 44C100 38 130 36 160 39"/>
+  </g>
+  <!-- violet core, narrow -->
+  <path d="M66 50C100 45 140 44 172 46.5L194 50L172 53.5C140 56 100 55 66 50Z" fill="url(#vfx_demon_flame_proj-core)"/>
+  <path d="M90 50C120 47.5 150 47 176 48.5L194 50L176 51.5C150 53 120 52.5 90 50Z" fill="url(#vfx_demon_flame_proj-coreX)"/>
+  <!-- cracked dark veins on the shaft -->
+  <g fill="none" stroke="#1A0410" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+    <path d="M86 40L94 44L90 48"/><path d="M118 36L124 40L120 44"/><path d="M90 60L98 56L94 52"/><path d="M122 64L128 60L124 56"/>
+  </g>
+  <!-- top-left highlight along the upper edge -->
+  <path d="M70 42C100 36 130 35 160 40" fill="none" stroke="#FF6AA8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+  <!-- white-hot tip glint -->
+  <path d="M184 50Q188 48 198 50Q188 52 184 50Z" fill="#FFFFFF"/>
+  <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(192 50) scale(6)" fill="#FFFFFF" opacity=".95"/>
+
+  <!-- 4 violet sparks and crimson embers behind -->
+  <g fill="#EAD8FF">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(112 16) scale(4)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(60 86) scale(3.5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(154 80) scale(3)"/>
+  </g>
+  <g fill="#FF6AA8">
+    <circle cx="36" cy="24" r="2"/><circle cx="22" cy="68" r="1.8"/><circle cx="52" cy="90" r="1.6"/><circle cx="90" cy="10" r="1.6"/><circle cx="166" cy="22" r="1.5"/>
+  </g>
+</svg>

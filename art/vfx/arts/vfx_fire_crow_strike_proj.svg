@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 200 100">
+  <defs>
+    <!-- speed trail fading left -->
+    <linearGradient id="vfx_fire_crow_strike_proj-trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B41A10" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#F2643B" stop-opacity=".3"/>
+      <stop offset=".75" stop-color="#FFA020" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFF2A0" stop-opacity=".8"/>
+    </linearGradient>
+    <!-- sun disc behind the crow -->
+    <radialGradient id="vfx_fire_crow_strike_proj-sun" gradientUnits="userSpaceOnUse" cx="138" cy="50" r="44">
+      <stop offset="0" stop-color="#FFD050" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#FFA020" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#E8401C" stop-opacity="0"/>
+    </radialGradient>
+    <!-- body: white-hot throat/breast, orange back, red-brown rim -->
+    <radialGradient id="vfx_fire_crow_strike_proj-body" gradientUnits="userSpaceOnUse" cx="152" cy="52" r="52">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".18" stop-color="#FFF2A0"/>
+      <stop offset=".48" stop-color="#FFA020"/>
+      <stop offset=".8" stop-color="#E8401C"/>
+      <stop offset="1" stop-color="#8E1810"/>
+    </radialGradient>
+    <!-- blade feather along its length: root hot, tip dark -->
+    <linearGradient id="vfx_fire_crow_strike_proj-blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".3" stop-color="#FFB030"/>
+      <stop offset=".65" stop-color="#F2643B"/>
+      <stop offset=".88" stop-color="#C8281A"/>
+      <stop offset="1" stop-color="#7A0A08"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_proj-bladeUnder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E8401C"/>
+      <stop offset=".6" stop-color="#B41A10"/>
+      <stop offset="1" stop-color="#5A0A08"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_proj-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#FFF6C0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFF2A0" stop-opacity="0"/>
+    </linearGradient>
+    <!-- tail ribbons, hot at the root (right), fading left -->
+    <linearGradient id="vfx_fire_crow_strike_proj-ribbon" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".3" stop-color="#FFA020"/>
+      <stop offset=".65" stop-color="#E8401C" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8E1810" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vfx_fire_crow_strike_proj-beak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE7A0"/>
+      <stop offset=".5" stop-color="#D69A2A"/>
+      <stop offset="1" stop-color="#9A5E14"/>
+    </linearGradient>
+    <radialGradient id="vfx_fire_crow_strike_proj-ember" cx=".45" cy=".6" r=".55">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#FFF2A0"/>
+      <stop offset=".7" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#B41A10"/>
+    </radialGradient>
+    <filter id="vfx_fire_crow_strike_proj-soft" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <!-- a blade feather pointing +x from its root: dark underside, hot blade, white-hot leading edge (top) -->
+    <g id="vfx_fire_crow_strike_proj-feather">
+      <path d="M0 -3C18 -8 40 -9 64 -3L58 1C40 5 18 6 0 5Z" fill="#7A0A08"/>
+      <path d="M0 0C18 2 38 3 60 0L58 1C40 4 18 5 0 4Z" fill="url(#vfx_fire_crow_strike_proj-bladeUnder)"/>
+      <path d="M1 -2C18 -6.5 40 -7.5 61 -3L56 0C38 2.5 18 3 1 2Z" fill="url(#vfx_fire_crow_strike_proj-blade)"/>
+      <path d="M2 -2.2C18 -6.2 38 -7.2 58 -3.6L56 -2.6C38 -5.4 18 -4.4 2 -0.8Z" fill="url(#vfx_fire_crow_strike_proj-edge)"/>
+    </g>
+  </defs>
+
+  <!-- 1 trail and sun disc -->
+  <rect x="0" y="34" width="150" height="32" rx="16" fill="url(#vfx_fire_crow_strike_proj-trail)" opacity=".8" filter="url(#vfx_fire_crow_strike_proj-soft)"/>
+  <circle cx="138" cy="50" r="44" fill="url(#vfx_fire_crow_strike_proj-sun)"/>
+
+  <!-- 2 tail: long flame ribbons streaming back -->
+  <g>
+    <path d="M80 50C60 36 44 40 26 30C14 24 8 30 2 26C12 36 24 36 38 42C54 48 66 48 80 54Z" fill="url(#vfx_fire_crow_strike_proj-ribbon)"/>
+    <path d="M82 56C62 58 46 54 28 62C16 68 10 62 4 68C14 60 26 66 40 66C56 66 68 60 82 60Z" fill="url(#vfx_fire_crow_strike_proj-ribbon)"/>
+    <path d="M84 53C64 50 48 46 30 48C18 50 10 46 6 50C18 50 30 54 46 54C62 54 72 56 84 56Z" fill="url(#vfx_fire_crow_strike_proj-ribbon)"/>
+    <path d="M86 54C74 52 62 52 50 52" fill="none" stroke="#FFF6C0" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+  </g>
+
+  <!-- 3 far (lower) wing: blades swept back and down, slightly darker -->
+  <g transform="translate(126 58)" opacity=".92">
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(158) scale(1.25 1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(150) scale(1.1 1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(142) scale(.9 1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(165) scale(.9 .9)"/>
+  </g>
+
+  <!-- 4 lean body, diving -->
+  <path d="M76 56C92 42 124 34 154 38C168 40 178 44 182 50C178 58 166 64 150 66C120 70 94 66 76 56Z" fill="#7A0A08"/>
+  <path d="M80 56C94 44 124 36 152 40C166 42 175 45 179 50C175 57 164 62 150 64C122 68 96 64 80 56Z" fill="url(#vfx_fire_crow_strike_proj-body)"/>
+  <!-- breast feather scallops and a dark back line -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M118 60C126 63 136 63 146 60M128 64C136 66 146 65 154 62" stroke="#FFFFFF" stroke-width="1.3" opacity=".7"/>
+    <path d="M100 46C120 39 144 38 164 42" stroke="#C8281A" stroke-width="2" opacity=".6"/>
+    <path d="M104 44C124 37 146 36 166 40" stroke="#FFF6C0" stroke-width="1.2" opacity=".8"/>
+  </g>
+  <!-- three tucked talons (golden sun crow) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 65L122 69L118 68M130 66L125 71L121 71M138 65L133 70L129 70" stroke="#5A3008" stroke-width="3.2"/>
+    <path d="M128 65L122 69L118 68M130 66L125 71L121 71M138 65L133 70L129 70" stroke="#D69A2A" stroke-width="1.6"/>
+  </g>
+
+  <!-- 5 head: narrow skull, hooked beak, fierce eye, swept crest -->
+  <path d="M158 40C166 36 178 36 186 42C188 46 186 50 182 52L166 54C160 52 156 46 158 40Z" fill="#7A0A08"/>
+  <path d="M160 41C167 38 177 38 184 43C186 46 184 49 181 51L167 52.5C162 51 158.5 46 160 41Z" fill="url(#vfx_fire_crow_strike_proj-body)"/>
+  <!-- hooked beak -->
+  <path d="M182 42C190 42 197 46 199 51C196 50 193 51 191 55C190 52 187 50 182 49Z" fill="#5A3008"/>
+  <path d="M183 43.5C189.5 43.5 195 46.5 197 50.5C194.5 49.5 192.5 50.5 191 53C190 50.5 187.5 49 183 48.5Z" fill="url(#vfx_fire_crow_strike_proj-beak)"/>
+  <path d="M184 44.5C188 44.5 192 46 194 48" fill="none" stroke="#FFF6C0" stroke-width="1" stroke-linecap="round" opacity=".9"/>
+  <!-- eye: angry brow, narrow gold eye, slit pupil -->
+  <path d="M166 40L178 43" stroke="#3A0A08" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M167 42.5C170 41 175 41.5 178 44.5C175 45.5 170 45.5 167 42.5Z" fill="#FFE7A0"/>
+  <path d="M173 42.2C174.2 42.8 174.8 43.8 174.6 44.8C173.6 44.4 172.6 43.4 173 42.2Z" fill="#2A0840"/>
+  <circle cx="171.5" cy="42.8" r=".7" fill="#FFFFFF"/>
+  <!-- crest: three flame plumes swept back -->
+  <path d="M166 38C160 30 150 28 142 30C152 31 158 34 164 40Z" fill="#E8401C"/>
+  <path d="M166 38C162 33 155 31 148 32C155 33 160 35 164 39Z" fill="#FFB030"/>
+  <path d="M170 37C166 28 158 24 150 24C159 26 165 30 169 38Z" fill="#E8401C"/>
+  <path d="M170 37C167 31 162 27 156 26C162 28 166 32 169 38Z" fill="#FFB030"/>
+  <path d="M169 36C168 32 165 29 162 28C165 31 167 34 168.5 37Z" fill="#FFF6C0"/>
+  <path d="M176 38C174 30 170 25 164 22C170 26 173 31 175 38Z" fill="#E8401C"/>
+
+  <!-- 6 near (upper) wing: long swept-back blade feathers, longest at the tip -->
+  <g transform="translate(130 44)">
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(-146) scale(1.55 1.1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(-154) scale(1.5 1.05)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(-162) scale(1.4 1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(-170) scale(1.25 1)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(-178) scale(1.05 .95)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="rotate(174) scale(.85 .9)"/>
+    <!-- coverts over the roots -->
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="translate(-4 2) rotate(-150) scale(.75 .8)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="translate(-4 2) rotate(-164) scale(.7 .8)"/>
+    <use href="#vfx_fire_crow_strike_proj-feather" transform="translate(-4 2) rotate(-178) scale(.6 .8)"/>
+  </g>
+  <!-- wing shoulder: white-hot -->
+  <path d="M120 46C126 40 136 38 146 41C138 42 130 45 126 50Z" fill="#FFF2A0" opacity=".95"/>
+  <path d="M122 46C128 41 136 39 144 41" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- 7 embers shed behind, glints -->
+  <g fill="url(#vfx_fire_crow_strike_proj-ember)">
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(62 20) rotate(-70) scale(.75)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(40 80) rotate(-100) scale(.65)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(22 48) rotate(-90) scale(.55)"/>
+    <path d="M0 -6C0 -6 5 1 5 4A5 5 0 0 1 -5 4C-5 1 0 -6 0 -6Z" transform="translate(96 86) rotate(-80) scale(.55)"/>
+  </g>
+  <g fill="#FFF8E4">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(104 10) scale(4)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(54 68) scale(3)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(186 30) scale(3)"/>
+  </g>
+</svg>

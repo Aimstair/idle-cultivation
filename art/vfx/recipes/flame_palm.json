@@ -1,0 +1,22 @@
+{
+  "art": "flame_palm", "name": "Flame Palm", "element": "Fire", "target": "single",
+  "parts": {
+    "strike": { "file": "vfx_flame_palm_strike.svg", "display": [120, 120], "anchor": [0.5, 0.6] },
+    "impact": { "file": "vfx_flame_palm_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 160, "part": "kit:fx_glow",  "at": "hero.hand",    "tint": "#FFA020", "scale": [0.3, 1.0],  "opacity": [0, 1],   "ease": "easeOut" },
+    { "t": 60,  "dur": 120, "part": "kit:fx_ring",  "at": "hero.hand",    "tint": "#F2643B", "scale": [1.2, 0.4],  "opacity": [0, 0.9], "ease": "easeIn" },
+    { "t": 160, "dur": 110, "part": "strike",       "from": "hero.hand",  "to": "enemy.center", "scale": [0.5, 1.0], "opacity": [0.8, 1], "ease": "easeIn", "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 270, "dur": 160, "part": "strike",       "at": "enemy.center", "scale": [1.0, 1.12], "opacity": [1, 0],   "ease": "easeOut" },
+    { "t": 270, "dur": 320, "part": "impact",       "at": "enemy.center", "scale": [0.5, 1.2],  "opacity": [1, 0],   "ease": "easeOut" },
+    { "t": 330, "dur": 480, "part": "kit:fx_smoke", "at": "enemy.center", "tint": "#B41A10", "scale": [0.4, 1.1],  "opacity": [0.45, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 270, "hitStopMs": 50, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_ember", "count": 10, "at": "enemy.center", "spread": 50, "dur": 520 },
+    { "kit": "fx_spark", "count": 4,  "tint": "#FFF2A0", "at": "enemy.center", "spread": 36, "dur": 260 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_fire", "hit_fire", "st_burn"],
+  "notes": "Palm print flies hand->enemy in 110 ms, lands with the burst at 270, lingers 160 ms then fades; embers drift upward (Burn). Smoke rises ~20 px while fading. Shake on hit only."
+}

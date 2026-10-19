@@ -2,6 +2,8 @@
 
 Everything you hear in *Idle Cultivation* for **v1.0**: what to make, how it should sound, the tools, copy-paste prompts, and the technical specs the game needs. Companion to the [Art Bible](08-Art-Bible.md) (the visual moments here have matching sounds) and [06-Tech](06-Tech.md).
 
+> **Update 2026-10-19:** audio is now **synthesised in code** by Claude (`tools/audio/`, physical instrument models), not generated in Suno/ElevenLabs. The ids, moods and specs below still apply; the prompts in §2–§4 are kept as the creative brief and as a fallback. **The full v1.0 set is done (104 files):** 8 music loops, 10 stingers, 8 ambience beds, 78 SFX in `audio/music|stingers|ambience|sfx/`; listen via `audio/index.html`. Rebuild: `py tools/audio/build_m0.py`, `build_music.py`, `build_stingers.py`, `build_ambience.py`, `build_sfx.py`, then `make_index.py` (seeded, so builds are reproducible; WAVs are git-ignored). Loudness is matched per category (stingers −17 dB RMS, ambience −22, SFX −16 to −24 by category). `py tools/audio/qa.py <folder> out.png` checks levels, clipping, loop seams and draws spectrograms.
+
 ## 1. Direction
 
 **Pillars**

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 160 160">
+  <defs>
+    <!-- black-plum smoke halo -->
+    <radialGradient id="vfx_demon_flame_cast-halo" gradientUnits="userSpaceOnUse" cx="80" cy="92" r="76">
+      <stop offset="0" stop-color="#5A0A24" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#2A0840" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity="0"/>
+    </radialGradient>
+    <!-- violet-white core orb -->
+    <radialGradient id="vfx_demon_flame_cast-orb" cx=".42" cy=".4" r=".6">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".3" stop-color="#E6D6FF"/>
+      <stop offset=".62" stop-color="#9A6AE8"/>
+      <stop offset=".86" stop-color="#B0102A"/>
+      <stop offset="1" stop-color="#3A0A20"/>
+    </radialGradient>
+    <!-- crimson-black tongue: crimson at the base, black-plum at the tip -->
+    <linearGradient id="vfx_demon_flame_cast-tOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D8204A"/>
+      <stop offset=".4" stop-color="#B0102A"/>
+      <stop offset=".75" stop-color="#5A0A24"/>
+      <stop offset="1" stop-color="#1A0410" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_cast-tMid" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C890FF"/>
+      <stop offset=".5" stop-color="#9A6AE8"/>
+      <stop offset="1" stop-color="#7A1458" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="vfx_demon_flame_cast-tCore" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#E6D6FF"/>
+      <stop offset="1" stop-color="#C890FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="vfx_demon_flame_cast-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="vfx_demon_flame_cast-blur1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <g id="vfx_demon_flame_cast-tongue">
+      <path d="M0 0C-12 -3 -16 -18 -10 -30C-7 -36 -9 -42 -3 -48C0 -54 4 -58 5 -64C7 -54 4 -48 9 -40C15 -30 13 -18 7 -8C5 -4 3 -1 0 0Z" fill="url(#vfx_demon_flame_cast-tOuter)"/>
+      <path d="M0 0C-7 -2 -10 -13 -6 -22C-4 -28 -5 -32 -1 -37C1 -41 3 -43 3 -47C5 -41 2 -36 6 -31C10 -24 8 -14 4 -6C2 -3 1 -1 0 0Z" fill="url(#vfx_demon_flame_cast-tMid)"/>
+      <path d="M0 0C-4 -2 -5 -8 -3 -14C-1 -18 -2 -21 0 -24C1 -26 2 -28 2 -30C3 -26 1 -22 3 -19C6 -14 4 -8 2 -4C1 -2 1 -1 0 0Z" fill="url(#vfx_demon_flame_cast-tCore)"/>
+    </g>
+  </defs>
+
+  <!-- 1 smoke halo + black smoke curls -->
+  <circle cx="80" cy="92" r="76" fill="url(#vfx_demon_flame_cast-halo)"/>
+  <g fill="none" stroke="#1A0410" stroke-linecap="round" opacity=".7" filter="url(#vfx_demon_flame_cast-blur1)">
+    <path d="M30 70C22 58 28 46 40 44C32 50 32 60 38 66" stroke-width="5"/>
+    <path d="M128 64C138 54 134 40 122 38C130 44 132 54 126 60" stroke-width="5"/>
+    <path d="M44 128C34 134 36 146 46 148" stroke-width="4"/>
+    <path d="M118 126C128 132 126 144 116 146" stroke-width="4"/>
+  </g>
+
+  <!-- 2 binding ring with four notches: dark edge, crimson body, pale inner line -->
+  <circle cx="80" cy="92" r="52" fill="none" stroke="#1A0410" stroke-width="7" opacity=".8"/>
+  <circle cx="80" cy="92" r="52" fill="none" stroke="#B0102A" stroke-width="4"/>
+  <circle cx="80" cy="92" r="52" fill="none" stroke="#FF6AA8" stroke-width="1.4" opacity=".9"/>
+  <g fill="#B0102A" stroke="#1A0410" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M80 34L86 42L80 46L74 42Z"/><path d="M80 150L86 142L80 138L74 142Z"/><path d="M22 92L30 86L34 92L30 98Z"/><path d="M138 92L130 86L126 92L130 98Z"/>
+  </g>
+  <!-- red HP-cost flicker arcs -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M38 60A50 50 0 0 1 60 42" stroke="#FF2A3A" stroke-width="4" opacity=".55" filter="url(#vfx_demon_flame_cast-soft)"/>
+    <path d="M38 60A50 50 0 0 1 60 42" stroke="#FFB0B8" stroke-width="1.8"/>
+    <path d="M100 142A50 50 0 0 0 122 124" stroke="#FF2A3A" stroke-width="4" opacity=".55" filter="url(#vfx_demon_flame_cast-soft)"/>
+    <path d="M100 142A50 50 0 0 0 122 124" stroke="#FFB0B8" stroke-width="1.8"/>
+  </g>
+
+  <!-- 3 crimson-black tongues rising from the hand -->
+  <g>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(76 104) rotate(-12) scale(1.45 1.5)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(92 102) rotate(14) scale(1.1 1.25)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(62 108) rotate(-38) scale(.9)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(102 108) rotate(44) scale(.7)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(54 114) rotate(-70) scale(.55)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(84 92) rotate(4) scale(.7 .9)"/>
+    <use href="#vfx_demon_flame_cast-tongue" transform="translate(70 118) rotate(-160) scale(.4)"/>
+  </g>
+
+  <!-- 4 the violet core orb with a dark crimson rim -->
+  <circle cx="80" cy="100" r="19" fill="#3A0A20" opacity=".9" filter="url(#vfx_demon_flame_cast-blur1)"/>
+  <circle cx="80" cy="100" r="17" fill="url(#vfx_demon_flame_cast-orb)"/>
+  <ellipse cx="74" cy="94" rx="4" ry="2.4" fill="#FFFFFF" opacity=".85" transform="rotate(-30 74 94)"/>
+
+  <!-- 5 violet sparks and crimson embers -->
+  <g fill="#EAD8FF">
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(40 96) scale(5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(122 84) scale(4.5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(66 40) scale(3.5)"/>
+    <path d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z" transform="translate(104 138) scale(3)"/>
+  </g>
+  <g fill="#FF6AA8">
+    <circle cx="30" cy="112" r="2.2"/><circle cx="132" cy="110" r="2"/><circle cx="54" cy="36" r="1.8"/><circle cx="110" cy="34" r="1.8"/><circle cx="24" cy="76" r="1.6"/><circle cx="138" cy="70" r="1.6"/>
+  </g>
+</svg>
