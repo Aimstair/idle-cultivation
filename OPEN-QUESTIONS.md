@@ -120,7 +120,7 @@
 ## UI & tutorial
 | # | Question | Recommendation |
 |---|---|---|
-| 70 | Character customization depth? | **Presets:** gender, hair, face, colors (easy with layered art) |
+| 70 | Character customization depth? | **Male or female + robe dye colours** (changed 2026-10-19; was gender, hair, face, colours) |
 | 71 | Disclose the tutorial's ×3 Qi speed-up? | **Invisible** |
 | 72 | 5 bottom tabs too many? | **Keep 5** |
 | 73 | Tablet landscape? | **Not at launch** |
@@ -139,6 +139,7 @@
 |---|---|---|
 | 79 | When is a zone cleared? | **20 wins** clears a zone and opens the next; clearing Zone 3 unlocks the boss (locked shield until then) |
 | 80 | Top bar on the Battle screen? | **None.** The fighters' nameplates and HP/Qi bars replace it |
+| 82 | How is the hero animated? | **One whole image per pose + a separate sword sprite**, tweened in code. No 14-layer split |
 | 81 | Zone selector on the Battle screen? | **No.** A zone progress rail at the top shows progress; zones auto-advance; farming a specific zone is chosen on the stage map. That row holds the equipped combat arts (cooldown medallions) and the boss button instead |
 
 ## Already resolved (will be removed from the docs)

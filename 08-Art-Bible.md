@@ -156,7 +156,9 @@ Launch languages: English, Simplified Chinese, Vietnamese, Indonesian, Spanish.
 **Reduce Motion** setting: no screen shake, no slow-mo, cross-fades instead of flashes.
 
 ## 7. The Layered Character (code animation)
-Characters are generated as full images, then **split into parts** that the game animates in code. There's no skeletal rigging.
+> **Decided 2026-10-19: the hero is NOT split into 14 layers.** Each pose is one whole painted image, animated with code tweens (bob, breathing scale, lean, squash, lunge, flash), plus a **separate sword sprite** in the hand for battle so attacks can swing it and the equipped sword shows. The parts table below is kept for reference only (it would cost 30–60 min of hand-cutting per pose and robe).
+
+Characters are generated as full images and animated in code. There's no skeletal rigging.
 
 ### Parts (back → front)
 | # | Layer | Pivot |
@@ -195,8 +197,8 @@ Characters are generated as full images, then **split into parts** that the game
 | Breakthrough | Rise, glow builds, burst + screen flash, new aura fades in | Anticipation → payoff |
 | Retreat / faint | Tip over + fade | — |
 
-### Customization (decision #70: presets)
-2 body bases × 6 hair styles × 4 face presets × hair and robe colors (palette-swapped in code). Robes change per realm (8 robe sets at launch).
+### Customization (decided 2026-10-19)
+**Male or female + robe dye colours** (a hue/palette shift of the robe colours, done in code). No hair or face presets, so every hero pose needs only 2 images (M and F). Robes still change per realm (8 robe sets at launch).
 
 ## 8. Environments
 - **Battle stage:** side view, player on the left third, enemy on the right third, ground line at 72% of the stage height. Stage safe area 1290 × 1300 pt-equivalent; UI never covers the fighters.

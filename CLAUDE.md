@@ -39,7 +39,7 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 - **In progress (user):** generating the 190 remaining characters in ChatGPT (M1 first: 58 images). Two made, waiting for cleanup: Wild Boar, Bandit Thug (had floating debris; user to remove via a ChatGPT edit).
 - **Audio done (2026-10-19):** all 104 files of the v1.0 plan, synthesised in code; the user approved the sound of the M0 pilot. Listen via `audio/index.html`; build steps in `11-Audio.md` (top note). WAVs are git-ignored and rebuilt from `tools/audio/`; convert to .m4a when ffmpeg is available.
 - **Still to make:** hero training pose + plain Mortal robe (M/F); SVG→PNG export pipeline (1×/2×/3×; SVGs use blur filters Flutter may not support).
-- **Open decisions:** appearance presets (recommend male/female + robe dyes only); how far to split the hero into layers (recommend whole-sprite tweens + separate sword for combat).
+- **Decided 2026-10-19:** appearance = male/female + robe dyes; hero = one whole image per pose + a separate sword sprite (no 14-layer split). Remaining hero images: Sheet A+ in `09-Master-Sheets.md`.
 
 ## Update 2026-10-19 (moved from the MacBook to this Windows PC)
 - **Characters:** 22 done (B1–B4 + 18 approved: all M1 family bases except the 4 below, plus Wild Boar and Bandit Thug). **Redo (prompts already fixed in the manifest):** m06_hawk (wings too wide → tall V), m08_witch and m06_wisp (floating snowflakes / loose arcs → ChatGPT edit to remove), m07_lizard (came out icy blue → swamp green). 31 Caster prompts and 5 others were fixed so they no longer ask for detached effects.

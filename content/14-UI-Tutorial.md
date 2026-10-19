@@ -214,7 +214,7 @@ Tabs: **Featured** (Starter Pack, Monthly Jade Card, Immortal Cave) · **Jade** 
 ## 5. Onboarding: First 30 Minutes (Milestone: M1)
 | Time | Beat | Teaches |
 |---|---|---|
-| 0:00 | Short story card: "A mortal youth senses Qi…" (skippable). Name your cultivator and choose an appearance **preset** (gender, hair, face, colors) | — |
+| 0:00 | Short story card: "A mortal youth senses Qi…" (skippable). Name your cultivator and choose **male or female** and a robe dye colour | — |
 | 0:20 | The activity switcher shows **Meditate** selected at the **Humble Hut**. The pool starts full. The bar shows "Growing…" and Max Qi creeps toward the cap tick. Tip: "Your dantian expands only when full, and only while you Meditate." (Tutorial levels run at ×3 speed) | Meditate, grow-when-full |
 | 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** when max hits the cap. The bar drops to 20%. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
 | 1:30 | Hold **Focus** prompt (faster refill while Meditating) | Active boost |
@@ -289,7 +289,7 @@ Rules: max **2 notifications per day**, quiet hours 22:00–08:00, every type ca
 | Haptics | On/off |
 
 ## Decisions
-- **Character customization:** presets (gender, hair, face, colors).
+- **Character customization:** male or female + robe dye colours (decided 2026-10-19).
 - **Tutorial ×3 Qi speed-up:** invisible.
 - **Bottom tabs:** keep 5.
 - **Tablet landscape:** not at launch.

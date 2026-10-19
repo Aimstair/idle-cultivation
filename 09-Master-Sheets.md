@@ -24,7 +24,28 @@ The face of the game. The story beat to capture: **a weak mortal body with the e
 | A4 | Attach A1: `Expression sheet of the exact same character's head only, 6 heads in a 3×2 grid on white: neutral, eyes closed meditating, focused determined, hurt wincing, happy grin, shocked` | All 6 match A1. These become the swappable `eyes` and `mouth` layers |
 | A5 | Attach A1: `The exact same character wearing Golden Core realm robes: white, royal-blue and gold layered hanfu, gold cloud embroidery, a gold-trimmed fur collar, a more ornate crown, a small glowing golden orb visible at the chest` | Shows how robes upgrade per realm without changing the character |
 
-**Then:** split A1 (stand) and A2 (meditate) into the 14 layers ([08-Art-Bible §7](08-Art-Bible.md)).
+~~Then: split A1 and A2 into the 14 layers.~~ **Superseded 2026-10-19:** no layer split; each pose stays one image and the sword is a separate sprite (see Sheet A+ below and [08-Art-Bible §7](08-Art-Bible.md)).
+
+## Sheet A+: Remaining hero images (2026-10-19)
+The hero is **one whole image per pose**, animated in code, with a **separate sword** in the hand for battle (decided 2026-10-19). Make every row twice: **M** (attach `art/masters/hero_official/m_<base>_original.png`) and **F** (attach the `f_` file). Attach **only the hero base named in the row**, nothing else. Save each pick as `art/masters/hero_official/<m|f>_<id>_original.png` (the cutout is made from it).
+
+Add this to the end of every prompt (same style rules as the monsters):
+> Same face, hair, eye colour, proportions and art style as the attached image. Full body, 3/4 view facing right, chibi murim xianxia RPG game art, bold dark outer outline, glossy highlights, light from top-left, nothing floating around the character, no effects, real transparent background (no checkerboard pattern), no text, no watermark
+
+| id | Attach | Prompt | Approve when |
+|---|---|---|---|
+| `train` | `stand` | The exact same character in a martial-arts training pose: a deep horse stance, right palm thrust forward in a palm strike, left fist pulled back at the waist, sleeves pushed up, focused determined expression, sword NOT carried (no sword, no scabbard) | Reads as training, not fighting. Hands empty. Faces right |
+| `battle_empty` | `battle` | The exact same pose, costume and expression as the attached image, but the right hand is **empty**: closed in a firm grip as if holding a sword handle, with **no sword and no blade** anywhere in the picture, and no scabbard | The grip is clearly a sword grip. Nothing in the hand. Everything else unchanged |
+| `mortal_stand` | `stand` | The exact same character as a poor mortal youth at the very start of the journey: a plain undyed beige hemp tunic over faded blue cotton trousers, a simple cloth headband instead of the silver crown, a rope belt, simple cloth shoes, no fur, no embroidery, no medallion, no sword, standing relaxed | Clearly the same person, clearly humble clothes |
+| `mortal_battle` | `battle_empty` (once approved) | The exact same pose and empty sword grip as the attached image, wearing the plain mortal clothes: beige hemp tunic, faded blue trousers, cloth headband, rope belt, cloth shoes, no fur, no embroidery, no sword | Same grip as `battle_empty` so the code sword fits both |
+| `mortal_meditate` | `meditate` | The exact same meditation pose as the attached image, wearing the plain mortal clothes (beige hemp tunic, faded blue trousers, cloth headband, rope belt), no fur, no embroidery | Same pose and cushion as the official meditate |
+| `mortal_train` | `train` (once approved) | The exact same training pose as the attached image, wearing the plain mortal clothes (beige hemp tunic, faded blue trousers, cloth headband, rope belt, cloth shoes) | Same pose as `train` |
+
+**12 images in all** (6 rows × M/F). Do `train` and `battle_empty` first, because two of the mortal rows are edits of them.
+
+**The sword in the hand** doesn't need a new image: the game draws the **equipped sword's own item art** (`art/ui/items/swords/*.svg`) in the hero's grip, so every sword the player equips shows in battle. If the painted hero and the vector sword look mismatched at real size, generate one painted jian later (attach `battle`: "only the long sword the character holds, alone, horizontal, point to the right").
+
+**Robe dyes** are a colour shift done in code on the robe's blue areas, so keep the official robe's blue clean and saturated (don't ask for colour variants).
 
 ## Sheet B: Monsters & a Boss
 Three monsters from different elements and archetypes, plus the first boss. They prove the "cute but menacing" range.

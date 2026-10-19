@@ -80,7 +80,7 @@ The rush comes from **how often** something good happens, not from racing throug
 - **Tone:** serene but aspirational, with a confident, slightly cheeky protagonist who *remembers being the strongest*. Flavor text reads like a cultivation novel ("Your dantian trembles as the Qi sea expands… just like it did a lifetime ago.").
 - **Art direction: chibi (decided).** Cute, big-head 2D characters with expressive animations (meditating, training, fighting), bright cultivation effects (auras, lightning, sword light), and a clean pastel UI. Monsters and bosses are chibi too: menacing, but cute. Skeletal 2D animation (for example, Spine) keeps one character rig reusable across robes, swords, and realm auras.
 - **Audio:** guqin and flute ambience, gong on breakthrough, thunder on tribulation.
-- **Character:** visible aura and robe changes per major realm, plus a subtle **skin sheen per body stage** (copper, iron, silver, jade, gold). This is the main "power fantasy" payoff. Appearance **presets** at the start: gender, hair, face, colors.
+- **Character:** visible aura and robe changes per major realm, plus a subtle **skin sheen per body stage** (copper, iron, silver, jade, gold). This is the main "power fantasy" payoff. Appearance at the start: **male or female, plus robe dye colours** (decided 2026-10-19).
 
 ## Story
 **Premise:** in a past life, you were the strongest cultivator under heaven. Then something (or someone) ended that life, and you were **reincarnated** as a weak mortal in a cultivation world. You still have fragments of your memories. Now you start the journey to become the strongest again, and to find out what happened.
