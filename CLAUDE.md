@@ -32,6 +32,8 @@ Character prompt rules (already baked into `10-Character-Prompt-Pack.md` and `ar
 ## Design canvas
 All screen boards live on the claude.ai canvas artifact: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (private to the user's claude.ai account). The user has more than one claude.ai account: if a read says "artifact not found", Claude Code is signed into the wrong one, so stop and ask them to `/login`; never publish a substitute artifact. The board sources are mirrored in `design/canvas/` (`*.dc.html` + `canvas.json`); images on the boards are artifact assets (`/_blob/...`), so edit and republish through the Artifact tool, reading the artifact first.
 
+**v1.0 screens · final look** (canvas page, 2026-10-20): 54 boards F01–F71 covering every M1+M2 screen, the reference for building the app UI. Sources with local `@/art/...` paths and PNG renders in `design/screens/` (brief `SCREENS-BRIEF.md`, shared `_base.css`); the canvas copies (blob urls) are mirrored in `design/canvas/F*.dc.html`. Awaiting the user's review.
+
 Key boards: ★ Hub · visual target (live hub with the official hero), **★ Battle · live sim (Moonlit Lake)** (interactive Battle screen, the reference for the Battle view in `content/14-UI-Tutorial.md` §2.2), Hero master sheet, UI kit + item icons, Background pilots, Battle backgrounds (17 maps, D1–D5, Trial Tower), Cultivation Grounds (19), World/region/stage maps, Hero art · Gemini vs GPT, Cast · official GPT style. The older "Adventure · Battle" board is the superseded wireframe.
 
 ## State at handoff (2026-10-19)
