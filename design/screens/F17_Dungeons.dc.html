@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dungeons</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- C · Trials & the long arc: shared rules (header, text tints, chips, medallions) ---- */
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.62)}
+.hband{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,0))}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px;z-index:6}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.muted{color:#E9D9C0}.dimt{color:#9A8A7A}.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.lav{color:#C9B8FF}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}.mini.k{border-color:#6A6A72;color:#B8B4C0}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.vio{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(154,106,232,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* button label with the dark-gold outline used on gold buttons */
+.stg{text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08}
+/* currency bar (Hub recipe) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ic2{position:absolute;left:-13px;top:-3px}
+.cur .v{position:absolute;right:26px;top:6px;font-size:14px}
+/* entry pips */
+.pips{display:inline-flex;gap:3px;align-items:center}
+.pips img{width:14px;height:14px}
+/* soft motion */
+@keyframes flick{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.flick{animation:flick 1.4s ease-in-out infinite}
+
+/* ---- F17 Dungeons: the Ancient Tomb's gate behind the list ---- */
+.bgl{position:absolute;left:-393px;top:0;width:1176px;height:844px}
+.dcard{position:absolute;left:10px;width:370px;height:236px}
+.thumb{position:absolute;left:0;top:0;width:84px;height:60px;border-radius:10px;overflow:hidden;border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #E8B657,0 2px 0 rgba(20,8,4,.45);background:#0E1626}
+.thumb img{position:absolute;width:216px;height:155px;left:-66px;top:-56px;filter:brightness(1.15)}
+.thumb.lk img{filter:grayscale(.8) brightness(.5)}
+.dname{position:absolute;left:94px;top:0;right:0;display:flex;flex-direction:column;gap:3px}
+.dname .nm{font-size:14px}
+.dname .row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.loot{position:absolute;left:0;top:70px;right:0;height:36px;display:flex;align-items:center;gap:6px}
+.loot .lb{font-size:9.5px;color:#E9D9C0;letter-spacing:1px;width:34px;line-height:1.1}
+.loot .slot{width:34px;height:34px}
+.loot .slot .n{font-size:9.5px;line-height:13px;right:-5px;bottom:-5px}
+.tiers{position:absolute;left:0;top:112px;right:0;display:flex;justify-content:space-between;align-items:flex-start}
+.tier{position:relative;width:60px;height:54px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tier .m{width:34px;height:34px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(255,231,160,.7),0 2px 0 rgba(20,8,4,.45)}
+.tier.done .m{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50)}
+.tier.on .m{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5E14);box-shadow:inset 0 0 0 1.5px rgba(255,246,214,.9),0 2px 0 rgba(20,8,4,.45),0 0 12px rgba(255,212,90,.95)}
+.tier.on::before{content:"";position:absolute;left:9px;top:-4px;width:42px;height:42px;border-radius:50%;border:2px dashed rgba(255,231,160,.9);animation:spin 10s linear infinite}
+.tier.lk .m{background:radial-gradient(circle at 38% 28%,#6A6A72,#3A3A42 60%,#1A1A20);box-shadow:inset 0 0 0 1.5px rgba(200,200,210,.35),0 2px 0 rgba(20,8,4,.45)}
+.tier .lkb{position:absolute;right:9px;top:-5px;width:18px;height:18px}
+.tier .stars{display:flex;gap:1px;height:9px}
+.tier .stars img{width:9px;height:9px}
+.tier .req{font-size:9px;color:#B8B4C0;line-height:1}
+.acts{position:absolute;left:0;right:0;top:172px;height:44px;display:flex;align-items:center;gap:6px}
+.acts .btn{height:44px;min-height:44px}
+.adb{position:relative;width:44px;height:44px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.adb .bdg{right:-5px;top:-5px;min-width:20px;height:20px;font-size:11px;line-height:16px;padding:0 4px;background:radial-gradient(circle at 35% 28%,#B8FFE0,#2FC49A 55%,#0E6A50);color:#FFFFFF}
+.mod{position:absolute;left:10px;top:70px;width:370px;height:46px;box-sizing:border-box;border-radius:11px;background:linear-gradient(rgba(58,25,12,.92),rgba(26,8,4,.92));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);display:flex;align-items:center;gap:8px;padding:0 10px}
+.pools{position:absolute;left:10px;top:716px;width:370px;height:62px;box-sizing:border-box;border-radius:11px;background:linear-gradient(rgba(58,25,12,.92),rgba(26,8,4,.92));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:7px 10px;display:flex;flex-direction:column;gap:4px}
+.prow{display:flex;align-items:center;gap:6px;font-size:11px}
+.prow .k{width:22px}
+.prow .bar{flex:1;height:10px}
+.prow .v{width:88px;text-align:right;font-size:11px}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#B8E8FF;box-shadow:0 0 8px 2px rgba(110,180,255,.9);animation:rise 5s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+  <!-- painted place: the Ancient Tomb of Sword Saints (dun02), full-bleed -->
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
+    <img class="bgl" src="@/art/bg/battle/dun02_far.svg" alt="">
+    <img class="bgl" src="@/art/bg/battle/dun02_mid.svg" alt="">
+    <img class="bgl" src="@/art/bg/battle/dun02_near.svg" alt="">
+    <span class="mote" style="left:60px;top:700px;animation-delay:0s"></span><span class="mote" style="left:330px;top:720px;animation-delay:1.6s"></span><span class="mote" style="left:200px;top:760px;animation-delay:3.1s"></span>
+  </div>
+  <div class="dim" aria-hidden="true" style="background:rgba(30,16,22,.5)"></div>
+  <div class="hband" aria-hidden="true"></div>
+
+  <!-- header -->
+  <div class="hdr">
+    <button class="back" type="button" aria-label="Back"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
+    <span class="seal hseal" aria-hidden="true">秘<br>境</span>
+    <span class="st title">Dungeons</span>
+    <span class="st thin" style="position:absolute;left:113px;top:46px;font-size:10.5px;color:#E9D9C0">Thunder Spine Mountains · Region 3</span>
+    <div class="cur" style="left:270px;top:20px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26"><img class="ic2" src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="32" height="32"><span class="st v">320</span><img src="@/art/ui/hub/btn_plus.svg" alt="Buy Jade" width="26" height="26" style="position:absolute;right:-6px;top:0"></div>
+  </div>
+
+  <!-- weekly modifier + extra entries -->
+  <div class="mod" role="note">
+    <img src="@/art/ui/kit/rarity/el_metal.svg" alt="Metal" width="26" height="26" style="flex:none">
+    <span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
+      <span style="display:flex;align-items:baseline;gap:6px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Elemental Surge · Metal</span><span class="body" style="font-size:10px;color:#E9D9C0">this week</span></span>
+      <span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.1">Metal monsters <b class="red">+30% ATK</b> · <b class="jadet">+20% materials</b> (sweeps too)</span>
+    </span>
+    <span style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none">
+      <span class="mini g"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>ads 0/2</span>
+      <span class="mini"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="12" height="12">+1 entry 20 · 0/2</span>
+    </span>
+  </div>
+
+  <!-- ===== D1 Spirit Vein Cave ===== -->
+  <div class="card dcard" style="top:124px" aria-label="Spirit Vein Cave, Foundation Establishment 1, Earth and Metal, 3 of 3 entries">
+    <span class="thumb" aria-hidden="true"><img src="@/art/bg/battle/dun01_far.svg" alt=""></span>
+    <div class="dname">
+      <span class="st nm">Spirit Vein Cave</span>
+      <span class="row"><span class="mini">FE 1</span><img src="@/art/ui/kit/rarity/el_earth.svg" alt="Earth" width="16" height="16"><img src="@/art/ui/kit/rarity/el_metal.svg" alt="Metal" width="16" height="16"><span class="body" style="font-size:10px;color:#E9D9C0">Boss · Crystal Vein Wyrm</span></span>
+      <span class="row"><span class="body" style="font-size:10px;color:#9A8A7A">10 waves + boss · 3 min · elite at wave 5</span></span>
+    </div>
+    <div class="loot" aria-label="Loot at Tier V">
+      <span class="lbl lb st thin">Loot<br>×6</span>
+      <span class="slot" title="Spirit Crystal 18–36"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/ore_spirit_crystal.svg" alt="Spirit Crystal"><span class="n">18+</span></span>
+      <span class="slot" title="Refining Stone 18–30"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/refining_stone.svg" alt="Refining Stone"><span class="n">18+</span></span>
+      <span class="slot" title="Iron Ore 120–240"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_iron.svg" alt="Iron Ore"><span class="n">120+</span></span>
+      <span class="slot" title="Thunder Crystal 1–2, Tier V exclusive"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="Thunder Crystal"><span class="n">1–2</span></span>
+      <span class="slot" title="Spirit Pearl 10%, Tier V exclusive"><img src="@/art/ui/kit/rarity/rarity_heaven.svg" alt=""><img src="@/art/ui/items/materials/pearl_spirit.svg" alt="Spirit Pearl"><span class="n">10%</span></span>
+      <span class="mini g" style="margin-left:auto;flex-direction:column;gap:0;line-height:12px;padding:2px 6px 1px;text-align:center"><span style="display:flex;align-items:center;gap:3px"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="12" height="12">120</span><span style="font-size:8.5px;color:#E9D9C0">first clear</span></span>
+    </div>
+    <div class="tiers" role="radiogroup" aria-label="Difficulty tier">
+      <button type="button" class="tier done" role="radio" aria-checked="false" aria-label="Tier I, cleared, 3 stars"><span class="m st" style="font-size:13px">I</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""></span></button>
+      <button type="button" class="tier done" role="radio" aria-checked="false" aria-label="Tier II, cleared, 3 stars"><span class="m st" style="font-size:13px">II</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""></span></button>
+      <button type="button" class="tier done" role="radio" aria-checked="false" aria-label="Tier III, cleared, 2 stars"><span class="m st" style="font-size:13px">III</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_empty.svg" alt=""></span></button>
+      <button type="button" class="tier done" role="radio" aria-checked="false" aria-label="Tier IV, cleared, 1 star"><span class="m st" style="font-size:13px">IV</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_empty.svg" alt=""><img src="@/art/ui/kit/map/star_empty.svg" alt=""></span></button>
+      <button type="button" class="tier on" role="radio" aria-checked="true" aria-label="Tier V, selected, not yet cleared, rewards times 6"><span class="m st" style="font-size:13px;color:#FFFFFF">V</span><span class="req" style="color:#FFE7A0">×6 loot</span></button>
+    </div>
+    <div class="acts">
+      <span class="pips" aria-label="3 of 3 entries left"><img src="@/art/ui/kit/map/bead_gold.svg" alt=""><img src="@/art/ui/kit/map/bead_gold.svg" alt=""><img src="@/art/ui/kit/map/bead_gold.svg" alt=""></span>
+      <span class="st thin" style="font-size:11px;color:#FFE7A0;margin-right:2px">3/3</span>
+      <button type="button" class="adb" aria-label="Watch an ad for +1 entry"><span class="rbtn" style="width:44px;height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="#FFE7A0"/></svg></span><span class="bdg">+1</span></button>
+      <a href="#" class="btn dark" style="width:92px;margin-left:auto" aria-label="Sweep Tier IV, your highest cleared tier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg><span class="st" style="font-size:14px">Sweep</span></a>
+      <a href="#" class="btn red" style="width:112px"><span class="st" style="font-size:15px">Enter</span><span class="st thin" style="font-size:10.5px;color:#FFD9C8">Tier V</span></a>
+    </div>
+  </div>
+
+  <!-- ===== D2 Ancient Tomb of Sword Saints (selected) ===== -->
+  <div class="card sel dcard" style="top:368px" aria-label="Ancient Tomb of Sword Saints, Golden Core 1, Metal, 2 of 3 entries, selected">
+    <span class="thumb" aria-hidden="true"><img src="@/art/bg/battle/dun02_mid.svg" alt=""></span>
+    <div class="dname">
+      <span class="st nm">Ancient Tomb of Sword Saints</span>
+      <span class="row"><span class="mini">GC 1</span><img src="@/art/ui/kit/rarity/el_metal.svg" alt="Metal" width="16" height="16"><span class="mini r"><svg width="9" height="9" viewBox="0 0 24 24" fill="#FFD9C8" aria-hidden="true"><path d="M13 2L5 13h5l-2 9 9-12h-5z"/></svg>Surge +30% ATK</span><span class="body" style="font-size:10px;color:#E9D9C0">Boss · Sword Saint's Shade</span></span>
+      <span class="row"><span class="body" style="font-size:10px;color:#9A8A7A">Sword intent lingers · copies your best art once</span></span>
+    </div>
+    <div class="loot" aria-label="Loot at Tier II">
+      <span class="lbl lb st thin">Loot<br>×1.6</span>
+      <span class="slot" title="Manual Fragment 5–10"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/manual_fragment.svg" alt="Manual Fragment"><span class="n">5+</span></span>
+      <span class="slot" title="Ghost-Light Flying Sword, 1 guaranteed sword, 50% Flying"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/swords/flying_t4_ghost_light.svg" alt="Ghost-Light Flying Sword"><span class="n">×1</span></span>
+      <span class="slot" title="Spirit Stones, about 15 minutes of income, times 1.6"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_stone.svg" alt="Spirit Stones"><span class="n">12K</span></span>
+      <span class="slot" title="Whole technique manual 5%"><img src="@/art/ui/kit/rarity/rarity_heaven.svg" alt=""><img src="@/art/ui/items/techniques/method_golden_bell.svg" alt="Technique manual"><span class="n">5%</span></span>
+      <span class="slot" title="Sword Saint's Last Intent, legendary, 0.5%"><img src="@/art/ui/kit/rarity/rarity_immortal.svg" alt=""><img src="@/art/ui/items/swords/leg_sword_saints_last_intent.svg" alt="Sword Saint's Last Intent"><span class="n">.5%</span></span>
+      <span class="mini g" style="margin-left:auto;flex-direction:column;gap:0;line-height:12px;padding:2px 6px 1px;text-align:center"><span style="display:flex;align-items:center;gap:3px"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="12" height="12">50</span><span style="font-size:8.5px;color:#E9D9C0">Tier III first</span></span>
+    </div>
+    <div class="tiers" role="radiogroup" aria-label="Difficulty tier">
+      <button type="button" class="tier done" role="radio" aria-checked="false" aria-label="Tier I, cleared, 3 stars"><span class="m st" style="font-size:13px">I</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""></span></button>
+      <button type="button" class="tier on" role="radio" aria-checked="true" aria-label="Tier II, selected, cleared with 3 stars"><span class="m st" style="font-size:13px;color:#FFFFFF">II</span><span class="stars"><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""><img src="@/art/ui/kit/map/star_full.svg" alt=""></span></button>
+      <button type="button" class="tier lk" role="radio" aria-checked="false" aria-label="Tier III, unlocks at Golden Core 5"><span class="m st" style="font-size:13px;color:#C8C4D0">III</span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""><span class="req">GC 5</span></button>
+      <button type="button" class="tier lk" role="radio" aria-checked="false" aria-label="Tier IV, unlocks at Golden Core 7"><span class="m st" style="font-size:13px;color:#C8C4D0">IV</span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""><span class="req">GC 7</span></button>
+      <button type="button" class="tier lk" role="radio" aria-checked="false" aria-label="Tier V, unlocks at Golden Core 9"><span class="m st" style="font-size:13px;color:#C8C4D0">V</span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""><span class="req">GC 9</span></button>
+    </div>
+    <div class="acts">
+      <span class="pips" aria-label="1 of 3 entries left"><img src="@/art/ui/kit/map/bead_gold.svg" alt=""><img src="@/art/ui/kit/map/bead_grey.svg" alt=""><img src="@/art/ui/kit/map/bead_grey.svg" alt=""></span>
+      <span class="st thin" style="font-size:11px;color:#FFE7A0;margin-right:2px">1/3</span>
+      <button type="button" class="adb" aria-label="Watch an ad for +1 entry"><span class="rbtn" style="width:44px;height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="#FFE7A0"/></svg></span><span class="bdg">+1</span></button>
+      <a href="#" class="btn" style="width:104px;margin-left:auto" aria-label="Sweep Tier II once, instant full rewards"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg><span class="st" style="font-size:14px">Sweep</span><span class="st thin" style="font-size:10.5px;color:#C8FFE6">×1</span></a>
+      <a href="#" class="btn red" style="width:112px"><span class="st" style="font-size:15px">Enter</span><span class="st thin" style="font-size:10.5px;color:#FFD9C8">Tier II</span></a>
+    </div>
+  </div>
+
+  <!-- ===== D3 Beast Valley (locked) ===== -->
+  <div class="card dcard" style="top:612px;height:96px;filter:saturate(.85)" aria-label="Beast Valley, locked, reach Nascent Soul 1">
+    <span class="thumb lk" aria-hidden="true" style="height:56px;width:78px"><img src="@/art/bg/battle/dun03_mid.svg" alt=""></span>
+    <img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="30" height="30" style="position:absolute;left:-10px;top:-12px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <div class="dname" style="left:88px">
+      <span class="st nm" style="color:#D8D4DC">Beast Valley</span>
+      <span class="row"><span class="mini k">NS 1</span><img src="@/art/ui/kit/rarity/el_wood.svg" alt="Wood" width="16" height="16" style="opacity:.7"><img src="@/art/ui/kit/rarity/el_earth.svg" alt="Earth" width="16" height="16" style="opacity:.7"><span class="body" style="font-size:10px;color:#9A8A7A">Spirit Beast Eggs · Beast Cores</span></span>
+      <span class="row" style="margin-top:1px"><span class="mini j"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B8FFE0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Tomb Tier II cleared</span><span class="mini r"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#FFD9C8" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Reach NS 1</span></span>
+    </div>
+    <span style="position:absolute;right:0;top:4px;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="slot" style="width:34px;height:34px;opacity:.75"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/materials/beast_egg.svg" alt="Spirit Beast Egg"></span><span class="body" style="font-size:9px;color:#9A8A7A">egg 30%</span></span>
+  </div>
+
+  <!-- your pools: a run starts with them as they are -->
+  <div class="pools" role="note" aria-label="Runs use your current pools">
+    <div class="prow"><span class="k st thin" style="font-size:11px;color:#FF9A86">HP</span><span class="bar hp"><span style="width:86%"></span></span><span class="v st thin">16.4K / 19.1K</span><span class="mini j">86%</span></div>
+    <div class="prow"><span class="k st thin" style="font-size:11px;color:#9AF6FF">Qi</span><span class="bar qi"><span style="width:64%"></span></span><span class="v st thin">296K / 462K</span><span class="mini r">64% · Meditate first</span></div>
+  </div>
+  <span class="body" style="position:absolute;left:0;right:0;top:786px;text-align:center;font-size:10px;color:#9A8A7A">Entries reset 04:00 · Secret Realm Weekend Fri–Sun: +1 free entry each</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

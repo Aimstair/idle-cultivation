@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Achievements</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F55 Quests · Achievements ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
+.tabs{position:absolute;left:8px;top:78px;width:374px;display:flex;gap:4px}
+.tabs .tab{flex:1;text-decoration:none;position:relative}
+.tabs .tab img{width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.tabs .tab.off{opacity:.8}
+.cats{position:absolute;left:12px;top:128px;width:366px;height:30px;overflow:hidden}
+.cats .row{display:flex;gap:6px;width:700px}
+.cats .c{flex:none;height:26px;padding:0 10px;border-radius:13px;display:flex;align-items:center;font-size:11.5px;box-sizing:border-box;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008;text-decoration:none;color:#E9D9C0}
+.cats .c.on{background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);border-color:#FFE7A0;color:#4A2A08}
+.catfade{position:absolute;right:0;top:128px;width:40px;height:30px;background:linear-gradient(90deg,rgba(30,16,22,0),rgba(30,16,22,.9));pointer-events:none}
+.a{position:absolute;left:12px;width:366px;height:78px}
+.a .fr{position:absolute;left:-4px;top:-3px;width:60px;height:60px}
+.a .fr img.ring{position:absolute;inset:0;width:60px;height:60px}
+.a .fr .shz{position:absolute;left:15px;top:15px;width:30px;height:30px;display:grid;place-items:center;font-size:12px;line-height:.95;text-align:center;color:#FFE7A0;text-shadow:0 1px 0 #2A1008}
+.fr img.in{position:absolute;left:15px;top:15px;width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.a .nm{position:absolute;left:66px;top:0;font-size:13.5px}
+.a .goal{position:absolute;left:66px;top:19px;max-width:196px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#E9D9C0;white-space:nowrap}
+.a .bar{position:absolute;left:66px;top:38px;width:140px;height:9px}
+.a .ct{position:absolute;left:212px;top:36px;font-size:10.5px;color:#FFE7A0;white-space:nowrap}
+.a .rw{position:absolute;left:66px;top:36px;padding:2px 7px 1px;font-size:10.5px;color:#9AF6FF}
+.a .act{position:absolute;right:-2px;top:2px;width:46px;height:46px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none}
+.act.claim{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);animation:glowj 1.6s ease-in-out infinite}
+@keyframes glowj{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,246,200,.9),0 3px 0 rgba(20,8,4,.5),0 0 6px rgba(63,199,154,.6)}50%{box-shadow:inset 0 0 0 2px #FFFFFF,0 3px 0 rgba(20,8,4,.5),0 0 16px rgba(63,199,154,1)}}
+.a .lock{position:absolute;right:4px;top:6px;width:36px;height:36px;opacity:.9}
+.a.done{opacity:.66}
+.a .bonus{position:absolute;right:0;top:4px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.a .bonus .v{font-size:15px;color:#9AF6FF}
+.a .bonus .k{font-size:9.5px;letter-spacing:.8px;color:#9A8A7A}
+.glowgold{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,138,.6),rgba(255,224,138,0))}
+.petal{position:absolute;width:9px;height:6px;border-radius:60% 0 60% 0;background:#F7B6C8;animation:drift 9s linear infinite}
+@keyframes drift{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(-120px,240px) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.petal{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <img class="bg" src="@/art/bg/grounds/ground00b_village_courtyard.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.85))"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="petal" style="left:330px;top:130px"></span><span class="petal" style="left:362px;top:90px;animation-delay:3s"></span><span class="petal" style="left:300px;top:160px;animation-delay:6s"></span></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">任<br>务</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Quests</span>
+  <div style="position:absolute;right:12px;top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+    <span class="st" style="font-size:15px;color:#9AF6FF">+31% Qi</span>
+    <span class="st thin" style="font-size:9.5px;letter-spacing:.8px;color:#E9D9C0">FROM ACHIEVEMENTS</span>
+  </div>
+
+  <!-- icon tabs -->
+  <div class="tabs">
+    <a class="tab off" href="#daily"><img src="@/art/ui/kit/rewards/quest_daily.svg" alt=""><span class="st" style="font-size:12px">Daily</span><span class="bdg" style="right:-5px;top:-10px">2</span></a>
+    <a class="tab off" href="#weekly"><img src="@/art/ui/kit/rewards/quest_weekly.svg" alt=""><span class="st" style="font-size:12px">Weekly</span></a>
+    <a class="tab off" href="#path"><img src="@/art/ui/kit/rewards/quest_story.svg" alt=""><span class="st" style="font-size:12px">Path</span><span class="bdg" style="right:-5px;top:-10px">!</span></a>
+    <a class="tab on" href="#achievements" aria-current="page"><img src="@/art/ui/kit/rewards/quest_achievement.svg" alt=""><span class="st" style="font-size:12px">Honours</span><span class="bdg" style="right:-5px;top:-10px">1</span></a>
+  </div>
+
+  <!-- categories -->
+  <div class="cats">
+    <div class="row">
+      <a class="c st thin" href="#all">All · 47/83</a>
+      <a class="c on st thin" href="#cultivation" aria-current="true" style="color:#4A2A08;text-shadow:none">Cultivation 6/17</a>
+      <a class="c st thin" href="#body">Body</a>
+      <a class="c st thin" href="#rebirth">Rebirth</a>
+      <a class="c st thin" href="#combat">Combat</a>
+      <a class="c st thin" href="#gear">Gear</a>
+      <a class="c st thin" href="#skills">Skills</a>
+      <a class="c st thin" href="#collection">Collection</a>
+      <a class="c st thin" href="#social">Social</a>
+    </div>
+  </div>
+  <div class="catfade" aria-hidden="true"></div>
+
+  <!-- rows -->
+  <!-- 1 · ready to claim -->
+  <div class="card sel a" style="top:170px">
+    <span class="glowgold pulse" aria-hidden="true" style="left:-14px;top:-12px;width:80px;height:80px;animation-duration:2.6s"></span>
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_gold.svg" alt=""><img class="in" src="@/art/ui/kit/status/seal_05_gc.svg" alt=""><span class="brush shz">金<br>丹</span></span>
+    <span class="st nm">Golden Core</span>
+    <span class="goal">Reach Golden Core</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">Done!</span>
+    <span class="bonus" style="right:54px"><span class="st v">+13% Qi</span><span class="st thin k">PERMANENT</span></span>
+    <button class="act claim" style="top:6px" aria-label="Claim: +13% Qi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+  </div>
+  <!-- 2 · in progress, gold -->
+  <div class="card a" style="top:256px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_gold.svg" alt=""><img class="in" src="@/art/ui/hub/act_cultivate.svg" alt=""></span>
+    <span class="st nm">Closed-Door Hermit</span>
+    <span class="goal">Spend 24 h in total Meditating</span>
+    <span class="bar qi"><span style="width:72%"></span></span><span class="st thin ct">17.4 h / 24 h</span>
+    <span class="bonus"><span class="st v">+13% Qi rate</span><span class="st thin k">PERMANENT</span></span>
+  </div>
+  <!-- 3 · in progress, bronze -->
+  <div class="card a" style="top:342px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_bronze.svg" alt=""><img class="in" src="@/art/ui/kit/rarity/stat_breakthrough.svg" alt=""></span>
+    <span class="st nm">Stubborn Heart</span>
+    <span class="goal">Fail 10 breakthroughs</span>
+    <span class="bar"><span style="width:40%"></span></span><span class="st thin ct">4 / 10</span>
+    <span class="bonus"><span class="st v" style="color:#FFE7A0">+2% chance</span><span class="st thin k">BREAKTHROUGH</span></span>
+  </div>
+  <!-- 4 · locked, jade (next realm) -->
+  <div class="card a" style="top:428px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_jade.svg" alt=""><img class="in" src="@/art/ui/kit/status/seal_06_ns.svg" alt="" style="filter:grayscale(.7) brightness(.75)"><span class="brush shz" style="opacity:.6">元<br>婴</span></span>
+    <span class="st nm">Nascent Soul</span>
+    <span class="goal">Reach Nascent Soul</span>
+    <span class="bar violet"><span style="width:0"></span></span><span class="st thin ct" style="color:#FFD9C8">Nascent Pill + Tribulation II</span>
+    <span class="bonus"><span class="st v">+13% Qi</span><span class="st thin k">PERMANENT</span></span>
+    <img src="@/art/ui/kit/map/lock_badge.svg" alt="Locked" width="26" height="26" style="position:absolute;left:36px;top:30px">
+  </div>
+  <!-- 5 · silver, in progress -->
+  <div class="card a" style="top:514px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_silver.svg" alt=""><img class="in" src="@/art/ui/kit/rarity/stat_qi.svg" alt=""></span>
+    <span class="st nm">Razor's Edge</span>
+    <span class="goal">Break through with ≤ 1% Qi to spare</span>
+    <span class="bar qi"><span style="width:0"></span></span><span class="st thin ct">0 / 1</span>
+    <span class="bonus"><span class="st v">+6% Qi</span><span class="st thin k">PERMANENT</span></span>
+  </div>
+  <!-- 6 · claimed, silver -->
+  <div class="card a done" style="top:600px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_silver.svg" alt=""><img class="in" src="@/art/ui/kit/status/seal_04_fe.svg" alt=""><span class="brush shz">筑<br>基</span></span>
+    <span class="st nm">Foundation Laid</span>
+    <span class="goal">Reach Foundation Establishment</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct" style="color:#9AF6FF">+6% Qi active</span>
+  </div>
+  <img src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed" width="88" height="55" style="position:absolute;left:290px;top:608px;transform:rotate(-8deg);filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+  <!-- 7 · claimed, bronze -->
+  <div class="card a done" style="top:686px">
+    <span class="fr"><img class="ring" src="@/art/ui/kit/rewards/ach_bronze.svg" alt=""><img class="in" src="@/art/ui/kit/status/seal_02_qc.svg" alt=""><span class="brush shz">凝<br>气</span></span>
+    <span class="st nm">First Breath</span>
+    <span class="goal">Reach Qi Condensation</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct" style="color:#9AF6FF">+3% Qi active</span>
+  </div>
+  <img src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed" width="88" height="55" style="position:absolute;left:290px;top:694px;transform:rotate(-8deg);filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+
+  <!-- footer note -->
+  <div style="position:absolute;left:18px;top:778px;width:354px;display:flex;align-items:center;gap:8px">
+    <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="24" height="24" style="flex:none">
+    <span style="font-size:10.5px;line-height:1.25;color:#E9D9C0">Achievement bonuses are permanent and survive Rebirth. All of them together reach +300% Qi.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

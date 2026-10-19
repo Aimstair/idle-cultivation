@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tribulation · strike 4 of 6</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- C · Trials & the long arc: shared rules (header, text tints, chips, medallions) ---- */
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.62)}
+.hband{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,0))}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px;z-index:6}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.muted{color:#E9D9C0}.dimt{color:#9A8A7A}.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.lav{color:#C9B8FF}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}.mini.k{border-color:#6A6A72;color:#B8B4C0}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.vio{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(154,106,232,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* button label with the dark-gold outline used on gold buttons */
+.stg{text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08}
+/* currency bar (Hub recipe) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ic2{position:absolute;left:-13px;top:-3px}
+.cur .v{position:absolute;right:26px;top:6px;font-size:14px}
+/* entry pips */
+.pips{display:inline-flex;gap:3px;align-items:center}
+.pips img{width:14px;height:14px}
+/* soft motion */
+@keyframes flick{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.flick{animation:flick 1.4s ease-in-out infinite}
+
+/* ---- F22 Tribulation in progress: strike 4 lands ---- */
+.bg{position:absolute;inset:0;background:url("@/art/bg/grounds/ground06_thunderstruck_summit.svg") center top/390px 844px no-repeat}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(10,4,20,.75) 100%)}
+@keyframes strike{0%,100%{opacity:1}6%{opacity:.35}12%{opacity:1}18%{opacity:.6}24%{opacity:1}}
+@keyframes whiteout{0%,100%{opacity:.18}8%{opacity:.6}14%{opacity:.1}20%{opacity:.4}30%{opacity:.18}}
+.bolt{position:absolute;left:98px;top:-30px;width:196px;height:490px;animation:strike 1.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(200,180,255,.95))}
+.bolt2{position:absolute;left:150px;top:30px;width:120px;height:300px;opacity:.55;animation:strike 1.6s ease-in-out .2s infinite;transform:rotate(18deg) scaleX(-1)}
+.white{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(236,228,255,.95),rgba(236,228,255,.25) 40%,rgba(236,228,255,0) 70%);mix-blend-mode:screen;animation:whiteout 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes ringout{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.ring{position:absolute;left:95px;top:300px;width:200px;height:200px;animation:ringout 1.6s ease-out infinite}
+.glow{position:absolute;left:115px;top:316px;width:160px;height:160px;animation:breathe 1.6s ease-in-out infinite;mix-blend-mode:screen}
+.spark{position:absolute;width:28px;height:28px;animation:twinkle 1.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes dmg{0%{transform:translateY(10px) scale(.7);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}30%{transform:translateY(-4px) scale(1)}100%{transform:translateY(-54px) scale(1);opacity:0}}
+.dmg{position:absolute;left:0;right:0;top:296px;text-align:center;animation:dmg 1.6s ease-out infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}10%{transform:translate(-5px,2px)}20%{transform:translate(4px,-3px)}30%{transform:translate(-3px,1px)}40%{transform:translate(2px,-1px)}50%{transform:translate(0,0)}}
+.hero{position:absolute;left:118px;top:380px;width:154px;height:231px;animation:shake 1.6s ease-out infinite}
+/* strike rail */
+.rail{position:absolute;left:14px;right:14px;top:14px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.sm{position:relative;width:40px;height:40px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#6A5A90,#3A2A5A 60%,#1A1030);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(201,184,255,.55),0 3px 0 rgba(20,8,4,.45)}
+.sm.done{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.85),0 3px 0 rgba(20,8,4,.45)}
+.sm.now{background:radial-gradient(circle at 38% 28%,#FFFFFF,#FFE7A0 45%,#E8A030);box-shadow:inset 0 0 0 2px rgba(255,246,214,.95),0 3px 0 rgba(20,8,4,.45),0 0 18px rgba(255,236,160,1);animation:breathe 1.6s ease-in-out infinite}
+.sm img{width:14px;height:34px}
+.sm .x2{position:absolute;right:-3px;top:-9px}
+.lk{position:absolute;left:14px;right:14px;top:72px;display:flex;justify-content:space-between;align-items:center}
+/* hero HUD */
+.hud{position:absolute;left:14px;top:614px;width:362px;height:92px;box-sizing:border-box;border-radius:12px;background:linear-gradient(rgba(58,25,12,.94),rgba(26,8,4,.94));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:8px 12px;display:flex;flex-direction:column;gap:5px}
+.hud .nm{display:flex;align-items:center;gap:6px}
+.hud .bar{height:16px}
+.hud .bar .ghost{position:absolute;left:0;top:0;bottom:0;background:rgba(240,120,110,.35);border-radius:5px}
+.hud .bar .tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#FFF3D6;box-shadow:0 0 0 1px #2A1008}
+/* survival meter */
+.surv{position:absolute;left:14px;top:716px;width:362px;height:74px;box-sizing:border-box;border-radius:12px;background:linear-gradient(rgba(26,16,40,.94),rgba(16,8,28,.94));border:1.5px solid #8C7BD9;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:8px 12px;display:flex;flex-direction:column;gap:5px}
+.sbar{position:relative;height:14px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008}
+.sbar .now{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.sbar .proj{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(201,184,255,.55) 0 4px,rgba(201,184,255,.15) 4px 8px)}
+.sbar .end{position:absolute;top:-5px;bottom:-5px;width:3px;background:#9AFFD8;box-shadow:0 0 0 1px #2A1008,0 0 8px rgba(154,255,216,.9)}
+.sbar .s{position:absolute;top:-6px;width:10px;height:26px}
+.pillb{position:absolute;left:316px;top:540px;width:58px;height:62px;padding:0;border:0;background:none;cursor:pointer}
+.rain{position:absolute;width:1.5px;height:30px;background:linear-gradient(rgba(220,210,255,0),rgba(220,210,255,.8));animation:fall .9s linear infinite}
+@keyframes fall{0%{transform:translateY(-40px)}100%{transform:translateY(320px)}}
+@media (prefers-reduced-motion: reduce){.rain,.white,.ring{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="dim" aria-hidden="true" style="background:rgba(16,8,30,.5)"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <span class="rain" style="left:24px;top:60px;animation-delay:0s"></span><span class="rain" style="left:70px;top:30px;animation-delay:.3s"></span><span class="rain" style="left:330px;top:50px;animation-delay:.15s"></span><span class="rain" style="left:360px;top:90px;animation-delay:.6s"></span><span class="rain" style="left:40px;top:300px;animation-delay:.45s"></span><span class="rain" style="left:350px;top:330px;animation-delay:.8s"></span>
+  </div>
+
+  <!-- the strike: heaven's bolt down onto the cultivator -->
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <img class="bolt2" src="@/art/ui/kit/vfx/fx_lightning.svg" alt="">
+    <img class="bolt" src="@/art/ui/kit/vfx/fx_lightning.svg" alt="">
+    <img class="glow" src="@/art/ui/kit/vfx/fx_glow.svg" alt="">
+    <img class="ring" src="@/art/ui/kit/vfx/fx_ring.svg" alt="">
+    <img class="spark" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:92px;top:356px;animation-delay:.1s">
+    <img class="spark" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:268px;top:338px;animation-delay:.4s;width:22px;height:22px">
+    <img class="spark" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:240px;top:420px;animation-delay:.7s;width:18px;height:18px">
+    <img class="spark" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:120px;top:440px;animation-delay:.25s;width:20px;height:20px">
+    <img src="@/art/ui/kit/vfx/fx_smoke.svg" alt="" width="90" height="90" style="position:absolute;left:70px;top:548px;opacity:.55">
+    <img src="@/art/ui/kit/vfx/fx_smoke.svg" alt="" width="70" height="70" style="position:absolute;left:236px;top:560px;opacity:.45;transform:scaleX(-1)">
+  </div>
+  <div class="white" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+
+  <!-- the cultivator braces -->
+  <span aria-hidden="true" style="position:absolute;left:118px;top:596px;width:154px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,20,.75),rgba(10,4,20,0))"></span>
+  <img class="hero" src="@/art/masters/hero_official/m_battle_cutout.png" alt="Lin Yue braces under the fourth strike" width="154" height="231" style="filter:drop-shadow(0 0 16px rgba(236,228,255,.8)) brightness(1.15)">
+  <span class="st dmg" style="font-size:36px;color:#EAD8FF" aria-live="polite">−4,200</span>
+  <span class="chip st thin" style="position:absolute;left:258px;top:470px;font-size:10px;color:#DCD6F5;border-color:#8C7BD9;padding:3px 7px">Ward Pill −20%</span>
+  <span class="chip st thin" style="position:absolute;left:40px;top:500px;font-size:10px;color:#FFD9C8;padding:3px 7px">Copper Skin −5%</span>
+
+  <!-- strike rail -->
+  <div class="rail" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="6" aria-label="Strike 4 of 6">
+    <span class="sm done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg></span>
+    <span class="sm done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg></span>
+    <span class="sm done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg></span>
+    <span class="sm now"><img src="@/art/ui/kit/vfx/fx_lightning.svg" alt=""></span>
+    <span class="sm"><img src="@/art/ui/kit/vfx/fx_lightning.svg" alt="" style="opacity:.6"></span>
+    <span class="sm"><img src="@/art/ui/kit/vfx/fx_lightning.svg" alt="" style="opacity:.6"><span class="mini g x2" style="font-size:9.5px">×2</span></span>
+  </div>
+  <div class="lk">
+    <span class="st" style="font-size:15px;color:#EAD8FF">Strike <span style="color:#FFF6C8;font-size:20px">4</span> of 6</span>
+    <span class="st thin" style="font-size:11px;color:#C9B8FF">Six-Strike Lightning · II</span>
+  </div>
+
+  <!-- hero HUD -->
+  <div class="hud" aria-label="Lin Yue, HP 16.3K of 40.4K, Qi 22%">
+    <span class="nm"><span class="brush" style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#2A1008;background:radial-gradient(circle at 35% 30%,#FFE7A0,#D69A2A 60%,#8A5A1E);border:1.5px solid #2A1008;flex:none">金</span><span class="st" style="font-size:13px">Lin Yue</span><span class="st thin" style="font-size:10.5px;color:#FFE7A0">GC 9 → NS</span><span style="flex:1"></span><span class="st" style="font-size:14px;color:#FF9A86">16.3K</span><span class="st thin" style="font-size:11px;color:#E9D9C0">/ 40.4K</span></span>
+    <div class="bar hp"><span class="ghost" style="width:51%"></span><span style="width:40%"></span><span class="tick" style="left:30%" title="Healing Pill auto-use 30%"></span></div>
+    <span style="display:flex;align-items:center;gap:6px"><div class="bar qi" style="flex:1;height:7px"><span style="width:22%"></span></div><span class="st thin" style="font-size:10px;color:#9AF6FF">Qi 22%</span><span class="st thin" style="font-size:10px;color:#E9D9C0;margin-left:6px">Healing Pill auto at 30%</span></span>
+  </div>
+
+  <!-- survival meter -->
+  <div class="surv" role="status" aria-label="Survival: on track, about 3.7K HP left after strike 6">
+    <span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#EAD8FF">Survival</span><span class="mini j">On track</span><span style="flex:1"></span><span class="body" style="font-size:10px;color:#E9D9C0">strikes 5–6 est. <b class="vio">−12.6K</b> (last ×2)</span></span>
+    <div class="sbar" title="Current HP, projected damage to come, and where you end up"><span class="now" style="width:40%"></span><span class="proj" style="left:9.2%;width:30.8%"></span><span class="end" style="left:9.2%"></span><img class="s" src="@/art/ui/kit/vfx/fx_lightning.svg" alt="" style="left:29.6%"><img class="s" src="@/art/ui/kit/vfx/fx_lightning.svg" alt="" style="left:9.4%;width:14px;height:30px;top:-8px"></div>
+    <span style="display:flex;align-items:center;gap:6px"><span class="body" style="font-size:10px;color:#9AFFD8">Ends at ~3.7K HP</span><span style="flex:1"></span><span class="body" style="font-size:10px;color:#C9B49A">below 30% a Healing Pill fires (+4.5K)</span></span>
+  </div>
+
+  <!-- healing pill, the only hand on the wheel -->
+  <button type="button" class="pillb" aria-label="Use a Healing Pill now, 3 owned, auto at 30% HP"><span class="slot" style="width:58px;height:58px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_healing.svg" alt=""><span class="n">3</span></span><span class="st thin" style="position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:9.5px;color:#C8FFE6">+4.5K</span></button>
+
+  <span class="body" style="position:absolute;left:14px;width:362px;top:804px;text-align:center;font-size:10px;color:#C9B49A">Survive the sixth and Nascent Soul opens · heaven judges you alone, pets wait below</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

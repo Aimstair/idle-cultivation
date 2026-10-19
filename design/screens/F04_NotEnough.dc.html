@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not enough Qi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board ---- */
+.halo{position:absolute;left:105px;top:200px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(255,231,160,.85);animation:spin 18s linear infinite}
+.row{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#FFF3D6;line-height:1.25}
+.cell{position:absolute;left:0;right:0;border-radius:10px;background:rgba(26,8,4,.55);border:1.5px solid rgba(232,182,87,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.orb{flex:none;width:30px;height:30px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-1.5px)}40%{transform:translateX(1.5px)}60%{transform:translateX(-1px)}80%{transform:translateX(1px)}}
+.warnpulse{animation:pulse 1.6s ease-in-out infinite}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#F6D9B8">
+
+  <!-- ===== THE HUB UNDERNEATH (its painted world, the meditating cultivator, pillars, top bar), dimmed ===== -->
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ne-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7BC9"/><stop offset=".32" stop-color="#E7A9B8"/><stop offset=".55" stop-color="#FAD9B0"/><stop offset=".8" stop-color="#FCEFD6"/><stop offset="1" stop-color="#F3E6CF"/></linearGradient>
+      <radialGradient id="ne-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF8E0"/><stop offset=".4" stop-color="#FFE6A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ne-mFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B49BD3"/><stop offset="1" stop-color="#E9C6CF" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="ne-mMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E6AAE"/><stop offset="1" stop-color="#C9A9C7" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="ne-mNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4C86"/><stop offset="1" stop-color="#8F7AA8" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="ne-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4EC" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ne-cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C7FA6"/><stop offset="1" stop-color="#4E4268"/></linearGradient>
+      <linearGradient id="ne-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E2EE"/><stop offset="1" stop-color="#B8ADC8"/></linearGradient>
+      <radialGradient id="ne-aura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset=".5" stop-color="#F5C35A" stop-opacity=".35"/><stop offset="1" stop-color="#F5C35A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="390" height="844" fill="url(#ne-sky)"/>
+    <circle cx="275" cy="235" r="110" fill="url(#ne-sun)"/>
+    <circle cx="275" cy="235" r="34" fill="#FFF6DD" opacity=".95"/>
+    <path d="M300 300 Q318 250 336 300 Q330 316 318 320 Q306 316 300 300Z" fill="url(#ne-mFar)"/>
+    <path d="M40 270 Q58 228 80 270 Q72 286 60 288 Q46 284 40 270Z" fill="url(#ne-mFar)"/>
+    <path d="M0 380 L0 320 Q30 290 56 312 Q90 250 128 300 Q160 270 190 292 Q228 236 270 288 Q306 262 340 284 Q366 270 390 284 V380Z" fill="url(#ne-mFar)"/>
+    <rect x="0" y="330" width="390" height="60" fill="url(#ne-mist)"/>
+    <path d="M0 450 L0 380 Q40 344 80 372 Q120 320 166 368 Q200 344 236 366 Q280 318 322 362 Q356 344 390 360 V450Z" fill="url(#ne-mMid)"/>
+    <rect x="0" y="410" width="390" height="60" fill="url(#ne-mist)"/>
+    <path d="M-10 844 L-10 470 Q20 440 56 470 L76 560 L62 700 L80 844Z" fill="url(#ne-mNear)"/>
+    <path d="M400 844 L400 480 Q368 452 334 484 L318 580 L332 720 L312 844Z" fill="url(#ne-mNear)"/>
+    <path d="M60 540 Q195 506 330 540 L318 580 Q195 612 72 580Z" fill="url(#ne-cliff)"/>
+    <ellipse cx="195" cy="540" rx="135" ry="30" fill="url(#ne-stone)" stroke="#6A5E86" stroke-width="2"/>
+    <ellipse cx="195" cy="540" rx="104" ry="22" fill="none" stroke="#9F93B6" stroke-width="2"/>
+    <circle cx="195" cy="400" r="150" fill="url(#ne-aura)"/>
+    <rect x="0" y="610" width="390" height="234" fill="#1E1428" opacity=".32"/>
+  </svg>
+  <span class="halo" aria-hidden="true"></span>
+  <img src="@/art/masters/hero_official/m_meditate_cutout.png" alt="" width="250" height="344" style="position:absolute;left:70px;top:208px;filter:drop-shadow(0 0 14px rgba(255,236,190,.55))">
+  <!-- Hub top bar at Golden Core 9 (peak) -->
+  <div style="position:absolute;left:4px;top:4px;width:76px;height:76px">
+    <span style="position:absolute;left:9px;top:10px;width:58px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt="" width="150" height="225" style="position:absolute;left:-46px;top:-14px"></span>
+    <img src="@/art/ui/hub/frame_portrait.svg" alt="" width="76" height="76" style="position:absolute;inset:0">
+    <span class="brush" style="position:absolute;left:-2px;bottom:-6px;width:27px;height:27px;border-radius:4px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008;color:#FFE7A0;display:grid;place-items:center;font-size:12px;line-height:.85;text-align:center;transform:rotate(-8deg)">金<br>丹</span>
+  </div>
+  <div style="position:absolute;left:84px;top:7px;width:128px;height:24px"><img src="@/art/ui/hub/plate_name.svg" alt="" width="128" height="24" style="position:absolute;inset:0"><span style="position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;gap:6px"><span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span><span class="st" style="font-size:11px;color:#F2D9A8">Lin Yue</span></span></div>
+  <span class="st" style="position:absolute;left:88px;top:35px;font-size:13.5px;color:#FFE7A0">Golden Core 4</span>
+  <div style="position:absolute;left:84px;top:54px;width:128px;height:16px"><span style="position:absolute;left:4px;top:4px;width:89px;height:8px;border-radius:4px;background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:0 0 6px #6FE0B4"></span><img src="@/art/ui/hub/bar_progress.svg" alt="" width="128" height="16" style="position:absolute;inset:0"><span class="st" style="position:absolute;inset:0;display:grid;place-items:center;font-size:10px">74%</span></div>
+  <div style="position:absolute;left:222px;top:8px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">48.2K</span></div>
+  <div style="position:absolute;left:222px;top:40px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span><img src="@/art/ui/hub/btn_plus.svg" alt="" width="26" height="26" style="position:absolute;right:-6px;top:0"></div>
+  <!-- dim -->
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(16,6,8,.72)"></div>
+
+  <!-- ===== THE WARNING (red lacquer header over a rosewood window) ===== -->
+  <div class="win" style="position:absolute;left:18px;top:118px;width:354px;height:586px"></div>
+  <!-- red glow behind the header seal -->
+  <span class="warnpulse" aria-hidden="true" style="position:absolute;left:60px;top:120px;width:270px;height:60px;border-radius:30px;background:rgba(255,80,50,.55);filter:blur(16px)"></span>
+  <div class="banner" style="position:absolute;left:34px;top:128px;width:322px">
+    <span class="st" style="font-size:20px;margin-left:30px">Not enough Qi</span>
+  </div>
+  <span class="seal" style="position:absolute;left:34px;top:112px;width:50px;height:50px;font-size:19px">危<br>险</span>
+  <button aria-label="Close" style="position:absolute;left:326px;top:104px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_close.svg" alt="" width="44" height="44" style="display:block"></button>
+
+  <div style="position:absolute;left:40px;right:40px;top:186px;text-align:center;line-height:1.3">
+    <span class="st" style="display:block;font-size:17px;color:#FF9A86">This attempt will fail.</span>
+    <span style="display:block;font-size:12px;color:#E9D9C0;margin-top:4px">Break Through → Golden Core 5 spends <b style="color:#FFF3D6">80% of the cap</b>. Your pool is short.</span>
+  </div>
+
+  <!-- current vs required -->
+  <div class="cell" style="left:40px;right:40px;top:246px;height:74px">
+    <span class="lbl" style="position:absolute;left:12px;top:8px;color:#9AF6FF">Current vs required</span>
+    <span class="st thin" style="position:absolute;right:12px;top:8px;font-size:10.5px;color:#E9D9C0">cap 462K</span>
+    <div style="position:absolute;left:12px;right:12px;top:30px;height:14px">
+      <span class="bar qi" style="height:14px"><span style="width:63%"></span><span style="left:80%;width:20%;background:rgba(255,255,255,.08);border-radius:0"></span></span>
+      <span aria-hidden="true" style="position:absolute;left:80%;top:-5px;bottom:-5px;width:3px;background:#FF6A44;box-shadow:0 0 0 1px #2A1008,0 0 8px #FF6A44"></span>
+    </div>
+    <span class="st" style="position:absolute;left:12px;top:52px;font-size:12px;color:#9AF6FF">have 290K</span>
+    <span class="st" style="position:absolute;left:calc(80% - 44px);top:52px;font-size:12px;color:#FF9A86">need 370K</span>
+  </div>
+
+  <!-- what will be lost -->
+  <span class="lbl" style="position:absolute;left:52px;top:332px;color:#FF9A86">What you would lose</span>
+  <div class="cell" style="left:40px;right:40px;top:350px;height:116px">
+    <div class="row" style="position:absolute;left:12px;right:12px;top:10px">
+      <img class="orb" src="@/art/ui/kit/rarity/stat_qi.svg" alt="" width="30" height="30">
+      <span><b>Qi drained to 0.</b> <span style="color:#E9D9C0">The 290K you have is gone; Max Qi and your level stay.</span></span>
+    </div>
+    <div class="row" style="position:absolute;left:12px;right:12px;top:52px">
+      <svg class="orb" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ne-orb" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#C8FBFF"/><stop offset=".55" stop-color="#5FD3E0"/><stop offset="1" stop-color="#1A8E98"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#ne-orb)" stroke="#2A1008" stroke-width="2.2"/><path d="M16 3.5 L13 11 L18 15 L12 21 L16 28.5" fill="none" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 15 L24 13 M12 21 L7 23" fill="none" stroke="#2A1008" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="11" cy="9" rx="3" ry="1.8" transform="rotate(-30 11 9)" fill="#FFFFFF" opacity=".8"/></svg>
+      <span style="flex:1"><b style="color:#9AF6FF">+1 Qi Deviation stack</b> <span style="color:#E9D9C0">·</span> <b>Qi rate ×0.8 · ATK −5%</b> <span style="color:#E9D9C0">· 5:00</span>
+        <span style="display:block;font-size:11px;color:#E9D9C0;margin-top:3px">You already carry <b style="color:#FFF3D6">×1</b> (2:41 left) → together <b style="color:#FF9A86">×2: Qi rate ×0.64 · ATK −10%</b></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- fixes -->
+  <span class="lbl" style="position:absolute;left:52px;top:476px;color:#B8FFE0">Refill first</span>
+  <a href="#" class="btn" aria-label="Meditate to refill, about 14 minutes" style="position:absolute;left:40px;right:40px;top:494px;height:56px">
+    <img src="@/art/ui/hub/act_cultivate.svg" alt="" width="40" height="40" style="margin:-6px 0 -6px -4px">
+    <span class="st" style="font-size:17px">Meditate to refill</span>
+    <span class="chip st thin" style="font-size:11px;color:#B8FFE0;margin-left:2px">~14 min</span>
+  </a>
+  <a href="#" class="btn dark" aria-label="Use a Qi Recovery Pill, restores 50% of Max Qi, 4 owned" style="position:absolute;left:40px;right:40px;top:558px;height:56px">
+    <span class="slot" style="width:36px;height:36px;margin:-4px 0 -4px -6px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_qi_recovery.svg" alt=""><span class="n">×4</span></span>
+    <span class="st" style="font-size:16px">Use Qi Recovery Pill</span>
+    <span class="chip st thin" style="font-size:11px;color:#9AF6FF;margin-left:2px">+50% → full</span>
+  </a>
+  <div style="position:absolute;left:40px;right:40px;top:626px;display:flex;align-items:center;justify-content:center;gap:10px">
+    <a href="#" class="btn red" aria-label="Try anyway: the attempt fails and you take a Qi Deviation stack" style="width:140px;min-height:44px;height:44px;border-width:12px 14px;filter:saturate(.8)"><span class="st" style="font-size:14px">Try anyway</span></a>
+    <span style="font-size:11px;color:#E9D9C0;line-height:1.2;max-width:150px">Fails, drains Qi, adds the stack.<br>Not recommended.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

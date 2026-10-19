@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mining</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- E · Pets & life skills: shared rules ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 55%,rgba(16,6,8,0))}
+.bband{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.88))}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.muted{color:#E9D9C0}.dimt{color:#9A8A7A}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* currency bars (copied from the Hub) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ci{position:absolute;left:-13px;top:-3px}
+.cur .cv{position:absolute;right:26px;top:6px;font-size:14px}
+/* crafting layout: one big round action + small round helpers */
+.act{position:relative;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none;flex:none}
+.act.help{width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.act.big{width:96px;height:96px;border-width:3px}
+.act.big.red{background:radial-gradient(circle at 38% 28%,#FF9A7A,#C21E10 55%,#5A0A04);box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,106,68,.75)}
+.act.big.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#FFD45A 50%,#B07A1E);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,212,90,.8)}
+.act.big.jade{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(63,199,154,.8)}
+.act.big.off{background:radial-gradient(circle at 38% 28%,#C8C2CC,#7E7888 55%,#3E3848);box-shadow:inset 0 0 0 3px #DCD6E0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5)}
+.act .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;font-size:12px}
+.act.big .lab{font-size:14px;margin-top:6px}
+.act .n{position:absolute;right:-5px;top:-4px}
+@keyframes glowred{0%,100%{box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,106,68,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,106,68,1)}}
+@keyframes glowgold{0%,100%{box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,212,90,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,212,90,1)}}
+.act.big.red.ready{animation:glowred 1.8s ease-in-out infinite}
+.act.big.gold.ready{animation:glowgold 1.8s ease-in-out infinite}
+/* 4-colour quality bar (Low · Mid · High · Perfect) */
+.qbar{display:flex;height:12px;border-radius:7px;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden;background:#1A0804}
+.qbar>span{height:100%}
+.qbar .lo{background:linear-gradient(#E4DEEC,#A69EB8)}.qbar .mi{background:linear-gradient(#C8FFE6,#3FC79A)}.qbar .hi{background:linear-gradient(#E6DCFF,#8C7BD9)}.qbar .pf{background:linear-gradient(#FFF6C8,#FFD45A)}
+/* progress ring (an SVG circle with dasharray) */
+.ring{position:relative;flex:none}
+.ring svg{display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center}
+/* level badge on tiles */
+.lv{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.tag{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#0E3A2C;z-index:2}
+.tag.g{background:linear-gradient(#FFE7A0,#D6A443);color:#2A1008}
+.tag.r{background:radial-gradient(circle at 35% 30%,#FF9A7A,#C21E10);color:#FFFFFF}
+.lkb{position:absolute;right:-5px;top:-5px;width:22px;height:22px;z-index:2}
+/* chevron "go" round button (as on Quests) */
+.go{width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.j{background:#B8FFE0;box-shadow:0 0 8px 2px rgba(120,255,200,.9)}
+.mote.r{background:#FFC8A0;box-shadow:0 0 8px 2px rgba(255,140,60,.9)}
+.halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
+.aura{position:absolute;border-radius:50%;animation:breathe 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+/* ---- F41 Skill detail · Mining (GC 4 save, Mining 42) ---- */
+.nd{position:absolute;left:10px;right:10px;height:46px;padding:0 2px;display:flex;align-items:center;gap:8px;text-decoration:none;color:#FFF3D6}
+.nd .ic2{position:relative;width:36px;height:36px;flex:none;margin:-2px 0}
+.nd .ic2>img:first-child{position:absolute;inset:0;width:36px;height:36px}
+.nd .ic2>img+img{position:absolute;left:5px;top:5px;width:26px;height:26px}
+.nd .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;margin-top:-2px}
+.nd .tx .n{font-size:12.5px}
+.nd .tx .m{font-size:9.5px;color:#E9D9C0;white-space:nowrap;font-family:"Nunito",sans-serif;font-weight:700}
+.nd .yl{font-size:11px;color:#9AFFD8;white-space:nowrap;text-align:right}
+.nd.lk{opacity:.8}
+.nd.lk .ic2>img+img{filter:grayscale(1) brightness(.5)}
+.nd.lk .tx .n{color:#C9B49A}
+.mast{position:absolute;width:70px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mast .t{font-size:9.5px;color:#E9D9C0;text-align:center;line-height:1.1;white-space:normal}
+.ring .fg{transform:rotate(-90deg);transform-origin:50% 50%}
+.bolt{position:absolute;width:3px;height:40px;background:linear-gradient(#FFFFFF,rgba(200,230,255,0));opacity:0;animation:flash 6s linear infinite}
+@keyframes flash{0%,93%,100%{opacity:0}94%{opacity:.9}96%{opacity:.2}97%{opacity:.8}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the Thunderstruck Summit, where the Thunder Rock node sits -->
+  <img class="bg" src="@/art/bg/grounds/ground06_thunderstruck_summit.svg" alt="">
+  <div class="dim" aria-hidden="true" style="background:rgba(26,16,30,.58)"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="bband" aria-hidden="true"></div>
+
+  <!-- header -->
+  <button class="back" type="button" aria-label="Back to Workers"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
+  <span class="seal hseal" aria-hidden="true">采<br>矿</span>
+  <span class="st title">Mining</span>
+  <span class="pill" style="position:absolute;right:10px;top:20px;height:24px" title="Your pickaxe"><img src="@/art/ui/items/drops/pickaxe_iron.svg" alt="" width="20" height="20">Iron Pickaxe <b class="jadet">−8%</b></span>
+  <!-- skill level -->
+  <div style="position:absolute;left:14px;right:14px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:14px;color:#FFE7A0">Lv 42</span><span class="bar" style="flex:1;height:11px"><span style="width:77%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">2,110 / 2,740 XP</span><span class="mini g">+75 / swing</span></div>
+
+  <!-- ===== the active node ===== -->
+  <section class="card sel" aria-label="Active node: Thunder Rock, Worker 1" style="position:absolute;left:10px;right:10px;top:92px;height:116px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:9px;margin-top:-4px">
+      <span style="position:relative;flex:none;width:60px;height:60px"><span class="pulse" aria-hidden="true" style="position:absolute;inset:-6px;border-radius:14px;background:radial-gradient(closest-side,rgba(200,230,255,.6),rgba(200,230,255,0))"></span><span class="slot" style="width:60px;height:60px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt=""></span><span class="tag g">Worker 1</span></span>
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:15px">Thunder Rock</span><span class="mini">Lv 40 node</span></span>
+        <span class="body" style="font-size:10px;color:#E9D9C0;white-space:nowrap">30 s a swing → <b class="gold">27.6 s</b> with the Iron Pickaxe</span>
+        <span class="st thin" style="font-size:12.5px;color:#9AFFD8">≈143 Thunder Crystal / h</span>
+        <span style="display:flex;gap:4px"><span class="mini c"><img src="@/art/ui/items/materials/refining_stone.svg" alt="" width="12" height="12">Refining Stone 1.5%</span><span class="mini">9.8K XP / h</span></span>
+      </span>
+      <span class="ring" aria-hidden="true" style="width:54px;height:54px"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="#1A0804" stroke="#2A1008" stroke-width="2"/><circle cx="27" cy="27" r="20" fill="none" stroke="#5A2A16" stroke-width="4.5"/><circle class="fg" cx="27" cy="27" r="20" fill="none" stroke="#FFD45A" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="48 126"/></svg><span class="c st thin" style="font-size:12px;color:#FFE7A0">17 s</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:6px" role="group" aria-label="Focus">
+      <span class="lbl st thin" style="font-size:9.5px;color:#E9D9C0">Focus</span>
+      <button type="button" role="switch" aria-checked="false" aria-label="Rare yield: ×2 rare drops, −40% ore" style="display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;color:#FFF3D6"><img src="@/art/ui/kit/controls/toggle_off.svg" alt="" width="44" height="22"><span class="st thin" style="font-size:11px">Main yield</span></button>
+      <span class="body" style="font-size:9.5px;color:#9A8A7A;white-space:nowrap">rare ×2 · −40% ore</span>
+      <span style="flex:1"></span>
+      <span class="mini"><img src="@/art/ui/items/drops/pickaxe_spirit_crystal.svg" alt="" width="12" height="12">Next tool: Forging 30</span>
+    </div>
+  </section>
+
+  <!-- ===== nodes ===== -->
+  <a class="card nd" href="#" style="top:216px" aria-label="Copper Vein, level 1, 10 seconds, about 430 Copper Ore per hour"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_copper.svg" alt=""></span><span class="tx"><span class="st n">Copper Vein</span><span class="m">Lv 1 · 10 s · 8 XP · rare: 5 Spirit Stones 2%</span></span><span class="st thin yl">≈430 / h</span></a>
+  <a class="card nd" href="#" style="top:266px" aria-label="Iron Vein, level 15, 15 seconds, about 287 Iron Ore per hour"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_iron.svg" alt=""></span><span class="tx"><span class="st n">Iron Vein</span><span class="m">Lv 15 · 15 s · 20 XP · rare: 20 Spirit Stones 2%</span></span><span class="st thin yl">≈287 / h</span></a>
+  <a class="card nd" href="#" style="top:316px" aria-label="Spirit Crystal Vein, level 25, 20 seconds, about 215 Spirit Crystal per hour, queued"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/ore_spirit_crystal.svg" alt=""></span><span class="tx"><span style="display:flex;align-items:center;gap:5px"><span class="st n">Spirit Crystal Vein</span><span class="mini c" style="height:14px;line-height:13px">Queued ×200</span></span><span class="m">Lv 25 · 20 s · 35 XP · rare: Refining Stone 1%</span></span><span class="st thin yl">≈215 / h</span></a>
+  <a class="card sel nd" href="#" style="top:366px" aria-current="true" aria-label="Thunder Rock, level 40, mining now"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt=""></span><span class="tx"><span style="display:flex;align-items:center;gap:5px"><span class="st n">Thunder Rock</span><span class="mini j" style="height:14px;line-height:13px">Mining now</span></span><span class="m">Lv 40 · 30 s · 75 XP · rare: Refining Stone 1.5%</span></span><span class="st thin yl">≈143 / h</span></a>
+  <a class="card nd lk" href="#" style="top:416px" aria-label="Glacial Vein, locked, needs Mining 50"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_ice_jade.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="18" height="18" style="width:18px;height:18px"></span><span class="tx"><span class="st n">Glacial Vein</span><span class="m">Ice Jade · 35 s · 120 XP</span></span><span class="mini" style="color:#FFE7A0">Mining 50</span></a>
+  <a class="card nd lk" href="#" style="top:466px" aria-label="Starsilver Lode, locked, needs Mining 60"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_starsilver.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="18" height="18" style="width:18px;height:18px"></span><span class="tx"><span class="st n">Starsilver Lode</span><span class="m">Starsilver · 45 s · 220 XP</span></span><span class="mini" style="color:#FFE7A0">Mining 60</span></a>
+  <a class="card nd lk" href="#" style="top:516px" aria-label="Void Fissure, locked, needs Mining 75"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_void_stone.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="18" height="18" style="width:18px;height:18px"></span><span class="tx"><span class="st n">Void Fissure</span><span class="m">Void Stone · 60 s · 420 XP</span></span><span class="mini" style="color:#FFE7A0">Mining 75</span></a>
+  <a class="card nd lk" href="#" style="top:566px" aria-label="Dragon Vein, locked, needs Mining 90"><span class="ic2"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_ice_jade.svg" alt="" style="filter:brightness(0) opacity(.6)"><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="18" height="18" style="width:18px;height:18px"></span><span class="tx"><span class="st n">Dragon Vein</span><span class="m">Dragon-Vein Jade · 75 s · 750 XP</span></span><span class="mini" style="color:#FFE7A0">Mining 90</span></a>
+
+  <!-- ===== mastery track ===== -->
+  <span class="st" style="position:absolute;left:14px;top:622px;font-size:13px">Mastery</span>
+  <span class="body" style="position:absolute;left:80px;top:624px;font-size:10px;color:#E9D9C0">perks at 25 · 50 · 75 · 99</span>
+  <span class="bar" style="position:absolute;left:40px;right:40px;top:664px;height:8px"><span style="width:42%"></span></span>
+  <div class="mast" style="left:8px;top:646px"><span class="med on" style="width:44px;height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="st thin t" style="color:#C8FFE6">25 · Double ore 10%</span></div>
+  <div class="mast" style="left:104px;top:646px"><span class="med" style="width:44px;height:44px"><span class="st" style="font-size:13px">50</span></span><span class="st thin t">Bonus stones 1%</span></div>
+  <div class="mast" style="left:212px;top:646px"><span class="med lock" style="width:44px;height:44px"><span class="st" style="font-size:13px">75</span></span><span class="st thin t">−15% swing time</span></div>
+  <div class="mast" style="left:312px;top:646px"><span class="med lock" style="width:44px;height:44px"><span class="st" style="font-size:13px">99</span></span><span class="st thin t">Earth Vein Master</span></div>
+
+  <!-- ===== actions: focus · mine (running) · queue ===== -->
+  <button class="act help" type="button" aria-label="Switch focus to rare yield" style="position:absolute;left:62px;top:738px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6L20 9.4l-4 3.9.9 6.1L12 16.6 7.1 19.4l.9-6.1-4-3.9 5.4-.8z"/></svg><span class="lab st thin" style="font-size:11px">Focus</span></button>
+  <span aria-hidden="true" style="position:absolute;left:138px;top:704px;width:114px;height:114px"><svg width="114" height="114" viewBox="0 0 114 114" style="position:absolute;inset:0"><circle cx="57" cy="57" r="53" fill="none" stroke="rgba(42,16,8,.8)" stroke-width="6"/><circle class="fg" cx="57" cy="57" r="53" fill="none" stroke="#9AFFD8" stroke-width="4" stroke-linecap="round" stroke-dasharray="125 333" style="transform:rotate(-90deg);transform-origin:50% 50%"/></svg></span>
+  <button class="act big gold" type="button" aria-label="Mining Thunder Rock with Worker 1. Tap to pause or reassign" style="position:absolute;left:147px;top:713px"><img src="@/art/ui/items/drops/pickaxe_iron.svg" alt="" width="60" height="60" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="lab st" style="margin-top:12px">Mining…</span></button>
+  <button class="act help" type="button" aria-label="Job queue, 2 of 3" style="position:absolute;left:276px;top:738px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="bdg n" style="right:-6px;top:-6px">2</span><span class="lab st thin" style="font-size:11px">Queue</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

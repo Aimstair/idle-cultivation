@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Region map · Meditate filter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+
+/* tap areas: invisible 44 px hit zones around the small chips/tabs */
+.fchip{position:relative}.fchip::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+/* ---- this board: Region map with the Meditate filter on ---- */
+.rbanner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/8131e1b207b472520a78e21449fff841") 0 60 fill stretch;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.isl{position:absolute;width:180px;height:162px;margin:-81px 0 0 -90px}
+.isl.lock{filter:saturate(.45) brightness(.62)}
+.fog{position:absolute;pointer-events:none}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.drift{animation:drift 9s ease-in-out infinite}.drift.b{animation-duration:12s;animation-direction:reverse}
+.plate{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;width:0}
+.plate .rbanner{position:relative}
+.plate .el{position:absolute;left:-16px;top:2px;width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.sub{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 1px;border-radius:9px;border:1.5px solid #E8B657;box-shadow:0 2px 0 rgba(20,8,4,.4);background:linear-gradient(#3A190C,#1A0804)}
+.gpin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px}
+.gpin>img:first-child{width:44px;height:44px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.gpin.lock>img:first-child{filter:grayscale(.6) brightness(.7)}
+.gpin .lk{position:absolute;right:-8px;top:-6px;width:20px;height:20px}
+.gpin .x{position:absolute;left:50%;top:44px;transform:translateX(-50%);font-size:10.5px;padding:1px 5px 0}
+.fchip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);text-decoration:none}
+.fchip.on{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5),0 0 10px rgba(63,199,154,.8)}
+.fchip .t{font:800 12px "Baloo 2",sans-serif;color:#FFF3D6}
+.fchip.on .t{color:#0A2E22}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,214,.85),rgba(63,199,154,.35) 55%,rgba(63,199,154,0))}
+.ring{position:absolute;border-radius:50%;border:2.5px dashed rgba(200,255,230,.95);animation:spin 12s linear infinite}
+.sheet{position:absolute;left:0;right:0;top:536px;height:320px;background:linear-gradient(#5A2A16,#2A1008 55%,#1A0804);border-top:2.5px solid #2A1008;box-shadow:inset 0 2px 0 #D6A443,0 -10px 30px rgba(0,0,0,.6);z-index:9}
+.fact{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;padding:6px 8px 5px;border-radius:10px;background:rgba(26,8,4,.55);border:1.5px solid #8A5A1E}
+.fact .k{font:800 9.5px "Baloo 2",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#C9B49A}
+.fact .v{font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.rate{display:flex;align-items:center;gap:6px}
+.rate .box{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px 4px;border-radius:10px;background:rgba(26,8,4,.55);border:1.5px solid #8A5A1E}
+.rate .box .k{font:800 9px "Baloo 2",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#C9B49A}
+.arrow{color:#E8B657;font:800 16px "Baloo 2",sans-serif}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- ===== THE SCROLL: Thunder Spine, scrolled to the upper islands (Poison Marsh, Trial Tower, Frozen Abyss) ===== -->
+  <img src="/_blob/2a7ec308e2fd82aed18692ffdf6bda08" alt="" width="390" height="1688" style="position:absolute;left:0;top:-360px">
+
+  <!-- islands and their labels (all dimmed by the filter) -->
+  <img class="isl lock" src="/_blob/df13ff2a8df69cc01865a33fa2ef633c" alt="" style="left:110px;top:660px">
+  <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="position:absolute;left:95px;top:630px">
+  <div class="plate" style="left:110px;top:600px"><span class="rbanner" style="width:150px"><img class="el" src="/_blob/9bcbddd86428eb8d7b7af12902d8b0ec" alt=""><span class="st" style="font-size:12px;color:#E9D9C0;margin-left:4px">Poison Marsh</span></span></div>
+  <a href="#" class="gpin lock" aria-label="Venom-Steeped Pools, Training Ground ×1.45, sealed" style="left:206px;top:626px;text-decoration:none"><img src="/_blob/ff67ebce95098796b973197046c897d0" alt=""><img class="lk" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""><span class="chip st thin x" style="color:#DCD6F5">×1.45</span></a>
+
+  <img class="isl" src="/_blob/3d621890612abec0a052dc8e8518c2dc" alt="" style="left:280px;top:430px">
+  <div class="plate" style="left:280px;top:318px"><span class="rbanner" style="width:140px"><span class="st" style="font-size:12px">Trial Tower</span></span><span class="sub st thin" style="font-size:10.5px;color:#E9D9C0"><img src="/_blob/28221deca6e355aff04cbcca1c2dbb23" alt="" width="14" height="14">Floor 12</span></div>
+
+  <img class="isl lock" src="/_blob/e75bcdb52d7f01eba6ca02d21fa65da0" alt="" style="left:110px;top:200px">
+  <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="position:absolute;left:95px;top:158px">
+  <div class="plate" style="left:110px;top:276px"><span class="rbanner" style="width:148px"><img class="el" src="/_blob/b4d40f9f97f3ce952576559d81fde30b" alt=""><span class="st" style="font-size:12px;color:#E9D9C0;margin-left:4px">Frozen Abyss</span></span><span class="sub st thin" style="font-size:10.5px;color:#FFD9C8;background:linear-gradient(#C21E10,#7A0E06);border-color:#2A1008"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Defeat Thousand-Year Toad</span></div>
+
+  <!-- path beads (dimmed with the rest) -->
+  <div aria-hidden="true">
+    <img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:150px;top:616px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:172px;top:588px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:194px;top:560px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:216px;top:532px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:238px;top:504px">
+    <img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:240px;top:390px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:218px;top:362px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:196px;top:334px"><img src="/_blob/db570e8c0f3bcd104cd12d572fc2cb6b" alt="" width="12" height="12" style="position:absolute;left:154px;top:278px">
+  </div>
+
+  <!-- ===== THE FILTER DIM: everything above is pushed back ===== -->
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(14,8,20,.6)"></div>
+
+  <!-- ===== MEDITATION SITES (highlighted): Glacial Cave of Stillness, beside Frozen Abyss ===== -->
+  <span class="halo pulse" aria-hidden="true" style="left:148px;top:106px;width:140px;height:140px"></span>
+  <span class="ring" aria-hidden="true" style="left:178px;top:136px;width:80px;height:80px;box-sizing:border-box"></span>
+  <a href="#" aria-label="Glacial Cave of Stillness, Meditation Site, effective ×1.65, sealed: defeat Frost Qilin, requires Golden Core 8" style="position:absolute;left:218px;top:176px;width:0;height:0;text-decoration:none">
+    <img src="/_blob/e83379de0221df9e85b4788eafb54fa7" alt="" width="60" height="60" style="position:absolute;left:-30px;top:-30px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="24" height="24" style="position:absolute;left:14px;top:-30px">
+    <span class="chip st" style="position:absolute;left:-30px;top:26px;font-size:13px;color:#C8FFE6;padding:2px 8px 1px;border-color:#3FC79A">×1.65</span>
+    <span class="plate" style="left:0;top:54px"><span class="rbanner" style="width:184px"><span class="st" style="font-size:12px">Glacial Cave of Stillness</span></span><span class="sub st thin" style="font-size:10.5px;color:#FFD9C8;background:linear-gradient(#C21E10,#7A0E06);border-color:#2A1008">Requires GC 8 · Frost Qilin</span></span>
+  </a>
+
+  <!-- Best your best usable site lives in another region: pinned shortcut -->
+  <a href="#" class="fchip best-pill" aria-label="Your best Meditation Site: Moonlit Lake Pavilion, ×1.32, in Azure Lake Province" style="position:absolute;height:26px;padding:0 10px 0 8px;border-radius:13px;left:50%;top:98px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:13px;background:linear-gradient(#0E6A50,#0A3F30);border:1.5px solid #3FC79A;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);text-decoration:none;white-space:nowrap">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="#FFD45A" stroke="#2A1008" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>
+    <span class="st thin" style="font-size:11px;color:#C8FFE6">Your best: Moonlit Lake Pavilion ×1.32 · Azure Lake</span>
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#C8FFE6" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </a>
+
+  <!-- fog at the storm eye above -->
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <img class="fog drift" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="230" height="134" style="left:-60px;top:-50px;opacity:.9">
+    <img class="fog drift b" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="250" height="146" style="left:150px;top:-66px;opacity:.9">
+    <img class="fog drift" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="200" height="116" style="left:260px;top:-30px;opacity:.85">
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+  <button type="button" aria-label="Back to the Mortal Plane" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <div style="position:absolute;left:70px;top:10px;width:250px;height:44px">
+    <span class="rbanner" style="position:absolute;left:0;top:0;width:250px;height:44px;flex-direction:column;gap:1px;line-height:1"><span class="st" style="font-size:15px;margin-left:16px">Thunder Spine Mountains</span><span class="st thin" style="font-size:9.5px;color:#C8FFE6;margin-left:16px;letter-spacing:.5px">MEDITATION SITES · 1 HERE</span></span>
+    <span class="seal" style="position:absolute;left:-14px;top:2px;width:40px;height:40px;font-size:15px">金<br>丹</span>
+  </div>
+  <button type="button" class="rbtn" aria-label="About this region" style="position:absolute;right:8px;top:10px;width:44px;height:44px;padding:0;cursor:pointer"><img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt="" width="30" height="30" style="display:block"></button>
+
+  <!-- filter chips: Meditate on -->
+  <div role="group" aria-label="Show" style="position:absolute;left:0;right:0;top:62px;display:flex;justify-content:center;gap:6px">
+    <a href="#" class="fchip" aria-pressed="false"><span class="t">All</span></a>
+    <a href="#" class="fchip" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF8A72" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><span class="t">Battle</span></a>
+    <a href="#" class="fchip on" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="#0A2E22" aria-hidden="true"><path d="M12 3c3 3 3 7 0 10-3-3-3-7 0-10zM4 12c4-1 7 1 8 5-4 1-7-1-8-5zm16 0c-4-1-7 1-8 5 4 1 7-1 8-5z"/></svg><span class="t">Meditate</span></a>
+    <a href="#" class="fchip" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B8A8F0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 9 8l3 6 3-9 5 13z"/></svg><span class="t">Train</span></a>
+  </div>
+
+  <!-- ===== GROUND SHEET: Glacial Cave of Stillness ===== -->
+  <img src="/_blob/6278dfbf4811f38d4fe8f560c3c4ab21" alt="" width="390" height="28" style="position:absolute;left:0;top:512px;z-index:9">
+  <div class="sheet" role="dialog" aria-label="Glacial Cave of Stillness">
+    <div style="position:absolute;left:16px;right:16px;top:12px;display:flex;gap:12px;align-items:center">
+      <span style="position:relative;width:112px;height:78px;border-radius:12px;overflow:hidden;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.5);flex:none;background:#0E1626"><img src="/_blob/b6c1bb47d3acf38a1cb57b55099e2801" alt="" width="200" height="433" style="position:absolute;left:-44px;top:-150px"><span class="brush" style="position:absolute;right:4px;bottom:2px;font-size:20px;color:#9AF6FF;text-shadow:0 0 3px #0E1626,0 2px 0 #2A1008">水</span></span>
+      <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
+        <span class="lbl" style="color:#5FE0B0">Meditation Site · Water</span>
+        <span class="st" style="font-size:16.5px">Glacial Cave of Stillness</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#FF9A86;font-weight:800"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF9A86" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sealed · defeat Frost Qilin in Frozen Abyss</span>
+      </span>
+    </div>
+    <div style="position:absolute;left:16px;right:16px;top:102px;display:flex;gap:6px">
+      <span class="fact"><span class="k">Unlocked by</span><span class="v" style="color:#FF9A86">Frost Qilin</span></span>
+      <span class="fact"><span class="k">Min realm</span><span class="v">GC 8 <span style="color:#FF9A86;font-size:10.5px">· you GC 4</span></span></span>
+      <span class="fact"><span class="k">Upkeep</span><span class="v" style="color:#C8FFE6">Free</span></span>
+    </div>
+    <div class="rate" style="position:absolute;left:16px;right:16px;top:152px">
+      <span class="box"><span class="k">Base</span><span class="st" style="font-size:15px">×1.50</span></span>
+      <span class="arrow">+</span>
+      <span class="box" style="flex-direction:row;gap:5px;padding:7px 9px"><img src="/_blob/b4d40f9f97f3ce952576559d81fde30b" alt="" width="22" height="22"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:1px"><span class="k">Water match</span><span class="st thin" style="font-size:13px;color:#9AF6FF">+10%</span></span></span>
+      <span class="arrow">=</span>
+      <span class="box" style="flex:1;background:linear-gradient(#0E6A50,#0A3F30);border-color:#3FC79A"><span class="k" style="color:#C8FFE6">Effective</span><span class="st" style="font-size:22px;color:#C8FFE6">×1.65</span></span>
+    </div>
+    <span style="position:absolute;left:16px;right:16px;top:206px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#E9D9C0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5FE0B0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><b style="color:#C8FFE6">+25%</b> over your best, Moonlit Lake Pavilion (×1.32)</span></span>
+    <div style="position:absolute;left:16px;right:16px;top:232px;display:flex;gap:10px">
+      <span class="btn off" aria-disabled="true" style="flex:1;height:54px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9B49A" stroke-width="3" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="st" style="font-size:15px;color:#C9B49A">Meditate here</span></span>
+      <a href="#" class="btn red" aria-label="Go to Frozen Abyss" style="flex:1.15;height:54px"><span class="st" style="font-size:15px">Go to Frozen Abyss</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

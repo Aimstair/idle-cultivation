@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pet detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- E · Pets & life skills: shared rules ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 55%,rgba(16,6,8,0))}
+.bband{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.88))}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.muted{color:#E9D9C0}.dimt{color:#9A8A7A}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* currency bars (copied from the Hub) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ci{position:absolute;left:-13px;top:-3px}
+.cur .cv{position:absolute;right:26px;top:6px;font-size:14px}
+/* crafting layout: one big round action + small round helpers */
+.act{position:relative;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none;flex:none}
+.act.help{width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.act.big{width:96px;height:96px;border-width:3px}
+.act.big.red{background:radial-gradient(circle at 38% 28%,#FF9A7A,#C21E10 55%,#5A0A04);box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,106,68,.75)}
+.act.big.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#FFD45A 50%,#B07A1E);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,212,90,.8)}
+.act.big.jade{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(63,199,154,.8)}
+.act.big.off{background:radial-gradient(circle at 38% 28%,#C8C2CC,#7E7888 55%,#3E3848);box-shadow:inset 0 0 0 3px #DCD6E0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5)}
+.act .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;font-size:12px}
+.act.big .lab{font-size:14px;margin-top:6px}
+.act .n{position:absolute;right:-5px;top:-4px}
+@keyframes glowred{0%,100%{box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,106,68,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,106,68,1)}}
+@keyframes glowgold{0%,100%{box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,212,90,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,212,90,1)}}
+.act.big.red.ready{animation:glowred 1.8s ease-in-out infinite}
+.act.big.gold.ready{animation:glowgold 1.8s ease-in-out infinite}
+/* 4-colour quality bar (Low · Mid · High · Perfect) */
+.qbar{display:flex;height:12px;border-radius:7px;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden;background:#1A0804}
+.qbar>span{height:100%}
+.qbar .lo{background:linear-gradient(#E4DEEC,#A69EB8)}.qbar .mi{background:linear-gradient(#C8FFE6,#3FC79A)}.qbar .hi{background:linear-gradient(#E6DCFF,#8C7BD9)}.qbar .pf{background:linear-gradient(#FFF6C8,#FFD45A)}
+/* progress ring (an SVG circle with dasharray) */
+.ring{position:relative;flex:none}
+.ring svg{display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center}
+/* level badge on tiles */
+.lv{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.tag{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#0E3A2C;z-index:2}
+.tag.g{background:linear-gradient(#FFE7A0,#D6A443);color:#2A1008}
+.tag.r{background:radial-gradient(circle at 35% 30%,#FF9A7A,#C21E10);color:#FFFFFF}
+.lkb{position:absolute;right:-5px;top:-5px;width:22px;height:22px;z-index:2}
+/* chevron "go" round button (as on Quests) */
+.go{width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.j{background:#B8FFE0;box-shadow:0 0 8px 2px rgba(120,255,200,.9)}
+.mote.r{background:#FFC8A0;box-shadow:0 0 8px 2px rgba(255,140,60,.9)}
+.halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
+.aura{position:absolute;border-radius:50%;animation:breathe 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+/* ---- F38 Pet detail · Moon Rabbit (NS 3 save) ---- */
+.stg{position:absolute;right:10px;width:66px;height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+.stg .m{position:relative;width:44px;height:44px;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45);background:radial-gradient(circle at 38% 28%,#3A5A80,#16233E 60%,#0A1020)}
+.stg .m .cl{position:absolute;inset:2px;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.stg .m img{width:38px;height:38px;object-fit:contain}
+.stg .m.on{box-shadow:inset 0 0 0 2px #FFF6C8,0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.95)}
+.stg .m.lk{background:radial-gradient(circle at 38% 28%,#5A4A40,#2A1A12 60%,#120804)}
+.stg .m.lk img{filter:brightness(0) opacity(.6)}
+.stg .t{font-size:9.5px;white-space:normal;text-align:center;line-height:1}
+.seg{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:0;border-radius:14px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:2px}
+.seg button{height:24px;padding:0 12px;border:0;border-radius:11px;font:800 11.5px "Baloo 2",sans-serif;color:#E9D9C0;cursor:pointer;display:flex;align-items:center;gap:4px}
+.seg button[aria-checked="true"]{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50);color:#0E3A2C;box-shadow:inset 0 0 0 1.5px #FFF6C8,0 0 10px rgba(63,199,154,.9)}
+.food{position:relative;width:56px;height:56px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.food>img:first-child{position:absolute;inset:0;width:56px;height:56px}
+.food>img+img{position:absolute;left:9px;top:9px;width:38px;height:38px}
+.food .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.food .xp{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:0 5px;border-radius:7px;background:linear-gradient(#C8FFE6,#3FC79A);border:1.5px solid #2A1008;font:800 9.5px/13px "Baloo 2",sans-serif;color:#0E3A2C;white-space:nowrap;z-index:2}
+.food.sel::before{content:"";position:absolute;inset:-4px;border-radius:12px;box-shadow:0 0 0 2.5px #9AFFD8,0 0 14px rgba(63,199,154,.95);animation:pulse 2.2s ease-in-out infinite}
+.req{display:flex;align-items:center;gap:7px;height:24px}
+.req .k{font-size:11px;color:#3A1A0C;flex:1;white-space:nowrap}
+.req .v{font-size:12px;white-space:nowrap}
+.req .ok{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50)}
+.req .no{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A6A50,#4A2A16)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:2px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5);cursor:pointer;display:grid;place-items:center;padding:0}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <img class="bg" src="@/art/bg/grounds/ground14_primal_spirit_spring.svg" alt="">
+  <div class="dim" aria-hidden="true" style="background:rgba(22,18,26,.5)"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="bband" aria-hidden="true"></div>
+
+  <!-- header -->
+  <button class="back" type="button" aria-label="Back to Pets"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
+  <span class="seal hseal" aria-hidden="true">月<br>兔</span>
+  <span class="st title">Moon Rabbit</span>
+  <span class="pill" style="position:absolute;right:10px;top:12px;height:22px" title="Beast Cores (T3)"><img src="@/art/ui/items/materials/beast_core.svg" alt="Beast Cores" width="20" height="20"><b class="gold">142</b></span>
+  <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Spirit Beast Feast"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z" fill="#E8B657" stroke="#2A1008" stroke-width="1.6"/><path d="M3 12h18" stroke="#2A1008" stroke-width="1.6" stroke-linecap="round"/><path d="M9 9c0-2 1.5-2 1.5-4M13 9c0-2 1.5-2 1.5-4" stroke="#FFF3D6" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><b class="gold">4</b></span>
+
+  <!-- ===== the pet on its spring stone ===== -->
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <span class="aura" style="left:60px;top:70px;width:270px;height:270px;background:radial-gradient(closest-side,rgba(154,255,216,.55),rgba(154,255,216,0))"></span>
+    <span class="halo" style="left:98px;top:106px;width:194px;height:194px;border-color:rgba(200,255,230,.8)"></span>
+    <span class="halo" style="left:116px;top:124px;width:158px;height:158px;border:1.5px dotted rgba(255,246,214,.8);animation-duration:26s;animation-direction:reverse"></span>
+    <svg width="300" height="60" viewBox="0 0 300 60" style="position:absolute;left:45px;top:248px"><defs><linearGradient id="f38st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD9B8"/><stop offset="1" stop-color="#2E6A58"/></linearGradient></defs><ellipse cx="150" cy="40" rx="124" ry="16" fill="#0E3A2C" opacity=".55"/><ellipse cx="150" cy="30" rx="120" ry="18" fill="url(#f38st)" stroke="#2A1008" stroke-width="1.5" opacity=".95"/><ellipse cx="150" cy="28" rx="90" ry="10" fill="none" stroke="#C8FFE6" stroke-width="1.5" opacity=".7"/></svg>
+    <span class="mote j" style="left:110px;top:262px;animation-delay:0s"></span><span class="mote j" style="left:200px;top:268px;animation-delay:1.2s"></span><span class="mote" style="left:160px;top:256px;animation-delay:2.4s"></span><span class="mote j" style="left:250px;top:262px;animation-delay:3.4s"></span><span class="mote" style="left:130px;top:270px;animation-delay:4s"></span>
+  </div>
+  <!-- stand-in art: the Mist Fox cutout stands in for the Moon Rabbit until the p02 pet art exists -->
+  <img class="bob" src="@/art/monsters/m01_mistfox.png" alt="Moon Rabbit" width="236" height="159" style="position:absolute;left:76px;top:112px;animation-duration:3.6s;filter:drop-shadow(0 0 14px rgba(180,255,220,.6)) drop-shadow(0 3px 0 rgba(20,8,4,.4))">
+  <span class="pulse" aria-hidden="true" style="position:absolute;left:150px;top:258px;width:90px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,255,230,.85),rgba(200,255,230,0));animation-duration:3s"></span>
+
+  <!-- left column: element, rarity, bond -->
+  <div style="position:absolute;left:12px;top:76px;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px">
+    <img src="@/art/ui/kit/rarity/el_wood.svg" alt="Wood element" width="40" height="40" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <span class="st thin" style="font-size:10.5px;color:#B8FFE0">Wood</span>
+    <span class="mini" style="border-color:#5FD3E0;color:#C8FBFF">Spirit</span>
+    <span class="mini v">Bond 2 / 5</span>
+    <span style="display:flex;gap:2px" aria-hidden="true"><i style="width:9px;height:9px;border-radius:2px;background:linear-gradient(#E6DCFF,#8C7BD9);border:1px solid #2A1008"></i><i style="width:9px;height:9px;border-radius:2px;background:linear-gradient(#E6DCFF,#8C7BD9);border:1px solid #2A1008"></i><i style="width:9px;height:9px;border-radius:2px;background:#1A0804;border:1px solid #8A5A1E"></i><i style="width:9px;height:9px;border-radius:2px;background:#1A0804;border:1px solid #8A5A1E"></i><i style="width:9px;height:9px;border-radius:2px;background:#1A0804;border:1px solid #8A5A1E"></i></span>
+    <span class="body" style="font-size:9px;color:#9A8A7A;text-align:center;line-height:1.1">+20% passive</span>
+  </div>
+
+  <!-- right column: the evolution line -->
+  <span class="lbl st thin" style="position:absolute;right:12px;top:72px;font-size:9.5px;color:#E9D9C0">Line</span>
+  <a class="stg" href="#" aria-label="Stage 1: Jade Rabbit, done" style="top:88px"><span class="m"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span><span class="tag" style="left:auto;right:-6px;top:-6px;padding:0 3px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="t st thin" style="color:#E9D9C0">Jade Rabbit</span></a>
+  <a class="stg" href="#" aria-label="Stage 2: Moon Rabbit, current" aria-current="true" style="top:152px"><span class="m on"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span></span><span class="t st thin" style="color:#C8FFE6">Moon Rabbit</span></a>
+  <a class="stg" href="#" aria-label="Stage 3: Lunar Jade Rabbit, locked" style="top:216px"><span class="m lk"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="20" height="20" style="right:-6px;top:-6px"></span><span class="t st thin" style="color:#9A8A7A">Lunar Jade Rabbit</span></a>
+
+  <!-- chips + role switch -->
+  <div style="position:absolute;left:0;right:0;top:296px;display:flex;justify-content:center;gap:4px"><span class="mini g">Stage 2 of 3</span><span class="mini">Jade Rabbit line</span><span class="mini">T1 · from a Beast Valley egg</span></div>
+  <div class="seg" role="radiogroup" aria-label="Role" style="top:320px">
+    <button type="button" role="radio" aria-checked="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.2"/><circle cx="18" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><path d="M12 10c-3.5 0-6 3-6 6a3 3 0 0 0 3 3c1 0 2-.5 3-.5s2 .5 3 .5a3 3 0 0 0 3-3c0-3-2.5-6-6-6z"/></svg>Active</button>
+    <button type="button" role="radio" aria-checked="false">Passive</button>
+    <button type="button" role="radio" aria-checked="false">Rest</button>
+  </div>
+
+  <!-- level -->
+  <section class="card" aria-label="Level" style="position:absolute;left:10px;right:10px;top:356px;height:62px;padding:0 2px;display:flex;align-items:center;gap:10px">
+    <span class="st" style="font-size:24px;color:#FFE7A0;margin-top:-4px">Lv 38</span>
+    <span style="display:flex;flex-direction:column;gap:4px;flex:1;margin-top:-2px">
+      <span style="display:flex;align-items:center;gap:6px"><span class="bar" style="flex:1;height:11px"><span style="width:96%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">1,420 / 1,480 XP</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="body" style="font-size:10.5px;color:#E9D9C0">60 XP to Lv 39</span><span style="flex:1"></span><span class="mini" title="Stage 2 level cap">Stage cap Lv 60</span></span>
+    </span>
+  </section>
+
+  <!-- assist + passive -->
+  <section class="card" aria-label="Abilities" style="position:absolute;left:10px;right:10px;top:424px;height:74px;padding:0 2px;display:flex;flex-direction:column;justify-content:center;gap:5px">
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/kit/status/st_regen.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#C8FFE6">Assist · Healer</span><span class="mini j">every 8 s</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">Heals you <b class="jadet">7.5% Max HP</b> ≈ <b class="jadet">17.5K HP/min</b> in battle</span></span></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Passive</span><span class="mini">Stage ×1.5 · +8% from levels</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2"><b class="gold">+16% Farming speed</b> · works from any slot</span></span></div>
+  </section>
+
+  <!-- feed -->
+  <section class="card" aria-label="Feed" style="position:absolute;left:10px;right:10px;top:504px;height:94px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:13.5px">Feed</span><span class="body" style="font-size:10.5px;color:#E9D9C0">Spirit Beast Feast ×1 → <b class="jadet">+1,500 XP</b> · reaches <b class="gold">Lv 39</b></span></div>
+    <span class="body" style="display:block;font-size:9.5px;color:#9A8A7A;line-height:1;margin-top:1px">T3 food on a T1 pet: +50% XP · cores give 25% of same-tier food</span>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+      <button class="food sel" type="button" aria-label="Spirit Beast Feast, 4 owned, +1,500 XP, higher tier bonus"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/pills/pill_beast_growth.svg" alt="" style="left:9px;top:9px"><span class="xp">+1,500</span><span class="n">4</span></button>
+      <button class="food" type="button" aria-label="Beast Core tier 3, 142 owned, +250 XP"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/beast_core.svg" alt=""><span class="xp" style="background:linear-gradient(#FFE7A0,#D6A443)">+250</span><span class="n">142</span></button>
+      <button class="food" type="button" aria-label="Beast Growth Pill, 2 owned, +2,000 XP"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_greater_beast_growth.svg" alt=""><span class="xp" style="background:linear-gradient(#FFE7A0,#D6A443)">+2,000</span><span class="n">2</span></button>
+      <span style="flex:1"></span>
+      <span class="qty" aria-label="Quantity"><button type="button" aria-label="Fewer"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="st" style="font-size:18px;width:34px;text-align:center">×1</span><button type="button" aria-label="More"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span>
+    </div>
+  </section>
+
+  <!-- evolve requirements -->
+  <section class="parch" aria-label="Evolve to Stage 3" style="position:absolute;left:10px;right:10px;top:604px;height:112px;padding:0 2px">
+    <span class="pseal" style="position:absolute;right:-6px;top:-10px;width:34px;height:34px;font-size:12px">进<br>化</span>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-6px"><span class="disp ink" style="font-size:14px">Evolve → Lunar Jade Rabbit</span><span class="mini" style="background:#FBF1DC;border-color:#B0281A;color:#B0281A">Stage 3</span></div>
+    <div style="display:flex;flex-direction:column;gap:1px;margin-top:4px">
+      <div class="req"><span class="no"></span><span class="k body">Pet level 60</span><span class="bar" style="width:80px;height:8px;border-color:#B0281A"><span style="width:63%"></span></span><span class="v disp" style="color:#B0281A">38 / 60</span></div>
+      <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/items/materials/beast_core.svg" alt="" width="18" height="18"><span class="k body">Beast Core (T3) ×40</span><span class="v disp" style="color:#0E6A50">142 / 40</span></div>
+      <div class="req"><span class="no"></span><img src="@/art/ui/items/materials/pearl_moon.svg" alt="" width="18" height="18"><span class="k body">Moon Pearl ×5</span><a href="#" class="mini" style="text-decoration:none;background:#FBF1DC;border-color:#B0281A;color:#B0281A;height:17px">Fishing 30 · Jade Lake rare ›</a><span class="v disp" style="color:#B0281A">2 / 5</span></div>
+    </div>
+  </section>
+
+  <!-- actions: evolve (not yet) · feed (ready) · feed max -->
+  <a class="btn off" href="#" aria-disabled="true" style="position:absolute;left:14px;top:748px;width:132px;height:48px;min-height:48px;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="st" style="font-size:13px">Evolve · Lv 60</span></a>
+  <button class="act big gold ready" type="button" aria-label="Feed one Spirit Beast Feast" style="position:absolute;left:176px;top:722px"><svg width="52" height="52" viewBox="0 0 32 32" fill="none" stroke="#4A2A08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22a11 11 0 0 1-22 0z" fill="#FFF6C8"/><path d="M4 16h24"/><path d="M12 12c0-3 2-3 2-6M18 12c0-3 2-3 2-6" stroke="#FFFFFF"/><path d="M9 22h14" stroke="#D69A2A"/></svg><span class="lab st">Feed</span></button>
+  <button class="act help" type="button" aria-label="Feed as much as it takes to reach the next level" style="position:absolute;left:300px;top:744px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l8 8-8 8M13 4l6 8-6 8"/></svg><span class="lab st thin" style="font-size:11px">Max</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

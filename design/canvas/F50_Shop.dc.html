@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop · Featured</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F50 Shop · Featured ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
+.tabs{position:absolute;left:8px;top:78px;width:382px;height:42px;overflow:hidden}
+.tabs .row{display:flex;gap:4px;width:600px}
+.tabs .tab{width:84px;flex:none;text-decoration:none}
+.tabs .tab img{width:18px;height:18px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.tabs .tab.off{opacity:.78}
+.tabfade{position:absolute;right:0;top:78px;width:34px;height:42px;background:linear-gradient(90deg,rgba(30,16,22,0),rgba(30,16,22,.85));pointer-events:none}
+.offer{position:absolute;width:177px;height:212px}
+.offer .art{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:68px;height:68px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))}
+.offer .nm{position:absolute;left:0;right:0;top:84px;text-align:center;font-size:14.5px}
+.offer .ds{position:absolute;left:8px;right:8px;top:103px;text-align:center;font-size:11px;line-height:1.3;color:#E9D9C0}
+.offer .btn{position:absolute;left:12px;right:12px;bottom:10px;min-height:44px;height:44px}
+.tag{position:absolute;left:-4px;top:12px;padding:3px 8px 2px 10px;border-radius:0 9px 9px 0;font-size:10px;letter-spacing:.6px;color:#FFFFFF;border:2px solid #2A1008;border-left:0;z-index:3}
+.tag.red{background:linear-gradient(#FF6A44,#C21E10 60%,#8A0E06)}
+.tag.jade{background:linear-gradient(#9AFFD8,#2FC49A 60%,#0E6A50)}
+.tag.gold{background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);color:#4A2A08}
+.glowgold{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,138,.75),rgba(255,224,138,0))}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 6px 2px rgba(255,224,138,.9)}
+@keyframes shine{0%{transform:translateX(-120px) skewX(-18deg)}55%,100%{transform:translateX(420px) skewX(-18deg)}}
+.shine{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));animation:shine 4.2s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.shine{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: Cloud Sea Peak, dimmed -->
+  <img class="bg" src="/_blob/7af921c12f4adce4d3a1ed9db45b5e66" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.85))"></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">宝<br>阁</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Shop</span>
+  <span class="brush" style="position:absolute;left:170px;top:27px;font-size:15px;color:#FFE7A0;text-shadow:0 2px 0 #2A1008">珍宝阁</span>
+  <!-- currencies (Hub markup) -->
+  <div style="position:absolute;left:270px;top:8px;width:108px;height:26px"><img src="/_blob/7fc2b85d7f28a509dc8a6b5788ead7f5" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">48.2K</span></div>
+  <div style="position:absolute;left:270px;top:40px;width:108px;height:26px"><img src="/_blob/7fc2b85d7f28a509dc8a6b5788ead7f5" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span><img src="/_blob/576bf76e071cff32d4c4a1a4f17e49d0" alt="Buy Jade" width="26" height="26" style="position:absolute;right:-6px;top:0"></div>
+
+  <!-- tab strip (scrolls sideways) -->
+  <div class="tabs">
+    <div class="row">
+      <a class="tab on" href="#featured" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.6 9l6.9.4-5.4 4.4 1.9 6.7L12 16.8 6 20.5l1.9-6.7L2.5 9.4 9.4 9Z" fill="#FFD45A" stroke="#2A1008" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="st" style="font-size:12px">Featured</span></a>
+      <a class="tab off" href="#jade"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt=""><span class="st" style="font-size:12px">Jade</span></a>
+      <a class="tab off" href="#noads"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5" fill="#E9D9C0" stroke="#2A1008" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="#2A1008"/><path d="M4 20 20 4" stroke="#C21E10" stroke-width="3" stroke-linecap="round"/></svg><span class="st" style="font-size:12px">No Ads</span></a>
+      <a class="tab off" href="#cosmetics"><img src="/_blob/1dec268e6169501c5b3516c71add5685" alt=""><span class="st" style="font-size:12px">Cosmetics</span></a>
+      <a class="tab off" href="#jadeshop"><img src="/_blob/1f5b3abd9187ea8a8f60d365af25b6ff" alt=""><span class="st" style="font-size:12px">Jade Shop</span></a>
+      <a class="tab off" href="#events"><img src="/_blob/e0cc9196b12095158f6aaaa99a63000b" alt=""><span class="st" style="font-size:12px">Events</span></a>
+    </div>
+  </div>
+  <div class="tabfade" aria-hidden="true"></div>
+
+  <!-- ===== hero offer: Monthly Jade Card, a lacquer-and-gold ticket ===== -->
+  <div style="position:absolute;left:12px;top:132px;width:366px;height:132px;filter:drop-shadow(0 4px 0 rgba(20,8,4,.5))">
+    <span class="glowgold pulse" aria-hidden="true" style="left:-30px;top:-30px;width:170px;height:190px;animation-duration:3.2s"></span>
+    <svg width="366" height="132" viewBox="0 0 366 132" style="position:absolute;inset:0" aria-hidden="true">
+      <defs>
+        <linearGradient id="tkGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD45A"/><stop offset="1" stop-color="#D69A2A"/></linearGradient>
+        <linearGradient id="tkRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A44"/><stop offset=".55" stop-color="#C21E10"/><stop offset="1" stop-color="#6A0C06"/></linearGradient>
+        <linearGradient id="tkBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A3A1E"/><stop offset=".5" stop-color="#3A190C"/><stop offset="1" stop-color="#1A0804"/></linearGradient>
+        <clipPath id="tkClip"><path d="M14 2H95a9 9 0 0 0 18 0H352a12 12 0 0 1 12 12V118a12 12 0 0 1-12 12H113a9 9 0 0 0-18 0H14a12 12 0 0 1-12-12V14A12 12 0 0 1 14 2Z"/></clipPath>
+        <pattern id="tkCloud" width="34" height="22" patternUnits="userSpaceOnUse"><path d="M3 15c0-4 4-5.5 6.5-3.5C10 8 14 8 14.5 11.5 17.5 9.5 22 11 22 15Z M20 7c0-3 3-4 5-2.5 .5-2.5 3.5-2.5 4 0 2-1.5 5-.5 5 2.5Z" fill="none" stroke="#FFE7A0" stroke-width="1" opacity=".16"/></pattern>
+      </defs>
+      <path d="M14 2H95a9 9 0 0 0 18 0H352a12 12 0 0 1 12 12V118a12 12 0 0 1-12 12H113a9 9 0 0 0-18 0H14a12 12 0 0 1-12-12V14A12 12 0 0 1 14 2Z" fill="url(#tkGold)"/>
+      <g clip-path="url(#tkClip)">
+        <rect x="0" y="0" width="104" height="132" fill="url(#tkRed)"/>
+        <rect x="0" y="0" width="104" height="132" fill="url(#tkCloud)"/>
+        <rect x="104" y="6" width="258" height="120" rx="9" fill="url(#tkBody)" opacity=".92"/>
+        <rect x="104" y="6" width="258" height="120" fill="url(#tkCloud)"/>
+        <rect x="2" y="2" width="364" height="18" fill="#FFFFFF" opacity=".12"/>
+      </g>
+      <path d="M104 12V120" stroke="#FFE7A0" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" opacity=".8"/>
+      <path d="M14 2H95a9 9 0 0 0 18 0H352a12 12 0 0 1 12 12V118a12 12 0 0 1-12 12H113a9 9 0 0 0-18 0H14a12 12 0 0 1-12-12V14A12 12 0 0 1 14 2Z" fill="none" stroke="#2A1008" stroke-width="2.5"/>
+      <path d="M16 5H93M115 5H350" stroke="#FFF6C8" stroke-width="1.2" opacity=".55" stroke-linecap="round"/>
+    </svg>
+    <div aria-hidden="true" style="position:absolute;left:108px;top:8px;width:252px;height:116px;overflow:hidden;border-radius:9px"><span class="shine"></span></div>
+    <!-- stub -->
+    <img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="" width="54" height="54" class="bob" style="position:absolute;left:25px;top:14px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <span class="st" style="position:absolute;left:0;width:104px;top:74px;text-align:center;font-size:17px;color:#FFE7A0">100<span style="font-size:11px;color:#FFFFFF"> / day</span></span>
+    <span class="st thin" style="position:absolute;left:0;width:104px;top:98px;text-align:center;font-size:10.5px;color:#FFD9C8">for 30 days</span>
+    <span class="seal" style="position:absolute;left:-8px;top:-10px;width:34px;height:34px;font-size:13.5px;transform:rotate(-12deg)">月<br>卡</span>
+    <!-- body -->
+    <span class="tag red st" style="left:auto;right:-4px;top:-9px;border-radius:9px;border-left:2px solid #2A1008;padding:3px 9px 2px;transform:rotate(3deg)">MOST POPULAR</span>
+    <span class="st" style="position:absolute;left:118px;top:16px;font-size:19px">Monthly Jade Card</span>
+    <span style="position:absolute;left:118px;top:40px;width:236px;font-size:11.5px;line-height:1.25;color:#E9D9C0">100 Jade on every login day, 30 days.<br>3,000 Jade in all, plus <b style="color:#9AF6FF">+10% Qi</b> while active.</span>
+    <span class="chip st" style="position:absolute;left:118px;top:84px;font-size:10.5px;color:#C8FFE6;padding:3px 7px 2px">3,000 Jade total</span>
+        <a class="btn gold" href="#buy-monthly" style="position:absolute;left:232px;top:76px;width:122px;height:44px;min-height:44px"><span class="st" style="font-size:15px">$4.99<span style="font-size:10.5px;color:#FFF6C8"> / 30 d</span></span></a>
+  </div>
+
+  <!-- ===== 2 × 2 offers ===== -->
+  <!-- Starter Pack -->
+  <div class="card offer" style="left:12px;top:282px">
+    <span class="tag red st">ONE-TIME</span>
+    <span class="glowgold" aria-hidden="true" style="left:42px;top:0;width:94px;height:94px"></span>
+    <img class="art wob" src="/_blob/6e5138f84a4e8c8d6d7b3ba95a3992c0" alt="">
+    <span class="st" style="position:absolute;right:-2px;top:-10px;padding:3px 7px 2px;border-radius:10px;background:linear-gradient(#FFD45A,#F07A1A);border:2px solid #2A1008;font-size:10.5px;transform:rotate(8deg);z-index:3">Best Value!</span>
+    <span class="st nm">Starter Pack</span>
+    <span class="ds">Spirit gear set · 3 Qi pills · 300 Jade</span>
+    <a class="btn gold" href="#buy-starter"><span class="st" style="font-size:16px">$0.99</span></a>
+  </div>
+  <!-- Immortal Cave -->
+  <div class="card offer" style="left:201px;top:282px">
+    <span class="tag jade st" style="color:#FFFFFF">PERMANENT</span>
+    <img class="art" src="/_blob/d966b9462012775308a3d1d8c0775ce5" alt="">
+    <span class="st nm">Immortal Cave</span>
+    <span class="ds">Offline 8 h → <b style="color:#C8FFE6">12 h</b> · +1 worker · forever</span>
+    <a class="btn gold" href="#buy-cave"><span class="st" style="font-size:16px">$9.99</span></a>
+  </div>
+  <!-- Remove Ads -->
+  <div class="card offer" style="left:12px;top:506px">
+    <img class="art" src="/_blob/75b86d243797cf5b745496a9c0fa6cb6" alt="">
+    <span class="st nm">Remove Ads</span>
+    <span class="ds">All ad rewards instantly. No ads, ever.</span>
+    <a class="btn gold" href="#buy-noads"><span class="st" style="font-size:16px">$4.99</span></a>
+  </div>
+  <!-- Daily chest (rewarded ad) -->
+  <div class="card offer" style="left:201px;top:506px">
+    <span class="tag gold st" style="color:#FFFFFF">FREE TODAY</span>
+    <span class="glowgold pulse" aria-hidden="true" style="left:42px;top:0;width:94px;height:94px"></span>
+    <img class="art bob" src="/_blob/2d6a3c3acfbcfc954c6bc6f0da89c3bf" alt="">
+    <span class="spark tw" aria-hidden="true" style="left:52px;top:14px"></span><span class="spark tw" aria-hidden="true" style="left:124px;top:30px;animation-delay:.7s"></span><span class="spark tw" aria-hidden="true" style="left:112px;top:8px;animation-delay:1.3s"></span>
+    <span class="st nm">Daily Chest</span>
+    <span class="ds">Bonus stones and materials, once a day.</span>
+    <a class="btn" href="#daily-chest"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5" fill="#FFFFFF" stroke="#2A1008" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="#0E6A50"/></svg><span class="st" style="font-size:15px">Free · ad</span></a>
+  </div>
+
+  <!-- the promise -->
+  <div style="position:absolute;left:24px;top:728px;width:342px;display:flex;align-items:center;gap:8px">
+    <img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt="" width="26" height="26" style="flex:none">
+    <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys Qi, realms or power.</span>
+  </div>
+
+  <!-- restore -->
+  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:766px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
+  <span style="position:absolute;left:0;right:0;top:820px;text-align:center;font-size:10px;color:#9A8A7A">Prices in USD · billed through the App Store</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

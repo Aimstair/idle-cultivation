@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battle · live sim</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E6%B0%B4%E4%B8%80%E4%BA%8C%E4%B8%89%E5%87%BB%E8%B4%A5%E6%9E%97%E6%9C%88%E7%AD%91%E5%9F%BA%E9%87%91">
+<style>
+body{margin:0;background:#1A0804}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;color:#FFF3D6}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif}
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+/* parallax layers: 780 px wide seamless tiles, 0.2x / 0.5x / 1x */
+.lay{position:absolute;left:0;top:0;width:390px;height:560px;background-repeat:repeat-x;background-size:780px 560px;transition:background-position 1.1s linear}
+.lay.far{background-image:url(/_blob/a1ef8672f4adbff8919c6aff4498ab9c)}
+.lay.mid{background-image:url(/_blob/a7332ced35969a251136e695451fe67a)}
+.lay.near{background-image:url(/_blob/765f00da79fc50bcf4f522e64a82334a)}
+/* bars */
+.bar{position:relative;height:9px;border-radius:5px;background:#1A0804;border:1.5px solid #E8B657;box-shadow:0 0 0 1.2px #2A1008;overflow:hidden}
+.bar>.f{position:absolute;left:0;top:0;bottom:0;transition:width .35s ease-out}
+.f.hp{background:linear-gradient(#FF9A86,#F0503A 45%,#A81A0E)}
+.f.qi{background:linear-gradient(#C8FBFF,#5FD3E0 45%,#1A8E98)}
+.f.ghost{background:rgba(255,236,190,.55);transition:width .9s ease-in .25s}
+.tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#FFFFFF;box-shadow:0 0 0 1px #2A1008}
+.pill{display:flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.pill b{color:#FFE7A0;font-weight:800}
+.chip{position:absolute;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px;z-index:3}
+.rbtn{position:relative;width:44px;height:44px;border-radius:50%;padding:0;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);display:grid;place-items:center;cursor:pointer}
+.zbtn{position:relative;width:62px;height:76px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.zbtn img{display:block}
+.zbtn .num{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:24px;line-height:1;color:#FFFFFF;text-shadow:0 0 2px #2A1008,0 2px 0 #2A1008}
+.tile{position:absolute;bottom:8px;width:88px;height:102px;text-decoration:none}
+/* fighters */
+.fighter{position:absolute;transform-origin:50% 100%}
+.idle{animation:breathe 2.2s ease-in-out infinite;transform-origin:50% 100%}
+.idle.e{animation-duration:1.8s}
+.shadow{position:absolute;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,30,.55),rgba(20,8,30,0))}
+.lungeA{animation:lungeA .42s cubic-bezier(.3,.7,.3,1)} .lungeB{animation:lungeB .42s cubic-bezier(.3,.7,.3,1)}
+.castA{animation:castA .5s ease-out} .castB{animation:castB .5s ease-out}
+.hurtA{animation:hurtA .3s ease-out} .hurtB{animation:hurtB .3s ease-out}
+.run{animation:run .26s ease-in-out infinite}
+.trainA,.trainB{animation:train .9s ease-in-out infinite;filter:saturate(.8)}
+.hitA{animation:hitA .28s ease-out} .hitB{animation:hitB .28s ease-out}
+.eatkA{animation:eatkA .42s cubic-bezier(.3,.7,.3,1)} .eatkB{animation:eatkB .42s cubic-bezier(.3,.7,.3,1)}
+.enterA{animation:enterA .5s ease-out} .enterB{animation:enterB .5s ease-out}
+.dieA{animation:dieA .55s ease-in forwards} .dieB{animation:dieB .55s ease-in forwards}
+.subA,.subB{opacity:.22;transform:translateY(18px);transition:opacity .3s,transform .3s}
+/* transient fx (slots alternate A/B so each reuse replays) */
+.fx{position:absolute;pointer-events:none;z-index:6}
+.fx.off{display:none}
+.dmg{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1;white-space:nowrap;-webkit-text-stroke:3px #2A1008;paint-order:stroke fill}
+.dmg.n{font-size:22px;color:#FFFFFF}
+.dmg.c{font-size:32px;color:#FFD45A}
+.dmg.t{font-size:20px;color:#FF6A52}
+.dmg.g{font-size:16px;color:#FFE7A0}
+.dmg.m{font-size:16px;color:#C9D2E4}
+.dmg.pa{animation:popA .95s ease-out forwards} .dmg.pb{animation:popB .95s ease-out forwards}
+.dmg.c.pa{animation:critA 1.1s ease-out forwards} .dmg.c.pb{animation:critB 1.1s ease-out forwards}
+.slash{width:170px;height:85px;margin-left:-85px;margin-top:-42px}
+.slash.pa{animation:slashA .45s ease-out forwards} .slash.pb{animation:slashB .45s ease-out forwards}
+.banner{font:800 15px "Baloo 2",sans-serif;padding:3px 10px 2px;border-radius:10px;border:2px solid #2A1008;white-space:nowrap}
+.banner.art{background:linear-gradient(#FFF6C8,#E8B657);color:#2A1008}
+.banner.boss{background:linear-gradient(#FF9A7A,#C21E10);color:#FFFFFF}
+.banner.pa{animation:bannerA 1.2s ease-out forwards} .banner.pb{animation:bannerB 1.2s ease-out forwards}
+.seal{width:150px;height:150px;margin-left:-75px;margin-top:-75px;border-radius:18px;background:radial-gradient(circle at 40% 35%,#F04A30,#9E1208);border:5px solid #FFE7A0;box-shadow:0 0 0 3px #2A1008,0 0 30px rgba(240,74,48,.7);display:grid;place-items:center;font-size:62px;line-height:.9;color:#FFE7A0;text-align:center}
+.seal.pa{animation:sealA 1.9s ease-out forwards} .seal.pb{animation:sealB 1.9s ease-out forwards}
+.flash{position:absolute;inset:0;background:#FFFFFF;pointer-events:none;opacity:0;z-index:7}
+.flash.pa{animation:flashA .5s ease-out} .flash.pb{animation:flashB .5s ease-out}
+.lslot{position:relative;width:46px;height:46px;flex:none}
+.lslot img.fr{position:absolute;inset:0;width:46px;height:46px}
+.lslot img.it{position:absolute;left:8px;top:8px;width:30px;height:30px}
+.lslot .ct{position:absolute;right:-5px;bottom:-5px;font:800 11px/15px "Baloo 2",sans-serif;padding:0 5px;border-radius:8px;background:#2A1008;color:#FFF3D6;border:1.5px solid #E8B657}
+.lnA{animation:lnA .4s cubic-bezier(.3,1.5,.5,1)} .lnB{animation:lnB .4s cubic-bezier(.3,1.5,.5,1)}
+.sheet{position:absolute;left:14px;right:14px;top:132px;z-index:9;border-radius:16px;padding:14px 16px 16px;background:linear-gradient(#5A2A16,#2A1008);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 10px 30px rgba(0,0,0,.6)}
+.srow{display:flex;flex-direction:column;gap:5px}
+.strack{position:relative;height:8px;border-radius:4px;background:#1A0804;border:1.5px solid #8A5A1E}
+.strack>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.strack>b{position:absolute;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#D6A443);border:2px solid #2A1008}
+.lane{position:absolute;top:150px;height:256px;pointer-events:none;z-index:5}
+/* zone progress: flaming pearl, carved rail, hanging medallions */
+.rail{position:absolute;left:34px;right:8px;top:22px;height:14px;border-radius:7px;background:linear-gradient(#5A2A16,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.rail::before{content:"";position:absolute;inset:3px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 11px,rgba(20,8,4,.55) 11px 13px)}
+.railfill{position:absolute;left:2px;top:2px;bottom:2px;border-radius:5px;background:linear-gradient(#FFF6C8,#FFD45A 40%,#E8A030);box-shadow:0 0 8px rgba(255,212,90,.9);transition:width .6s ease-out}
+.railhead{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(closest-side,#FFFFFF,rgba(255,226,140,.9) 45%,rgba(255,180,60,0));transition:left .6s ease-out;animation:flick 1.4s ease-in-out infinite}
+.plaque{position:absolute;top:0;width:104px;margin-left:-52px;text-align:center;padding:3px 0 2px;font-size:11.5px;border-radius:7px;background:linear-gradient(#FFE7A0,#D6A443 55%,#8A5A1E);border:1.5px solid #2A1008;box-shadow:0 2px 0 rgba(20,8,4,.5);transition:left .6s ease-out}
+.plaque::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#2A1008;border-bottom:0}
+.stn{position:absolute;top:30px;width:28px;height:36px}
+.stn .cord{position:absolute;left:13px;top:0;width:2px;height:8px;background:#E8B657;box-shadow:0 0 0 1px #2A1008}
+.disc{position:absolute;left:0;top:7px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #2A1008;display:grid;place-items:center;font-size:16px;line-height:1;box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5)}
+.disc.done{background:radial-gradient(circle at 38% 30%,#9AFFD8,#2FC49A 55%,#0E6A50);color:#0E3A2C}
+.disc.now{background:radial-gradient(circle at 38% 30%,#FFF6C8,#E8B657 55%,#8A5A1E);color:#4A0A04;animation:glow 1.6s ease-in-out infinite}
+.disc.todo{background:radial-gradient(circle at 38% 30%,#8A6A50,#4A2A16);color:#C9B49A}
+.disc.boss{width:32px;height:32px;left:-2px;top:6px;background:#0E1A3A url(/_blob/133352332a14038b8ed06e517448d510) 40% 18%/170% no-repeat;color:#FF5A3C;font-size:22px;text-shadow:0 0 3px #FFE7A0,0 2px 0 #2A1008;box-shadow:inset 0 0 0 2px #E0533D,0 2px 0 rgba(20,8,4,.5)}
+.disc.boss.lock{filter:grayscale(.85) brightness(.55)}
+.disc.boss.ready{animation:bossglow 1.2s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(.85);opacity:.8}50%{transform:scale(1.15);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 0 1.5px #FFF6C8,0 0 4px rgba(255,212,90,.6)}50%{box-shadow:inset 0 0 0 1.5px #FFF6C8,0 0 14px rgba(255,212,90,1)}}
+@keyframes bossglow{0%,100%{box-shadow:inset 0 0 0 2px #E0533D,0 0 4px rgba(240,74,48,.6)}50%{box-shadow:inset 0 0 0 2px #FFE7A0,0 0 16px rgba(240,74,48,1)}}
+/* combat-art buttons: cast pop + cooldown veil draining downward */
+.skw{position:relative;width:54px;height:54px;flex:none}
+.skw .halo{position:absolute;inset:-4px;border-radius:50%;pointer-events:none}
+.skw.ready .halo{animation:skready 1.6s ease-in-out infinite}
+.skw .face{position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);overflow:hidden;display:grid;place-items:center}
+.skw .veil{position:absolute;left:0;right:0;bottom:0;background:rgba(10,6,18,.72);border-top:1.5px solid rgba(255,231,160,.55)}
+.skw .cdt{position:absolute;inset:0;display:grid;place-items:center;font-size:16px}
+.skw .cost{position:absolute;right:-6px;bottom:-4px;font:800 10px/14px "Baloo 2",sans-serif;padding:0 4px;border-radius:7px;background:linear-gradient(#1A8E98,#0E5A62);color:#FFFFFF;border:1.5px solid #2A1008}
+.usedA{animation:usedA .45s ease-out} .usedB{animation:usedB .45s ease-out}
+@keyframes usedA{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.2);filter:brightness(2.2)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes usedB{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.2);filter:brightness(2.2)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes skready{0%,100%{box-shadow:0 0 0 2px rgba(255,231,160,.55),0 0 6px rgba(255,212,90,.5)}50%{box-shadow:0 0 0 2px #FFE7A0,0 0 14px rgba(255,212,90,1)}}
+.ring{position:absolute;border-radius:50%;border:2.5px dashed rgba(255,231,160,.9);animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pearl{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.06) rotate(3deg)}}
+.pearl{animation:pearl 2.2s ease-in-out infinite;transform-origin:23px 26px}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+@keyframes lungeA{0%{transform:translateX(0)}22%{transform:translateX(-10px) rotate(-4deg)}50%{transform:translateX(56px) rotate(5deg)}100%{transform:translateX(0)}}
+@keyframes lungeB{0%{transform:translateX(0)}22%{transform:translateX(-10px) rotate(-4deg)}50%{transform:translateX(56px) rotate(5deg)}100%{transform:translateX(0)}}
+@keyframes castA{0%{transform:translateY(0);filter:none}40%{transform:translateY(-10px);filter:drop-shadow(0 0 14px #FFE7A0) brightness(1.3)}100%{transform:translateY(0);filter:none}}
+@keyframes castB{0%{transform:translateY(0);filter:none}40%{transform:translateY(-10px);filter:drop-shadow(0 0 14px #FFE7A0) brightness(1.3)}100%{transform:translateY(0);filter:none}}
+@keyframes hurtA{0%{transform:translateX(0);filter:none}15%{transform:translateX(-8px);filter:brightness(2.6) saturate(0)}100%{transform:translateX(0);filter:none}}
+@keyframes hurtB{0%{transform:translateX(0);filter:none}15%{transform:translateX(-8px);filter:brightness(2.6) saturate(0)}100%{transform:translateX(0);filter:none}}
+@keyframes run{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-4px) rotate(-1deg)}}
+@keyframes train{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scaleY(1.03)}}
+@keyframes hitA{0%{transform:translateX(0);filter:none}15%{transform:translateX(10px);filter:brightness(2.6) saturate(0)}100%{transform:translateX(0);filter:none}}
+@keyframes hitB{0%{transform:translateX(0);filter:none}15%{transform:translateX(10px);filter:brightness(2.6) saturate(0)}100%{transform:translateX(0);filter:none}}
+@keyframes eatkA{0%{transform:translateX(0)}22%{transform:translateX(8px)}50%{transform:translateX(-48px)}100%{transform:translateX(0)}}
+@keyframes eatkB{0%{transform:translateX(0)}22%{transform:translateX(8px)}50%{transform:translateX(-48px)}100%{transform:translateX(0)}}
+@keyframes enterA{0%{transform:translateX(150px);opacity:0}60%{opacity:1}100%{transform:translateX(0);opacity:1}}
+@keyframes enterB{0%{transform:translateX(150px);opacity:0}60%{opacity:1}100%{transform:translateX(0);opacity:1}}
+@keyframes dieA{0%{opacity:1;transform:none;filter:brightness(2)}100%{opacity:0;transform:translateY(12px) scale(.9);filter:brightness(1)}}
+@keyframes dieB{0%{opacity:1;transform:none;filter:brightness(2)}100%{opacity:0;transform:translateY(12px) scale(.9);filter:brightness(1)}}
+@keyframes popA{0%{transform:translateY(8px) scale(.5);opacity:0}14%{transform:translateY(0) scale(1.18);opacity:1}28%{transform:scale(1)}75%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+@keyframes popB{0%{transform:translateY(8px) scale(.5);opacity:0}14%{transform:translateY(0) scale(1.18);opacity:1}28%{transform:scale(1)}75%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+@keyframes critA{0%{transform:scale(.4) rotate(-8deg);opacity:0}12%{transform:scale(1.45) rotate(3deg);opacity:1}26%{transform:scale(1) rotate(0)}78%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+@keyframes critB{0%{transform:scale(.4) rotate(-8deg);opacity:0}12%{transform:scale(1.45) rotate(3deg);opacity:1}26%{transform:scale(1) rotate(0)}78%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+@keyframes slashA{0%{transform:scale(.5) rotate(-20deg);opacity:0}25%{transform:scale(1.1) rotate(0);opacity:1}100%{transform:scale(1.25) rotate(6deg);opacity:0}}
+@keyframes slashB{0%{transform:scale(.5) rotate(-20deg);opacity:0}25%{transform:scale(1.1) rotate(0);opacity:1}100%{transform:scale(1.25) rotate(6deg);opacity:0}}
+@keyframes bannerA{0%{transform:translate(-50%,10px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.08);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
+@keyframes bannerB{0%{transform:translate(-50%,10px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.08);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
+@keyframes sealA{0%{transform:scale(2.6) rotate(-14deg);opacity:0}16%{transform:scale(.94) rotate(-8deg);opacity:1}24%{transform:scale(1) rotate(-8deg)}80%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:0}}
+@keyframes sealB{0%{transform:scale(2.6) rotate(-14deg);opacity:0}16%{transform:scale(.94) rotate(-8deg);opacity:1}24%{transform:scale(1) rotate(-8deg)}80%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:0}}
+@keyframes flashA{0%{opacity:.75}100%{opacity:0}} @keyframes flashB{0%{opacity:.75}100%{opacity:0}}
+@keyframes lnA{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}} @keyframes lnB{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.idle,.run,.trainA,.trainB,.pulse,.railhead,.disc,.pearl,.ring,.skw .halo{animation:none!important}.lay{transition:none}.flash{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:linear-gradient(#0E1626 0,#0E1626 560px,#2A1008 844px)">
+
+  <!-- ===== STAGE: Moonlit Lake, 3 parallax layers ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:560px;overflow:hidden">
+    <div class="lay far" style="background-position:{{farX}}px 0"></div>
+    <div class="lay mid" style="background-position:{{midX}}px 0"></div>
+    <div class="lay near" style="background-position:{{nearX}}px 0"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(rgba(14,8,20,.55),rgba(14,8,20,0))"></div>
+  </div>
+
+  <!-- spacing guide (tweak) -->
+  <sc-if value="{{showLanes}}" hint-placeholder-val="{{ false }}">
+    <div class="lane" style="left:0;width:130px;background:rgba(63,165,140,.18);border-right:2px dashed rgba(156,255,214,.8)"><span class="st" style="position:absolute;left:8px;top:6px;font-size:11px;color:#B8FFE0">Player lane · left ⅓</span></div>
+    <div class="lane" style="left:260px;width:130px;background:rgba(224,83,61,.16);border-left:2px dashed rgba(255,170,150,.85)"><span class="st" style="position:absolute;right:8px;top:6px;font-size:11px;color:#FFD9C8">Enemy lane · right ⅓</span></div>
+    <div style="position:absolute;left:0;right:0;top:405px;height:0;border-top:2px dashed #FFE7A0;z-index:5;pointer-events:none"><span class="st" style="position:absolute;left:142px;top:-16px;font-size:10.5px;color:#FFE7A0">ground line · 72% of stage</span></div>
+    <span class="st" style="position:absolute;left:140px;top:300px;width:110px;text-align:center;font-size:11px;color:#FFF3D6;z-index:5;white-space:normal;line-height:1.25">open middle: room for the lunge and VFX</span>
+  </sc-if>
+
+  <!-- ===== FIGHTERS ===== -->
+  <div class="shadow" style="left:34px;top:400px;width:104px" aria-hidden="true"></div>
+  <sc-if value="{{enemyShown}}" hint-placeholder-val="{{ true }}">
+    <div class="shadow" style="left:{{enemy.shadowLeft}}px;top:400px;width:{{enemy.shadowW}}px" aria-hidden="true"></div>
+  </sc-if>
+
+  <div class="fighter" style="left:26px;top:236px;width:118px;height:170px;z-index:4">
+    <div class="{{heroOuter}}" style="width:118px;height:170px">
+      <div class="{{heroCls}}" style="width:118px;height:170px">
+        <img src="/_blob/a4b896ac48b20431abb5bfca10088be6" alt="Lin Yue, sword drawn" width="118" height="170" style="display:block">
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{enemyShown}}" hint-placeholder-val="{{ true }}">
+    <div class="fighter" style="left:{{enemy.left}}px;top:{{enemy.top}}px;width:{{enemy.w}}px;height:{{enemy.h}}px;z-index:3">
+      <div class="{{enemyOuter}}" style="width:{{enemy.w}}px;height:{{enemy.h}}px">
+        <div class="{{enemyCls}}" style="width:{{enemy.w}}px;height:{{enemy.h}}px">
+          <img src="{{enemy.img}}" alt="{{enemy.name}}" width="{{enemy.w}}" height="{{enemy.h}}" style="display:block">
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- hero HUD: HP (retreat tick at 30%) + Qi -->
+  <div style="position:absolute;left:36px;top:186px;width:98px;display:flex;flex-direction:column;gap:3px;z-index:5">
+    <span style="display:flex;align-items:center;gap:4px"><span class="brush" title="Foundation Establishment" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#FFE7A0;background:radial-gradient(circle at 35% 30%,#3FC79A,#1C6A50);border:1.5px solid #2A1008;flex:none">筑</span><span class="st" style="font-size:12px">Lin Yue</span></span>
+    <div class="bar" style="height:10px"><span class="f ghost" style="width:{{heroHpGhost}}"></span><span class="f hp" style="width:{{heroHpPct}}"></span><span class="tick" style="left:30%" title="Retreat point 30%"></span></div>
+    <div class="bar" style="height:6px"><span class="f qi" style="width:{{heroQiPct}}"></span></div>
+    <sc-if value="{{slowed}}" hint-placeholder-val="{{ false }}">
+      <img src="/_blob/54d14adc445392a83c574ec4e108db12" alt="Slowed" width="22" height="22" style="position:absolute;right:-26px;top:16px">
+    </sc-if>
+  </div>
+
+  <!-- enemy HUD -->
+  <sc-if value="{{enemyHud}}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;left:{{enemy.hudLeft}}px;top:{{enemy.hudTop}}px;width:104px;display:flex;flex-direction:column;gap:3px;z-index:5">
+      <span style="display:flex;align-items:center;gap:4px"><span class="brush" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;background:{{enemy.elBg}};border:1.5px solid #2A1008;flex:none">{{enemy.glyph}}</span><span class="st" style="font-size:12px">{{enemy.name}}</span></span>
+      <div class="bar"><span class="f ghost" style="width:{{enemyHpGhost}}"></span><span class="f hp" style="width:{{enemyHpPct}}"></span></div>
+    </div>
+  </sc-if>
+
+  <!-- transient fx -->
+  <sc-for list="{{fx}}" as="f" hint-placeholder-count="0">
+    <span class="fx dmg {{f.cls}}" style="left:{{f.x}}px;top:{{f.y}}px">{{f.text}}</span>
+  </sc-for>
+  <img class="fx slash {{slashCls}}" src="/_blob/08558f5def14a5928ae6888860816cc8" alt="" style="left:{{slashX}}px;top:{{slashY}}px">
+  <span class="fx banner {{bannerCls}}" style="left:{{bannerX}}px;top:{{bannerY}}px">{{bannerText}}</span>
+  <span class="fx seal brush {{sealCls}}" style="left:195px;top:250px">击<br>败</span>
+  <div class="flash {{flashCls}}" aria-hidden="true"></div>
+
+  <!-- map pill (opens the stage map) + combat settings -->
+  <a href="Map.dc.html" aria-label="Moonlit Lake: open the stage map" style="position:absolute;left:10px;top:14px;height:34px;display:flex;align-items:center;gap:6px;padding:0 12px 0 3px;border-radius:17px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5);text-decoration:none;z-index:8">
+    <img src="/_blob/28109597ff56fa4a49507778850dd9f4" alt="" width="28" height="28">
+    <span class="st" style="font-size:15px">Moonlit Lake</span>
+    <span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1">· {{zoneGlyph}}</span>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+  <button class="rbtn" type="button" aria-label="Combat settings: retreat point, resume point, Qi floor" onClick="{{toggleSettings}}" style="position:absolute;right:10px;top:9px;z-index:8">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>
+  </button>
+
+  <!-- zone progress: 20 wins clear a zone; clearing Zone 3 opens the boss -->
+  <div role="img" aria-label="{{progLabel}}" style="position:absolute;left:36px;top:60px;width:318px;height:68px;z-index:8">
+    <div class="rail"><span class="railfill" style="width:{{progPct}}"></span><span class="railhead" style="left:{{progPct}}"></span></div>
+    <sc-for list="{{stations}}" as="t" hint-placeholder-count="4">
+      <span class="stn" style="left:{{t.x}}px"><i class="cord"></i><span class="disc brush {{t.cls}}">{{t.glyph}}</span></span>
+    </sc-for>
+    <svg class="pearl" width="46" height="46" viewBox="0 0 46 46" style="position:absolute;left:-6px;top:3px" aria-hidden="true">
+      <defs><radialGradient id="pearlCore" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".45" stop-color="#FFD45A"/><stop offset="1" stop-color="#C8781A"/></radialGradient></defs>
+      <path d="M23 2 C27 8 31 6 33 11 C38 12 41 18 40 24 C40 35 32 42 23 42 C14 42 6 35 6 24 C5 18 9 12 13 11 C15 6 19 8 23 2Z" fill="#FF8A3A" opacity=".55"/>
+      <path d="M23 8 C26 12 30 11 31 16 C35 18 36 22 35 26 C34 33 29 37 23 37 C17 37 12 33 11 26 C10 22 11 18 15 16 C16 11 20 12 23 8Z" fill="#FFB84A" opacity=".75"/>
+      <circle cx="23" cy="26" r="10" fill="url(#pearlCore)" stroke="#2A1008" stroke-width="2"/>
+      <circle cx="19.5" cy="22.5" r="3" fill="#FFFFFF" opacity=".85"/>
+    </svg>
+    <span class="plaque st" style="left:{{plaqueLeft}}px">{{plaqueText}}</span>
+  </div>
+
+  <!-- boss bar -->
+  <sc-if value="{{bossBar}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:62px;right:62px;top:136px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:3px">
+      <span style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:10px;padding:2px 6px 1px;border-radius:6px;background:#C21E10;border:1.5px solid #FFE7A0">BOSS</span><span class="st" style="font-size:14px">Lake Serpent</span></span>
+      <div class="bar" style="width:100%;height:12px"><span class="f ghost" style="width:{{enemyHpGhost}}"></span><span class="f hp" style="width:{{enemyHpPct}}"></span><span class="tick" style="left:50%" title="Phase 2"></span></div>
+    </div>
+  </sc-if>
+
+  <!-- ===== BATTLE READOUTS ===== -->
+  <!-- battle readouts: 2 × 2, never wraps past its box -->
+  <div style="position:absolute;left:40px;right:40px;top:418px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;z-index:8">
+    <span class="pill" title="Kills per minute in this zone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><b>{{kpm}}</b>/min</span>
+    <span class="pill" title="Spirit Stones per hour"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="18" height="18"><b>{{sph}}</b>/h</span>
+    <span class="pill" title="Drops per hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><b>{{dph}}</b>/h</span>
+    <span class="pill" title="Estimated time until you reach your retreat point"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF8A72" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6"/></svg>Retreat <b>{{retreatEta}}</b></span>
+  </div>
+
+  <!-- ===== EQUIPPED COMBAT ARTS (auto-cast) + BOSS ===== -->
+  <div style="position:absolute;left:0;right:0;top:500px;height:96px;display:flex;justify-content:center;align-items:flex-start;gap:6px;z-index:8">
+    <sc-for list="{{skills}}" as="k" hint-placeholder-count="3">
+      <span class="zbtn" role="img" aria-label="{{k.label}}" style="width:68px;cursor:default">
+      <span class="skw {{k.state}}">
+        <span class="halo"></span>
+        <span class="face {{k.used}}" style="background:{{k.bg}}">
+          <sc-if value="{{k.isLock}}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9B49A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </sc-if>
+          <sc-if value="{{k.isSword}}" hint-placeholder-val="{{ true }}">
+            <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 L10 10 M3 17 L8 16 M12 3 L10 9" stroke="#9AF6FF" stroke-width="2" stroke-linecap="round"/><path d="M23 4 L28 4 L28 9 L13 24 L8 19 Z" fill="#EEF3FA" stroke="#2A1008" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 7 L12 19" stroke="#B9C6D8" stroke-width="1.4"/><path d="M6 17 L15 26" stroke="#2A1008" stroke-width="3.2" stroke-linecap="round"/><path d="M8 24 L4.5 27.5" stroke="#8A5A1E" stroke-width="3.2" stroke-linecap="round"/></svg>
+          </sc-if>
+          <sc-if value="{{k.isVine}}" hint-placeholder-val="{{ false }}">
+            <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 27 C7 17 23 19 23 10 C23 4 14 4 14 10 C14 14 19 14 19 10" stroke="#2A1008" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M7 27 C7 17 23 19 23 10 C23 4 14 4 14 10 C14 14 19 14 19 10" stroke="#8CE07C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M9 19 C4 18 3 14 5 12 C9 13 10 16 9 19Z" fill="#5DBB63" stroke="#2A1008" stroke-width="1.5"/><path d="M17 19 C21 22 25 21 26 18 C22 16 19 17 17 19Z" fill="#5DBB63" stroke="#2A1008" stroke-width="1.5"/></svg>
+          </sc-if>
+          <span class="veil" style="height:{{k.veil}};transition:height {{k.ms}}ms linear"></span>
+          <sc-if value="{{k.cooling}}" hint-placeholder-val="{{ false }}"><span class="cdt st">{{k.secs}}</span></sc-if>
+        </span>
+        <sc-if value="{{k.hasCost}}" hint-placeholder-val="{{ true }}"><span class="cost">{{k.cost}}</span></sc-if>
+      </span>
+      <span class="st" style="font-size:10.5px;color:{{k.color}}">{{k.name}}</span>
+      </span>
+    </sc-for>
+
+    <span aria-hidden="true" style="align-self:center;margin-top:-22px;width:14px;height:3px;border-radius:2px;background:#E8B657;box-shadow:0 0 0 1px #2A1008"></span>
+    <button class="zbtn" type="button" style="width:96px;height:96px" aria-label="{{bossLabel}}" onClick="{{pickBoss}}">
+      <span style="position:relative;width:64px;height:64px;margin-top:-8px">
+        <span style="position:absolute;left:10px;top:9px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3E7FD9,#0E1A3A)"><img src="/_blob/133352332a14038b8ed06e517448d510" alt="" width="62" height="67" style="position:absolute;left:-8px;top:-2px"></span>
+        <img src="{{bossArt}}" alt="" width="64" height="64" style="position:absolute;inset:0">
+      </span>
+      <sc-if value="{{bossOpen}}" hint-placeholder-val="{{ false }}">
+        <span class="st" style="font-size:11px;padding:2px 7px 1px;border-radius:7px;background:{{bossTagBg}};border:1.5px solid #FFE7A0">{{bossTag}}</span>
+      </sc-if>
+      <sc-if value="{{bossShut}}" hint-placeholder-val="{{ true }}">
+        <span class="st" style="font-size:10.5px;color:#9A8A7A">Lake Serpent</span>
+      </sc-if>
+    </button>
+  </div>
+
+  <!-- ===== LOOT FEED ===== -->
+  <div style="position:absolute;left:0;right:0;top:600px;height:112px;background:linear-gradient(#5A2A16,#2A1008);border-top:2px solid #D6A443;box-shadow:inset 0 2px 0 #2A1008"></div>
+  <div style="position:absolute;left:12px;right:12px;top:612px;display:flex;align-items:center;justify-content:space-between;z-index:8">
+    <span class="st" style="font-size:13px;color:#FFE7A0">Loot</span>
+    <span class="st" style="font-size:11.5px;color:#F2D9A8">{{killsText}}</span>
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:636px;height:56px;display:flex;align-items:center;gap:12px;z-index:8">
+    <sc-for list="{{loot}}" as="l" hint-placeholder-count="5">
+      <span class="lslot {{l.cls}}" title="{{l.name}}"><img class="fr" src="{{l.frame}}" alt=""><img class="it" src="{{l.icon}}" alt="{{l.name}}"><span class="ct">{{l.count}}</span></span>
+    </sc-for>
+  </div>
+
+  <!-- ===== ACTIVITY TILES ===== -->
+  <!-- same geometry as the ★ Hub: side tiles 88×102 (80 px icon), centre tile 104×114 (92 px icon); the active one glows -->
+  <a href="Routine.dc.html" aria-label="Routine: Grind and Grow, running" style="position:absolute;right:4px;top:660px;width:56px;height:66px;z-index:8;text-decoration:none"><img src="/_blob/1e4c496ca7878ee7b89997c88a3973d7" alt="" width="56" height="56"><span class="st" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);font-size:12px">Auto</span></a>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:118px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.82) 40%,#1A0804)"></div>
+  <img src="/_blob/0cceae436ae8089344b4a87a0b773119" alt="" width="390" height="16" style="position:absolute;left:0;bottom:98px;z-index:8">
+  <div style="position:absolute;left:22px;bottom:8px;width:88px;height:102px;z-index:8" aria-label="Battle, active">
+    <span class="pulse" style="position:absolute;left:-4px;top:-6px;width:96px;height:96px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,120,.9),rgba(224,83,61,.35) 60%,rgba(224,83,61,0))"></span>
+    <span class="ring" style="left:6px;top:4px;width:76px;height:76px;box-sizing:border-box"></span>
+    <img src="/_blob/31c716eae0c54cdb85b314c6bbfd1271" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px">
+    <span class="chip st" style="right:-4px;top:0;color:#FFD9C8">{{tileZone}}</span>
+    <span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#FFD9C8">Battle</span>
+  </div>
+  <a href="HubFinal.dc.html" aria-label="Cultivate at Moonlit Lake Pavilion, ×1.32 Qi" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:104px;height:114px;z-index:8;text-decoration:none">
+    <img src="/_blob/ceab8a5090c2dff5dd050eceb500d00b" alt="" width="92" height="92" style="position:absolute;left:6px;top:2px;opacity:.95">
+    <span class="chip st" style="right:-8px;top:6px;color:#B8FFE0">×1.32</span>
+    <span class="st" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:16px;color:#C8FFE6">Cultivate</span>
+  </a>
+  <a href="Body.dc.html" aria-label="Train, ×1.10 Tempering" style="position:absolute;right:22px;bottom:8px;width:88px;height:102px;z-index:8;text-decoration:none">
+    <img src="/_blob/34063c1836703951c98627949d5178ba" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px;opacity:.95">
+    <span class="chip st" style="right:-4px;top:0;color:#DCD6F5">×1.10</span>
+    <span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#DCD6F5">Train</span>
+  </a>
+
+  <!-- ===== COMBAT SETTINGS SHEET ===== -->
+  <sc-if value="{{showSettings}}" hint-placeholder-val="{{ false }}">
+    <div class="sheet" role="dialog" aria-label="Combat settings">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span class="st" style="font-size:17px;color:#FFE7A0">Combat settings</span>
+        <button type="button" onClick="{{toggleSettings}}" aria-label="Close" style="width:34px;height:34px;border-radius:50%;padding:0;border:2px solid #2A1008;background:radial-gradient(circle at 38% 28%,#F04A30,#9E1208);box-shadow:inset 0 0 0 1.5px #FFE7A0;cursor:pointer;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF3D6" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="srow"><span style="display:flex;justify-content:space-between"><span class="st" style="font-size:13px">Retreat point</span><span class="st" style="font-size:13px;color:#FF9A86">30% HP</span></span><div class="strack"><i style="width:30%;background:#E0533D"></i><b style="left:30%"></b></div><span style="font-size:11.5px;color:#E9D9C0;line-height:1.35">The HP % where your cultivator stops fighting to avoid dying.</span></div>
+        <div class="srow"><span style="display:flex;justify-content:space-between"><span class="st" style="font-size:13px">Resume point</span><span class="st" style="font-size:13px;color:#FF9A86">100% HP</span></span><div class="strack"><i style="width:100%;background:#B83E2B"></i><b style="left:100%"></b></div><span style="font-size:11.5px;color:#E9D9C0;line-height:1.35">With a Routine, your cultivator Trains back up to this HP before fighting again.</span></div>
+        <div class="srow"><span style="display:flex;justify-content:space-between"><span class="st" style="font-size:13px">Qi floor</span><span class="st" style="font-size:13px;color:#9AF6FF">0% Qi</span></span><div class="strack"><i style="width:0;background:#3FA58C"></i><b style="left:0"></b></div><span style="font-size:11.5px;color:#E9D9C0;line-height:1.35">Combat arts stop below this Qi. Set to 100% to never spend Qi in battle.</span></div>
+        <div class="srow"><span style="display:flex;justify-content:space-between"><span class="st" style="font-size:13px">Healing Pill auto-use</span><span class="st" style="font-size:13px;color:#FF9A86">below 45% HP</span></span><div class="strack"><i style="width:45%;background:#E0533D"></i><b style="left:45%"></b></div></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showLanes":{"editor":"boolean","default":false,"section":"Review"},"speed":{"editor":"enum","options":["Normal","Fast","Slow"],"default":"Normal","section":"Simulation"},"$preview":{"width":390,"height":844}}'>
+var B = function (id) { return '/_blob/' + id; };
+var ART = {
+  frogs:   { name: 'Lake Frog',    img: B('3d84f223e4aee8fc61e06a223556d286'), h: 90,  ar: 1.725, hp: 2600,  atk: 0.050, el: 'Water' },
+  heron:   { name: 'Silver Heron', img: B('12a03a11b843e3b540d5a958abd74106'), h: 95,  ar: 1.457, hp: 2200,  atk: 0.062, el: 'Metal' },
+  wraith:  { name: 'Water Wraith', img: B('a39f48559b9c5e8b42ce91be3f11b285'), h: 100, ar: 0.668, hp: 3000,  atk: 0.070, el: 'Water', float: 10 },
+  crab:    { name: 'Shell Crab',   img: B('70ca1df7d925e8dece85339ed2330557'), h: 110, ar: 1.533, hp: 4200,  atk: 0.052, el: 'Water' },
+  serpent: { name: 'Lake Serpent', img: B('133352332a14038b8ed06e517448d510'), h: 190, ar: 0.922, hp: 26000, atk: 0.075, el: 'Water', boss: true }
+};
+/* Zone 3 (Fang Eel, Drowned Cultivator) has no art yet: it reuses Zone 2's monsters, tougher */
+var ZONES = {
+  1: { name: 'Reed Shore',     glyph: '一', roster: ['frogs', 'heron'],  mult: 1.0,  kpm: 9.4, dmgPerMin: 2.5 },
+  2: { name: 'Moon Pier',      glyph: '二', roster: ['wraith', 'crab'],  mult: 1.25, kpm: 7.6, dmgPerMin: 3.6 },
+  3: { name: 'Serpent Depths', glyph: '三', roster: ['crab', 'wraith'],  mult: 1.6,  kpm: 6.2, dmgPerMin: 4.8 }
+};
+var ITEMS = {
+  core:  { name: 'Beast Core T2',            icon: B('ed765162050aaf4e3583c32f94ab3818'), frame: B('88b968886f71d985b5e963f7ca801524') },
+  grass: { name: 'Spirit Grass',             icon: B('aa65b73646193be8bbb636838b1af791'), frame: B('88b968886f71d985b5e963f7ca801524') },
+  ore:   { name: 'Iron Ore',                 icon: B('d0c3e18c2a618b9add36ac398fa1d778'), frame: B('88b968886f71d985b5e963f7ca801524') },
+  pearl: { name: 'Spirit Pearl',             icon: B('a2c1c4ae5ddf710a3ec76a2e59c5dbe9'), frame: B('e333a19cc6dc76422526719e2ce7c4e7') },
+  saber: { name: 'Moonlit Saber (T2)',       icon: B('027c83e221f98e388d5f1cd7cac4abb2'), frame: B('e333a19cc6dc76422526719e2ce7c4e7') },
+  scale: { name: 'Serpent Scale',            icon: B('f002ab277b4e181fe6f72ae42c92d8d2'), frame: B('2793ff8325207848d26f0f5602ba2dc8') }
+};
+var HERO = { hpMax: 5200, qiMax: 3000, atk: 420 };
+var GROUND = 406, ENEMY_CX = 302, FX_SLOTS = 8;
+var WINS_TO_CLEAR = 20;
+/* the two combat-art slots at Foundation Establishment; cooldowns in ticks (1 tick ≈ 0.67 game-seconds) */
+var ARTS = {
+  fs: { name: 'Flying Sword', cd: 6, cost: 0.03, mult: 1.5, el: 'Metal', bg: 'radial-gradient(circle at 38% 30%,#E9EEF5,#8C96AC 55%,#3A4256)' },
+  vb: { name: 'Vine Bind',    cd: 9, cost: 0.03, mult: 1.0, el: 'Wood',  bg: 'radial-gradient(circle at 38% 30%,#9ADF8A,#3E8A4A 55%,#173A1E)' }
+};
+var SEC_PER_TICK = 4 / 6;
+/* progress rail: station positions (0..1) for Zone 1, 2, 3; the boss sits at the end */
+var STOPS = [0, 0.3, 0.6, 0.9];
+var RAIL_X = 34, RAIL_W = 276;
+var TICK = { Normal: 650, Fast: 330, Slow: 1100 };
+
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function fmt(n) { n = Math.round(n); return n.toLocaleString('en-US'); }
+function short(n) { return n >= 10000 ? (n / 1000).toFixed(1) + 'K' : fmt(n); }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var fx = []; for (var i = 0; i < FX_SLOTS; i++) fx.push({ text: '', cls: 'off', x: 0, y: 0 });
+    this.state = {
+      tick: 0, gen: 0, zone: 2, idx: 0, phase: 'fight',
+      zk: { 1: WINS_TO_CLEAR, 2: 16, 3: 0 }, cleared: { 1: true, 2: false, 3: false }, bossBeaten: false,
+      hp: HERO.hpMax * 0.86, hpGhost: HERO.hpMax * 0.86, qi: HERO.qiMax * 0.72, cds: { fs: 2, vb: 5 }, used: { fs: '', vb: '' }, root: 0, slow: 0,
+      enemy: this.spawn(2, 0, false), ehp: 0, ehpGhost: 0, eAct: 0, sub: 0, subUsed: false,
+      heroCls: '', enemyCls: 'enterA', heroOuter: 'idle',
+      farX: 0, midX: 0, nearX: 0, walk: 0, retreatMsg: '',
+      fx: fx, fxNext: 0, slashCls: 'off', slashX: 0, slashY: 0, bannerCls: 'off', bannerText: '', bannerX: 0, bannerY: 0, sealCls: 'off', flashCls: '',
+      loot: [], kills: 0, stones: 12480, bossCd: 0, showSettings: false
+    };
+    this.state.ehp = this.state.enemy.hpMax; this.state.ehpGhost = this.state.ehp;
+  }
+  componentDidMount() { this.startTimer(); }
+  componentDidUpdate() { if (this.props.speed !== this.speedNow) this.startTimer(); }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  startTimer() {
+    if (this.timer) clearInterval(this.timer);
+    this.speedNow = this.props.speed;
+    this.timer = setInterval(this.step.bind(this), TICK[this.props.speed] || TICK.Normal);
+  }
+
+  spawn(zone, idx, isBoss) {
+    var key = isBoss ? 'serpent' : ZONES[zone].roster[idx % ZONES[zone].roster.length];
+    var a = ART[key], mult = isBoss ? 1 : ZONES[zone].mult;
+    var w = Math.round(a.h * a.ar), cx = ENEMY_CX;
+    var left = Math.min(388 - w, cx - Math.round(w / 2));
+    var top = GROUND - (a.float || 0) - a.h;
+    return {
+      key: key, name: a.name, img: a.img, w: w, h: a.h, left: left, top: top, boss: !!a.boss,
+      hpMax: Math.round(a.hp * mult), atk: a.atk * mult, el: a.el,
+      glyph: a.el === 'Metal' ? '金' : '水', elBg: a.el === 'Metal' ? '#D8DDE6' : '#7CC4EA',
+      shadowLeft: left + Math.round(w * 0.12), shadowW: Math.round(w * 0.76),
+      hudLeft: Math.max(214, Math.min(280, left + Math.round(w / 2) - 52)), hudTop: Math.max(150, top - 34)
+    };
+  }
+
+  /* ---- fx helpers (mutate the working copy s) ---- */
+  par(s) { s.gen += 1; return s.gen % 2 ? 'A' : 'B'; }
+  pushFx(s, text, kind, x, y) {
+    var slot = s.fxNext % FX_SLOTS; s.fxNext += 1;
+    s.fx = s.fx.slice(); s.fx[slot] = { text: text, cls: kind + ' ' + (s.fxNext % 2 ? 'pa' : 'pb'), x: Math.round(x), y: Math.round(y) };
+  }
+  banner(s, text, kind, x, y) { s.bannerText = text; s.bannerCls = kind + ' ' + (this.par(s) === 'A' ? 'pa' : 'pb'); s.bannerX = x; s.bannerY = y; }
+  addLoot(s, key, n) {
+    var it = ITEMS[key], loot = s.loot.slice(), found = -1;
+    for (var i = 0; i < loot.length; i++) if (loot[i].key === key) found = i;
+    var count = n;
+    if (found >= 0) { count += loot[found].n; loot.splice(found, 1); }
+    loot = loot.map(function (l) { return Object.assign({}, l, { cls: '' }); });
+    loot.unshift({ key: key, n: count, count: count > 1 ? '×' + count : '1', name: it.name, icon: it.icon, frame: it.frame, cls: 'ln' + this.par(s) });
+    s.loot = loot.slice(0, 5);
+  }
+
+  step() {
+    var s = Object.assign({}, this.state);
+    s.tick += 1;
+    if (s.bossCd > 0) s.bossCd -= 1;
+    s.qi = Math.min(HERO.qiMax, s.qi + HERO.qiMax * 0.004);           /* base regen in battle: 10% rate */
+    s.cds = { fs: Math.max(0, s.cds.fs - 1), vb: Math.max(0, s.cds.vb - 1) };
+    if (s.hpGhost > s.hp) s.hpGhost = s.hp;
+    if (s.ehpGhost > s.ehp) s.ehpGhost = s.ehp;
+
+    if (s.phase === 'retreat') {
+      s.hp = Math.min(HERO.hpMax, s.hp + HERO.hpMax * 0.1); s.hpGhost = s.hp;
+      s.heroOuter = 'idle'; s.heroCls = 'train' + this.par(s);
+      if (s.hp >= HERO.hpMax) { s.phase = 'walk'; s.walk = 2; s.heroCls = ''; }
+      this.setState(s); return;
+    }
+    if (s.phase === 'walk') {
+      s.walk -= 1; s.heroOuter = 'run'; s.heroCls = '';
+      s.farX -= 30; s.midX -= 75; s.nearX -= 150;
+      if (s.walk <= 0) {
+        var boss = s.zone === 'boss';
+        s.enemy = this.spawn(boss ? 3 : s.zone, s.idx, boss); s.idx += 1;
+        s.ehp = s.enemy.hpMax; s.ehpGhost = s.ehp; s.eAct = 0; s.sub = 0; s.subUsed = false;
+        s.enemyCls = 'enter' + this.par(s); s.phase = 'fight'; s.heroOuter = 'idle';
+        if (boss) this.banner(s, 'Lake Serpent rises!', 'boss', 300, 190);
+      }
+      this.setState(s); return;
+    }
+    if (s.phase === 'dead') { s.phase = 'walk'; s.walk = 2; this.setState(s); return; }
+
+    /* ---- fight ---- */
+    var e = s.enemy, ex = e.left + e.w / 2, ey = e.top;
+    if (s.sub > 0) { s.sub -= 1; if (s.sub === 0) { s.enemyCls = 'enter' + this.par(s); s.slow = 4; this.banner(s, 'Emerges · Freeze!', 'boss', 300, 190); } }
+    var enemyTurn = s.tick % 3 === 0;
+    if (!enemyTurn) {
+      var skip = s.slow > 0 && s.tick % 2 === 0;
+      if (s.slow > 0) s.slow -= 1;
+      if (!skip) {
+        var artKey = s.sub > 0 ? null
+          : (s.cds.fs === 0 && s.qi >= HERO.qiMax * ARTS.fs.cost ? 'fs'
+          : (s.cds.vb === 0 && s.qi >= HERO.qiMax * ARTS.vb.cost ? 'vb' : null));
+        if (s.sub > 0) {
+          s.heroCls = 'lunge' + this.par(s);
+          this.pushFx(s, 'Miss', 'm', ex - 20, ey + 10);
+        } else if (artKey) {
+          /* Flying Sword: 150% ATK, 4 s CD · Vine Bind: 100% ATK, 25% Root, 6 s CD · both 3% Max Qi */
+          var art = ARTS[artKey];
+          s.qi -= HERO.qiMax * art.cost;
+          s.cds = Object.assign({}, s.cds); s.cds[artKey] = art.cd;
+          s.used = Object.assign({}, s.used); s.used[artKey] = 'used' + this.par(s);
+          var ad = Math.round(HERO.atk * art.mult * rnd(2.6, 3.2));
+          s.ehp -= ad; s.heroCls = 'cast' + this.par(s); s.enemyCls = 'hit' + this.par(s);
+          s.slashCls = (s.gen % 2 ? 'pa' : 'pb'); s.slashX = ex; s.slashY = ey + e.h * 0.45;
+          this.banner(s, art.name, 'art', 85, 176);
+          this.pushFx(s, fmt(ad), 'n', ex - 24 + rnd(-10, 10), ey - 8);
+          if (artKey === 'vb' && Math.random() < 0.25) { s.root = 1; this.pushFx(s, 'Rooted', 'm', ex - 22, ey + e.h * 0.6); }
+        } else {
+          var crit = Math.random() < 0.18;
+          var d = Math.round(HERO.atk * rnd(0.88, 1.12) * (crit ? 1.8 : 1) * (e.boss ? 1.2 : 1.6));
+          s.ehp -= d; s.heroCls = 'lunge' + this.par(s); s.enemyCls = 'hit' + this.par(s);
+          this.pushFx(s, crit ? fmt(d) + '!' : fmt(d), crit ? 'c' : 'n', ex - 22 + rnd(-16, 16), ey - 6 + rnd(-8, 8));
+        }
+      }
+    } else if (s.root > 0) {
+      s.root -= 1; s.enemyCls = 'hit' + this.par(s);
+      this.pushFx(s, 'Rooted', 'm', ex - 22, ey + e.h * 0.6);
+    } else {
+      s.eAct += 1;
+      var tidal = e.boss && s.eAct % 4 === 0;
+      var dmg = Math.round(HERO.hpMax * e.atk * rnd(0.85, 1.15) * (tidal ? 2 : 1));
+      s.hp -= dmg; s.enemyCls = 'eatk' + this.par(s); s.heroCls = 'hurt' + this.par(s);
+      this.pushFx(s, '−' + fmt(dmg), 't', 64 + rnd(-10, 10), 206);
+      if (tidal) { s.slow = 4; this.banner(s, 'Tidal Wave · Slow', 'boss', 300, 190); s.flashCls = 'p' + (s.gen % 2 ? 'a' : 'b'); }
+    }
+
+    /* boss phase 2 at 50%: submerge, untargetable */
+    if (e.boss && !s.subUsed && s.ehp > 0 && s.ehp < e.hpMax * 0.5) { s.subUsed = true; s.sub = 3; s.enemyCls = 'sub' + this.par(s); this.banner(s, 'Submerges…', 'boss', 300, 190); }
+
+    if (s.ehp <= 0) {
+      s.ehp = 0; s.kills += 1; s.enemyCls = 'die' + this.par(s); s.phase = 'dead';
+      var st = e.boss ? 60 : 5; s.stones += st;
+      this.pushFx(s, '+' + st + ' stones', 'g', ex - 30, ey + e.h * 0.4);
+      if (e.boss) {
+        s.sealCls = (s.gen % 2 ? 'pa' : 'pb'); s.flashCls = 'p' + (s.gen % 2 ? 'b' : 'a');
+        this.addLoot(s, 'scale', 1); this.addLoot(s, 'core', 3);
+        if (Math.random() < 0.5) this.addLoot(s, 'saber', 1);
+        s.zone = 3; s.bossCd = 20; s.idx = 0; s.bossBeaten = true;
+      } else {
+        var z = s.zone;
+        if (!s.cleared[z]) {
+          s.zk = Object.assign({}, s.zk); s.zk[z] = Math.min(WINS_TO_CLEAR, s.zk[z] + 1);
+          if (s.zk[z] >= WINS_TO_CLEAR) {
+            s.cleared = Object.assign({}, s.cleared); s.cleared[z] = true;
+            if (z < 3) { this.banner(s, ZONES[z].name + ' cleared!', 'art', 195, 150); s.zone = z + 1; s.idx = 0; }
+            else this.banner(s, 'Lake Serpent awakens!', 'boss', 195, 150);
+          }
+        }
+        this.addLoot(s, 'core', 1);
+        var r = Math.random();
+        if (r < 0.30) this.addLoot(s, 'grass', 1);
+        else if (r < 0.52) this.addLoot(s, 'ore', 1);
+        else if (r < 0.57) this.addLoot(s, 'saber', 1);
+        else if (r < 0.60) this.addLoot(s, 'pearl', 1);
+      }
+    }
+
+    if (s.hp <= HERO.hpMax * 0.3 && s.phase === 'fight') {
+      s.hp = Math.max(s.hp, 1); s.phase = 'retreat';
+      s.retreatMsg = 'Retreated · HP ' + Math.round(s.hp / HERO.hpMax * 100) + '%, below your 30% retreat point';
+      s.enemyCls = 'die' + this.par(s);
+      this.banner(s, 'Retreat · Train to full', 'boss', 85, 176);
+      if (s.zone === 'boss') s.zone = 3;
+    }
+    this.setState(s);
+  }
+
+  pickZone(z) {
+    if (z !== 'boss' && z > 1 && !this.state.cleared[z - 1]) return;
+    var s = Object.assign({}, this.state, { zone: z, idx: 0, showSettings: false });
+    if (s.phase === 'fight') { s.enemyCls = 'die' + this.par(s); s.phase = 'walk'; s.walk = 2; }
+    this.setState(s);
+  }
+  pickBoss() {
+    if (this.state.bossCd > 0 || this.state.zone === 'boss' || !this.state.cleared[3]) return;
+    this.pickZone('boss');
+  }
+
+  renderVals() {
+    var s = this.state, self = this, e = s.enemy;
+    var zone = s.zone === 'boss' ? null : ZONES[s.zone];
+    var hpPct = Math.max(0, s.hp / HERO.hpMax);
+    var zones = [1, 2, 3].map(function (z) {
+      var on = s.zone === z, locked = z > 1 && !s.cleared[z - 1];
+      return {
+        glyph: ZONES[z].glyph, name: ZONES[z].name,
+        art: on ? '/_blob/f7825e29391f1beb3035d56e45749258' : (locked ? '/_blob/aedc267ac1a4e1bafadb34fd8faacfee' : '/_blob/478e78d4bbb278ad18a680570afc2d42'),
+        color: on ? '#FFE7A0' : (locked ? '#9A8A7A' : '#E9D9C0'),
+        label: 'Zone ' + z + ', ' + ZONES[z].name + (on ? ', fighting here' : (locked ? ', locked' : (s.cleared[z] ? ', cleared' : ''))),
+        pick: function () { self.pickZone(z); }
+      };
+    });
+    var cd = s.bossCd * 30, bossOpen = s.cleared[3], bossReady = bossOpen && s.bossCd <= 0;
+
+    /* zone progress indicator */
+    var frontier = !s.cleared[1] ? 1 : (!s.cleared[2] ? 2 : (!s.cleared[3] ? 3 : 4));
+    var fill = frontier <= 3
+      ? STOPS[frontier - 1] + (STOPS[frontier] - STOPS[frontier - 1]) * s.zk[frontier] / WINS_TO_CLEAR
+      : (s.bossBeaten ? 1 : STOPS[3]);
+    var stations = [1, 2, 3].map(function (z) {
+      return { x: Math.round(RAIL_X + STOPS[z] * RAIL_W - 14), glyph: ZONES[z].glyph, cls: s.cleared[z] ? 'done' : (z === frontier ? 'now' : 'todo') };
+    });
+    stations.push({ x: RAIL_X + RAIL_W - 16, glyph: s.bossBeaten ? '击' : '', cls: 'boss ' + (s.bossBeaten ? 'beat' : (bossOpen ? 'ready' : 'lock')) });
+    var plaqueText = frontier <= 3 ? ZONES[frontier].name + ' · ' + s.zk[frontier] + '/' + WINS_TO_CLEAR : (s.bossBeaten ? 'Moonlit Lake cleared' : 'Boss awaits');
+    var headX = RAIL_X + fill * RAIL_W;
+    var eta = '—';
+    if (zone && s.phase !== 'retreat') {
+      var mins = Math.max(0, (hpPct - 0.3) * 100 / zone.dmgPerMin);
+      eta = mins < 1 ? '<1m' : '~' + Math.round(mins) + 'm';
+    }
+    var kpm = zone ? zone.kpm : 1.2;
+    return {
+      showLanes: !!this.props.showLanes,
+      farX: s.farX, midX: s.midX, nearX: s.nearX,
+      heroOuter: s.heroOuter, heroCls: s.heroCls,
+      heroHpPct: (hpPct * 100).toFixed(1) + '%', heroHpGhost: (Math.max(0, s.hpGhost / HERO.hpMax) * 100).toFixed(1) + '%',
+      heroQiPct: (s.qi / HERO.qiMax * 100).toFixed(1) + '%',
+      slowed: s.slow > 0,
+      enemy: e, enemyShown: true, enemyHud: !e.boss && s.phase === 'fight',
+      enemyOuter: 'idle e', enemyCls: s.enemyCls,
+      enemyHpPct: (Math.max(0, s.ehp / e.hpMax) * 100).toFixed(1) + '%', enemyHpGhost: (Math.max(0, s.ehpGhost / e.hpMax) * 100).toFixed(1) + '%',
+      bossBar: e.boss && s.phase !== 'walk',
+      fx: s.fx, slashCls: s.slashCls, slashX: s.slashX, slashY: s.slashY,
+      bannerCls: s.bannerCls, bannerText: s.bannerText, bannerX: s.bannerX, bannerY: s.bannerY,
+      sealCls: s.sealCls, flashCls: s.flashCls,
+      stonesText: short(s.stones),
+      zoneGlyph: s.zone === 'boss' ? '三' : ZONES[s.zone].glyph,
+      tileZone: s.zone === 'boss' ? 'Boss' : 'Lake Z' + s.zone,
+      kpm: kpm.toFixed(1), sph: short(kpm * 60 * 5), dph: fmt(kpm * 60 * 0.62), retreatEta: eta,
+      skills: ['fs', 'vb'].map(function (k) {
+        var a = ARTS[k], cd = s.cds[k], noQi = s.qi < HERO.qiMax * a.cost;
+        return {
+          name: a.name, color: cd === 0 && !noQi ? '#FFE7A0' : '#E9D9C0', isLock: false, hasCost: true,
+          isSword: k === 'fs', isVine: k === 'vb', bg: a.bg, used: s.used[k],
+          veil: (noQi && cd === 0 ? 100 : cd / a.cd * 100).toFixed(1) + '%',
+          ms: TICK[self.props.speed] || TICK.Normal,
+          cooling: cd > 0, secs: Math.ceil(cd * SEC_PER_TICK) + 's',
+          state: cd === 0 && !noQi ? 'ready' : '',
+          cost: '3%',
+          label: a.name + (cd > 0 ? ', cooling down, ' + Math.ceil(cd * SEC_PER_TICK) + ' s' : (noQi ? ', not enough Qi' : ', ready')) + ', costs 3% Max Qi'
+        };
+      }).concat([{
+        name: 'Slot 3 · SF', color: '#9A8A7A', isLock: true, hasCost: false, isSword: false, isVine: false,
+        bg: 'radial-gradient(circle at 38% 30%,#6A5040,#2A1008)', used: '', veil: '0%', ms: 0,
+        cooling: false, secs: '', state: '', cost: '',
+        label: 'Combat art slot 3, unlocks at Soul Formation'
+      }]),
+      progPct: (fill * 100).toFixed(1) + '%',
+      stations: stations, plaqueText: plaqueText,
+      plaqueLeft: Math.round(Math.max(52, Math.min(318 - 52, headX))),
+      progLabel: 'Moonlit Lake progress: ' + plaqueText,
+      zones: zones,
+      bossOpen: bossOpen, bossShut: !bossOpen,
+      bossArt: bossOpen ? '/_blob/bd7bdd95d34e9264ef080dfe767588c4' : '/_blob/f844e9b6ef4bc3cc27b2c5748346c369',
+      bossTag: s.zone === 'boss' ? 'Fighting' : (!bossOpen ? '' :(bossReady ? 'Challenge' : Math.floor(cd / 60) + ':' + ('0' + (cd % 60)).slice(-2))),
+      bossTagBg: bossReady || s.zone === 'boss' ? '#C21E10' : '#4A3E5A',
+      bossLabel: !bossOpen ? 'Lake Serpent: clear Zone 3 first' : (bossReady ? 'Challenge the Lake Serpent' : 'Lake Serpent respawns soon'),
+      pickBoss: function () { self.pickBoss(); },
+      loot: s.loot,
+      killsText: s.kills + ' kills this session',
+      showSettings: s.showSettings,
+      toggleSettings: function () { self.setState({ showSettings: !self.state.showSettings }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

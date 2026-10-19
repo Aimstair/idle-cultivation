@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage map · Thunder Peak</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board: Stage map (Thunder Peak) ---- */
+.rbanner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/8131e1b207b472520a78e21449fff841") 0 60 fill stretch;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.fog{position:absolute;pointer-events:none}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.drift{animation:drift 9s ease-in-out infinite}.drift.b{animation-duration:12s;animation-direction:reverse}
+.node{position:absolute;width:0;height:0}
+.node .plate{position:absolute;left:0;display:flex;flex-direction:column;align-items:center;gap:3px;width:0}
+.node .plate .rbanner{position:relative}
+.sub{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 1px;border-radius:9px;border:1.5px solid #E8B657;box-shadow:0 2px 0 rgba(20,8,4,.4);background:linear-gradient(#3A190C,#1A0804)}
+.num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;line-height:1;color:#FFFFFF;text-shadow:0 0 2px #2A1008,0 2px 0 #2A1008}
+.pin{position:absolute;width:40px;height:52px;margin-left:-20px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.45))}
+.pin .face{position:absolute;left:9px;top:7px;width:22px;height:22px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)}
+.pin .face img{position:absolute;left:-19px;top:-5px;width:60px;height:90px}
+.lair{position:absolute;left:195px;top:110px;width:0;height:0}
+.lair .ring{position:absolute;left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;border:2.5px dashed rgba(255,120,90,.9);animation:spin 14s linear infinite;box-sizing:border-box}
+.lair .glow{position:absolute;left:-80px;top:-80px;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,74,48,.55),rgba(240,74,48,.2) 55%,rgba(240,74,48,0))}
+.lair .med{position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:4px solid #C21E10;box-shadow:0 0 0 2.5px #2A1008,inset 0 0 0 2px #FFE7A0,0 5px 0 2.5px rgba(20,8,4,.5);background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A)}
+.lair .med img{position:absolute;left:-137px;top:-120px;width:560px;height:373px}
+.lair .veil{position:absolute;inset:0;background:rgba(10,6,18,.42)}
+.gnode{position:absolute;width:0;height:0}
+.gnode>img:first-child{position:absolute;left:-26px;top:-26px;width:52px;height:52px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5)) grayscale(.6) brightness(.72)}
+.gnode .dash{position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;border:2px dashed rgba(220,214,245,.85);box-sizing:border-box}
+.pop{position:absolute;left:12px;top:548px;width:228px;z-index:9;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.pop .tail{position:absolute;right:-13px;top:196px;width:0;height:0;border:9px solid transparent;border-left:13px solid #2A1008;border-right:0}
+.mon{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 3px;border-radius:12px;background:rgba(26,8,4,.6);border:1.5px solid #8A5A1E}
+.mon .brush{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;background:#D8DDE6;border:1.5px solid #2A1008;flex:none}
+.dslot{position:relative;width:36px;height:36px;flex:none}
+.dslot img.fr{position:absolute;inset:0;width:36px;height:36px}
+.dslot img.it{position:absolute;left:6px;top:6px;width:24px;height:24px}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- ===== THE CLIMB: Thunder Peak stage painting (390×1688), scrolled to the upper half ===== -->
+  <img src="/_blob/66a5d31dddc870c750731b9a51f7becf" alt="" width="390" height="1688" style="position:absolute;left:0;top:-270px">
+
+  <!-- path beads over the painted trail: gold up to Zone 2, grey beyond -->
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <path d="M270 745 C262 690 212 630 180 580 C160 548 140 520 130 486" fill="none" stroke="#2A1008" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15" opacity=".75"/>
+    <path d="M270 745 C262 690 212 630 180 580 C160 548 140 520 130 486" fill="none" stroke="#C9B49A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 15"/>
+    <path d="M130 458 C128 400 170 330 192 262 C198 240 198 200 196 170" fill="none" stroke="#2A1008" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15" opacity=".75"/>
+    <path d="M130 458 C128 400 170 330 192 262 C198 240 198 200 196 170" fill="none" stroke="#C9B49A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 15"/>
+    <path d="M270 780 C280 820 262 850 250 880" fill="none" stroke="#2A1008" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15" opacity=".8"/>
+    <path d="M270 780 C280 820 262 850 250 880" fill="none" stroke="#FFE7A0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 15"/>
+  </svg>
+
+  <!-- ===== BOSS LAIR at the summit: Thunder Hawk ===== -->
+  <div class="lair" aria-label="Boss lair: Thunder Hawk, locked, clear Zone 3 to challenge">
+    <span class="glow pulse" aria-hidden="true"></span>
+    <span class="ring" aria-hidden="true"></span>
+    <span class="med"><img src="/_blob/319af33cac237795096abe71d8c44c46" alt=""><span class="veil" aria-hidden="true"></span></span>
+    <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="position:absolute;left:22px;top:18px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <span class="st" style="position:absolute;left:-24px;top:38px;width:48px;text-align:center;font-size:11px;padding:2px 0 1px;border-radius:7px;background:linear-gradient(#FF6A44,#C21E10 60%,#7A0E06);border:1.5px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008">BOSS</span>
+    <span class="plate" style="position:absolute;left:0;top:64px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="rbanner" style="position:relative;width:150px"><span class="st" style="font-size:13px">Thunder Hawk</span></span><span class="sub st thin" style="font-size:10.5px;color:#FFD9C8;white-space:nowrap"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Clear Zone 3 to challenge</span></span>
+  </div>
+
+  <!-- ===== CULTIVATION GROUND beside the lair: Thunderstruck Summit (sealed) ===== -->
+  <a href="#" class="gnode" aria-label="Thunderstruck Summit, Training Ground ×1.35, sealed until Thunder Hawk falls" style="left:308px;top:206px;text-decoration:none">
+    <img src="/_blob/ff67ebce95098796b973197046c897d0" alt=""><span class="dash" aria-hidden="true"></span>
+    <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22" style="position:absolute;left:12px;top:-30px">
+    <span class="plate" style="position:absolute;left:0;top:34px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="rbanner" style="position:relative;width:150px"><span class="st" style="font-size:11.5px;color:#E9D9C0">Thunderstruck Summit</span></span><span class="sub st thin" style="font-size:10.5px;color:#DCD6F5">Train ×1.35 · sealed</span></span>
+  </a>
+
+  <!-- ===== ZONE 3 · Lightning Crown (next, locked) ===== -->
+  <a href="#" class="node" aria-label="Zone 3, Lightning Crown, opens after 4 more wins in Zone 2" style="left:130px;top:460px;text-decoration:none">
+    <img src="/_blob/d07c85f803e00d472db48c52bb508008" alt="" width="50" height="50" style="position:absolute;left:-25px;top:-25px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <span class="brush num" style="color:#C9B49A;font-size:20px">三</span>
+    <span class="plate" style="top:30px"><span class="rbanner" style="width:146px"><span class="st" style="font-size:12px;color:#E9D9C0">Lightning Crown</span></span><span class="sub st thin" style="font-size:10.5px;color:#E9D9C0">4 more wins to open</span></span>
+  </a>
+
+  <!-- ===== ZONE 2 · Cloud Nest (you are here) ===== -->
+  <a href="#" class="node" aria-label="Zone 2, Cloud Nest, you are here, 16 of 20 wins" style="left:270px;top:750px;text-decoration:none">
+    <span class="pulse" aria-hidden="true" style="position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,231,160,.8),rgba(255,212,90,.3) 55%,rgba(255,212,90,0))"></span>
+    <img src="/_blob/41968603a277ad9432cdad2db9399fb8" alt="" width="60" height="60" style="position:absolute;left:-30px;top:-30px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <span class="brush num" style="color:#FFE7A0">二</span>
+    <span class="pin bob" style="left:0;top:-84px"><img src="/_blob/fdfa99c2726d53298fd5fb2c5ef56092" alt="" width="40" height="52" style="position:absolute;inset:0"><span class="face"><img src="/_blob/596b3a318c0bca1ae5b20edee59441a8" alt=""></span></span>
+    <span class="plate" style="top:34px"><span class="rbanner" style="width:120px"><span class="st" style="font-size:12px">Cloud Nest</span></span></span>
+  </a>
+
+  <!-- next-land teaser at the top edge -->
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <img class="fog drift" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="200" height="116" style="left:-70px;top:-40px;opacity:.9">
+    <img class="fog drift b" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="220" height="128" style="left:230px;top:-50px;opacity:.92">
+    <img class="fog drift" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="170" height="100" style="left:270px;top:20px;opacity:.75">
+    <img class="fog drift b" src="/_blob/334814394b1da1a2e967fd888859bf6b" alt="" width="150" height="88" style="left:-50px;top:30px;opacity:.6">
+  </div>
+  <span class="chip st thin" style="position:absolute;right:8px;top:62px;font-size:10.5px;color:#E9D9C0;padding:3px 9px 2px;border-color:#9A8A7A;display:inline-flex;align-items:center;gap:5px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Poison Marsh lies beyond</span>
+
+  <!-- ===== HEADER ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+  <button type="button" aria-label="Back to Thunder Spine Mountains" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <span style="position:absolute;left:50%;top:13px;transform:translateX(-50%);height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;border-radius:18px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5);white-space:nowrap">
+    <img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="Metal" width="28" height="28">
+    <span class="st" style="font-size:16px">Thunder Peak</span>
+    <span class="chip st thin" style="font-size:10.5px;color:#FFE7A0;padding:2px 6px 1px">GC 2–6</span>
+  </span>
+
+  <!-- below the fold: Zone 1 (cleared) and the mountain gate -->
+  <span class="chip st thin" style="position:absolute;left:12px;bottom:12px;font-size:10.5px;color:#E9D9C0;padding:3px 9px 2px;border-color:#9A8A7A;display:inline-flex;align-items:center;gap:5px;z-index:8"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Storm Steps 一 · cleared · Gate</span>
+
+  <!-- ===== ZONE CARD (tap on Zone 2) ===== -->
+  <div class="pop" role="dialog" aria-label="Zone 2 Cloud Nest">
+    <span class="tail" aria-hidden="true"></span>
+    <div class="card" style="width:228px;padding:4px 2px 2px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="st" style="font-size:15px">Zone 2 · Cloud Nest</span><span class="brush" style="font-size:20px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">二</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span class="bar" style="flex:1;height:10px"><span style="width:80%"></span></span><span class="st thin" style="font-size:11px;color:#FFE7A0">16/20 wins</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+        <span class="mon"><span class="brush">金</span><span class="st thin" style="font-size:11.5px">Hawk Fledgling Flock</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swarm</span></span>
+        <span class="mon"><span class="brush">金</span><span class="st thin" style="font-size:11.5px">Storm Mantis</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swift</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
+        <span class="dslot"><img class="fr" src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img class="it" src="/_blob/1acd1a86343b1dfd16522b32c0c61cc8" alt="Gear T3"></span>
+        <span class="dslot"><img class="fr" src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img class="it" src="/_blob/d6826b033deac844028c9732b038304e" alt="Beast Core T3"></span>
+        <span class="dslot"><img class="fr" src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img class="it" src="/_blob/27db2e184a40ffb27ca60cd5bde174e1" alt="Thunder Crystal"></span>
+        <span class="dslot"><img class="fr" src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img class="it" src="/_blob/d6be0d1c3e66eea4e8347076d33971ea" alt="Spirit Crystal"></span>
+        <span style="display:flex;align-items:center;gap:3px;margin-left:auto"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="18" height="18"><span class="st thin" style="font-size:11px">40</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:10.5px;color:#E9D9C0"><span><b style="color:#FFF3D6">7.2</b> kills/min</span><span><b style="color:#FFF3D6">17.3K</b> stones/h</span><span><b style="color:#FFF3D6">38</b> drops/h</span></div>
+      <div style="display:flex;gap:8px;margin-top:9px">
+        <a href="#" class="btn red" aria-label="Battle here, Zone 2" style="flex:1;height:48px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><span class="st" style="font-size:14px">Battle here</span></a>
+        <a href="#" class="btn dark" aria-label="Add Zone 2 to a Routine" style="width:86px;height:48px"><span class="st" style="font-size:13px;color:#DCD6F5">+ Routine</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

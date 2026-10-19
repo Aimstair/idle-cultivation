@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trial Tower</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- C · Trials & the long arc: shared rules (header, text tints, chips, medallions) ---- */
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.62)}
+.hband{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,0))}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px;z-index:6}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.muted{color:#E9D9C0}.dimt{color:#9A8A7A}.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.lav{color:#C9B8FF}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}.mini.k{border-color:#6A6A72;color:#B8B4C0}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.vio{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(154,106,232,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* button label with the dark-gold outline used on gold buttons */
+.stg{text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08}
+/* currency bar (Hub recipe) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ic2{position:absolute;left:-13px;top:-3px}
+.cur .v{position:absolute;right:26px;top:6px;font-size:14px}
+/* entry pips */
+.pips{display:inline-flex;gap:3px;align-items:center}
+.pips img{width:14px;height:14px}
+/* soft motion */
+@keyframes flick{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.flick{animation:flick 1.4s ease-in-out infinite}
+
+/* ---- F19 Trial Tower: the lantern hall, floor 37 ---- */
+.bgl{position:absolute;left:-393px;top:0;width:1176px;height:844px}
+.floorp{position:absolute;left:85px;top:72px;width:220px}
+.floorp .banner{height:46px}
+.sub{position:absolute;left:0;right:0;top:124px;display:flex;justify-content:center;gap:6px}
+/* mini stage */
+.stage{position:absolute;left:0;right:0;top:150px;height:200px}
+.shadow{position:absolute;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,30,.6),rgba(20,8,30,0))}
+.plate{position:absolute;display:flex;flex-direction:column;gap:3px;z-index:5}
+.plate .nm{display:flex;align-items:center;gap:4px}
+.plate .el{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;border:1.5px solid #2A1008;flex:none;background:radial-gradient(circle at 35% 30%,#FFFFFF,#CFD6E4 60%,#7E8698)}
+.plate .bar{height:8px}
+.nextp{position:absolute;z-index:5}
+.vs{position:absolute;z-index:5}
+.pow{position:absolute;left:14px;right:14px;top:352px;z-index:5;display:flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;border-radius:11px;background:linear-gradient(rgba(58,25,12,.92),rgba(26,8,4,.92));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:0 10px}
+/* weekly chest track */
+.track{position:absolute;left:10px;top:408px;width:370px;height:140px}
+.track .rail{position:absolute;left:30px;right:30px;top:62px;height:12px;border-radius:6px;background:linear-gradient(#5A2A16,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5)}
+.track .fill{position:absolute;left:2px;top:2px;bottom:2px;border-radius:4px;background:linear-gradient(#FFF6C8,#FFD45A 40%,#E8A030);box-shadow:0 0 8px rgba(255,212,90,.9)}
+.track .me{position:absolute;top:-16px;width:26px;height:26px;margin-left:-13px}
+.cn{position:absolute;top:36px;width:60px;margin-left:-30px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cn img.ch{width:46px;height:46px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.cn .fl{font-size:11px}
+.cn .rw{font-size:9px;color:#E9D9C0;text-align:center;white-space:nowrap}
+.cn.next img.ch{animation:bob 2.4s ease-in-out infinite}
+.cn.next::before{content:"";position:absolute;left:7px;top:-3px;width:46px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,214,.75),rgba(63,199,154,0));animation:pulse 2.2s ease-in-out infinite}
+.cn.lk img.ch{filter:grayscale(.6) brightness(.6) drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.cn .stamp{position:absolute;left:30px;top:-6px;width:30px;height:24px}
+/* leaderboard row */
+.lb{position:absolute;left:10px;top:556px;width:370px;height:66px;display:flex;align-items:center;gap:8px;padding:0 4px;box-sizing:border-box;cursor:pointer;color:#FFF3D6;text-align:left;font:inherit}
+.rankm{width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45);flex:none;margin:-2px 0}
+/* pools */
+.pools{position:absolute;left:10px;top:632px;width:370px;height:62px;box-sizing:border-box;border-radius:11px;background:linear-gradient(rgba(58,25,12,.92),rgba(26,8,4,.92));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:7px 10px;display:flex;flex-direction:column;gap:4px}
+.prow{display:flex;align-items:center;gap:6px;font-size:11px}
+.prow .k{width:22px}
+.prow .bar{flex:1;height:10px}
+.prow .v{width:88px;text-align:right;font-size:11px}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 5s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.sparkle{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+  <!-- the tower hall: lanterns, red pillars, the spiral stair -->
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
+    <img class="bgl" src="@/art/bg/battle/tower_far.svg" alt="">
+    <img class="bgl" src="@/art/bg/battle/tower_mid.svg" alt="">
+    <img class="bgl" src="@/art/bg/battle/tower_near.svg" alt="">
+    <span class="sparkle" style="left:60px;top:380px;animation-delay:0s"></span><span class="sparkle" style="left:330px;top:370px;animation-delay:1.7s"></span><span class="sparkle" style="left:200px;top:390px;animation-delay:3.2s"></span>
+  </div>
+  <div class="dim" aria-hidden="true" style="background:rgba(30,16,22,.42)"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:380px;height:464px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.55) 20%,rgba(26,8,4,.7))"></div>
+  <div class="hband" aria-hidden="true"></div>
+
+  <!-- header -->
+  <div class="hdr">
+    <button class="back" type="button" aria-label="Back"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
+    <span class="seal hseal" aria-hidden="true">试<br>炼</span>
+    <span class="st title">Trial Tower</span>
+    <span class="pill" style="position:absolute;right:10px;top:20px" aria-label="Weekly reset in 3 days 12 hours"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Reset <b class="gold">3d 12h</b></span>
+  </div>
+
+  <!-- floor plaque -->
+  <div class="floorp">
+    <div class="banner"><span class="st" style="font-size:12px;color:#FFD9C8;margin-right:8px;letter-spacing:1px">FLOOR</span><span class="st" style="font-size:26px;color:#FFE7A0">37</span></div>
+    <img src="@/art/ui/kit/map/node_tower.svg" alt="" width="54" height="54" style="position:absolute;left:-34px;top:-6px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+  </div>
+  <div class="sub">
+    <span class="mini g">Best this week <b>37</b></span>
+    <span class="mini">Checkpoint <b>10</b></span>
+    <span class="mini v">Floor power ×1.08 each</span>
+  </div>
+
+  <!-- next floor: a live preview on the hall floor -->
+  <div class="stage" aria-label="Next floor preview: Floor 38, Static Wisp times 2">
+    <span class="pill nextp" style="height:28px;font-size:13px;padding:0 12px 0 8px;left:132px;top:2px"><img src="@/art/ui/kit/map/node_stage_current.svg" alt="" width="20" height="20">Next · <b class="gold">Floor 38</b></span>
+    <span class="mini r" style="position:absolute;right:14px;top:34px;z-index:5"><img src="@/art/ui/kit/rarity/el_metal.svg" alt="" width="12" height="12">Caster · Metal · 2 foes</span>
+    <span class="shadow" style="left:36px;top:190px;width:104px" aria-hidden="true"></span>
+    <span class="shadow" style="left:214px;top:192px;width:88px" aria-hidden="true"></span>
+    <span class="shadow" style="left:286px;top:196px;width:84px" aria-hidden="true"></span>
+    <img src="@/art/masters/hero_official/m_battle_cutout.png" alt="Lin Yue, sword drawn" width="106" height="159" style="position:absolute;left:34px;top:42px;z-index:4;filter:drop-shadow(0 0 10px rgba(255,236,190,.35))">
+    <img class="bob" src="@/art/monsters/m06_wisp.png" alt="Static Wisp" width="104" height="84" style="position:absolute;left:206px;top:116px;z-index:3;transform:scaleX(-1);animation-duration:2.8s">
+    <img class="bob" src="@/art/monsters/m06_wisp.png" alt="Static Wisp" width="94" height="76" style="position:absolute;left:282px;top:128px;z-index:3;transform:scaleX(-1);animation-duration:3.3s;animation-delay:.6s;filter:brightness(.92)">
+    <span class="st vs" style="font-size:22px;color:#FFE7A0;top:104px;left:172px;transform:none">VS</span>
+    <!-- hero plate -->
+    <div class="plate" style="left:42px;top:14px;width:96px">
+      <span class="nm"><span class="brush el" style="background:radial-gradient(circle at 35% 30%,#FFE7A0,#D69A2A 60%,#8A5A1E);color:#2A1008">金</span><span class="st" style="font-size:12px">Lin Yue</span></span>
+      <div class="bar hp"><span style="width:86%"></span></div>
+      <div class="bar qi" style="height:5px"><span style="width:64%"></span></div>
+    </div>
+    <!-- enemy plates -->
+    <div class="plate" style="left:208px;top:78px;width:96px">
+      <span class="nm"><span class="brush el">金</span><span class="st" style="font-size:12px">Static Wisp</span></span>
+      <div class="bar hp"><span style="width:100%"></span></div>
+    </div>
+    <div class="plate" style="left:288px;top:56px;width:96px">
+      <span class="nm"><span class="brush el">金</span><span class="st" style="font-size:12px">Static Wisp</span></span>
+      <div class="bar hp"><span style="width:100%"></span></div>
+    </div>
+  </div>
+  <!-- recommended power vs yours -->
+  <div class="pow" role="note">
+    <img src="@/art/ui/kit/rarity/stat_atk.svg" alt="" width="20" height="20">
+    <span class="body" style="font-size:11px;color:#E9D9C0">Recommended <b class="gold">41,200</b> power</span>
+    <span class="body" style="font-size:11px;color:#E9D9C0;margin-left:auto">Yours <b class="red">38,420</b></span>
+    <span class="mini r">Risky</span>
+    <span class="mini" style="gap:4px" title="Floor 40 is a boss floor: Thunder Hawk"><img src="@/art/ui/kit/map/node_boss.svg" alt="" width="14" height="14">40 · Thunder Hawk</span>
+  </div>
+
+  <!-- weekly chest track -->
+  <div class="card track" aria-label="Weekly chest by highest floor this week">
+    <span class="st" style="position:absolute;left:2px;top:-2px;font-size:13px;color:#FFE7A0">Weekly chest</span>
+    <span class="body" style="position:absolute;right:2px;top:0;font-size:10px;color:#E9D9C0">by highest floor · claim on reset</span>
+    <div class="rail"><span class="fill" style="width:30%"></span><img class="me" src="@/art/ui/kit/map/marker_player.svg" alt="You, floor 37" style="left:30%"></div>
+    <span class="cn" style="left:30px"><img class="stamp" src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed"><img class="ch" src="@/art/ui/kit/rewards/chest_wood_open.svg" alt=""><span class="st fl">10</span><span class="rw">20 Jade</span></span>
+    <span class="cn" style="left:92px"><img class="stamp" src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed"><img class="ch" src="@/art/ui/kit/rewards/chest_wood_open.svg" alt=""><span class="st fl">25</span><span class="rw">40 Jade</span></span>
+    <span class="cn next" style="left:154px"><img class="ch" src="@/art/ui/kit/rewards/chest_jade.svg" alt=""><span class="st fl jadet">50</span><span class="rw">60 Jade · 5 Frag.</span></span>
+    <span class="cn lk" style="left:216px"><img class="ch" src="@/art/ui/kit/rewards/chest_jade.svg" alt=""><span class="st fl">75</span><span class="rw">100 Jade</span></span>
+    <span class="cn lk" style="left:278px"><img class="ch" src="@/art/ui/kit/rewards/chest_gold.svg" alt=""><span class="st fl">100</span><span class="rw">150 Jade · Egg</span></span>
+    <span class="cn lk" style="left:334px"><img class="ch" src="@/art/ui/kit/rewards/chest_gold.svg" alt=""><span class="st fl">150</span><span class="rw">200 Jade</span></span>
+  </div>
+
+  <!-- leaderboard link -->
+  <button type="button" class="card lb" aria-label="Leaderboard: rank 41 of 100 in the Golden Core bracket">
+    <span class="rankm"><span class="st" style="font-size:13px;color:#FFFFFF">#41</span></span>
+    <span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
+      <span class="st thin" style="font-size:12.5px;color:#FFE7A0">Leaderboard · Golden Core bracket</span>
+      <span class="body" style="font-size:10px;color:#E9D9C0">Top 10 of 100 win the Tower Lord frame · ties by fastest clear</span>
+    </span>
+    <span class="rbtn" style="width:38px;height:38px;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+
+  <!-- pools: the climb uses them as they are -->
+  <div class="pools" role="note" aria-label="You climb with your current pools">
+    <div class="prow"><span class="k st thin" style="font-size:11px;color:#FF9A86">HP</span><span class="bar hp"><span style="width:86%"></span></span><span class="v st thin">16.4K / 19.1K</span><span class="mini j">86%</span></div>
+    <div class="prow"><span class="k st thin" style="font-size:11px;color:#9AF6FF">Qi</span><span class="bar qi"><span style="width:64%"></span></span><span class="v st thin">296K / 462K</span><span class="mini r">Meditate first</span></div>
+  </div>
+
+  <!-- actions -->
+  <div style="position:absolute;left:14px;width:362px;top:706px;display:flex;gap:10px">
+    <a href="#" class="btn red" style="flex:1;height:58px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7L8 23l-7-7z"/><path d="M5 16l3 3"/></svg><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span class="st" style="font-size:18px">Challenge</span><span class="st thin" style="font-size:10.5px;color:#FFD9C8">Floor 38 · one fight</span></span></a>
+    <a href="#" class="btn dark" style="width:128px;height:58px" aria-label="Climb: auto-fight floor by floor until the first loss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h5v-5h5v-5h5V5"/><path d="M15 5h4v4"/></svg><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span class="st" style="font-size:15px;color:#FFE7A0">Climb</span><span class="st thin" style="font-size:9.5px;color:#E9D9C0">until a loss</span></span></a>
+  </div>
+  <span class="body" style="position:absolute;left:14px;width:362px;top:774px;text-align:center;font-size:10px;color:#C9B49A;line-height:1.3">Every 10th floor restores 30% HP and Qi · a loss gives Internal Injury (5 min) · first clear of floor 40: 30 Jade + Refining Stone ×5</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

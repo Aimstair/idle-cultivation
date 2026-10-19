@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World map · Mortal Plane</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board: World map ---- */
+.tab{position:relative}.tab::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-6px}
+.rbanner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/map/banner_region.svg") 0 60 fill stretch;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.med{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#8A4A26,#4A2010 55%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 4px 0 rgba(20,8,4,.5),0 0 0 4px rgba(26,8,4,.35);display:grid;place-items:center}
+.med img{width:42px;height:42px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.med.lock{background:radial-gradient(circle at 38% 28%,#5A5A62,#2E2E36 55%,#141418);box-shadow:inset 0 0 0 2px #8A8A94,0 4px 0 rgba(20,8,4,.5),0 0 0 4px rgba(26,8,4,.35)}
+.med.lock img{filter:grayscale(1) brightness(.75)}
+.med .g{position:absolute;inset:0;display:grid;place-items:center;padding-top:3px;font-size:14px;line-height:.92;color:#FFF0B0;text-shadow:0 1px 0 #7A1008,0 0 2px #7A1008}
+.med.lock .g{color:#D8D8E0;text-shadow:0 1px 0 #2A2A30}
+.ok{position:absolute;right:-6px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#9AFFD8,#2FC49A 55%,#0E6A50);border:2px solid #2A1008;box-shadow:0 2px 0 rgba(20,8,4,.5);display:grid;place-items:center}
+.halo{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,231,160,.85),rgba(255,212,90,.35) 55%,rgba(255,212,90,0))}
+.ring{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:2.5px dashed rgba(255,231,160,.95);animation:spin 12s linear infinite}
+.fog{position:absolute;pointer-events:none}
+.pin{position:absolute;width:40px;height:52px;margin-left:-20px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.45))}
+.pin .face{position:absolute;left:9px;top:7px;width:22px;height:22px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)}
+.pin .face img{position:absolute;left:-19px;top:-5px;width:60px;height:90px}
+.sub{position:absolute;display:inline-flex;align-items:center;gap:4px;padding:2px 7px 1px;border-radius:9px;border:1.5px solid #2A1008;box-shadow:0 2px 0 rgba(20,8,4,.4)}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.drift{animation:drift 9s ease-in-out infinite}
+.drift.b{animation-duration:12s;animation-direction:reverse}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- ===== THE SCROLL (painted world, 390×1688, scrolled so regions 1–4 are in view) ===== -->
+  <img src="@/art/bg/maps/world_mortal_plane.svg" alt="" width="390" height="1688" style="position:absolute;left:0;top:-720px">
+
+  <!-- the dashed path: travelled (gold) from Mortal Valley to Thunder Spine, then dim towards Ghost Mist Wilds -->
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <defs>
+      <filter id="wglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <path d="M196 900 C212 862 206 836 200 820 C180 770 118 690 120 610 C122 530 268 480 270 400" fill="none" stroke="#FFD45A" stroke-width="9" opacity=".55" filter="url(#wglow)"/>
+    <path d="M196 900 C212 862 206 836 200 820 C180 770 118 690 120 610 C122 530 268 480 270 400" fill="none" stroke="#2A1008" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".8"/>
+    <path d="M196 900 C212 862 206 836 200 820 C180 770 118 690 120 610 C122 530 268 480 270 400" fill="none" stroke="#FFE7A0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 13"/>
+    <path d="M270 400 C272 320 112 270 110 190" fill="none" stroke="#2A1008" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".7"/>
+    <path d="M270 400 C272 320 112 270 110 190" fill="none" stroke="#C9B49A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 13" opacity=".9"/>
+  </svg>
+
+  <!-- clouds over the regions you cannot see yet (5–8), thinner mist around the locked next region -->
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <img class="fog drift" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="220" height="128" style="left:-50px;top:-30px;opacity:.95">
+    <img class="fog drift b" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="240" height="140" style="left:120px;top:-46px;opacity:.95">
+    <img class="fog drift" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="220" height="128" style="left:240px;top:-18px;opacity:.95">
+    <img class="fog drift b" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="200" height="116" style="left:-30px;top:44px;opacity:.92">
+    <img class="fog drift" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="210" height="122" style="left:150px;top:52px;opacity:.92">
+    <img class="fog drift b" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="190" height="110" style="left:270px;top:70px;opacity:.9">
+    <img class="fog drift" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="170" height="100" style="left:40px;top:100px;opacity:.55">
+    <img class="fog drift b" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="160" height="94" style="left:250px;top:120px;opacity:.5">
+    <img class="fog drift" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="150" height="88" style="left:-40px;top:200px;opacity:.4">
+    <img class="fog drift b" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="150" height="88" style="left:290px;top:210px;opacity:.38">
+  </div>
+  <span class="chip st thin" style="position:absolute;left:50%;top:102px;transform:translateX(-50%);font-size:11px;color:#E9D9C0;padding:3px 10px 2px;border-color:#9A8A7A">4 more regions beyond the clouds</span>
+
+  <!-- ===== REGION 1 · Mortal Valley (cleared) ===== -->
+  <a href="#" aria-label="Mortal Valley, Meridian Opening to Qi Sea, cleared" style="position:absolute;left:200px;top:820px;width:0;height:0;text-decoration:none">
+    <span class="med"><img src="@/art/ui/kit/status/seal_01_mo.svg" alt=""><span class="brush g" aria-hidden="true">开<br>脉</span><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></span></span>
+    <span class="rbanner" style="position:absolute;left:-194px;top:-14px;width:160px"><span class="st" style="font-size:11.5px">Mortal Valley · MO–QS</span></span>
+  </a>
+
+  <!-- ===== REGION 2 · Azure Lake Province (cleared) ===== -->
+  <a href="#" aria-label="Azure Lake Province, Foundation Establishment, cleared" style="position:absolute;left:120px;top:610px;width:0;height:0;text-decoration:none">
+    <span class="med"><img src="@/art/ui/kit/status/seal_04_fe.svg" alt=""><span class="brush g" aria-hidden="true">筑<br>基</span><span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></span></span>
+    <span class="rbanner" style="position:absolute;left:34px;top:-14px;width:184px"><span class="st" style="font-size:11.5px">Azure Lake Province · FE</span></span>
+  </a>
+
+  <!-- ===== REGION 3 · Thunder Spine Mountains (you are here) ===== -->
+  <a href="#" aria-label="Thunder Spine Mountains, Golden Core, you are here" style="position:absolute;left:270px;top:400px;width:0;height:0;text-decoration:none">
+    <span class="halo pulse" aria-hidden="true"></span>
+    <span class="ring" aria-hidden="true"></span>
+    <span class="med" style="width:64px;height:64px;margin:-32px 0 0 -32px"><img src="@/art/ui/kit/status/seal_05_gc.svg" alt="" style="width:48px;height:48px"><span class="brush g" aria-hidden="true" style="font-size:16px">金<br>丹</span></span>
+    <span class="rbanner" style="position:absolute;left:-244px;top:-22px;width:206px"><span class="st" style="font-size:12.5px">Thunder Spine Mountains</span></span>
+    <span class="sub st thin" style="left:-170px;top:14px;font-size:10.5px;color:#FFD9C8;background:linear-gradient(#C21E10,#7A0E06)">GC · you are here</span>
+    <span class="pin bob" style="left:0;top:-86px"><img src="@/art/ui/kit/map/marker_player.svg" alt="" width="40" height="52" style="position:absolute;inset:0"><span class="face"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt=""></span></span>
+  </a>
+
+  <!-- ===== REGION 4 · Ghost Mist Wilds (next, locked) ===== -->
+  <div aria-label="Ghost Mist Wilds, Nascent Soul, locked: reach Nascent Soul" style="position:absolute;left:110px;top:190px;width:0;height:0">
+    <span class="med lock"><img src="@/art/ui/kit/status/seal_06_ns.svg" alt=""><span class="brush g" aria-hidden="true">元<br>婴</span><img src="@/art/ui/kit/map/lock_badge.svg" alt="" style="position:absolute;right:-10px;bottom:-8px;width:26px;height:26px;filter:none"></span>
+    <span class="rbanner" style="position:absolute;left:34px;top:-24px;width:176px"><span class="st" style="font-size:11.5px;color:#E9D9C0">Ghost Mist Wilds · NS</span></span>
+    <span class="sub st thin" style="left:40px;top:8px;font-size:10.5px;color:#FFFFFF;background:linear-gradient(#5A2A16,#2A1008);border-color:#E8B657"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Reach Nascent Soul</span>
+  </div>
+
+  <!-- ===== HEADER: back + Plane switcher ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+  <button type="button" aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <div role="tablist" aria-label="Plane" style="position:absolute;left:86px;top:12px;width:218px;height:46px">
+    <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:4px;background:linear-gradient(#5A2A16,#2A1008);border:1.5px solid #2A1008;box-shadow:inset 0 0 0 1px #D6A443"></span>
+    <a role="tab" aria-selected="true" href="#" class="tab on" style="position:absolute;left:0;top:0;width:112px;text-decoration:none"><span class="brush" style="font-size:15px;color:#FFE7A0;line-height:1;text-shadow:0 1px 0 #2A1008">凡界</span><span class="st" style="font-size:12px">Mortal Plane</span></a>
+    <span role="tab" aria-selected="false" aria-disabled="true" class="tab" style="position:absolute;left:112px;top:0;width:106px"><span class="brush" style="font-size:15px;color:#9A8A7A;line-height:1">仙界</span><span class="st" style="font-size:12px;color:#9A8A7A">Immortal</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="3.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+  </div>
+  <span class="seal" style="position:absolute;right:12px;top:12px;width:42px;height:42px;font-size:16px">天<br>路</span>
+
+  <!-- the scroll continues below -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.45))"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

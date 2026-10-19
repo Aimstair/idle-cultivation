@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F54 Quests · Daily ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
+.tabs{position:absolute;left:8px;top:78px;width:374px;display:flex;gap:4px}
+.tabs .tab{flex:1;text-decoration:none;position:relative}
+.tabs .tab img{width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.tabs .tab.off{opacity:.8}
+.q{position:absolute;left:12px;width:366px;height:66px}
+.q .qi{position:absolute;left:-2px;top:0;width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.q .nm{position:absolute;left:50px;top:1px;font-size:12.5px;color:#FFF3D6;white-space:nowrap}
+.q .bar{position:absolute;left:50px;top:24px;width:118px;height:10px}
+.q .ct{position:absolute;left:174px;top:21px;font-size:11px;color:#FFE7A0}
+.q .rw{position:absolute;left:228px;top:2px;display:flex;gap:6px}
+.q .rw .slot{width:34px;height:34px}
+.q .rw .slot .n{font-size:9.5px;line-height:13px;padding:0 4px;right:-5px;bottom:-5px}
+.q .act{position:absolute;right:-2px;top:-4px;width:46px;height:46px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none}
+.act.claim{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,200,.9),0 3px 0 rgba(20,8,4,.5),0 0 12px rgba(63,199,154,.9);animation:glowj 1.6s ease-in-out infinite}
+.act.go{background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+@keyframes glowj{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,246,200,.9),0 3px 0 rgba(20,8,4,.5),0 0 6px rgba(63,199,154,.6)}50%{box-shadow:inset 0 0 0 2px #FFFFFF,0 3px 0 rgba(20,8,4,.5),0 0 16px rgba(63,199,154,1)}}
+.q.done{opacity:.62}
+.node{position:absolute;top:12px;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid #2A1008;display:grid;place-items:center}
+.node.on{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 1.5px rgba(255,246,200,.8)}
+.node.todo{background:radial-gradient(circle at 38% 28%,#8A6A50,#4A2A16)}
+.glowjade{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(154,255,216,.75),rgba(154,255,216,0))}
+.seg{flex:1;height:7px;border-radius:4px;border:1.5px solid #2A1008}
+.seg.on{background:linear-gradient(#FF9A7A,#C21E10)}
+.seg.off{background:#E2D2AE}
+.petal{position:absolute;width:9px;height:6px;border-radius:60% 0 60% 0;background:#F7B6C8;animation:drift 9s linear infinite}
+@keyframes drift{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(-120px,240px) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.petal{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the sect courtyard, dimmed -->
+  <img class="bg" src="@/art/bg/grounds/ground00b_village_courtyard.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.85))"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="petal" style="left:330px;top:130px"></span><span class="petal" style="left:362px;top:90px;animation-delay:3s"></span><span class="petal" style="left:300px;top:160px;animation-delay:6s"></span></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">任<br>务</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Quests</span>
+  <span class="chip st thin" style="position:absolute;right:12px;top:20px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 3px;font-size:11.5px;color:#FFE7A0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>Resets in 6h 12m</span>
+
+  <!-- icon tabs -->
+  <div class="tabs">
+    <a class="tab on" href="#daily" aria-current="page"><img src="@/art/ui/kit/rewards/quest_daily.svg" alt=""><span class="st" style="font-size:12px">Daily</span><span class="bdg" style="right:-5px;top:-10px">2</span></a>
+    <a class="tab off" href="#weekly"><img src="@/art/ui/kit/rewards/quest_weekly.svg" alt=""><span class="st" style="font-size:12px">Weekly</span></a>
+    <a class="tab off" href="#path"><img src="@/art/ui/kit/rewards/quest_story.svg" alt=""><span class="st" style="font-size:12px">Path</span><span class="bdg" style="right:-5px;top:-10px">!</span></a>
+    <a class="tab off" href="#achievements"><img src="@/art/ui/kit/rewards/quest_achievement.svg" alt=""><span class="st" style="font-size:12px">Honours</span></a>
+  </div>
+
+  <!-- daily merit track -->
+  <div class="card" style="position:absolute;left:12px;top:126px;width:366px;height:98px">
+    <span class="st" style="position:absolute;left:0;top:0;font-size:14px">Daily Merit</span>
+    <span class="st thin" style="position:absolute;left:92px;top:2px;font-size:11.5px;color:#C8FFE6">3 / 5 done</span>
+    <a class="btn dark" href="#reroll" style="position:absolute;right:-2px;top:-8px;width:104px;height:34px;min-height:34px;border-width:10px 14px;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="st thin" style="font-size:11.5px">Reroll · 1 free</span></a>
+    <!-- track: a rail with 5 beads, chests at 3 and 5 -->
+    <div style="position:absolute;left:4px;top:34px;width:290px;height:44px">
+      <span style="position:absolute;left:8px;right:8px;top:19px;height:10px;border-radius:6px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:56%;background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)"></span></span>
+      <span class="node on" style="left:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span class="node on" style="left:68px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span class="glowjade pulse" aria-hidden="true" style="left:112px;top:-6px;width:56px;height:56px"></span>
+      <a href="#merit-3" aria-label="Open the 3-quest chest" style="position:absolute;left:120px;top:0;width:44px;height:44px;display:block"><img class="bob" src="@/art/ui/kit/rewards/chest_jade.svg" alt="" width="44" height="44" style="display:block;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"></a>
+      <span class="node todo" style="left:196px"></span>
+      <span style="position:absolute;left:244px;top:-4px;width:52px;height:52px"><img src="@/art/ui/kit/rewards/chest_gold.svg" alt="" width="52" height="52" style="display:block;opacity:.9;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="20" height="20" style="position:absolute;right:-4px;bottom:0"></span>
+    </div>
+    <span class="st thin" style="position:absolute;left:112px;top:78px;font-size:10px;color:#C8FFE6">Open!</span>
+    <span class="st thin" style="position:absolute;left:236px;top:78px;font-size:10px;color:#FFE7A0;white-space:nowrap">5/5 · +20 Jade · +1 Weekly pt</span>
+      </div>
+
+  <!-- quest rows -->
+  <div class="card q" style="top:234px">
+    <img class="qi" src="@/art/ui/hub/act_battle.svg" alt="">
+    <span class="nm" style="font-weight:800">Defeat 200 monsters</span>
+    <span class="bar"><span style="width:72%"></span></span><span class="st thin ct">143 / 200</span>
+    <div class="rw"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/kit/rarity/stat_stones.svg" alt=""><span class="n">2.5K</span></span><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/beast_core.svg" alt=""><span class="n">5</span></span></div>
+    <a class="act go" href="#battle" aria-label="Go to Battle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="card q" style="top:308px">
+    <img class="qi" src="@/art/ui/hub/alchemy.svg" alt="">
+    <span class="nm" style="font-weight:800">Craft 3 pills</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">3 / 3</span>
+    <div class="rw"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt=""><span class="n">10</span></span></div>
+    <button class="act claim" aria-label="Claim reward"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+  </div>
+  <div class="card q" style="top:382px">
+    <img class="qi" src="@/art/ui/kit/map/node_boss.svg" alt="">
+    <span class="nm" style="font-weight:800">Defeat any map boss 3 times</span>
+    <span class="bar hp"><span style="width:33%"></span></span><span class="st thin ct">1 / 3</span>
+    <div class="rw"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/refining_stone.svg" alt=""><span class="n">3</span></span></div>
+    <a class="act go" href="#boss" aria-label="Go to Thunder Peak boss"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="card q" style="top:456px">
+    <img class="qi" src="@/art/ui/items/drops/pickaxe_iron.svg" alt="">
+    <span class="nm" style="font-weight:800">Mine 50 ore</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">50 / 50</span>
+    <div class="rw"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt=""><span class="n">10</span></span></div>
+    <button class="act claim" aria-label="Claim reward"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+  </div>
+  <div class="card q done" style="top:530px">
+    <img class="qi" src="@/art/ui/hub/act_auto.svg" alt="">
+    <span class="nm" style="font-weight:800">Collect offline gains once</span>
+    <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">1 / 1</span>
+    <div class="rw"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_jade.svg" alt=""><span class="n">5</span></span></div>
+  </div>
+  <img src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed" width="96" height="60" style="position:absolute;left:286px;top:532px;transform:rotate(-8deg);filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+
+  <!-- weekly chest points -->
+  <div class="card" style="position:absolute;left:12px;top:606px;width:366px;height:60px">
+    <img src="@/art/ui/kit/rewards/chest_gold.svg" alt="" width="44" height="44" style="position:absolute;left:-4px;top:-4px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))">
+    <span class="st" style="position:absolute;left:48px;top:0;font-size:13px">Weekly Chest <span style="color:#FFE7A0">4 / 7</span></span>
+    <span style="position:absolute;left:48px;top:20px;font-size:10.5px;color:#E9D9C0;white-space:nowrap">Next at 6 pts: Spirit Beast Egg (T3) · 1 pt per full day</span>
+    <span class="bar" style="position:absolute;right:0;top:4px;width:100px;height:10px"><span style="width:57%"></span></span>
+  </div>
+
+  <!-- Path of Cultivation: next step -->
+  <a class="parch" href="#path" style="position:absolute;left:12px;top:676px;width:366px;height:82px;text-decoration:none;display:block">
+    <img src="@/art/ui/kit/rewards/quest_story.svg" alt="" width="40" height="40" style="position:absolute;left:-6px;top:0;filter:drop-shadow(0 2px 0 rgba(20,8,4,.35))">
+    <span class="lbl" style="position:absolute;left:42px;top:-2px;color:#B0281A">Path · Chapter 3 · 4/7</span>
+    <span class="disp ink" style="position:absolute;left:42px;top:14px;font-size:14.5px">Defeat the Thunder Hawk</span>
+    <span style="position:absolute;left:42px;top:36px;width:214px;display:flex;gap:3px"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg off"></span><span class="seg off"></span><span class="seg off"></span></span>
+    <span class="pseal" style="position:absolute;right:54px;top:-6px;width:32px;height:32px;font-size:11px">金<br>丹</span>
+    <span class="act go" style="right:-4px;top:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <!-- claim all -->
+  <a class="btn gold" href="#claim-all" style="position:absolute;left:95px;top:776px;width:200px;height:50px;min-height:50px"><span class="st" style="font-size:16px">Claim all</span><span class="st" style="font-size:12px;color:#FFF6C8;padding:2px 7px 1px;border-radius:9px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008">2</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

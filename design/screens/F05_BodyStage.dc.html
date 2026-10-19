@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Body stage breakthrough</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board ---- */
+.rod{position:absolute;left:14px;width:362px;height:18px;border-radius:9px;background:linear-gradient(#C07A3E,#6A3414 60%,#3A190C);border:2px solid #2A1008;box-sizing:border-box;box-shadow:0 3px 0 rgba(20,8,4,.5)}
+.rod::before{content:"";position:absolute;left:8px;right:8px;top:3px;height:3px;border-radius:2px;background:rgba(255,236,190,.55)}
+.cap{position:absolute;top:-4px;width:18px;height:22px;border-radius:5px;background:linear-gradient(#FFF6C8,#FFD45A 45%,#D69A2A 80%,#9A5E14);border:2px solid #2A1008;box-sizing:border-box}
+.paper{position:absolute;left:26px;width:338px;background:linear-gradient(180deg,#FFF8E4,#F6E7C2 60%,#E9CF98);border-left:2.5px solid #2A1008;border-right:2.5px solid #2A1008;box-shadow:inset 0 0 0 1px rgba(214,154,42,.55),inset 0 0 40px rgba(180,130,60,.18)}
+.box{position:absolute;left:14px;right:14px;border-radius:10px;background:rgba(255,255,255,.5);border:1.5px solid #C9A86A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 1px 0 rgba(122,90,68,.25)}
+.row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3A1A0C}
+.ok{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9AFFD8,#2FC49A 60%,#0E6A50);border:2px solid #2A1008;box-sizing:border-box;display:grid;place-items:center;flex:none}
+.no{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #2A1008;box-sizing:border-box;display:grid;place-items:center;flex:none}
+.pchip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 3px;border-radius:12px;background:#FFFDF4;border:1.5px solid #C9A86A;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:11.5px;color:#3A1A0C;white-space:nowrap}
+.hbtn{position:relative;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer}
+.hbtn .slot .n{top:-5px;bottom:auto}
+.hbtn .tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 6px 0;border-radius:8px;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008;font-size:10.5px;white-space:nowrap}
+.motev{position:absolute;width:5px;height:5px;border-radius:50%;background:#E6DCFF;box-shadow:0 0 8px 2px rgba(140,123,217,.95);animation:rise 4.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.motev{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#5A2428">
+
+  <!-- ===== THE TRAIN SCREEN UNDERNEATH (Ember Hot Springs, the cultivator, top bar, stage header), dimmed ===== -->
+  <img src="@/art/bg/grounds/ground04_ember_hot_springs.svg" alt="" width="390" height="844" style="position:absolute;inset:0">
+  <span class="breath" aria-hidden="true" style="position:absolute;left:65px;top:210px;width:260px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,123,217,.55),rgba(140,123,217,0))"></span>
+  <img src="@/art/masters/hero_official/m_stand_cutout.png" alt="" width="210" height="315" style="position:absolute;left:90px;top:178px;filter:drop-shadow(0 0 12px rgba(150,140,220,.6))">
+  <div style="position:absolute;left:4px;top:4px;width:76px;height:76px">
+    <span style="position:absolute;left:9px;top:10px;width:58px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt="" width="150" height="225" style="position:absolute;left:-46px;top:-14px"></span>
+    <img src="@/art/ui/hub/frame_portrait.svg" alt="" width="76" height="76" style="position:absolute;inset:0">
+  </div>
+  <div style="position:absolute;left:84px;top:7px;width:128px;height:24px"><img src="@/art/ui/hub/plate_name.svg" alt="" width="128" height="24" style="position:absolute;inset:0"><span style="position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;gap:6px"><span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span><span class="st" style="font-size:11px;color:#F2D9A8">Lin Yue</span></span></div>
+  <span class="st" style="position:absolute;left:88px;top:35px;font-size:13.5px;color:#FFE7A0">Golden Core 6</span>
+  <div style="position:absolute;left:222px;top:8px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">48.2K</span></div>
+  <div style="position:absolute;left:222px;top:40px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span></div>
+  <span class="seal" style="position:absolute;left:12px;top:88px;width:46px;height:46px;font-size:18px">铁<br>骨</span>
+  <span class="st" style="position:absolute;left:68px;top:88px;font-size:21px">Iron Bone 9 · Peak</span>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(16,6,8,.74)"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <span class="motev" style="left:60px;top:700px;animation-delay:0s"></span><span class="motev" style="left:330px;top:720px;animation-delay:1.6s"></span><span class="motev" style="left:40px;top:500px;animation-delay:3.1s"></span>
+  </div>
+
+  <!-- ===== THE HANGING SCROLL ===== -->
+  <svg width="390" height="70" viewBox="0 0 390 70" style="position:absolute;left:0;top:0" aria-hidden="true"><path d="M30 64 L195 0 L360 64" fill="none" stroke="#2A1008" stroke-width="4.5" stroke-linecap="round"/><path d="M30 64 L195 0 L360 64" fill="none" stroke="#D69A2A" stroke-width="2" stroke-linecap="round"/></svg>
+  <div class="rod" style="top:56px"><span class="cap" style="left:-10px"></span><span class="cap" style="right:-10px"></span></div>
+  <div class="paper" style="top:66px;height:710px">
+    <svg width="334" height="120" viewBox="0 0 334 120" style="position:absolute;left:0;bottom:0;opacity:.14" aria-hidden="true"><path d="M0 120 V80 Q40 40 80 70 Q120 20 170 60 Q210 30 250 56 Q290 24 334 60 V120Z" fill="#3A1A0C"/><path d="M0 120 V100 Q60 70 110 96 Q160 60 220 92 Q270 70 334 96 V120Z" fill="#3A1A0C"/></svg>
+  </div>
+  <div class="rod" style="top:770px"><span class="cap" style="left:-10px"></span><span class="cap" style="right:-10px"></span></div>
+  <button aria-label="Close" style="position:absolute;left:322px;top:76px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_close.svg" alt="" width="44" height="44" style="display:block"></button>
+
+  <!-- header -->
+  <span class="pseal" style="position:absolute;left:42px;top:84px;width:60px;height:60px;font-size:26px">银<br>髓</span>
+  <div style="position:absolute;left:114px;top:82px;line-height:1.05">
+    <span class="lbl ink2" style="display:block">Body stage breakthrough</span>
+    <span class="disp ink" style="display:block;font-size:27px;margin-top:2px">Silver Marrow</span>
+    <span class="ink2" style="display:block;font-size:12px;margin-top:3px">Iron Bone 9 → Silver Marrow 1</span>
+  </div>
+
+  <!-- STEP 1 · HP pool -->
+  <div class="box" style="left:40px;right:40px;top:156px;height:82px">
+    <span class="lbl ink2" style="position:absolute;left:12px;top:8px">Step 1 · HP pool check · needs 100%</span>
+    <div class="row" style="position:absolute;left:12px;right:12px;top:28px">
+      <span class="no"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      <span style="flex:1"><b style="color:#B0281A">HP is short</b> <span class="ink2" style="font-size:11.5px">· a full pool</span></span>
+      <span class="disp" style="color:#B0281A;font-size:13px;white-space:nowrap">36.8K / 40.4K · 91%</span>
+    </div>
+    <div style="position:absolute;left:40px;right:12px;top:54px;height:10px">
+      <span class="bar hp" style="height:10px"><span style="width:91%"></span></span>
+    </div>
+  </div>
+
+  <!-- STEP 2 · materials -->
+  <div class="box" style="left:40px;right:40px;top:246px;height:154px">
+    <span class="lbl ink2" style="position:absolute;left:12px;top:8px">Step 2 · Breakthrough materials</span>
+    <div class="row" style="position:absolute;left:10px;right:10px;top:28px;height:36px">
+      <span class="slot" style="width:34px;height:34px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/ore_spirit_crystal.svg" alt=""></span>
+      <span style="flex:1;line-height:1.1"><b>Spirit Crystal</b><span class="ink2" style="display:block;font-size:10.5px">Mining 25 · Old Sect Ruins</span></span>
+      <span class="disp" style="color:#0E6A50;font-size:13px">20 / 20</span><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </div>
+    <div class="row" style="position:absolute;left:10px;right:10px;top:70px;height:36px">
+      <span class="slot" style="width:34px;height:34px"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/drops/drop_thunder_hawk_blood.svg" alt=""></span>
+      <span style="flex:1;line-height:1.1"><b>Thunder Hawk Blood</b><span style="display:block;font-size:10.5px;color:#B0281A">Need 1 more: Thunder Hawk, Thunder Peak boss</span></span>
+      <span class="disp" style="color:#B0281A;font-size:13px">2 / 3</span>
+      <a href="#" aria-label="Go to Thunder Peak" style="position:relative;width:44px;height:24px;flex:none;text-decoration:none"><img src="@/art/ui/hub/btn_go.svg" alt="" width="44" height="24" style="position:absolute;inset:0"><span class="st" style="position:absolute;inset:0;display:grid;place-items:center;font-size:12px;padding-bottom:2px">Go!</span></a>
+    </div>
+    <div class="row" style="position:absolute;left:10px;right:10px;top:112px;height:36px">
+      <span class="slot" style="width:34px;height:34px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_marrow.svg" alt=""></span>
+      <span style="flex:1;line-height:1.1"><b>Marrow Pill</b><span class="ink2" style="display:block;font-size:10.5px">Alchemy 25 · the only body pill</span></span>
+      <span class="disp" style="color:#0E6A50;font-size:13px">1 / 1</span><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    </div>
+  </div>
+
+  <!-- STEP 3 · preview -->
+  <div class="box" style="left:40px;right:40px;top:408px;height:90px">
+    <span class="lbl ink2" style="position:absolute;left:12px;top:8px">Step 3 · What changes</span>
+    <div style="position:absolute;left:10px;right:10px;top:28px;display:flex;gap:5px;justify-content:center">
+      <span class="pchip"><img src="@/art/ui/kit/rarity/stat_def.svg" alt="" width="20" height="20">DEF ×1.4</span>
+      <span class="pchip"><img src="@/art/ui/kit/rarity/stat_hp.svg" alt="" width="20" height="20">Max HP 40.4K → <b style="color:#0E6A50">198K</b></span>
+      <span class="pchip"><img src="@/art/ui/kit/rarity/stat_tempering.svg" alt="" width="20" height="20">+10%</span>
+    </div>
+    <span class="ink2" style="position:absolute;left:12px;right:12px;top:62px;font-size:11px;line-height:1.2">Silver veins glow while training. The new pool starts near empty: a consolidation refill follows.</span>
+  </div>
+
+  <!-- warning -->
+  <div class="row" style="position:absolute;left:44px;right:44px;top:512px;align-items:flex-start;font-size:12px;line-height:1.25">
+    <img src="@/art/ui/kit/status/st_injury.svg" alt="" width="22" height="22" style="flex:none">
+    <span><b>No roll.</b> With full HP and the materials it always succeeds. Too little HP: <b style="color:#B0281A">HP drops to 1 and +1 Internal Injury</b> (×0.8 Tempering, −5% DEF, 5 min). Materials are kept.</span>
+  </div>
+
+  <!-- the action (not ready) -->
+  <div style="position:absolute;left:44px;right:44px;top:584px;height:62px">
+    <a href="#" class="btn off" aria-label="Temper: not ready. HP is 91% and 1 Thunder Hawk Blood is missing" style="position:absolute;inset:0;min-height:62px">
+      <span class="brush" style="font-size:28px;color:#E9E2F0;line-height:1;text-shadow:0 0 2px #2A1008,0 2px 0 #2A1008;margin-right:4px;opacity:.85">炼体</span>
+      <span class="st" style="font-size:19px;color:#E9E2F0">Temper</span>
+      <span class="chip st thin" style="font-size:10.5px;color:#FFD9C8;margin-left:4px">HP 91% · Blood 2/3</span>
+    </a>
+  </div>
+
+  <!-- helpers -->
+  <div style="position:absolute;left:44px;right:44px;top:666px;height:70px;display:flex;justify-content:center;gap:30px">
+    <button class="hbtn" aria-label="Use a Healing Pill: restores 30% of Max HP, 3 owned">
+      <span class="slot" style="width:52px;height:52px;display:block"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/pills/pill_healing.svg" alt=""><span class="n">×3</span></span>
+      <span class="st thin tag" style="background:linear-gradient(#FF9A86,#F0503A 60%,#A81A0E);bottom:-11px">+30% → full</span>
+    </button>
+    <button class="hbtn" aria-label="Train to refill, about 2 minutes">
+      <span class="rbtn" style="width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#E6DCFF,#8C7BD9 55%,#5A48B0)"><img src="@/art/ui/hub/act_train.svg" alt="" width="40" height="40"></span>
+      <span class="st thin tag" style="background:linear-gradient(#8C7BD9,#5A48B0);bottom:-11px">Train ~2 min</span>
+    </button>
+    <a href="#" class="hbtn" aria-label="Go to Thunder Peak and defeat Thunder Hawk" style="display:block">
+      <img src="@/art/ui/kit/map/node_boss.svg" alt="" width="56" height="56" style="position:absolute;left:-2px;top:-3px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.4))">
+      <span class="st thin tag" style="background:linear-gradient(#9AFFD8,#2FC49A 60%,#0E6A50);bottom:-11px">Thunder Peak</span>
+    </a>
+  </div>
+  <span class="lbl ink2" style="position:absolute;left:0;right:0;top:750px;text-align:center;font-size:9.5px">Fix both red items and the plaque lights up</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

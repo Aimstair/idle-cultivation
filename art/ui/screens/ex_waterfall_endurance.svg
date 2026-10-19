@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ex_waterfall_endurance-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8F8FF"/>
+      <stop offset=".35" stop-color="#8FDCFF"/>
+      <stop offset="1" stop-color="#2E7FD0"/>
+    </linearGradient>
+    <linearGradient id="ex_waterfall_endurance-rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A69EB8"/>
+      <stop offset="1" stop-color="#4E4668"/>
+    </linearGradient>
+    <linearGradient id="ex_waterfall_endurance-pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8E4FF"/>
+      <stop offset="1" stop-color="#1A2A6E"/>
+    </linearGradient>
+  </defs>
+  <!-- pool -->
+  <ellipse cx="32" cy="52" rx="25" ry="6.5" fill="url(#ex_waterfall_endurance-pool)" stroke="#2A1008" stroke-width="2.4"/>
+  <!-- ledge rock -->
+  <path d="M6 9C12 5 24 5 30 7L36 10L40 16C42 20 40 24 36 25L30 27C24 29 16 28 10 24L6 20Z"
+    fill="url(#ex_waterfall_endurance-rock)" stroke="#2A1008" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M10 10.5C14 8.5 20 8 25 9" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+  <!-- falling water: three columns -->
+  <path d="M27 12C26 20 27 30 25 46L31 46C33 32 32 22 33 12Z" fill="url(#ex_waterfall_endurance-water)" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M36 14C37 22 38 32 39 46L45 46C45 32 43 22 42 14Z" fill="url(#ex_waterfall_endurance-water)" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M47 18C48 26 50 36 52 46L56 46C55 34 53 26 52 18Z" fill="url(#ex_waterfall_endurance-water)" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- foam lines -->
+  <path d="M29 16V40M40 18V42M50 22V40" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+  <!-- splash foam -->
+  <g fill="#FFFFFF" stroke="#2A1008" stroke-width="1.4">
+    <circle cx="23" cy="47" r="3"/><circle cx="34" cy="46.5" r="3.4"/><circle cx="47" cy="47" r="3.2"/><circle cx="56" cy="47.5" r="2.4"/><circle cx="40" cy="49" r="2.2"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".9"><circle cx="20" cy="41" r="1.4"/><circle cx="58" cy="41" r="1.2"/><circle cx="35" cy="40" r="1.1"/></g>
+  <!-- pool highlight -->
+  <path d="M14 51.5C18 49.5 24 49 30 49.4" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="ex_iron_sand_palm-skin" cx=".36" cy=".3" r=".85">
+      <stop offset="0" stop-color="#FFE9D2"/>
+      <stop offset=".55" stop-color="#F0C4A0"/>
+      <stop offset="1" stop-color="#B8784E"/>
+    </radialGradient>
+    <linearGradient id="ex_iron_sand_palm-bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E8698"/>
+      <stop offset=".4" stop-color="#4E4668"/>
+      <stop offset="1" stop-color="#1E1A2A"/>
+    </linearGradient>
+    <linearGradient id="ex_iron_sand_palm-sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E5674"/>
+      <stop offset="1" stop-color="#2A2434"/>
+    </linearGradient>
+    <linearGradient id="ex_iron_sand_palm-sleeve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8E4FF"/>
+      <stop offset="1" stop-color="#3B7FE0"/>
+    </linearGradient>
+  </defs>
+  <!-- iron bowl of black sand -->
+  <ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#2A1008" opacity=".28"/>
+  <path d="M8 40H56L52 54C51.5 56.2 49.5 58 47 58H17C14.5 58 12.5 56.2 12 54Z" fill="url(#ex_iron_sand_palm-bowl)" stroke="#2A1008" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="40" rx="24" ry="5" fill="url(#ex_iron_sand_palm-sand)" stroke="#2A1008" stroke-width="2.4"/>
+  <path d="M12 46.5C18 48 46 48 52 46.5" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+  <!-- sand grains jumping -->
+  <g fill="#3A3448" stroke="#2A1008" stroke-width=".9">
+    <circle cx="14" cy="33" r="1.5"/><circle cx="50" cy="31" r="1.6"/><circle cx="46" cy="36" r="1.2"/><circle cx="18" cy="37" r="1.1"/><circle cx="54" cy="37" r="1"/>
+  </g>
+  <!-- sleeve cuff -->
+  <path d="M24 8C24 4 40 4 40 8V14H24Z" fill="url(#ex_iron_sand_palm-sleeve)" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- open palm striking down: palm + five fingers spread -->
+  <path d="M26 13H38C40 13 41 14.5 41 16.5L41.5 26C41.7 29 39.5 31.5 36.5 31.8L33.5 32C32.5 35 31.5 35 30.5 32L27.5 31.8C24.5 31.5 22.3 29 22.5 26L23 16.5C23 14.5 24 13 26 13Z"
+    fill="url(#ex_iron_sand_palm-skin)" stroke="#2A1008" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- fingers -->
+  <g fill="url(#ex_iron_sand_palm-skin)" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15.5 25.5C13.5 24 14 21 17 21L23 24.5V28Z"/>
+    <path d="M25 31.5C23.5 35.5 25.5 38.5 28 38.5L29.5 32Z"/>
+    <path d="M30.5 32C30 37 32.5 39 34 38.5L33.5 32Z"/>
+    <path d="M36.5 31.8L38 38C40.5 38 42 35 40.5 31Z"/>
+    <path d="M41.5 26L46 23C48.5 22.5 49.5 26 47 27.5L41.7 29.5Z"/>
+  </g>
+  <!-- palm lines + highlight -->
+  <path d="M27 18.5C30 21 34 21.5 37.5 19.5M28 24.5C31 26.5 34 26.5 37 24.5" fill="none" stroke="#B8784E" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+  <path d="M26.5 16C28 14.6 31 14.2 33.5 14.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+</svg>

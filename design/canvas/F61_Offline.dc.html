@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline return</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F61 Offline return (welcome back from seclusion) ---- */
+.hubdim{position:absolute;inset:0;background:rgba(16,6,8,.72)}
+.mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#C8FFE6;box-shadow:0 0 8px 2px rgba(120,255,200,.9);animation:rise 4.2s ease-out infinite}
+.mote.g{background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9)}
+.spin{animation:spin 22s linear infinite}
+.grow{position:absolute;top:0;width:157px;height:52px;box-sizing:border-box;border-radius:10px;border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(255,231,160,.55),0 2px 0 rgba(20,8,4,.5)}
+.grow img{position:absolute;left:8px;top:9px;width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.grow .k{position:absolute;left:46px;top:7px;font-size:9.5px}
+.grow .v{position:absolute;left:46px;top:21px;font-size:19px}
+.sp{position:relative;width:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sp .slot{width:50px;height:50px}
+.sp .nm{font-size:9.5px;line-height:1.05;text-align:center;color:#E9D9C0;white-space:nowrap}
+.line{position:absolute;left:0;width:322px;display:flex;align-items:center;gap:7px;font-size:11px;color:#E9D9C0;white-space:nowrap}
+.line img{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+@keyframes smoke{0%{transform:translate(0,0) scale(.8);opacity:0}20%{opacity:.8}100%{transform:translate(6px,-26px) scale(1.4);opacity:0}}
+.smk{transform-box:fill-box;transform-origin:50% 100%;animation:smoke 3.2s ease-out infinite}
+@keyframes ember{0%,100%{opacity:.6}50%{opacity:1}}
+.emb{animation:ember 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- ===== the Hub underneath (painted world + hero + key parts), dimmed ===== -->
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7BC9"/><stop offset=".32" stop-color="#E7A9B8"/><stop offset=".55" stop-color="#FAD9B0"/><stop offset=".8" stop-color="#FCEFD6"/><stop offset="1" stop-color="#F3E6CF"/></linearGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF8E0"/><stop offset=".4" stop-color="#FFE6A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B49BD3"/><stop offset="1" stop-color="#E9C6CF" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E6AAE"/><stop offset="1" stop-color="#C9A9C7" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4C86"/><stop offset="1" stop-color="#8F7AA8" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4EC" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C7FA6"/><stop offset="1" stop-color="#4E4268"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E2EE"/><stop offset="1" stop-color="#B8ADC8"/></linearGradient>
+      <radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset=".5" stop-color="#F5C35A" stop-opacity=".35"/><stop offset="1" stop-color="#F5C35A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="lotus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset="1" stop-color="#F09BB6"/></linearGradient>
+      <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <rect width="390" height="844" fill="url(#sky)"/>
+    <circle cx="275" cy="235" r="110" fill="url(#sun)"/>
+    <circle cx="275" cy="235" r="34" fill="#FFF6DD" opacity=".95"/>
+    <g stroke="#5A4C86" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"><path d="M60 190 q8 -8 16 0 q8 -8 16 0"/><path d="M96 172 q6 -6 12 0 q6 -6 12 0"/><path d="M318 160 q6 -6 12 0 q6 -6 12 0"/></g>
+    <path d="M300 300 Q318 250 336 300 Q330 316 318 320 Q306 316 300 300Z" fill="url(#mFar)"/>
+    <path d="M316 318 V352" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+    <path d="M40 270 Q58 228 80 270 Q72 286 60 288 Q46 284 40 270Z" fill="url(#mFar)"/>
+    <path d="M0 380 L0 320 Q30 290 56 312 Q90 250 128 300 Q160 270 190 292 Q228 236 270 288 Q306 262 340 284 Q366 270 390 284 V380Z" fill="url(#mFar)"/>
+    <g transform="translate(118 262)" fill="#6A5A92" opacity=".85"><path d="M0 18 H20 L10 8Z"/><rect x="4" y="18" width="12" height="7"/><path d="M-2 25 H22 L10 15Z"/><rect x="5" y="25" width="10" height="8"/></g>
+    <rect x="0" y="330" width="390" height="60" fill="url(#mist)"/>
+    <path d="M0 450 L0 380 Q40 344 80 372 Q120 320 166 368 Q200 344 236 366 Q280 318 322 362 Q356 344 390 360 V450Z" fill="url(#mMid)"/>
+    <rect x="0" y="410" width="390" height="60" fill="url(#mist)"/>
+    <g fill="#4A3E70" opacity=".8"><path d="M30 440 l10 -40 l10 40z"/><path d="M44 446 l8 -30 l8 30z"/><path d="M350 436 l9 -36 l9 36z"/></g>
+    <path d="M-10 844 L-10 470 Q20 440 56 470 L76 560 L62 700 L80 844Z" fill="url(#mNear)"/>
+    <path d="M400 844 L400 480 Q368 452 334 484 L318 580 L332 720 L312 844Z" fill="url(#mNear)"/>
+    <g stroke="#5A3A2E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M398 118 Q350 128 316 150 Q300 160 288 176"/><path d="M340 136 Q336 116 344 104"/></g>
+    <g fill="#F7B6C8" stroke="#E58AA5" stroke-width="1"><circle cx="318" cy="146" r="6"/><circle cx="300" cy="166" r="5"/><circle cx="344" cy="104" r="6"/><circle cx="356" cy="128" r="5"/><circle cx="286" cy="178" r="4"/></g>
+    <ellipse cx="195" cy="566" rx="150" ry="36" fill="#3E3456" opacity=".35" filter="url(#blur6)"/>
+    <path d="M60 540 Q195 506 330 540 L318 580 Q195 612 72 580Z" fill="url(#cliff)"/>
+    <ellipse cx="195" cy="540" rx="135" ry="30" fill="url(#stone)" stroke="#6A5E86" stroke-width="2"/>
+    <ellipse cx="195" cy="540" rx="104" ry="22" fill="none" stroke="#9F93B6" stroke-width="2"/>
+    <g stroke="#8E82A8" stroke-width="2.4" stroke-linecap="round"><path d="M110 534 h10 M110 540 h4 M118 540 h4"/><path d="M270 534 h10 M270 540 h10"/><path d="M188 559 h12 M188 564 h12"/></g>
+    <circle cx="195" cy="400" r="150" fill="url(#aura)"/>
+    <ellipse cx="195" cy="548" rx="92" ry="12" fill="#2E2450" opacity=".35" filter="url(#blur6)"/>
+    <rect x="0" y="610" width="390" height="234" fill="#1E1428" opacity=".32"/>
+    <rect x="0" y="0" width="390" height="130" fill="#1E1428" opacity=".22"/>
+  </svg>
+  <img src="/_blob/d8e5607b5f30819529186492d8edf8e2" alt="" width="250" height="344" style="position:absolute;left:70px;top:208px">
+  <div style="position:absolute;left:4px;top:4px;width:76px;height:76px">
+    <span style="position:absolute;left:9px;top:10px;width:58px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)"><img src="/_blob/596b3a318c0bca1ae5b20edee59441a8" alt="" width="150" height="225" style="position:absolute;left:-46px;top:-14px"></span>
+    <img src="/_blob/c3f9d99f4edf916dd0a7cb1708d48df6" alt="" width="76" height="76" style="position:absolute;inset:0">
+  </div>
+  <div style="position:absolute;left:84px;top:7px;width:128px;height:24px"><img src="/_blob/399ac584622acba2291c016ab8dd0d2c" alt="" width="128" height="24" style="position:absolute;inset:0"><span style="position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;gap:6px"><span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span><span class="st" style="font-size:11px;color:#F2D9A8">Lin Yue</span></span></div>
+  <span class="st" style="position:absolute;left:88px;top:35px;font-size:13.5px;color:#FFE7A0">Golden Core 4</span>
+  <div style="position:absolute;left:222px;top:8px;width:108px;height:26px"><img src="/_blob/7fc2b85d7f28a509dc8a6b5788ead7f5" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">48.2K</span></div>
+  <div style="position:absolute;left:222px;top:40px;width:108px;height:26px"><img src="/_blob/7fc2b85d7f28a509dc8a6b5788ead7f5" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:118px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.82) 40%,#1A0804)"></div>
+  <img src="/_blob/0cceae436ae8089344b4a87a0b773119" alt="" width="390" height="16" style="position:absolute;left:0;bottom:98px">
+  <div style="position:absolute;left:22px;bottom:8px;width:88px;height:102px"><img src="/_blob/31c716eae0c54cdb85b314c6bbfd1271" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px"><span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#FFD9C8">Battle</span></div>
+  <div style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:104px;height:114px"><img src="/_blob/ceab8a5090c2dff5dd050eceb500d00b" alt="" width="92" height="92" style="position:absolute;left:6px;top:2px"><span class="st" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:16px;color:#C8FFE6">Cultivate</span></div>
+  <div style="position:absolute;right:22px;bottom:8px;width:88px;height:102px"><img src="/_blob/34063c1836703951c98627949d5178ba" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px"><span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#DCD6F5">Train</span></div>
+  <div class="hubdim" aria-hidden="true"></div>
+
+  <!-- ===== the jade treasure box reveal ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:200px;pointer-events:none;overflow:hidden">
+    <img class="spin" src="/_blob/7aa910ec39beee814bf16912f4ec06f8" alt="" width="300" height="300" style="position:absolute;left:45px;top:-70px;opacity:.85">
+    <span class="breath" style="position:absolute;left:95px;top:-20px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(154,255,216,.55),rgba(154,255,216,0))"></span>
+  </div>
+  <img class="bob" src="/_blob/eb5aa44fcfd6616826d0165514708cc3" alt="" width="132" height="132" style="position:absolute;left:129px;top:14px;filter:drop-shadow(0 6px 10px rgba(10,4,6,.6))">
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <span class="mote" style="left:170px;top:120px"></span><span class="mote g" style="left:200px;top:110px;animation-delay:.9s"></span><span class="mote" style="left:228px;top:124px;animation-delay:1.8s"></span><span class="mote g" style="left:152px;top:104px;animation-delay:2.7s"></span><span class="mote" style="left:244px;top:100px;animation-delay:3.4s"></span>
+  </div>
+
+  <!-- ===== the report window ===== -->
+  <div class="win" style="position:absolute;left:12px;top:150px;width:366px;height:584px">
+    <span class="seal" style="position:absolute;left:-6px;top:-8px;width:46px;height:46px;font-size:18px">闭<br>关</span>
+    <span class="st" style="position:absolute;left:50px;top:-4px;font-size:18px">Welcome back from seclusion</span>
+    <span style="position:absolute;left:50px;top:18px;font-size:11px;color:#E9D9C0;white-space:nowrap">You were away <b style="color:#FFE7A0">6h 12m</b> · Routine: <b style="color:#C8FFE6">Grind &amp; Grow</b></span>
+
+    <!-- incense-stick timeline -->
+    <span class="lbl" style="position:absolute;left:0;top:46px;color:#FFE7A0">How the time burned</span>
+    <svg width="322" height="74" viewBox="0 0 322 74" style="position:absolute;left:0;top:58px" aria-hidden="true">
+      <defs>
+        <linearGradient id="inc_red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A86"/><stop offset=".55" stop-color="#F0503A"/><stop offset="1" stop-color="#A81A0E"/></linearGradient>
+        <linearGradient id="inc_vio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DCFF"/><stop offset=".55" stop-color="#8C7BD9"/><stop offset="1" stop-color="#5A48B0"/></linearGradient>
+        <linearGradient id="inc_jade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FFE6"/><stop offset=".55" stop-color="#3FC79A"/><stop offset="1" stop-color="#0E6A50"/></linearGradient>
+        <linearGradient id="inc_ash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D2C6"/><stop offset="1" stop-color="#8A8176"/></linearGradient>
+      </defs>
+      <!-- holder -->
+      <path d="M4 10 h18 v18 h-18z" fill="#3A190C" stroke="#2A1008" stroke-width="2"/>
+      <rect x="7" y="13" width="12" height="12" rx="2" fill="#5A2A16"/>
+      <!-- stick (well) -->
+      <rect x="20" y="14" width="292" height="10" rx="5" fill="#1A0804" stroke="#E8B657" stroke-width="2"/>
+      <!-- bands: Battle 35% · Train 27% · Meditate 38% -->
+      <rect x="22" y="16" width="101" height="6" rx="3" fill="url(#inc_red)"/>
+      <rect x="123" y="16" width="78" height="6" fill="url(#inc_vio)"/>
+      <rect x="201" y="16" width="109" height="6" rx="3" fill="url(#inc_jade)"/>
+      <!-- band dividers -->
+      <path d="M123 13 v12 M201 13 v12" stroke="#2A1008" stroke-width="2"/>
+      <!-- ash tip + ember at the burning end -->
+      <rect x="302" y="15" width="8" height="8" rx="4" fill="url(#inc_ash)"/>
+      <circle class="emb" cx="311" cy="19" r="4" fill="#FF9A4A"/>
+      <circle class="emb" cx="311" cy="19" r="2" fill="#FFF0B8" style="animation-delay:.3s"/>
+      <g class="smk" fill="none" stroke="#E9D9C0" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M311 13 c-5 -5 5 -9 0 -14 c-4 -4 2 -7 1 -10"/></g>
+      <!-- legends -->
+      <g font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="11" fill="#FFFFFF" stroke="#2A1008" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">
+        <text x="4" y="46">Battle 2h 10m</text>
+        <text x="112" y="46" fill="#E6DCFF">Train 1h 40m</text>
+        <text x="214" y="46" fill="#C8FFE6">Meditate 2h 22m</text>
+      </g>
+      <g font-family="Nunito, sans-serif" font-weight="700" font-size="9.5" fill="#9A8A7A">
+        <text x="4" y="60">Thunder Peak · Zone 2</text>
+        <text x="112" y="60">Ember Hot Springs</text>
+        <text x="214" y="60">Moonlit Lake Pavilion</text>
+      </g>
+      <g font-family="Baloo 2, sans-serif" font-weight="800" font-size="9.5" fill="#FFD9C8"><text x="4" y="72">retreated ×2 at HP 30% · resumed after Train</text></g>
+    </svg>
+
+    <!-- grown cards -->
+    <div style="position:absolute;left:0;top:138px;width:322px;height:52px">
+      <div class="grow" style="left:0;background:linear-gradient(#143A40,#0C1E22)"><img src="/_blob/1a3ff2d6a5aeda240d8853916b792d9f" alt=""><span class="lbl k" style="color:#9AF6FF">Max Qi grew</span><span class="st v" style="color:#C8FBFF">+38.4K</span></div>
+      <div class="grow" style="left:165px;background:linear-gradient(#2A2450,#160F2E)"><img src="/_blob/13849689b975f4f85652585afe581a4d" alt=""><span class="lbl k" style="color:#DCD6F5">Max HP grew</span><span class="st v" style="color:#E6DCFF">+2,140</span></div>
+    </div>
+
+    <!-- spoils -->
+    <span class="lbl" style="position:absolute;left:0;top:200px;color:#FFE7A0">Spoils · <span style="color:#FFD9C8">512 kills</span> in Thunder Peak</span>
+    <div style="position:absolute;left:0;top:216px;width:322px;display:flex;justify-content:space-between">
+      <div class="sp"><span class="slot"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/edd916dfb3034f1b3338ff1b457c555a" alt=""><img src="/_blob/0ef10ff8324a6418fff2d55c4c3567c2" alt="new" style="position:absolute;left:-8px;top:-6px;width:30px;height:16px;inset:auto"></span><span class="nm">Frostbite<br>Saber</span></div>
+      <div class="sp"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt=""></span><span class="nm">Spirit Stones<br><b style="color:#FFE7A0">+12.4K</b></span></div>
+      <div class="sp"><span class="slot"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img src="/_blob/72101f3852f2a6ce80e7e05987b2e268" alt=""><span class="n">6</span></span><span class="nm">Thunder<br>Essence</span></div>
+      <div class="sp"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/d6826b033deac844028c9732b038304e" alt=""><span class="n">42</span></span><span class="nm">Beast<br>Cores</span></div>
+      <div class="sp"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/b6cd8e0cff09f6d8a35da8dace8ea644" alt=""><span class="n">6</span></span><span class="nm">Healing<br>Pills</span></div>
+    </div>
+
+    <!-- ready to break through -->
+    <a href="#breakthrough" class="ribbon" style="position:absolute;left:-6px;top:300px;width:334px;height:46px;text-decoration:none;gap:8px">
+      <img src="/_blob/fa08fe835e3d6dcc1a4afe07c58be8f3" alt="" width="26" height="26" style="filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))">
+      <span class="st" style="font-size:14px">Ready to break through ×1</span>
+      <span class="st thin" style="font-size:11.5px;color:#FFE7A0">GC 4 → 5</span>
+    </a>
+
+    <!-- life skills · injuries · cap -->
+    <div class="line" style="top:356px"><img src="/_blob/2c7f7fd5308bac2319f7f0bece4d1472" alt=""><span><b style="color:#FFF3D6">Mining</b> +44 Iron Ore</span><span style="color:#9A8A7A">·</span><img src="/_blob/b6cd8e0cff09f6d8a35da8dace8ea644" alt=""><span><b style="color:#FFF3D6">Alchemy</b> +6 Healing Pills</span></div>
+    <div class="line" style="top:384px"><img src="/_blob/5d3a814d9ce6a771c4f17ac2046e648e" alt=""><span><b style="color:#C8FFE6">1 injury healed</b> (Qi Deviation, ended 3h ago)</span></div>
+    <div class="line" style="top:412px;color:#9A8A7A;font-size:10.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><span>Within the <b style="color:#E9D9C0">8 h</b> offline cap · 1h 48m unused · no upkeep paid</span></div>
+
+    <!-- actions -->
+    <a class="btn" href="#collect" style="position:absolute;left:0;top:446px;width:150px;height:60px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="st" style="font-size:17px">Collect</span></a>
+    <a class="btn gold" href="#collect2x" style="position:absolute;left:158px;top:446px;width:164px;height:60px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1008" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#2A1008" stroke-width="2.6"/><path d="M10 9l5 3-5 3z"/></svg><span class="st" style="font-size:17px">Collect ×2</span><span class="bdg" style="right:-10px;top:-12px;font-size:11px">ad</span></a>
+    <span style="position:absolute;left:0;top:514px;width:322px;text-align:center;font-size:10px;color:#9A8A7A">Spoils go to your Bag · levels are never bought while you're away</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

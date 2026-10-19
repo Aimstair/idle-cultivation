@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F60 Routine editor ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.66)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.92),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
+.preset{position:relative;flex:1;height:34px;box-sizing:border-box;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:4px;border:2px solid #2A1008;text-decoration:none;cursor:pointer}
+.preset.off{background:linear-gradient(#5A2A16,#2A1008);box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.55),0 2px 0 rgba(20,8,4,.5)}
+.preset.on{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 1.5px rgba(255,246,200,.9),0 2px 0 rgba(20,8,4,.5),0 0 10px rgba(63,199,154,.7)}
+.step{position:absolute;left:12px;width:366px;height:82px}
+.step .disc{position:absolute;left:-4px;top:-2px;width:62px;height:62px;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45);display:grid;place-items:center}
+.step .disc img{width:54px;height:54px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.4))}
+.step .num{position:absolute;left:-12px;top:-10px;width:24px;height:24px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 55%,#D69A2A);border:2px solid #2A1008;display:grid;place-items:center;font:800 13px/1 "Baloo 2",sans-serif;color:#2A1008;z-index:3}
+.step .act{position:absolute;left:70px;top:-2px;font-size:15px}
+.step .row{position:absolute;left:70px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px 0 6px;box-sizing:border-box;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font:800 11.5px/1 "Baloo 2",sans-serif;color:#FFF3D6;text-decoration:none;cursor:pointer}
+.pill img{width:16px;height:16px}
+.pill .car{width:9px;height:9px;margin-left:2px}
+.conn{position:absolute;left:36px;width:0;border-left:3px dashed rgba(232,182,87,.9);z-index:0}
+.note{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.25;color:#E9D9C0}
+.note svg{flex:none;margin-top:1px}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#C8FBFF;box-shadow:0 0 8px 2px rgba(110,210,255,.9);animation:rise 5s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: Moonlit Lake Pavilion (the current Meditate step), dimmed -->
+  <img class="bg" src="/_blob/cb54dad083fa76078421b9cdf5f329df" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.9))"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="mote" style="left:340px;top:300px"></span><span class="mote" style="left:362px;top:420px;animation-delay:1.6s"></span><span class="mote" style="left:20px;top:380px;animation-delay:3.1s"></span></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">功<br>课</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Routine</span>
+  <span class="chip st thin" style="position:absolute;right:12px;top:20px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px 3px;font-size:11.5px;color:#FFE7A0"><span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C8FFE6,#2FC49A 60%,#0E6A50);box-shadow:0 0 6px #3FC79A" class="pulse"></span>Running · loop 3</span>
+
+  <!-- name + preset picker -->
+  <div class="card" style="position:absolute;left:12px;top:68px;width:366px;height:96px">
+    <span class="lbl" style="position:absolute;left:0;top:-2px;color:#FFE7A0">Routine name</span>
+    <a href="#rename" class="field" aria-label="Routine name: Grind &amp; Grow, tap to rename" style="position:absolute;left:0;top:12px;width:200px;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 2px;text-decoration:none"><span class="disp ink" style="font-size:13.5px;line-height:1">Grind &amp; Grow</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A5A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 7l3 3"/></svg></a>
+    <span class="lbl" style="position:absolute;left:214px;top:-2px;color:#FFE7A0">Steps</span>
+    <span class="st thin" style="position:absolute;left:214px;top:16px;font-size:14px;color:#C8FFE6">3 <span style="font-size:11px;color:#E9D9C0">of 3 unlocked</span></span>
+    <span class="lbl" style="position:absolute;left:0;top:48px;color:#FFE7A0;font-size:9.5px">Start from a preset</span>
+    <div style="position:absolute;left:0;top:60px;width:342px;display:flex;gap:6px">
+      <a class="preset on" href="#grind" aria-current="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1A0804" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="st thin" style="font-size:11.5px">Grind &amp; Grow</span></a>
+      <a class="preset off" href="#body"><span class="st thin" style="font-size:11.5px;color:#E9D9C0">Body Focus</span></a>
+      <a class="preset off" href="#pure"><span class="st thin" style="font-size:11.5px;color:#E9D9C0">Pure Cultivation</span></a>
+    </div>
+  </div>
+
+  <!-- connectors behind the step discs -->
+  <span class="conn" aria-hidden="true" style="top:236px;height:56px"></span>
+  <span class="conn" aria-hidden="true" style="top:326px;height:56px"></span>
+  <span class="conn" aria-hidden="true" style="top:416px;height:48px;border-left-color:rgba(154,138,122,.55)"></span>
+
+  <!-- step 1 · Battle -->
+  <div class="step card" style="top:176px">
+    <span class="disc" style="background:radial-gradient(circle at 38% 28%,#8A3A22,#4A1A0C 60%,#1A0804)"><span class="num">1</span><img src="/_blob/31c716eae0c54cdb85b314c6bbfd1271" alt=""></span>
+    <span class="st act" style="color:#FFD9C8">Battle</span>
+    <div class="row" style="top:18px"><a class="pill" href="#loc1" aria-label="Location: Thunder Peak, Zone 2 (Metal)"><img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="">Thunder Peak · Zone 2<svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
+    <div class="row" style="top:46px"><span class="lbl" style="color:#9A8A7A">until</span><a class="pill" href="#until1" aria-label="Until HP below 30%"><img src="/_blob/13849689b975f4f85652585afe581a4d" alt="">HP below 30%<svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a><span style="font-size:10.5px;color:#9A8A7A">= retreat point</span></div>
+    <button class="rbtn" aria-label="Reorder step 1" style="position:absolute;right:-6px;top:10px;width:36px;height:36px;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+  </div>
+
+  <!-- step 2 · Train -->
+  <div class="step card" style="top:266px">
+    <span class="disc" style="background:radial-gradient(circle at 38% 28%,#5A48B0,#2E2460 60%,#1A0804)"><span class="num">2</span><img src="/_blob/34063c1836703951c98627949d5178ba" alt=""></span>
+    <span class="st act" style="color:#DCD6F5">Train</span>
+    <div class="row" style="top:18px"><a class="pill" href="#loc2" aria-label="Location: Ember Hot Springs, times 1.25, your best ground"><img src="/_blob/ff67ebce95098796b973197046c897d0" alt="">Ember Hot Springs <span style="color:#FFE7A0">×1.25</span><img src="/_blob/717513bf01124fbbc7f85f2fd6051dab" alt="best" style="width:13px;height:13px"><svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
+    <div class="row" style="top:46px"><span class="lbl" style="color:#9A8A7A">until</span><a class="pill" href="#until2" aria-label="Until HP is full"><img src="/_blob/13849689b975f4f85652585afe581a4d" alt="">HP is full<svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a><span style="font-size:10.5px;color:#9A8A7A">= resume point</span></div>
+    <button class="rbtn" aria-label="Reorder step 2" style="position:absolute;right:-6px;top:10px;width:36px;height:36px;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+  </div>
+
+  <!-- step 3 · Meditate -->
+  <div class="step card" style="top:356px">
+    <span class="disc" style="background:radial-gradient(circle at 38% 28%,#2FA07A,#0E6A50 60%,#1A0804)"><span class="num">3</span><img src="/_blob/ceab8a5090c2dff5dd050eceb500d00b" alt=""></span>
+    <span class="st act" style="color:#C8FFE6">Meditate</span>
+    <div class="row" style="top:18px"><a class="pill" href="#loc3" aria-label="Location: Moonlit Lake Pavilion, times 1.32, Water"><img src="/_blob/b4d40f9f97f3ce952576559d81fde30b" alt="">Moonlit Lake Pavilion <span style="color:#FFE7A0">×1.32</span><img src="/_blob/717513bf01124fbbc7f85f2fd6051dab" alt="best" style="width:13px;height:13px"><svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
+    <div class="row" style="top:46px"><span class="lbl" style="color:#9A8A7A">for</span><a class="pill" href="#until3" aria-label="For 1 hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>1 hour<svg class="car" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a><span style="font-size:10.5px;color:#9A8A7A">or: Qi full · pool at cap</span></div>
+    <button class="rbtn" aria-label="Reorder step 3" style="position:absolute;right:-6px;top:10px;width:36px;height:36px;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>
+  </div>
+
+  <!-- step 4 · locked (Karma perk) -->
+  <a href="#rebirth" class="card" aria-label="Step 4 is locked: unlock it with the Karma perk Disciplined Routine" style="position:absolute;left:12px;top:450px;width:366px;height:50px;opacity:.78;text-decoration:none;display:block">
+    <span style="position:absolute;left:-4px;top:-5px;width:36px;height:36px;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#6A5A4A,#2A1A10 65%);box-shadow:inset 0 0 0 2px rgba(154,138,122,.5);display:grid;place-items:center"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"></span>
+    <span class="st thin" style="position:absolute;left:42px;top:-1px;font-size:13px;color:#C9B8A4">Step 4</span>
+    <span style="position:absolute;left:42px;top:14px;font-size:10.5px;color:#9A8A7A;white-space:nowrap">Karma perk <span style="color:#E6DCFF">Disciplined Routine</span> · Rebirth</span>
+    <img src="/_blob/2745b04a9b0cf6fe4ec2eadea9b0e63c" alt="" width="36" height="36" style="position:absolute;right:-4px;top:-6px;opacity:.9">
+  </a>
+
+  <!-- loop toggle -->
+  <div style="position:absolute;left:14px;top:512px;width:362px;height:34px;display:flex;align-items:center;gap:10px">
+    <img src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt="" width="58" height="30">
+    <span style="display:flex;flex-direction:column;line-height:1.1"><span class="st thin" style="font-size:13px">Repeat from step 1</span><span style="font-size:10.5px;color:#9A8A7A">Loop · on</span></span>
+    <span class="chip st thin" style="margin-left:auto;font-size:11px;color:#FFE7A0;padding:4px 8px 3px">Upkeep per loop · <span style="color:#C8FFE6">Free</span></span>
+  </div>
+
+  <!-- plain-text preview -->
+  <div class="parch" style="position:absolute;left:12px;top:552px;width:366px;height:86px">
+    <span class="pseal" style="position:absolute;right:-8px;top:-10px;width:30px;height:30px;font-size:11px">功<br>课</span>
+    <span class="lbl ink2" style="position:absolute;left:-2px;top:-8px;font-size:9.5px">Reads as</span>
+    <p class="ink" style="position:absolute;left:-2px;right:26px;top:6px;margin:0;font-size:11.5px;line-height:1.3">Fight in <b>Thunder Peak Z2</b> until HP &lt; 30%, then train at <b>Ember Hot Springs</b> until HP is full, then meditate at <b>Moonlit Lake Pavilion</b> for 1 h. <b>Repeat.</b></p>
+  </div>
+
+  <!-- safety notes -->
+  <div style="position:absolute;left:16px;top:646px;width:358px;display:flex;flex-direction:column;gap:4px">
+    <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3FC79A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Routines never break through and never start a tribulation.</span></div>
+    <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3FC79A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>After a breakthrough, Battle waits until HP reaches your resume point (100%).</span></div>
+  </div>
+
+  <!-- last loop readout -->
+  <div style="position:absolute;left:14px;top:696px;width:362px;display:flex;align-items:center;gap:8px">
+    <span class="lbl" style="color:#9A8A7A">Last loop · 2h 40m</span>
+    <span class="chip st thin" style="font-size:11px;color:#9AF6FF">+12.1K Max Qi</span>
+    <span class="chip st thin" style="font-size:11px;color:#DCD6F5">+900 Max HP</span>
+    <span class="chip st thin" style="font-size:11px;color:#FFD9C8">410 kills</span>
+  </div>
+
+  <!-- actions -->
+  <a class="btn dark" href="#pause" style="position:absolute;left:12px;top:752px;width:124px;height:58px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFF3D6" stroke="#2A1008" stroke-width="1.5" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg><span class="st" style="font-size:16px">Pause</span></a>
+  <a class="btn gold" href="#start" style="position:absolute;left:144px;top:752px;width:234px;height:58px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A1008" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="st" style="font-size:17px">Start Routine</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

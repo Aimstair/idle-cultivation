@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory Fragments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F65 Memory Fragments · Past Life journal ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(26,14,34,.66)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,20,.92),rgba(16,6,20,.55) 55%,rgba(16,6,20,0))}
+.fr{position:absolute;left:12px;width:366px;height:56px;text-decoration:none;display:block}
+.fr .rs{position:absolute;left:-4px;top:-5px;width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.fr .g{position:absolute;left:-4px;top:-5px;width:42px;height:42px;display:grid;place-items:center;padding-top:2px;box-sizing:border-box;font-size:13px;line-height:.92;color:#FFF0B0;text-shadow:0 1px 0 #7A1008,0 0 2px #7A1008}
+.fr.lk .g{color:#D8D8E0;text-shadow:0 1px 0 #2A2A30}
+.fr .t{position:absolute;left:48px;top:-1px;font-size:12.5px}
+.fr .q{position:absolute;left:48px;right:0;top:15px;font-size:11px;line-height:1.2;color:#E9D9C0;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .car{position:absolute;right:-4px;top:6px}
+.fr.lk{height:48px;opacity:.72}
+.fr.lk .rs{filter:grayscale(1) brightness(.6) drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.fr.lk .t{color:#C9B8A4}
+.fr.lk .q{font-style:normal;color:#9A8A7A}
+.fr.lk .lock{position:absolute;left:22px;top:16px;width:22px;height:22px;z-index:2}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFF6E0;box-shadow:0 0 6px 1px rgba(255,246,224,.9)}
+.shard{position:absolute;width:7px;height:11px;background:#FFFFFF;clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%);opacity:.9;animation:rise 6s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.shard{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the Starlight Observatory, dimmed to a night of memory -->
+  <img class="bg" src="@/art/bg/grounds/ground16_starlight_observatory.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(16,6,20,0),rgba(16,6,20,.9))"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <span class="star tw" style="left:40px;top:120px"></span><span class="star tw" style="left:330px;top:96px;animation-delay:.7s"></span><span class="star tw" style="left:300px;top:200px;animation-delay:1.3s"></span><span class="star tw" style="left:70px;top:300px;animation-delay:.4s"></span>
+    <span class="shard" style="left:356px;top:700px"></span><span class="shard" style="left:22px;top:640px;animation-delay:2.4s"></span><span class="shard" style="left:340px;top:420px;animation-delay:4.1s"></span>
+  </div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">前<br>世</span>
+  <span class="st" style="position:absolute;left:112px;top:14px;font-size:21px">Memory Fragments</span>
+  <span style="position:absolute;left:113px;top:40px;font-size:11px;color:#E9D9C0">Past Life journal · one memory per realm</span>
+  <span class="chip st thin" style="position:absolute;right:12px;top:20px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 3px;font-size:11.5px;color:#EAD8FF"><img src="@/art/ui/kit/rewards/quest_story.svg" alt="" width="16" height="16">4 / 9</span>
+
+  <!-- story progress -->
+  <div style="position:absolute;left:14px;top:70px;width:362px;display:flex;align-items:center;gap:8px">
+    <span class="lbl" style="color:#EAD8FF;white-space:nowrap">Remembered</span>
+    <span class="bar violet" style="flex:1;height:12px"><span style="width:44%"></span></span>
+    <span style="font-size:10.5px;color:#9A8A7A;white-space:nowrap">Next: reach <b style="color:#E9D9C0">Nascent Soul</b></span>
+  </div>
+
+  <!-- collected fragments -->
+  <a class="fr card" href="#f1" style="top:98px">
+    <img class="rs" src="@/art/ui/kit/status/seal_02_qc.svg" alt=""><span class="brush g" aria-hidden="true">凝<br>气</span>
+    <span class="st t">Fragment I <span style="color:#EAD8FF;font-size:11px">· Qi Condensation</span></span>
+    <span class="q">"Once, I stood above all under heaven."</span>
+    <svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
+  </a>
+  <a class="fr card" href="#f2" style="top:160px">
+    <img class="rs" src="@/art/ui/kit/status/seal_03_qs.svg" alt=""><span class="brush g" aria-hidden="true">气<br>海</span>
+    <span class="st t">Fragment II <span style="color:#EAD8FF;font-size:11px">· Qi Sea</span></span>
+    <span class="q">"A sword of light. My hand still remembers its weight."</span>
+    <svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
+  </a>
+  <a class="fr card" href="#f3" style="top:222px">
+    <img class="rs" src="@/art/ui/kit/status/seal_04_fe.svg" alt=""><span class="brush g" aria-hidden="true">筑<br>基</span>
+    <span class="st t">Fragment III <span style="color:#EAD8FF;font-size:11px">· Foundation Establishment</span></span>
+    <span class="q">"They knelt as I passed. I never learned their names."</span>
+    <svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
+  </a>
+
+  <!-- the current fragment, opened -->
+  <div class="parch" style="position:absolute;left:12px;top:286px;width:366px;height:236px">
+    <img src="@/art/ui/kit/status/seal_05_gc.svg" alt="" width="54" height="54" style="position:absolute;left:-14px;top:-18px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span class="brush" aria-hidden="true" style="position:absolute;left:-14px;top:-18px;width:54px;height:54px;display:grid;place-items:center;padding-top:3px;box-sizing:border-box;font-size:17px;line-height:.92;color:#FFF0B0;text-shadow:0 1px 0 #7A1008,0 0 2px #7A1008">金<br>丹</span>
+    <span class="lbl ink2" style="position:absolute;left:44px;top:-10px;font-size:9.5px">Fragment IV · Golden Core · newest</span>
+    <span class="disp ink" style="position:absolute;left:44px;top:4px;font-size:17px;line-height:1">The one at my left</span>
+    <span class="pseal" style="position:absolute;right:-8px;top:-10px;width:34px;height:34px;font-size:13px">忆<br>四</span>
+    <!-- ink-wash vignette: the golden past self on a peak, a shadow behind, white shards -->
+    <svg width="112" height="112" viewBox="0 0 112 112" style="position:absolute;left:-6px;top:28px" aria-hidden="true">
+      <defs>
+        <radialGradient id="mf_sky" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#6A4AC0"/><stop offset="1" stop-color="#1E1030"/></radialGradient>
+        <linearGradient id="mf_gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset="1" stop-color="#D69A2A"/></linearGradient>
+        <radialGradient id="mf_aura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="2" y="2" width="108" height="108" rx="10" fill="url(#mf_sky)" stroke="#8A5A1E" stroke-width="2.5"/>
+      <circle cx="56" cy="52" r="34" fill="url(#mf_aura)"/>
+      <path d="M8 104 L30 70 L46 84 L62 60 L80 82 L104 68 L104 104Z" fill="#2A1A3A"/>
+      <path d="M2 104 L22 90 L40 98 L60 86 L78 96 L110 84 L110 110 L2 110Z" fill="#160C22"/>
+      <!-- shadow with red eyes -->
+      <path d="M72 44 c-6 10 -4 22 2 32 l8 -4 c-4 -10 -2 -20 4 -28z" fill="#0C0612" opacity=".9"/>
+      <circle cx="78" cy="48" r="1.6" fill="#FF3A2A"/><circle cx="82" cy="47" r="1.6" fill="#FF3A2A"/>
+      <!-- golden figure -->
+      <path d="M50 42 c0 -6 12 -6 12 0 v4 c6 2 8 8 8 14 l-2 22 h-24 l-2 -22 c0 -6 2 -12 8 -14z" fill="url(#mf_gold)" stroke="#2A1008" stroke-width="1.6"/>
+      <path d="M44 56 l-10 10 M68 56 l12 -6" stroke="#FFF6C8" stroke-width="2" stroke-linecap="round"/>
+      <!-- shards -->
+      <g fill="#FFFFFF" opacity=".9"><path d="M20 24 l3 -6 l3 6 l-3 4z"/><path d="M92 20 l3 -5 l2 6 l-3 3z"/><path d="M30 44 l2 -4 l2 4 l-2 3z"/></g>
+    </svg>
+    <p class="ink" style="position:absolute;left:112px;right:-2px;top:30px;margin:0;font-size:12px;line-height:1.35;font-style:italic">"Someone stood at my left for a hundred years. I trusted them with my back. In the dream their face is turned away, and the sky over the sect is the colour of blood."</p>
+    <span class="ink2" style="position:absolute;left:112px;top:132px;font-size:10px;line-height:1.2">Remembered at the Golden Core breakthrough</span>
+    <div style="position:absolute;left:-2px;right:-2px;top:156px;display:flex;align-items:center;gap:8px">
+      <a class="btn dark" href="#replay" style="width:150px;height:40px;min-height:40px;border-width:10px 14px;gap:5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFF3D6" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span class="st thin" style="font-size:12px">Replay memory</span></a>
+      <span style="font-size:10.5px;color:#7A5A44;line-height:1.2">The Path quest <b class="ink">Chapter 3</b> follows this memory.</span>
+    </div>
+  </div>
+
+  <!-- locked fragments -->
+  <a class="fr card lk" href="#f5" aria-label="Fragment V, locked: reach Nascent Soul" style="top:534px">
+    <img class="rs" src="@/art/ui/kit/status/seal_06_ns.svg" alt=""><span class="brush g" aria-hidden="true">元<br>婴</span><img class="lock" src="@/art/ui/kit/map/lock_badge.svg" alt="">
+    <span class="st thin t">Fragment V <span style="font-size:11px">· Nascent Soul</span></span>
+    <span class="q">Reach Nascent Soul to remember</span>
+  </a>
+  <a class="fr card lk" href="#f6" aria-label="Fragment VI, locked: reach Soul Formation" style="top:588px">
+    <img class="rs" src="@/art/ui/kit/status/seal_07_sf.svg" alt=""><span class="brush g" aria-hidden="true">化<br>神</span><img class="lock" src="@/art/ui/kit/map/lock_badge.svg" alt="">
+    <span class="st thin t">Fragment VI <span style="font-size:11px">· Soul Formation</span></span>
+    <span class="q">Reach Soul Formation to remember</span>
+  </a>
+  <a class="fr card lk" href="#f7" aria-label="Fragment VII, locked: reach Void Breaking" style="top:642px">
+    <img class="rs" src="@/art/ui/kit/status/seal_08_vb.svg" alt=""><span class="brush g" aria-hidden="true">破<br>虚</span><img class="lock" src="@/art/ui/kit/map/lock_badge.svg" alt="">
+    <span class="st thin t">Fragment VII <span style="font-size:11px">· Void Breaking</span></span>
+    <span class="q">Reach Void Breaking to remember</span>
+  </a>
+  <a class="fr card lk" href="#f8" aria-label="Fragment VIII, locked: reach Mahayana" style="top:696px">
+    <img class="rs" src="@/art/ui/kit/status/seal_09_ma.svg" alt=""><span class="brush g" aria-hidden="true">大<br>乘</span><img class="lock" src="@/art/ui/kit/map/lock_badge.svg" alt="">
+    <span class="st thin t">Fragment VIII <span style="font-size:11px">· Mahayana</span></span>
+    <span class="q">Reach Mahayana to remember</span>
+  </a>
+  <a class="fr card lk" href="#f9" aria-label="Fragment IX, locked: reach Great Ascension" style="top:750px">
+    <img class="rs" src="@/art/ui/kit/status/seal_10_ga.svg" alt=""><span class="brush g" aria-hidden="true">飞<br>升</span><img class="lock" src="@/art/ui/kit/map/lock_badge.svg" alt="">
+    <span class="st thin t">Fragment IX <span style="font-size:11px">· Great Ascension</span></span>
+    <span class="q">Reach Great Ascension to remember</span>
+  </a>
+  <span style="position:absolute;left:0;width:390px;top:812px;text-align:center;font-size:10.5px;color:#9A8A7A">The last memory waits beyond Ascension</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

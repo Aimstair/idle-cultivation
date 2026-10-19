@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Techniques</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- D · Character boards: shared rules ---- */
+.bg{position:absolute;inset:0;background:url("/_blob/7af921c12f4adce4d3a1ed9db45b5e66") center top/390px 844px no-repeat}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(rgba(16,6,8,.88),rgba(16,6,8,0))}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.muted{color:#E9D9C0}.dimt{color:#9A8A7A}.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}
+/* 5-pip roll bar for accessory stats */
+.pips{display:inline-flex;gap:2px;flex:none}
+.pips i{width:7px;height:7px;border-radius:2px;background:#1A0804;border:1px solid #8A5A1E;box-sizing:border-box}
+.pips i.on{background:linear-gradient(#FFE7A0,#E8A030);border-color:#FFE7A0}
+.pips.j i.on{background:linear-gradient(#C8FFE6,#3FC79A);border-color:#C8FFE6}
+.pips.v i.on{background:linear-gradient(#E6DCFF,#8C7BD9);border-color:#E6DCFF}
+.pips.c i.on{background:linear-gradient(#C8FBFF,#5FD3E0);border-color:#C8FBFF}
+/* round glyph medallion (sub-nav, loadouts, helpers) */
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* bottom sub-navigation (Character tab): a rosewood ledge with six medallions */
+.nav{position:absolute;left:0;right:0;bottom:0;height:100px}
+.nav .fade{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.85) 35%,#1A0804)}
+.nav .ledge{position:absolute;left:0;bottom:86px}
+.nav .tabs{position:absolute;left:4px;right:4px;bottom:6px;height:76px;display:flex;justify-content:space-between}
+.nav a{position:relative;width:62px;height:76px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;padding-top:4px}
+.nav a .ring{position:absolute;left:3px;top:-3px;width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:2.5px dashed rgba(200,255,230,.9);animation:spin 10s linear infinite}
+.nav a .glow{position:absolute;left:-4px;top:-10px;width:70px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,214,.75),rgba(63,199,154,.25) 60%,rgba(63,199,154,0))}
+.nav .lk{position:absolute;right:-2px;top:-4px;width:20px;height:20px}
+/* item slot label block */
+.eq{position:absolute;width:84px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.eq .nm{font-size:10.5px;text-align:center;white-space:normal;line-height:1.1;max-width:84px}
+.eq .stt{font-size:10px;color:#C8FFE6}
+.halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
+.halo2{position:absolute;border-radius:50%;border:1.5px dotted rgba(255,246,214,.8);animation:spin 26s linear infinite reverse}
+.aura{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,231,160,.5),rgba(255,231,160,0));animation:breathe 4s ease-in-out infinite}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.c{background:#B8E8FF;box-shadow:0 0 8px 2px rgba(110,180,255,.9)}
+/* stat row (Overview) */
+.srow{display:flex;align-items:center;gap:6px;height:22px}
+.srow img{flex:none}
+.srow .k{font-size:11.5px;color:#E9D9C0;flex:1;font-family:"Nunito",sans-serif;font-weight:800}
+.srow .v{font-size:13.5px}
+/* multiplier row */
+.mrow{display:flex;flex-direction:column;gap:2px;padding:3px 0 3px;border-bottom:1px solid rgba(232,182,87,.25)}
+.mrow:last-child{border-bottom:0}
+.mrow .top{display:flex;align-items:center;gap:7px}
+.mrow .top .k{flex:1;font-size:13px}
+.mrow .top .v{font-size:17px;color:#FFE7A0}
+.mrow .src{display:flex;flex-wrap:wrap;gap:4px;padding-left:29px}
+/* range bar (item card) */
+.rng{position:relative;height:8px;border-radius:4px;background:#1A0804;border:1.5px solid #8A5A1E;overflow:visible}
+.rng>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#8A5A1E,#FFD45A)}
+.rng>b{position:absolute;top:-4px;width:4px;height:13px;margin-left:-2px;border-radius:2px;background:#FFFFFF;box-shadow:0 0 0 1.5px #2A1008}
+.rng.j>i{background:linear-gradient(90deg,#0E6A50,#9AFFD8)}.rng.v>i{background:linear-gradient(90deg,#5A48B0,#E6DCFF)}
+.drow{display:flex;align-items:center;gap:6px;height:24px;font-family:"Nunito",sans-serif;font-weight:800;font-size:11px}
+.drow .k{flex:1;color:#E9D9C0;white-space:nowrap;font-size:10.5px}
+.drow .a{color:#9A8A7A;width:40px;text-align:right}
+.drow .b{width:42px;text-align:right}
+.drow .d{width:74px;text-align:right;font-family:"Baloo 2",sans-serif;font-size:12.5px;white-space:nowrap}
+.up{color:#9AFFD8}.dn{color:#FF9A86}
+/* library tile */
+.tile{position:relative;width:64px;height:64px;flex:none}
+.tile>img{position:absolute;inset:0;width:64px;height:64px}
+.tile>img+img{position:absolute;left:11px;top:11px;width:42px;height:42px}
+.tile .lv{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.tile.lk>img+img{filter:grayscale(1) brightness(.45)}
+.tile .eqb{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#0E3A2C}
+.tile .lkb{position:absolute;right:-5px;top:-5px;width:22px;height:22px}
+.tile .src{position:absolute;left:-8px;right:-8px;bottom:-15px;text-align:center;font-size:9.5px;color:#E9D9C0;line-height:1}
+/* combat-art medallion (as on the Battle board) */
+.skw{position:relative;width:60px;height:60px;flex:none}
+.skw .face{position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#E9EEF5,#8C96AC 55%,#3A4256)}
+.skw .face img{width:44px;height:44px}
+.skw .cost{position:absolute;right:-6px;bottom:-2px;font:800 10px/14px "Baloo 2",sans-serif;padding:0 5px;border-radius:7px;background:linear-gradient(#1A8E98,#0E5A62);color:#FFFFFF;border:1.5px solid #2A1008}
+.skw .cd{position:absolute;left:-6px;bottom:-2px;font:800 10px/14px "Baloo 2",sans-serif;padding:0 5px;border-radius:7px;background:linear-gradient(#5A2A16,#2A1008);color:#FFE7A0;border:1.5px solid #E8B657}
+.skw .lvb{position:absolute;left:50%;top:-8px;transform:translateX(-50%);padding:0 5px;border-radius:7px;background:linear-gradient(#FFE7A0,#D6A443);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#2A1008}
+.skw.on::before{content:"";position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,231,160,.6),0 0 14px rgba(255,212,90,.9);animation:pulse 2.2s ease-in-out infinite}
+.skw.lk .face{background:radial-gradient(circle at 38% 30%,#6A5A50,#3A2A20 60%,#1A0804)}
+/* bag grid slot */
+.bs{position:relative;width:58px;height:58px;flex:none}
+.bs>img{position:absolute;inset:0;width:58px;height:58px}
+.bs>img+img{position:absolute;left:10px;top:10px;width:38px;height:38px}
+.bs .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.bs .e{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 9.5px/14px "Baloo 2",sans-serif;color:#0E3A2C}
+.bs .lkb{position:absolute;left:-5px;top:-5px;width:20px;height:20px}
+.bs .new{position:absolute;right:-6px;top:-7px;width:36px;height:16px}
+.bs.sel::before{content:"";position:absolute;inset:-4px;border-radius:12px;box-shadow:0 0 0 2.5px #9AFFD8,0 0 14px rgba(63,199,154,.95);animation:pulse 2.2s ease-in-out infinite}
+/* dye cards */
+.dye{position:relative;width:84px;height:104px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 0;box-sizing:border-box}
+.dye .ic2{width:46px;height:46px}
+.dye .nm{font-size:10.5px}
+.dye .pb{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:10px;border:1.5px solid #2A1008;font:800 10.5px "Baloo 2",sans-serif;color:#2A1008;background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);box-shadow:0 2px 0 rgba(20,8,4,.45)}
+.dye .pb.j{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50);color:#FFFFFF}
+.dye .pb.d{background:linear-gradient(#5A2A16,#2A1008);color:#E9D9C0;border-color:#8A5A1E}
+.dye .wear{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-8deg);padding:1px 6px 0;border-radius:7px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:1.5px solid #FFE7A0;box-shadow:0 0 0 1px #2A1008;font:800 9.5px/14px "Baloo 2",sans-serif;color:#FFE7A0;z-index:2}
+.dye.lk .ic2{filter:grayscale(.7) brightness(.6)}
+.sb{position:relative;display:inline-block;width:24px;height:7px;border-radius:4px;background:#1A0804;border:1px solid #8A5A1E;overflow:hidden;flex:none}
+.sb>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8A5A1E,#FFD45A)}
+.sb.j>i{background:linear-gradient(90deg,#0E6A50,#9AFFD8)}.sb.v>i{background:linear-gradient(90deg,#5A48B0,#E6DCFF)}.sb.c>i{background:linear-gradient(90deg,#1A8E98,#C8FBFF)}
+.newtag{position:relative;display:inline-block;width:38px;height:17px;flex:none}
+.newtag img{position:absolute;inset:0;width:38px;height:17px}
+.newtag span{position:absolute;left:0;right:6px;top:0;bottom:0;display:grid;place-items:center;font-size:9px;padding-bottom:1px}
+.aur{position:relative;width:60px;height:60px;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="dim" aria-hidden="true" style="background:rgba(30,16,22,.66)"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="hdr">
+    <button class="back" type="button" aria-label="Back"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44"></button>
+    <span class="seal hseal" aria-hidden="true">功<br>法</span>
+    <span class="st title">Techniques</span>
+    <span class="pill" style="position:absolute;right:10px;top:12px;height:22px" title="Comprehension"><img src="/_blob/fecfc8f9ee29e9858381c7c20e6a797b" alt="Comprehension" width="20" height="20"><b class="gold">36</b></span>
+    <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Manual Fragments: 10 make a manual"><img src="/_blob/0722d55dbe6e3cb07e8df12f96170cf2" alt="Manual Fragments" width="20" height="20"><b class="gold">7</b>/10</span>
+  </div>
+  <button type="button" class="card sel" aria-label="Cultivation method: Thunder Sovereign Canon, Metal, tier 3, +45% Qi, +4% Crit, Comprehension level 4. Change method" style="position:absolute;left:10px;right:10px;top:70px;height:84px;padding:0 0 0 2px;display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;color:#FFF3D6;text-align:left"><span style="position:relative;flex:none;width:60px;height:60px"><img src="/_blob/ac66c43e4894f0a2858d27a3e4c1d016" alt="" width="60" height="60" style="position:absolute;inset:0"><img src="/_blob/e2296d3f5603841b0f74d14ac0e2d816" alt="" width="46" height="46" style="position:absolute;left:7px;top:7px"><img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="" width="22" height="22" style="position:absolute;right:-6px;top:-6px"></span><span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0"><span class="lbl st thin" style="font-size:9.5px;color:#E9D9C0">Cultivation method · Metal</span><span class="st" style="font-size:14.5px">Thunder Sovereign Canon</span><span style="display:flex;gap:4px"><span class="mini j">+45% Qi</span><span class="mini">+4% Crit</span><span class="mini">T3</span></span><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:10.5px;color:#FFE7A0">Lv 4</span><span class="bar" style="flex:1;height:9px"><span style="width:60%"></span></span><span class="st thin" style="font-size:10px;color:#E9D9C0">12/20 to Lv 5</span></span></span><span style="position:relative;flex:none;width:44px;height:52px;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="med lock" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9B49A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="st thin" style="font-size:9px;color:#9A8A7A">Slot 2 · VB 1</span></span></button>
+  <div style="position:absolute;left:0;right:0;top:166px;display:flex;justify-content:center;gap:30px" role="group" aria-label="Combat art slots, cast in this order">
+    <button type="button" aria-label="Slot 1: Flying Sword, Metal, level 5, 3% Qi, 3.4 second cooldown" style="width:88px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="skw on"><span class="lvb">Lv 5</span><span class="face"><img src="/_blob/5187b19fbd2a1e84923e1eed5f40dfa1" alt=""></span><span class="cd">3.4 s</span><span class="cost">3%</span></span><span class="st thin" style="font-size:11px">Flying Sword</span><span class="mini" style="margin-top:-3px"><img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="" width="12" height="12">Metal</span></button>
+    <button type="button" aria-label="Slot 2: Mountain Fist, Earth, level 3, 4% Qi, 7 second cooldown" style="width:88px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="skw"><span class="lvb">Lv 3</span><span class="face" style="background:radial-gradient(circle at 38% 30%,#E8C890,#A8742E 55%,#4A2A10)"><img src="/_blob/46c0a3413a129da4c3c392a6d7c387a1" alt=""></span><span class="cd">7 s</span><span class="cost">4%</span></span><span class="st thin" style="font-size:11px">Mountain Fist</span><span class="mini" style="margin-top:-3px;border-color:#D6A443"><img src="/_blob/6d1764e5106e8ad9d61a987ff2d5623c" alt="" width="12" height="12">Earth</span></button>
+    <button type="button" aria-label="Slot 3: locked, unlocks at Soul Formation 1" style="width:88px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px"><span class="skw lk"><span class="face"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9B49A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span><span class="st thin" style="font-size:11px;color:#9A8A7A">Slot 3</span><span class="mini" style="margin-top:-3px;color:#9A8A7A">Reach SF 1</span></button>
+  </div>
+  <div style="position:absolute;left:14px;right:14px;top:266px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:9px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E"><img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="" width="18" height="18"><span class="body" style="font-size:10.5px;color:#E9D9C0;flex:1;line-height:1.2">Metal school <b style="color:#FFE7A0">2 of 3</b>: equip only Metal arts for <b class="up">+10% damage and Qi</b></span><a href="#" class="mini j" style="text-decoration:none;height:20px">Show Metal</a></div>
+  <div style="position:absolute;left:14px;top:302px;display:flex;gap:4px;z-index:1" role="tablist"><a href="#" class="tab on" role="tab" aria-selected="true" style="width:118px;text-decoration:none"><img src="/_blob/5187b19fbd2a1e84923e1eed5f40dfa1" alt="" width="22" height="22"><span class="st thin" style="font-size:12px;color:#2A1008;text-shadow:none">Arts</span></a><a href="#" class="tab" role="tab" aria-selected="false" style="width:118px;text-decoration:none"><img src="/_blob/657fa25d4d3635a2863ff04c2432214a" alt="" width="22" height="22"><span class="st thin" style="font-size:12px">Methods</span></a><span class="pill" style="height:22px;align-self:center;margin-left:4px;font-size:10.5px">7 of 26 learned</span></div>
+  <section class="win" aria-label="Manual library" style="position:absolute;left:10px;right:10px;top:338px;height:282px;padding:0 0 0 0">
+    <div style="display:grid;grid-template-columns:repeat(4,64px);justify-content:space-between;row-gap:18px;margin-top:-4px">
+      <span class="tile" role="img" aria-label="flying sword, Lv 5"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/5187b19fbd2a1e84923e1eed5f40dfa1" alt=""><span class="lv">Lv 5</span><span class="eqb">E</span></span>
+      <span class="tile" role="img" aria-label="mountain fist, Lv 3"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/46c0a3413a129da4c3c392a6d7c387a1" alt=""><span class="lv">Lv 3</span><span class="eqb">E</span></span>
+      <span class="tile" role="img" aria-label="vine bind, Lv 2"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/9395a449767cccdcef635d5a89ac7634" alt=""><span class="lv">Lv 2</span></span>
+      <span class="tile" role="img" aria-label="verdant heal, Lv 3"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/22061faacf069b8c3d6ed0aae9f32d0a" alt=""><span class="lv">Lv 3</span></span>
+      <span class="tile" role="img" aria-label="water mirror shield, Lv 1"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/63d0c0588246bf701c7d9c4a1a831ff7" alt=""><span class="lv">Lv 1</span></span>
+      <span class="tile" role="img" aria-label="flame palm, Lv 2"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/6bea0e569d112a5f96ec1c975fe9bef6" alt=""><span class="lv">Lv 2</span></span>
+      <span class="tile" role="img" aria-label="golden bell guard, Lv 1"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/c0d145dcc43a1060e592b6942cda5991" alt=""><span class="lv">Lv 1</span></span>
+      <span class="tile lk" role="img" aria-label="lightning spear, locked: Thunder Hawk"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/d643693f04cc4840cb27d56788fd452d" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"><span class="src st thin">Thunder Hawk</span></span>
+      <span class="tile lk" role="img" aria-label="poison mist, locked: Thousand-Year Toad"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/c59da2bfe79c27c20bbf48739e10e35d" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"><span class="src st thin">Thousand-Year Toad</span></span>
+      <span class="tile lk" role="img" aria-label="frost needle, locked: Frost Qilin"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/a87156747ece7fa5bee813be01c7368b" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"><span class="src st thin">Frost Qilin</span></span>
+      <span class="tile lk" role="img" aria-label="thousand blades, locked: Sword Saints D2"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/76e27013b14cb35c5ba4154aa702db29" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"><span class="src st thin">Sword Saints D2</span></span>
+      <span class="tile lk" role="img" aria-label="tidal wave, locked: Kraken Matriarch"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/ff15e63c1ce692536a60e7d177e1180e" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22"><span class="src st thin">Kraken Matriarch</span></span>
+    </div>
+  </section>
+  <section class="card sel" aria-label="Selected: Flying Sword" style="position:absolute;left:10px;right:10px;top:622px;height:120px;padding:0 2px;display:flex;flex-direction:column;gap:5px;color:#FFF3D6">
+    <div style="display:flex;align-items:center;gap:8px;margin-top:-4px"><span class="tile" style="width:48px;height:48px"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt="" style="width:48px;height:48px"><img src="/_blob/5187b19fbd2a1e84923e1eed5f40dfa1" alt="" style="left:8px;top:8px;width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:14px">Flying Sword</span><span class="mini g">Lv 5 · −15% CD</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.25">150% ATK, single target. +30% with a Flying Sword equipped.</span></div><div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end"><span class="mini c" style="border-color:#5FD3E0;color:#C8FBFF"><img src="/_blob/1a3ff2d6a5aeda240d8853916b792d9f" alt="" width="12" height="12">3% · 354 Qi</span><span class="mini">CD 3.4 s</span></div></div>
+    <div style="display:flex;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:5px;flex:1"><img src="/_blob/fecfc8f9ee29e9858381c7c20e6a797b" alt="" width="18" height="18"><span class="bar" style="flex:1;height:10px"><span style="width:60%"></span></span><span class="st thin" style="font-size:10.5px;color:#E9D9C0">18/30</span></span><a href="#" class="btn gold" style="width:158px;height:44px;min-height:44px;gap:4px"><span class="st" style="font-size:12.5px;color:#FFFFFF;text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08">Lv 6 · 30</span><img src="/_blob/fecfc8f9ee29e9858381c7c20e6a797b" alt="Comprehension" width="16" height="16"><span class="st" style="font-size:12.5px;color:#FFFFFF;text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08">+ 700</span><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="Spirit Stones" width="18" height="18"></a></div>
+  </section>
+  <nav class="nav" aria-label="Character sections">
+    <div class="fade" aria-hidden="true"></div>
+    <img class="ledge" src="/_blob/0cceae436ae8089344b4a87a0b773119" alt="" width="390" height="16">
+    <div class="tabs">
+      <a href="F31_Overview.dc.html"><span class="med"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="st" style="font-size:10px;color:#FFF3D6">Overview</span></a>
+      <a href="F30_Equipment.dc.html"><span class="med"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6L9 21l-6-6z"/><path d="M3 15l6 6M18 2l4 4"/></svg></span><span class="st" style="font-size:10px;color:#FFF3D6">Equipment</span></a>
+      <a href="F33_Techniques.dc.html" aria-current="page"><span class="glow" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="med on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3z"/><path d="M21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></span><span class="st" style="font-size:10px;color:#C8FFE6">Techniques</span></a>
+      <a href="F34_Bag.dc.html"><span class="med"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8c-3 2-5 5-5 9a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4c0-4-2-7-5-9"/><path d="M8 8h8l-1-4H9z"/></svg></span><span class="st" style="font-size:10px;color:#FFF3D6">Bag</span></a>
+      <a href="#" aria-label="Pets, unlocks at Nascent Soul 1"><span class="med lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFE7A0" aria-hidden="true"><circle cx="6" cy="10" r="2.2"/><circle cx="18" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><path d="M12 10c-3.5 0-6 3-6 6a3 3 0 0 0 3 3c1 0 2-.5 3-.5s2 .5 3 .5a3 3 0 0 0 3-3c0-3-2.5-6-6-6z"/></svg><img class="lk" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="20" height="20"></span><span class="st" style="font-size:10px;color:#9A8A7A">Pets</span></a>
+      <a href="F35_Cosmetics.dc.html"><span class="med"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3l3 3 3-3 5 3-2 6-2-1v10H8V11l-2 1-2-6z"/><path d="M12 6v7"/></svg></span><span class="st" style="font-size:10px;color:#FFF3D6">Cosmetics</span></a>
+    </div>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Combat settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board: the Battle screen (Thunder Peak · Zone 2) under the Combat settings sheet ---- */
+.lay{position:absolute;left:0;top:0;width:390px;height:560px;background-repeat:repeat-x;background-size:780px 560px}
+.lay.far{background-image:url("/_blob/849b94a7d920bd6bb10e98aa33e0f2ca")}
+.lay.mid{background-image:url("/_blob/ceb6c568e9ddeafd6a6e7a1ad43e3c0e");background-position:-120px 0}
+.lay.near{background-image:url("/_blob/f74fe6cb6b2ee421a7e19937e13f9ca4");background-position:-300px 0}
+.pill{display:flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.pill b{color:#FFE7A0;font-weight:800}
+.shadow{position:absolute;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,30,.55),rgba(20,8,30,0))}
+.hbar{position:relative;height:9px;border-radius:5px;background:#1A0804;border:1.5px solid #E8B657;box-shadow:0 0 0 1.2px #2A1008;overflow:hidden}
+.hbar>i{position:absolute;left:0;top:0;bottom:0}
+.hbar>i.hp{background:linear-gradient(#FF9A86,#F0503A 45%,#A81A0E)}
+.hbar>i.qi{background:linear-gradient(#C8FBFF,#5FD3E0 45%,#1A8E98)}
+.tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#FFFFFF;box-shadow:0 0 0 1px #2A1008}
+/* zone progress rail (same recipe as the Battle board) */
+.rail{position:absolute;left:34px;right:8px;top:22px;height:14px;border-radius:7px;background:linear-gradient(#5A2A16,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.rail::before{content:"";position:absolute;inset:3px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 11px,rgba(20,8,4,.55) 11px 13px)}
+.railfill{position:absolute;left:2px;top:2px;bottom:2px;border-radius:5px;background:linear-gradient(#FFF6C8,#FFD45A 40%,#E8A030);box-shadow:0 0 8px rgba(255,212,90,.9)}
+.railhead{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(closest-side,#FFFFFF,rgba(255,226,140,.9) 45%,rgba(255,180,60,0))}
+.plaque{position:absolute;top:0;width:104px;margin-left:-52px;text-align:center;padding:3px 0 2px;font-size:11.5px;border-radius:7px;background:linear-gradient(#FFE7A0,#D6A443 55%,#8A5A1E);border:1.5px solid #2A1008;box-shadow:0 2px 0 rgba(20,8,4,.5)}
+.plaque::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#2A1008;border-bottom:0}
+.stn{position:absolute;top:30px;width:28px;height:36px}
+.stn .cord{position:absolute;left:13px;top:0;width:2px;height:8px;background:#E8B657;box-shadow:0 0 0 1px #2A1008}
+.disc{position:absolute;left:0;top:7px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #2A1008;display:grid;place-items:center;font-size:16px;line-height:1;box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5)}
+.disc.done{background:radial-gradient(circle at 38% 30%,#9AFFD8,#2FC49A 55%,#0E6A50);color:#0E3A2C}
+.disc.now{background:radial-gradient(circle at 38% 30%,#FFF6C8,#E8B657 55%,#8A5A1E);color:#4A0A04}
+.disc.todo{background:radial-gradient(circle at 38% 30%,#8A6A50,#4A2A16);color:#C9B49A}
+.disc.boss{width:32px;height:32px;left:-2px;top:6px;overflow:hidden;background:#1A2448;box-shadow:inset 0 0 0 2px #E0533D,0 2px 0 rgba(20,8,4,.5);filter:grayscale(.85) brightness(.6)}
+/* combat-art medallions */
+.skw{position:relative;width:54px;height:54px;flex:none}
+.skw .face{position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);overflow:hidden;display:grid;place-items:center}
+.skw .veil{position:absolute;left:0;right:0;bottom:0;background:rgba(10,6,18,.72);border-top:1.5px solid rgba(255,231,160,.55)}
+.skw .cost{position:absolute;right:-6px;bottom:-4px;font:800 10px/14px "Baloo 2",sans-serif;padding:0 4px;border-radius:7px;background:linear-gradient(#1A8E98,#0E5A62);color:#FFFFFF;border:1.5px solid #2A1008}
+.zbtn{position:relative;width:68px;height:76px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lslot{position:relative;width:46px;height:46px;flex:none}
+.lslot img.fr{position:absolute;inset:0;width:46px;height:46px}
+.lslot img.it{position:absolute;left:8px;top:8px;width:30px;height:30px}
+.lslot .ct{position:absolute;right:-5px;bottom:-5px;font:800 11px/15px "Baloo 2",sans-serif;padding:0 5px;border-radius:8px;background:#2A1008;color:#FFF3D6;border:1.5px solid #E8B657}
+/* ---- the settings sheet ---- */
+.sheet{position:absolute;left:12px;right:12px;top:104px;z-index:9;border-radius:18px;padding:14px 16px 16px;background:linear-gradient(#5A2A16,#2A1008 70%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px #D6A443,0 14px 36px rgba(0,0,0,.65)}
+.srow{display:flex;flex-direction:column;gap:6px}
+.strack{position:relative;box-sizing:border-box;height:16px;border:solid transparent;border-width:8px;border-image:url("/_blob/e704221115cd8162cf472bd8a9e3b248") 16 fill stretch}
+.strack>i{position:absolute;left:-4px;top:-3px;height:6px;border-radius:3px}
+.strack>i.hp{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E);box-shadow:0 0 6px rgba(240,80,58,.7)}
+.strack>i.hp2{background:linear-gradient(#FFC2B4,#D8604A 55%,#8E2A1A)}
+.strack>i.qi{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98);box-shadow:0 0 6px rgba(95,211,224,.7)}
+.strack>i.pill{background:linear-gradient(#FFE7A0,#E8A030);box-shadow:0 0 6px rgba(232,160,48,.7)}
+.strack>img{position:absolute;top:-14px;width:28px;height:28px;margin-left:-14px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.hint{font-size:11.5px;color:#E9D9C0;line-height:1.35;font-weight:700}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:linear-gradient(#1A1428 0,#1A1428 560px,#2A1008 844px)">
+
+  <!-- ===== BATTLE SCREEN BEHIND (Thunder Peak · Zone 2, mid-fight) ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:560px;overflow:hidden">
+    <div class="lay far"></div><div class="lay mid"></div><div class="lay near"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(rgba(14,8,20,.55),rgba(14,8,20,0))"></div>
+  </div>
+
+  <!-- fighters -->
+  <div class="shadow" style="left:34px;top:400px;width:104px" aria-hidden="true"></div>
+  <div class="shadow" style="left:252px;top:400px;width:100px" aria-hidden="true"></div>
+  <img src="/_blob/c88a10d58c6044f4cd0c30aae1c1f1a0" alt="Lin Yue, sword drawn" width="118" height="170" style="position:absolute;left:26px;top:236px">
+  <img src="/_blob/1a0a5f847ff18002e512fba8deab3d9c" alt="Static Wisp" width="123" height="100" style="position:absolute;left:242px;top:298px">
+  <!-- hero HUD -->
+  <div style="position:absolute;left:36px;top:186px;width:98px;display:flex;flex-direction:column;gap:3px;z-index:5">
+    <span style="display:flex;align-items:center;gap:4px"><span class="brush" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#FFE7A0;background:radial-gradient(circle at 35% 30%,#F0B040,#8A4A10);border:1.5px solid #2A1008;flex:none">金</span><span class="st" style="font-size:12px">Lin Yue</span></span>
+    <div class="hbar" style="height:10px"><i class="hp" style="width:71%"></i><span class="tick" style="left:30%"></span></div>
+    <div class="hbar" style="height:6px"><i class="qi" style="width:64%"></i></div>
+  </div>
+  <!-- enemy HUD -->
+  <div style="position:absolute;left:256px;top:262px;width:104px;display:flex;flex-direction:column;gap:3px;z-index:5">
+    <span style="display:flex;align-items:center;gap:4px"><span class="brush" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;background:#D8DDE6;border:1.5px solid #2A1008;flex:none">金</span><span class="st" style="font-size:12px">Static Wisp</span></span>
+    <div class="hbar"><i class="hp" style="width:48%"></i></div>
+  </div>
+
+  <!-- map pill + settings button (pressed) -->
+  <span style="position:absolute;left:10px;top:14px;height:34px;display:flex;align-items:center;gap:6px;padding:0 12px 0 3px;border-radius:17px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5);z-index:8">
+    <img src="/_blob/35f496d76523de3b9a628a61776c2224" alt="" width="28" height="28">
+    <span class="st" style="font-size:15px">Thunder Peak</span>
+    <span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1">· 二</span>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </span>
+  <span class="rbtn" aria-hidden="true" style="position:absolute;right:10px;top:9px;width:44px;height:44px;z-index:8;box-shadow:inset 0 0 0 2px #FFE7A0,0 0 12px rgba(255,212,90,.9)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>
+  </span>
+
+  <!-- zone progress rail: Cloud Nest 16/20 -->
+  <div role="img" aria-label="Zone 2 Cloud Nest, 16 of 20 wins; Zone 1 cleared; boss locked" style="position:absolute;left:36px;top:60px;width:318px;height:68px;z-index:8">
+    <div class="rail"><span class="railfill" style="width:48%"></span><span class="railhead" style="left:48%"></span></div>
+    <span class="stn" style="left:34px"><i class="cord"></i><span class="disc brush done">一</span></span>
+    <span class="stn" style="left:117px"><i class="cord"></i><span class="disc brush now">二</span></span>
+    <span class="stn" style="left:200px"><i class="cord"></i><span class="disc brush todo">三</span></span>
+    <span class="stn" style="left:283px"><i class="cord"></i><span class="disc boss"><img src="/_blob/319af33cac237795096abe71d8c44c46" alt="" width="150" height="100" style="position:absolute;left:-36px;top:-28px"></span></span>
+    <svg width="46" height="46" viewBox="0 0 46 46" style="position:absolute;left:-6px;top:3px" aria-hidden="true">
+      <defs><radialGradient id="pearlCore" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".45" stop-color="#FFD45A"/><stop offset="1" stop-color="#C8781A"/></radialGradient></defs>
+      <path d="M23 2 C27 8 31 6 33 11 C38 12 41 18 40 24 C40 35 32 42 23 42 C14 42 6 35 6 24 C5 18 9 12 13 11 C15 6 19 8 23 2Z" fill="#FF8A3A" opacity=".55"/>
+      <path d="M23 8 C26 12 30 11 31 16 C35 18 36 22 35 26 C34 33 29 37 23 37 C17 37 12 33 11 26 C10 22 11 18 15 16 C16 11 20 12 23 8Z" fill="#FFB84A" opacity=".75"/>
+      <circle cx="23" cy="26" r="10" fill="url(#pearlCore)" stroke="#2A1008" stroke-width="2"/>
+      <circle cx="19.5" cy="22.5" r="3" fill="#FFFFFF" opacity=".85"/>
+    </svg>
+    <span class="plaque st" style="left:166px">Cloud Nest · 16/20</span>
+  </div>
+
+  <!-- readouts -->
+  <div style="position:absolute;left:40px;right:40px;top:418px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;z-index:8">
+    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><b>7.2</b>/min</span>
+    <span class="pill"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="18" height="18"><b>17.3K</b>/h</span>
+    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><b>38</b>/h</span>
+    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF8A72" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 12H6M11 6l-6 6 6 6"/></svg>Retreat <b>~14m</b></span>
+  </div>
+
+  <!-- combat arts + boss -->
+  <div style="position:absolute;left:0;right:0;top:500px;height:96px;display:flex;justify-content:center;align-items:flex-start;gap:6px;z-index:8">
+    <span class="zbtn"><span class="skw"><span class="face" style="background:radial-gradient(circle at 38% 30%,#E9EEF5,#8C96AC 55%,#3A4256)"><img src="/_blob/5187b19fbd2a1e84923e1eed5f40dfa1" alt="" width="40" height="40"></span><span class="cost">3%</span></span><span class="st" style="font-size:10.5px">Flying Sword</span></span>
+    <span class="zbtn"><span class="skw"><span class="face" style="background:radial-gradient(circle at 38% 30%,#9ADF8A,#3E8A4A 55%,#173A1E)"><img src="/_blob/9395a449767cccdcef635d5a89ac7634" alt="" width="40" height="40"><span class="veil" style="height:55%"></span><span class="st" style="position:absolute;inset:0;display:grid;place-items:center;font-size:16px">4</span></span><span class="cost">3%</span></span><span class="st" style="font-size:10.5px;color:#C9D2E4">Vine Bind</span></span>
+    <span class="zbtn"><span class="skw"><span class="face" style="background:radial-gradient(circle at 38% 30%,#5A4A3A,#2A1A10 60%,#1A0804)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9B49A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span><span class="st" style="font-size:10.5px;color:#9A8A7A">SF 1</span></span>
+    <span aria-hidden="true" style="align-self:center;margin-top:-22px;width:14px;height:3px;border-radius:2px;background:#E8B657;box-shadow:0 0 0 1px #2A1008"></span>
+    <span class="zbtn" style="width:96px;height:96px"><span style="position:relative;width:64px;height:64px;margin-top:-8px"><img src="/_blob/808968237b9fb2ed6da88c179adbac31" alt="" width="64" height="64" style="position:absolute;inset:0"></span><span class="st" style="font-size:10.5px;color:#9A8A7A">Thunder Hawk</span></span>
+  </div>
+
+  <!-- loot feed -->
+  <div style="position:absolute;left:0;right:0;top:600px;height:112px;background:linear-gradient(#5A2A16,#2A1008);border-top:2px solid #D6A443;box-shadow:inset 0 2px 0 #2A1008"></div>
+  <div style="position:absolute;left:12px;right:12px;top:612px;display:flex;align-items:center;justify-content:space-between;z-index:8"><span class="st" style="font-size:13px;color:#FFE7A0">Loot</span><span class="st" style="font-size:11.5px;color:#F2D9A8">36 kills · Zone 2</span></div>
+  <div style="position:absolute;left:14px;right:14px;top:636px;height:56px;display:flex;align-items:center;gap:12px;z-index:8">
+    <span class="lslot"><img class="fr" src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img class="it" src="/_blob/d6826b033deac844028c9732b038304e" alt="Beast Core T3"><span class="ct">×3</span></span>
+    <span class="lslot"><img class="fr" src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img class="it" src="/_blob/27db2e184a40ffb27ca60cd5bde174e1" alt="Thunder Crystal"><span class="ct">×7</span></span>
+    <span class="lslot"><img class="fr" src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img class="it" src="/_blob/d6be0d1c3e66eea4e8347076d33971ea" alt="Spirit Crystal"><span class="ct">×2</span></span>
+    <span class="lslot"><img class="fr" src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img class="it" src="/_blob/1acd1a86343b1dfd16522b32c0c61cc8" alt="Bracers T3"><span class="ct">1</span></span>
+  </div>
+  <span style="position:absolute;right:4px;top:660px;width:56px;height:66px;z-index:8"><img src="/_blob/1e4c496ca7878ee7b89997c88a3973d7" alt="" width="56" height="56"><span class="st" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);font-size:12px">Auto</span></span>
+  <!-- activity tiles (hub geometry) -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:118px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.82) 40%,#1A0804)"></div>
+  <img src="/_blob/0cceae436ae8089344b4a87a0b773119" alt="" width="390" height="16" style="position:absolute;left:0;bottom:98px;z-index:8">
+  <div style="position:absolute;left:22px;bottom:8px;width:88px;height:102px;z-index:8"><img src="/_blob/31c716eae0c54cdb85b314c6bbfd1271" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px"><span class="chip st" style="position:absolute;right:-4px;top:0;color:#FFD9C8">Peak Z2</span><span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#FFD9C8">Battle</span></div>
+  <div style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:104px;height:114px;z-index:8"><img src="/_blob/ceab8a5090c2dff5dd050eceb500d00b" alt="" width="92" height="92" style="position:absolute;left:6px;top:2px;opacity:.95"><span class="chip st" style="position:absolute;right:-8px;top:6px;color:#B8FFE0">×1.32</span><span class="st" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:16px;color:#C8FFE6">Cultivate</span></div>
+  <div style="position:absolute;right:22px;bottom:8px;width:88px;height:102px;z-index:8"><img src="/_blob/34063c1836703951c98627949d5178ba" alt="" width="80" height="80" style="position:absolute;left:4px;top:2px;opacity:.95"><span class="chip st" style="position:absolute;right:-4px;top:0;color:#DCD6F5">×1.25</span><span class="st" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;color:#DCD6F5">Train</span></div>
+
+  <!-- ===== DIM ===== -->
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(16,6,8,.7);z-index:8"></div>
+
+  <!-- ===== COMBAT SETTINGS SHEET ===== -->
+  <div class="sheet" role="dialog" aria-label="Combat settings">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <span class="seal" style="width:40px;height:40px;font-size:15px;flex:none">战<br>法</span>
+      <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0"><span class="st" style="font-size:19px;color:#FFE7A0">Combat settings</span><span style="font-size:11px;color:#C9B49A;font-weight:800">Thunder Peak · applies to every map</span></span>
+      <button type="button" aria-label="Close" style="width:44px;height:44px;padding:0;border:0;background:none;flex:none;cursor:pointer"><img src="/_blob/0ad6f0af083292542710b205abe0d28f" alt="" width="40" height="40" style="display:block"></button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:17px">
+      <!-- Retreat point -->
+      <div class="srow" role="group" aria-label="Retreat point, 30% HP">
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span class="st" style="font-size:13.5px">Retreat point</span><span class="st" style="font-size:14px;color:#FF9A86">30% HP</span></span>
+        <div class="strack" style="margin:4px 2px 2px"><i class="hp" style="width:calc(30% + 2px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:30%"></div>
+        <span class="hint">Retreat point: the HP % where your cultivator stops fighting to avoid dying.</span>
+      </div>
+      <!-- Resume point -->
+      <div class="srow" role="group" aria-label="Resume point, 100% HP">
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span class="st" style="font-size:13.5px">Resume point</span><span class="st" style="font-size:14px;color:#FF9A86">100% HP</span></span>
+        <div class="strack" style="margin:4px 2px 2px"><i class="hp2" style="left:calc(30% - 4px);width:calc(70% + 4px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:100%"></div>
+        <span class="hint">Resume point: with a Routine, your cultivator Trains back up to this HP before fighting again.</span>
+      </div>
+      <!-- Qi floor -->
+      <div class="srow" role="group" aria-label="Qi floor, 0% Qi">
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span class="st" style="font-size:13.5px">Qi floor</span><span class="st" style="font-size:14px;color:#9AF6FF">0% Qi</span></span>
+        <div class="strack" style="margin:4px 2px 2px"><i class="qi" style="width:0"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:0"></div>
+        <span class="hint">Combat arts stop below this Qi. Set to 100% to never spend Qi in battle.</span>
+      </div>
+      <!-- Healing Pill auto-use -->
+      <div class="srow" role="group" aria-label="Healing Pill auto-use below 40% HP">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:6px"><img src="/_blob/b6cd8e0cff09f6d8a35da8dace8ea644" alt="" width="22" height="22"><span class="st" style="font-size:13.5px">Healing Pill auto-use</span></span><span class="st" style="font-size:14px;color:#FFE7A0">below 40% HP</span></span>
+        <div class="strack" style="margin:4px 2px 2px"><i class="pill" style="width:calc(40% + 2px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:40%"></div>
+        <span class="hint">Restores 30% Max HP. <b style="color:#FFE7A0">12 in your pouch</b> · refill at the Alchemy furnace.</span>
+      </div>
+    </div>
+
+    <!-- healer pet + consequence line -->
+    <div style="margin-top:14px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(26,8,4,.55);border:1.5px solid #8A5A1E">
+      <img src="/_blob/c7d46eef739579a57f1fa31bbb573e1e" alt="" width="36" height="36" style="filter:grayscale(.7) brightness(.8)">
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span class="st thin" style="font-size:12px;color:#E9D9C0">Healer pet: none yet</span><span style="font-size:11px;color:#C9B49A;line-height:1.3;white-space:normal">Pets unlock at Nascent Soul 1. A healer pet shows "Pet heals ~X HP/min" here and pushes your retreat back.</span></span>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;height:30px;border-radius:15px;background:linear-gradient(#0E6A50,#0A3F30);border:1.5px solid #3FC79A;box-shadow:0 0 0 1px #2A1008">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8FFE6" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="st thin" style="font-size:12px;color:#C8FFE6">Retreat in ~14 min · 7.2 kills/min at these settings</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

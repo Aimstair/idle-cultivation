@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Past-Life Perks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- C · Trials & the long arc: shared rules (header, text tints, chips, medallions) ---- */
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.62)}
+.hband{position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,0))}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px;z-index:6}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.muted{color:#E9D9C0}.dimt{color:#9A8A7A}.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.lav{color:#C9B8FF}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}.mini.k{border-color:#6A6A72;color:#B8B4C0}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.vio{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(154,106,232,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* button label with the dark-gold outline used on gold buttons */
+.stg{text-shadow:1.6px 0 #4A2A08,-1.6px 0 #4A2A08,0 1.6px #4A2A08,0 -1.6px #4A2A08,1.2px 1.2px #4A2A08,-1.2px 1.2px #4A2A08,1.2px -1.2px #4A2A08,-1.2px -1.2px #4A2A08,0 3px 0 #4A2A08}
+/* currency bar (Hub recipe) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ic2{position:absolute;left:-13px;top:-3px}
+.cur .v{position:absolute;right:26px;top:6px;font-size:14px}
+/* entry pips */
+.pips{display:inline-flex;gap:3px;align-items:center}
+.pips img{width:14px;height:14px}
+/* soft motion */
+@keyframes flick{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.flick{animation:flick 1.4s ease-in-out infinite}
+
+/* ---- F24 Karma: the Past-Life perk tree (Fortune branch open) ---- */
+.bg{position:absolute;inset:0;background:url("/_blob/206e6c74a2a12d92e2c9764876f93a7b") center top/390px 844px no-repeat}
+.tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(154,106,232,.28),rgba(58,30,122,.12) 45%,rgba(20,10,34,0) 70%)}
+.tabs{position:absolute;left:14px;top:72px;width:362px;display:flex;gap:4px;align-items:flex-end}
+.tabs .tab{flex:1;height:42px;gap:6px;text-decoration:none}
+.tree{position:absolute;left:14px;top:112px;width:362px;height:364px}
+.tree svg.lines{position:absolute;left:-8px;top:-8px;width:334px;height:372px;overflow:visible}
+.node{position:absolute;width:72px;height:84px;margin:-6px 0 0 -36px;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.node .m{position:relative;width:54px;height:54px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.node.own .m{background:radial-gradient(circle at 38% 28%,#EAD8FF,#9A6AE8 55%,#3A1E7A);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(154,106,232,.9)}
+.node.sel .m{box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 0 3px #FFE7A0,0 0 18px rgba(255,212,90,1)}
+.node.sel::before{content:"";position:absolute;left:4px;top:-9px;width:64px;height:64px;border-radius:50%;border:2.5px dashed rgba(255,231,160,.9);animation:spin 10s linear infinite}
+.node.lk .m{background:radial-gradient(circle at 38% 28%,#5A5A62,#34343C 60%,#18181E);box-shadow:inset 0 0 0 2px rgba(200,200,210,.3),0 3px 0 rgba(20,8,4,.45)}
+.node.lk .nm{color:#9A8A7A}
+.node .nm{font-size:9.5px;text-align:center;white-space:normal;line-height:1.05;max-width:62px}
+.node .rk{position:absolute;right:-6px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 9.5px/14px "Baloo 2",sans-serif;color:#FFF3D6}
+.node.own .rk{background:linear-gradient(#EAD8FF,#9A6AE8);color:#2A1008;border-color:#2A1008}
+.node .cost{position:absolute;left:-8px;bottom:-4px;display:inline-flex;align-items:center;gap:2px;padding:0 5px 0 3px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #9A6AE8;font:800 9.5px/14px "Baloo 2",sans-serif;color:#EAD8FF}
+.node .cost img{width:10px;height:10px}
+.node.lk .cost{border-color:#6A6A72;color:#B8B4C0}
+.node .lkb{position:absolute;right:-6px;top:-6px;width:20px;height:20px}
+.node svg.g{width:28px;height:28px}
+.pcard{position:absolute;left:14px;top:494px;width:362px;height:196px}
+.pcard .m{width:60px;height:60px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45);flex:none}
+.foot{position:absolute;left:14px;width:362px;top:708px;display:flex;align-items:center;gap:8px}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#EAD8FF;box-shadow:0 0 8px 2px rgba(201,184,255,.9);animation:rise 5s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="dim" aria-hidden="true" style="background:rgba(20,10,34,.56)"></div>
+  <div class="tint" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="mote" style="left:40px;top:760px;animation-delay:0s"></span><span class="mote" style="left:340px;top:740px;animation-delay:1.8s"></span><span class="mote" style="left:200px;top:800px;animation-delay:3.4s"></span></div>
+
+  <!-- header -->
+  <div class="hdr">
+    <button class="back" type="button" aria-label="Back"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44"></button>
+    <span class="seal hseal" aria-hidden="true">因<br>果</span>
+    <span class="st title" style="font-size:20px">Past-Life Perks</span>
+    <span class="st thin" style="position:absolute;left:113px;top:45px;font-size:10.5px;color:#EAD8FF">Karma · earned 11 · spent 7 · Life 3</span>
+    <span class="pill" style="position:absolute;right:10px;top:20px;height:28px;font-size:14px" aria-label="4 Karma available"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="" width="24" height="24"><b style="color:#EAD8FF">4</b> Karma</span>
+  </div>
+
+  <!-- branches -->
+  <div class="tabs" role="tablist" aria-label="Perk branches">
+    <a href="#" class="tab" role="tab" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9B8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 2.5 2.5 6.5 0 9-2.5-2.5-2.5-6.5 0-9z"/><path d="M3 11c4 .2 7 2.4 9 6-4-.2-7-2.4-9-6zM21 11c-4 .2-7 2.4-9 6 4-.2 7-2.4 9-6z"/></svg><span class="st thin" style="font-size:12px;color:#E9D9C0">Dao</span><span class="mini v" style="font-size:9px">3 ranks</span></a>
+    <a href="#" class="tab" role="tab" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB09A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h3v12H6zM15 6h3v12h-3zM9 12h6M3 9v6M21 9v6"/></svg><span class="st thin" style="font-size:12px;color:#E9D9C0">Body</span><span class="mini k" style="font-size:9px">0</span></a>
+    <a href="#" class="tab on" role="tab" aria-selected="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h3.5a1.8 1.8 0 0 1 0 3.6h-2a1.8 1.8 0 0 0 0 3.6h3.5"/></svg><span class="st" style="font-size:12.5px;color:#FFE7A0">Fortune</span><span class="mini g" style="font-size:9px">2 ranks</span></a>
+  </div>
+
+  <!-- the tree (Fortune): three roots, their branches -->
+  <div class="win tree" aria-label="Fortune branch">
+    <svg class="lines" viewBox="0 0 334 372" aria-hidden="true">
+      <defs><linearGradient id="f24ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAD8FF"/><stop offset="1" stop-color="#9A6AE8"/></linearGradient></defs>
+      <g fill="none" stroke="#2A1008" stroke-width="7" stroke-linecap="round">
+        <path d="M46 50V160"/><path d="M46 50 Q46 110 118 110 V160"/><path d="M46 50 Q46 110 190 110 V160"/>
+        <path d="M46 160V270"/><path d="M190 160V270"/>
+        <path d="M250 50V160"/><path d="M316 50V160"/>
+      </g>
+      <g fill="none" stroke="url(#f24ln)" stroke-width="3.5" stroke-linecap="round">
+        <path d="M46 50V160"/><path d="M46 50 Q46 110 118 110 V160"/><path d="M46 50 Q46 110 190 110 V160"/>
+      </g>
+      <g fill="none" stroke="#6A6A72" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6">
+        <path d="M46 160V270"/><path d="M190 160V270"/><path d="M250 50V160"/><path d="M316 50V160"/>
+      </g>
+    </svg>
+    <!-- roots -->
+    <button type="button" class="node own" style="left:38px;top:14px" aria-label="Merchant's Memory, rank 2 of 5, owned, 1 Karma per rank"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5" fill="#9A6AE8"/><path d="M15 13v4M13 15h4"/></svg><span class="rk">2/5</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">1</span></span><span class="st thin nm">Merchant's Memory</span></button>
+    <button type="button" class="node" style="left:242px;top:14px" aria-label="Lucky Star, rank 0 of 5, 3 Karma per rank"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="#FFE7A0" stroke="#2A1008" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="rk">0/5</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">3</span></span><span class="st thin nm">Lucky Star</span></button>
+    <button type="button" class="node" style="left:308px;top:14px" aria-label="Map Memory, rank 0 of 1, 10 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="rk">0/1</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">10</span></span><span class="st thin nm">Map Memory</span></button>
+    <!-- second row -->
+    <button type="button" class="node sel" style="left:38px;top:124px" aria-pressed="true" aria-label="Disciplined Routine, selected, rank 0 of 2, 4 Karma per rank"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg><span class="rk">0/2</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">4</span></span><span class="st thin nm">Disciplined Routine</span></button>
+    <button type="button" class="node" style="left:110px;top:124px" aria-label="Bigger Queue, rank 0 of 1, 4 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/><path d="M18 14v6M15 17h6"/></svg><span class="rk">0/1</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">4</span></span><span class="st thin nm">Bigger Queue</span></button>
+    <button type="button" class="node" style="left:182px;top:124px" aria-label="Long Meditation, rank 0 of 1, 5 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3l.6 1.6L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.4z" fill="#FFE7A0"/></svg><span class="rk">0/1</span><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">5</span></span><span class="st thin nm">Long Meditation</span></button>
+    <button type="button" class="node lk" style="left:242px;top:124px" aria-label="Bonded Weapon, locked, needs Lucky Star 2, 8 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#C8C4D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7L8 23l-7-7z"/><path d="M5 16l3 3"/></svg><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">8</span></span><span class="st thin nm">Bonded Weapon</span></button>
+    <button type="button" class="node lk" style="left:308px;top:124px" aria-label="Dungeon Sweeper, locked, needs Map Memory, 6 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#C8C4D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">6</span></span><span class="st thin nm">Dungeon Sweeper</span></button>
+    <!-- third row -->
+    <button type="button" class="node lk" style="left:38px;top:234px" aria-label="Prepared Mind, locked, needs Disciplined Routine 1, 6 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#C8C4D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v-3a6 6 0 1 1 8 0v3"/><path d="M9 11h6M12 8v6"/></svg><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">6</span></span><span class="st thin nm">Prepared Mind</span></button>
+    <button type="button" class="node lk" style="left:182px;top:234px" aria-label="Extra Hands, locked, needs Long Meditation, 10 Karma"><span class="m"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="#C8C4D0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V6a1.5 1.5 0 0 1 3 0v6"/><path d="M16 12l2-2a1.5 1.5 0 0 1 2 2l-4 6a5 5 0 0 1-9 0l-2-4a1.5 1.5 0 0 1 2.6-1.5L7 13"/></svg><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""><span class="cost"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="">10</span></span><span class="st thin nm">Extra Hands</span></button>
+    <span class="body" style="position:absolute;left:150px;top:296px;width:170px;font-size:9.5px;color:#9A8A7A;line-height:1.2;text-align:right">Fortune · 10 perks · 78 Karma in all</span>
+  </div>
+
+  <!-- selected perk -->
+  <div class="card pcard" aria-label="Selected perk: Disciplined Routine">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="m"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4A2A08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span>
+      <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
+        <span style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:16px;color:#FFE7A0">Disciplined Routine</span><span class="mini g">Fortune</span></span>
+        <span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:11px;color:#E9D9C0">Rank <b>0</b> / 2</span><span class="mini j"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B8FFE0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>needs Merchant's Memory 1</span></span>
+      </span>
+    </div>
+    <p class="body" style="margin:9px 0 0;font-size:11.5px;line-height:1.3;color:#FFF3D6"><b class="jadet">+1 Routine step</b> (3 → 4, then 5) and unlocks <b class="gold">timer / HP / Qi conditions</b> on every step, so your loop can say "Train until HP full, Meditate for 1 h".</p>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+      <span class="body" style="font-size:10px;color:#C9B49A;flex:1;line-height:1.2">Rank 2 opens <b class="lav">Prepared Mind</b>: loadouts swap by activity</span>
+      <a href="#" class="btn gold" style="width:150px;height:48px;min-height:48px" aria-label="Learn Disciplined Routine for 4 Karma"><img src="/_blob/3488e958ac5519bcc33c850568d7e826" alt="" width="22" height="22"><span class="st stg" style="font-size:15px">Learn · 4</span></a>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="foot">
+    <a href="#" class="mini" style="height:26px;font-size:10.5px;text-decoration:none;gap:5px;padding:0 9px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2D9A8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/></svg>Respec · <b class="jadet">free</b> once, then 200 Jade</a>
+    <span style="flex:1"></span>
+    <span class="mini v" style="height:26px;font-size:10.5px;padding:0 9px"><img src="/_blob/2745b04a9b0cf6fe4ec2eadea9b0e63c" alt="" width="16" height="16">Next rebirth +8 Karma</span>
+  </div>
+  <span class="body" style="position:absolute;left:14px;width:362px;top:752px;text-align:center;font-size:10px;color:#C9B49A;line-height:1.3">Karma never resets and Jade never buys it · Owned perks: Merchant's Memory 2, Old Habits, Lingering Qi 2 (Dao)</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

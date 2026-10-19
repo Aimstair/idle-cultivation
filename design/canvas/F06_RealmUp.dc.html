@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breakthrough · Realm reached</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board ---- */
+@keyframes rayspin{to{transform:rotate(360deg)}}
+.burst{position:absolute;left:5px;top:120px;width:380px;height:380px;animation:rayspin 40s linear infinite;transform-origin:center}
+.halo{position:absolute;left:85px;top:200px;width:220px;height:220px;border-radius:50%;border:2.5px dashed rgba(255,231,160,.9);animation:spin 18s linear infinite}
+.halo2{position:absolute;left:105px;top:220px;width:180px;height:180px;border-radius:50%;border:1.5px dotted rgba(255,246,214,.9);animation:spin 26s linear infinite reverse}
+.mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.v{background:#E6DCFF;box-shadow:0 0 8px 2px rgba(154,106,232,.9)}
+.schip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 4px;border-radius:13px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12.5px;color:#FFF3D6;white-space:nowrap}
+.schip b{color:#FFE7A0;font-weight:800}
+.path{position:absolute;width:88px;height:86px;text-decoration:none}
+.path .d{position:absolute;left:50%;top:0;transform:translateX(-50%);width:58px;height:58px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),radial-gradient(circle,#5A2A16,#2A1008);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.85),0 0 12px rgba(255,212,90,.55),0 3px 0 rgba(20,8,4,.45)}
+.path .d img{position:absolute;left:5px;top:5px;width:44px;height:44px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.4))}
+.path .nm{position:absolute;left:-4px;right:-4px;top:62px;text-align:center;font-size:11px;line-height:1;white-space:normal}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1A1030">
+
+  <!-- ===== THE HEAVENS OPEN: night sky, light pours down ===== -->
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ru-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1030"/><stop offset=".35" stop-color="#3A2A6E"/><stop offset=".6" stop-color="#5A3C8E"/><stop offset="1" stop-color="#1E1428"/></linearGradient>
+      <radialGradient id="ru-light" cx="50%" cy="36%" r="50%"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD45A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD45A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ru-pillar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".85"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ru-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A48"/><stop offset="1" stop-color="#140C20"/></linearGradient>
+      <linearGradient id="ru-mtn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3478"/><stop offset="1" stop-color="#241640"/></linearGradient>
+    </defs>
+    <rect width="390" height="844" fill="url(#ru-sky)"/>
+    <g fill="#FFF6C8"><circle cx="40" cy="80" r="1.6"/><circle cx="120" cy="40" r="1.2"/><circle cx="300" cy="60" r="1.8"/><circle cx="350" cy="130" r="1.3"/><circle cx="60" cy="200" r="1.2"/><circle cx="340" cy="250" r="1.6"/><circle cx="24" cy="330" r="1.4"/><circle cx="372" cy="360" r="1.2"/></g>
+    <path d="M160 0 H230 L300 470 H90 Z" fill="url(#ru-pillar)" opacity=".55"/>
+    <circle cx="195" cy="300" r="230" fill="url(#ru-light)"/>
+    <path d="M0 844 V640 Q50 580 110 620 Q160 560 220 610 Q280 550 340 600 Q370 580 390 600 V844Z" fill="url(#ru-mtn2)"/>
+    <path d="M0 844 V700 Q70 650 130 690 Q200 640 260 690 Q320 650 390 680 V844Z" fill="url(#ru-mtn)"/>
+    <g fill="#FFF6C8"><circle class="spark" cx="90" cy="250" r="3"/><circle class="spark" cx="300" cy="210" r="3.4" style="animation-delay:.6s"/><circle class="spark" cx="320" cy="400" r="2.6" style="animation-delay:1.2s"/><circle class="spark" cx="70" cy="420" r="2.6" style="animation-delay:1.8s"/><circle class="spark" cx="150" cy="150" r="2.2" style="animation-delay:.3s"/><circle class="spark" cx="250" cy="130" r="2.2" style="animation-delay:1.5s"/></g>
+  </svg>
+  <img class="burst" src="/_blob/7aa910ec39beee814bf16912f4ec06f8" alt="" width="380" height="380" aria-hidden="true">
+  <span class="halo" aria-hidden="true"></span><span class="halo2" aria-hidden="true"></span>
+
+  <!-- the cultivator, the golden core becoming a nascent soul -->
+  <img src="/_blob/b68f557f5a6eb6f8abc4c99aae55b43c" alt="" width="236" height="354" class="bob" style="position:absolute;left:77px;top:112px;animation-duration:4s;filter:drop-shadow(0 0 18px rgba(255,236,190,.75))">
+  <span aria-hidden="true" class="pulse" style="position:absolute;left:169px;top:232px;width:52px;height:52px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,220,.95),rgba(255,214,120,0));mix-blend-mode:screen;animation-duration:2.6s"></span>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+    <span class="mote" style="left:120px;top:470px;animation-delay:0s"></span><span class="mote v" style="left:250px;top:480px;animation-delay:.7s"></span><span class="mote" style="left:170px;top:460px;animation-delay:1.4s"></span><span class="mote v" style="left:220px;top:470px;animation-delay:2.1s"></span><span class="mote" style="left:90px;top:430px;animation-delay:2.8s"></span><span class="mote v" style="left:290px;top:440px;animation-delay:3.5s"></span>
+  </div>
+
+  <!-- the realm seal -->
+  <div style="position:absolute;left:50%;top:26px;transform:translateX(-50%) rotate(-6deg);width:86px;height:86px">
+    <img src="/_blob/e17d5a7b09140cc5d5a83275b77a5c6f" alt="" width="86" height="86" style="position:absolute;inset:0;filter:drop-shadow(0 4px 0 rgba(20,8,4,.45))">
+    <span class="brush" style="position:absolute;inset:0;display:grid;place-items:center;font-size:30px;line-height:.9;text-align:center;color:#FFE7A0;text-shadow:0 1.5px 0 #5A0A04">元<br>婴</span>
+  </div>
+
+  <!-- title -->
+  <div style="position:absolute;left:0;right:0;top:474px;text-align:center">
+    <span class="lbl" style="display:block;color:#FFE7A0;text-shadow:0 1px 0 #2A1008;letter-spacing:2px">Realm reached</span>
+    <span class="st" style="display:block;font-size:36px;margin-top:4px">Nascent Soul</span>
+    <span class="st thin" style="display:block;font-size:12px;color:#E9D9C0;margin-top:7px">Golden Core 9 → Nascent Soul 1 · Tribulation II cleared</span>
+  </div>
+
+  <!-- stat jumps -->
+  <div style="position:absolute;left:0;right:0;top:548px;display:flex;justify-content:center;gap:6px">
+    <span class="schip"><img src="/_blob/09f25abc810c1f50a52fe86466388851" alt="" width="22" height="22">ATK <b>×2.5</b></span>
+    <span class="schip"><img src="/_blob/1a3ff2d6a5aeda240d8853916b792d9f" alt="" width="22" height="22">Qi rate <b>×5</b></span>
+    <span class="schip"><img src="/_blob/6b3db8712fc81758092d9d1bfbfa0036" alt="" width="22" height="22">Max Qi <b>8.59M</b></span>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:582px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:11.5px;color:#E9D9C0">
+    <span>Tribulation rewards:</span><img src="/_blob/72101f3852f2a6ce80e7e05987b2e268" alt="" width="20" height="20"><b style="color:#FFF3D6">Thunder Essence ×6</b><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="" width="20" height="20"><b style="color:#FFF3D6">Jade ×80</b>
+  </div>
+
+  <!-- new paths -->
+  <span class="lbl" style="position:absolute;left:0;right:0;top:608px;text-align:center;color:#FFE7A0;text-shadow:0 1px 0 #2A1008;letter-spacing:2px">New paths open</span>
+  <a href="#" class="path" style="left:14px;top:626px"><span class="d"><img src="/_blob/c7d46eef739579a57f1fa31bbb573e1e" alt=""></span><img src="/_blob/0ef10ff8324a6418fff2d55c4c3567c2" alt="" width="30" height="16" style="position:absolute;right:2px;top:-6px"><span class="st nm">Pets</span></a>
+  <a href="#" class="path" style="left:102px;top:626px"><span class="d"><img src="/_blob/cccb2d14333734676064ee76456cea53" alt=""></span><span class="chip st thin" style="position:absolute;right:4px;top:-4px;font-size:10px;color:#FFE7A0">3/3</span><span class="st nm">3rd worker slot</span></a>
+  <a href="#" class="path" style="left:198px;top:626px"><span class="d"><img src="/_blob/5254ee4e82bbbdaee85b121197892821" alt=""></span><span class="st nm">Beast Valley<br><span style="font-size:9.5px;color:#DCD6F5">Dungeon 3</span></span></a>
+  <a href="#" class="path" style="left:288px;top:626px"><span class="d"><img src="/_blob/6062ab7bd25e491bd7f87d31623ba73c" alt=""></span><span class="st nm">Ghost Mist Wilds<br><span style="font-size:9.5px;color:#DCD6F5">Region 4</span></span></a>
+
+  <!-- memory fragment -->
+  <a href="#" class="parch" aria-label="Memory Fragment V, open the Past Life journal" style="position:absolute;left:22px;right:22px;top:716px;height:58px;display:flex;align-items:center;gap:8px;padding:0 2px;text-decoration:none">
+    <img src="/_blob/619b711104a5b269fe4d748cf2a5dedc" alt="" width="40" height="40" style="flex:none;margin:-6px 0 -6px -8px">
+    <span style="flex:1;line-height:1.2;font-size:11.5px;color:#3A1A0C;margin:-8px 0"><span class="lbl ink2" style="display:block;font-size:9.5px">Memory Fragment V</span><i>"A soul does not forget the one who betrayed it."</i></span>
+  </a>
+
+  <!-- consolidating -->
+  <div style="position:absolute;left:22px;right:110px;top:792px;display:flex;align-items:center;gap:8px">
+    <span class="bar qi" style="flex:1;height:12px"><span style="width:6%"></span></span>
+    <span class="st thin" style="font-size:11px;color:#9AF6FF">Consolidating…</span>
+  </div>
+  <span style="position:absolute;left:22px;top:812px;font-size:10.5px;color:#E9D9C0">New pool 0.5M / 8.59M · Qi refills before it grows again</span>
+
+  <!-- continue -->
+  <a href="#" aria-label="Continue" style="position:absolute;right:18px;top:776px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);border:3px solid #FFFFFF;box-shadow:0 0 0 2.5px #2A1008,0 0 18px rgba(63,199,154,.9),0 4px 0 2.5px rgba(20,8,4,.5);display:grid;place-items:center;text-decoration:none"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="#2A1008" stroke-width="6"/><path d="M5 12l5 5 9-10"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

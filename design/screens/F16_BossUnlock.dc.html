@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boss defeat · unlock storyboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+/* ---- this board: 4 phone frames (390×844 at ×0.88) + captions ---- */
+.fr{position:absolute;top:28px;width:343px;height:743px;border-radius:26px;overflow:hidden;border:3px solid #2A1008;box-shadow:0 0 0 2px #D6A443,0 16px 40px rgba(0,0,0,.6);background:#1E1A2A}
+.ph{position:absolute;left:0;top:0;width:390px;height:844px;overflow:hidden;transform:scale(.8795);transform-origin:0 0;font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.cap{position:absolute;top:792px;width:343px;display:flex;flex-direction:column;gap:6px}
+.cap .d{font-size:13px;line-height:1.45;color:#E9D9C0;white-space:normal}
+.rbanner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/map/banner_region.svg") 0 60 fill stretch;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.sub{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 1px;border-radius:9px;border:1.5px solid #E8B657;box-shadow:0 2px 0 rgba(20,8,4,.4);background:linear-gradient(#3A190C,#1A0804)}
+.plate{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;width:0}
+.plate .rbanner{position:relative}
+.plate .el{position:absolute;left:-16px;top:2px;width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.isl{position:absolute;width:180px;height:162px;margin:-81px 0 0 -90px}
+.isl.lock{filter:saturate(.45) brightness(.62)}
+.fog{position:absolute;pointer-events:none}
+.node{position:absolute;width:0;height:0}
+.num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;line-height:1;color:#FFFFFF;text-shadow:0 0 2px #2A1008,0 2px 0 #2A1008}
+.pin{position:absolute;width:40px;height:52px;margin-left:-20px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.45))}
+.pin .face{position:absolute;left:9px;top:7px;width:22px;height:22px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)}
+.pin .face img{position:absolute;left:-19px;top:-5px;width:60px;height:90px}
+.lair{position:absolute;left:195px;top:110px;width:0;height:0}
+.lair .med{position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:4px solid #C21E10;box-shadow:0 0 0 2.5px #2A1008,inset 0 0 0 2px #FFE7A0,0 5px 0 2.5px rgba(20,8,4,.5);background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A)}
+.lair .med img{position:absolute;left:-137px;top:-120px;width:560px;height:373px}
+.beat{position:absolute;left:-16px;top:-14px;width:62px;height:62px;border-radius:12px;background:radial-gradient(circle at 40% 35%,#F04A30,#9E1208);border:3px solid #FFE7A0;box-shadow:0 0 0 2px #2A1008,0 0 18px rgba(240,74,48,.7);display:grid;place-items:center;font-size:26px;line-height:.9;color:#FFE7A0;text-align:center;transform:rotate(-12deg)}
+.gseal{position:absolute;width:150px;height:150px;border-radius:18px;background:radial-gradient(circle at 40% 35%,#F04A30,#9E1208);border:5px solid #FFE7A0;box-shadow:0 0 0 3px #2A1008,0 0 34px rgba(240,74,48,.8),0 14px 0 3px rgba(20,8,4,.45);display:grid;place-items:center;font-size:62px;line-height:.9;color:#FFE7A0;text-align:center;transform:rotate(-12deg)}
+.mseal{position:absolute;width:30px;height:30px;border-radius:6px;background:radial-gradient(circle at 40% 35%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 rgba(20,8,4,.5);display:grid;place-items:center;font-size:12px;line-height:.9;color:#FFE7A0;text-align:center;transform:rotate(-12deg)}
+.bossbanner{position:absolute;left:50%;transform:translateX(-50%);font:800 18px "Baloo 2",sans-serif;padding:5px 16px 4px;border-radius:12px;border:2.5px solid #2A1008;background:linear-gradient(#FF9A7A,#C21E10);color:#FFFFFF;white-space:nowrap;box-shadow:0 4px 0 rgba(20,8,4,.5);text-shadow:0 2px 0 #4A0A04}
+.plaque{position:absolute;width:150px;margin-left:-75px;text-align:center;padding:4px 0 3px;font-size:13px;border-radius:8px;background:linear-gradient(#FFE7A0,#D6A443 55%,#8A5A1E);border:1.5px solid #2A1008;box-shadow:0 2px 0 rgba(20,8,4,.5)}
+.rod{height:16px;border-radius:8px;background:linear-gradient(#8A4A26,#5A2A16 55%,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 3px 0 rgba(20,8,4,.5);position:relative}
+.rod::before,.rod::after{content:"";position:absolute;top:-3px;width:16px;height:18px;border-radius:5px;background:linear-gradient(#FFF6C8,#FFD45A 50%,#D69A2A);border:2px solid #2A1008;box-sizing:border-box}
+.rod::before{left:-8px}.rod::after{right:-8px}
+.prow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(122,90,68,.14);border:1.5px solid rgba(122,90,68,.45);font-size:12px;color:#3A1A0C;font-weight:800;white-space:nowrap}
+.mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9)}
+</style>
+</helmet>
+<div class="ic" style="width:1704px;height:980px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2E2640,#1E1A2A 60%,#140F1C)">
+  <span class="st" style="position:absolute;left:24px;top:8px;font-size:13px;color:#C9B49A">Boss defeat → unlock · ~3 s · plays on the Stage map, then pulls back to the Region map</span>
+
+  <!-- ======================= FRAME 1 · THE SEAL FALLS ======================= -->
+  <div class="fr" style="left:124px"><div class="ph">
+    <img src="@/art/bg/maps/stage/stage_map06.svg" alt="" width="390" height="1688" style="position:absolute;left:4px;top:-266px">
+    <!-- shake flash -->
+    <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(255,255,255,.12)"></div>
+    <!-- lair: portrait cracks and greys -->
+    <div class="lair" aria-hidden="true">
+      <span class="med"><img src="@/art/monsters/m06_hawk.png" alt="" style="filter:grayscale(.9) brightness(.6)"></span>
+      <svg width="110" height="110" viewBox="0 0 110 110" style="position:absolute;left:-55px;top:-55px" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" opacity=".9"><path d="M20 28 L44 46 L38 62 L58 78 L54 96"/><path d="M44 46 L66 40 L80 52 L92 48"/><path d="M38 62 L24 72"/><path d="M58 78 L76 84"/></g><g fill="none" stroke="#2A1008" stroke-width="1" opacity=".7"><path d="M22 30 L46 48 L40 64 L60 80"/></g></svg>
+    </div>
+    <!-- shockwave + ink splatter -->
+    <svg width="390" height="400" viewBox="0 0 390 400" style="position:absolute;left:0;top:0" aria-hidden="true">
+      <circle cx="195" cy="150" r="96" fill="none" stroke="#FFF3D6" stroke-width="3" opacity=".7"/>
+      <circle cx="195" cy="150" r="128" fill="none" stroke="#FFF3D6" stroke-width="1.5" opacity=".35"/>
+      <g fill="#8E0A04" opacity=".85"><circle cx="96" cy="112" r="7"/><circle cx="84" cy="140" r="3"/><circle cx="300" cy="96" r="5"/><circle cx="318" cy="130" r="8"/><circle cx="132" cy="236" r="4"/><circle cx="276" cy="232" r="6"/><circle cx="214" cy="52" r="4"/><circle cx="160" cy="70" r="2.5"/><circle cx="250" cy="250" r="3"/><circle cx="330" cy="200" r="3.5"/></g>
+      <g stroke="#8E0A04" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M98 118 l-14 -16"/><path d="M322 128 l16 -12"/><path d="M276 234 l10 14"/><path d="M130 236 l-12 12"/></g>
+      <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M12 150 h22 M8 164 h14"/><path d="M356 150 h22 M368 164 h14"/></g>
+    </svg>
+    <span class="gseal brush" style="left:120px;top:76px">击<br>败</span>
+    <span class="bossbanner" style="top:262px">Thunder Hawk defeated</span>
+    <!-- the rest of the map at this moment: ground still sealed, zones all cleared -->
+    <a href="#" class="node" style="left:308px;top:206px"><img src="@/art/ui/kit/map/node_ground_train.svg" alt="" width="52" height="52" style="position:absolute;left:-26px;top:-26px;filter:grayscale(.6) brightness(.72)"><img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="22" height="22" style="position:absolute;left:12px;top:-30px"><span class="plate" style="left:0;top:34px"><span class="rbanner" style="width:150px"><span class="st" style="font-size:11.5px;color:#E9D9C0">Thunderstruck Summit</span></span></span></a>
+    <a href="#" class="node" style="left:130px;top:460px"><img src="@/art/ui/kit/map/node_stage_cleared.svg" alt="" width="50" height="50" style="position:absolute;left:-25px;top:-25px"><span class="brush num" style="color:#0E3A2C;text-shadow:none">三</span><span class="mseal brush" style="left:10px;top:-30px">击<br>败</span><span class="plate" style="left:0;top:30px"><span class="rbanner" style="width:146px"><span class="st" style="font-size:12px">Lightning Crown</span></span></span></a>
+    <a href="#" class="node" style="left:270px;top:750px"><img src="@/art/ui/kit/map/node_stage_cleared.svg" alt="" width="50" height="50" style="position:absolute;left:-25px;top:-25px"><span class="brush num" style="color:#0E3A2C;text-shadow:none">二</span><span class="mseal brush" style="left:10px;top:-30px">击<br>败</span><span class="plate" style="left:0;top:30px"><span class="rbanner" style="width:120px"><span class="st" style="font-size:12px">Cloud Nest</span></span></span></a>
+    <span class="pin" style="left:118px;top:92px"><img src="@/art/ui/kit/map/marker_player.svg" alt="" width="40" height="52" style="position:absolute;inset:0"><span class="face"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt=""></span></span>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+    <span style="position:absolute;left:50%;top:13px;transform:translateX(-50%);height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;border-radius:18px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5)"><img src="@/art/ui/kit/rarity/el_metal.svg" alt="" width="28" height="28"><span class="st" style="font-size:16px">Thunder Peak</span></span>
+  </div></div>
+  <div class="cap" style="left:124px">
+    <span class="st" style="font-size:14px;color:#FF9A86">0.0 – 0.8 s</span>
+    <span class="st" style="font-size:21px">1 · The seal falls</span>
+    <span class="d">The boss portrait cracks and greys out. A giant red 击败 seal slams onto the lair from above (scale 2.6 → 1, 160 ms), with an 8 px screen shake, ink splatter, a gong and a heavy haptic. The red banner drops in with a bounce.</span>
+  </div>
+
+  <!-- ======================= FRAME 2 · THE PATH IGNITES ======================= -->
+  <div class="fr" style="left:495px"><div class="ph">
+    <img src="@/art/bg/maps/stage/stage_map06.svg" alt="" width="390" height="1688" style="position:absolute;left:0;top:-60px">
+    <!-- golden Qi races from the lair up the trail into the clouds -->
+    <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+      <defs><filter id="qglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><radialGradient id="marsh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9ADF8A" stop-opacity=".9"/><stop offset="1" stop-color="#9ADF8A" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="250" cy="40" rx="120" ry="60" fill="url(#marsh)"/>
+      <path d="M195 300 C200 240 176 190 186 130 C194 86 224 56 252 22" fill="none" stroke="#FFD45A" stroke-width="18" opacity=".6" filter="url(#qglow)"/>
+      <path d="M195 300 C200 240 176 190 186 130 C194 86 224 56 252 22" fill="none" stroke="#FFF6C8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M195 300 C200 240 176 190 186 130 C194 86 224 56 252 22" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/>
+      <path d="M195 360 C190 420 150 520 134 600" fill="none" stroke="#FFD45A" stroke-width="12" opacity=".35" filter="url(#qglow)"/>
+      <path d="M195 360 C190 420 150 520 134 600" fill="none" stroke="#FFE7A0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 15"/>
+    </svg>
+    <span class="mote" style="left:186px;top:214px"></span><span class="mote" style="left:198px;top:170px;width:4px;height:4px"></span><span class="mote" style="left:206px;top:110px"></span><span class="mote" style="left:232px;top:62px;width:8px;height:8px"></span><span class="mote" style="left:170px;top:250px;width:4px;height:4px"></span><span class="mote" style="left:260px;top:30px;width:5px;height:5px"></span>
+    <!-- lair now stamped -->
+    <div class="lair" style="top:320px" aria-hidden="true"><span class="med"><img src="@/art/monsters/m06_hawk.png" alt="" style="filter:grayscale(.9) brightness(.6)"></span><span class="beat brush">击<br>败</span></div>
+    <!-- the ground breaks its seal -->
+    <div style="position:absolute;left:305px;top:410px;width:0;height:0">
+      <img src="@/art/ui/kit/rewards/burst_levelup.svg" alt="" width="170" height="170" style="position:absolute;left:-85px;top:-85px;opacity:.95">
+      <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;left:-60px;top:-60px" aria-hidden="true"><g fill="#FFD45A" stroke="#2A1008" stroke-width="1.5"><path d="M20 30 l12 -6 l-2 12z"/><path d="M96 22 l10 8 l-12 4z"/><path d="M104 78 l8 10 l-14 -2z"/><path d="M14 86 l10 4 l-6 10z"/></g><g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M28 12 l6 -10 M92 8 l-4 -8 M112 56 l10 2 M8 60 l-8 -2"/></g></svg>
+      <img src="@/art/ui/kit/map/node_ground_train.svg" alt="" width="60" height="60" style="position:absolute;left:-30px;top:-30px;filter:drop-shadow(0 0 10px rgba(255,231,160,.9))">
+      <span class="plaque st" style="left:0;top:42px">Ground unlocked</span>
+      <span class="st thin" style="position:absolute;left:-150px;top:72px;width:220px;text-align:right;font-size:11px;color:#DCD6F5">Thunderstruck Summit · Train ×1.35</span>
+    </div>
+    <!-- zone 3 cleared, below -->
+    <a href="#" class="node" style="left:130px;top:670px"><img src="@/art/ui/kit/map/node_stage_cleared.svg" alt="" width="50" height="50" style="position:absolute;left:-25px;top:-25px"><span class="brush num" style="color:#0E3A2C;text-shadow:none">三</span><span class="mseal brush" style="left:10px;top:-30px">击<br>败</span><span class="plate" style="left:0;top:30px"><span class="rbanner" style="width:146px"><span class="st" style="font-size:12px">Lightning Crown</span></span></span></a>
+    <!-- clouds at the top begin to glow green: Poison Marsh beyond -->
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="220" height="128" style="left:-60px;top:-30px;opacity:.9">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="240" height="140" style="left:150px;top:-50px;opacity:.75">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="200" height="116" style="left:260px;top:10px;opacity:.8">
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(14,8,20,.5),rgba(14,8,20,0))"></div>
+    <!-- progress chip: last bead fills -->
+    <span style="position:absolute;left:12px;top:14px;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px 0 10px;border-radius:16px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5)"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="13" height="13"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="13" height="13"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="13" height="13" style="filter:drop-shadow(0 0 5px #FFE7A0)"><span class="st" style="font-size:12.5px;margin-left:4px">Thunder Peak complete</span></span>
+  </div></div>
+  <div class="cap" style="left:495px">
+    <span class="st" style="font-size:14px;color:#FF9A86">0.8 – 1.8 s</span>
+    <span class="st" style="font-size:21px">2 · The path ignites</span>
+    <span class="d">Golden Qi pours out of the lair and races up the trail into the clouds, which start to glow with the next land's colour. The sealed Training Ground beside the lair bursts its lock ("Ground unlocked"). The island's last jade bead fills.</span>
+  </div>
+
+  <!-- ======================= FRAME 3 · THE CLOUDS PART ======================= -->
+  <div class="fr" style="left:866px"><div class="ph">
+    <img src="@/art/bg/maps/region3_thunder_spine.svg" alt="" width="390" height="1688" style="position:absolute;left:0;top:-850px">
+    <!-- the lit path -->
+    <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+      <defs><filter id="pglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <path d="M150 600 C200 530 230 500 262 450 M250 372 C220 320 180 280 146 214" fill="none" stroke="#FFD45A" stroke-width="14" opacity=".6" filter="url(#pglow)"/>
+    </svg>
+    <div aria-hidden="true">
+      <img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:146px;top:588px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:166px;top:560px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:188px;top:533px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:210px;top:506px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:232px;top:480px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:252px;top:454px">
+      <img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:246px;top:360px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:226px;top:330px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:204px;top:302px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:182px;top:274px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:160px;top:246px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="12" height="12" style="position:absolute;left:142px;top:218px">
+    </div>
+    <!-- Poison Marsh rises into place, lock shatters -->
+    <div style="position:absolute;left:110px;top:156px;width:0;height:0">
+      <img src="@/art/ui/kit/rewards/burst_levelup.svg" alt="" width="200" height="200" style="position:absolute;left:-100px;top:-100px;opacity:.8">
+      <img class="isl" src="@/art/bg/maps/islands/island_map07.svg" alt="" style="left:0;top:0;filter:drop-shadow(0 0 12px rgba(255,231,160,.8))">
+      <svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;left:-100px;top:-100px" aria-hidden="true">
+        <g fill="#FFD45A" stroke="#2A1008" stroke-width="1.5"><path d="M64 36 l14 -8 l-2 14z"/><path d="M124 30 l12 8 l-14 4z"/><path d="M140 72 l10 10 l-16 -2z"/><path d="M50 80 l12 4 l-6 12z"/><path d="M96 20 l6 -10 l4 10z"/></g>
+        <g fill="#C9B49A" opacity=".7"><circle cx="40" cy="170" r="7"/><circle cx="70" cy="184" r="10"/><circle cx="110" cy="188" r="8"/><circle cx="146" cy="178" r="9"/><circle cx="170" cy="162" r="6"/></g>
+        <g stroke="#C9B49A" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M30 150 v14 M54 160 v18 M98 170 v16 M136 164 v16 M166 150 v12"/></g>
+      </svg>
+      <span class="plate" style="left:0;top:66px"><span class="rbanner" style="width:150px"><img class="el" src="@/art/ui/kit/rarity/el_wood.svg" alt=""><span class="st" style="font-size:12px;margin-left:4px">Poison Marsh</span></span><span class="sub st thin" style="font-size:10.5px;color:#C8FFE6;border-color:#3FC79A">Unlocked!</span></span>
+    </div>
+    <a href="#" style="position:absolute;left:280px;top:400px;width:0;height:0;text-decoration:none"><img class="isl" src="@/art/bg/maps/islands/island_dun02.svg" alt="" style="left:0;top:0"><span class="plate" style="left:0;top:76px"><span class="rbanner" style="width:172px"><span class="st" style="font-size:12px">Tomb of Sword Saints</span></span></span></a>
+    <!-- Thunder Peak now carries its red seal and 3 beads -->
+    <a href="#" style="position:absolute;left:110px;top:630px;width:0;height:0;text-decoration:none">
+      <img class="isl" src="@/art/bg/maps/islands/island_map06.svg" alt="" style="left:0;top:0">
+      <span class="gseal brush" style="left:-32px;top:-56px;width:64px;height:64px;font-size:26px;border-width:3px;border-radius:9px">击<br>败</span>
+      <span class="plate" style="left:170px;top:-44px"><span class="rbanner" style="width:146px"><img class="el" src="@/art/ui/kit/rarity/el_metal.svg" alt=""><span class="st" style="font-size:12.5px;margin-left:4px">Thunder Peak</span></span><span class="sub" style="padding:3px 8px 2px;gap:3px"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="11" height="11"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="11" height="11"><img src="@/art/ui/kit/map/bead_gold.svg" alt="" width="11" height="11"><span class="st thin" style="font-size:10.5px;color:#FFE7A0;margin-left:3px">Boss defeated</span></span></span>
+    </a>
+    <a href="#" style="position:absolute;left:36px;top:566px;width:0;height:0;text-decoration:none"><img src="@/art/ui/kit/map/node_ground_train.svg" alt="" width="44" height="44" style="position:absolute;left:-22px;top:-22px;filter:drop-shadow(0 0 8px rgba(220,214,245,.9))"><span class="chip st thin" style="position:absolute;left:-20px;top:22px;font-size:10.5px;color:#DCD6F5">×1.35</span></a>
+    <!-- clouds blown apart to the sides, with motion streaks -->
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="230" height="134" style="left:-130px;top:40px;opacity:.9">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="230" height="134" style="left:290px;top:60px;opacity:.9">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="200" height="116" style="left:-120px;top:150px;opacity:.6">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="200" height="116" style="left:310px;top:170px;opacity:.6">
+      <img class="fog" src="@/art/ui/kit/map/fog_puff.svg" alt="" width="250" height="146" style="left:70px;top:-90px;opacity:.9">
+      <svg width="390" height="300" viewBox="0 0 390 300" style="position:absolute;left:0;top:0"><g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M70 120 h-30 M64 140 h-18 M60 100 h-14"/><path d="M320 130 h30 M326 150 h18 M330 110 h14"/></g></svg>
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+    <div style="position:absolute;left:70px;top:10px;width:250px;height:44px"><span class="rbanner" style="position:absolute;left:0;top:0;width:250px;height:44px"><span class="st" style="font-size:15px;margin-left:16px">Thunder Spine Mountains</span></span><span class="seal" style="position:absolute;left:-14px;top:2px;width:40px;height:40px;font-size:15px">金<br>丹</span></div>
+  </div></div>
+  <div class="cap" style="left:866px">
+    <span class="st" style="font-size:14px;color:#FF9A86">1.8 – 3.0 s</span>
+    <span class="st" style="font-size:21px">3 · The clouds part</span>
+    <span class="d">The camera pulls back to the Region map. The gold path reaches the clouds and they blow apart to the sides. Poison Marsh rises into place with falling dust, its lock shatters into gold shards, and Thunder Peak takes its red 击败 seal with all three beads lit.</span>
+  </div>
+
+  <!-- ======================= FRAME 4 · NEW LAND REVEALED ======================= -->
+  <div class="fr" style="left:1237px"><div class="ph">
+    <img src="@/art/bg/maps/region3_thunder_spine.svg" alt="" width="390" height="1688" style="position:absolute;left:0;top:-850px">
+    <img class="isl" src="@/art/bg/maps/islands/island_map07.svg" alt="" style="left:110px;top:170px">
+    <img class="isl" src="@/art/bg/maps/islands/island_dun02.svg" alt="" style="left:280px;top:400px">
+    <img class="isl" src="@/art/bg/maps/islands/island_map06.svg" alt="" style="left:110px;top:630px">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(16,6,8,.72)"></div>
+    <div aria-hidden="true" style="position:absolute;left:35px;top:120px;width:320px;height:560px;border-radius:40px;background:radial-gradient(closest-side,rgba(255,231,160,.35),rgba(255,231,160,0))"></div>
+    <!-- the hanging scroll -->
+    <div role="dialog" aria-label="New land revealed: Poison Marsh" style="position:absolute;left:36px;top:104px;width:318px">
+      <div class="rod" style="margin:0 8px;z-index:2;position:relative"></div>
+      <div class="parch" style="margin:-6px 0;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;position:relative">
+        <span class="pseal brush" style="position:absolute;left:2px;top:0;width:52px;height:52px;font-size:20px">新<br>地</span>
+        <span class="lbl ink2" style="margin-top:4px">New land revealed</span>
+        <span class="disp ink" style="font-size:28px;line-height:1">Poison Marsh</span>
+        <img src="@/art/bg/maps/islands/island_map07.svg" alt="" width="180" height="162" style="margin:-10px 0 -14px;filter:drop-shadow(0 6px 0 rgba(58,26,12,.25))">
+        <span class="ink2" style="font-size:12px;display:flex;align-items:center;gap:5px"><img src="@/art/ui/kit/rarity/el_wood.svg" alt="Wood" width="20" height="20">GC 5–9 · Wood · Boss: Thousand-Year Toad</span>
+        <div style="width:100%;display:flex;flex-direction:column;gap:5px;text-align:left;margin-top:2px">
+          <span class="prow"><img src="@/art/ui/kit/map/node_ground_train.svg" alt="" width="28" height="28"><span style="display:flex;flex-direction:column;gap:1px"><span class="lbl ink2" style="font-size:9px">Ground unlocked</span><span style="color:#5A48B0">Thunderstruck Summit · Train ×1.35</span></span></span>
+          <span class="prow"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="26" height="26"><img src="@/art/ui/items/materials/manual_fragment.svg" alt="" width="26" height="26" style="margin-left:-6px"><span style="display:flex;flex-direction:column;gap:1px"><span class="lbl ink2" style="font-size:9px">First-clear reward</span><span>Jade ×120 · Manual Fragment ×5</span></span></span>
+          <span class="prow" style="background:rgba(176,40,26,.08);border-color:rgba(176,40,26,.4)"><img src="@/art/ui/items/drops/drop_thunder_hawk_blood.svg" alt="" width="28" height="28"><span style="display:flex;flex-direction:column;gap:1px"><span class="lbl" style="font-size:9px;color:#B0281A">Signature drop · 30%</span><span>Thunder Hawk Blood ×1</span></span></span>
+        </div>
+        <div style="width:100%;display:flex;gap:8px;margin-top:4px">
+          <a href="#" class="btn gold" style="flex:1.2;height:52px"><span class="st" style="font-size:15px">Travel there</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+          <a href="#" class="btn dark" style="flex:1;height:52px"><span class="st" style="font-size:14px;color:#E9D9C0">Keep farming</span></a>
+        </div>
+      </div>
+      <div class="rod" style="margin:0 8px;position:relative;z-index:2"></div>
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+    <div style="position:absolute;left:70px;top:10px;width:250px;height:44px;opacity:.55"><span class="rbanner" style="position:absolute;left:0;top:0;width:250px;height:44px"><span class="st" style="font-size:15px;margin-left:16px">Thunder Spine Mountains</span></span><span class="seal" style="position:absolute;left:-14px;top:2px;width:40px;height:40px;font-size:15px">金<br>丹</span></div>
+  </div></div>
+  <div class="cap" style="left:1237px">
+    <span class="st" style="font-size:14px;color:#FF9A86">3.0 s +</span>
+    <span class="st" style="font-size:21px">4 · New land revealed</span>
+    <span class="d">A scroll unrolls with the new map, the ground unlocked and the first-clear loot. <b style="color:#FFE7A0">Travel there</b> opens Poison Marsh; <b style="color:#FFE7A0">Keep farming</b> stays in Zone 3 with the boss on its 10-minute respawn. A region's last boss replays beats 2–3 on the World map (the scroll unrolls upward, the next region's clouds blow away). Skippable after the first time; Reduce Motion cross-fades.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1704,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+
+/* ---- F67 Settings ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.64)}
+.hband{position:absolute;left:0;top:0;width:390px;height:120px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 60%,rgba(16,6,8,0))}
+.sec{position:absolute;left:12px;width:366px;display:flex;flex-direction:column}
+.sec .hd{display:flex;align-items:center;gap:8px;height:16px;margin:-2px 0 8px}
+.sec .hd .lbl{color:#FFE7A0}
+.sec .hd i{flex:1;height:1.5px;background:linear-gradient(90deg,#E8B657,rgba(232,182,87,0))}
+.row{display:flex;align-items:center;justify-content:space-between;height:28px;gap:8px}
+.row .k{display:flex;align-items:center;gap:7px;font-size:12px;color:#FFF3D6;font-weight:800;white-space:nowrap}
+.row .k svg{flex:none}
+.row .v{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#FFE7A0;font-weight:800;white-space:nowrap;text-decoration:none}
+.row .v.m{color:#E9D9C0}
+.tog{width:40px;height:20px;display:block;flex:none}
+.tbtn{padding:0;border:0;background:none;width:40px;height:20px;display:block;flex:none;cursor:pointer}
+.seg{display:inline-flex;border-radius:8px;border:1.5px solid #E8B657;overflow:hidden;background:#1A0804;box-shadow:0 0 0 1px #2A1008}
+.seg span{padding:2px 7px 1px;font:800 10.5px/14px "Baloo 2",sans-serif;color:#E9D9C0;border-right:1px solid rgba(232,182,87,.4)}
+.seg span:last-child{border-right:0}
+.seg span.on{background:linear-gradient(#FFE7A0,#E8A030);color:#2A1008}
+.strack{position:relative;box-sizing:border-box;height:16px;width:150px;border:solid transparent;border-width:8px;border-image:url("/_blob/e704221115cd8162cf472bd8a9e3b248") 16 fill stretch}
+.strack>i{position:absolute;left:-4px;top:-3px;height:6px;border-radius:3px;background:linear-gradient(#FFE7A0,#E8A030);box-shadow:0 0 6px rgba(232,160,48,.7)}
+.strack>i.c{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98);box-shadow:0 0 6px rgba(95,211,224,.7)}
+.strack>i.j{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:0 0 6px rgba(63,199,154,.7)}
+.strack>img{position:absolute;top:-12px;width:24px;height:24px;margin-left:-12px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.lnk{color:#C9B49A;font-size:11.5px;font-weight:800;text-decoration:underline;text-decoration-color:rgba(201,180,154,.5);text-underline-offset:2px}
+
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <img class="bg" src="/_blob/7af921c12f4adce4d3a1ed9db45b5e66" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.8))"></div>
+
+  <button type="button" aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:9"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">设<br>置</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Settings</span>
+
+  <!-- SOUND -->
+  <div class="sec card" style="top:66px;height:124px">
+    <div class="hd"><span class="lbl">Sound</span><i></i></div>
+    <div class="row"><span class="k"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Music</span><div class="strack" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" tabindex="0"><i class="" style="width:calc(70% + 4px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:70%"></div></div>
+    <div class="row"><span class="k"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Effects</span><div class="strack" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" tabindex="0"><i class="c" style="width:calc(85% + 4px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:85%"></div></div>
+    <div class="row"><span class="k"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 13h14a3 3 0 1 1-3 3M3 18h6"/></svg>Ambience</span><div class="strack" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><i class="j" style="width:calc(50% + 4px)"></i><img src="/_blob/bdac940aa3428589c158bde09637ca18" alt="" style="left:50%"></div></div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="sec card" style="top:198px;height:180px">
+    <div class="hd"><span class="lbl">Notifications</span><i></i><span style="font-size:10px;color:#9A8A7A;font-weight:800">max 2 a day</span></div>
+    <div class="row"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Offline gains capped (8 h)</span><button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Offline cap reached"><img class="tog" src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button></div>
+    <div class="row"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Breakthrough ready</span><button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Breakthrough ready"><img class="tog" src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button></div>
+    <div class="row"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Routine stopped</span><button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Routine stopped"><img class="tog" src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button></div>
+    <div class="row"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Body stage ready</span><button type="button" class="tbtn" role="switch" aria-checked="false" aria-label="Body stage ready"><img class="tog" src="/_blob/803edd4b75f92aebc4e1f20940a612e5" alt=""></button></div>
+    <div class="row"><span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Quiet hours</span><a class="v" href="#quiet">22:00 – 08:00<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  </div>
+
+  <!-- DISPLAY -->
+  <div class="sec card" style="top:386px;height:264px">
+    <div class="hd"><span class="lbl">Display &amp; comfort</span><i></i></div>
+    <div class="row"><span class="k">Language</span><a class="v" href="#lang">English<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="row"><span class="k">Number format</span><a class="v" href="#numbers">1.2M · suffix<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="row"><span class="k">Text size</span><span class="seg" role="radiogroup" aria-label="Text size"><span>S</span><span class="on">Normal</span><span>L</span><span>XL</span></span></div>
+    <div class="row"><span class="k">Colour-blind aid</span><a class="v m" href="#cb">Off<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="row"><span class="k">Reduce motion</span><button type="button" class="tbtn" role="switch" aria-checked="false" aria-label="Reduce motion"><img class="tog" src="/_blob/803edd4b75f92aebc4e1f20940a612e5" alt=""></button></div>
+    <div class="row"><span class="k">Low-power mode · 30 fps</span><button type="button" class="tbtn" role="switch" aria-checked="false" aria-label="Low-power mode"><img class="tog" src="/_blob/803edd4b75f92aebc4e1f20940a612e5" alt=""></button></div>
+    <div class="row"><span class="k">Dim screen while idle</span><button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Dim screen while idle"><img class="tog" src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button></div>
+    <div class="row"><span class="k">Damage numbers</span><button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Damage numbers"><img class="tog" src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button></div>
+  </div>
+
+  <!-- ACCOUNT -->
+  <div class="sec card" style="top:658px;height:180px">
+    <div class="hd"><span class="lbl">Account</span><i></i></div>
+    <div class="row"><span class="k"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9AFFD8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M9 14l2 2 4-4"/></svg>Cloud save<span style="font-size:10.5px;color:#9AFFD8">Linked · Google Play · 2 min ago</span></span><a class="btn dark" href="#unlink" style="width:64px;height:26px;min-height:26px;border-width:8px 12px"><span class="st thin" style="font-size:10.5px">Unlink</span></a></div>
+    <div class="row"><span class="k">Export save code</span><a class="v" href="#export">7F3K-92QA<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="row"><span class="k">Restore purchases</span><a class="v" href="#restore">Check<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="row"><span class="k"><a class="lnk" href="#privacy">Privacy policy</a><span style="color:#9A8A7A">·</span><a class="lnk" href="#terms">Terms</a><span style="color:#9A8A7A">·</span><a class="lnk" href="#credits">Credits</a></span><span class="v m" style="font-size:10.5px;color:#9A8A7A">v1.0.0 (412)</span></div>
+    <div class="row"><a class="k" href="#delete" style="color:#FF9A86;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF9A86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete account</a><span class="v m" style="font-size:10.5px;color:#9A8A7A">30-day grace, then gone</span></div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

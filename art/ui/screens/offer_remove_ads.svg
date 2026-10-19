@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Shop offer icon: Remove Ads. A parchment "ad" scroll with a play mark, struck through by a red-lacquer ring with a gold rim; a small jade check seal at the corner (rewards still arrive). -->
+  <defs>
+    <linearGradient id="offer_remove_ads-parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E4"/>
+      <stop offset="1" stop-color="#E9CF98"/>
+    </linearGradient>
+    <linearGradient id="offer_remove_ads-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C07A3E"/>
+      <stop offset="1" stop-color="#6A3414"/>
+    </linearGradient>
+    <radialGradient id="offer_remove_ads-lacquer" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FF6A44"/>
+      <stop offset=".55" stop-color="#C21E10"/>
+      <stop offset="1" stop-color="#5A0A04"/>
+    </radialGradient>
+    <linearGradient id="offer_remove_ads-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".5" stop-color="#FFD45A"/>
+      <stop offset="1" stop-color="#D69A2A"/>
+    </linearGradient>
+    <radialGradient id="offer_remove_ads-jade" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#C8FFE6"/>
+      <stop offset=".5" stop-color="#3FC79A"/>
+      <stop offset="1" stop-color="#0E6A50"/>
+    </radialGradient>
+  </defs>
+  <!-- cast shadow -->
+  <ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#2A1008" opacity=".28"/>
+  <!-- scroll body -->
+  <rect x="12" y="14" width="40" height="34" rx="2" fill="url(#offer_remove_ads-parch)" stroke="#2A1008" stroke-width="2.4"/>
+  <rect x="14.5" y="16.5" width="35" height="29" rx="1" fill="none" stroke="#B0281A" stroke-width=".9" opacity=".35"/>
+  <!-- rods -->
+  <rect x="8" y="10" width="48" height="6" rx="3" fill="url(#offer_remove_ads-wood)" stroke="#2A1008" stroke-width="2"/>
+  <rect x="8" y="46" width="48" height="6" rx="3" fill="url(#offer_remove_ads-wood)" stroke="#2A1008" stroke-width="2"/>
+  <path d="M10 12 H54" stroke="#FFE7A0" stroke-width="1" opacity=".6" stroke-linecap="round"/>
+  <!-- the "ad": a play mark and two text lines (bars, no glyphs) -->
+  <path d="M26 23 L38 30 L26 37 Z" fill="#7A5A44" stroke="#2A1008" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M20 41 H44" stroke="#7A5A44" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  <!-- red lacquer "no" ring -->
+  <circle cx="32" cy="31" r="18" fill="none" stroke="#2A1008" stroke-width="9"/>
+  <circle cx="32" cy="31" r="18" fill="none" stroke="url(#offer_remove_ads-lacquer)" stroke-width="6"/>
+  <path d="M19.5 18.5 L44.5 43.5" stroke="#2A1008" stroke-width="9" stroke-linecap="round"/>
+  <path d="M19.5 18.5 L44.5 43.5" stroke="url(#offer_remove_ads-lacquer)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="32" cy="31" r="18" fill="none" stroke="url(#offer_remove_ads-gold)" stroke-width="1.3" opacity=".9"/>
+  <path d="M18 21 A16.5 16.5 0 0 1 30 14.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+  <!-- jade check seal: the rewards still come -->
+  <circle cx="50" cy="48" r="8.5" fill="url(#offer_remove_ads-jade)" stroke="#2A1008" stroke-width="2"/>
+  <circle cx="50" cy="48" r="6.4" fill="none" stroke="#FFE7A0" stroke-width="1" opacity=".8"/>
+  <path d="M46 48.2 L49 51 L54.2 45" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

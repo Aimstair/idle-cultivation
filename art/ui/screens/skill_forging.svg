@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="skill_forging-iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4DEEC"/>
+      <stop offset=".5" stop-color="#8A8E98"/>
+      <stop offset="1" stop-color="#4A4E58"/>
+    </linearGradient>
+    <linearGradient id="skill_forging-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#B8BEC8"/>
+      <stop offset="1" stop-color="#7E8698"/>
+    </linearGradient>
+    <linearGradient id="skill_forging-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C07A3E"/>
+      <stop offset="1" stop-color="#6A3414"/>
+    </linearGradient>
+    <linearGradient id="skill_forging-head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".5" stop-color="#FFD45A"/>
+      <stop offset="1" stop-color="#9A5E14"/>
+    </linearGradient>
+    <radialGradient id="skill_forging-hot" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF2A0"/>
+      <stop offset=".5" stop-color="#FFA020"/>
+      <stop offset="1" stop-color="#E8301A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- contact shadow -->
+  <ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#2A1008" opacity=".28"/>
+  <!-- anvil base block -->
+  <path d="M20 46H44L47 54H17Z" fill="url(#skill_forging-iron)" stroke="#2A1008" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- waist -->
+  <path d="M25 38H39V46H25Z" fill="#6E7482" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- anvil top with horn -->
+  <path d="M6 32C6 29 9 27 13 27H48C53 27 56 29.5 56 32.5V35C56 37 54.5 38 52.5 38H18C14 38 10 36.5 6 32Z" fill="url(#skill_forging-iron)" stroke="#2A1008" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M14 29H47" stroke="url(#skill_forging-face)" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+  <!-- hot glow on the face -->
+  <ellipse cx="34" cy="28" rx="10" ry="4" fill="url(#skill_forging-hot)" opacity=".85"/>
+  <!-- hammer handle (bottom-left grip to top-right head) -->
+  <path d="M26 44L44 16" stroke="#2A1008" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M26 44L44 16" stroke="url(#skill_forging-wood)" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M28 41.5L41 21" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+  <!-- hammer head -->
+  <g transform="rotate(-57 46 13)">
+    <rect x="37" y="7" width="18" height="12" rx="2.5" fill="url(#skill_forging-head)" stroke="#2A1008" stroke-width="2.5"/>
+    <rect x="39.5" y="9" width="7" height="3" rx="1.2" fill="#FFFFFF" opacity=".75"/>
+  </g>
+  <!-- sparks -->
+  <g fill="#FFF2A0" stroke="#FFA020" stroke-width=".8">
+    <path d="M18 18l1.6 3.4 3.4 1.6-3.4 1.6L18 28l-1.6-3.4L13 23l3.4-1.6z"/>
+    <circle cx="27" cy="13" r="1.6"/>
+    <circle cx="54" cy="22" r="1.4"/>
+  </g>
+</svg>

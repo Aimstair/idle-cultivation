@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spirit Fields</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- E · Pets & life skills: shared rules ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 55%,rgba(16,6,8,0))}
+.bband{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.88))}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.muted{color:#E9D9C0}.dimt{color:#9A8A7A}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* currency bars (copied from the Hub) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ci{position:absolute;left:-13px;top:-3px}
+.cur .cv{position:absolute;right:26px;top:6px;font-size:14px}
+/* crafting layout: one big round action + small round helpers */
+.act{position:relative;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none;flex:none}
+.act.help{width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.act.big{width:96px;height:96px;border-width:3px}
+.act.big.red{background:radial-gradient(circle at 38% 28%,#FF9A7A,#C21E10 55%,#5A0A04);box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,106,68,.75)}
+.act.big.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#FFD45A 50%,#B07A1E);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,212,90,.8)}
+.act.big.jade{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(63,199,154,.8)}
+.act.big.off{background:radial-gradient(circle at 38% 28%,#C8C2CC,#7E7888 55%,#3E3848);box-shadow:inset 0 0 0 3px #DCD6E0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5)}
+.act .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;font-size:12px}
+.act.big .lab{font-size:14px;margin-top:6px}
+.act .n{position:absolute;right:-5px;top:-4px}
+@keyframes glowred{0%,100%{box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,106,68,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,106,68,1)}}
+@keyframes glowgold{0%,100%{box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,212,90,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,212,90,1)}}
+.act.big.red.ready{animation:glowred 1.8s ease-in-out infinite}
+.act.big.gold.ready{animation:glowgold 1.8s ease-in-out infinite}
+/* 4-colour quality bar (Low · Mid · High · Perfect) */
+.qbar{display:flex;height:12px;border-radius:7px;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden;background:#1A0804}
+.qbar>span{height:100%}
+.qbar .lo{background:linear-gradient(#E4DEEC,#A69EB8)}.qbar .mi{background:linear-gradient(#C8FFE6,#3FC79A)}.qbar .hi{background:linear-gradient(#E6DCFF,#8C7BD9)}.qbar .pf{background:linear-gradient(#FFF6C8,#FFD45A)}
+/* progress ring (an SVG circle with dasharray) */
+.ring{position:relative;flex:none}
+.ring svg{display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center}
+/* level badge on tiles */
+.lv{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.tag{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#0E3A2C;z-index:2}
+.tag.g{background:linear-gradient(#FFE7A0,#D6A443);color:#2A1008}
+.tag.r{background:radial-gradient(circle at 35% 30%,#FF9A7A,#C21E10);color:#FFFFFF}
+.lkb{position:absolute;right:-5px;top:-5px;width:22px;height:22px;z-index:2}
+/* chevron "go" round button (as on Quests) */
+.go{width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.j{background:#B8FFE0;box-shadow:0 0 8px 2px rgba(120,255,200,.9)}
+.mote.r{background:#FFC8A0;box-shadow:0 0 8px 2px rgba(255,140,60,.9)}
+.halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
+.aura{position:absolute;border-radius:50%;animation:breathe 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+/* ---- F44 Spirit Fields (GC 4 save, Farming 18, plots 1–4 open) ---- */
+.plot{position:absolute;width:104px;height:112px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none;display:block;color:#FFF3D6}
+.plot .soil{position:absolute;left:0;top:20px;width:104px;height:70px}
+.plot .herb{position:absolute;left:30px;top:16px;width:44px;height:44px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.45))}
+.plot .grow{position:absolute;left:22px;top:8px;width:60px;height:60px}
+.plot .grow .fg{transform:rotate(-90deg);transform-origin:50% 50%}
+.plot .tm{position:absolute;left:50%;top:88px;transform:translateX(-50%);height:20px;padding:0 8px;border-radius:10px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font:800 11px/18px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.plot .tm.rd{background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);color:#2A1008;border-color:#FFF6C8;box-shadow:0 0 0 1px #2A1008,0 0 12px rgba(255,212,90,.9)}
+.plot .nm{position:absolute;left:-6px;right:-6px;top:0;text-align:center;font-size:10px;line-height:1}
+.plot .no{position:absolute;left:4px;top:22px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:1.5px solid #2A1008;background:radial-gradient(circle at 35% 30%,#FFF6C8,#E8B657 60%,#8A5A1E);font:800 10px/15px "Baloo 2",sans-serif;color:#2A1008;text-align:center;z-index:2}
+.plot.rdy .herb{animation:bob 1.6s ease-in-out infinite}
+.plot .rglow{position:absolute;left:8px;top:-6px;width:88px;height:88px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,231,160,.75),rgba(255,231,160,0));animation:pulse 1.8s ease-in-out infinite}
+.plot.lk .soil{filter:saturate(.25) brightness(.75)}
+.plot .lkc{position:absolute;left:0;top:26px;width:104px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.plot .tend{position:absolute;right:6px;top:22px;width:20px;height:20px;border-radius:50%;box-sizing:border-box;border:1.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#C8FBFF,#5FD3E0 55%,#1A8E98);display:grid;place-items:center;z-index:2}
+.plot .fert{position:absolute;right:6px;top:22px;width:20px;height:20px;border-radius:50%;box-sizing:border-box;border:1.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#E6DCFF,#8C7BD9 55%,#5A48B0);display:grid;place-items:center;z-index:2}
+.seed{position:relative;width:48px;height:48px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.seed>img:first-child{position:absolute;inset:0;width:48px;height:48px}
+.seed>img+img{position:absolute;left:8px;top:8px;width:32px;height:32px}
+.seed .n{position:absolute;right:-4px;bottom:-4px;padding:0 4px;border-radius:7px;background:#2A1008;border:1.5px solid #E8B657;font:800 10px/14px "Baloo 2",sans-serif;color:#FFF3D6}
+.seed .sd{position:absolute;left:-5px;top:-5px;padding:0 4px;border-radius:6px;background:linear-gradient(#E9CF98,#C09A58);border:1.5px solid #2A1008;font:800 8.5px/12px "Baloo 2",sans-serif;color:#2A1008}
+.seed.lk>img+img{filter:grayscale(1) brightness(.45)}
+.sprk{position:absolute;width:14px;height:14px;transform-box:fill-box;animation:twinkle 1.5s ease-in-out infinite}
+.fire{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 6px 2px rgba(200,255,180,.9);animation:rise 6s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.fire,.sprk{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the Bamboo Grove Hermitage; the terraces are cut into its slope -->
+  <img class="bg" src="/_blob/981c9a2446050e47cb51493cacb56c07" alt="">
+  <div class="dim" aria-hidden="true" style="background:rgba(16,28,22,.52)"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="bband" aria-hidden="true"></div>
+
+  <!-- header -->
+  <button class="back" type="button" aria-label="Back to Workers"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44"></button>
+  <span class="seal hseal" aria-hidden="true">灵<br>田</span>
+  <span class="st title">Spirit Fields</span>
+  <span class="pill" style="position:absolute;right:10px;top:12px;height:22px" title="Pill Residue: fertilizer from failed brews"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14l-2 10H7z" fill="#C9954C" stroke="#2A1008" stroke-width="1.8"/><circle cx="9" cy="8" r="2.2" fill="#8C7BD9" stroke="#2A1008" stroke-width="1.2"/><circle cx="14" cy="6" r="2.2" fill="#E0533D" stroke="#2A1008" stroke-width="1.2"/></svg>Residue <b class="gold">6</b></span>
+  <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Seeds in the pouch"><img src="/_blob/8fbf11913a9b3ae9bc86e71a74a89552" alt="Seeds" width="20" height="20"><b class="gold">23</b> seeds</span>
+  <div style="position:absolute;left:14px;width:240px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:13px;color:#FFE7A0">Farming 18</span><span class="bar jade" style="flex:1;height:10px"><span style="width:68%"></span></span><span class="st thin" style="font-size:10px;color:#E9D9C0">190 / 278 XP</span></div>
+
+  <!-- ===== terraces (three stepped shelves with stone walls and a water channel) ===== -->
+  <svg width="390" height="470" viewBox="0 0 390 470" style="position:absolute;left:0;top:88px" aria-hidden="true">
+    <defs>
+      <linearGradient id="f44g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD98A"/><stop offset="1" stop-color="#5E9E58"/></linearGradient>
+      <linearGradient id="f44g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCB7C"/><stop offset="1" stop-color="#4E8A4C"/></linearGradient>
+      <linearGradient id="f44g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EBD72"/><stop offset="1" stop-color="#427A42"/></linearGradient>
+      <linearGradient id="f44wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A69EB8"/><stop offset="1" stop-color="#5E5674"/></linearGradient>
+      <linearGradient id="f44wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FBFF"/><stop offset="1" stop-color="#3B7FE0"/></linearGradient>
+    </defs>
+    <!-- bottom shelf -->
+    <path d="M0 330 Q195 304 390 330 V430 Q195 452 0 430Z" fill="url(#f44g3)"/>
+    <path d="M0 430 Q195 452 390 430 V452 Q195 474 0 452Z" fill="url(#f44wall)" stroke="#2A1008" stroke-width="1.2"/>
+    <!-- middle shelf -->
+    <path d="M0 184 Q195 160 390 184 V296 Q195 318 0 296Z" fill="url(#f44g2)"/>
+    <path d="M0 296 Q195 318 390 296 V330 Q195 352 0 330Z" fill="url(#f44wall)" stroke="#2A1008" stroke-width="1.2"/>
+    <!-- top shelf -->
+    <path d="M0 40 Q195 18 390 40 V150 Q195 172 0 150Z" fill="url(#f44g1)"/>
+    <path d="M0 150 Q195 172 390 150 V184 Q195 206 0 184Z" fill="url(#f44wall)" stroke="#2A1008" stroke-width="1.2"/>
+    <!-- stone courses on the walls -->
+    <g stroke="#E4DEEC" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M20 164h22M60 168h30M110 170h18M150 172h34M210 172h26M260 170h30M310 166h24M350 162h22"/><path d="M20 310h22M64 314h30M118 316h18M160 318h34M220 318h26M270 316h30M320 312h24M356 308h18"/><path d="M20 444h22M64 448h30M118 450h18M160 452h34M220 452h26M270 450h30M320 446h24"/></g>
+    <!-- water channel down the right edge, with little falls -->
+    <path d="M372 30 Q376 90 368 150 Q362 170 376 184 Q380 240 370 296 Q364 316 378 330 Q382 380 374 430" fill="none" stroke="#1A3A6E" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+    <path d="M372 30 Q376 90 368 150 Q362 170 376 184 Q380 240 370 296 Q364 316 378 330 Q382 380 374 430" fill="none" stroke="url(#f44wat)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <path d="M371 60 q3 20 0 40 M374 220 q3 20 0 40" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <!-- grass tufts -->
+    <g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M14 58q3-8 6 0M22 56q3-8 6 0M340 48q3-8 6 0M20 200q3-8 6 0M344 196q3-8 6 0M16 346q3-8 6 0M342 342q3-8 6 0"/></g>
+  </svg>
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><span class="fire" style="left:60px;top:330px;animation-delay:0s"></span><span class="fire" style="left:300px;top:420px;animation-delay:2s"></span><span class="fire" style="left:180px;top:500px;animation-delay:4s"></span></div>
+
+  <!-- ===== the nine plots (3 × 3): rows at 118 / 262 / 406, columns at 20 / 143 / 266 ===== -->
+  <!-- plot 1: Spirit Grass, READY -->
+  <a class="plot rdy" href="#plot1" aria-label="Plot 1: Spirit Grass, ready to harvest, 4 to 6 herbs" style="left:20px;top:118px">
+    <span class="rglow" aria-hidden="true"></span>
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><path d="M16 30q36-8 72 0M14 40q38-8 76 0M20 50q32-8 64 0" fill="none" stroke="#3A2410" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="no">1</span>
+    <img class="herb" src="/_blob/d4c0b2199f7f0d387930e67839f3dbf9" alt="" style="width:52px;height:52px;left:26px;top:8px">
+    <img class="sprk" src="/_blob/a4d504a22401f4924229ffe4eee9c046" alt="" aria-hidden="true" style="left:18px;top:12px;animation-delay:0s"><img class="sprk" src="/_blob/a4d504a22401f4924229ffe4eee9c046" alt="" aria-hidden="true" style="left:76px;top:28px;animation-delay:.5s;width:11px;height:11px"><img class="sprk" src="/_blob/a4d504a22401f4924229ffe4eee9c046" alt="" aria-hidden="true" style="left:64px;top:4px;animation-delay:1s;width:9px;height:9px">
+    <span class="tm rd">Harvest!</span>
+    <span class="nm st thin">Spirit Grass</span>
+  </a>
+  <!-- plot 2: Fire Lotus growing -->
+  <a class="plot" href="#plot2" aria-label="Plot 2: Fire Lotus, 1 hour 12 minutes left, tended" style="left:143px;top:118px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><path d="M16 30q36-8 72 0M14 40q38-8 76 0M20 50q32-8 64 0" fill="none" stroke="#3A2410" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="no">2</span>
+    <span class="tend" title="Tended: −10% grow time"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z"/></svg></span>
+    <span class="grow" aria-hidden="true"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(42,16,8,.55)" stroke-width="5"/><circle class="fg" cx="30" cy="30" r="26" fill="none" stroke="#FFD45A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="65 163"/></svg></span>
+    <img class="herb" src="/_blob/8cf685b27b7b0ed2584609fc23c43aea" alt="" style="width:34px;height:34px;left:35px;top:22px">
+    <span class="tm">1h 12m</span>
+    <span class="nm st thin">Fire Lotus</span>
+  </a>
+  <!-- plot 3: Spirit Rice, fertilized -->
+  <a class="plot" href="#plot3" aria-label="Plot 3: Spirit Rice, 18 minutes left, fertilized with Pill Residue" style="left:266px;top:118px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><path d="M16 30q36-8 72 0M14 40q38-8 76 0M20 50q32-8 64 0" fill="none" stroke="#3A2410" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="no">3</span>
+    <span class="fert" title="Fertilized: +15% yield"><svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M5 10h14l-2 10H7z"/></svg></span>
+    <span class="grow" aria-hidden="true"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(42,16,8,.55)" stroke-width="5"/><circle class="fg" cx="30" cy="30" r="26" fill="none" stroke="#9AFFD8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="114 163"/></svg></span>
+    <img class="herb" src="/_blob/b5115a69cae21330de6906ad73391a68" alt="" style="width:40px;height:40px;left:32px;top:18px">
+    <span class="tm">18m</span>
+    <span class="nm st thin">Spirit Rice</span>
+  </a>
+  <!-- plot 4: empty -->
+  <a class="plot" href="#plot4" aria-label="Plot 4: empty, plant a seed" style="left:20px;top:262px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#6A4626" stroke="#2A1008" stroke-width="1.5"/><path d="M16 30q36-8 72 0M14 40q38-8 76 0M20 50q32-8 64 0" fill="none" stroke="#3A2410" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="no">4</span>
+    <span style="position:absolute;left:32px;top:16px;width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:2.5px dashed #FFE7A0;background:rgba(26,8,4,.5);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="tm" style="color:#C8FFE6;border-color:#3FC79A">Plant</span>
+    <span class="nm st thin" style="color:#E9D9C0">Empty</span>
+  </a>
+  <!-- plot 5: locked, affordable soon -->
+  <a class="plot lk" href="#plot5" aria-label="Plot 5: locked, needs Farming 25 and 2 million Spirit Stones" style="left:143px;top:262px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 34q3-9 6 0M48 30q3-9 6 0M66 36q3-9 6 0M40 46q3-9 6 0M58 46q3-9 6 0"/></g></svg>
+    <span class="no" style="background:radial-gradient(circle at 35% 30%,#C9B49A,#8A6A50 60%,#4A2A16);color:#FFF3D6">5</span>
+    <span class="lkc"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="mini" style="color:#FFE7A0">Farming 25</span></span>
+    <span class="tm" style="display:inline-flex;align-items:center;gap:3px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="14" height="14">2M</span>
+    <span class="nm st thin" style="color:#C9B49A">Locked</span>
+  </a>
+  <!-- plot 6: locked -->
+  <a class="plot lk" href="#plot6" aria-label="Plot 6: locked, needs Farming 40 and 6 million Spirit Stones" style="left:266px;top:262px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 34q3-9 6 0M48 30q3-9 6 0M66 36q3-9 6 0M40 46q3-9 6 0M58 46q3-9 6 0"/></g></svg>
+    <span class="no" style="background:radial-gradient(circle at 35% 30%,#C9B49A,#8A6A50 60%,#4A2A16);color:#FFF3D6">6</span>
+    <span class="lkc"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="mini" style="color:#FFE7A0">Farming 40</span></span>
+    <span class="tm" style="display:inline-flex;align-items:center;gap:3px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="14" height="14">6M</span>
+    <span class="nm st thin" style="color:#C9B49A">Locked</span>
+  </a>
+  <!-- plots 7–9: locked, far off -->
+  <a class="plot lk" href="#plot7" aria-label="Plot 7: locked, needs Farming 55 and 20 million Spirit Stones" style="left:20px;top:406px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 34q3-9 6 0M48 30q3-9 6 0M66 36q3-9 6 0M40 46q3-9 6 0M58 46q3-9 6 0"/></g></svg>
+    <span class="no" style="background:radial-gradient(circle at 35% 30%,#C9B49A,#8A6A50 60%,#4A2A16);color:#FFF3D6">7</span>
+    <span class="lkc"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="mini" style="color:#FFE7A0">Farming 55</span></span>
+    <span class="tm" style="display:inline-flex;align-items:center;gap:3px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="14" height="14">20M</span>
+  </a>
+  <a class="plot lk" href="#plot8" aria-label="Plot 8: locked, needs Farming 70 and 60 million Spirit Stones" style="left:143px;top:406px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 34q3-9 6 0M48 30q3-9 6 0M66 36q3-9 6 0M40 46q3-9 6 0M58 46q3-9 6 0"/></g></svg>
+    <span class="no" style="background:radial-gradient(circle at 35% 30%,#C9B49A,#8A6A50 60%,#4A2A16);color:#FFF3D6">8</span>
+    <span class="lkc"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="mini" style="color:#FFE7A0">Farming 70</span></span>
+    <span class="tm" style="display:inline-flex;align-items:center;gap:3px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="14" height="14">60M</span>
+  </a>
+  <a class="plot lk" href="#plot9" aria-label="Plot 9: locked, needs Farming 85 and 200 million Spirit Stones" style="left:266px;top:406px">
+    <svg class="soil" viewBox="0 0 104 70" aria-hidden="true"><ellipse cx="52" cy="40" rx="48" ry="22" fill="#2E1A0C"/><ellipse cx="52" cy="36" rx="46" ry="20" fill="#5A3A1E" stroke="#2A1008" stroke-width="1.5"/><g fill="none" stroke="#2E6A3A" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M30 34q3-9 6 0M48 30q3-9 6 0M66 36q3-9 6 0M40 46q3-9 6 0M58 46q3-9 6 0"/></g></svg>
+    <span class="no" style="background:radial-gradient(circle at 35% 30%,#C9B49A,#8A6A50 60%,#4A2A16);color:#FFF3D6">9</span>
+    <span class="lkc"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="mini" style="color:#FFE7A0">Farming 85</span></span>
+    <span class="tm" style="display:inline-flex;align-items:center;gap:3px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="14" height="14">200M</span>
+  </a>
+
+  <!-- cross-pollination hint (plot 1 is next to plot 2) -->
+  <div style="position:absolute;left:14px;right:14px;top:560px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:9px;background:rgba(26,8,4,.72);border:1.5px solid #8C7BD9">
+    <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7.6 4.4 L12 6 L7.6 7.6 L6 12 L4.4 7.6 L0 6 L4.4 4.4Z" fill="#C9A7FF"/></svg>
+    <span class="body" style="font-size:10px;color:#E9D9C0;flex:1;line-height:1.2">Harvesting plot 1 beside the Fire Lotus: <b class="vio">3%</b> chance of a <b class="vio">Purple Cloud Grass seed</b> (Common soil). Fertile soil at Farming 20 makes it 4%.</span>
+  </div>
+
+  <!-- harvest store -->
+  <div style="position:absolute;left:14px;right:14px;top:600px;display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-radius:10px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E" aria-label="Herbs in store">
+    <span class="lbl st thin" style="font-size:9px;color:#E9D9C0">Store</span>
+    <span class="mini g" style="height:20px"><img src="/_blob/d4c0b2199f7f0d387930e67839f3dbf9" alt="Spirit Grass" width="16" height="16">48</span>
+    <span class="mini g" style="height:20px"><img src="/_blob/b5115a69cae21330de6906ad73391a68" alt="Spirit Rice" width="16" height="16">22</span>
+    <span class="mini g" style="height:20px"><img src="/_blob/8cf685b27b7b0ed2584609fc23c43aea" alt="Fire Lotus" width="16" height="16">7</span>
+    <span class="mini g" style="height:20px"><img src="/_blob/35a1cc8ba5b69b4f23b16db5125a2685" alt="Purple Cloud Grass" width="16" height="16">14</span>
+    <span style="flex:1"></span>
+    <span class="body" style="font-size:9.5px;color:#9A8A7A;white-space:nowrap">crops never wither</span>
+  </div>
+
+  <!-- seed pouch -->
+  <span class="lbl st thin" style="position:absolute;left:14px;top:642px;font-size:9.5px;color:#E9D9C0">Seed pouch · tap a seed, then a plot</span>
+  <div role="listbox" aria-label="Seeds" style="position:absolute;left:14px;top:660px;display:flex;gap:16px;align-items:center">
+    <button class="seed" type="button" role="option" aria-selected="true" aria-label="Spirit Grass seed, 14, 30 minute grow"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/d4c0b2199f7f0d387930e67839f3dbf9" alt=""><span class="sd">seed</span><span class="n">14</span></button>
+    <button class="seed" type="button" role="option" aria-selected="false" aria-label="Spirit Rice seed, 6, 1 hour grow"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/b5115a69cae21330de6906ad73391a68" alt=""><span class="sd">seed</span><span class="n">6</span></button>
+    <button class="seed" type="button" role="option" aria-selected="false" aria-label="Fire Lotus seed, 3, 2 hour grow"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/8cf685b27b7b0ed2584609fc23c43aea" alt=""><span class="sd">seed</span><span class="n">3</span></button>
+    <button class="seed lk" type="button" role="option" aria-selected="false" aria-label="Purple Cloud Grass seed, needs Farming 30"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/35a1cc8ba5b69b4f23b16db5125a2685" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="18" height="18" style="width:18px;height:18px"><span class="n" style="color:#FFE7A0">Lv 30</span></button>
+  </div>
+  <span class="body" style="position:absolute;left:276px;top:664px;width:100px;font-size:9.5px;color:#C9B49A;line-height:1.25">Every harvest returns a seed, 20% chance of two.</span>
+
+  <!-- ===== actions: plant all · HARVEST · tend all · fertilize ===== -->
+  <button class="act help" type="button" aria-label="Plant all empty plots with the selected seed" style="position:absolute;left:26px;top:742px"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#9AFFD8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V14M16 16c-6 0-9-4-9-9 6 0 9 4 9 9zM16 14c0-5 3-9 9-9 0 5-3 9-9 9z"/></svg><span class="lab st thin" style="font-size:11px">Plant all</span></button>
+  <button class="act help" type="button" aria-label="Tend all growing plots: minus 10% grow time" style="position:absolute;left:96px;top:742px"><svg width="24" height="24" viewBox="0 0 24 24" fill="#9AF6FF" stroke="#2A1008" stroke-width="1" aria-hidden="true"><path d="M12 2c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z"/></svg><span class="lab st thin" style="font-size:11px">Tend all</span></button>
+  <button class="act big gold ready" type="button" aria-label="Harvest 1 ready plot" style="position:absolute;left:160px;top:712px"><svg width="56" height="56" viewBox="0 0 32 32" fill="none" stroke="#4A2A08" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10c6-6 14-6 20 0" fill="#FFF6C8"/><path d="M26 10 12 26"/><path d="M8 26l4-4"/><path d="M19 8c-2 2-2 6 0 8" stroke="#D69A2A"/></svg><span class="bdg n" style="right:-2px;top:-2px;min-width:24px;height:24px;font-size:13px;line-height:20px">1</span><span class="lab st" style="font-size:16px">Harvest</span></button>
+  <button class="act help" type="button" aria-label="Fertilize: bury Pill Residue in a plot, plus 15% yield" style="position:absolute;left:296px;top:742px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14l-2 10H7z" fill="#C9954C" stroke="#2A1008" stroke-width="1.8"/><circle cx="9" cy="8" r="2.2" fill="#8C7BD9" stroke="#2A1008" stroke-width="1.2"/><circle cx="14" cy="6" r="2.2" fill="#E0533D" stroke="#2A1008" stroke-width="1.2"/></svg><span class="lab st thin" style="font-size:11px">Fertilize</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

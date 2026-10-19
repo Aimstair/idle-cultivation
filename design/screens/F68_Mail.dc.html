@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+
+/* ---- F68 Mail ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.62)}
+.hband{position:absolute;left:0;top:0;width:390px;height:130px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 60%,rgba(16,6,8,0))}
+.ml{position:absolute;left:12px;width:366px;height:54px;text-decoration:none;display:block}
+.ml .ic2{position:absolute;left:-2px;top:-4px;width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:2px solid #2A1008;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,231,160,.8),0 2px 0 rgba(20,8,4,.45)}
+.ml .ttl{position:absolute;left:48px;top:-2px;font-size:12.5px}
+.ml .sub{position:absolute;left:48px;top:16px;font-size:10.5px;color:#C9B49A;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.ml .att{position:absolute;right:0;top:-2px;display:flex;gap:5px}
+.ml .att .slot{width:30px;height:30px}
+.ml .att .slot .n{font-size:9px;line-height:12px;padding:0 3px;right:-4px;bottom:-4px}
+.ml.read{opacity:.6}
+.dot{position:absolute;left:-10px;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008;z-index:3}
+.exp{color:#FF9A86}
+.lt{font-family:"Baloo 2",sans-serif;font-weight:800}
+.inkdiv{height:2px;background:repeating-linear-gradient(90deg,#B89A6A 0 6px,rgba(0,0,0,0) 6px 10px);opacity:.7}
+.at{display:flex;flex-direction:column;align-items:center;gap:5px;width:64px}
+.at .nm{font-size:10px;color:#3A1A0C;font-weight:800;white-space:nowrap}
+
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <img class="bg" src="@/art/bg/grounds/ground00a_humble_hut.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.85))"></div>
+
+  <button type="button" aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:9"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">书<br>信</span>
+  <span class="st" style="position:absolute;left:112px;top:22px;font-size:21px">Mail</span>
+  <span class="chip st thin" style="position:absolute;right:12px;top:20px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px 3px;font-size:11.5px;color:#FFE7A0"><span style="width:8px;height:8px;border-radius:50%;background:#F0503A;box-shadow:0 0 6px #F0503A"></span>3 unread · 3 to claim</span>
+
+  <!-- inbox -->
+  <a class="ml card sel" href="#letter" style="top:70px" aria-current="true">
+    <span class="dot" aria-label="Unread"></span>
+    <span class="ic2" style="background:radial-gradient(circle at 38% 30%,#F04A30,#9E1208)"><span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1;text-shadow:0 1px 0 #2A1008">官</span></span>
+    <span class="st ttl">Thunder Peak compensation</span><span class="sub"><span>Heavenly Court Clerk</span><span style="color:#7A5A44">·</span><span class="exp"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>6d 11h</span></span>
+    <span class="att"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_jade.svg" alt=""><span class="n">50</span></span><span class="slot"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_qi_recovery.svg" alt=""><span class="n">2</span></span><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_stone.svg" alt=""><span class="n">5K</span></span></span></a>
+  <a class="ml card" href="#letter" style="top:130px">
+    <span class="dot" aria-label="Unread"></span>
+    <span class="ic2" style="background:radial-gradient(circle at 38% 30%,#FFB84A,#B04A10)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="2.5" rx="1" fill="#FFD45A" stroke="#2A1008" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="8" ry="7" fill="#F0503A" stroke="#2A1008" stroke-width="1.4"/><path d="M8 12q2-6 4-7 2 1 4 7" fill="none" stroke="#FF9A7A" stroke-width="1.2"/><rect x="9" y="18.5" width="6" height="2" rx="1" fill="#FFD45A" stroke="#2A1008" stroke-width="1.2"/></svg></span>
+    <span class="st ttl">Lantern Festival gift</span><span class="sub"><span>Event</span><span style="color:#7A5A44">·</span><span class="exp"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>2d 13h</span></span>
+    <span class="att"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/materials/pearl_moon.svg" alt=""><span class="n">1</span></span><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/techniques/meal_spirit_rice_porridge.svg" alt=""><span class="n">3</span></span></span></a>
+  <a class="ml card" href="#letter" style="top:190px">
+    <span class="dot" aria-label="Unread"></span>
+    <span class="ic2" style="background:radial-gradient(circle at 38% 30%,#3FC79A,#0E4A3A)"><img src="@/art/ui/kit/rewards/chest_jade.svg" alt="" width="30" height="30"></span>
+    <span class="st ttl">Weekly Chest · 7 / 7 merit</span><span class="sub"><span>Quests</span><span style="color:#7A5A44">·</span><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>29d</span></span>
+    <span class="att"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/kit/rewards/chest_jade.svg" alt=""></span></span></a>
+  <a class="ml card read" href="#letter" style="top:250px">
+    
+    <span class="ic2" style="background:radial-gradient(circle at 38% 30%,#C9A96A,#5A3A1E)"><img src="@/art/ui/kit/rewards/quest_story.svg" alt="" width="30" height="30"></span>
+    <span class="st ttl">Welcome, young cultivator</span><span class="sub"><span>Sect Elder</span><span style="color:#7A5A44">·</span><span>claimed 12 days ago</span></span>
+    <span class="att"><img src="@/art/ui/kit/rewards/stamp_claimed.svg" alt="Claimed" width="48" height="30" style="margin-top:2px"></span></a>
+
+  <!-- the opened letter -->
+  <div class="parch" role="article" aria-label="Letter: Thunder Peak compensation" style="position:absolute;left:12px;top:314px;width:366px;height:430px">
+    <span aria-hidden="true" style="position:absolute;left:-10px;top:-14px;width:0;height:0;border:10px solid transparent;border-bottom:12px solid #E9CF98;border-top:0;left:150px"></span>
+    <span class="pseal" style="position:absolute;right:-4px;top:-6px;width:44px;height:44px;font-size:16px">赔<br>礼</span>
+    <span class="lt ink" style="position:absolute;left:0;top:-4px;font-size:17px;line-height:1.1;width:280px">Thunder Peak compensation</span>
+    <span class="ink2" style="position:absolute;left:0;top:38px;font-size:11px;font-weight:800">From the Heavenly Court Clerk · 2 days ago</span>
+    <div class="inkdiv" aria-hidden="true" style="position:absolute;left:0;right:0;top:58px"></div>
+    <p class="ink" style="position:absolute;left:0;right:0;top:64px;margin:0;font-size:12px;line-height:1.45;font-weight:700">Young cultivator, a storm over Thunder Peak scattered the Qi of the land for a little over an hour on the 18th day. The Elders have set it right, and send this small token so your cultivation loses nothing. May your Golden Core shine.</p>
+    <span class="lbl ink2" style="position:absolute;left:0;top:160px">Attachments · 3</span>
+    <div style="position:absolute;left:4px;top:178px;display:flex;gap:16px">
+      <span class="at"><span class="slot" style="width:56px;height:56px"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_jade.svg" alt=""><span class="n">50</span></span><span class="nm">Jade ×50</span></span>
+      <span class="at"><span class="slot" style="width:56px;height:56px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_qi_recovery.svg" alt=""><span class="n">2</span></span><span class="nm">Qi Recovery Pill</span></span>
+      <span class="at"><span class="slot" style="width:56px;height:56px"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_stone.svg" alt=""><span class="n">5K</span></span><span class="nm">Spirit Stones</span></span>
+    </div>
+    <div class="inkdiv" aria-hidden="true" style="position:absolute;left:0;right:0;top:264px"></div>
+    <span class="ink2" style="position:absolute;left:0;top:286px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#B0281A"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>Expires in 6d 11h</span>
+    <span class="ink2" style="position:absolute;left:0;top:304px;font-size:10px;font-weight:800">Unclaimed letters vanish with their gifts.</span>
+    <a class="btn" href="#claim" style="position:absolute;right:-4px;top:272px;width:140px;height:50px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="st" style="font-size:16px">Claim</span></a>
+    <span class="brush" style="position:absolute;right:4px;top:326px;font-size:17px;color:#7A5A44;line-height:1">天庭书记 敬上</span>
+    <span class="ink2" style="position:absolute;left:0;right:0;top:356px;text-align:center;font-size:10px;font-weight:800">— 1 of 4 —</span>
+  </div>
+
+  <a class="btn gold" href="#claim-all" style="position:absolute;left:60px;top:768px;width:270px;height:52px"><span class="st" style="font-size:17px">Claim all</span><span class="st" style="font-size:12px;min-width:22px;height:22px;line-height:22px;padding:0 4px;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008;text-align:center;box-sizing:border-box">3</span></a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

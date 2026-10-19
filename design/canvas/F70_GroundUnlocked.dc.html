@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ground unlocked</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("/_blob/daccf4bf8ca7a22b13470ec68487dd69") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("/_blob/9182cef3f7a78596d6e77992520c992d") 32 fill stretch}
+.card.sel{border-image:url("/_blob/8046103a59f58e7069e0b3ef44c86478") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/e173e1c24ff5dded45f9ea01b9b73b8c") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("/_blob/e352bedff5186dfbc733f0ffed08d688") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("/_blob/21961dce03cebf83a0e1bbccfd62c819")}
+.btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
+.btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
+.btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/781b0654c179a4e66a099398661c2c0c") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("/_blob/50ddf3314f06b15309fffc54f3adbb09") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+
+
+/* ---- F70 Ground unlocked ---- */
+.rbanner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("/_blob/8131e1b207b472520a78e21449fff841") 0 60 fill stretch;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.sub{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 1px;border-radius:9px;border:1.5px solid #E8B657;box-shadow:0 2px 0 rgba(20,8,4,.4);background:linear-gradient(#3A190C,#1A0804)}
+.lair{position:absolute;left:120px;top:722px;width:0;height:0}
+.lair .med{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:4px solid #C21E10;box-shadow:0 0 0 2.5px #2A1008,inset 0 0 0 2px #FFE7A0,0 5px 0 2.5px rgba(20,8,4,.5);background:radial-gradient(circle at 50% 35%,#5E8A4A,#1E3A1A)}
+.lair .med img{position:absolute;left:-26px;top:-14px;width:140px;height:147px}
+.lair .veil{position:absolute;inset:0;background:rgba(10,6,18,.28)}
+.lair .ko{position:absolute;left:-30px;top:-34px;width:60px;height:60px;border-radius:8px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:3px solid #FFE7A0;box-shadow:0 0 0 2px #2A1008,0 4px 0 2px rgba(20,8,4,.5);color:#FFE7A0;font-size:24px;line-height:.9;text-align:center;transform:rotate(-10deg)}
+.gnode{position:absolute;left:300px;top:706px;width:0;height:0}
+.gnode .glow{position:absolute;left:-54px;top:-54px;width:108px;height:108px;border-radius:50%;background:radial-gradient(closest-side,rgba(154,255,216,.85),rgba(63,199,154,.3) 55%,rgba(63,199,154,0))}
+.gnode>img{position:absolute;left:-30px;top:-30px;width:60px;height:60px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.fact{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0 5px;border-radius:10px;background:rgba(26,8,4,.6);border:1.5px solid #8A5A1E}
+.fact .k{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#9A8A7A;font-weight:800}
+.fact .v{display:flex;align-items:center;gap:4px;font-size:12px}
+.cmp{display:grid;grid-template-columns:104px 1fr 54px;align-items:center;gap:8px;height:26px}
+.cmp .nm{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- ===== STAGE MAP · Misty Bamboo Grove (390×1688), scrolled to the boss end ===== -->
+  <img src="/_blob/ddda25b6339b9ddbdbe6fa0f5d668587" alt="" width="390" height="1688" style="position:absolute;left:0;top:-120px">
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <path d="M120 700 C110 640 150 600 170 540 C190 480 150 420 160 360 C170 300 220 250 230 180" fill="none" stroke="#2A1008" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15" opacity=".75"/>
+    <path d="M120 700 C110 640 150 600 170 540 C190 480 150 420 160 360 C170 300 220 250 230 180" fill="none" stroke="#FFE7A0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 15"/>
+    <path d="M166 716 C210 728 250 716 292 708" fill="none" stroke="#9AFFD8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity=".9"/>
+  </svg>
+
+  <!-- boss lair: Bamboo Viper King, defeated -->
+  <div class="lair" aria-label="Boss lair: Bamboo Viper King, defeated">
+    <span class="med"><img src="/_blob/f347d57fa7795ac66c73b19eadc17da1" alt=""><span class="veil" aria-hidden="true"></span></span>
+    <span class="brush ko" aria-hidden="true">击<br>败</span>
+    <span style="position:absolute;left:0;top:50px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="rbanner" style="position:relative;width:170px"><span class="st" style="font-size:12.5px">Bamboo Viper King</span></span><span class="sub st thin" style="font-size:10.5px;color:#9AFFD8;white-space:nowrap">Defeated · first clear</span></span>
+  </div>
+  <!-- the ground beside it, now unlocked -->
+  <div class="gnode" aria-label="Bamboo Grove Hermitage, unlocked">
+    <span class="glow pulse" aria-hidden="true"></span>
+    <img src="/_blob/e83379de0221df9e85b4788eafb54fa7" alt="">
+    <span style="position:absolute;left:0;top:36px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="sub st thin" style="font-size:10.5px;color:#C8FFE6;white-space:nowrap">Unlocked!</span></span>
+  </div>
+
+  <!-- header -->
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(14,8,20,.6),rgba(14,8,20,0))"></div>
+  <button type="button" aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:9"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44" style="display:block"></button>
+  <span style="position:absolute;left:50%;top:13px;transform:translateX(-50%);height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;border-radius:18px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 1.5px rgba(20,8,4,.5);white-space:nowrap">
+    <img src="/_blob/9bcbddd86428eb8d7b7af12902d8b0ec" alt="Wood" width="28" height="28">
+    <span class="st" style="font-size:16px">Misty Bamboo Grove</span>
+    <span class="chip st thin" style="font-size:10.5px;color:#FFE7A0;padding:2px 6px 1px">MO 5 – QC 9</span>
+  </span>
+
+  <!-- ===== DIM ===== -->
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(16,6,8,.66);z-index:8"></div>
+
+  <!-- ===== TOAST (slid in at the top) ===== -->
+  <div class="toast" role="status" style="position:absolute;left:35px;top:64px;width:320px;height:60px;z-index:10;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))">
+    <img src="/_blob/e83379de0221df9e85b4788eafb54fa7" alt="" width="46" height="46" style="position:absolute;left:-10px;top:-11px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <span class="st" style="position:absolute;left:44px;top:-6px;font-size:13.5px;color:#C8FFE6">Ground unlocked</span>
+    <span style="position:absolute;left:44px;top:11px;font-size:10.5px;color:#E9D9C0;font-weight:800;white-space:nowrap">Bamboo Grove Hermitage · Meditate ×1.10</span>
+  </div>
+
+  <!-- ===== CARD ===== -->
+  <div role="dialog" aria-label="Bamboo Grove Hermitage unlocked" style="position:absolute;left:20px;top:150px;width:350px;height:516px;z-index:9">
+    <div class="win" style="position:absolute;inset:0"></div>
+    <span class="seal" style="position:absolute;left:-8px;top:-8px;width:44px;height:44px;font-size:19px;z-index:3">竹<br>林</span>
+    <!-- vignette -->
+    <div style="position:absolute;left:28px;top:28px;width:294px;height:132px;border-radius:12px;overflow:hidden;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,inset 0 0 20px rgba(20,8,4,.4)">
+      <img src="/_blob/981c9a2446050e47cb51493cacb56c07" alt="" width="390" height="844" style="position:absolute;left:-48px;top:-150px">
+      <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(rgba(20,8,4,0) 55%,rgba(20,8,4,.55))"></span>
+      <span class="st" style="position:absolute;left:10px;bottom:8px;font-size:17px">Bamboo Grove Hermitage</span>
+      <img src="/_blob/0ef10ff8324a6418fff2d55c4c3567c2" alt="New" width="52" height="24" style="position:absolute;right:6px;top:6px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    </div>
+    <div style="position:absolute;left:28px;top:170px;width:294px;display:flex;align-items:center;gap:6px">
+      <img src="/_blob/9bcbddd86428eb8d7b7af12902d8b0ec" alt="Wood" width="26" height="26">
+      <span style="font-size:12px;color:#E9D9C0;font-weight:800">Meditation Site · Wood</span>
+      <span class="chip st" style="margin-left:auto;font-size:13px;color:#B8FFE0;padding:3px 9px 2px">Meditate ×1.10</span>
+    </div>
+    <!-- facts -->
+    <div style="position:absolute;left:28px;top:206px;width:294px;display:flex;gap:6px">
+      <span class="fact"><span class="k">Min realm</span><span class="st thin v">MO 5 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3FC79A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span>
+      <span class="fact"><span class="k">Upkeep</span><span class="st thin v" style="color:#C8FFE6">Free</span></span>
+      <span class="fact"><span class="k">Affinity</span><span class="st thin v" style="color:#E9D9C0">Wood +10%</span></span>
+    </div>
+    <!-- comparison -->
+    <div style="position:absolute;left:28px;top:258px;width:294px;height:112px;border-radius:14px;background:linear-gradient(#2A1008,#1A0804);border:1.5px solid #8A5A1E;box-shadow:inset 0 0 0 1px rgba(255,231,160,.25);padding:10px 10px 0;box-sizing:border-box">
+      <span class="lbl" style="position:absolute;left:12px;top:-7px;padding:0 6px;background:#2A1008;color:#FFE7A0">Compared with your site</span>
+      <div class="cmp" style="margin-top:4px"><span class="nm" style="color:#C9B49A">Humble Hut</span><span class="bar qi" style="height:10px"><span style="width:83%"></span></span><span class="st thin" style="font-size:11.5px;color:#C9B49A;text-align:right">12.0/s</span></div>
+      <div class="cmp"><span class="nm" style="color:#C8FFE6">Bamboo Grove</span><span class="bar jade" style="height:10px"><span style="width:92%"></span></span><span class="st thin" style="font-size:11.5px;color:#C8FFE6;text-align:right">13.2/s</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+        <span style="font-size:10.5px;color:#E9D9C0;font-weight:800">Qi while meditating · ×1.00 → ×1.10</span>
+        <span class="st" style="font-size:13px;color:#9AFFD8;padding:2px 8px 1px;border-radius:9px;background:linear-gradient(#0E6A50,#0A3F30);border:1.5px solid #3FC79A">+10%</span>
+      </div>
+    </div>
+    <span style="position:absolute;left:30px;right:30px;top:380px;font-size:10.5px;line-height:1.35;color:#C9B49A;font-weight:800">Your method, <b style="color:#FFF3D6">Basic Breathing</b>, has no element. Learn a Wood method for +10% more here.</span>
+
+    <a class="btn" href="#use-now" style="position:absolute;left:28px;top:422px;width:176px;height:52px"><img src="/_blob/ceab8a5090c2dff5dd050eceb500d00b" alt="" width="30" height="30" style="margin:-4px 0"><span class="st" style="font-size:17px">Use now</span></a>
+    <a class="btn dark" href="#later" style="position:absolute;left:212px;top:422px;width:110px;height:52px"><span class="st" style="font-size:14px;color:#E9D9C0">Later</span></a>
+    <span style="position:absolute;left:28px;right:28px;top:484px;text-align:center;font-size:10.5px;color:#9A8A7A;font-weight:800;line-height:1.35">Use now opens the map with the Meditate filter on.</span>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
