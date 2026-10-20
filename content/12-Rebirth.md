@@ -81,7 +81,7 @@ Three branches. A perk needs its prerequisite. Karma costs are per rank.
 | Perk | Effect per rank | Max | Cost | Prerequisite |
 |---|---|---|---|---|
 | Lingering Qi | +5% Qi rate | 5 | 1 | — |
-| Old Habits | Auto level-up (levels 1–8, Qi and body layers). It **only attempts when the pool covers the 80% spend**, so it never triggers a failure or injury. It never auto-attempts realm/stage gates | 1 | 3 | — |
+| Old Habits | Auto level-up (levels 1–8, Qi and body layers). It **only attempts when the current pool covers the level's cost** (so it can chain several levels in a row), and never triggers a failure or injury. It never auto-attempts realm/stage gates | 1 | 3 | — |
 | Still Waters | Refill is faster: +15% Qi rate and Tempering while the pool is **below** max (growth is unaffected) | 3 | 2 | Lingering Qi 1 |
 | Dao Heart | +5% Qi breakthrough chance | 3 | 4 | Lingering Qi 3 |
 | Reincarnated Prodigy | Start new lives at Qi Sea 9 (skips the opening realms), with **full pools** | 1 | 5 | Old Habits |

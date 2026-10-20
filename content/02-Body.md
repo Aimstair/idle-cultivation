@@ -7,12 +7,13 @@ System overview: [02-Systems §2b](../02-Systems.md). Formulas: [03-Economy → 
 - Each stage has **9 layers**. Body uses the **Vessel Model** ([02-Systems §0](../02-Systems.md)) with **HP as the pool**. This is the same HP used in combat and tribulations.
 - **Full Tempering only runs while the activity is Train** ([02-Systems §0b](../02-Systems.md)). During any other activity (Battle, Meditate), HP **base-regenerates at 10% of the Tempering rate**. Base regen refills HP but **never grows Max HP**.
   1. **Tempering refills current HP first.** Healing Pills, Beast Blood, and healer pets (in battle) add bursts on top of base regen.
-  2. **Only at full HP** does Tempering raise **Max HP** (at 25% efficiency), up to the layer's **cap**.
-  3. **Layer breakthrough (1→8):** spends **80% of the cap** in HP. There's no roll: with enough HP, it always succeeds.
-  4. **Stage breakthrough (layer 9 → next stage):** needs **100% HP** (a full pool; the peak cap is ×1.6 a normal cap) **plus the breakthrough materials**. There's no random roll.
-  5. **Not enough HP** for either kind of breakthrough: the attempt **fails**, HP drops to **1**, and the cultivator gets an **Internal Injury** stack (×0.8 Tempering rate, −5% DEF, 5 min per stack, stacks are unlimited). Materials are kept. The UI warns "Not enough HP — this attempt will fail" and asks for confirmation.
-- Completing a stage applies its DEF multiplier and bonuses. Max HP jumps to the next stage's base, with a near-empty pool, so a **consolidation refill** follows before the body grows again.
-- **Combat interaction:** damage taken in Battle comes out of this pool. During Battle, HP only base-regenerates (10% rate), which slows the drain but rarely outpaces it. After fighting, you **Train** to refill HP at the full rate before the body can grow again. A Routine like *Battle until HP < 30% → Train until HP full → Train 1 h more → repeat* automates this. To push a body breakthrough, stay on Train until the pool is full.
+  2. **Only at full HP** does Tempering raise **Max HP** (at 25% efficiency), with **no cap**: Max HP keeps growing at every layer.
+  3. **Layer breakthrough (1→8):** each layer has a fixed **cost** (`0.8 × cap(S,L)`, [03-Economy](../03-Economy.md)), paid from **current** HP; Max HP stays. You may break through whenever current HP ≥ cost, so a large pool can **chain** several layers in a row. There's no roll: with enough HP, it always succeeds.
+  4. **Stage breakthrough (layer 9 → next stage):** needs **current HP ≥ the stage gate cost** (`cap(S,9)`, ×1.6 a normal layer's scale; a full pool is no longer required) **plus the breakthrough materials**. There's no random roll.
+  5. **Not enough HP** for either kind of breakthrough: the attempt **fails**, HP drops to **1**, and the cultivator gets an **Internal Injury** stack (×0.8 Tempering rate, −5% DEF, 5 min per stack, stacks are unlimited). Materials are kept. The Train screen doesn't show whether HP is enough; the cost appears only in the breakthrough modal ("HP 40K · cost 52K"), which warns "Not enough HP — this attempt will fail" and asks for confirmation.
+  6. **Tap to train:** while Training, each tap on the cultivator adds 0.5 s of the current Tempering rate (max one tap per 0.1 s; online only). Tap gains follow steps 1–2.
+- Completing a stage applies its DEF multiplier and bonuses. Max HP jumps to the next stage's base; current HP is whatever was left after the gate cost, so a **consolidation refill** follows before the body grows again.
+- **Combat interaction:** damage taken in Battle comes out of this pool. During Battle, HP only base-regenerates (10% rate), which slows the drain but rarely outpaces it. After fighting, you **Train** to refill HP at the full rate before the body can grow again. A Routine like *Battle until HP < 30% → Train until HP full → Train 1 h more → repeat* automates this. To push a body breakthrough, stay on Train until current HP covers the cost (a full pool is no longer needed, but the cost is only shown in the breakthrough modal).
 
 ## Body Stages
 | # | Stage | BODY_BASE (Tempering work) | Stage time* | Done at (cumulative)* | On completion | Breakthrough materials | Milestone |
@@ -33,7 +34,7 @@ System overview: [02-Systems §2b](../02-Systems.md). Formulas: [03-Economy → 
 - **Ascension** from Great Ascension needs **Diamond Vajra Body or higher** ([16-Planes-Ascension](16-Planes-Ascension.md)). The day ~155 Diamond target sits just before the day ~180 first-Ascension target.
 - Immortal Body (~1,160 h of training) is mostly reached with rebirth Body multipliers.
 
-- **Max HP** is the pool. Its size per layer is `cap = 0.76 × work` (Vessel Model, [03-Economy](../03-Economy.md)). Each stage starts Max HP at the next stage's base, which is the big HP jump players feel on a stage breakthrough. (The old fixed "HP ×1.6 per stage" is replaced by the cap ladder. Tune the stage bases so the jump still feels about that size.)
+- **Max HP** is the pool, with no cap. The cost of each layer comes from the cost scale `cap = 0.76 × work` (Vessel Model, [03-Economy](../03-Economy.md)). Each stage starts Max HP at the next stage's base, which is the big HP jump players feel on a stage breakthrough. (The old fixed "HP ×1.6 per stage" is replaced by the cost ladder. Tune the stage bases so the jump still feels about that size.)
 - **DEF:** ×1.06 per layer, plus the stage multiplier above.
 - **HP regen = Tempering rate** while HP isn't full. The stage bonuses "Tempering +10%" make both regen and growth faster.
 - **Design intent:** with a typical split, the body trails the Qi realm by about one step (Copper Skin done during FE, Iron Bone during GC, Silver Marrow during NS, Jade Flesh during SF…). Players who train more than they meditate can flip this.
@@ -131,4 +132,5 @@ A higher-tier blood used at a lower stage gives more (up to 60 min). Karma perk 
 - **Blood burst 60-min cap:** keep, and check in the balancing spreadsheet.
 - **Switching exercises:** no warm-up penalty.
 - **Blood bursts mid-Battle:** allowed.
-- After a breakthrough, Routines won't return to Battle until HP is back at the resume point (default 100%). Max HP % bonuses scale the whole ladder (cap, max, and spend).
+- After a breakthrough, Routines won't return to Battle until HP is back at the resume point (default 100%). Max HP % bonuses raise Max HP only; they don't make layer costs cheaper (Vessel Model v2, 2026-10-21).
+- **Vessel Model v2 (2026-10-21):** no cap on Max HP; each layer has a cost paid from current HP; layers can be chained; tapping replaces the Push hold.

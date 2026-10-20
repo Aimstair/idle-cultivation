@@ -18,7 +18,7 @@ Later Planes (Immortal, God, Chaos, ...) are in [16-Planes-Ascension](16-Planes-
 ## 1. Unlock Schedule
 | When | Unlocks | Milestone |
 |---|---|---|
-| MO 1 | Qi Cultivation, Meditation boost, Mining, Inventory, Activities: Battle / Meditate | M0 |
+| MO 1 | Qi Cultivation, Tap to cultivate, Mining, Inventory, Activities: Battle / Meditate | M0 |
 | MO 5 | Combat & Maps, Equipment, Sword Pavilion shop | M0 (shop M1) |
 | QC 1 | Body Cultivation, **Train** activity | M1 |
 | QC 5 | Alchemy (first big recipe: Foundation Pill) | M1 |

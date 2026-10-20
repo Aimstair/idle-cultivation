@@ -10,21 +10,23 @@ These are the 10 realms of the **Mortal Plane**, the launch ladder. Later Planes
 | 1–3 | Early | "Golden Core · Early · Layer 2" |
 | 4–6 | Middle | "Golden Core · Middle · Layer 5" |
 | 7–8 | Late | "Golden Core · Late · Layer 8" |
-| 9 | Peak (the breakthrough attempt) | "Golden Core · Peak — Breakthrough ready" |
+| 9 | Peak (the breakthrough attempt) | "Golden Core · Peak" |
 
 All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 - Qi refills at the full rate and grows **only while Meditating** ([02-Systems §0b](../02-Systems.md)).
 - During any other activity, Qi still **base-regenerates at 10% of the normal rate**, but base regen never grows Max Qi.
 - Where you meditate matters. Each **Meditation Site** multiplies the Qi rate: ×1.00 at the Humble Hut, up to ×3.60, and ×4.50 at Summit of Heaven. New sites unlock from combat-map boss clears ([15-Cultivation-Grounds](15-Cultivation-Grounds.md)).
-- Qi refills the pool first. Max Qi grows only while the pool is full, and growth stops at the level's **cap**.
+- Qi refills the pool first. Max Qi grows only while the pool is full, with **no cap**: Max Qi keeps growing at every level.
+- **Tap to cultivate:** while Meditating, each tap on the cultivator adds 0.5 s of the current Qi rate (max one tap per 0.1 s; online only).
 
 **Breaking through:**
-- **Levels 1→8:** breaking through **spends 80% of the cap** in Qi. There's no success roll: with enough Qi, it always succeeds. With too little, it fails, Qi is drained, and the cultivator gets **Qi Deviation** ([02-Systems §1b](../02-Systems.md)).
-- **Level 9 → next realm** is the **Breakthrough**. It needs **100% of the peak cap** (a full pool; the peak cap is ×1.6 a normal cap).
+- Each level has a fixed **cost** in Qi ([03-Economy](../03-Economy.md)), paid from **current** Qi; Max Qi stays. You may break through whenever current Qi ≥ cost, so a large pool can **chain** several breakthroughs in a row. The game doesn't show whether the pool is enough: the cost is revealed only after tapping the Break Through plaque.
+- **Levels 1→8:** breaking through **spends the level's cost** (`0.8 × cap(R,L)`). There's no success roll: with enough Qi, it always succeeds. With too little, it fails, Qi is drained, and the cultivator gets **Qi Deviation** ([02-Systems §1b](../02-Systems.md)).
+- **Level 9 → next realm** is the **Breakthrough**. It needs **current Qi ≥ the gate cost** (`cap(R,9)`, ×1.6 a normal level's scale); a full pool is no longer required.
   - From QS → FE onward, it also needs a gate pill and passes a success roll.
   - From GC onward, it's followed by a **Heavenly Tribulation**.
-  - The two opening gates (MO → QC, QC → QS) are tutorial gates: full Qi only, with no pill and no roll.
-- After entering a new realm, Max Qi jumps to the new realm's base with a near-empty pool. The **consolidation refill** that follows is a long refill period before growth resumes.
+  - The two opening gates (MO → QC, QC → QS) are tutorial gates: the gate cost in Qi only, with no pill and no roll.
+- After entering a new realm, Max Qi jumps to the new realm's base, and current Qi is whatever was left after the gate cost. The **consolidation refill** that follows is a refill period before growth resumes.
 
 ## Realm Overview
 | # | Realm | Qi rate × (REALM_RATE) | ATK × | Base BT chance | Reach (typical) | Milestone |
@@ -44,7 +46,7 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 - "Base BT chance" is the chance of breaking **into** that realm.
 - ATK multipliers are cumulative. Each opening-realm breakthrough gives ×1.35; from FE onward, each major breakthrough gives ×2.5.
 - "Reach" assumes a first life with a 40/30/30 Meditate/Train/Battle split (see [00-Registry](00-Registry.md)). Rebirths shorten it.
-- **Max Qi** is the Qi pool, so it isn't listed as a multiplier. Its size per level comes from `cap(R, L)` in [03-Economy](../03-Economy.md).
+- **Max Qi** is the Qi pool, so it isn't listed as a multiplier. It has no cap; the cost of each level comes from the cost scale `cap(R, L)` in [03-Economy](../03-Economy.md).
 - **Max HP** comes only from Body Cultivation ([02-Body](02-Body.md)).
 - Max Qi is also the combat Qi pool: combat arts spend it.
 
@@ -63,11 +65,11 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 ### Breakthrough attempt, step by step
 | Step | Check | If it fails |
 |---|---|---|
-| 1. Pool check | Current Qi = 100% of the peak cap (full pool) | **Fail:** Qi drops to 0 and the cultivator gets **Qi Deviation** (one stack: ×0.8 Qi rate, −5% ATK, 5 min; stacks are unlimited). The gate pill is **kept**. The modal first warns "Not enough Qi — this attempt will fail" and asks for confirmation |
+| 1. Pool check | Current Qi ≥ gate cost | **Fail:** Qi drops to 0 and the cultivator gets **Qi Deviation** (one stack: ×0.8 Qi rate, −5% ATK, 5 min; stacks are unlimited). The gate pill is **kept**. The modal first shows "Qi 296K · cost 462K", warns "Not enough Qi — this attempt will fail" and asks for confirmation |
 | 2. Success roll (from QS → FE) | Base chance + modifiers above | **Fail:** 50% of the cost is spent, the gate pill is kept, the chance pills are spent (decided 2026-10-21), **no injury**, +1 Insight stack. Refill and retry |
-| 3. Success | — | The gate pill is consumed and the Qi is spent. From GC onward a **Heavenly Tribulation** follows. Max Qi jumps to the new realm's base only after the tribulation is cleared (or right away before GC) |
+| 3. Success | — | The gate pill is consumed and the gate cost is spent from current Qi. From GC onward a **Heavenly Tribulation** follows. Max Qi jumps to the new realm's base only after the tribulation is cleared (or right away before GC) |
 
-Normal levels (1→8) use only step 1, at 80% of the cap. The two tutorial gates (MO → QC, QC → QS) use only step 1, at 100%.
+Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). The two tutorial gates (MO → QC, QC → QS) use only step 1, against the gate cost (`cap(R,9)`).
 
 ---
 
@@ -76,9 +78,9 @@ Normal levels (1→8) use only step 1, at 80% of the cap. The two tutorial gates
 ### 1. Meridian Opening (开脉)
 *"Heaven-and-earth Qi forces its way into meridians that have never carried it before."*
 - **Unlocks:**
-  - L1: Qi Cultivation, Meditation boost, Mining, Inventory, and the Battle and Meditate activities.
+  - L1: Qi Cultivation, tap to cultivate, Mining, Inventory, and the Battle and Meditate activities.
   - L5: Combat & Maps, Equipment, Sword Pavilion.
-- **Gate out:** full Qi only (tutorial gate). No pill, no roll, no tribulation.
+- **Gate out:** the gate cost in Qi only (tutorial gate). No pill, no roll, no tribulation.
 - **Visual:** a mortal in plain clothes. Faint white threads trace the meridians while meditating.
 - **Pacing:** about 30–50 s per level. The realm takes ~6 min of meditation. All times are **meditation time**. Battle adds none and drains the pool (see [03-Economy](../03-Economy.md)).
 
@@ -87,7 +89,7 @@ Normal levels (1→8) use only step 1, at 80% of the cap. The two tutorial gates
 - **Unlocks:**
   - L1: Body Cultivation and the **Train** activity.
   - L5: Alchemy (first big recipe: the Foundation Pill).
-- **Gate out:** full Qi only (tutorial gate).
+- **Gate out:** the gate cost in Qi only (tutorial gate).
 - **Visual:** grey disciple robe. White wisps swirl around the body.
 - **Pacing:** ~1 min per level, ~11 min total.
 
@@ -156,7 +158,7 @@ Normal levels (1→8) use only step 1, at 80% of the cap. The two tutorial gates
 ## Heavenly Tribulations
 ### Shared rules
 - A tribulation starts automatically after a successful breakthrough roll. You can **postpone** it: your state is saved as "Breakthrough pending", and the gate pill and Qi are already spent. Postponing is **unlimited** (idle-friendly), with a gentle reminder, and the game offers a one-tap **refill Routine** (Train to full → Meditate to full).
-  - While pending, Max Qi stays at the peak cap. The pools still refill, but don't grow.
+  - While pending, the cultivator stays at the peak level. The pools still refill, and Max Qi keeps growing (no cap) while the pool is full; it jumps to the new realm's base once the tribulation is cleared.
   - Postponing is the normal way to **refill HP and Qi before the fight**.
 - It's a scripted fight: **N lightning strikes (waves)**, each dealing damage scaled to the realm. Some tribulations add a special mechanic. You survive by not dropping to 0 HP before the last strike.
 - **It uses your current pools** (Vessel Model):

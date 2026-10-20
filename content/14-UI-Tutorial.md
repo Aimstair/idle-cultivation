@@ -1,5 +1,11 @@
 # 14 — UI, Onboarding, Notifications & Settings
 
+> **Updated 2026-10-21 · Vessel Model v2** (spec: `design/screens/VESSEL-V2.md`). **This overrides boards F01, F02, F03–F05, F08, F61, F64 and F67 until they are redrawn.**
+> - No cap on Max Qi / Max HP: each level/layer has a **cost** paid from current; breakthroughs can be **chained**.
+> - **Tap the cultivator** (0.5 s of the rate per tap, max 10 taps/s) replaces the Focus / Push holds. Accessibility: *Hold to auto-tap* (5 taps/s).
+> - **No affordability indicator anywhere:** Hub shows only the Qi gauge (current / max, no HP pillar, no cost tick); Train shows the HP gauge (current / max, no cost tick, no cap line); plaques show only the destination ("→ Golden Core 5"), no glow. The cost appears only in the modals after tapping the plaque ("Qi 296K · cost 185K").
+> - Tutorial: "**Tap** to open your meridians". Removed: the name-plate progress bar, the "Breakthrough ready" / "Body stage ready" notifications, the offline "Ready to break through" ribbon, the Routine "pool at cap" condition.
+
 > **Updated 2026-10-21 to match the final-look boards.**
 > - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
 > - Removed: the always-visible top bar with square Mail/Menu icons, the Qi | Body sub-tabs, the "More" tab, bottom tabs, and the activity chip on every screen.
@@ -63,7 +69,7 @@ Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens ·
 | F61 | Offline return | §3.4 |
 | F62 | Opening cutscene · storyboard | §5 |
 | F63 | Character creation | §5 |
-| F64 | Tutorial · first hold | §5 |
+| F64 | Tutorial · first hold (now teaches **tap**, Vessel Model v2) | §5 |
 | F65 | Memory Fragments (Past Life journal) | §2.5 |
 | F66 | Menu | §1.4 |
 | F67 | Settings | §8 |
@@ -127,7 +133,7 @@ The look is a premium mobile RPG menu set in Chinese martial-sect materials, not
 | Element | Behaviour |
 |---|---|
 | **Portrait frame** (top-left) with the **realm seal** (金丹) hanging off its corner | Tap → Character overview (F31) |
-| **Name plate**: brush name + English name ("林月 Lin Yue"), realm and level ("Golden Core 4"), a thin progress bar with % (74%) | Shows how close the current level is to its cap |
+| **Name plate**: brush name + English name ("林月 Lin Yue"), realm and level ("Golden Core 4"). The board's thin progress bar with % is **removed** (Vessel Model v2: there is no cap, and the game doesn't show how close the pool is to the next cost) | — |
 | **Currencies**: Spirit Stones bar (48.2K), Jade bar (320) with a green **+** | Tap + (or Jade) → Shop, Jade tab (F51) |
 | **Menu** (round fan icon, top-right, labelled "Menu") | Opens the Menu panel (§1.4) |
 | **Next Goal** bubble (Hub only, under the name plate) | Red "Next Goal" ribbon, the main-quest step ("Defeat the Bamboo Viper King"), progress (2/3), the reward (×25 Jade) and **Go!**, which jumps to the right screen |
@@ -177,12 +183,13 @@ Three big illustrated tiles at the bottom of **Hub, Train and Battle**, with exa
 The character screens share a bottom row of six round medallions: **Overview · Equipment · Techniques · Bag · Pets · Cosmetics**. The current one glows jade with a dashed halo. **Pets** shows a padlock until NS 1. They share the header pattern of §1.6.
 
 ### 1.8 Pool gauges (Qi and HP)
-- **Hub:** two tall vertical gauges flank the meditating hero: **HP** on the left (heart crest; tap → Train), **Qi** on the right (droplet crest; glows gold when ready to break through).
-- **Train:** one tall HP gauge on the right with **cap** and **max** markers, the numbers under it ("14.2K / 16.8K · cap 19.1K") and the state label.
-- Every pool gauge teaches the Vessel Model: **bright fill** = current pool, **dim segment** = Max not yet refilled, **outline beyond Max** = growth left up to the level's **cap** marker.
-- **State label:** **Refilling…** (current < max), **Growing…** (full, max < cap), **Ready to break through** (max = cap), **Injured**.
+- **Hub:** one tall vertical **Qi** gauge beside the meditating hero (droplet crest), labelled **current / max** ("296K / 462K"). **No HP pillar** on the Hub. No glow, no cost tick.
+- **Train:** one tall HP gauge on the right, labelled current / max ("14.2K / 16.8K"), with the state label. **No cap line and no cost tick.**
+- Every pool gauge teaches the Vessel Model: **bright fill** = current pool, **dim segment** = Max not yet refilled. Max has no cap; when the pool is full, the gauge rescales as Max keeps growing.
+- **State label:** **Refilling…** (current < max), **Growing…** (full, Max rising), **Injured**. There is no "ready" state: whether the pool covers the next cost is the player's guess (the cost appears only after tapping the plaque).
 - **Rate readout:** on the location ribbon (Hub: "+96 Qi/s ×1.32") or a rate chip (Train: "+9.7/s ×3.75 ›", tap for the sources breakdown). Outside the matching activity it shows the base rate.
-- A spend marker shows where 80% (or 100% at gates) of the cap falls, so players see whether they can afford the breakthrough.
+- **No spend marker** (Vessel Model v2): the gauges never show the next cost.
+- **Tap to cultivate:** while Meditating (Hub) or Training (Train), each tap on the hero adds 0.5 s of the current rate (max one tap per 0.1 s) and floats a small "+N". First-use hint: "Tap your cultivator to gather Qi faster" (Hub) / "Tap to train faster" (Train).
 - **Battle** shows the fighter bars instead (§2.2). Screens that use the pools (Dungeons, Trial Tower, Tribulation, breakthroughs) show an HP / Qi panel with % and a warning ("64% · Meditate first").
 
 ### 1.9 Buffs and injuries
@@ -202,10 +209,10 @@ The Hub is the Meditate screen and the home of the game.
 |---|---|
 | Top bar, Next Goal, side rails | §1.2, §1.3 |
 | Hero meditating on a lotus over a stone dais, realm aura | Visual only. The aura and robe change with each major realm |
-| HP gauge (left) and Qi gauge (right) | §1.8 |
+| Qi gauge (current / max; no HP pillar) | §1.8 |
 | **Location ribbon**: element glyph medallion (水), site name, "+96 Qi/s", × multiplier | Tap → Region map with the Meditate filter (§2.8) |
-| **Focus** (hold the cultivator, while Meditating) | +50% Qi for 30 s, then a cooldown ring |
-| **Break Through** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Enabled when Max Qi = cap. Spends 80% of the cap. If current Qi is short it turns red and opens **Not enough Qi** (F04, §3.1). At level 9 it becomes **Realm Breakthrough** (F03) |
+| **Tap the hero** (while Meditating) | Each tap adds 0.5 s of the Qi rate (max 10 taps/s), "+N" floats up. No hold, no cooldown |
+| **Break Through** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Always shows only the destination: no "×N ready", no glow, no red state. Tap: if current Qi ≥ the level's cost, the cost is spent (Max stays) and the next level shows; tap again to chain while the pool lasts. If Qi is short, it opens **Not enough Qi** (F04, §3.1), which reveals the cost. At level 9 it becomes **Realm Breakthrough** (F03) |
 | **Auto** button and activity tiles | §1.5 |
 | Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** |
 
@@ -220,11 +227,11 @@ Train is its own activity screen, not a sub-tab. It has the Hub top bar and the 
 | **Tempering rate chip** ("+9.7/s ×3.75 ›") | Tap → sources breakdown (Training Ground, Ring stats, baths, stage, rebirth Body ×, injuries) |
 | **Body-stage ladder** (left): Copper Skin ✓ · Iron Bone (current) · Silver Marrow (locked) | Visual progress |
 | Hero training at the ground (Ember Hot Springs: a waterfall) | Visual. Tempered parts glow by stage |
-| HP gauge with cap / max markers, numbers and state ("Refilling…") | §1.8 |
-| **Push** pill button ("hold · +50% · 30s") | Hold while Training: +50% Tempering for 30 s, then a cooldown |
+| HP gauge (current / max, no cap line, no cost tick) and state ("Refilling…") | §1.8 |
+| **Tap the hero** (while Training) | Each tap adds 0.5 s of the Tempering rate (max 10 taps/s). Hint "Tap to train faster". Replaces the board's **Push** button |
 | **Medallion row**: the exercises (Stone Lifting M23, Waterfall Endurance M31, Iron Sand Palm M12; the active one is raised, ★ = focus bonus here), **Medicinal Bath** ("×3 · 18m" while active), **Beast Blood** ("×2" owned) | Tap an exercise to make it active. Bath: use one (×3 Tempering, 30 min). Blood: instant Tempering burst (heals first, then grows) |
 | **Location ribbon** ("炼 Ember Hot Springs ×1.25") | Tap → Region map with the Train filter (§2.8) |
-| **Temper Through** plaque (炼体, "→ Iron Bone 7 · ~4 min") | Layer breakthrough: spends 80% of the cap in HP. Shows the wait while HP refills. At layer 9 it becomes **Stage Breakthrough** (F05, §3.2). If HP is short: the same red warning as Qi ("HP to 1 + Internal Injury"), with **Train to refill** / **Healing Pill** / **Try anyway** |
+| **Temper Through** plaque (炼体, "→ Iron Bone 7") | Shows only the destination (the board's "~4 min" wait is removed). Layer breakthrough: spends the layer's cost from current HP (Max stays); layers can be chained. At layer 9 it becomes **Stage Breakthrough** (F05, §3.2). If HP is short: the same warning as Qi ("HP 40K · cost 52K", "HP to 1 + Internal Injury"), with **Train to refill** / **Healing Pill** / **Try anyway** |
 | Activity hint | If the activity isn't Train: "Your body only grows while Training" + **Train now** |
 
 ### 2.2 Maps, Battle, Dungeons and Tower
@@ -281,7 +288,7 @@ Opened from the **Auto** button beside the activity tiles. 功课 seal; header c
 |---|---|
 | **Routine name** field (tap to rename) + "Steps 3 of 3 unlocked" | — |
 | **Start from a preset** chips | **Grind & Grow** (Battle until HP < retreat point → Train until HP full → Meditate 1 h), **Body Focus** (Battle → Train to full → Train 2 h), **Pure Cultivation** (Meditate until Qi full → Train until HP full, no Battle) |
-| **Step cards 1–3** (4–5 with the Karma perk *Disciplined Routine*; step 4 shows locked with its perk) | Each: the activity tile icon and name, a **location** chip (map & zone, Meditation Site or Training Ground with its × and ★ for your best; defaults to the best usable) and an **until** chip: *HP below X%* (= retreat point), *HP full* (= resume point), *Qi full*, *pool at cap*, or *for X min/h*. A reorder handle on the right |
+| **Step cards 1–3** (4–5 with the Karma perk *Disciplined Routine*; step 4 shows locked with its perk) | Each: the activity tile icon and name, a **location** chip (map & zone, Meditation Site or Training Ground with its × and ★ for your best; defaults to the best usable) and an **until** chip: *HP below X%* (= retreat point), *HP full* (= resume point), *Qi full*, or *for X min/h* (the board's *pool at cap* is removed: there is no cap). A reorder handle on the right |
 | **Repeat from step 1** toggle | Loop, default on. Chip: "Upkeep per loop · Free" (or the stones per loop) |
 | **Reads as** (parchment) | "Fight in Thunder Peak Z2 until HP < 30%, then train at Ember Hot Springs until HP is full, then meditate at Moonlit Lake Pavilion for 1 h. Repeat." |
 | Safety notes | "Routines never break through and never start a tribulation." "After a breakthrough, Battle waits until HP reaches your resume point (100%)." |
@@ -316,18 +323,18 @@ Meditation Sites and Training Grounds are **places on the Region map**, like dun
 ### 3.1 Qi breakthrough flow (Boards F03, F04, F06, F07, F08)
 | Modal | Contents | Actions |
 |---|---|---|
-| **Realm Breakthrough** (F03): a hanging scroll | Realm seal, "Realm Breakthrough · Nascent Soul", "Golden Core 9 → Nascent Soul 1". **Step 1 · Vessel check:** Qi bar ("Qi is full · 100% needed") and the **gate pill** with quality and count. **Step 2 · Heaven's roll:** the **bagua dial** with the success % and the breakdown (base chance, gate pill quality, chance pills, Insight, body stage, accessory affix, "Watch an ad +10% → 92%"). What happens **if the roll fails** (half the Qi lost, +1 Insight, the gate pill is kept, no injury) and **if it succeeds** (the tribulation that follows, fought with your **current HP**, with the HP bar and "You may postpone it and Train to full first") | **Attempt Breakthrough** (red plaque, 突破). Helpers: watch ad (+10%), **chance-pill slots** (up to 2; "In use"; a locked pill shows its Alchemy level). Footer: "2 chance pills per attempt · the gate pill does not count" |
-| **Not enough Qi** (F04) | 危险 seal, "This attempt will fail." What it spends ("80% of the cap"), **current vs required** on a bar (have / need), **what you'd lose** (Qi drained to 0; Max Qi and level stay; +1 **Qi Deviation** stack with its effect and 5:00; the stacks you already carry and the combined effect) | **Refill first:** **Meditate to refill** (~time) · **Qi Recovery Pill** (count, "+50% → full"). **Try anyway** (dark, "Not recommended") |
+| **Realm Breakthrough** (F03): a hanging scroll | Realm seal, "Realm Breakthrough · Nascent Soul", "Golden Core 9 → Nascent Soul 1". **Step 1 · Vessel check:** Qi vs the gate cost ("Qi 1.4M · cost 1.29M"; a full pool is not required) and the **gate pill** with quality and count. **Step 2 · Heaven's roll:** the **bagua dial** with the success % and the breakdown (base chance, gate pill quality, chance pills, Insight, body stage, accessory affix, "Watch an ad +10% → 92%"). What happens **if the roll fails** (half the Qi lost, +1 Insight, the gate pill is kept, no injury) and **if it succeeds** (the tribulation that follows, fought with your **current HP**, with the HP bar and "You may postpone it and Train to full first") | **Attempt Breakthrough** (red plaque, 突破). Helpers: watch ad (+10%), **chance-pill slots** (up to 2; "In use"; a locked pill shows its Alchemy level). Footer: "2 chance pills per attempt · the gate pill does not count" |
+| **Not enough Qi** (F04) | 危险 seal, "This attempt will fail." What it costs, **current vs cost** on a bar ("Qi 150K · cost 185K"), **what you'd lose** (Qi drained to 0; Max Qi and level stay; +1 **Qi Deviation** stack with its effect and 5:00; the stacks you already carry and the combined effect) | **Refill first:** **Meditate to refill** (~time) · **Qi Recovery Pill** (count, "+50% → full"). **Try anyway** (dark, "Not recommended") |
 | **Realm reached** (F06) | Realm seal (元婴), "Golden Core 9 → Nascent Soul 1 · Tribulation II cleared". Stat jumps (ATK ×, Qi rate ×, Max Qi), tribulation rewards, **New paths open** as icons (Pets, 3rd worker slot, Beast Valley, Ghost Mist Wilds), the **Memory Fragment** line (tap → journal F65), and **Consolidating…** (the new pool bar starting near empty) | **Continue** |
 | **Qi Deviation** (F07): pool failure | 走火 seal, "Your Qi ran wild before it could break through." **Had vs needed** bar, the stack card (×1, effect, "Heals by itself in 5:00 · stacks are unlimited", live timer), "**Your level and Max Qi are safe.** Only the Qi you had is gone.", a "Next time" tip | **Three ways out:** **Cure now** (Meridian Mending Pill, clears all stacks) · **Meditate** (~time at the reduced rate) · **Qi Recovery Pill** |
-| **The Heavens refused** (F08): roll failure | 未成 seal, "Not this time. Your foundation is unharmed." **Half the cost is lost** (−647K Qi, the pool bar at 50%), **+1 Insight** (stack count, "+10% on the next roll · spent on success"), "No injury · Nascent Pill kept". **"Gate pill kept; the chance pill was spent by the roll."** *(shown on the board, confirm)* "Next roll 77% · 87% with a new chance pill" | **Meditate to refill** · **Try again** (greyed until Qi is 100%) · **Qi Recovery Pill** |
+| **The Heavens refused** (F08): roll failure | 未成 seal, "Not this time. Your foundation is unharmed." **Half the cost is lost** (−647K Qi, the pool bar after the loss), **+1 Insight** (stack count, "+10% on the next roll · spent on success"), "No injury · Nascent Pill kept". **"Gate pill kept; the chance pill was spent by the roll."** *(shown on the board, confirm)* "Next roll 77% · 87% with a new chance pill" | **Meditate to refill** · **Try again** (greyed until Qi ≥ the gate cost) · **Qi Recovery Pill** |
 
-Levels 1–8 have no modal: the **Break Through** plaque on the Hub does it directly, with **Not enough Qi** (F04) as the only interruption.
+Levels 1–8 have no modal: the **Break Through** plaque on the Hub does it directly (one tap per level, so a big pool chains with repeated taps), with **Not enough Qi** (F04) as the only interruption.
 
 ### 3.2 Body stage breakthrough (Board F05)
 | Contents | Actions |
 |---|---|
-| Stage seals (铁骨 → 银髓), "Iron Bone 9 → Silver Marrow 1". **Step 1 · HP pool check** (needs 100%; bar and %). **Step 2 · Breakthrough materials**, each with owned / needed and its source (Spirit Crystal "Mining 25 · Old Sect Ruins"; Thunder Hawk Blood "Thunder Peak boss" + **Go!**; Marrow Pill "Alchemy 25"). **Step 3 · What changes** (DEF ×, Max HP before → after, the visual). "No roll. With full HP and the materials it always succeeds." The failure rule (HP to 1, +1 Internal Injury with its effect, materials kept). "The new pool starts near empty: a consolidation refill follows." | **Temper** (炼体 plaque; greyed with the reasons: "HP 91% · Blood 2/3"). Helpers: **Healing Pill** (+30%, count) · **Train** (~time) · **Go to the boss**. Footer: "Fix both red items and the plaque lights up" |
+| Stage seals (铁骨 → 银髓), "Iron Bone 9 → Silver Marrow 1". **Step 1 · HP pool check** (HP vs the stage gate cost, "HP 40K · cost 52K"; a full pool is not required). **Step 2 · Breakthrough materials**, each with owned / needed and its source (Spirit Crystal "Mining 25 · Old Sect Ruins"; Thunder Hawk Blood "Thunder Peak boss" + **Go!**; Marrow Pill "Alchemy 25"). **Step 3 · What changes** (DEF ×, Max HP before → after, the visual). "No roll. With enough HP and the materials it always succeeds." The failure rule (HP to 1, +1 Internal Injury with its effect, materials kept). "Max HP jumps to the next stage's base: a consolidation refill follows." | **Temper** (炼体 plaque; greyed with the reasons: "HP short · Blood 2/3"). Helpers: **Healing Pill** (+30%, count) · **Train** (~time) · **Go to the boss**. Footer: "Fix both red items and the plaque lights up" |
 
 ### 3.3 Heavenly Tribulation (Boards F21, F22)
 | Screen | Contents | Actions |
@@ -339,7 +346,7 @@ Levels 1–8 have no modal: the **Break Through** plaque on the Hub does it dire
 A window over the dimmed Hub, with the **jade treasure chest** bursting open above it.
 | Contents | Actions |
 |---|---|
-| 闭关 seal, "Welcome back from seclusion", "You were away 6h 12m · Routine: Grind & Grow". **How the time burned:** the incense-stick bar in three bands with time and place (Battle 2h 10m · Thunder Peak Zone 2 · "retreated ×2 at HP 30% · resumed after Train"; Train 1h 40m · Ember Hot Springs; Meditate 2h 22m · Moonlit Lake Pavilion). **Max Qi grew** and **Max HP grew** tiles. **Spoils** ("512 kills in Thunder Peak") as item slots. **Ready to break through ×1** ribbon ("GC 4 → 5"). Life-skill output line, injuries healed, the offline-cap line ("Within the 8 h offline cap · 1h 48m unused · no upkeep paid"; any upkeep paid or switch to a free ground shows here) | **Collect** (jade) · **Collect ×2** (gold, ad tag). Footer: "Spoils go to your Bag · levels are never bought while you're away" |
+| 闭关 seal, "Welcome back from seclusion", "You were away 6h 12m · Routine: Grind & Grow". **How the time burned:** the incense-stick bar in three bands with time and place (Battle 2h 10m · Thunder Peak Zone 2 · "retreated ×2 at HP 30% · resumed after Train"; Train 1h 40m · Ember Hot Springs; Meditate 2h 22m · Moonlit Lake Pavilion). **Max Qi grew** and **Max HP grew** tiles. **Spoils** ("512 kills in Thunder Peak") as item slots. (The board's **Ready to break through ×1** ribbon is removed: affordability is never shown.) Life-skill output line, injuries healed, the offline-cap line ("Within the 8 h offline cap · 1h 48m unused · no upkeep paid"; any upkeep paid or switch to a free ground shows here) | **Collect** (jade) · **Collect ×2** (gold, ad tag). Footer: "Spoils go to your Bag · levels are never bought while you're away" |
 
 ### 3.5 Unlock cards (Boards F69, F70)
 | Modal | Contents | Actions |
@@ -351,7 +358,7 @@ A window over the dimmed Hub, with the **jade treasure chest** bursting open abo
 Non-blocking, stacked over the Hub's centre column, never over the bottom actions.
 | Toast | Looks like | Action |
 |---|---|---|
-| **Level-up banner** | Realm seal + "Golden Core 4 → 5" + a detail line ("Breakthrough · Qi cap +12%") | — (auto-dismiss) |
+| **Level-up banner** | Realm seal + "Golden Core 4 → 5" + a detail line ("Breakthrough · ATK ×1.12"). Chained breakthroughs stack into one banner ("Golden Core 4 → 6") | — (auto-dismiss) |
 | **Loot stack** | Small rosewood rows: currency ("+1,240 Spirit Stones"), items with their rarity bar ("Earth Bracers T3"), materials with counts ("+3 Beast Core T3") | — (tap → Bag) |
 | **Contextual tip** | An icon, one line ("A better Meditation Site is unlocked. Switch?") | One jade button ("Switch") |
 | **Quest complete** | Quest icon, "Quest complete", the quest and its reward ("Defeat 200 monsters · +2.5K") | **Claim ›** |
@@ -377,24 +384,24 @@ Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", c
 - **Frame 2 · Betrayal** (6–12 s): a faceless shadow strikes; the screen cracks in vermilion and the soul shatters into the Memory Fragments. "…until the one I trusted most struck from behind."
 - **Frame 3 · Waking as a mortal** (12–18 s): a village hut, a weak young body. "This body… so weak." "But I remember everything." Tap to continue.
 - **Character creation** (F63, not skippable): 启程 seal, "Your new body · Reborn as a mortal · you remember everything". **Male / Female** (the official art), **Robe dye** (7 swatches; "Realm robes change as you climb · more dyes in Cosmetics"; the chosen dye stays owned), **Name** with its brush name and a random-name button. **Begin** (启程). "Your journey begins at the Humble Hut, Meridian Opening 1."
-- **Frame 4 · First breath** (18 s+, gong): the title card 修仙 "Idle Cultivation · Become the strongest again"; the new body sits at the Humble Hut and a pulsing ring invites "Hold to open your meridians".
+- **Frame 4 · First breath** (18 s+, gong): the title card 修仙 "Idle Cultivation · Become the strongest again"; the new body sits at the Humble Hut and a pulsing ring invites "**Tap** to open your meridians".
 
 | Time | Beat | Teaches |
 |---|---|---|
-| 0:00 | **Tutorial 1 of 6 · First breath** (F64): the Hub at MO 1 with Battle ("MO 5") and Train ("QC 1") tiles locked, Next Goal "Open your meridians". A parchment tip: "Press and hold your cultivator. Qi gathers while you hold. Your dantian expands only when it is full, and only while you Meditate." A hand pointer on the ring. "Release when the ring closes · the first level-up lands in seconds". **Skip tutorial** sits top-right | Meditate, hold, grow-when-full |
-| 0:20 | The Cultivate tile is active at the **Humble Hut**. The Qi gauge is full and shows "Growing…" as Max Qi creeps toward the cap. (Tutorial levels run at ×3 speed) | Grow-when-full |
-| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** when max hits the cap. The gauge drops to 20%. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
-| 1:30 | Hold **Focus** prompt (faster refill while Meditating) | Active boost |
+| 0:00 | **Tutorial 1 of 6 · First breath** (F64): the Hub at MO 1 with Battle ("MO 5") and Train ("QC 1") tiles locked, Next Goal "Open your meridians". A parchment tip: "Tap your cultivator to gather Qi faster. Your dantian expands only when it is full, and only while you Meditate." A hand pointer on the hero, "+N" floating up with each tap. "The first level-up lands in seconds". **Skip tutorial** sits top-right | Meditate, tap, grow-when-full |
+| 0:20 | The Cultivate tile is active at the **Humble Hut**. The Qi gauge is full and shows "Growing…" as Max Qi keeps rising (no cap). (Tutorial levels run at ×3 speed) | Grow-when-full |
+| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** once the pool covers the first cost (only the tutorial points this out). Current Qi drops by the cost; Max stays. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
+| 1:30 | Tip: "Max Qi never stops growing. A big pool can pay for several breakthroughs in a row, but you'll only see the cost when you try." | Chaining, hidden cost |
 | 2:00 | **Mining** unlocks (the Alchemy rail icon lights up). Assign the worker to Copper Vein. Tip: "Workers keep going whatever you're doing." | Workers run in parallel |
 | 3:00 | MO 5: **Battle** unlocks. Pointer on the **Battle** tile; auto-battle starts in Misty Bamboo Grove. The first sword (Mortal Iron Jian) drops (guaranteed). Tip on the fighter bars: "In battle, HP and Qi drain much faster than they slowly regenerate, and nothing grows while fighting." | Battle activity, shared pools |
 | 5:00 | Equip prompt, compare card. Tip: "The Sword Pavilion sells basic swords for Spirit Stones." | Gear, swords |
 | 6:00 | Combat settings tip: the **retreat point** ("the HP % where your cultivator stops fighting to avoid dying") and **Qi floor** | Retreat point |
-| 6:30 | MO 9 → **Qi Condensation**: the first realm gate. A tutorial gate needs only a full Qi pool, with no pill or roll. Level-up banner, the realm name changes on the name plate, and **Memory Fragment I** unlocks | Realm gates |
-| 7:00 | QC 1: **Train** unlocks at the **Village Courtyard** (unlock card). Pick Stone Lifting. The HP gauge shows "Refilling…" (HP is low from fights) and the rate jumps 10×: "Training refills 10× faster than base regen. Only a full body grows stronger, and only while you Train" | Train activity, refill-first |
+| 6:30 | MO 9 → **Qi Condensation**: the first realm gate. A tutorial gate needs only its Qi cost, with no pill or roll. Level-up banner, the realm name changes on the name plate, and **Memory Fragment I** unlocks | Realm gates |
+| 7:00 | QC 1: **Train** unlocks at the **Village Courtyard** (unlock card). Pick Stone Lifting. The HP gauge shows "Refilling…" (HP is low from fights) and the rate jumps 10×: "Training refills 10× faster than base regen. Only a full body grows stronger, and only while you Train. Tap to train faster" | Train activity, refill-first, tap |
 | 8:00 | QC 5: **Alchemy** unlocks. Quest: craft Foundation Pill. The worker is shared, so prompt switching Mining → Alchemy | Resource choices |
 | 10:00 | Challenge Bamboo Viper King (tuned to win). Drops Viper Fang. The player is given 2 Healing Pills afterward. **Ground unlocked** card (F70): "Bamboo Grove Hermitage · Meditate ×1.10 (Wood)". Pointer on **Use now**, then the map opens with the Meditate filter on, showing the new site's ★ and multiplier | Boss, potions, **Cultivation Grounds** |
 | 11:00 | Tip: "Switch to **Cultivate** (now at the Hermitage) to fill your Qi for the breakthrough. Switch to **Train** first if your HP is low." | Choosing activities |
-| 11:30 | QC 9 → **Qi Sea** (tutorial gate, full Qi only). Tip: "The next gate needs a Foundation Pill and a success roll." | Gate preview |
+| 11:30 | QC 9 → **Qi Sea** (tutorial gate, Qi cost only). Tip: "The next gate needs a Foundation Pill and a success roll." | Gate preview |
 | 13:00 | QS 9 → **Realm Breakthrough** scroll with the Foundation Pill. The vessel check is shown ✓ (the tutorial tops it up if needed). The first pill-gate attempt is guaranteed 100% | Pill gate breakthrough |
 | 15:00 | Foundation Establishment reached: Realm reached screen. The gauge shows the big empty new pool: "Consolidating…". **Unlock card: Routines** (F69) with the Also-unlocked chips. **Go there** opens the Routine editor with the **Grind & Grow** preset (*Battle until HP < 30% → Train until HP full → Meditate 1 h*), each location pre-filled with the best unlocked one. Then Forging, Dungeon 1 and the 2nd worker (one tip at a time, queued) | Routines, consolidation, unlock rhythm |
 | 16:00 | Dungeon 1 first clear (guided). The Routine pauses for the run and resumes after | Dungeons |
@@ -423,8 +430,8 @@ Later tips use the **contextual tip toast** (F71: one line + one action button):
 | Offline gains capped | 8 h (or 12 h) after leaving | On |
 | Spirit Field ready | All plots harvestable | On |
 | Dungeon entries refreshed | Daily reset, if entries were used yesterday | On |
-| Breakthrough ready | Max Qi reached the level 9 cap **and** the pool is full, while offline | On |
-| Body stage ready | Materials owned + layer 9 at cap + HP full | Off |
+| ~~Breakthrough ready~~ | **Removed** (Vessel Model v2, 2026-10-21): it would reveal whether the pool covers the cost | — |
+| ~~Body stage ready~~ | **Removed** for the same reason | — |
 | Injuries healed | All injury stacks ended while offline (only if 3+ stacks) | Off |
 | Routine stopped | Upkeep couldn't be paid and the Routine moved to a free ground, or a Routine step can't run | On |
 | Pill/meal buff expired | Long buff ends | Off |
@@ -438,13 +445,13 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 | Section | Rows |
 |---|---|
 | **Sound** | Music, Effects, Ambience (sliders) |
-| **Notifications** ("max 2 a day") | One toggle per type (the board shows Offline gains capped (8 h), Breakthrough ready, Routine stopped, Body stage ready; the list holds every type in §7), **Quiet hours** ("22:00 – 08:00 ›") |
+| **Notifications** ("max 2 a day") | One toggle per type (the board shows Offline gains capped (8 h), Breakthrough ready, Routine stopped, Body stage ready; the two "ready" toggles are removed under Vessel Model v2; the list holds every type in §7), **Quiet hours** ("22:00 – 08:00 ›") |
 | **Display & comfort** | Language ›, Number format › ("1.2M · suffix"; also scientific 1.2e6 and engineering), **Text size** (S / Normal / L / XL), Colour-blind aid › (Off or one of 3 palettes), Reduce motion, Low-power mode · 30 fps, Dim screen while idle, Damage numbers (toggles) |
 | **Account** | Cloud save (status, e.g. "Linked · Google Play · 2 min ago", **Unlink**), Export save code ›, Restore purchases (**Check**), Privacy policy · Terms · Credits, version, **Delete account** ("30-day grace, then gone") |
 
 - **Combat defaults** (retreat point, resume point, Qi floor, Healing Pill auto-use) live in **Combat settings** (F11), which apply to every map.
 - **Help, Support and Codes** live in the Menu (§1.4).
-- Not on the board yet, kept from the old spec until placed: haptics on/off, confirmation styles (rebirth confirm, salvage rarity confirm; the "not enough Qi/HP" warning can't be fully disabled for realm/stage gates), and "always use the best unlocked site/ground" (default on) vs "remember my choice".
+- Not on the board yet, kept from the old spec until placed: haptics on/off, confirmation styles (rebirth confirm, salvage rarity confirm; the "not enough Qi/HP" warning can't be fully disabled for realm/stage gates), and "always use the best unlocked site/ground" (default on) vs "remember my choice". **Hold to auto-tap** (default off; see §9) also goes here.
 
 ## 9. Accessibility
 | Area | Support |
@@ -452,7 +459,8 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 | Numbers | Formats above, thousands separators by locale |
 | Text size | S / Normal / L / XL, layouts tested at XL |
 | Colour-blind | Rarity shown by colour **and** border shape/icon; element icons have unique shapes; Colour-blind aid with 3 palettes |
-| One-handed | All primary actions (including the activity tiles) in the bottom 60% of the screen; a toggle alternative for the hold Focus/Push buttons |
+| One-handed | All primary actions (including the activity tiles) in the bottom 60% of the screen |
+| Tapping | **Hold to auto-tap** (setting, default off): an accessibility alternative for players who can't tap fast. While the setting is on, holding the hero taps automatically at **5 taps/s** (half the manual maximum) |
 | Motion | Reduce motion (no screen shake, no flashing on tribulation lightning; cutscene cracks go static; storyboards cross-fade) |
 | Screen readers | Labels on all buttons and resource values (iOS VoiceOver, Android TalkBack); every icon-only control on the boards carries one |
 | Touch | Targets ≥ 44 px; text contrast ≥ 4.5:1 (outlined text on art, cream text on a dark panel) |
@@ -466,7 +474,8 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 - **Tutorial ×3 Qi speed-up:** invisible.
 - **Tablet landscape:** not at launch.
 - **First failure:** taught at the first natural "not enough" moment, not scripted at 4:00.
-- **HP/Qi display:** gauges on Hub and Train, fighter bars on Battle, a pools panel on screens that use them. No mini bars on other screens.
+- **HP/Qi display:** the Qi gauge on the Hub (no HP pillar), the HP gauge on Train, fighter bars on Battle, a pools panel on screens that use them. No mini bars on other screens.
+- **Vessel Model v2 (2026-10-21):** no cap; costs paid from current; chaining; tap the hero (0.5 s of the rate, max 10/s) replaces Focus / Push; *Hold to auto-tap* (5/s) for accessibility; no affordability indicator anywhere (cost shown only after tapping the plaque).
 - **Retreat / resume defaults:** 30% / 100%. **Healing Pill auto-use default:** below 40% HP.
 - **Loadouts:** 3 one-tap tabs on Equipment.
 - **Rebirth confirm:** hold 2 s.

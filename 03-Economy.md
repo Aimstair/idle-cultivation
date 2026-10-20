@@ -18,20 +18,31 @@ Rule: **Jade must never buy Qi or realm progress directly.** It only buys conven
 ## Core Formulas
 
 ### Qi per level: the Vessel Model (see [02-Systems §0](02-Systems.md))
-Each level's time is **refill + growth**:
+Vessel Model v2 (decided 2026-10-21): **Max Qi has no cap.** Once the pool is full, the rate keeps raising Max at 25% efficiency, forever. `cap(R, L)` is kept, but it is now the **cost scale**: it sets the price of each breakthrough, not a ceiling. Each level's time is **refill + the growth needed to hold the next cost**:
 ```
 work(R, L)  = BASE[R] × 1.15^(L−1)            L = 1…8   (Qi produced to clear the level)
 work(R, 9)  ≈ 3 × work(R, 8)                            (realm gate)
 
-cap(R, L)   = 0.76 × work(R, L)                L = 1…8   (Max Qi ceiling of the level)
-cap(R, 9)   = 1.6 × cap(R, 8)                            (peak level)
+cap(R, L)   = 0.76 × work(R, L)                L = 1…8   (cost scale of the level; no longer a Max Qi ceiling)
+cap(R, 9)   = 1.6 × cap(R, 8)                            (cost scale of the peak level)
 
-growth time = (cap(L) − cap(L−1)) / (0.25 × rate)       (expansion at 25% efficiency, only while full)
-refill time = spend / rate                              (spend = 0.8 × cap for levels, 1.0 × cap for the gate)
+cost(R, L)  = 0.8 × cap(R, L)                  L = 1…8   (paid from current Qi to break through a level)
+cost(R, 9)  = cap(R, 9)                                  (realm gate; what used to be "100% of the peak cap")
+
+growth time = (Max needed − Max now) / (0.25 × rate)    (expansion at 25% efficiency, only while full; Max needed = the next cost)
+refill time = spend / rate                              (spend = the cost just paid; spending lowers current only, Max stays)
 ```
-Check for a normal level: growth (0.13 cap ÷ 0.25 = 0.52 cap) + refill (0.80 cap) = 1.32 × cap ≈ work. The pacing table below stays valid as **time per level**, now read as the Qi you must *produce*, not a price you pay.
-At the gate: growth (0.6 × cap8 ÷ 0.25 = 2.4 × cap8) + refill (1.6 × cap8) = 4.0 × cap8 ≈ 3 × work(8). ✓
-After a realm breakthrough, Max Qi starts the new realm at `cap(R+1, 1) / 1.15` with an empty pool. That's the **consolidation** refill.
+A breakthrough is allowed whenever **current ≥ cost**. Because Max is uncapped, the pool can hold several costs, and breakthroughs can be **chained** (Qi 30K, costs 10K then 20K → two breakthroughs, pool empty).
+
+**Pacing check** (a player who breaks through as soon as the pool holds the cost): total Qi produced per level ≈ the refill of the previous spend + the growth needed to hold the next cost.
+- Normal level: refill (0.80 cap) + growth (0.8 × 0.13 cap ÷ 0.25 ≈ 0.42 cap) ≈ 1.22 × cap ≈ 0.93 × work. About 7% faster than the old capped model (1.32 × cap); retune `BASE` if needed.
+- At the gate: refill of the level-8 spend (0.8 × cap8) + growth from 0.8 × cap8 to 1.6 × cap8 (0.8 × cap8 ÷ 0.25 = 3.2 × cap8) = 4.0 × cap8 ≈ 3 × work(8). ✓ (Same as before.)
+- Players who wait longer than needed grow Max beyond the next cost, which they later spend as a chain; total Qi to reach a given level is about the same.
+- **Balancing.xlsx must be re-checked** against this model (it was built on the capped model).
+
+After a realm breakthrough, Max Qi starts the new realm at `cap(R+1, 1) / 1.15`, and current Qi is whatever was left after the gate cost. That's the **consolidation** refill.
+
+**Tapping** (online only): each tap on the cultivator adds 0.5 s of the current rate, at most 10 taps/s, so a player tapping flat out adds up to ×6 the rate while tapping (×3.5 with the *Hold to auto-tap* accessibility setting at 5 taps/s). It replaces the old Focus boost (+50% for 30 s). The pacing tables assume **no tapping**; measure real tap time in playtests.
 
 **Body uses identical formulas** with `BODY_BASE` and the Tempering rate (below).
 
@@ -154,7 +165,7 @@ Why not fast overall: v1.0 would be finished in 3–4 weeks, long before post-la
 - The activity split is the biggest pacing lever. Measure the real split in playtests and retune `BASE` if it differs much from 40/30/30.
 
 ## Body Cultivation Pacing
-Same shape as Qi (Vessel Model: `cost` below = **work**, cap = 0.76 × work, HP is the pool), with its own constants:
+Same shape as Qi (Vessel Model v2: `cost` below = **work**, the cost scale cap = 0.76 × work, layer cost = 0.8 × cap, stage gate cost = cap(S, 9); HP is the pool and Max HP has no cap), with its own constants:
 ```
 cost(S, L)  = BODY_BASE[S] × 1.15^(L−1)       (layer 9 = ×3, then the material gate)
 temper(S,L) = 1.0 × 4^S × 1.10^(L−1) × EXT_body × BodyMultiplier   (rebirth, see below)
@@ -246,7 +257,7 @@ Numbers grow large past Soul Formation. Use suffixes K, M, B, T, then aa, ab… 
 4. Track the telemetry "time to realm X" against this table during the closed beta and after launch.
 
 ## Decisions
-- **Qi overflow:** resolved by the Vessel Model. Whatever's left in the pool after a breakthrough spend stays.
+- **Qi overflow:** resolved by the Vessel Model v2. Max Qi has no cap, so nothing overflows; whatever's left in the pool after a breakthrough spend stays and can pay the next cost (chained breakthroughs).
 - **Offline combat efficiency:** 80%.
 - **Free Jade:** yes, about 1 cosmetic per month from dailies, achievements, and events.
 - **Minimum rebirth point:** Golden Core.

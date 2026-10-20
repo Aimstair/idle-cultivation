@@ -18,7 +18,7 @@ Pets are kept through Rebirth.
   - **Healer pets are allowed and intended.** In battle, HP only has slow **base regen** (10% of the Train rate; [02-Systems §0b](../02-Systems.md)), so healer assists (Jade Rabbit, Star Whale Calf, Taotie Pup's lifesteal) are the **main in-battle healing, alongside Healing Pills**. They restore your **real HP pool**, push back the retreat point, and lengthen every Battle step. That makes them the go-to active pets for loot-focused players. Heals are always a **% of your Max HP**, so they scale with the body.
   - **Taunt/shield pets** (Iron-Back Turtle line) reduce the damage you take, which also lengthens Battle steps.
   - Assists only fire in combat. Pets don't heal you during Train or Meditate (training already refills the pools).
-  - Passive **+Qi %** bonuses raise the Qi rate (refill and growth) and stack multiplicatively with the Talisman. **+Max Qi %** (Kraken Spawn) raises the pool size and the cap headroom for combat arts.
+  - Passive **+Qi %** bonuses raise the Qi rate (refill and growth) and stack multiplicatively with the Talisman. **+Max Qi %** (Kraken Spawn) raises the pool size, which is also the headroom for combat arts and for chaining breakthroughs.
 
 ## Pet Roster (20)
 | # | Pet | Element | Rarity | Tier | Source | Active assist (every N s) | Passive (Stage 1) | Evolutions (2 → 3) |

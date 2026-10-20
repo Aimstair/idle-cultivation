@@ -51,7 +51,7 @@ Each successful craft rolls a quality grade:
 - **One Qi buff pill** is active at a time. A stronger one replaces a weaker one; the same one extends its duration.
 - **Breakthrough-chance pills:** up to **2** can be used per attempt (the gate pill doesn't count toward this limit). They sit in two slots under **Attempt Breakthrough** on the Realm Breakthrough scroll (board F03). A failed roll **spends** the chance pills; only the gate pill is kept (decided 2026-10-21).
 - Combat pills auto-use when their condition triggers (for example, Healing Pill below 40% HP, the default; the threshold is set in Combat settings, board F11). The player picks which pills are in the "pill pouch" (3 slots).
-- **Vessel Model ([02-Systems §0](../02-Systems.md)):** HP and Qi are shared pools for combat, training, and breakthroughs. **Restoration pills refill the real pool**, in or out of combat. They're the main way to skip a refill and get back to growing, and to **top up before a breakthrough** (which needs 80% of the cap, or 100% at a gate). Pills never raise Max HP or Max Qi directly; only growth does.
+- **Vessel Model ([02-Systems §0](../02-Systems.md)):** HP and Qi are shared pools for combat, training, and breakthroughs. **Restoration pills refill the real pool**, in or out of combat. They're the main way to skip a refill and get back to growing, and to **top up before a breakthrough** (which needs current ≥ the level's cost, or the gate cost at a realm/stage gate; Max has no cap, Vessel Model v2). Pills never raise Max HP or Max Qi directly; only growth does.
 
 ### XP
 XP per craft is listed per recipe. Failure gives 50%. Batch crafts give XP × batch size.

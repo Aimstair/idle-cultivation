@@ -14,7 +14,7 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 
 ## M0: Prototype (2–3 weeks)
 **Goal:** prove the core loop is satisfying with placeholder art.
-- [x] Cultivation: Qi bar, level up, meditation boost
+- [x] Cultivation: Qi bar, level up, meditation boost (to be replaced by tap to cultivate, Vessel Model v2, 2026-10-21)
 - [x] Realms 1–4 (Meridian Opening → Foundation Establishment) + breakthrough (success chance, pity)
 - [x] 1 map with auto-combat, 3 zones, boss, loot drops
 - [x] Basic inventory + equip

@@ -66,7 +66,7 @@ The screen has four depth bands. Each band has a fixed contrast budget, so the e
 
 **One theme, by choice.** The game commits to the parchment-day look. The art is painted for it, so there's no in-game dark mode. A "dim" option lowers background brightness by 15% for night play without changing any meaning colors.
 
-**Bars:** HP = Vermilion. Qi = Jade → cyan `#3FA58C → #5FD3E0`. Tempering = Lavender. Each Vessel bar shows three layers: current (solid), max (pale), and a **cap marker** (outline tick).
+**Bars:** HP = Vermilion. Qi = Jade → cyan `#3FA58C → #5FD3E0`. Tempering = Lavender. Each Vessel bar shows two layers: current (solid) and max (pale), labelled "current / max". **No cap marker and no cost tick** (Vessel Model v2, 2026-10-21: Max has no cap, and the game doesn't show whether the pool covers the next breakthrough).
 
 ### 4.2 Meaning channels: one hue family each, plus a shape
 Each meaning owns a channel. Where hues unavoidably overlap (gold appears in several places), the **shape** carries the meaning.

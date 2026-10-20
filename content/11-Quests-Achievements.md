@@ -15,7 +15,7 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 | # | Quest | Requires | Reward |
 |---|---|---|---|
 | 1 | Break through 3 Qi levels | — | Spirit Stones ×S, Qi Gathering Pill ×1 |
-| 2 | Use Meditation boost 5 times | — | Spirit Stones ×S |
+| 2 | Tap your cultivator 100 times while Meditating or Training | — | Spirit Stones ×S |
 | 3 | Defeat 200 monsters | Combat | Spirit Stones ×S, Beast Core (T#) ×5 |
 | 4 | Defeat any map boss 3 times | Combat | Refining Stone ×3 |
 | 5 | Collect offline gains once | — | Jade ×5 |

@@ -30,8 +30,9 @@ Pills, baths, gear ◄── Craft / Upgrade ◄── Fight on maps (loot, ston
 Two cultivation tracks run in parallel: **Qi** (ATK, Max Qi, realms) and **Body** (Max HP, DEF, body stages). Each one helps the other: a strong body raises breakthrough chance and survives tribulations.
 
 **The Vessel Model** ([02-Systems §0](02-Systems.md)): Qi and HP are pools.
-- Training refills them, and max only grows while they're full.
-- Every level-up spends the pool, and trying without enough fails with an injury.
+- Training refills them, and max grows while they're full, with **no cap** at any level.
+- Every level has a fixed **cost**, paid from the current pool (max stays). Once current ≥ cost you may break through, so a big pool can chain several level-ups; trying without enough fails with an injury. The game never says whether you have enough: the cost shows only when you tap Break Through.
+- While Meditating or Training, **tapping the cultivator** gathers faster (each tap = 0.5 s of the rate, up to 10 taps/s).
 - Combat drains the **same** pools.
 - The cultivator does **one activity at a time**: **Battle** (loot), **Meditate** (Qi), or **Train** (Body). Nothing grows in battle. **Routines** automate the cycle for idle and offline play.
 - Moment to moment, the player decides: fight now or grow now? Push a hard zone or farm an easy one? Use a potion or wait?

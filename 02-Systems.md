@@ -5,24 +5,27 @@ Each system lists: **Purpose · Mechanics · Unlock · UI · Milestone** (M0 pro
 ---
 
 ## 0. The Vessel Model (core rule for Qi and Body)
-Qi and HP are both **pools**: a current amount and a max. The same five rules apply to both tracks.
+Qi and HP are both **pools**: a current amount and a max. The same rules apply to both tracks (Vessel Model v2, decided 2026-10-21; spec in `design/screens/VESSEL-V2.md`).
 
 | # | Rule | Qi track | Body track |
 |---|---|---|---|
 | 0 | **Base regen, always on.** Both pools refill slowly at **10% of their normal rate**, during any activity, including Battle. Base regen never grows max. | Qi | HP |
 | 1 | **Training refills faster.** While doing the matching activity (§0b), the full rate refills the current pool up to max. | Qi rate (**Meditate**) | Tempering rate (**Train**) |
 | 2 | **Growth only when full.** At a full pool, the rate **expands max** instead, at 25% efficiency (4 points → +1 max). | Max Qi grows | Max HP grows |
-| 3 | **Each level has a cap.** Max stops growing at the cap, and the player can break through. | 9 levels per realm | 9 layers per stage |
-| 4 | **Breaking through spends the pool.** Cost is **80% of the cap** for a level/layer, and **100%** for a new realm/stage. | Spends Qi | Spends HP |
+| 3 | **No cap; each level has a cost.** Max never stops growing at a level. Each level/layer has a fixed **cost** (cost table in [03-Economy](03-Economy.md)); the player can break through whenever **current ≥ cost**. | 9 levels per realm | 9 layers per stage |
+| 4 | **Breaking through spends the level's cost** from the **current** pool only; Max stays. Gates (new realm/stage) cost more and still need their pill or materials (and, for Qi from QS → FE, the success roll). | Spends Qi | Spends HP |
 | 5 | **Not enough means failure.** If the current pool is below the cost, the attempt fails: the pool is **drained** and the cultivator is **injured** (§1b). The UI warns first, but lets the player try. | Qi Deviation | Internal Injury |
+| 6 | **Tap to cultivate.** While Meditating or Training, each tap on the cultivator adds **0.5 s of the current rate** (max one tap per 0.1 s). Tap gains follow rules 1–2. Online only. | Qi (Hub) | Tempering (Train) |
 
 **Why it matters:** the pools are **shared with combat** (§3). Taking damage costs HP, and combat arts cost Qi. **In battle, the pools only get slow base regen and never grow.** Every hour spent fighting is an hour not growing, so the player chooses when to fight, when to meditate, when to train, and when to use potions.
 
-**After any breakthrough (consolidating):** the pool is low, so Routines (§0b) won't switch to Battle until the pool is back to the Resume % (§3). This prevents an instant retreat or death loop right after a 100% spend.
+**After any breakthrough (consolidating):** the pool is low, so Routines (§0b) won't switch to Battle until the pool is back to the Resume % (§3). This prevents an instant retreat or death loop right after a big spend.
 
-**Max HP % / Max Qi % bonuses** (Waterfall Endurance mastery, accessory affixes) scale the **whole ladder**: cap, max, and spend together. They give a bigger combat buffer, not cheaper breakthroughs.
+**Max HP % / Max Qi % bonuses** (Waterfall Endurance mastery, accessory affixes) raise **Max**: a bigger combat buffer and a bigger pool to chain breakthroughs from. They don't make a level's cost cheaper.
 
-**Rhythm of one level:** *refill → grow to cap → break through (spend) → refill again*. Potions skip the refill. Bigger multipliers (accessories, techniques, rebirth) speed up both refilling and growth.
+**Rhythm of one level:** *refill → grow Max (no cap) → break through once current ≥ cost (spend) → refill again*. Potions skip the refill. Bigger multipliers (accessories, techniques, rebirth) speed up both refilling and growth.
+
+**Chaining:** the pool can hold more than one cost, so several breakthroughs can follow in a row. Example: Qi 30K, next cost 10K → spend 10K (20K left); next cost 20K → spend 20K → empty. The rate then refills current up to Max before Max grows again.
 
 ## 0b. Activities & Routines
 The cultivator does **one activity at a time**:
@@ -45,18 +48,18 @@ The cultivator does **one activity at a time**:
   - Sites can't be upgraded (for now).
   - Starting grounds: Humble Hut and Village Courtyard (×1.0). The best reach about ×3.5–4.5.
   - Grounds are **places on the Region map** (like dungeons), next to the map that unlocks them. Map filters (Battle / Meditate / Train) highlight the best spot. Full list in [content/15-Cultivation-Grounds](content/15-Cultivation-Grounds.md).
-- **Meditation focus (active boost):** while Meditating, holding the cultivator on the Hub (Focus) gives +50% Qi rate for 30 s, with a cooldown. The Train screen has a matching **Push** button (hold).
+- **Tap to cultivate (active play):** while Meditating (Hub) or Training (Train screen), each **tap on the cultivator** adds an instant **0.5 s of the current rate** (Qi on the Hub, Tempering on Train), at most **one tap per 0.1 s** (10 taps/s). No hold, no cooldown. Tap gains fill the pool first, then raise Max at 25% when full; a small "+N" floats from the cultivator. **Online only:** offline time runs at the plain rate. This replaces the old Focus / Push hold boosts. Accessibility: the *Hold to auto-tap* setting (5 taps/s) covers players who can't tap fast ([content/14-UI-Tutorial](content/14-UI-Tutorial.md)).
 - **Milestone:** M0 (three activities), M1 (Routines).
 
 ## 1. Cultivation (Qi)
 - **Purpose:** the central progress bar and the main source of offensive stats.
 - **Mechanics:**
   - Qi rate per second: base rate × realm multiplier × level multiplier × bonuses (technique, Talisman, pills, pets, fields, rebirth).
-  - Follows the **Vessel Model** (§0): refill, grow Max Qi while full, break through at the cap by spending Qi.
+  - Follows the **Vessel Model** (§0): refill, grow Max Qi while full (no cap), break through by spending the level's cost from current Qi.
   - Each realm has **9 levels** (Early 1–3, Middle 4–6, Late 7–9). Each level-up raises **ATK** and the Max Qi base. Most HP and DEF come from **Body Cultivation** (§2b).
   - Qi only refills and grows while **Meditating** (§0b).
   - **Max Qi is also the combat Qi pool:** combat arts spend it, so after a fight you must meditate to refill it before Max Qi can grow again (§3).
-- **Unlock:** start of game. **UI:** the Hub (Cultivate) screen, board F01: the meditating hero between the HP and Qi gauges (the Qi gauge shows current / max and the cap), the location ribbon with Qi/s, and the **Break Through** plaque ([content/14-UI-Tutorial §2.1](content/14-UI-Tutorial.md)). **Milestone:** M0.
+- **Unlock:** start of game. **UI:** the Hub (Cultivate) screen, board F01: the meditating hero beside the **Qi gauge only** (no HP pillar; it reads current / max only, e.g. "296K / 462K", with **no cost tick**), the location ribbon with Qi/s, and the **Break Through** plaque showing only the destination ("→ Golden Core 5"; no "ready" count, no affordability glow). The cost is revealed only after tapping the plaque (Breakthrough / Not-enough modals): whether the pool is enough is the player's guess ([content/14-UI-Tutorial §2.1](content/14-UI-Tutorial.md)). **Milestone:** M0.
 
 ## 1b. Injuries
 | Injury | Caused by | Effect | Duration | Cure |
@@ -74,12 +77,12 @@ The cultivator does **one activity at a time**:
 - **Purpose:** long-term goals and soft prestige.
 - **Ladder (Mortal Plane, launch):** Meridian Opening → Qi Condensation → Qi Sea → Foundation Establishment → Golden Core → Nascent Soul → Soul Formation → Void Breaking → Mahayana → Great Ascension.
 - **Beyond:** 9 more Planes (Immortal → Primordial, 55 realms), released as expansions. Finishing a Plane triggers **Ascension**, a second prestige above Rebirth. See [content/16-Planes-Ascension](content/16-Planes-Ascension.md).
-- The first three realms are short tutorial realms: their breakthroughs need a full Qi pool but no pill and no success roll.
+- The first three realms are short tutorial realms: their breakthroughs need the gate cost in Qi but no pill and no success roll.
 - **Breakthrough (level 9 → next realm):**
-  - Needs **100% of the peak cap in Qi** (a completely full pool) **plus** breakthrough materials (for example, Foundation Pill). The peak level's cap is ×1.6 a normal level's, so the gate takes about 3× as long as a normal level.
-  - **Step 1, the pool check:** if Qi is not full, the attempt fails, Qi is drained, and the cultivator gets **Qi Deviation** (§1b).
+  - Needs **current Qi ≥ the gate cost** **plus** breakthrough materials (for example, Foundation Pill). A full pool is no longer required. The gate cost is the peak level's scale, ×1.6 a normal level's, so the gate takes about 3× as long as a normal level.
+  - **Step 1, the pool check:** if current Qi is below the gate cost, the attempt fails, Qi is drained, and the cultivator gets **Qi Deviation** (§1b).
   - **Step 2, the success roll** (for example, 60%): pills, techniques, body stage, and an optional rewarded ad (+10%) raise it. A failed roll spends 50% of the cost, **never levels**, causes **no injury**, and grants "Insight" stacks (+5% per stack) for the next attempt (pity system). The gate pill is kept; the breakthrough-chance pills used on the attempt are spent by the roll (decided 2026-10-21).
-  - On success, the realm is reached. From Golden Core onward, the realm is **pending** until the Heavenly Tribulation is cleared. Max Qi then jumps to the new realm's base. The pool is mostly empty, so a long **consolidation** refill follows.
+  - On success, the realm is reached. From Golden Core onward, the realm is **pending** until the Heavenly Tribulation is cleared. Max Qi then jumps to the new realm's base. The gate cost has been spent from current Qi, so a **consolidation** refill follows.
   - Normal levels (1→2 … 8→9) have **no success roll**. With enough Qi, they always succeed.
   - From Golden Core onward, each major breakthrough triggers a **Heavenly Tribulation**: a scripted boss fight (lightning waves). It counts as **Battle**: you enter with your current pools, and only base regen and pills apply. Losing just means retrying later. Lightning damage is reduced by your **body stage**, so a weak body is a reason to go train it.
 - **Rewards:** a big stat multiplier, a new map region, a system unlock, and a visual transformation.
@@ -92,8 +95,8 @@ The cultivator does **one activity at a time**:
   - **Tempering** is the body's training rate. It only runs while the cultivator's activity is **Train** (§0b), using the exercise you've chosen. Training runs offline at 100%.
   - Follows the **Vessel Model** (§0) with **HP as the pool**:
     - Training first **regenerates current HP** at the full rate. Outside training, HP only gets base regen (10%), plus potions and healer pets.
-    - Once HP is full, Tempering **raises Max HP**.
-    - Reaching a layer's cap lets you break through, which spends 80% of the cap in HP.
+    - Once HP is full, Tempering **raises Max HP**, with no cap.
+    - When current HP ≥ the layer's cost, you can break through; it spends the cost from current HP (Max stays). Several layers can be chained if the pool holds their costs.
   - This is the **same HP used in battle**. After fighting, you must Train to heal before your body can grow.
   - Each **exercise** has its own **mastery level** (1–99) that gives a permanent stat bonus, so the choice of exercise matters:
 
@@ -106,13 +109,13 @@ The cultivator does **one activity at a time**:
     | Lightning Tempering (late) | +Tribulation / lightning resist |
 
   - **Boosts:** **Medicinal Baths** (made by Alchemy from herbs) give ×3 Tempering for 30 min. **Beast Blood** (boss drops) gives an instant Tempering burst. **Healing Pills** restore HP instantly.
-  - **Stage breakthrough (layer 9 → next stage):** needs **100% HP** (a full pool) **plus materials**: beast blood, ores, and herbs from combat, mining, and alchemy.
-    - **No random roll:** with full HP and the materials, it always succeeds.
+  - **Stage breakthrough (layer 9 → next stage):** needs **current HP ≥ the stage gate cost** **plus materials**: beast blood, ores, and herbs from combat, mining, and alchemy.
+    - **No random roll:** with enough HP and the materials, it always succeeds.
     - Without enough HP, it fails, HP drops to 1, and you get **Internal Injury** (§1b).
     - This deliberately contrasts with Qi: Qi has a luck roll, the body is a grind.
   - **Synergy:** each completed body stage gives +2% Qi breakthrough chance ("a sturdier vessel holds more Qi") and reduces tribulation lightning damage.
 - **Unlock:** Qi Condensation 1 (about 6 min in). This adds the **Train** activity, so the player now chooses between Meditate, Train, and Battle early on.
-- **UI:** the **Train** activity screen (board F02; not a sub-tab): the hero training at the ground, the body-stage ladder, the HP gauge with cap and max markers, Push, a medallion row of exercises plus bath and blood, and the **Temper Through** plaque. Stage breakthroughs use the Body stage breakthrough modal (F05).
+- **UI:** the **Train** activity screen (board F02; not a sub-tab): the hero training at the ground, the body-stage ladder, the HP gauge (current / max only: no cost tick, no cap line; tap the hero to train faster), a medallion row of exercises plus bath and blood, and the **Temper Through** plaque. Stage breakthroughs use the Body stage breakthrough modal (F05).
 - **Milestone:** M1 (Copper Skin → Silver Marrow, 3 exercises + Medicinal Bath), M2 (to Golden Body, all exercises), M3 (Diamond, Immortal).
 
 ## 2c. Rebirth (Reincarnation)
@@ -270,10 +273,10 @@ All life skills share one framework: **Skill level (1–99) · Recipes/nodes unl
 - On return, the game simulates time away (cap **8 h**, extendable to 12 h via IAP) for Qi, combat loot on the current map, and life-skill jobs.
 - **Efficiency:** Qi 100%, combat **80%**, life skills 100%. Combat is computed from expected kills/min, and loot is rolled in batch.
 - **Vessel Model offline:** the sim runs the current activity or Routine (§0b).
-  - **Meditate / Train:** refill, then grow.
+  - **Meditate / Train:** refill, then grow (no cap). Tapping is online only, so offline time runs at the plain rate.
   - **Battle:** fight until the retreat point. With a Routine, it cycles through its steps. Growth only happens during the Meditate and Train steps, once the pool is full.
-  - **Breakthroughs never happen automatically offline.** The return screen says "Ready to break through ×1".
-- **Return screen** (board F61): "Welcome back from seclusion" with the time away and Routine, the incense-stick timeline of how the time burned, Max Qi / Max HP grown, spoils, "Ready to break through ×1", and **Collect** or **Collect ×2 (ad)**.
+  - **Breakthroughs never happen automatically offline.** The return screen doesn't say whether a breakthrough is affordable (costs are only shown after tapping the plaque).
+- **Return screen** (board F61): "Welcome back from seclusion" with the time away and Routine, the incense-stick timeline of how the time burned, Max Qi / Max HP grown, spoils (no "ready to break through" line, since affordability is hidden), and **Collect** or **Collect ×2 (ad)**.
 - **Milestone:** M0.
 
 ## 11. Supporting Systems
@@ -295,7 +298,8 @@ All life skills share one framework: **Skill level (1–99) · Recipes/nodes unl
 ## Decisions
 - **Combat:** fully automatic.
 - **Bag:** limited but generous (grows to 140 slots) with auto-salvage filters.
-- **Breakthrough failure:** Qi breakthroughs can fail (pool check, then a success roll with pity). Body breakthroughs have no roll (full HP + materials).
+- **Breakthrough failure:** Qi breakthroughs can fail (pool check: current ≥ cost, then a success roll with pity). Body breakthroughs have no roll (HP ≥ cost + materials).
+- **Vessel Model v2 (2026-10-21):** no cap on Max Qi / Max HP; each level has a cost paid from current; breakthroughs can be chained; tapping the cultivator replaces Focus / Push; no UI shows whether the pool covers the next cost (revealed after tapping the plaque).
 - **Rebirth:** the body stage resets fully (the Body multiplier compensates). Gear is kept (realm requirements still apply).
 - **Second Training slot:** a Karma perk (*Second Training Slot*).
 - **Retreat / resume defaults:** 30% / 100%. **Offline combat efficiency:** 80%.

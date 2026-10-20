@@ -13,7 +13,7 @@
 | 4 | Limited or unlimited bag? | **Limited but generous** (grows to 140 slots) with auto-salvage filters |
 | 5 | Rebirth: full body-stage reset or drop one stage? | **Full reset** (current). The Body multiplier compensates |
 | 6 | Rebirth: keep gear? | **Keep** (current). Realm requirements still apply |
-| 7 | Qi overflow after a breakthrough? | **Resolved by the Vessel Model:** whatever's left in the pool after the spend stays |
+| 7 | Qi overflow after a breakthrough? | **Resolved by the Vessel Model:** whatever's left in the pool after the spend stays (v2, 2026-10-21: Max has no cap, so the remainder can pay the next cost; see #83) |
 | 8 | Offline combat efficiency 70%: too stingy? | **Raise to 80%.** Growth already only happens during Meditate/Train |
 | 9 | Can free players earn Jade meaningfully? | **Yes:** about 1 cosmetic per month from dailies, achievements, and events |
 | 10 | Minimum rebirth point: Golden Core or Nascent Soul? | **Golden Core** (current). Stacking already rewards going deeper |
@@ -141,6 +141,13 @@
 | 80 | Top bar on the Battle screen? | **None.** The fighters' nameplates and HP/Qi bars replace it |
 | 82 | How is the hero animated? | **One whole image per pose + a separate sword sprite**, tweened in code. No 14-layer split |
 | 81 | Zone selector on the Battle screen? | **No.** A zone progress rail at the top shows progress; zones auto-advance; farming a specific zone is chosen on the stage map. That row holds the equipped combat arts (cooldown medallions) and the boss button instead |
+
+## Vessel Model v2 (decided 2026-10-21, user; spec `design/screens/VESSEL-V2.md`)
+| # | Question | Decision |
+|---|---|---|
+| 83 | Does each level cap Max Qi / Max HP? | ~~Yes, Max stops at the level's cap~~ **Superseded 2026-10-21: no cap.** Max keeps growing at 25% efficiency while the pool is full. Each level/layer has a fixed **cost** paid from **current** (levels `0.8 × cap(R,L)`, gates `cap(R,9)`; [03-Economy](03-Economy.md)); current ≥ cost allows a breakthrough, so several can be **chained**. Spending lowers current only. Not enough = failure + injury (unchanged). Balancing.xlsx must be re-checked |
+| 84 | Active boost while Meditating / Training? | ~~Focus / Push hold (+50% for 30 s, cooldown)~~ **Tap the cultivator:** each tap = 0.5 s of the current rate, max one tap per 0.1 s, no cooldown, online only. Accessibility: *Hold to auto-tap* at 5 taps/s |
+| 85 | Show whether the pool covers the next breakthrough? | **No indicator anywhere** (user change, 2026-10-21): Hub shows only the Qi gauge (current / max, no HP pillar, no cost tick); Train shows the HP gauge (current / max, no cost tick, no cap line); plaques show only the destination ("→ Golden Core 5"), no glow. The cost appears only in the modals after tapping the plaque |
 
 ## Already resolved (will be removed from the docs)
 - Prestige layer (Rebirth is in) · body breakthrough failure (HP check, no roll) · a second Training slot (Karma perk) · healer pets (allowed) · Master Smith bonus · Qi overflow (#7) · Planes 5–10 length (shorter, with deep systems) · post-breakthrough retreat loop (Consolidating).
