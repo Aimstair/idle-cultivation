@@ -109,6 +109,8 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 | Rebirths | Total Qi multiplier | All-time | Cosmetic only |
 
 **Anti-cheat:**
+- **Seasonal rewards (Power board, 6-week seasons):** Top 100 → title frame + 200 Jade · Top 1,000 → 50 Jade. Rewards are cosmetic or Jade only (board F56).
+- **Board layout:** tabs Realm · Power · Trial Tower; a top-3 podium with portraits, rows #4 onward with title, realm chip and score, and the player's own row pinned at the bottom with today's change ("▲36 today").
 - Leaderboard submissions only come from a **cloud-validated save**. The server checks time progression against its own clock and rejects impossible growth (for example, more Qi than the max rate × elapsed time).
 - Trial Tower and Sect Boss fights are **re-simulated on the server** from the seeded RNG and stats (deterministic sim; see [06-Tech](../06-Tech.md)).
 - Suspicious accounts are shadow-banned from boards. Their single-player game is unaffected.

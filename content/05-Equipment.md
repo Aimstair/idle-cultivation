@@ -85,7 +85,8 @@ Always **Immortal** rarity, at the tier of their source. Each source has a **pit
 - **Unlock:** MO 5. Pays in **Spirit Stones only**.
 - **Stock:** Mortal Jian, Saber, and Greatsword of your current tier, always available. Plus **3 rotating slots**: Spirit (80%) or Earth (20%) Jian or Saber of your current tier, with random affixes shown before buying.
 - **Refresh:** every 6 h, or with Jade (20 Jade, max 3 per day).
-- **Prices (T1, ×7^(tier − 1)):** Mortal 50 · Spirit 300 · Earth 1,500 Spirit Stones.
+- **Prices (T1, ×7^(tier − 1)):** Mortal 50 · Spirit 300 · Earth 1,500 Spirit Stones. Worked example at T3 (×49): Mortal 2,450 · Spirit 14,700 · Earth 73,500.
+- **Shop screen (board F53):** the equipped sword is the baseline line at the top; every card shows its Damage × and the delta against it (+0.04 / −0.11), the type trait, affixes, **Compare** and the price as the button. A card you can't afford greys out and says how far short you are and where to farm ("25.3K short · Thunder Peak Z2 ›"). The refresh button shows uses left ("2/3 today").
 - **Milestone:** M1.
 
 ## Rarity

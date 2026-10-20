@@ -88,6 +88,13 @@ The rush comes from **how often** something good happens, not from racing throug
 **How the story shows up (light narrative, never blocking play):**
 - **Opening (tutorial):** a short cutscene of your past self's final battle, then waking up as a mortal. Your memories explain why you know how to open your meridians so fast (the quick opening realms).
 - **Memory Fragments:** each realm breakthrough unlocks a short memory of your past life (a few lines of text plus an illustration). They're collectible in a "Past Life" journal.
+  - **Numbering (decided 2026-10-20):** one fragment per realm breakthrough from QC on: I Qi Condensation … IX Great Ascension; a last one waits beyond Ascension. Working lines (from the boards, to be polished with the story pass):
+    - I: "Once, I stood above all under heaven."
+    - II: "A sword of light. My hand still remembers its weight."
+    - III: "They knelt as I passed. I never learned their names."
+    - IV "The one at my left": "Someone stood at my left for a hundred years. I trusted them with my back. In the dream their face is turned away, and the sky over the sect is the colour of blood."
+    - V: "A soul does not forget the one who betrayed it."
+    - Opening cutscene lines: "Once, I stood above all under heaven…" / "…until the one I trusted most struck from behind." / "This body… so weak." / "But I remember everything."
 - **The Main Quest ("Path of Cultivation")** follows the story: reclaiming your old techniques, meeting people who knew your past self, and hints about who betrayed you.
 - **Rebirth fits the lore:** you've reincarnated before, so each rebirth deepens your past-life memories. That's why the perk tree is called *Past-Life* perks and the currency is Karma.
 - **Long arc (Planes):** each Plane reveals more of your past life. Reaching **Primordial** in the Origin Plane means finally surpassing your past self, the true ending.

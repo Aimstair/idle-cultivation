@@ -199,6 +199,10 @@ Modifiers are shown on the entry screen. The rewards bonus applies to sweeps too
 | Every 50th floor (first time) | Title + cosmetic aura piece, Dao Pattern Stone ×3 |
 | **Weekly chest** (by highest floor this week) | Tiered: floors 10/25/50/75/100/150+ give Jade (20 → 200), Manual Fragments, Spirit Beast Egg (100+) |
 
+**Weekly chest tiers (decided 2026-10-20, board F19):** floor 10 → 20 Jade · 25 → 40 Jade · 50 → 60 Jade + 5 Manual Fragments · 75 → 100 Jade · 100 → 150 Jade + Spirit Beast Egg · 150 → 200 Jade. Claimed on the weekly reset.
+
+**Extra entries (dungeons):** 20 Jade each (max 2 per day) or by ad (max 2). The Dungeons screen (F17) shows both counters, the week's modifier strip, and the player's pools with a warning below 70%.
+
 ### Leaderboard (M3)
 - Weekly ranking by highest floor, then fastest clear time as the tiebreaker. Brackets of 100 players by realm.
 - Top 10% get a cosmetic frame for the week. Rewards are cosmetic only (no power), in line with 05-Monetization.
