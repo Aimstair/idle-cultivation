@@ -169,7 +169,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <div style="position:absolute;left:14px;right:14px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:14px;color:#FFE7A0">Lv 36</span><span class="bar" style="flex:1;height:11px"><span style="width:40%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">610 / 1,545 XP</span></div>
 
   <!-- ===== the furnace (station) ===== -->
-  <div aria-hidden="true" style="position:absolute;left:0;top:84px;width:390px;height:224px;pointer-events:none">
+  <div aria-hidden="true" style="position:absolute;left:0;top:76px;width:390px;height:224px;pointer-events:none">
     <span class="aura" style="left:85px;top:20px;width:220px;height:220px;background:radial-gradient(closest-side,rgba(255,150,60,.55),rgba(255,150,60,0))"></span>
     <svg width="390" height="224" viewBox="0 0 390 224" style="position:absolute;inset:0">
       <defs>
@@ -223,8 +223,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <span class="body" style="position:absolute;left:18px;top:142px;font-size:9.5px;color:#C9B49A;width:90px;line-height:1.2">Ironwood ×3 a brew · 48 left</span>
 
   <!-- ===== recipe grid ===== -->
-  <div style="position:absolute;left:10px;right:10px;top:312px;height:132px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E;box-shadow:inset 0 2px 0 rgba(255,231,160,.15)"></div>
-  <div role="listbox" aria-label="Recipes" style="position:absolute;left:18px;right:18px;top:322px;display:grid;grid-template-columns:repeat(6,52px);justify-content:space-between;row-gap:14px">
+  <div style="position:absolute;left:10px;right:10px;top:300px;height:132px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E;box-shadow:inset 0 2px 0 rgba(255,231,160,.15)"></div>
+  <div role="listbox" aria-label="Recipes" style="position:absolute;left:18px;right:18px;top:310px;display:grid;grid-template-columns:repeat(6,52px);justify-content:space-between;row-gap:14px">
     <button class="rc sel" type="button" role="option" aria-selected="true" aria-label="Nascent Pill, gate pill, selected"><img src="@/art/ui/kit/rarity/rarity_heaven.svg" alt=""><img src="@/art/ui/items/pills/pill_nascent.svg" alt=""><span class="gate" aria-hidden="true">关</span><span class="n">0</span></button>
     <button class="rc" type="button" role="option" aria-selected="false" aria-label="Golden Core Pill, gate pill, 1 owned"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/pills/pill_golden_core.svg" alt=""><span class="gate" aria-hidden="true">关</span><span class="n">1</span></button>
     <button class="rc" type="button" role="option" aria-selected="false" aria-label="Qi Gathering Pill, 12 owned"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/pills/pill_qi_gathering.svg" alt=""><span class="n">12</span></button>
@@ -240,16 +240,19 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- ===== selected recipe ===== -->
-  <section class="card sel" aria-label="Selected recipe: Nascent Pill" style="position:absolute;left:10px;right:10px;top:452px;height:198px;padding:0 2px">
+  <section class="card sel" aria-label="Selected recipe: Nascent Pill" style="position:absolute;left:10px;right:10px;top:440px;height:236px;padding:0 2px">
     <div style="display:flex;align-items:center;gap:7px;margin-top:-5px">
       <span class="seal" style="width:30px;height:30px;font-size:11.5px;flex:none">元<br>婴</span>
       <span class="st" style="font-size:15px">Nascent Pill</span>
-      <span class="mini r">Gate · GC 9 → NS</span>
       <span style="flex:1"></span>
-      <span class="mini"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#F2D9A8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>36 min</span>
-      <span class="mini">Lv 35 · 1,500 XP</span>
+      <span class="mini r">Gate · GC 9 → NS</span>
     </div>
-    <div style="display:flex;align-items:flex-start;gap:4px;margin-top:8px">
+    <div style="display:flex;align-items:center;gap:5px;margin-top:3px;padding-left:37px">
+      <span class="mini"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#F2D9A8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>36 min</span>
+      <span class="mini">Lv 35</span>
+      <span class="mini j">+1,500 XP</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:4px;margin-top:5px">
       <span class="ing"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/herb_purple_cloud_grass.svg" alt=""></span><span class="st thin c" style="color:#9AFFD8">14 / 10</span><span class="nm">Purple Cloud Grass</span></span>
       <span class="ing"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt=""></span><span class="st thin c" style="color:#9AFFD8">27 / 3</span><span class="nm">Thunder Crystal</span></span>
       <span class="ing miss"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/drops/drop_frost_qilin_horn.svg" alt=""></span><span class="st thin c" style="color:#FF9A86">0 / 1</span><span class="nm">Frost Qilin Horn</span></span>
@@ -257,19 +260,19 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <span style="display:flex;flex-direction:column;align-items:center;gap:2px;width:92px">
         <span style="position:relative;width:62px;height:62px;display:grid;place-items:center"><svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="position:absolute;inset:0"><circle cx="31" cy="31" r="27" fill="#1A0804" stroke="#2A1008" stroke-width="2"/><circle cx="31" cy="31" r="24" fill="none" stroke="#5A2A16" stroke-width="5"/><circle cx="31" cy="31" r="24" fill="none" stroke="#3FC79A" stroke-width="5" stroke-linecap="round" stroke-dasharray="92 151" style="transform:rotate(-90deg);transform-origin:50% 50%"/><g stroke="#E8B657" stroke-width="1.2" opacity=".8"><path d="M31 6v4M31 52v4M6 31h4M52 31h4"/></g></svg><span class="st" style="font-size:19px;color:#C8FFE6;position:relative">61%</span></span>
         <span class="lbl st thin" style="font-size:9px;color:#E9D9C0">success</span>
-        <span class="body" style="font-size:8.5px;color:#9A8A7A;text-align:center;line-height:1.1;white-space:nowrap">55 base +1 lvl +5 furnace</span>
+        <span class="body" style="font-size:8.5px;color:#9A8A7A;text-align:center;line-height:1.1;white-space:nowrap">55 base · +1 lvl<br>+5 furnace</span>
       </span>
     </div>
     <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
-      <span class="lbl st thin" style="font-size:9px;color:#E9D9C0;width:44px">Quality</span>
+      <span class="lbl st thin" style="font-size:9px;color:#E9D9C0;width:50px">Quality</span>
       <span class="qbar" style="flex:1" role="img" aria-label="Quality odds: Low 27%, Mid 50%, High 19%, Perfect 4%"><span class="lo" style="width:27%"></span><span class="mi" style="width:50%"></span><span class="hi" style="width:19%"></span><span class="pf" style="width:4%"></span></span>
     </div>
-    <div style="display:flex;justify-content:space-between;padding-left:50px;margin-top:1px;font:800 9.5px 'Baloo 2',sans-serif"><span style="color:#C9C1D9">Low 27</span><span style="color:#9AFFD8">Mid 50</span><span style="color:#DCD6F5">High 19</span><span style="color:#FFE7A0">Perfect 4</span></div>
-    <a href="F12_World.dc.html" style="display:flex;align-items:center;gap:6px;margin-top:6px;padding:3px 8px;border-radius:9px;background:rgba(90,10,4,.55);border:1.5px solid #E0533D;text-decoration:none;color:#FFF3D6"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF9A86" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="body" style="font-size:10.5px;flex:1;line-height:1.15">Need <b class="red">1 Frost Qilin Horn</b>: defeat the <b>Frost Qilin</b> · Frozen Abyss, Region 3 (GC 8)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <div style="display:flex;justify-content:space-between;padding-left:56px;margin-top:1px;font:800 9.5px 'Baloo 2',sans-serif"><span style="color:#C9C1D9">Low 27</span><span style="color:#9AFFD8">Mid 50</span><span style="color:#DCD6F5">High 19</span><span style="color:#FFE7A0">Perfect 4</span></div>
+    <a href="F12_World.dc.html" style="display:flex;align-items:center;gap:6px;margin-top:5px;padding:4px 8px;border-radius:9px;background:rgba(90,10,4,.55);border:1.5px solid #E0533D;text-decoration:none;color:#FFF3D6"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF9A86" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="body" style="font-size:10px;flex:1;line-height:1.2;white-space:nowrap">Need <b class="red">1 Frost Qilin Horn</b> · <b>Frost Qilin</b>, Frozen Abyss R3</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </section>
 
   <!-- queue -->
-  <div style="position:absolute;left:14px;right:14px;top:658px;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:10px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E" aria-label="Queue: Qi Recovery Pill 4 of 10, then Healing Pill times 20, ends in 2 hours 5 minutes">
+  <div style="position:absolute;left:14px;right:14px;top:682px;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:10px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E" aria-label="Queue: Qi Recovery Pill 4 of 10, then Healing Pill times 20, ends in 2 hours 5 minutes">
     <span class="lbl st thin" style="font-size:9px;color:#E9D9C0">Queue 2/3</span>
     <span class="mini r" style="height:16px"><img src="@/art/ui/items/pills/pill_qi_recovery.svg" alt="" width="12" height="12">4 / 10</span>
     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -279,14 +282,14 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- ===== actions: quantity · brew · queue · repeat ===== -->
-  <button class="act help" type="button" aria-label="Fewer" style="position:absolute;left:12px;top:740px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-  <span class="st" style="position:absolute;left:60px;top:752px;width:38px;text-align:center;font-size:20px">×1</span>
-  <span class="body" style="position:absolute;left:52px;top:774px;width:54px;text-align:center;font-size:9px;color:#9A8A7A">batch 1 of 1</span>
-  <button class="act help" type="button" aria-label="More" style="position:absolute;left:100px;top:740px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button class="act big off" type="button" aria-disabled="true" aria-label="Brew: not possible, 1 Frost Qilin Horn missing" style="position:absolute;left:152px;top:710px;width:88px;height:88px"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13h18l-2 9a3 3 0 0 1-3 2H12a3 3 0 0 1-3-2z" fill="#9A94A4"/><path d="M5 13h22M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/><path d="M8 24l-2 4M24 24l2 4"/></svg><span class="lab st" style="color:#DCD6E0">Brew</span><img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="26" height="26" style="position:absolute;right:-6px;top:-4px"></button>
-  <span class="body" style="position:absolute;left:120px;right:120px;top:822px;text-align:center;font-size:9.5px;color:#FF9A86;white-space:nowrap">missing 1 ingredient</span>
-  <button class="act help" type="button" aria-label="Job queue, 2 of 3" style="position:absolute;left:262px;top:740px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="bdg n" style="right:-6px;top:-6px">2</span><span class="lab st thin" style="font-size:11px">Queue</span></button>
-  <button class="act help" type="button" role="switch" aria-checked="false" aria-label="Repeat until ingredients run out" style="position:absolute;left:326px;top:740px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="lab st thin" style="font-size:11px">Repeat</span></button>
+  <button class="act help" type="button" aria-label="Fewer" style="position:absolute;left:12px;top:748px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <span class="st" style="position:absolute;left:60px;top:760px;width:38px;text-align:center;font-size:20px">×1</span>
+  <span class="body" style="position:absolute;left:52px;top:782px;width:54px;text-align:center;font-size:9px;color:#9A8A7A">batch 1 of 1</span>
+  <button class="act help" type="button" aria-label="More" style="position:absolute;left:100px;top:748px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="act big off" type="button" aria-disabled="true" aria-label="Brew: not possible, 1 Frost Qilin Horn missing" style="position:absolute;left:152px;top:716px;width:88px;height:88px"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13h18l-2 9a3 3 0 0 1-3 2H12a3 3 0 0 1-3-2z" fill="#9A94A4"/><path d="M5 13h22M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/><path d="M8 24l-2 4M24 24l2 4"/></svg><span class="lab st" style="color:#DCD6E0">Brew</span><img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="26" height="26" style="position:absolute;right:-6px;top:-4px"></button>
+  <span class="body" style="position:absolute;left:120px;right:120px;top:828px;text-align:center;font-size:9.5px;color:#FF9A86;white-space:nowrap">missing 1 ingredient</span>
+  <button class="act help" type="button" aria-label="Job queue, 2 of 3" style="position:absolute;left:262px;top:748px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="bdg n" style="right:-6px;top:-6px">2</span><span class="lab st thin" style="font-size:11px">Queue</span></button>
+  <button class="act help" type="button" role="switch" aria-checked="false" aria-label="Repeat until ingredients run out" style="position:absolute;left:326px;top:748px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="lab st thin" style="font-size:11px">Repeat</span></button>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>

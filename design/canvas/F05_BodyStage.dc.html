@@ -93,9 +93,9 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- ===== THE TRAIN SCREEN UNDERNEATH (Ember Hot Springs, the cultivator, top bar, stage header), dimmed ===== -->
   <img src="/_blob/e92c845aae82552399d20b2e51328a0f" alt="" width="390" height="844" style="position:absolute;inset:0">
   <span class="breath" aria-hidden="true" style="position:absolute;left:65px;top:210px;width:260px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,123,217,.55),rgba(140,123,217,0))"></span>
-  <img src="/_blob/596b3a318c0bca1ae5b20edee59441a8" alt="" width="210" height="315" style="position:absolute;left:90px;top:178px;filter:drop-shadow(0 0 12px rgba(150,140,220,.6))">
+  <img src="/_blob/53cd2d3189cba4498bccdac875e395a5" alt="" width="210" height="315" style="position:absolute;left:90px;top:178px;filter:drop-shadow(0 0 12px rgba(150,140,220,.6))">
   <div style="position:absolute;left:4px;top:4px;width:76px;height:76px">
-    <span style="position:absolute;left:9px;top:10px;width:58px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)"><img src="/_blob/596b3a318c0bca1ae5b20edee59441a8" alt="" width="150" height="225" style="position:absolute;left:-46px;top:-14px"></span>
+    <span style="position:absolute;left:9px;top:10px;width:58px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4E6AC0,#1A2450)"><img src="/_blob/53cd2d3189cba4498bccdac875e395a5" alt="" width="150" height="225" style="position:absolute;left:-46px;top:-14px"></span>
     <img src="/_blob/c3f9d99f4edf916dd0a7cb1708d48df6" alt="" width="76" height="76" style="position:absolute;inset:0">
   </div>
   <div style="position:absolute;left:84px;top:7px;width:128px;height:24px"><img src="/_blob/399ac584622acba2291c016ab8dd0d2c" alt="" width="128" height="24" style="position:absolute;inset:0"><span style="position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;gap:6px"><span class="brush" style="font-size:17px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span><span class="st" style="font-size:11px;color:#F2D9A8">Lin Yue</span></span></div>
@@ -128,11 +128,11 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- STEP 1 · HP pool -->
   <div class="box" style="left:40px;right:40px;top:156px;height:82px">
-    <span class="lbl ink2" style="position:absolute;left:12px;top:8px">Step 1 · HP pool check · needs 100%</span>
+    <span class="lbl ink2" style="position:absolute;left:12px;top:8px">Step 1 · HP check · cost 40.4K</span>
     <div class="row" style="position:absolute;left:12px;right:12px;top:28px">
       <span class="no"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
-      <span style="flex:1"><b style="color:#B0281A">HP is short</b> <span class="ink2" style="font-size:11.5px">· a full pool</span></span>
-      <span class="disp" style="color:#B0281A;font-size:13px;white-space:nowrap">36.8K / 40.4K · 91%</span>
+      <span style="flex:1"><b style="color:#B0281A">HP is short</b> <span class="ink2" style="font-size:11.5px">· cost 40.4K</span></span>
+      <span class="disp" style="color:#B0281A;font-size:13px;white-space:nowrap">have 36.8K</span>
     </div>
     <div style="position:absolute;left:40px;right:12px;top:54px;height:10px">
       <span class="bar hp" style="height:10px"><span style="width:91%"></span></span>
@@ -168,13 +168,13 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <span class="pchip"><img src="/_blob/13849689b975f4f85652585afe581a4d" alt="" width="20" height="20">Max HP 40.4K → <b style="color:#0E6A50">198K</b></span>
       <span class="pchip"><img src="/_blob/86c503b70229653683ab9d84663a9567" alt="" width="20" height="20">+10%</span>
     </div>
-    <span class="ink2" style="position:absolute;left:12px;right:12px;top:62px;font-size:11px;line-height:1.2">Silver veins glow while training. The new pool starts near empty: a consolidation refill follows.</span>
+    <span class="ink2" style="position:absolute;left:12px;right:12px;top:62px;font-size:11px;line-height:1.2">Silver veins glow while training. Whatever HP is left after the cost stays in the pool.</span>
   </div>
 
   <!-- warning -->
   <div class="row" style="position:absolute;left:44px;right:44px;top:512px;align-items:flex-start;font-size:12px;line-height:1.25">
     <img src="/_blob/5d3a814d9ce6a771c4f17ac2046e648e" alt="" width="22" height="22" style="flex:none">
-    <span><b>No roll.</b> With full HP and the materials it always succeeds. Too little HP: <b style="color:#B0281A">HP drops to 1 and +1 Internal Injury</b> (×0.8 Tempering, −5% DEF, 5 min). Materials are kept.</span>
+    <span><b>No roll.</b> With the HP cost covered and the materials it always succeeds. Too little HP: <b style="color:#B0281A">HP drops to 1 and +1 Internal Injury</b> (×0.8 Tempering, −5% DEF, 5 min). Materials are kept.</span>
   </div>
 
   <!-- the action (not ready) -->
@@ -190,7 +190,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <div style="position:absolute;left:44px;right:44px;top:666px;height:70px;display:flex;justify-content:center;gap:30px">
     <button class="hbtn" aria-label="Use a Healing Pill: restores 30% of Max HP, 3 owned">
       <span class="slot" style="width:52px;height:52px;display:block"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/b6cd8e0cff09f6d8a35da8dace8ea644" alt=""><span class="n">×3</span></span>
-      <span class="st thin tag" style="background:linear-gradient(#FF9A86,#F0503A 60%,#A81A0E);bottom:-11px">+30% → full</span>
+      <span class="st thin tag" style="background:linear-gradient(#FF9A86,#F0503A 60%,#A81A0E);bottom:-11px">+30% Max HP</span>
     </button>
     <button class="hbtn" aria-label="Train to refill, about 2 minutes">
       <span class="rbtn" style="width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#E6DCFF,#8C7BD9 55%,#5A48B0)"><img src="/_blob/34063c1836703951c98627949d5178ba" alt="" width="40" height="40"></span>
