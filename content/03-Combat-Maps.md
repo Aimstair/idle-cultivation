@@ -84,7 +84,7 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 - **Bosses:** a 60 s soft timer, then **Enrage**. 120 s hard timer, then the fight counts as a loss.
 
 ## A8. Defeat & Retreat
-- **Retreat point:** when HP drops below **Retreat %** (default 30%), the cultivator stops battling so they don't die. With a **Routine** ([02-Systems §0b](../02-Systems.md)), the next step runs (usually **Train** to heal), and Battle resumes at the **resume point** (default **100%**, so every Battle step starts at full HP and the Train step can grow Max HP once full). Without a Routine, the cultivator just stops and waits. Both points are adjustable on the map screen.
+- **Retreat point:** when HP drops below **Retreat %** (default 30%), the cultivator stops battling so they don't die. With a **Routine** ([02-Systems §0b](../02-Systems.md)), the next step runs (usually **Train** to heal), and Battle resumes at the **resume point** (default **100%**, so every Battle step starts at full HP and the Train step can grow Max HP once full). Without a Routine, the cultivator just stops and waits. Both points are adjustable in **Combat settings** (board F11, the settings button on the Battle screen), together with the Qi floor and the Healing Pill auto-use threshold (default below 40% HP). The settings apply to every map.
 - **HP reaches 0:** one **Internal Injury** stack ([02-Systems §1b](../02-Systems.md): −20% Tempering, −5% DEF per stack, 5 min each, unlimited stacks), then a forced retreat. No item or currency loss.
 - **Maps:** after **3 consecutive losses** in a zone, the player auto-retreats to the previous zone (or zone 1 of the previous map), and the notice "Your cultivation is insufficient" appears.
 - **Boss attempts:** unlimited, with a 10 s cooldown. The boss UI shows a **Power Check** (green/yellow/red) based on simulated win rate.
@@ -132,7 +132,7 @@ killsPerMin  = 60 / fightTime × winRate × uptime
 - **No Routine:** the cultivator battles until the retreat point, then stops. The offline sim stops counting kills from that moment, and the return screen says "Retreated after 1h 12m".
 - Normal monsters at the intended realm: **TTK 3–8 s**, so roughly **6–12 kills/min**.
 - The game re-simulates `playerDPS` and `winRate` (100 headless fights) on gear/technique change and at logout. Offline uses that snapshot × 0.7 (economy doc).
-- The UI shows **kills/min, stones/hr, and drops/hr** on the map screen.
+- The UI shows **kills/min, stones/hr, and drops/hr** in the Battle screen's readouts (board F10) and on the stage map's zone card (board F15); the Region map's island preview shows kills/min under **Enter** (board F13).
 
 ## A12. Drop Rules (all maps)
 | Drop | Chance per normal kill |

@@ -23,7 +23,7 @@ There are **no "watch an ad" daily quests**, keeping the "ads are always your ch
 | Product | Price (USD) | Contents | Notes |
 |---|---|---|---|
 | **Remove Ads** | $4.99 | All rewarded-ad rewards granted instantly (no watching) | Best-value first purchase in the genre |
-| **Starter Pack** | $0.99 | Spirit gear set, 3 Qi Gathering Pills, 300 Jade | One-time, shown after day 1 |
+| **Starter Pack** | $0.99 | Spirit gear set, 3 Qi Gathering Pills, 300 Jade | One-time, shown after day 1; the offer pop-up shows **at most once a day** (board F52) |
 | **Monthly Jade Card** | $4.99 / 30 days | 100 Jade per day on login + 10% Qi | Main recurring revenue |
 | **Immortal Cave** | $9.99 | Offline cap 8 h → 12 h, +1 worker slot | Permanent, high-value |
 | **Jade packs** | $0.99–$49.99 | 60 → 3,600 Jade (+ bonus) | Standard ladder, see below |

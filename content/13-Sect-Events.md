@@ -6,6 +6,7 @@ Online features. They need a backend (an open question in [06-Tech](../06-Tech.m
 
 ## 1. Sect (Guild)
 **Unlock:** SF 1 (per [00-Registry](00-Registry.md)). **Size:** 30 members (raised to 50 via the Sect tech tree).
+**Where:** **Menu → Sect** (board F66 shows it locked: "Locked · SF 1 · M3"). No Sect board yet.
 
 ### Joining & creating
 | Action | Rules |
@@ -72,6 +73,7 @@ Tech bonuses apply only **while you're a member**.
 
 ## 2. Events
 All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and titles are fine. Unused Event Tokens convert to Spirit Stones at the end.
+**Where:** the **Event** icon (lantern) on the Hub's right rail, with a countdown chip ("1d 13h"), and **Menu → Events** (board F66). Event shop: the **Events** tab of the Shop (board F50). No Events screen board yet.
 
 ### Weekly (Milestone: M2)
 | Day | Event | Mechanic |
@@ -110,7 +112,7 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 
 **Anti-cheat:**
 - **Seasonal rewards (Power board, 6-week seasons):** Top 100 → title frame + 200 Jade · Top 1,000 → 50 Jade. Rewards are cosmetic or Jade only (board F56).
-- **Board layout:** tabs Realm · Power · Trial Tower; a top-3 podium with portraits, rows #4 onward with title, realm chip and score, and the player's own row pinned at the bottom with today's change ("▲36 today").
+- **Board layout** (board F56; the **Ranks** icon on the Hub's right rail): a scope chip (Global), tabs Realm · Power · Trial Tower, the season line with its rewards; a top-3 podium with portraits, rows #4 onward with title, realm chip and score, and the player's own row pinned at the bottom with today's change ("▲36 today").
 - Leaderboard submissions only come from a **cloud-validated save**. The server checks time progression against its own clock and rejects impossible growth (for example, more Qi than the max rate × elapsed time).
 - Trial Tower and Sect Boss fights are **re-simulated on the server** from the seeded RNG and stats (deterministic sim; see [06-Tech](../06-Tech.md)).
 - Suspicious accounts are shadow-banned from boards. Their single-player game is unaffected.

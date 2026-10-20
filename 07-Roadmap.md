@@ -9,7 +9,7 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Generate and approve the 3 master sheets (hero, monsters + boss, 12 icons)
 - [x] Art direction: **chibi**. Make 1 mood board and 1 mock home screen
 - [ ] Build the balancing spreadsheet from [03-Economy](03-Economy.md)
-- [ ] Wireframe all 5 main tabs
+- [x] Wireframe all screens (superseded by the 54 final-look boards F01–F71, 2026-10-20)
 - [x] Name: **Idle Cultivation**. Check app-store availability and the name's uniqueness (consider a subtitle)
 
 ## M0: Prototype (2–3 weeks)

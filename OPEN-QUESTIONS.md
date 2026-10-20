@@ -122,9 +122,9 @@
 |---|---|---|
 | 70 | Character customization depth? | **Male or female + robe dye colours** (changed 2026-10-19; was gender, hair, face, colours) |
 | 71 | Disclose the tutorial's ×3 Qi speed-up? | **Invisible** |
-| 72 | 5 bottom tabs too many? | **Keep 5** |
+| 72 | 5 bottom tabs too many? | ~~Keep 5~~ **Superseded 2026-10-21:** no bottom nav; Hub side rails + Menu panel (boards F01, F66) |
 | 73 | Tablet landscape? | **Not at launch** |
-| 74 | Activity switcher on every tab? | **A tappable top-bar chip on every tab**; the full switcher on Cultivate/Adventure |
+| 74 | Activity switcher on every tab? | ~~Top-bar chip on every tab~~ **Superseded 2026-10-21:** the activity tiles sit on Hub, Train and Battle only (boards F01, F02, F10) |
 | 75 | Scripted safe failure at 4:00 too early? | **Move it** to the first natural "not enough" moment |
 | 76 | Mini HP/Qi bars always on? | **Always on.** The pools are shared |
 

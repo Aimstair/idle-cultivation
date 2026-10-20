@@ -4,33 +4,34 @@ System overview: [02-Systems §2c](../02-Systems.md). Formulas: [03-Economy → 
 
 ## Unlock
 - New lives start with the **starting pools full** (Meridian Opening 1 Max Qi and the Mortal Body Max HP), so growth begins immediately.
-- The first time you reach **Golden Core**, a short story beat plays: an old hermit says, "Some cultivators walk the path more than once…" A **Rebirth** button appears on the Cultivate screen.
+- The first time you reach **Golden Core**, a short story beat plays: an old hermit says, "Some cultivators walk the path more than once…" The **Rebirth** icon (samsara wheel) appears on the Hub's right rail.
 - **Milestone:** M1 (Qi + Body multipliers), M2 (Karma + perk tree).
 - **Rebirth vs Ascension:** Rebirth restarts the current Plane at its first realm (Mortal Plane: Meridian Opening). **Ascension** ([16-Planes-Ascension](16-Planes-Ascension.md)) is the bigger, one-way layer above it: it converts the Qi and Body multipliers into permanent Dao Marks and moves you to the next Plane. Karma and perks survive both.
 
 ## Rebirth Flow
-### 1. Preview screen
+### 1. Preview screen (board F23)
 | Section | Contents |
 |---|---|
-| Header | "Reincarnate?" plus the current realm/level and life number ("Life 3") |
-| **You will gain** | Qi multiplier: current ×2.50 → **×3.56** (+1.06, Nascent Soul 1). Body multiplier: ×1.50 → **×2.00** (+0.50, Iron Bone peak). Karma: +5 (M2) |
-| **You will keep** | Icons: life skills, mastery, gear and inventory, techniques, pets, fields, Jade, purchases, achievements, 10% of Spirit Stones (+ perks) |
-| **You will lose** | Qi and HP pools (current and max), realm, body stage, 90% of Spirit Stones, map/boss progress, active pill buffs |
-| **Cleared** | Active injuries (Qi Deviation, Internal Injury): a new body starts healthy |
-| **Projection** | "You'll be back to Golden Core · Peak in ~21 h (was ~31 h)." Uses the headless sim with the new multiplier |
-| **Advice tag** | *Too early* (gain under 15% of current multiplier) / *Good time* / *Great time* (time to next level > 4 h and gain ≥ 25%) |
-| Next tier tease | "Reach Nascent Soul to gain +1.06× instead." |
+| Header | 轮回 seal, "Rebirth", "Reincarnate? · <realm and level> · <body stage>", and a life chip ("Life 3 · 14 d") |
+| **Wheel of samsara** | The hero inside the wheel. Under it, the **advice tag** |
+| **Advice tag** | *Too early* (gain under 15% of current multiplier) / *Good time* / *Great time* (time to next level > 4 h and gain ≥ 25%), e.g. "Great time · next level takes 6 h" |
+| **You will gain** | Three columns. Qi rate ×: current → new (+gain, "Nascent Soul peak"). Body ×: current → new (+gain, "Silver Marrow peak"). Karma: +N with the Qi / Body split and the new balance (M2). Example: Qi ×1.50 → **×3.00** (+1.50), Body ×1.28 → **×2.78** (+1.50), Karma +8 (5 Qi · 3 Body) |
+| **This life / Next life** (projection) | Two bars: this life's length vs the projected next one ("Back to Nascent Soul 9 in ~7 days"). Uses the headless sim with the new multiplier |
+| Next tier tease | On the projection line: "Soul Formation would give +2.61×" |
+| **Your soul keeps** | Gear, swords, inventory · Techniques, pets, fields · Life skills, mastery · Jade, achievements, titles · Routines, retreat points · the kept share of Spirit Stones (10% + *Merchant's Memory*; the board shows 20% with 2 ranks) |
+| **Left behind** | Realm, level, both pools · Body stage, layers · the rest of the Spirit Stones · Maps, grounds, dungeons · Buffs, tower floor · **Injuries cleared** (a new body starts healthy) |
 
 ### 2. Confirmation
-- Hold-to-confirm button (2 s) with the text "Begin the next life." No accidental taps.
-- If a breakthrough is **pending** or there are **unclaimed** rewards (quests, offline gains), a warning shows first.
+- **Hold to Reincarnate** (gold plaque, hold **2 s**; the fill shows progress) with the line "Begin the next life · Life 4". No accidental taps. **Not yet** leaves the screen.
+- If a breakthrough is **pending** or there are **unclaimed** rewards (quests, offline gains), a warning chip shows beside **Not yet** ("2 quest rewards unclaimed") with **Claim ›**.
+- The Past-Life Perks screen (board F24) opens from here.
 
 ### 3. Animation beats (~6 s, skippable after the first time)
 1. The character sits in meditation. The aura flares and then fades.
 2. The body dissolves into motes of light. A soul orb rises.
 3. The orb crosses a starry river (reincarnation). The multiplier number counts up on screen.
 4. A newborn glow lands. The character re-forms as a mortal at Meridian Opening. Text: "Life 4 begins."
-5. Return to the home screen with a toast showing the new multiplier.
+5. Return to the Hub with a toast showing the new multiplier.
 
 ## Reset / Keep
 | Resets | Kept |

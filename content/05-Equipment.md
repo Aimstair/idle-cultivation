@@ -245,11 +245,12 @@ Enhanced items also return **50% of the Refining Stones** spent on enhancing the
 - **Materials** go into a separate **unlimited, stacking** material storage. They never take bag slots.
 - **Full bag:** new gear drops are **auto-salvaged** instead of lost, and the return screen says "23 items auto-salvaged (bag full)." Nothing is ever silently destroyed.
 - Sort: by tier, rarity, slot, power. Filter: slot, set, element. A "compare to equipped" arrow is shown on every item.
+- **Bag screen (board F34):** tabs Gear · Materials · Pills · Eggs, the slot count in the header ("62 / 80 slots"), a sort button, the auto-salvage rule strip, and a selected-item card with **Equip** · **Details** · **Salvage**. Tapping an item opens the item card with the stat-by-stat comparison (board F32: **Equip** · **Enhance +1** · **Salvage**, lock and reforge icons).
 - **Milestone:** M1.
 
 ## Loadouts
 - **3 loadout slots at launch (v1.0).** Each saves the Sword, armor, all 3 accessories, and the pill pouch.
-- **Swap with one tap** from the Character screen or the top-bar chip. Example sets: Meditate (best Qi stats), Battle (damage, crit, healing pills), Tribulation (lightning resist, Max HP).
+- **Swap with one tap** on the loadout tabs at the top of the Equipment screen (board F30: Meditate · Battle · Tribulation; long-press to rename or overwrite). Example sets: Meditate (best Qi stats), Battle (damage, crit, healing pills), Tribulation (lightning resist, Max HP).
 - An item can be in several loadouts. Swapping never moves enhancement levels.
 - **Auto-swap by activity** is a Karma perk (*Prepared Mind*, [12-Rebirth](12-Rebirth.md)): Meditate, Train, and Battle each use their assigned loadout automatically, including during Routines and offline.
 

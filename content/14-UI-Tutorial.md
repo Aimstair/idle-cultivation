@@ -1,257 +1,426 @@
 # 14 — UI, Onboarding, Notifications & Settings
 
-Portrait, one-handed. The main actions sit in the bottom half of the screen. There's **no navigation bar**: the Cultivate hub has side rails of icon medallions, and every other screen has a round back button (see below).
+> **Updated 2026-10-21 to match the final-look boards.**
+> - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
+> - Removed: the always-visible top bar with square Mail/Menu icons, the Qi | Body sub-tabs, the "More" tab, bottom tabs, and the activity chip on every screen.
+> - New: the Hub top bar and round fan **Menu** (F01, F66), the full side-rail lists, **Train** as its own activity screen (F02), the Character sub-nav (F30–F38), secondary-screen chrome, a design-system summary, and a board index (§0.1).
+> - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; the four toast types; Memory Fragments I–IX from QC on; a failed roll spends the chance pills (shown on F08, confirm).
+
+Portrait, one-handed. The main actions sit in the bottom half of the screen. There is **no navigation bar**. The **Hub** has side rails of illustrated icons and a round **Menu** button. Every secondary screen has a round **back** button (§1).
+
+Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens · final look*). Sources and a PNG render of each board are in `design/screens/` (`<ID>_<Name>.dc.html` + `.png`). All visible text and control labels are listed in `design/screens/BOARDS-TEXT.md`. The sample save the boards use (Lin Yue, GC 4, Iron Bone 6, Thunder Peak Zone 2) is in `design/screens/SCREENS-BRIEF.md` §2.
 
 ---
 
-## 0. Wireframes
-High-fidelity wireframes of 12 key screens: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (Cultivate Qi, Cultivate Body, Realm Breakthrough, Offline return, Battle, Routine, Equipment, Rebirth, Heavenly Tribulation, World map, Region map with map sheet, Region map with the Meditate filter and a site sheet, Stage map, the boss-defeat unlock storyboard, Alchemy furnace, Spirit Fields, Forge (Enhance), Quests, Shop, Breakthrough success, Breakthrough failure (Qi Deviation), Character creation, and the opening cutscene storyboard).
+## 0. Boards, design system and motifs
 
-**Opening order:** cutscene frames 1–2 (past life, betrayal) → frame 3 (waking as a mortal) → **Character creation** ("Your new body") → frame 4 (title card, "Hold to open your meridians") → tutorial. Skippable; plays once.
+### 0.1 Board index
+| Board | Screen | Section |
+|---|---|---|
+| F01 | Hub (Cultivate) · visual target | §1, §2.1 |
+| F02 | Train (Body) | §2.1b |
+| F03 | Realm Breakthrough (scroll) | §3.1 |
+| F04 | Not enough Qi (warning) | §3.1 |
+| F05 | Body stage breakthrough | §3.2 |
+| F06 | Breakthrough · Realm reached | §3.1 |
+| F07 | Breakthrough · Qi Deviation | §3.1 |
+| F08 | Breakthrough · The Heavens refused (roll failed) | §3.1 |
+| F10 | Battle · live sim | §2.2 |
+| F11 | Combat settings | §2.2 |
+| F12 | World map · Mortal Plane | §2.2 |
+| F13 | Region map · Thunder Spine Mountains | §2.2 |
+| F14 | Region map · Meditate filter | §2.8 |
+| F15 | Stage map · Thunder Peak | §2.2 |
+| F16 | Boss defeat · unlock storyboard | §2.2 |
+| F17 | Dungeons | §2.2 |
+| F18 | Dungeon cleared | §2.2 |
+| F19 | Trial Tower | §2.2 |
+| F21 | Heavenly Tribulation (pre-fight) | §3.3 |
+| F22 | Tribulation · strike 4 of 6 | §3.3 |
+| F23 | Rebirth | §2.5 |
+| F24 | Past-Life Perks (Karma) | §2.5 |
+| F30 | Equipment | §2.4 |
+| F31 | Character overview | §2.4 |
+| F32 | Item compare | §2.4 |
+| F33 | Techniques | §2.4 |
+| F34 | Bag | §2.4 |
+| F35 | Cosmetics | §2.4 |
+| F37 | Pets | §2.4 |
+| F38 | Pet detail | §2.4 |
+| F40 | Workers (life-skills home) | §2.3 |
+| F41 | Mining (skill detail) | §2.3 |
+| F42 | Alchemy furnace | §2.3 |
+| F43 | Forge · Enhance | §2.3 |
+| F44 | Spirit Fields | §2.3 |
+| F50 | Shop · Featured | §4 |
+| F51 | Shop · Jade | §4 |
+| F52 | Starter Pack offer | §4 |
+| F53 | Sword Pavilion | §2.7 |
+| F54 | Quests (Daily) | §2.5 |
+| F55 | Quests · Honours (achievements) | §2.5 |
+| F56 | Ranks (leaderboards) | §2.5 |
+| F60 | Routine editor | §2.6 |
+| F61 | Offline return | §3.4 |
+| F62 | Opening cutscene · storyboard | §5 |
+| F63 | Character creation | §5 |
+| F64 | Tutorial · first hold | §5 |
+| F65 | Memory Fragments (Past Life journal) | §2.5 |
+| F66 | Menu | §1.4 |
+| F67 | Settings | §8 |
+| F68 | Mail | §2.5 |
+| F69 | Unlock card (Routines) | §3.5, §6 |
+| F70 | Ground unlocked | §3.5 |
+| F71 | Toasts | §3.6 |
 
-**Patterns added in the second batch:**
-- **Crafting screens share one layout:** an illustrated station (furnace, anvil, terraced fields) on top, an icon grid of recipes or tools, one selected-item card (ingredients as icons with owned/needed counts, success %, quality odds as a 4-color bar), and one big round action (brew, strike, harvest) with small round helpers (quantity, queue, repeat, plant all).
-- **Missing ingredients say where to get them** ("Need 1 more Spirit Crystal: Mining 25 or Old Sect Ruins"), and the action button greys out instead of failing.
-- **Quests:** icon tabs (Daily, Weekly, Path, Achievements), a daily Merit track with jade chests, and per-quest round buttons: ✓ claim, or › go there.
-- **Shop:** one hero offer (Monthly Jade Card as a ticket banner), then a 2×2 grid. Price is always the button. Restore purchases sits at the bottom.
-- **Failure screens teach, they don't punish:** they show had vs needed on a bar, the injury with its exact effect and timer, "your level is safe", and three icon fixes (cure pill, meditate, recovery pill).
-- **Success screens reward:** a realm seal, the stat jumps, new paths as icons, the Memory Fragment line for the story, and the consolidation bar. The standalone grounds picker was removed: grounds live on the map.
+**Not drawn yet** (spec below stays the reference until a board exists): the Events screen, Sect (M3), Help, Support, Codes, the Ascension modal (M3+), the other skill-detail screens (Woodcutting, Fishing, Cooking: same layout as Mining F41), the Forge's Craft / Reforge / Salvage tabs, a Hub with active buffs or injuries, and the island preview for a dungeon or a ground.
 
-**Cultivation-world motifs used across the UI** (keep them consistent as more screens are designed):
+### 0.2 Design system
+The look is a premium mobile RPG menu set in Chinese martial-sect materials, not a web app. Full rules: `design/screens/SCREENS-BRIEF.md` §3; classes: `design/screens/_base.css`; palette and kit art: `art/ui/UI-STYLE-SPEC.md` and [08-Art-Bible §6](../08-Art-Bible.md). Don't copy values into other docs; point to those files.
+
+| Part | What it is |
+|---|---|
+| **Materials** | Carved **rosewood** frames and panels, **gold** rims (rims, hero actions and currency only), **red lacquer** for the one big action, alerts and seals, **jade** for confirm / active / Qi growth, **parchment** for formal documents (scrolls, letters, reports, recipes). Qi cyan, HP red, Tempering violet and rebirth purple are meaning colours |
+| **Type** | **Baloo 2** (800) with a thick dark outline (`.st`) for titles, labels on art, numbers and buttons. **Nunito** (700/800) for body copy, cream on rosewood or ink on parchment. **Ma Shan Zheng** brush hanzi for seals, the 突破-style action glyphs, place glyphs and ceremonial moments. Hanzi are decoration plus meaning; the English always says it too |
+| **Kit frames** | `.win` (big window), `.card` / `.card.sel` (rows and tiles), `.parch` (parchment), `.btn` in red / gold / dark / off (disabled) variants, `.tab` / `.tab.on`, `.field`, `.banner` and `.ribbon` (section and reward headings), `.toast` |
+| **Small parts** | `.seal` (vermilion two-hanzi stamp) and `.pseal` (red ink on paper), `.chip` (small gold-rimmed label), `.bdg` (red notification badge), `.bar` with `.qi` / `.hp` / `.jade` / `.violet` fills, `.slot` (rarity frame + item icon + count), `.rbtn` (round dark glyph button) |
+| **Round kit buttons** | `btn_back`, `btn_close`, `btn_info`, `btn_plus`; toggles, sliders and checkboxes from the kit |
+| **Art** | Painted backgrounds on every screen (a Cultivation Ground, battle layers or a map), dimmed, never a flat colour. Illustrated icons, not line glyphs. Rarity frames come from the kit (`rarity_*.svg`), never redrawn |
+| **Motion** | Gentle loops only (a pulse on the ready action, bobs, halo spins, twinkles). All of it stops under Reduce Motion |
+
+### 0.3 Cultivation motifs (keep them consistent)
 | Motif | Where | Meaning |
 |---|---|---|
-| **Seal stamps** (vermilion square with brush hanzi: 金丹, 铁骨, 天劫, 轮回 …) | Screen headers, realm and body stage, modals | "This is an official cultivation milestone" |
-| **Ink-wash mountains + xiangyun clouds** | Meditation scene, modals' backdrops | The world outside your seclusion |
-| **Meridian chart** (acupuncture-diagram style) | Body tab | Tempered parts glow; meridians show the Tempering flow |
-| **Hanging scroll** (wooden rods, paper body) | Realm Breakthrough modal, quest banner | Formal, important decision |
+| **Seal stamps** (vermilion square with brush hanzi: 金丹, 铁骨, 天劫, 轮回 …) | Every secondary-screen header, realm and body stage, modals | "This is an official cultivation milestone" |
+| **Ink-wash mountains + xiangyun clouds** | Hub scene, map edges, modal backdrops | The world outside your seclusion |
+| **Body-stage ladder** (round stage medallions linked by a cord) | Train screen (F02) | Tempered stages done, the current one lit, the next one locked |
+| **Hanging scroll** (wooden rods, paper body) | Realm Breakthrough (F03) | Formal, important decision |
 | **Bagua dial** (trigram ticks around a ring) | Breakthrough success chance | Heaven's roll |
-| **Incense stick timeline** | Offline return | How the time "burned": Battle / Train / Meditate bands |
-| **Jade treasure box** | Offline return | The reward reveal |
-| **Wheel of samsara** | Rebirth | Reincarnation |
-| **Storm-eye + lightning count** | Tribulation | The six strikes, with a survival estimate from current HP |
-| **Rarity knots + element glyph badges** | Every item and site card | Double-encoded meaning ([08-Art-Bible §4](../08-Art-Bible.md)) |
+| **Incense-stick timeline** | Offline return (F61) | How the time "burned": Battle / Train / Meditate bands |
+| **Jade treasure box** | Offline return, quest and mail rewards | The reward reveal |
+| **Wheel of samsara** | Rebirth (F23) | Reincarnation |
+| **Storm-eye + strike count** | Tribulation (F21, F22) | The strikes, with a survival estimate from current HP |
+| **Rarity knots + element glyph badges** | Every item, site and map card | Double-encoded meaning ([08-Art-Bible §4](../08-Art-Bible.md)) |
 
-**UX patterns the wireframes add:**
-- The **Break Through** button carries its destination ("→ GC 5"). The vessel bar shows the cost marker (80%) so players see affordability before tapping.
-- **Grounds show the effective rate** after element match (×1.20 → ×1.32), so a weaker-looking site can win. Locked cards say exactly which boss to defeat, with **Go to map**.
-- The **Tribulation** screen gives a **survival estimate** and a one-tap **Postpone & refill** that starts a Train → Meditate Routine.
-- The **Rebirth** screen shows the projected time to regain the current realm ("7 days, this life took 14"), which is the main reason to say yes. Confirm is **hold-to-reincarnate** with a visible fill.
-- **Accessory cards** show each rolled stat with a bar for where it landed in its rarity range.
+### 0.4 UX patterns (all boards follow them)
+- **The main action sits in the bottom half**, one-handed: one big plaque or round action, small round helpers beside it.
+- **The hero action carries its destination** ("Break Through → Golden Core 5", "Temper Through → Iron Bone 7 · ~4 min").
+- **Prices are always the button.** Locked things say exactly what unlocks them ("Defeat Thunder Hawk", "Reach NS 1").
+- **Missing ingredients say where to get them** ("Need 1 Frost Qilin Horn: defeat the Frost Qilin · Frozen Abyss, Region 3 (GC 8)"), and the action greys out instead of failing.
+- **Failure screens teach, they don't punish:** had vs needed on a bar, the exact injury effect and timer, "your level is safe", and three fixes.
+- **Success screens reward:** a realm seal, the stat jumps, new paths as icons, the Memory Fragment line, and the consolidation bar.
+- **Never a dead end:** every screen has back, and every "you can't" has a "go here".
+- **Grounds show the effective rate** after element match (×1.20 → ×1.32), so a weaker-looking site can win.
+- **Crafting screens share one layout:** the illustrated station on top, a recipe or node grid, one selected-item card (ingredients with owned/needed, success %, quality odds as a 4-colour bar), then one big round action with small round helpers (quantity, queue, repeat).
+
+---
 
 ## 1. Global Layout
-### Top bar (always visible)
-| Element | Behavior |
-|---|---|
-| Avatar + realm/level ("GC 4") | Tap → Character tab |
-| Spirit Stones, Jade | Tap Jade → Shop |
-| Qi/s mini-readout | Long-press → rate breakdown (base, realm, technique, Talisman ×, pills, rebirth ×, etc.) |
-| Mini pool bars (HP red, Qi blue) | Thin current/max bars, visible on every tab, since combat and cultivation share them |
-| Activity chip | Current activity and place: **Battle** ⚔ (map) / **Meditate** 🧘 (site) / **Train** 💪 (ground), plus a ⟳ icon when a Routine is running. Tap → activity switcher (below) |
-| Buff icons | Active pills, meals, baths, ad boosts with timers |
-| Injury badges | **Qi Deviation** (cracked blue orb) and **Internal Injury** (cracked red heart), each with a **stack count** ("×3") and the time until the next stack expires. Tap → list of every stack with its own 5-min timer, the combined effect ("Qi rate ×0.51, ATK −15%"), and **Use Meridian Mending Pill** (clears all stacks) |
-| Mail / notifications bell | Rewards, Sect messages |
 
-**Exception: the Battle screen has no top bar** (decided 2026-10-19). The stage gets the space; the hero's nameplate and HP/Qi bars on the stage stand in for the mini pool bars, and currencies are one tap away on the hub. See §2.2 Battle view.
-
-### No navigation bar: the hub and its side rails
-The **Cultivate screen is the hub**. There's no bottom tab bar; everything is reached from **round medallion icons** on the hub's edges (a pattern familiar from top mobile games), and every other screen has a round **back** button (top-left) that returns toward the hub. **Exception:** the **Body** and **Battle** screens have no back button, because their bottom activity tiles (Battle / Meditate / Train) already move between the three activity screens and the hub. On Battle, the map-name pill at the top opens the stage map.
-
-| Rail | Icons (top → bottom) | Notes |
+### 1.1 Three kinds of screen
+| Kind | Screens | Chrome |
 |---|---|---|
-| **Left: your journey** | Adventure (map scroll) · Skills & crafting (cauldron) · Character (robe) · Pets (paw) | Badge dot = something to do; a small pill shows counts ("3/3" workers busy) |
-| **Right: the world** | Quests (scroll + seal) · Shop (jade disc) · Events (lantern, with countdown "1d 13h") · Rebirth (samsara wheel, gold ring when worthwhile) | Mail and Menu are small square icons in the top-right corner |
+| **Activity screens** | Hub / Cultivate (F01), Train (F02), Battle (F10) | No back button. The **activity tiles** at the bottom move between them. Hub and Train share the Hub top bar; Battle has no top bar (§2.2) |
+| **Secondary screens** | Everything else (maps, character, life skills, quests, shop, mail, settings…) | Header with back button, seal, title and currencies (§1.6). Full screen, painted background |
+| **Modals and overlays** | Breakthroughs, unlock cards, offers, the Menu panel, offline return, toasts | The screen behind stays visible, dimmed. Close with a round × button |
 
-**Icon-first rule:** buttons are **icons, not words**, wherever the icon is unambiguous (back, close, add to Routine ⟳, battle ⚔, meditate lotus, train stone, collect ✓, watch ad 📺 with a "+10%" / "×2" tag). Every icon has an accessible label and a long-press tooltip, and the tutorial introduces each rail icon the first time it lights up. **Text stays only for the one hero action per screen** (Break Through, Face the Heavens, Hold to Reincarnate) and for numbers.
+### 1.2 Hub top bar (Hub and Train)
+| Element | Behaviour |
+|---|---|
+| **Portrait frame** (top-left) with the **realm seal** (金丹) hanging off its corner | Tap → Character overview (F31) |
+| **Name plate**: brush name + English name ("林月 Lin Yue"), realm and level ("Golden Core 4"), a thin progress bar with % (74%) | Shows how close the current level is to its cap |
+| **Currencies**: Spirit Stones bar (48.2K), Jade bar (320) with a green **+** | Tap + (or Jade) → Shop, Jade tab (F51) |
+| **Menu** (round fan icon, top-right, labelled "Menu") | Opens the Menu panel (§1.4) |
+| **Next Goal** bubble (Hub only, under the name plate) | Red "Next Goal" ribbon, the main-quest step ("Defeat the Bamboo Viper King"), progress (2/3), the reward (×25 Jade) and **Go!**, which jumps to the right screen |
 
-**Hub layout:** top bar (avatar, realm + progress bar, Spirit Stones, Jade with +), a status pill (current activity), the two rails, the meditating cultivator **flanked by two vertical gauges** (HP left, opens Body; Qi right, glows gold when ready), a site pill (element glyph, Qi/s, ×), the **Break Through** hero button, and the **activity tiles** row (Battle / Meditate / Train as big icon tiles + the Routine loop icon).
+Long-press on the Qi/s readout (location ribbon) → rate breakdown (base, realm, method, Talisman ×, pills, rebirth ×…).
 
-### Activity switcher (the main control)
-A row of three large **icon tiles** at the bottom of the hub, Body, and Battle screens (no text labels, just the icon and its multiplier or zone), plus a ⟳ Routine tile; reachable from the status pill everywhere else:
-```
-[ ⚔ Battle ]  [ 🧘 Meditate ]  [ 💪 Train ]      ⟳ Routine: Grind & Grow ▸
-   Bamboo Grove Z2   Moonlit Lake Pavilion ×1.2   Pass Fort Drill Yard ×1.1
-```
-- One activity at a time ([02-Systems §0b](../02-Systems.md)). Under each button: **where** it happens (combat map / Meditation Site / Training Ground) and what it's doing right now ("Qi 62% → refilling").
-- **Location:** tapping the place name under Meditate or Train opens the **Region map with the Meditate or Train filter on** (§2.8). It defaults to your best usable site/ground (unlocked and at or above its minimum realm).
-- **Battle** drains HP/Qi and grows nothing; pools only base-regenerate there (10% rate). A small hint under the switch says so the first few times.
-- Tapping a button manually **pauses the active Routine** ("Routine paused — Resume?").
-- The ⟳ Routine link opens the Routine editor (§2.6). Locked until FE 1 ("Unlocks at Foundation Establishment").
+### 1.3 Side rails (Hub)
+Illustrated icons with a white outlined label underneath. Status shows as a red number badge, a "!" badge, a ribbon tag ("Best Value!", "FREE") or a timer chip ("1d 13h").
 
-### Pool bar (used for both Qi and HP)
-A **two-layer bar** that teaches the Vessel Model at a glance:
-```
-[██████████████░░░░░░│      ]   1,240 / 1,600 Max  ·  Cap 2,000
- └ current (bright) ─┘└ empty part of max (dim) ┘│ └ room to grow to cap (outline) ┘
-```
-- **Bright fill:** current pool. **Dim segment:** max not yet refilled. **Outline beyond max:** growth still available up to the level's **cap marker** (a vertical tick).
-- **Regen readout** on every pool bar: "+12 Qi/s" while Meditating/Training, "+1.2 Qi/s (base)" in any other activity, so players see why the matching activity refills 10× faster.
-- State label under the bar: **Refilling…** (current < max), **Growing…** (full, max < cap), **Ready to break through** (max = cap), **Injured** (icon).
-- The bar pulses gold when ready to break through. A small spend marker shows where 80% (or 100% at gates) of the cap falls, so the player can see whether they'd have enough.
+| Rail | Icons (top → bottom) | Opens |
+|---|---|---|
+| **Left: your journey** | **Map** (scroll) · **Alchemy** (cauldron) · **Gear** (helmet) · **Pets** (spirit cat) · **Mail** (sealed letter) · **Starter** (gift box, "Best Value!" tag) | World map (F12) · Workers and life skills (F40) · Equipment (F30) · Pets (F37) · Mail (F68) · Starter Pack offer (F52) |
+| **Right: the world** | **Quests** (scroll + check) · **Shop** (jade and coins, "FREE" tag when the Daily Chest is ready) · **Event** (lantern, countdown chip) · **Rebirth** (samsara wheel) · **Ranks** (trophy) | Quests (F54) · Shop (F50) · current event · Rebirth (F23) · Ranks (F56) |
+
+- Icons appear when their system unlocks ([00-Registry §1](00-Registry.md)). **Pets** unlocks at NS 1 (F01 draws it without a lock at GC 4; the locked look is still to confirm). **Rebirth** appears at GC 1 and gets a gold ring when rebirth is worthwhile.
+- From GA 5 an **Ascension** preview card appears beside Rebirth (requirements checklist: GA peak, Ascension Pill, Diamond Vajra Body, Final Tribulation). M3+, no board yet.
+
+### 1.4 Menu panel (F66)
+A framed panel over the dimmed Hub, with the 目录 seal, title "Menu · Settings, help and more" and a round × to close.
+- **Profile card:** portrait, name, realm chip (GC 4), cloud-save status ("Cloud save linked · 2 min ago") and an **Account** button.
+- **3 × 3 icon grid:** **Settings** (Sound · alerts · account) · **Help** (FAQ · guides) · **Support** (Write to the Elders) · **Journal** (Memory journal, F65; badge for new fragments) · **Cosmetics** (Robes & dyes, F35) · **Codes** (Redeem a gift code) · **Sword Pavilion** (refresh timer, F53) · **Sect** (locked: "SF 1 · M3") · **Events** (current event and its countdown).
+- **Footer:** player ID chip with a copy button (7F3K-92QA), version chip (v1.0.0 (412)), and Privacy · Terms · Credits links.
+
+### 1.5 Activity tiles (the main control)
+Three big illustrated tiles at the bottom of **Hub, Train and Battle**, with exactly the same geometry on all three, plus the round **Auto** button (Routine) just above the Train tile.
+
+| Tile | Icon | Chip above it | Activity |
+|---|---|---|---|
+| **Battle** | Crossed jian over a flame crest | Map and zone ("Peak Z2") | Battle |
+| **Cultivate** | Pink lotus | Site multiplier (×1.32) | Meditate |
+| **Train** | Wooden training dummy | Ground multiplier (×1.25) | Train |
+
+- The active tile glows and its label turns jade. Tapping a tile switches the activity **and** opens its screen. Locked tiles show a padlock and the unlock realm ("MO 5", "QC 1", see F64).
+- One activity at a time ([02-Systems §0b](../02-Systems.md)). **Battle** drains HP and Qi and grows nothing: pools only base-regenerate there (10% rate). A small hint says so the first few times.
+- **Where:** the location ribbon above the hero action names the place (Hub: "水 Moonlit Lake · +96 Qi/s ×1.32"; Train: "炼 Ember Hot Springs ×1.25"). Tapping it opens the Region map with the Meditate or Train filter on (§2.8). The default is your best usable site or ground.
+- Tapping a tile manually **pauses the active Routine** ("Routine paused — Resume?").
+- **Auto** (hourglass) opens the Routine editor (F60). Locked until FE 1. While a Routine runs it is labelled "Routine: <name>, running".
+- Other screens switch activity through their own actions: **Battle here** (stage map), **Meditate here / Train here** (ground sheet), **Postpone & refill** (tribulation).
+
+### 1.6 Secondary-screen chrome
+- **Background:** a painted place that fits the screen (Alchemy → furnace ground, Quests → sect courtyard), dimmed, with a darker band behind the header.
+- **Header:** round **back** button (top-left), the screen's **vermilion seal** (two hanzi), the title, and on the right either the currencies the screen spends (Spirit Stones, Jade with +) or one status chip ("38,420 power", "Resets in 6h 12m", "2 / 2 busy").
+- **No bottom navigation bar.** The only bottom bar is the Character sub-nav (§1.7). Activity tiles appear only on Hub, Train and Battle.
+- Back returns to the screen that opened it (crafting screens say "Back to Workers"; the Region map "Back to the Mortal Plane").
+
+### 1.7 Character sub-nav (F30–F38)
+The character screens share a bottom row of six round medallions: **Overview · Equipment · Techniques · Bag · Pets · Cosmetics**. The current one glows jade with a dashed halo. **Pets** shows a padlock until NS 1. They share the header pattern of §1.6.
+
+### 1.8 Pool gauges (Qi and HP)
+- **Hub:** two tall vertical gauges flank the meditating hero: **HP** on the left (heart crest; tap → Train), **Qi** on the right (droplet crest; glows gold when ready to break through).
+- **Train:** one tall HP gauge on the right with **cap** and **max** markers, the numbers under it ("14.2K / 16.8K · cap 19.1K") and the state label.
+- Every pool gauge teaches the Vessel Model: **bright fill** = current pool, **dim segment** = Max not yet refilled, **outline beyond Max** = growth left up to the level's **cap** marker.
+- **State label:** **Refilling…** (current < max), **Growing…** (full, max < cap), **Ready to break through** (max = cap), **Injured**.
+- **Rate readout:** on the location ribbon (Hub: "+96 Qi/s ×1.32") or a rate chip (Train: "+9.7/s ×3.75 ›", tap for the sources breakdown). Outside the matching activity it shows the base rate.
+- A spend marker shows where 80% (or 100% at gates) of the cap falls, so players see whether they can afford the breakthrough.
+- **Battle** shows the fighter bars instead (§2.2). Screens that use the pools (Dungeons, Trial Tower, Tribulation, breakthroughs) show an HP / Qi panel with % and a warning ("64% · Meditate first").
+
+### 1.9 Buffs and injuries
+Not drawn on the boards yet (the sample save has none active). The behaviour stays: active pills, meals, baths and ad boosts show as small icons with timers; **Qi Deviation** (cracked blue orb) and **Internal Injury** (cracked red heart) show a stack count ("×3") and the time until the next stack ends. Tap → every stack with its own 5-min timer, the combined effect ("Qi rate ×0.51, ATK −15%"), and **Use Meridian Mending Pill**. On Train, active buffs sit in the medallion row (F02: Medicinal Bath "×3 · 18m"). The Character overview shows "No injuries · all multipliers at full strength" (F31).
+
+### 1.10 Icon-first rule
+Buttons are **icons, not words**, wherever the icon is unambiguous (back, close, info, add to Routine, watch ad with a "+10%" / "×2" tag, claim ✓, go ›). Every icon has an accessible label and a long-press tooltip, and the tutorial introduces each rail icon the first time it lights up. **Text stays for the one hero action per screen** (Break Through, Temper Through, Attempt Breakthrough, Face the Heavens, Hold to Reincarnate, Enter, Brew, Claim all) and for numbers.
 
 ---
 
 ## 2. Screens
 
-### 2.1 Cultivate tab (Home)
-Sub-tabs: **Qi** | **Body**. The **Rebirth** button appears from GC 1. From GA 5, an **Ascension** preview card appears beside it (requirements checklist: GA peak, Ascension Pill, Diamond Vajra Body, Final Tribulation).
+### 2.1 Hub · Cultivate (Board F01)
+The Hub is the Meditate screen and the home of the game.
 
-**Qi sub-tab**
 | Element | Action |
 |---|---|
-| Character on meditation mat, realm aura | Visual only. The aura changes with each major realm |
-| **Qi pool bar** (current / Max Qi / cap, see above), Qi/s, state label | — |
-| **Break Through** (big button) | Enabled when Max Qi = cap. Spends 80% of the cap. If current Qi < spend: the button turns red with "Not enough Qi". Tapping shows a **warning confirm** ("This attempt will fail: Qi drained + 1 Qi Deviation stack. Refill first?" → **Meditate to refill** / **Use Qi Recovery Pill** / **Try anyway**). At level 9 it becomes **Realm Breakthrough** → Breakthrough modal |
-| Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** button |
-| Meditation Site card | Current site, its × Qi, element match (✓ +10% if it matches your method), upkeep/h if any. Tap → map with the Meditate filter (§2.8) |
-| **Focus** (hold, while Meditating) | +50% Qi for 30 s, then a cooldown ring |
-| Cultivation method card | Tap → technique picker |
-| Active buffs strip | Tap → use a pill from the bag |
-| Main quest banner ("Path of Cultivation: Defeat Flame Ape") | Tap → jumps to the relevant screen |
+| Top bar, Next Goal, side rails | §1.2, §1.3 |
+| Hero meditating on a lotus over a stone dais, realm aura | Visual only. The aura and robe change with each major realm |
+| HP gauge (left) and Qi gauge (right) | §1.8 |
+| **Location ribbon**: element glyph medallion (水), site name, "+96 Qi/s", × multiplier | Tap → Region map with the Meditate filter (§2.8) |
+| **Focus** (hold the cultivator, while Meditating) | +50% Qi for 30 s, then a cooldown ring |
+| **Break Through** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Enabled when Max Qi = cap. Spends 80% of the cap. If current Qi is short it turns red and opens **Not enough Qi** (F04, §3.1). At level 9 it becomes **Realm Breakthrough** (F03) |
+| **Auto** button and activity tiles | §1.5 |
+| Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** |
 
-**Body sub-tab**
+The cultivation method is changed in Techniques (F33); pills are used from the Bag (F34) or the buttons on the screen that needs them.
+
+### 2.1b Train · Body (Board F02)
+Train is its own activity screen, not a sub-tab. It has the Hub top bar and the activity tiles (Train active); no back button.
+
 | Element | Action |
 |---|---|
-| Body silhouette with tempered areas glowing (by stage) | Visual |
-| Stage + layer ("Iron Bone 6"), **HP pool bar** (current / Max HP / cap), Tempering/s, state label | — |
-| **Temper Through** (layer breakthrough). At layer 9: **Stage Breakthrough** with a material checklist | Spends 80% of the cap in HP (100% at a stage). Disabled until materials are owned. If HP is short, the same red warning + confirm as Qi ("HP to 1 + Internal Injury"), with shortcuts **Train to refill** / **Healing Pill** / **Try anyway** |
-| Activity hint | If the activity isn't Train: "Your body only grows while Training" + **Train now** button |
-| Training Ground card | Current ground, its × Tempering, focus exercise (+50% mastery XP; highlighted if it matches your exercise), upkeep/h if any. Tap → map with the Train filter (§2.8) |
-| **Push** (hold, while Training) | +50% Tempering for 30 s, then a cooldown ring |
-| Exercise picker (cards with mastery level and stat) | Switch the active exercise (used whenever the activity is Train). A ★ marks exercises that get a focus bonus at an unlocked ground |
-| Bath slot | Use a Medicinal Bath. Shows the remaining time |
-| Beast Blood button | Instant Tempering burst (heals first, then grows) |
-| Tempering sources card | Total × Tempering with sources (Training Ground, Ring stats if rolled, baths, stage, rebirth Body multiplier, injuries). Tap → Equipment |
+| Stage seal (铁骨) + "Iron Bone 6" + nine layer pips ("Layer 6 / 9") | — |
+| **Tempering rate chip** ("+9.7/s ×3.75 ›") | Tap → sources breakdown (Training Ground, Ring stats, baths, stage, rebirth Body ×, injuries) |
+| **Body-stage ladder** (left): Copper Skin ✓ · Iron Bone (current) · Silver Marrow (locked) | Visual progress |
+| Hero training at the ground (Ember Hot Springs: a waterfall) | Visual. Tempered parts glow by stage |
+| HP gauge with cap / max markers, numbers and state ("Refilling…") | §1.8 |
+| **Push** pill button ("hold · +50% · 30s") | Hold while Training: +50% Tempering for 30 s, then a cooldown |
+| **Medallion row**: the exercises (Stone Lifting M23, Waterfall Endurance M31, Iron Sand Palm M12; the active one is raised, ★ = focus bonus here), **Medicinal Bath** ("×3 · 18m" while active), **Beast Blood** ("×2" owned) | Tap an exercise to make it active. Bath: use one (×3 Tempering, 30 min). Blood: instant Tempering burst (heals first, then grows) |
+| **Location ribbon** ("炼 Ember Hot Springs ×1.25") | Tap → Region map with the Train filter (§2.8) |
+| **Temper Through** plaque (炼体, "→ Iron Bone 7 · ~4 min") | Layer breakthrough: spends 80% of the cap in HP. Shows the wait while HP refills. At layer 9 it becomes **Stage Breakthrough** (F05, §3.2). If HP is short: the same red warning as Qi ("HP to 1 + Internal Injury"), with **Train to refill** / **Healing Pill** / **Try anyway** |
+| Activity hint | If the activity isn't Train: "Your body only grows while Training" + **Train now** |
 
-### 2.2 Adventure tab
-| Sub-screen | Elements |
+### 2.2 Maps, Battle, Dungeons and Tower
+| Screen | Elements |
 |---|---|
-| **World map** (Adventure opens here) | The current Plane as a tall **cultivation scroll** you climb upward: 8 regions linked by a dashed path from Mortal Valley (bottom) to Heaven's Stair (top). A red pin with your face marks your region. The next region is visible but locked ("reach Nascent Soul"). Later regions are hidden in clouds. A Plane switcher at the top (Mortal / Immortal 🔒). Regions in [00-Registry §3b](00-Registry.md) |
-| **Region map** | The region's combat maps, dungeon, and Trial Tower drawn as **floating islands** on the scroll, linked by the path. Each map island shows its element glyph, **3 jade beads** (zones cleared), and a **red seal** once the boss is defeated. Locked islands show the condition ("Defeat Thunder Hawk"). Far islands sit under fog |
-| **Island preview** (tap an island) | A small card: name, element, realm range, zone beads, the boss, and what its defeat unlocks (next map + Cultivation Ground). **Enter ›** opens the stage map. Dungeon and ground islands open their own sheets |
-| **Stage map** (one per combat map) | Its own illustrated map: a climb up that place (for Thunder Peak, a storm mountain). Path from the **gate** at the bottom through **Zone 1 → 2 → 3** (jade-disc nodes with brush numerals 一 二 三; cleared nodes carry a red 击败 seal; your pin marks the current zone) to the **boss lair at the summit** (large portrait medallion, red ring, "BOSS" tag, "Clear Zone 3 to challenge"). The map's **Cultivation Ground** sits beside the lair, sealed until the boss falls. A cloud-hidden teaser at the top edge shows the next land ("Poison Marsh lies beyond"). Tapping a node opens a compact card: monsters, drops, kills/min, **Battle here**, **+ Routine** |
-| **Boss defeat unlock** (animation, ~3 s) | 1 **The seal falls** (0–0.8 s): the boss portrait cracks, a giant red 击败 seal slams down, 8 px shake, gong, heavy haptic. 2 **The path ignites** (0.8–1.8 s): golden Qi runs from the lair along the path into the clouds; the sealed ground breaks open ("Ground unlocked"); the last jade bead fills. 3 **The clouds part** (1.8–3.0 s): pull back to the region map; clouds blow apart; the next island rises with dust and its lock shatters. 4 **New land revealed** (3.0 s+): a scroll with the new map, the ground unlocked and first-clear loot; **Travel there** / **Keep farming**. A region's **last** boss also plays it on the World map (the scroll unrolls upward and the next region's clouds blow away). Skippable after the first time; Reduce Motion uses cross-fades |
-| **Battle view** | Decided 2026-10-19; live reference: canvas board **★ Battle · live sim**. **No top bar** on this screen (see §1). **Top:** map-name pill (element glyph, map name, current zone numeral; opens the stage map) on the left, combat-settings button on the right. **Zone progress rail**, centred below them (not a plain bar): a flaming Qi pearl, a carved rosewood rail whose gold channel fills with wins, a gold plaque riding the tip ("Moon Pier · 16/20"), and four medallions hanging from it: 一 二 三 (jade = cleared, glowing gold = current, bronze = ahead) and the boss face (greyed while locked, pulsing red when open, red 击 stamp once beaten). **Stage:** hero in the left third, enemy in the right third, open ground between them for the lunge and VFX ([08-Art-Bible §8](../08-Art-Bible.md)). Each fighter has a nameplate over its HP bar: hero = realm seal + name, monster = element glyph + name. The hero's HP bar has a tick at the retreat point, with a thin Qi bar under it. Boss fights add a wide boss HP bar under the rail. Damage numbers, combat-art banners, loot pops. **Readouts (2 × 2):** kills/min, stones/h, drops/h, "Retreat ~14m" (from current HP, damage taken, healer pet/pill healing). **Combat-art row** (the equipped arts; 2 slots at FE, slot 3 shows locked until SF): a medallion pops when its art is cast, then a dark veil drains downward through the cooldown with the seconds left in the centre; a gold pulse when ready; a Qi-cost chip; fully veiled when Qi is below the cost or the Qi floor. **Boss button** at the end of that row: the locked shield (`node_boss_locked`) with the boss name until Zone 3 is cleared, then the red shield with **Challenge**, then a respawn countdown after a kill. **Loot feed** (rarity frames, stacks with counts), the **Auto** (Routine) button, and the activity tiles with exactly the hub's geometry. **No zone selector here:** zones advance automatically (20 wins clears a zone, [03-Combat-Maps A9](03-Combat-Maps.md)); to farm a specific zone, choose it on the stage map (**Battle here**). No status line: a retreat shows as a banner over the hero ("Retreat · Train to full") |
-| **Combat settings** (gear icon in Battle view) | **Retreat point** slider (10–90% HP, default 30%), with the plain-language line: *"Retreat point: the HP % where your cultivator stops fighting to avoid dying."* **Resume point** slider (default **100%**, must be above the retreat point): *"Resume point: with a Routine, your cultivator Trains back up to this HP before fighting again."* **Qi floor** slider (0–100%, default 0%): *"Combat arts stop below this Qi. Set to 100% to never spend Qi in battle."* **Healing Pill auto-use at** slider. Healer pet indicator: "Pet heals ~X HP/min" |
-| **Dungeons** | List with entries left (3/3), tier selector, **Enter** / **Sweep**, an ad button for +1 entry |
-| **Trial Tower** | Current floor, next-floor preview, **Challenge**, weekly reward track, leaderboard link |
+| **World map** (F12; the **Map** rail icon opens it) | The current Plane as a tall scroll you climb upward: regions linked by a dotted path from **Mortal Valley** (bottom). Each region is a realm-seal medallion (开脉, 筑基, 金丹, 元婴…) with a name plaque ("Thunder Spine Mountains"), its realm band, and a check once cleared. A pin with your portrait marks your region ("GC · you are here"). The next region is visible but locked ("Reach Nascent Soul"). Later regions hide in clouds ("4 more regions beyond the clouds"). **Plane tabs** at the top: 凡界 Mortal Plane / 仙界 Immortal (locked). Back button top-left. Regions in [00-Registry §3b](00-Registry.md) |
+| **Region map** (F13) | Header: back ("Back to the Mortal Plane"), realm seal, region name, a subtitle ("GOLDEN CORE · 3 MAPS · TOMB · TOWER") and an info button. **Filter chips:** All · Battle · Meditate · Train (§2.8). The region's maps, dungeon and Trial Tower are **floating islands** linked by the path. Each map island has a name plaque, its element, **3 beads** (zones cleared), the zone progress chip ("Zone 2 · 16/20") and a **red 击败 seal** once the boss falls. Locked islands show the condition ("Defeat Thunder Hawk"). The dungeon island shows its entries ("Dungeon · 3/3 entries"). **Ground markers** sit beside the island whose boss unlocks them (§2.8). A chip at the top points to places further up ("↑ Trial Tower · Frozen Abyss") |
+| **Island preview** (bottom sheet, F13) | Name, realm chip ("GC 2–6"), zone beads and progress ("Zone 2 · Cloud Nest · 16/20 wins"), the boss with element and type, what its defeat unlocks (next map + Cultivation Ground), **Enter ›** with the expected kills/min. Enter opens the stage map |
+| **Stage map** (F15) | Its own illustrated climb (Thunder Peak: a storm mountain). Path from the **gate** through **Zone 1 → 2 → 3** (jade-disc nodes with 一 二 三; cleared nodes carry a red 击败 seal; your pin marks the current zone) to the **boss lair** at the summit (portrait medallion, "BOSS" tag, "Clear Zone 3 to challenge"). The map's **Cultivation Ground** sits beside the lair, sealed until the boss falls. A cloud-hidden teaser shows the next land ("Poison Marsh lies beyond"). The selected zone's card: name and progress ("16/20 wins"), its monsters with type (Swarm, Swift), drops, kills/min, stones/h, drops/h, **Battle here** and **+ Routine** |
+| **Boss defeat unlock** (F16, animation ~3 s) | 1 **The seal falls** (0–0.8 s): the boss portrait cracks, a giant red 击败 seal slams down (scale 2.6 → 1, 160 ms), 8 px shake, ink splatter, gong, heavy haptic; a red banner drops in. 2 **The path ignites** (0.8–1.8 s): golden Qi runs from the lair along the path into the clouds; the sealed ground breaks open ("Ground unlocked"); the last bead fills. 3 **The clouds part** (1.8–3.0 s): pull back to the Region map; clouds blow apart; the next island rises with dust and its lock shatters into gold shards. 4 **New land revealed** (3.0 s+): a scroll with the new map (realm band, element, boss), the ground unlocked, the first-clear reward and the signature drop; **Travel there** / **Keep farming** (stays in Zone 3 with the boss on its 10-min respawn). A region's **last** boss replays beats 2–3 on the World map. Skippable after the first time; Reduce Motion cross-fades |
+| **Battle view** (F10) | Decided 2026-10-19; live reference: canvas board **★ Battle · live sim**. **No top bar** on this screen (§1.1). **Top:** map-name pill (element glyph, map name, current zone numeral; opens the stage map) on the left, combat-settings button on the right. **Zone progress rail**, centred below them (not a plain bar): a flaming Qi pearl, a carved rosewood rail whose gold channel fills with wins, a gold plaque riding the tip ("Moon Pier · 16/20"), and four medallions hanging from it: 一 二 三 (jade = cleared, glowing gold = current, bronze = ahead) and the boss face (greyed while locked, pulsing red when open, red 击 stamp once beaten). **Stage:** hero in the left third, enemy in the right third, open ground between them for the lunge and VFX ([08-Art-Bible §8](../08-Art-Bible.md)). Each fighter has a nameplate over its HP bar: hero = realm seal + name, monster = element glyph + name. The hero's HP bar has a tick at the retreat point, with a thin Qi bar under it. Boss fights add a wide boss HP bar under the rail. Damage numbers, combat-art banners, loot pops. **Readouts (2 × 2):** kills/min, stones/h, drops/h, "Retreat ~14m" (from current HP, damage taken, healer pet/pill healing). **Combat-art row** (the equipped arts; 2 slots at FE, slot 3 shows locked until SF): a medallion pops when its art is cast, then a dark veil drains downward through the cooldown with the seconds left in the centre; a gold pulse when ready; a Qi-cost chip; fully veiled when Qi is below the cost or the Qi floor. **Boss button** at the end of that row: the locked shield (`node_boss_locked`) with the boss name until Zone 3 is cleared, then the red shield with **Challenge**, then a respawn countdown after a kill. **Loot feed** (rarity frames, stacks with counts), the **Auto** (Routine) button, and the activity tiles with exactly the hub's geometry. **No zone selector here:** zones advance automatically (20 wins clears a zone, [03-Combat-Maps A9](03-Combat-Maps.md)); to farm a specific zone, choose it on the stage map (**Battle here**). No status line: a retreat shows as a banner over the hero ("Retreat · Train to full") |
+| **Combat settings** (F11; the settings button in Battle view) | A panel over the Battle view with the 战法 seal, "Thunder Peak · applies to every map". **Retreat point** slider (10–90% HP, default 30%): *"Retreat point: the HP % where your cultivator stops fighting to avoid dying."* **Resume point** slider (default **100%**, must be above the retreat point): *"Resume point: with a Routine, your cultivator Trains back up to this HP before fighting again."* **Qi floor** slider (0–100%, default 0%): *"Combat arts stop below this Qi. Set to 100% to never spend Qi in battle."* **Healing Pill auto-use** slider (default **below 40% HP**), with "Restores 30% Max HP. 12 in your pouch · refill at the Alchemy furnace." **Healer pet** line ("Pet heals ~X HP/min", or "none yet · Pets unlock at Nascent Soul 1"). Footer estimate: "Retreat in ~14 min · 7.2 kills/min at these settings" |
+| **Dungeons** (F17; from the dungeon island) | Header: 秘境 seal, title, region subtitle, Jade. **Weekly modifier strip** ("Elemental Surge · Metal this week: Metal monsters +30% ATK · +20% materials (sweeps too)") with the two daily extra-entry counters: by ad (0/2) and by Jade ("+1 entry 20 · 0/2"). **One card per dungeon:** art thumbnail, realm chip, element, boss and its gimmick, the loot icons with the selected tier's multiplier, the first-clear reward, a **tier selector I–V** (stars per tier; locked tiers show the realm, "GC 5"), entry pips (3/3), a watch-ad **+1** button, **Sweep** (highest cleared tier) and **Enter** (selected tier, red). Locked dungeons show their conditions ("Tomb Tier II cleared", "Reach NS 1"). **Pools panel** at the bottom: HP and Qi with % and a warning below 70% ("64% · Meditate first"). Footer: "Entries reset 04:00 · Secret Realm Weekend: +1 free entry each" |
+| **Dungeon cleared** (F18) | 通关 seal, run time, stars (waves cleared, under 90 s, over 50% HP left), loot with the modifier applied, a **首通 first-clear** card (guaranteed rare + Jade), your pools after the run, entries left. Actions: **Again** (1 entry) · **Sweep ×1** · **Back to Dungeons**. "Sweep = full rewards, no bonus" |
+| **Trial Tower** (F19; from the tower island) | Header: 试炼 seal, title, weekly reset timer. Current **floor** with best this week and checkpoint, "Floor power ×1.08 each". **Next floor** preview (type, element, foes, VS card), recommended power vs yours with a risk tag (Safe / Risky). **Weekly chest track** by highest floor (claimed on reset, values in [04-Dungeons](04-Dungeons.md)). Leaderboard chip ("#41 · Golden Core bracket", Tower Lord frame for top 10). Pools panel. **Challenge Floor N** (one fight) and **Climb until a loss**. Footer rules: every 10th floor restores 30% HP and Qi; a loss gives Internal Injury (5 min) |
 
-### 2.3 Skills tab
-| Sub-screen | Elements |
+### 2.3 Life skills (from the **Alchemy** rail icon)
+| Screen | Elements |
 |---|---|
-| **Workers overview** | Worker slots (1–4), each with skill icon, current job, progress, output/h. Tap to reassign |
-| **Skill detail (×7)** | Skill level + XP bar, list of nodes/recipes (locked ones show the required level), queue, mastery bonuses |
-| **Alchemy furnace** | Recipe list, ingredients owned/needed, success %, craft ×1 / ×max |
-| **Forge** | Tabs: Craft / Enhance / Reforge / Salvage |
-| **Spirit Fields** | Grid of plots (2–9). Each plot: seed, growth timer, **Harvest**. **Plant all** button |
+| **Workers** (F40) | Header chips: workers busy ("2 / 2 busy"), "Offline 8 h cap". **Worker cards 1–4:** skill icon, job ("Mining · Thunder Rock"), tool or furnace and queue, output/h and XP/h, a ring timer for the current action, › to reassign. Locked workers say how to get them (Worker 3: "Reach Nascent Soul 1"; Worker 4: "Reach Mahayana 1" or "Immortal Cave ›"). **Life skills** banner, then one row per skill (Mining, Alchemy, Forging, Woodcutting, Fishing, Cooking, Farming) with level, XP bar, status chip ("Worker 1", "Idle", "Fields · 1 ready") and › to its screen. Footer: "Workers keep going whatever you're doing." |
+| **Skill detail** (Mining F41; same layout for Woodcutting and Fishing) | Header: tool chip ("Iron Pickaxe −8%"), skill level + XP bar, "+75 / swing". **Active node card** (node art, worker, action time with the tool, output/h, rare drop and XP/h, ring timer). **Focus** toggle: Main yield / Rare yield ("rare ×2 · −40% ore"). "Next tool: Forging 30". **Node list:** each node with level, time, XP, rare drop and output/h; status chips ("Queued ×200", "Mining now"); locked nodes show the required level. **Mastery perks** strip (25 · 50 · 75 · 99). Bottom: the big round action (pause / reassign) and **Queue** (2/3) |
+| **Alchemy furnace** (F42) | Header: furnace chip ("Bronze Furnace") and upgrade chip ("Spirit Furnace · 300K ›"). Level + XP bar. **Fuel** toggle (auto-fuel: "Ironwood ×3 a brew · +4% / +2%"). The furnace art with the current brew ring ("4 / 10 · 5:12"). **Recipe grid** (gate pills marked 关, owned counts, "Brewing" tag, locked recipes show the Alchemy level). **Selected recipe card:** gate tag ("Gate · GC 9 → NS"), brew time, level + XP, ingredients with owned / needed, success % ring with its sources, **quality bar** (Low / Mid / High / Perfect %), and the missing-ingredient line with › to its source. Queue strip. Bottom: quantity − ×1 +, the big round **Brew** (greyed: "missing 1 ingredient"), **Queue**, **Repeat** |
+| **Forge** (F43) | Header: 锻造 seal, Spirit Stones, Refining Stones, "Forging 28 · +10 XP a strike". **Tabs:** Craft / Enhance / Reforge / Salvage. **Enhance:** the selected item (+6 → +7, cap by realm "+10 at GC"), Damage × before → after, the cost (300 stones · 5 Refining Stones), success % ("80% · +10% per miss"), the failure rule ("keeps your +6; the Refining Stones are used; half the Spirit Stones come back"), the equipped-gear strip to pick from, an **Enhancement transfer** card (20% of the cost; the old blade drops to +0). Actions: **To +10** · **Strike** · **Transfer** |
+| **Spirit Fields** (F44; from the Farming row) | Header chips: Pill Residue, seeds. Farming level + XP bar. **3 × 3 plots** on terraced earth: each shows its crop, a growth ring or "Harvest!", and its timer; empty plots show **Plant**; locked plots show "Farming 25" and the stone price (2M … 200M). A line explains cross-pollination odds. **Store** row (herbs; "crops never wither"). **Seed pouch:** tap a seed, then a plot. Bottom: **Plant all** · **Tend all** · the big round **Harvest** (badge = ready plots) · **Fertilize** (Pill Residue) |
 
-### 2.4 Character tab
-| Sub-screen | Elements |
+### 2.4 Character (from the portrait, **Gear** and **Pets**; sub-nav §1.7)
+| Screen | Elements |
 |---|---|
-| **Overview** | Stats panel (current/Max HP, current/Max Qi, ATK, DEF, SPD, Crit, Dodge, element), multipliers panel (Qi ×, Tempering ×, Damage ×, Spirit Stones ×, Life-skill ×, with sources including the current site/ground), combat power, title selector |
-| **Loadouts** | 3 slots above the Equipment screen (for example, Meditate / Battle / Tribulation). Each saves sword, armor, accessories, and pill pouch. **One tap** to switch, long-press to rename or overwrite. With the *Prepared Mind* perk, they auto-switch by activity |
-| **Equipment** | **Sword** slot (shows its Damage × in large text, type icon, and trait) plus Robe, Bracers, Boots around the character. An **accessory row** below: **Talisman**, **Ring**, **Pendant**. There's no main stat: each accessory card lists its **1–3 rolled stats**, one per line, with the value and a small bar showing where it landed in its rarity's range (for example "× Qi rate 1.42 ▮▮▮▮▯"). Compare popup lists stat-by-stat deltas, including stats gained or lost. **Auto-equip best** asks which to prioritise (Qi / Body / Damage / Stones) because accessories mix stats |
-| **Techniques** | Method slot(s), combat art slots (2–3), manual library, Comprehension levels |
-| **Pets** | Active pet + 3 passive slots, pet list, feed, evolve |
-| **Bag** | Grid with filter (gear / materials / pills / eggs), sort, auto-salvage rules |
-| **Cosmetics** | Robes, auras, pet skins |
+| **Overview** (F31) | 修士 seal, "Character". Hero card: realm seal, name, "Golden Core 4 金丹", "Iron Bone 6 铁骨", **Combat Power**. **Title** row (称号, "Core Disciple +1% Qi · +1% HP", tap to change). **Stats:** HP and Qi (current / max), ATK, DEF, SPD, Crit, Dodge, Crit Dmg, element and what it beats. **Multipliers:** Qi rate ×, Tempering ×, Damage ×, Spirit Stones ×, Life skills ×, each with its sources (the current site or ground, method, Talisman, title, rebirth, school…). Injury line ("No injuries · all multipliers at full strength") |
+| **Equipment** (F30) | Header chip: power. **Loadout tabs** under the header: **Meditate · Battle · Tribulation** (one tap to switch, long-press to rename or overwrite; with *Prepared Mind* they switch by activity). The hero stands in the middle; **Sword** slot top-left (Damage × in large text, name, type chip, trait), **Robe** top-right, **Bracers** and **Boots** below, each with + level and stats. **Set bonus** chip ("Thunder Hawk Regalia 2/6 · +3% Crit"). **Accessory cards:** Talisman, Ring, Pendant, each with rarity and tier, "2 of 3 stats", and each rolled stat with a bar showing where it landed in its range. **Prioritise** chips (Qi / Body / Damage / Stones) and **Auto-equip best** |
+| **Item compare** (F32, a card over Equipment or Bag) | Item name, slot, tier, level, rarity, NEW tag, where it dropped, the realm requirement. **Rolled stats** with each one's place in the rarity range. **Compared with equipped:** stat-by-stat deltas, including stats gained (new) or lost. A plain verdict ("Body loadout: +1,314 Max HP, slower Tempering by 1.5%. Better for Battle, not for Train"). Lock and Reforge icons. **Equip** · **Enhance +1** (price) · **Salvage** (what it returns) |
+| **Techniques** (F33) | Header chips: Comprehension and manual fragments ("7 / 10"). **Cultivation method** card (element, tier, bonuses, Comprehension level + bar; slot 2 locked "VB 1"). **Combat-art slots** (cast in this order) with cooldown and Qi cost chips; slot 3 locked "Reach SF 1". **School** line ("Metal school 2 of 3: equip only Metal arts for +10% damage and Qi", **Show Metal**). **Arts / Methods** tabs with "7 of 26 learned", a manual grid (E = equipped, level, locked ones name the boss that drops them). Selected art card: level, effect, Qi cost, cooldown, level-up cost |
+| **Bag** (F34) | Header: slots used ("62 / 80 slots"). **Tabs:** Gear · Materials · Pills · Eggs, a sort button. Grid with rarity frames, + levels, E (equipped), NEW tags, lock icons. **Auto-salvage** rule strip ("On · Spirit and below · T1–T2 · keeps set pieces and locked items"). Selected item card with its stats vs equipped: **Equip** · **Details** · **Salvage** (what it returns) |
+| **Cosmetics** (F35) | Header: currencies. **Tabs:** Robes · Auras · Pet skins (locked until NS 1). **Your look:** Male / Female preset, what you wear ("Royal Blue · GC aura"), "Robes change with each realm; the dye stays." **Robe dyes** grid ("3 of 8 owned · Jade dyes are yours for every life"): Wearing / Equip / price / event or achievement source. **Auras** ("Your realm aura is always free"). Prices in [05-Monetization](../05-Monetization.md) |
+| **Pets** (F37) | Header: Beast Cores. **Active** pet card (fights beside you): name, level, rarity, stage, element, bond. **Passive slots** (slot 2 "Reach SF 1", slot 3 "Reach VB 1"). Role card ("Healer · every 8 s heals 7.5% Max HP ≈ 17.5K HP/min in battle. Pushes back your retreat point"). **Roster** ("7 of 20") with the incubator timer, Evolve! tags, silhouettes for undiscovered pets with their source. **Capture pity** strip ("Sand Wyrm 61 / 300 · ×2 at 100") |
+| **Pet detail** (F38) | Name, element, rarity, bond (2 / 5, "+20% passive"). **Evolution line** (Stage 1 → 2 → 3) and where it came from. Role tabs: Active / Passive / Rest. Level + XP bar, stage cap. Assist and passive effects. **Feed:** food grid with owned counts and XP, quantity, **Feed** and **Max**. **Evolve** card with its requirements (level, Beast Cores, a rare item with its source) |
 
-### 2.5 More tab
-Shop · **Sword Pavilion** (from MO 5) · Quests (daily / weekly / main / achievements) · Sect (from SF) · Events · Leaderboards · Mail · Settings · Help/FAQ · Support.
+### 2.5 Other Hub destinations
+| Screen | Elements |
+|---|---|
+| **Quests** (F54; Quests rail icon) | 任务 seal; header chip "Resets in 6h 12m". **Tabs:** **Daily** · **Weekly** · **Path** · **Honours** (achievements), with badges. **Daily Merit** track ("3 / 5 done", **Reroll · 1 free**): a **jade chest at 3/5** and a **gold chest at 5/5** ("+20 Jade · +1 Weekly pt"); a ready chest says "Open!". Quest rows: icon, name, progress bar, reward slots, then a round **›** (go there) or **✓** (claim); claimed rows grey out under a red stamp. **Weekly Chest** row ("4 / 7 · Next at 6 pts: Spirit Beast Egg (T3) · 1 pt per full day"). **Path** card on parchment (chapter, step, progress pips). **Claim all** (count badge). Rules in [11-Quests-Achievements](11-Quests-Achievements.md) |
+| **Honours** (F55; the fourth Quests tab) | Header chip: "+31% Qi from achievements". Category chips: All (47/83) · Cultivation · Body · Rebirth · Combat · Gear · Skills · Collection · Social. Rows: medallion icon in a **ring whose tier shows the bonus size** (bronze ≤3%, silver 4–9%, gold 10–19%, jade ≥20%), name, goal, progress, bonus and its kind (PERMANENT / BREAKTHROUGH), **✓ Claim**; claimed rows show "+x% Qi active" under a stamp; locked ones show what they need ("Nascent Pill + Tribulation II"). Footer: "Achievement bonuses are permanent and survive Rebirth. All of them together reach +300% Qi." |
+| **Ranks** (F56; Ranks rail icon) | 天榜 seal. Scope chip (Global) and **tabs: Realm · Power · Trial Tower**. Season line ("Season 3 · ends in 12d 4h") and rewards. **Top-3 podium** with portraits, then rows #4 onward (name, title, realm chip, score), your row pinned at the bottom ("#1,284 · ▲36 today"). Footer: cloud-validated saves only; "Friends filter arrives with Sects". Rules in [13-Sect-Events](13-Sect-Events.md) |
+| **Mail** (F68; Mail rail icon) | 书信 seal; header chip "3 unread · 3 to claim". **Letter list:** sender icon, title, sender, **expiry timer**, attachment icons, red unread dot; claimed letters grey out with a stamp ("claimed 12 days ago"). The open letter is a **parchment**: title, sender and date, body, **Attachments**, "Expires in 6d 11h", "**Unclaimed letters vanish with their gifts.**", **Claim**, a signature seal, and the page count ("1 of 4"). **Claim all** (count badge) at the bottom |
+| **Memory Fragments** (F65; Menu → Journal, or the line on Realm reached) | 前世 seal, "Past Life journal · one memory per realm", "4 / 9 Remembered", "Next: reach Nascent Soul". One card per fragment, **I–IX from Qi Condensation (凝气) to Great Ascension (飞升)**: realm seal, number and realm, the line. The newest is open (title, full text, "Remembered at the Golden Core breakthrough", **Replay memory**, the Path chapter it starts). Locked ones say "Reach <realm> to remember". "The last memory waits beyond Ascension." Lines in [01-GDD § Story](../01-GDD.md) |
+| **Rebirth** (F23; Rebirth rail icon) | 轮回 seal, "Reincarnate? · Nascent Soul 9 · Silver Marrow 9", life chip ("Life 3 · 14 d"). The **wheel of samsara** with the hero, and the advice tag ("Great time · next level takes 6 h"). **You will gain:** Qi rate × (now → new, +gain, from which peak), Body ×, Karma (with the new balance). **This life / Next life** bars ("Back to Nascent Soul 9 in ~7 days · Soul Formation would give +2.61×"). Two columns: **Your soul keeps** (gear, swords, inventory · techniques, pets, fields · life skills, mastery · Jade, achievements, titles · Routines, retreat points · the kept share of Spirit Stones) and **Left behind** (realm, level, both pools · body stage, layers · the rest of the Spirit Stones · maps, grounds, dungeons · buffs, tower floor · injuries cleared). **Hold to Reincarnate** (gold plaque; hold **2 s**, the fill shows progress; "Begin the next life · Life 4"). **Not yet**, and a warning chip when rewards are unclaimed ("2 quest rewards unclaimed · Claim ›"). Rules in [12-Rebirth](12-Rebirth.md) |
+| **Past-Life Perks** (F24; from Rebirth) | 因果 seal; Karma chip (available; earned · spent · life). **Branch tabs:** Dao · Body · Fortune (ranks owned). Perk tree nodes with rank and cost; locked nodes name their prerequisite. Selected perk card (rank, prerequisite, effect, what it opens). **Learn · N** and **Respec** ("free once, then 200 Jade"). Footer: "Karma never resets and Jade never buys it" |
+| **Event** (Event rail icon; Menu → Events) | Not drawn yet. The rail icon shows the countdown ("1d 13h"). Content in [13-Sect-Events](13-Sect-Events.md) |
+| **Sect** (Menu → Sect, from SF 1, M3) | Not drawn yet. Shown locked in the Menu ("Locked · SF 1 · M3") |
 
-### 2.6 Routine editor (unlocks FE 1)
-Opened from the ⟳ link on the activity switcher.
+### 2.6 Routine editor (Board F60; unlocks FE 1)
+Opened from the **Auto** button beside the activity tiles. 功课 seal; header chip "Running · loop 3".
 | Element | Action |
 |---|---|
-| Routine name + preset picker | Presets: **Grind & Grow** (Battle until HP < retreat point → Train until HP full → Meditate 1 h), **Body Focus** (Battle → Train to full → Train 2 h), **Pure Cultivation** (Meditate until Qi full → Train until HP full, no Battle) |
-| **Steps 1–3** (4–5 with the Karma perk *Disciplined Routine*) | Each step: activity (Battle / Meditate / Train) + **location** (combat map & zone, Meditation Site, or Training Ground; defaults to the best usable) + an **until** condition: *HP below X%*, *HP full*, *Qi full*, *pool at cap* (ready to break through), or *for X min/h* |
-| Loop toggle | Repeat from step 1 (default on) |
-| Preview line | Plain text: "Fight in Ember Hills Z2 until HP < 30%, then train at Ember Hot Springs until HP is full, then meditate at Moonlit Lake Pavilion for 1 h. Repeat." Upkeep per loop is shown if any step uses a paid ground |
-| Safety notes | Routines never break through, never start tribulations, and never return to Battle right after a breakthrough until HP reaches the resume point |
-| **Start** / **Pause** | Also shown on the activity switcher |
+| **Routine name** field (tap to rename) + "Steps 3 of 3 unlocked" | — |
+| **Start from a preset** chips | **Grind & Grow** (Battle until HP < retreat point → Train until HP full → Meditate 1 h), **Body Focus** (Battle → Train to full → Train 2 h), **Pure Cultivation** (Meditate until Qi full → Train until HP full, no Battle) |
+| **Step cards 1–3** (4–5 with the Karma perk *Disciplined Routine*; step 4 shows locked with its perk) | Each: the activity tile icon and name, a **location** chip (map & zone, Meditation Site or Training Ground with its × and ★ for your best; defaults to the best usable) and an **until** chip: *HP below X%* (= retreat point), *HP full* (= resume point), *Qi full*, *pool at cap*, or *for X min/h*. A reorder handle on the right |
+| **Repeat from step 1** toggle | Loop, default on. Chip: "Upkeep per loop · Free" (or the stones per loop) |
+| **Reads as** (parchment) | "Fight in Thunder Peak Z2 until HP < 30%, then train at Ember Hot Springs until HP is full, then meditate at Moonlit Lake Pavilion for 1 h. Repeat." |
+| Safety notes | "Routines never break through and never start a tribulation." "After a breakthrough, Battle waits until HP reaches your resume point (100%)." |
+| Last loop chips | Time, +Max Qi, +Max HP, kills |
+| **Pause** / **Start Routine** | Also reflected on the Auto button |
 
-### 2.7 Sword Pavilion (shop, unlocks MO 5)
+### 2.7 Sword Pavilion (Board F53; unlocks MO 5)
+Opened from **Menu → Sword Pavilion**. 剑阁 seal, currencies.
 | Element | Action |
 |---|---|
-| **Always in stock** | Mortal Iron Jian at your current tier (Spirit Stones) |
-| **Rotating stock (3)** | Spirit or Earth swords of mixed types (Jian, Saber, Greatsword). Each card: type icon, rarity color, Damage ×, trait, affixes, price |
-| Refresh timer | Every 6 h. **Refresh now** with Jade |
-| Compare | Same compare popup as Equipment (Damage × delta first) |
-| Info line | "Twin Swords, Flying Swords and legendary blades can't be bought: defeat bosses and clear dungeons to find them." |
+| Baseline line | "Equipped · Iron Jian +5 · Spirit · ×1.38 Damage · deltas below compare to it" |
+| **Always in stock** | Mortal swords of your current tier for Spirit Stones ([05-Equipment](05-Equipment.md)) |
+| **Rotating stock (3)** | From QS 1. Spirit or Earth swords of mixed types. Each card: art, rarity, type, tier, Damage × and the **delta** vs equipped, trait, affixes, **Compare**, price as the button. Unaffordable cards say how far short and where to farm ("25.3K short · Thunder Peak Z2 ›") |
+| Refresh | "New stock in 3h 42m". **Refresh now · 20 Jade** ("2/3 today") |
+| Info line | "Twin Swords, Flying Swords and legendary blades can't be bought: defeat bosses and clear dungeons to find them. Stock turns every 6 h." |
 
-### 2.8 Cultivation Grounds on the map (no separate screen)
-Meditation Sites and Training Grounds are **places on the Region map**, like dungeons. Each one sits next to the combat map whose boss unlocks it ([15-Cultivation-Grounds](15-Cultivation-Grounds.md)).
-| Element | Behavior |
+### 2.8 Cultivation Grounds on the map (Board F14; no separate screen)
+Meditation Sites and Training Grounds are **places on the Region map**, like dungeons. Each sits next to the combat map whose boss unlocks it ([15-Cultivation-Grounds](15-Cultivation-Grounds.md)).
+| Element | Behaviour |
 |---|---|
-| **Ground markers** | A rounded pavilion pin: **jade + lotus** for Meditation Sites, **lavender + stone** for Training Grounds. They show the effective multiplier ("×1.32"), and **★** marks your best usable one. Locked grounds have a dashed outline + lock badge; too-low-realm grounds are greyed with "Requires NS 7" |
-| **Filter chips** (top of the map) | **All · Battle · Meditate · Train**. A filter dims everything else and highlights the matching places with their effective rate, so the best spot stands out |
-| **Ground sheet** (tap a marker) | Same bottom sheet as a combat map: a vignette, the unlocking boss, minimum realm, upkeep ("Free" or stones/h + "you can afford ~X h"), then **Base ×**, **element match** (sites) or **focus exercise** (grounds), and the **Effective ×**. A line compares it with your next best. Actions: **Meditate here / Train here** and **Add to Routine** |
-| Shortcuts | The site/ground name under Meditate or Train, the cards on the Cultivate tab, and a Routine step's location all **open the map with the matching filter on**, centered on your best usable ground |
-| Default | When you switch to Meditate or Train without choosing, the game uses your **best usable** site or ground automatically |
-| Locked | The sheet says "Defeat *Boss* in *Map* to unlock" with **Go to map** |
-| Upkeep | When stones run out, you move to your best free ground (toast + note on the offline return screen) |
+| **Ground markers** | A rounded pavilion pin: **jade + lotus** for Meditation Sites, **lavender + stone** for Training Grounds, with the effective multiplier ("×1.45"). **★** marks your best usable one. Sealed grounds carry a lock badge; too-low-realm grounds are greyed with "Requires GC 8" |
+| **Filter chips** (top of the map) | **All · Battle · Meditate · Train**. A filter dims everything else and highlights the matching places with their effective rate. A chip names your current best ("Your best: Moonlit Lake Pavilion ×1.32 · Azure Lake") |
+| **Ground sheet** (tap a marker) | Element medallion, kind and element, name, the unlocking boss ("Unlocked by Frost Qilin"), **Min realm** vs yours, **Upkeep** ("Free" or stones/h + "you can afford ~X h"), then **Base ×** + **element match** (sites) or **focus exercise** (grounds) = **Effective ×**, and a line comparing it with your best ("+25% over your best, Moonlit Lake Pavilion (×1.32)"). Actions: **Meditate here / Train here** (greyed while sealed) and, when sealed, **Go to <map>** |
+| Shortcuts | The location ribbon on Hub and Train, and a Routine step's location chip, **open the map with the matching filter on**, centred on your best usable ground |
+| Default | Switching to Meditate or Train without choosing uses your **best usable** site or ground |
+| Upkeep | When stones run out, you move to your best free ground (toast + a note on the offline return) |
 
 ---
 
-## 3. Modals
+## 3. Modals, flows and toasts
+
+### 3.1 Qi breakthrough flow (Boards F03, F04, F06, F07, F08)
 | Modal | Contents | Actions |
 |---|---|---|
-| **Offline return** | "While you were away for 6h 12m…", time spent per activity and place ("Battle 2h 10m · Train 1h 40m at Ember Hot Springs · Meditate 2h 22m at Moonlit Lake Pavilion"), the Routine used, upkeep paid (and any switch to a free ground when stones ran out), gains list (Max Qi / Max HP grown, pools refilled, loot summary, life-skill output, time spent retreated), "Ready to break through ×1", injuries that healed, note when the cap is hit | **Collect** · **Collect 2× (ad)** |
-| **Breakthrough (Qi realm)** | **Step 1 pool check** (✓ full / ✗ "Qi 82% — attempt will fail"), success chance breakdown (base, pills, Insight, body stage, accessory affix, ad), gate pill check, failure consequences for both cases | **Attempt** · **+10% (ad)** · Use pill · **Refill first** (Qi Recovery Pill / Meditate) |
-| **Breakthrough result** | Success: realm-change animation, stat gains, unlocks list, "Consolidating…" (pool refill begins). Roll failure: 50% of the cost lost, +Insight, no injury. Pool failure: Qi drained, **Qi Deviation** card with cure options | Continue |
-| **Not-enough confirm** (Qi or HP) | Red warning: what will be lost, +1 injury stack (name, effect, 5 min) and the stacks you already have, current vs required pool | **Meditate / Train to refill** · **Use pill** · **Try anyway** |
-| **Tribulation** | Pre-fight screen: lightning strike count, recommended HP / lightning resist vs yours, **current HP / Max HP and current Qi** (the fight uses current pools), survival estimate based on current HP. The fight is a short auto-sim with strikes visualized. Loss → Internal Injury | **Face the Heavens** · **Postpone & refill** (offers a one-tap Routine: Train to full → Meditate to full) |
-| **Body stage breakthrough** | HP pool check (needs 100%), material checklist, stat preview | **Temper** · Healing Pill · Train to refill |
-| **Rebirth** | Multiplier gain preview, keep/lose lists, projected "time to regain current realm", Karma gained (M2), typed or hold-to-confirm | **Reincarnate** · Cancel |
-| **Ascension** (M3+) | Shown at Great Ascension peak once all requirements are met. Dao Marks preview (√(Qi × Body multiplier) × 10), the Plane left behind vs kept lists, a first look at the Immortal Plane's first realm (Loose Immortal), a hold-to-confirm with an extra "This cannot be undone" line. See [16-Planes-Ascension](16-Planes-Ascension.md) | **Ascend** · Not yet |
-| **Unlock** | New system card with 1-line explanation | Go there · Later |
-| **Ground unlocked** (toast + card) | After a boss's first clear: "Bamboo Grove Hermitage unlocked — Meditate ×1.10 (Wood)". Shows how it compares to your current site/ground | **Use now** · Later |
-| **Level-up toast** | Non-blocking banner | — |
-| **Shop offer** | Max once per day (see guardrails) | Buy · Close |
+| **Realm Breakthrough** (F03): a hanging scroll | Realm seal, "Realm Breakthrough · Nascent Soul", "Golden Core 9 → Nascent Soul 1". **Step 1 · Vessel check:** Qi bar ("Qi is full · 100% needed") and the **gate pill** with quality and count. **Step 2 · Heaven's roll:** the **bagua dial** with the success % and the breakdown (base chance, gate pill quality, chance pills, Insight, body stage, accessory affix, "Watch an ad +10% → 92%"). What happens **if the roll fails** (half the Qi lost, +1 Insight, the gate pill is kept, no injury) and **if it succeeds** (the tribulation that follows, fought with your **current HP**, with the HP bar and "You may postpone it and Train to full first") | **Attempt Breakthrough** (red plaque, 突破). Helpers: watch ad (+10%), **chance-pill slots** (up to 2; "In use"; a locked pill shows its Alchemy level). Footer: "2 chance pills per attempt · the gate pill does not count" |
+| **Not enough Qi** (F04) | 危险 seal, "This attempt will fail." What it spends ("80% of the cap"), **current vs required** on a bar (have / need), **what you'd lose** (Qi drained to 0; Max Qi and level stay; +1 **Qi Deviation** stack with its effect and 5:00; the stacks you already carry and the combined effect) | **Refill first:** **Meditate to refill** (~time) · **Qi Recovery Pill** (count, "+50% → full"). **Try anyway** (dark, "Not recommended") |
+| **Realm reached** (F06) | Realm seal (元婴), "Golden Core 9 → Nascent Soul 1 · Tribulation II cleared". Stat jumps (ATK ×, Qi rate ×, Max Qi), tribulation rewards, **New paths open** as icons (Pets, 3rd worker slot, Beast Valley, Ghost Mist Wilds), the **Memory Fragment** line (tap → journal F65), and **Consolidating…** (the new pool bar starting near empty) | **Continue** |
+| **Qi Deviation** (F07): pool failure | 走火 seal, "Your Qi ran wild before it could break through." **Had vs needed** bar, the stack card (×1, effect, "Heals by itself in 5:00 · stacks are unlimited", live timer), "**Your level and Max Qi are safe.** Only the Qi you had is gone.", a "Next time" tip | **Three ways out:** **Cure now** (Meridian Mending Pill, clears all stacks) · **Meditate** (~time at the reduced rate) · **Qi Recovery Pill** |
+| **The Heavens refused** (F08): roll failure | 未成 seal, "Not this time. Your foundation is unharmed." **Half the cost is lost** (−647K Qi, the pool bar at 50%), **+1 Insight** (stack count, "+10% on the next roll · spent on success"), "No injury · Nascent Pill kept". **"Gate pill kept; the chance pill was spent by the roll."** *(shown on the board, confirm)* "Next roll 77% · 87% with a new chance pill" | **Meditate to refill** · **Try again** (greyed until Qi is 100%) · **Qi Recovery Pill** |
 
-## 4. Shop Screen
-Tabs: **Featured** (Starter Pack, Monthly Jade Card, Immortal Cave) · **Jade** (packs) · **Remove Ads** · **Cosmetics** · **Jade Shop** (convenience items) · **Event Shop** · **Sect Shop** (when in a Sect). Prices are shown in local currency, with **Restore Purchases** at the bottom.
+Levels 1–8 have no modal: the **Break Through** plaque on the Hub does it directly, with **Not enough Qi** (F04) as the only interruption.
+
+### 3.2 Body stage breakthrough (Board F05)
+| Contents | Actions |
+|---|---|
+| Stage seals (铁骨 → 银髓), "Iron Bone 9 → Silver Marrow 1". **Step 1 · HP pool check** (needs 100%; bar and %). **Step 2 · Breakthrough materials**, each with owned / needed and its source (Spirit Crystal "Mining 25 · Old Sect Ruins"; Thunder Hawk Blood "Thunder Peak boss" + **Go!**; Marrow Pill "Alchemy 25"). **Step 3 · What changes** (DEF ×, Max HP before → after, the visual). "No roll. With full HP and the materials it always succeeds." The failure rule (HP to 1, +1 Internal Injury with its effect, materials kept). "The new pool starts near empty: a consolidation refill follows." | **Temper** (炼体 plaque; greyed with the reasons: "HP 91% · Blood 2/3"). Helpers: **Healing Pill** (+30%, count) · **Train** (~time) · **Go to the boss**. Footer: "Fix both red items and the plaque lights up" |
+
+### 3.3 Heavenly Tribulation (Boards F21, F22)
+| Screen | Contents | Actions |
+|---|---|---|
+| **Pre-fight** (F21) | 天劫 seal, the tribulation's name and number ("II · Six-Strike Lightning · GC 9 → Nascent Soul"), the strike count with the last strike's multiplier, the realm and body stage, "Breakthrough pending". **Heaven asks** table: needed vs yours (Max HP, DEF, lightning resist, with resist sources and the estimated total damage). **Current HP and Qi** (the fight uses current pools; "not full" warning). The **survival estimate** (Fair / Good with %) and what it would be at full HP. Rewards. The loss rule ("Internal Injury (5 min) only · realm stays pending · retry in 10 min / ad") | **Face the Heavens** (天劫 plaque, "with 33.1K HP · Fair") · **Postpone & refill** (a one-tap Routine: Train to full → Meditate to full) · Healing Pill helper |
+| **Fight** (F22) | A short auto-sim: the storm eye, "Strike 4 of 6", the hero with HP and Qi, damage numbers with resist sources, a survival panel ("On track · strikes 5–6 est. −12.6K · ends at ~3.7K HP"), the Healing Pill auto-use line and a manual Healing Pill button. "Heaven judges you alone, pets wait below" | Healing Pill |
+
+### 3.4 Offline return (Board F61)
+A window over the dimmed Hub, with the **jade treasure chest** bursting open above it.
+| Contents | Actions |
+|---|---|
+| 闭关 seal, "Welcome back from seclusion", "You were away 6h 12m · Routine: Grind & Grow". **How the time burned:** the incense-stick bar in three bands with time and place (Battle 2h 10m · Thunder Peak Zone 2 · "retreated ×2 at HP 30% · resumed after Train"; Train 1h 40m · Ember Hot Springs; Meditate 2h 22m · Moonlit Lake Pavilion). **Max Qi grew** and **Max HP grew** tiles. **Spoils** ("512 kills in Thunder Peak") as item slots. **Ready to break through ×1** ribbon ("GC 4 → 5"). Life-skill output line, injuries healed, the offline-cap line ("Within the 8 h offline cap · 1h 48m unused · no upkeep paid"; any upkeep paid or switch to a free ground shows here) | **Collect** (jade) · **Collect ×2** (gold, ad tag). Footer: "Spoils go to your Bag · levels are never bought while you're away" |
+
+### 3.5 Unlock cards (Boards F69, F70)
+| Modal | Contents | Actions |
+|---|---|---|
+| **Unlock** (F69) | Over the dimmed Hub: an icon in a light burst, the 解锁 seal, a red banner "**New: Routines**", "UNLOCKED AT FOUNDATION ESTABLISHMENT 1", one plain line on what it does, a small picture of how it works (the Grind & Grow preset), where to find it later ("Find it later on the ⟳ tile beside Battle · Cultivate · Train"), and **Also unlocked at FE 1** chips (Loadouts ×3, Forging, Dungeon 1, Art slot 2, Woodcutting, Daily Quests) | **Go there** (jade) · **Later**. Round × closes |
+| **Ground unlocked** (F70) | After a boss's first clear, over the stage map with the 击败 seal on the lair: "Unlocked!", the map, then a card for the new ground: element medallion, name, kind and element, **Meditate ×1.10**, **Min realm**, **Upkeep**, **Affinity** (+10% for a matching method). **Compared with your site** (rate now vs here, "+10%"). A method hint ("Your method, Basic Breathing, has no element. Learn a Wood method for +10% more here.") | **Use now** (opens the map with the Meditate filter on) · **Later** |
+
+### 3.6 Toasts (Board F71)
+Non-blocking, stacked over the Hub's centre column, never over the bottom actions.
+| Toast | Looks like | Action |
+|---|---|---|
+| **Level-up banner** | Realm seal + "Golden Core 4 → 5" + a detail line ("Breakthrough · Qi cap +12%") | — (auto-dismiss) |
+| **Loot stack** | Small rosewood rows: currency ("+1,240 Spirit Stones"), items with their rarity bar ("Earth Bracers T3"), materials with counts ("+3 Beast Core T3") | — (tap → Bag) |
+| **Contextual tip** | An icon, one line ("A better Meditation Site is unlocked. Switch?") | One jade button ("Switch") |
+| **Quest complete** | Quest icon, "Quest complete", the quest and its reward ("Defeat 200 monsters · +2.5K") | **Claim ›** |
+
+### 3.7 Other modals
+| Modal | Contents | Actions |
+|---|---|---|
+| **Starter Pack offer** (F52) | See §4 | Buy · Not now |
+| **Item compare** (F32) | See §2.4 | Equip · Enhance · Salvage |
+| **Ascension** (M3+, not drawn) | Shown at Great Ascension peak once all requirements are met. Dao Marks preview (√(Qi × Body multiplier) × 10), the Plane left behind vs kept lists, a first look at the Immortal Plane's first realm (Loose Immortal), a hold-to-confirm with an extra "This cannot be undone" line. See [16-Planes-Ascension](16-Planes-Ascension.md) | **Ascend** · Not yet |
+
+## 4. Shop (Boards F50, F51, F52)
+Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", currencies. **Tabs:** **Featured** · **Jade** · **No Ads** · **Cosmetics** · **Jade Shop** (convenience) · **Events** (the strip scrolls sideways). A **Sect Shop** tab joins when the player is in a Sect (M3).
+- **Featured** (F50): the **Monthly Jade Card** as a wide ticket banner ("MOST POPULAR", 月卡, 100 / day for 30 days, total and the +10% Qi line), then a 2 × 2 grid: **Starter Pack** (ONE-TIME, "Best Value!"), **Immortal Cave** (PERMANENT), **Remove Ads**, **Daily Chest** (FREE TODAY, **Free · ad**).
+- **Jade** (F51): a Remove Ads strip, then the Jade packs with a **×2 FIRST BUY** ribbon on each ("First purchase of every pack ×2").
+- **Every tab:** the price is the button; the line "Jade buys cosmetics and convenience only. Money never buys Qi, realms or power."; **Restore Purchases** at the bottom; prices in the store's local currency (the boards show USD).
+- **Starter Pack offer** (F52): a modal over the Hub (礼包 seal, ONE-TIME OFFER): the contents as slots (Spirit robe, bracers, boots at your tier, 3 Qi Gathering Pills, 300 Jade), "Worth $9.99 · −90%", the price button, **Not now**. "**Shown at most once a day, never more.** Buy once, keep it through every rebirth."
+- Prices, contents and the Jade ladder: [05-Monetization](../05-Monetization.md). Don't repeat them here.
 
 ## 5. Onboarding: First 30 Minutes (Milestone: M1)
+**Opening (F62, F63, F64):** cutscene frames 1–2 (past life, betrayal) → frame 3 (waking as a mortal) → **Character creation** → frame 4 (title card) → tutorial. About 18 s plus creation. **Skip ▸** sits top-right of every frame (before creation it jumps to creation; after it, to the tutorial). Plays once; replay from the Memory Fragments journal. No ads, offers or account prompts before 10:00. Reduce Motion: the cracks and shards go static.
+- **Frame 1 · The strongest under heaven** (0–6 s): the past self at their peak; 天下第一 brushes in. "Once, I stood above all under heaven…"
+- **Frame 2 · Betrayal** (6–12 s): a faceless shadow strikes; the screen cracks in vermilion and the soul shatters into the Memory Fragments. "…until the one I trusted most struck from behind."
+- **Frame 3 · Waking as a mortal** (12–18 s): a village hut, a weak young body. "This body… so weak." "But I remember everything." Tap to continue.
+- **Character creation** (F63, not skippable): 启程 seal, "Your new body · Reborn as a mortal · you remember everything". **Male / Female** (the official art), **Robe dye** (7 swatches; "Realm robes change as you climb · more dyes in Cosmetics"; the chosen dye stays owned), **Name** with its brush name and a random-name button. **Begin** (启程). "Your journey begins at the Humble Hut, Meridian Opening 1."
+- **Frame 4 · First breath** (18 s+, gong): the title card 修仙 "Idle Cultivation · Become the strongest again"; the new body sits at the Humble Hut and a pulsing ring invites "Hold to open your meridians".
+
 | Time | Beat | Teaches |
 |---|---|---|
-| 0:00 | Short story card: "A mortal youth senses Qi…" (skippable). Name your cultivator and choose **male or female** and a robe dye colour | — |
-| 0:20 | The activity switcher shows **Meditate** selected at the **Humble Hut**. The pool starts full. The bar shows "Growing…" and Max Qi creeps toward the cap tick. Tip: "Your dantian expands only when full, and only while you Meditate." (Tutorial levels run at ×3 speed) | Meditate, grow-when-full |
-| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** when max hits the cap. The bar drops to 20%. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
+| 0:00 | **Tutorial 1 of 6 · First breath** (F64): the Hub at MO 1 with Battle ("MO 5") and Train ("QC 1") tiles locked, Next Goal "Open your meridians". A parchment tip: "Press and hold your cultivator. Qi gathers while you hold. Your dantian expands only when it is full, and only while you Meditate." A hand pointer on the ring. "Release when the ring closes · the first level-up lands in seconds". **Skip tutorial** sits top-right | Meditate, hold, grow-when-full |
+| 0:20 | The Cultivate tile is active at the **Humble Hut**. The Qi gauge is full and shows "Growing…" as Max Qi creeps toward the cap. (Tutorial levels run at ×3 speed) | Grow-when-full |
+| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** when max hits the cap. The gauge drops to 20%. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
 | 1:30 | Hold **Focus** prompt (faster refill while Meditating) | Active boost |
-| 2:00 | **Mining** unlocks. Assign the worker to Copper Vein. Tip: "Workers keep going whatever you're doing." | Workers run in parallel |
-| 3:00 | MO 5: **Battle** unlocks. Pointer on the **Battle** button of the switcher; auto-battle starts in Misty Bamboo Grove. The first sword (Mortal Iron Jian) drops (guaranteed). Tip on the mini bars: "In battle, HP and Qi drain much faster than they slowly regenerate, and nothing grows while fighting." | Battle activity, shared pools |
-| 5:00 | Equip prompt, compare popup. Tip: "The Sword Pavilion sells basic swords for Spirit Stones." | Gear, swords |
+| 2:00 | **Mining** unlocks (the Alchemy rail icon lights up). Assign the worker to Copper Vein. Tip: "Workers keep going whatever you're doing." | Workers run in parallel |
+| 3:00 | MO 5: **Battle** unlocks. Pointer on the **Battle** tile; auto-battle starts in Misty Bamboo Grove. The first sword (Mortal Iron Jian) drops (guaranteed). Tip on the fighter bars: "In battle, HP and Qi drain much faster than they slowly regenerate, and nothing grows while fighting." | Battle activity, shared pools |
+| 5:00 | Equip prompt, compare card. Tip: "The Sword Pavilion sells basic swords for Spirit Stones." | Gear, swords |
 | 6:00 | Combat settings tip: the **retreat point** ("the HP % where your cultivator stops fighting to avoid dying") and **Qi floor** | Retreat point |
-| 6:30 | MO 9 → **Qi Condensation**: the first realm gate. A tutorial gate needs only a full Qi pool, with no pill or roll. Short celebration, and the realm name changes on the avatar | Realm gates |
-| 7:00 | QC 1: **Train** unlocks at the **Village Courtyard**. Pick Stone Lifting. The HP bar shows "Refilling…" (HP is low from fights) and the regen readout jumps 10×: "Training refills 10× faster than base regen. Only a full body grows stronger, and only while you Train" | Train activity, refill-first |
+| 6:30 | MO 9 → **Qi Condensation**: the first realm gate. A tutorial gate needs only a full Qi pool, with no pill or roll. Level-up banner, the realm name changes on the name plate, and **Memory Fragment I** unlocks | Realm gates |
+| 7:00 | QC 1: **Train** unlocks at the **Village Courtyard** (unlock card). Pick Stone Lifting. The HP gauge shows "Refilling…" (HP is low from fights) and the rate jumps 10×: "Training refills 10× faster than base regen. Only a full body grows stronger, and only while you Train" | Train activity, refill-first |
 | 8:00 | QC 5: **Alchemy** unlocks. Quest: craft Foundation Pill. The worker is shared, so prompt switching Mining → Alchemy | Resource choices |
-| 10:00 | Challenge Bamboo Viper King (tuned to win). Drops Viper Fang. The player is given 2 Healing Pills afterward. **Ground unlocked** card: "Bamboo Grove Hermitage — Meditate ×1.10 (Wood)". Pointer on **Use now**, then the map opens with the Meditate filter on, showing the new site's ★ and multiplier | Boss, potions, **Cultivation Grounds** |
-| 11:00 | Tip: "Switch to **Meditate** (now at the Hermitage) to fill your Qi for the breakthrough. Switch to **Train** first if your HP is low." | Choosing activities |
+| 10:00 | Challenge Bamboo Viper King (tuned to win). Drops Viper Fang. The player is given 2 Healing Pills afterward. **Ground unlocked** card (F70): "Bamboo Grove Hermitage · Meditate ×1.10 (Wood)". Pointer on **Use now**, then the map opens with the Meditate filter on, showing the new site's ★ and multiplier | Boss, potions, **Cultivation Grounds** |
+| 11:00 | Tip: "Switch to **Cultivate** (now at the Hermitage) to fill your Qi for the breakthrough. Switch to **Train** first if your HP is low." | Choosing activities |
 | 11:30 | QC 9 → **Qi Sea** (tutorial gate, full Qi only). Tip: "The next gate needs a Foundation Pill and a success roll." | Gate preview |
-| 13:00 | QS 9 → **Breakthrough** modal with the Foundation Pill. The pool check is shown ✓ (the tutorial tops it up if needed). The first pill-gate attempt is guaranteed 100% | Pill gate breakthrough |
-| 15:00 | Foundation Establishment reached: celebration. The bar shows the big empty new pool: "Consolidating…". **Routines unlock**: guided setup of the first Routine, the **Grind & Grow** preset (*Battle until HP < 30% → Train until HP full → Meditate 1 h*), with the location for each step pre-filled with the best unlocked one. Then Forging, Dungeon 1, and the 2nd worker unlock (one tip at a time, queued) | Routines, consolidation, unlock rhythm |
+| 13:00 | QS 9 → **Realm Breakthrough** scroll with the Foundation Pill. The vessel check is shown ✓ (the tutorial tops it up if needed). The first pill-gate attempt is guaranteed 100% | Pill gate breakthrough |
+| 15:00 | Foundation Establishment reached: Realm reached screen. The gauge shows the big empty new pool: "Consolidating…". **Unlock card: Routines** (F69) with the Also-unlocked chips. **Go there** opens the Routine editor with the **Grind & Grow** preset (*Battle until HP < 30% → Train until HP full → Meditate 1 h*), each location pre-filled with the best unlocked one. Then Forging, Dungeon 1 and the 2nd worker (one tip at a time, queued) | Routines, consolidation, unlock rhythm |
 | 16:00 | Dungeon 1 first clear (guided). The Routine pauses for the run and resumes after | Dungeons |
 | 20:00 | "Close the app, your Routine keeps running" message + offline cap explained. Ask for notification permission **here**, not at launch | Offline gains |
-| 30:00 | Main quest takes over. Remaining tips are contextual | — |
+| 30:00 | The Next Goal (main quest) takes over. Remaining tips are contextual | — |
 
-**Rules:** at most 1 forced tap sequence at a time. Every tip is skippable. No ads or shop offers in the first 10 minutes (per [05-Monetization](../05-Monetization.md)).
+**Rules:** at most 1 forced tap sequence at a time. Every tip is skippable, and **Skip tutorial** ends the guided part. No ads or shop offers in the first 10 minutes (per [05-Monetization](../05-Monetization.md)).
 
-**First failure (not scripted):** the first time the player taps **Try anyway** on a red Break Through button, or HP first hits 0 in battle, a one-time tutorial override applies. The injury lasts 60 s, a card explains stacks and the cure, and a free Meridian Mending Pill is given and used.
+**First failure (not scripted):** the first time the player taps **Try anyway** on Not enough Qi (or HP), or HP first hits 0 in battle, a one-time tutorial override applies. The injury lasts 60 s, a card explains stacks and the cure, and a free Meridian Mending Pill is given and used.
 
 ## 6. Contextual Unlock Tips
-One card, shown the first time each system unlocks (per the [00-Registry](00-Registry.md) unlock schedule): Combat, Sword Pavilion, Body (Train), first Cultivation Ground, Alchemy, Routines, Forging, Woodcutting, Dungeon, Daily Quests, Rebirth ("Not yet. Rebirth when progress slows"), Tribulation, Trial Tower, Fishing, Cooking, Achievements, Pets, Spirit Fields, Sect, Reforge tier 2, the 2nd method slot. Later tips:
+Each system's first unlock shows an **Unlock card** (F69: banner, one line, how it works, **Go there** / **Later**, Also-unlocked chips), per the [00-Registry](00-Registry.md) schedule: Combat, Sword Pavilion, Body (Train), first Cultivation Ground (the Ground unlocked card, F70), Alchemy, Routines, Forging, Woodcutting, Dungeon, Daily Quests, Rebirth ("Not yet. Rebirth when progress slows"), Tribulation, Trial Tower, Fishing, Cooking, Achievements, Pets, Spirit Fields, Sect, Reforge tier 2, the 2nd method slot. Unlocks that land together share one card (the main one on the banner, the rest as chips).
+
+Later tips use the **contextual tip toast** (F71: one line + one action button):
 - "Your body is behind your realm, train before your tribulation."
 - "Bag nearly full, set up auto-salvage."
 - "You've been retreating a lot. Try an easier zone, a healer pet, or Healing Pills."
 - "You haven't Meditated today. Qi only grows while Meditating."
-- "A better Meditation Site / Training Ground is unlocked, switch?" (when the current one isn't your best)
+- "A better Meditation Site / Training Ground is unlocked. Switch?" (when the current one isn't your best)
 - "HP not full, postpone the tribulation and refill."
 - First Talisman, Ring, or Pendant drop: "Accessories roll 1–3 random stats. Check each one."
 
 ## 7. Notifications (local push unless noted)
 | Notification | Trigger | Default |
 |---|---|---|
-| Offline cap reached | 8 h (or 12 h) after leaving | On |
+| Offline gains capped | 8 h (or 12 h) after leaving | On |
 | Spirit Field ready | All plots harvestable | On |
 | Dungeon entries refreshed | Daily reset, if entries were used yesterday | On |
 | Breakthrough ready | Max Qi reached the level 9 cap **and** the pool is full, while offline | On |
@@ -262,39 +431,46 @@ One card, shown the first time each system unlocks (per the [00-Registry](00-Reg
 | Event started | Remote push | On |
 | Sect Boss spawned | Remote push | On (Sect members) |
 
-Rules: max **2 notifications per day**, quiet hours 22:00–08:00, every type can be toggled.
+Rules: max **2 notifications per day**, quiet hours 22:00–08:00, every type can be toggled in Settings → Notifications (§8).
 
-## 8. Settings
-- Sound: music, SFX, ambient volume.
-- Notifications: per type, plus quiet hours.
-- Number format: suffix (1.2M, 1.2aa) / scientific (1.2e6) / engineering.
-- Language.
-- Graphics: low-power mode (reduced animations, 30 fps), damage numbers on/off.
-- Battery: dim screen during idle on/off.
-- Account: cloud save link / unlink, export save code, restore purchases, delete account.
-- Confirmations: rebirth confirm style, salvage rarity confirm, "not enough Qi/HP" breakthrough warning (on by default; it can't be fully disabled for realm/stage gates).
-- Combat defaults: retreat point, resume point, Qi floor, and Healing Pill auto-use % (also in the Battle view).
-- Cultivation Grounds: always use the best unlocked site/ground (on by default), or remember my choice.
-- Support: FAQ, contact, privacy policy, terms, credits.
+## 8. Settings (Board F67)
+Opened from **Menu → Settings**. 设置 seal. Four framed sections:
+| Section | Rows |
+|---|---|
+| **Sound** | Music, Effects, Ambience (sliders) |
+| **Notifications** ("max 2 a day") | One toggle per type (the board shows Offline gains capped (8 h), Breakthrough ready, Routine stopped, Body stage ready; the list holds every type in §7), **Quiet hours** ("22:00 – 08:00 ›") |
+| **Display & comfort** | Language ›, Number format › ("1.2M · suffix"; also scientific 1.2e6 and engineering), **Text size** (S / Normal / L / XL), Colour-blind aid › (Off or one of 3 palettes), Reduce motion, Low-power mode · 30 fps, Dim screen while idle, Damage numbers (toggles) |
+| **Account** | Cloud save (status, e.g. "Linked · Google Play · 2 min ago", **Unlink**), Export save code ›, Restore purchases (**Check**), Privacy policy · Terms · Credits, version, **Delete account** ("30-day grace, then gone") |
+
+- **Combat defaults** (retreat point, resume point, Qi floor, Healing Pill auto-use) live in **Combat settings** (F11), which apply to every map.
+- **Help, Support and Codes** live in the Menu (§1.4).
+- Not on the board yet, kept from the old spec until placed: haptics on/off, confirmation styles (rebirth confirm, salvage rarity confirm; the "not enough Qi/HP" warning can't be fully disabled for realm/stage gates), and "always use the best unlocked site/ground" (default on) vs "remember my choice".
 
 ## 9. Accessibility
 | Area | Support |
 |---|---|
 | Numbers | Formats above, thousands separators by locale |
-| Text size | Small / Normal / Large / XL, layouts tested at XL |
-| Colorblind | Rarity shown by color **and** border shape/icon; element icons have unique shapes; 3 colorblind palettes |
-| One-handed | All primary actions (including the activity switcher) in the bottom 60% of the screen; a toggle alternative for the hold Focus/Push buttons |
-| Motion | Reduce-motion toggle (no screen shake, no flashing on tribulation lightning) |
-| Screen readers | Labels on all buttons and resource values (iOS VoiceOver, Android TalkBack) |
+| Text size | S / Normal / L / XL, layouts tested at XL |
+| Colour-blind | Rarity shown by colour **and** border shape/icon; element icons have unique shapes; Colour-blind aid with 3 palettes |
+| One-handed | All primary actions (including the activity tiles) in the bottom 60% of the screen; a toggle alternative for the hold Focus/Push buttons |
+| Motion | Reduce motion (no screen shake, no flashing on tribulation lightning; cutscene cracks go static; storyboards cross-fade) |
+| Screen readers | Labels on all buttons and resource values (iOS VoiceOver, Android TalkBack); every icon-only control on the boards carries one |
+| Touch | Targets ≥ 44 px; text contrast ≥ 4.5:1 (outlined text on art, cream text on a dark panel) |
 | Haptics | On/off |
 
 ## Decisions
+- **Source of truth:** the final-look boards F01–F71 (decided 2026-10-21). Docs follow the boards.
+- **Navigation:** no bottom tabs and no "More" tab. Hub side rails + the Menu panel; secondary screens use back; activity tiles only on Hub, Train and Battle.
+- **Train** is its own activity screen (F02), not a sub-tab.
 - **Character customization:** male or female + robe dye colours (decided 2026-10-19).
 - **Tutorial ×3 Qi speed-up:** invisible.
-- **Bottom tabs:** keep 5.
 - **Tablet landscape:** not at launch.
-- **Activity switcher:** a tappable top-bar chip on every tab. The full switcher sits on Cultivate and Adventure.
 - **First failure:** taught at the first natural "not enough" moment, not scripted at 4:00.
-- **Mini HP/Qi bars:** always on.
-- **Retreat / resume defaults:** 30% / 100%.
-- **Loadouts:** 3 one-tap slots.
+- **HP/Qi display:** gauges on Hub and Train, fighter bars on Battle, a pools panel on screens that use them. No mini bars on other screens.
+- **Retreat / resume defaults:** 30% / 100%. **Healing Pill auto-use default:** below 40% HP.
+- **Loadouts:** 3 one-tap tabs on Equipment.
+- **Rebirth confirm:** hold 2 s.
+- **Starter Pack offer:** shown at most once a day.
+- **Daily Merit:** jade chest at 3/5, gold chest at 5/5.
+- **Achievement rings:** bronze ≤3%, silver 4–9%, gold 10–19%, jade ≥20%.
+- **Chance pills:** a failed roll spends them; the gate pill is kept (shown on F08, confirm).

@@ -6,6 +6,7 @@ Mobile idle cultivation (xianxia / murim) RPG. Solo developer using AI for code 
 - **Coding has started (2026-10-19): the user said "you can start with the prototype".** M0 lives in `game/` (see `game/README.md`). Keep asking before *new* tooling outside the game and audio pipelines, and before starting a new milestone (M1).
 - The user wants top-tier game, UI/UX, visual and VFX design work. Check art in context (rendered at real size, on its real background, with the hero) before calling it done.
 - Keep docs consistent: names, tiers and unlocks come from `content/00-Registry.md`.
+- **The UI design on the canvas is the source of truth** (page "v1.0 screens · final look", boards F01–F71, sources in `design/screens/`). Docs follow the boards; when they disagree, the board wins. Update the docs whenever a board changes.
 
 ## Art pipeline (decided)
 | What | Who / how |

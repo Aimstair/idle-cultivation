@@ -45,7 +45,7 @@ The cultivator does **one activity at a time**:
   - Sites can't be upgraded (for now).
   - Starting grounds: Humble Hut and Village Courtyard (×1.0). The best reach about ×3.5–4.5.
   - Grounds are **places on the Region map** (like dungeons), next to the map that unlocks them. Map filters (Battle / Meditate / Train) highlight the best spot. Full list in [content/15-Cultivation-Grounds](content/15-Cultivation-Grounds.md).
-- **Meditation focus (active boost):** while Meditating, holding the focus button gives +50% Qi rate for 30 s, with a cooldown. Training has a matching "Push" button.
+- **Meditation focus (active boost):** while Meditating, holding the cultivator on the Hub (Focus) gives +50% Qi rate for 30 s, with a cooldown. The Train screen has a matching **Push** button (hold).
 - **Milestone:** M0 (three activities), M1 (Routines).
 
 ## 1. Cultivation (Qi)
@@ -56,7 +56,7 @@ The cultivator does **one activity at a time**:
   - Each realm has **9 levels** (Early 1–3, Middle 4–6, Late 7–9). Each level-up raises **ATK** and the Max Qi base. Most HP and DEF come from **Body Cultivation** (§2b).
   - Qi only refills and grows while **Meditating** (§0b).
   - **Max Qi is also the combat Qi pool:** combat arts spend it, so after a fight you must meditate to refill it before Max Qi can grow again (§3).
-- **Unlock:** start of game. **UI:** Home screen (character, two-layer Qi bar showing current/max and cap, Break Through button). **Milestone:** M0.
+- **Unlock:** start of game. **UI:** the Hub (Cultivate) screen, board F01: the meditating hero between the HP and Qi gauges (the Qi gauge shows current / max and the cap), the location ribbon with Qi/s, and the **Break Through** plaque ([content/14-UI-Tutorial §2.1](content/14-UI-Tutorial.md)). **Milestone:** M0.
 
 ## 1b. Injuries
 | Injury | Caused by | Effect | Duration | Cure |
@@ -78,12 +78,12 @@ The cultivator does **one activity at a time**:
 - **Breakthrough (level 9 → next realm):**
   - Needs **100% of the peak cap in Qi** (a completely full pool) **plus** breakthrough materials (for example, Foundation Pill). The peak level's cap is ×1.6 a normal level's, so the gate takes about 3× as long as a normal level.
   - **Step 1, the pool check:** if Qi is not full, the attempt fails, Qi is drained, and the cultivator gets **Qi Deviation** (§1b).
-  - **Step 2, the success roll** (for example, 60%): pills, techniques, body stage, and an optional rewarded ad (+10%) raise it. A failed roll spends 50% of the cost, **never levels**, causes **no injury**, and grants "Insight" stacks (+5% per stack) for the next attempt (pity system).
+  - **Step 2, the success roll** (for example, 60%): pills, techniques, body stage, and an optional rewarded ad (+10%) raise it. A failed roll spends 50% of the cost, **never levels**, causes **no injury**, and grants "Insight" stacks (+5% per stack) for the next attempt (pity system). The gate pill is kept; the breakthrough-chance pills used on the attempt are spent by the roll (shown on board F08, confirm).
   - On success, the realm is reached. From Golden Core onward, the realm is **pending** until the Heavenly Tribulation is cleared. Max Qi then jumps to the new realm's base. The pool is mostly empty, so a long **consolidation** refill follows.
   - Normal levels (1→2 … 8→9) have **no success roll**. With enough Qi, they always succeed.
   - From Golden Core onward, each major breakthrough triggers a **Heavenly Tribulation**: a scripted boss fight (lightning waves). It counts as **Battle**: you enter with your current pools, and only base regen and pills apply. Losing just means retrying later. Lightning damage is reduced by your **body stage**, so a weak body is a reason to go train it.
 - **Rewards:** a big stat multiplier, a new map region, a system unlock, and a visual transformation.
-- **UI:** Breakthrough modal with chance breakdown. **Milestone:** M0 (realms 1–2), M1 (realms 1–3 + tribulation).
+- **UI:** the Realm Breakthrough scroll (board F03) with the bagua chance dial and breakdown; result screens Realm reached (F06), Qi Deviation (F07) and The Heavens refused (F08); the Not enough Qi warning (F04). **Milestone:** M0 (realms 1–2), M1 (realms 1–3 + tribulation).
 
 ## 2b. Body Cultivation (Body Tempering)
 - **Purpose:** a second progression track that runs alongside Qi. It's the main source of **Max HP, DEF, and physical damage**. Qi makes you powerful; your body lets you survive.
@@ -112,14 +112,14 @@ The cultivator does **one activity at a time**:
     - This deliberately contrasts with Qi: Qi has a luck roll, the body is a grind.
   - **Synergy:** each completed body stage gives +2% Qi breakthrough chance ("a sturdier vessel holds more Qi") and reduces tribulation lightning damage.
 - **Unlock:** Qi Condensation 1 (about 6 min in). This adds the **Train** activity, so the player now chooses between Meditate, Train, and Battle early on.
-- **UI:** a **Body** sub-tab on the Cultivate screen: body silhouette with glowing tempered areas, exercise picker, stage progress.
+- **UI:** the **Train** activity screen (board F02; not a sub-tab): the hero training at the ground, the body-stage ladder, the HP gauge with cap and max markers, Push, a medallion row of exercises plus bath and blood, and the **Temper Through** plaque. Stage breakthroughs use the Body stage breakthrough modal (F05).
 - **Milestone:** M1 (Copper Skin → Silver Marrow, 3 exercises + Medicinal Bath), M2 (to Golden Body, all exercises), M3 (Diamond, Immortal).
 
 ## 2c. Rebirth (Reincarnation)
 - **Purpose:** a prestige layer. It gives long-term players a reason to replay faster and stronger, and gives a way past walls when progress slows.
 - **Lore:** your cultivator dies and reincarnates. The **soul** carries over (Qi multiplier, memories). The **body and cultivation** start over.
 - **Mechanics:**
-  - **Unlock:** first reach **Golden Core**. The Rebirth button appears with a preview: "Reincarnate now: +0.42× Qi permanently."
+  - **Unlock:** first reach **Golden Core**. The **Rebirth** icon appears on the Hub's right rail, and its screen previews the gain ("Reincarnate now: +0.42× Qi permanently").
   - **Reward:** a permanent, cumulative **Qi gain multiplier** (from the Qi realm reached). The longer you go before reincarnating, the bigger the gain (formula in [03-Economy](03-Economy.md#rebirth)).
   - **Body multiplier:** a permanent Tempering multiplier, based on the deepest **body stage** reached.
   - **Karma comes from both tracks:** Qi realms and body stages each add stacking Karma.
@@ -138,7 +138,7 @@ The cultivator does **one activity at a time**:
   | "Once per life" tribulation sword rewards (can be earned again) | Legendary sword pity counters (the soul remembers) |
 
 - **When to rebirth:** the intended answer is "when progress slows to a crawl." Rebirthing at the Golden Core peak is roughly break-even against pushing on. Rebirthing deeper gives much more (see the economy doc). That choice is part of the strategy.
-- **UI:** a Rebirth screen with a preview of the multiplier gain, a list of what you keep and lose, a projected "time to reach your current realm again," and a big confirmation with an animation.
+- **UI:** the Rebirth screen (board F23): the wheel of samsara, the multiplier and Karma gain, this life vs next life ("time to reach your current realm again"), *Your soul keeps* / *Left behind* lists, and **Hold to Reincarnate** (hold 2 s), then an animation. Perks on the Past-Life Perks screen (F24).
 - **Milestone:** M1 (Qi + Body multipliers), M2 (Karma perk tree).
 
 ## 3. Combat & Maps
@@ -158,7 +158,7 @@ The cultivator does **one activity at a time**:
   - Each map has 3 zones with increasing difficulty, and a **boss**. The first kill gives a one-time reward plus a guaranteed technique manual, and unlocks the next map. After that, the boss **respawns every 10 min** while you farm zone 3, so bloods and pet captures can be farmed. Signature drops have **bad-luck protection** (guaranteed by kill ≈ 2 ÷ drop rate). Pet capture is boss-only.
   - **Farming:** after the boss is cleared, the player can idle on any zone. Kills/min and drop table depend on the zone.
   - Combat is simulated in ticks. The UI only plays a light representation (sprites, damage numbers).
-- **Unlock:** Meridian Opening 5. **UI:** Adventure screen (map list → battle view). **Milestone:** M0 (1 map), M1 (8 maps).
+- **Unlock:** Meridian Opening 5. **UI:** Map rail icon → World map (F12) → Region map (F13) → Stage map (F15) → the Battle screen (F10), plus Combat settings (F11). **Milestone:** M0 (1 map), M1 (8 maps).
 
 ## 4. Equipment & Forging
 - **Slots (7):** **Sword** (weapon), Robe, Bracers, Boots, plus 3 **accessories** (Talisman, Ring, Pendant).
@@ -273,7 +273,7 @@ All life skills share one framework: **Skill level (1–99) · Recipes/nodes unl
   - **Meditate / Train:** refill, then grow.
   - **Battle:** fight until the retreat point. With a Routine, it cycles through its steps. Growth only happens during the Meditate and Train steps, once the pool is full.
   - **Breakthroughs never happen automatically offline.** The return screen says "Ready to break through ×1".
-- **Return screen:** a summary card ("While you meditated for 6h 12m…") with **Collect** or **Collect 2× (ad)**.
+- **Return screen** (board F61): "Welcome back from seclusion" with the time away and Routine, the incense-stick timeline of how the time burned, Max Qi / Max HP grown, spoils, "Ready to break through ×1", and **Collect** or **Collect ×2 (ad)**.
 - **Milestone:** M0.
 
 ## 11. Supporting Systems
@@ -283,14 +283,14 @@ All life skills share one framework: **Skill level (1–99) · Recipes/nodes unl
 | Daily quests | 5 small tasks → Jade + stones. Weekly chest. **No ad-watching quests.** Resets at a fixed server time per region | M2 |
 | Achievements | Permanent tasks that give permanent bonuses, up to **+300% Qi** in total at full completion (a long-term chase) | M2 |
 | Inventory | Bag with size cap, sort/filter, auto-salvage rules | M1 |
-| Settings | Sound, notifications, number format (1.2K vs 1.2e3), language | M1 |
+| Settings | Sections Sound, Notifications, Display & comfort (language, number format, text size…), Account (board F67) | M1 |
 | Notifications | "Offline cap reached", "Fields ready", "Dungeon entries refreshed" | M1 |
 | Sect (guild) | Join a player sect, sect shop, cooperative boss | M3 |
 | Events | Limited-time maps or festivals | M3 |
 | Leaderboard | Realm / power ranking | M3 |
 
 ## Screen Map (navigation)
-**No navigation bar.** The Cultivate screen is the hub, with side rails of icon medallions. Left: Adventure, Skills, Character, Pets. Right: Quests, Shop, Events, Rebirth. Mail and Menu sit top-right. Other screens use a back button. Details in [content/14-UI-Tutorial](content/14-UI-Tutorial.md).
+**No navigation bar.** The Cultivate screen is the **Hub** (board F01), with side rails of illustrated icons. Left: Map, Alchemy (life skills), Gear (character), Pets, Mail, Starter. Right: Quests, Shop, Event, Rebirth, Ranks. A round **Menu** button (top-right) opens Settings, Help, Support, Journal, Cosmetics, Codes, Sword Pavilion, Sect and Events (F66). The activity tiles (Battle · Cultivate · Train) sit at the bottom of Hub, Train and Battle; every other screen uses a back button. Details in [content/14-UI-Tutorial](content/14-UI-Tutorial.md).
 
 ## Decisions
 - **Combat:** fully automatic.

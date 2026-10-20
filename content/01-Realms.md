@@ -64,7 +64,7 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 | Step | Check | If it fails |
 |---|---|---|
 | 1. Pool check | Current Qi = 100% of the peak cap (full pool) | **Fail:** Qi drops to 0 and the cultivator gets **Qi Deviation** (one stack: ×0.8 Qi rate, −5% ATK, 5 min; stacks are unlimited). The gate pill is **kept**. The modal first warns "Not enough Qi — this attempt will fail" and asks for confirmation |
-| 2. Success roll (from QS → FE) | Base chance + modifiers above | **Fail:** 50% of the cost is spent, the gate pill is kept, **no injury**, +1 Insight stack. Refill and retry |
+| 2. Success roll (from QS → FE) | Base chance + modifiers above | **Fail:** 50% of the cost is spent, the gate pill is kept, the chance pills are spent (shown on board F08, confirm), **no injury**, +1 Insight stack. Refill and retry |
 | 3. Success | — | The gate pill is consumed and the Qi is spent. From GC onward a **Heavenly Tribulation** follows. Max Qi jumps to the new realm's base only after the tribulation is cleared (or right away before GC) |
 
 Normal levels (1→8) use only step 1, at 80% of the cap. The two tutorial gates (MO → QC, QC → QS) use only step 1, at 100%.

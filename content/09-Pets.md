@@ -100,7 +100,9 @@ Getting a pet you already own adds +1 **Bond** (max 5). Each Bond level gives +1
 - Captures start at Stage 1, level 1.
 
 ## Pet UI
-Inside the Character tab, a **Pets** sub-tab with: slot board (1 active + 3 passive), roster grid (silhouettes for undiscovered pets, with a source hint), a feed button (auto-select best food), evolve, Incubator, and pity counters.
+Two screens, reached from the **Pets** icon on the Hub's left rail or the Pets medallion of the Character sub-nav (locked until NS 1). Spec: [14-UI-Tutorial §2.4](14-UI-Tutorial.md).
+- **Pets** (board F37): the active pet card (fights beside you), the passive slots (locked ones say "Reach SF 1" / "Reach VB 1"), the active pet's role card (for a healer: "≈ 17.5K HP/min in battle · pushes back your retreat point"), the roster grid ("7 of 20"; Evolve! tags; silhouettes for undiscovered pets with a source hint), the Incubator timer, and the capture pity strip ("Sand Wyrm 61 / 300").
+- **Pet detail** (board F38): bond, the evolution line (Stage 1 → 2 → 3), role tabs (Active / Passive / Rest), level and XP, abilities, **Feed** (food grid with owned counts and XP, quantity, **Feed** and **Max**, which picks enough to reach the next level), and the **Evolve** card with its requirements and their sources.
 
 ## Decisions
 - **No pet equipment.**

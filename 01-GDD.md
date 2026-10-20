@@ -78,7 +78,7 @@ The rush comes from **how often** something good happens, not from racing throug
 
 ## Tone & Presentation
 - **Tone:** serene but aspirational, with a confident, slightly cheeky protagonist who *remembers being the strongest*. Flavor text reads like a cultivation novel ("Your dantian trembles as the Qi sea expands… just like it did a lifetime ago.").
-- **Art direction: chibi (decided).** Cute, big-head 2D characters with expressive animations (meditating, training, fighting), bright cultivation effects (auras, lightning, sword light), and a clean pastel UI. Monsters and bosses are chibi too: menacing, but cute. Skeletal 2D animation (for example, Spine) keeps one character rig reusable across robes, swords, and realm auras.
+- **Art direction: chibi (decided).** Cute, big-head 2D characters with expressive animations (meditating, training, fighting), bright cultivation effects (auras, lightning, sword light), and a rich murim-RPG menu UI in carved rosewood, gold, red lacquer, jade and parchment (the final-look boards F01–F71, [content/14-UI-Tutorial §0.2](content/14-UI-Tutorial.md)). Monsters and bosses are chibi too: menacing, but cute. Characters are one whole image per pose, animated with code tweens, with a separate sword sprite in battle (decided 2026-10-19, [08-Art-Bible §7](08-Art-Bible.md)).
 - **Audio:** guqin and flute ambience, gong on breakthrough, thunder on tribulation.
 - **Character:** visible aura and robe changes per major realm, plus a subtle **skin sheen per body stage** (copper, iron, silver, jade, gold). This is the main "power fantasy" payoff. Appearance at the start: **male or female, plus robe dye colours** (decided 2026-10-19).
 
@@ -86,8 +86,8 @@ The rush comes from **how often** something good happens, not from racing throug
 **Premise:** in a past life, you were the strongest cultivator under heaven. Then something (or someone) ended that life, and you were **reincarnated** as a weak mortal in a cultivation world. You still have fragments of your memories. Now you start the journey to become the strongest again, and to find out what happened.
 
 **How the story shows up (light narrative, never blocking play):**
-- **Opening (tutorial):** a short cutscene of your past self's final battle, then waking up as a mortal. Your memories explain why you know how to open your meridians so fast (the quick opening realms).
-- **Memory Fragments:** each realm breakthrough unlocks a short memory of your past life (a few lines of text plus an illustration). They're collectible in a "Past Life" journal.
+- **Opening (tutorial):** a short cutscene of your past self's final battle, then waking up as a mortal (storyboard F62, about 18 s, skippable, replayable from the journal). Your memories explain why you know how to open your meridians so fast (the quick opening realms).
+- **Memory Fragments:** each realm breakthrough unlocks a short memory of your past life (a few lines of text plus an illustration). They're collectible in a "Past Life" journal (board F65, **Menu → Journal**; the Realm reached screen links to the newest one).
   - **Numbering (decided 2026-10-20):** one fragment per realm breakthrough from QC on: I Qi Condensation … IX Great Ascension; a last one waits beyond Ascension. Working lines (from the boards, to be polished with the story pass):
     - I: "Once, I stood above all under heaven."
     - II: "A sword of light. My hand still remembers its weight."

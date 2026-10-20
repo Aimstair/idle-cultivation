@@ -84,7 +84,7 @@ Milestones: maps 1–8 M1, 9–17 M2, 18–26 M3.
 **Boss rematches:** after the first clear, a map's boss respawns every 10 min while you farm zone 3, including offline. The first-kill reward and guaranteed technique manual are one-time; signature drops, bloods, and pet captures repeat. (Rules: [03-Combat-Maps §A10](03-Combat-Maps.md).)
 
 ## 3b. Regions (World map)
-The Adventure tab opens on the **World map** of the current Plane. Each region groups the maps, dungeon, and Trial Tower of one realm band.
+The **Map** icon on the Hub opens the **World map** of the current Plane (board F12). Each region groups the maps, dungeon, and Trial Tower of one realm band.
 
 | # | Region | Realms | Maps | Also here | Landmark |
 |---|---|---|---|---|---|

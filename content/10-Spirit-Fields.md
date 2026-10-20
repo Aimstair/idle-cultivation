@@ -72,7 +72,9 @@ Plots are laid out in a 3×3 grid. Adjacency matters for cross-pollination (belo
 | 99 | Title **Herb King**, cross-pollination chance ×2 |
 
 ## UI
-- **Skills tab → Spirit Fields:** 3×3 grid, each plot shows its herb sprite, growth ring, and soil color. Tap a plot to plant, harvest, fertilize, or upgrade soil. "Harvest All", "Replant All", and "Tend All" buttons sit at the top.
+- **Spirit Fields screen** (board F44; Hub **Alchemy** icon → Workers → the Farming row, which needs no worker): Farming level and XP at the top, Pill Residue and seed counts in the header. A **3×3 grid** of plots on terraced earth: each shows its herb sprite, a growth ring or "Harvest!", and its timer; empty plots show **Plant**; locked plots show the Farming level and the stone price. Tap a plot to plant, harvest, fertilize, or upgrade soil.
+- Under the grid: the cross-pollination line, the **Store** row of herbs ("crops never wither"), and the **seed pouch** (tap a seed, then a plot).
+- Bottom actions: **Plant all** · **Tend all** · the big round **Harvest** (badge = ready plots) · **Fertilize** (Pill Residue). Spec: [14-UI-Tutorial §2.3](14-UI-Tutorial.md).
 
 ---
 

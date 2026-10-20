@@ -8,6 +8,8 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 - Each day at the **fixed server reset time for your region**, **5 quests** are drawn from the pool below. Only quests whose system is unlocked can be drawn.
 - **Reward scaling:** Spirit Stone rewards scale with the player's realm (`× realm tier`). Material rewards use the player's current tier (T#).
 - Completing all 5 also gives **+20 Jade** and **1 Weekly Chest point**.
+- **Daily Merit track** (board F54, top of the Daily tab): a progress track of the 5 quests with a **jade chest at 3/5** and a **gold chest at 5/5** (the +20 Jade and the Weekly point). A ready chest says "Open!". The 3/5 chest's contents are still to set (Balancing.xlsx).
+- **Quests screen** (board F54): tabs **Daily · Weekly · Path · Honours** (achievements), the reset timer in the header, one row per quest with its progress bar, reward slots and a round **›** (go there) or **✓** (claim), the Weekly Chest row, the current Path step on parchment, and **Claim all**. Spec: [14-UI-Tutorial §2.5](14-UI-Tutorial.md).
 - **Reroll:** 1 free reroll per day. A rewarded ad gives +1 more (counts toward the ad caps in [05-Monetization](../05-Monetization.md)).
 
 | # | Quest | Requires | Reward |
@@ -47,7 +49,7 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 | 7 | Jade ×50, a random gear piece of **Earth** rarity or better at the current tier |
 
 ## 3. Main Quest Line: "Path of Cultivation" (Milestone: M1 for MO–GC steps, M2+ for later realms)
-A permanent guided chain, always shown on the Home screen as **one** next objective. It doubles as the tutorial after the first 10 minutes. Rewards are generous early to smooth onboarding.
+A permanent guided chain, always shown on the Hub as **one** next objective (the **Next Goal** bubble with progress, reward and **Go!**, board F01) and on the Quests screen's **Path** tab. It doubles as the tutorial after the first 10 minutes. Rewards are generous early to smooth onboarding.
 
 | Chapter | Steps (examples) | Chapter reward |
 |---|---|---|
@@ -63,6 +65,8 @@ A permanent guided chain, always shown on the Home screen as **one** next object
 
 ## 4. Achievements (unlock: GC 1 · Milestone: M2)
 Permanent goals with small **permanent bonuses** that persist through rebirth (they're stored in "eternal" data). Bonuses are additive and add up to **+300% Qi in total** (×4 Qi with every achievement), a long-term chase. Individual Qi bonuses range from +3% to +33%. The balancing spreadsheet counts the expected achievement bonus at each realm inside `EXT`.
+
+**UI (board F55):** achievements live in the **Honours** tab of the Quests screen, with the total in the header ("+31% Qi from achievements"), category chips (All · Cultivation · Body · Rebirth · Combat · Gear · Skills · Collection · Social) and a **✓ Claim** per finished row; the bonus applies once claimed. Each icon sits in a **ring whose tier shows the bonus size: bronze ≤3%, silver 4–9%, gold 10–19%, jade ≥20%**.
 
 ### Cultivation (Qi)
 | Achievement | Goal | Bonus |

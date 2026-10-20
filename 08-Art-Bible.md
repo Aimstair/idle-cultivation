@@ -125,7 +125,7 @@ Launch languages: English, Simplified Chinese, Vietnamese, Indonesian, Spanish.
 
 - **Calligraphy is decoration, not text.** Realm banners show a large brush-drawn hanzi seal (金丹, 元婴, …) as artwork in every language, with the **localized realm name** set in the heading font beneath. No translation of artwork is needed.
 - **Numbers:** Baloo 2 with tabular figures, short suffixes (1.24M, 3.5B, then aa/ab), and never more than 4 significant digits on screen.
-- **Type scale (pt):** 12 caption · 14 body · 16 emphasis · 20 button · 24 heading · 32 big numbers · 48 breakthrough banner. Minimum body size 14 pt.
+- **Type scale (pt, on the 390-pt-wide final-look boards):** 10–11 chips · 12–13 labels and body copy · 15–16 section headings · 20–22 screen titles · larger for big numbers and the breakthrough banner. The **Text size** setting (S / Normal / L / XL) scales it up; layouts are tested at XL. Text styles and classes: `design/screens/_base.css`, `design/screens/SCREENS-BRIEF.md` §3.2.
 - All fonts are OFL (free for commercial use). Bundle them in the app; don't load them from the web.
 
 ## 6. UI Language
@@ -133,14 +133,14 @@ Launch languages: English, Simplified Chinese, Vietnamese, Indonesian, Spanish.
 |---|---|
 | Material language | **Murim RPG materials, not flat app UI.** Carved **rosewood** (#5A2A16 → #2A1008) panels, **red lacquer** (#E8402A → #6A0E06) for hero actions, **carved jade** tablets for activities, **bronze-gold** (#FFE7A0 / #D6A443 / #8A5A1E) bevelled rims, paper scrolls for labels |
 | Frame recipe | Every frame = dark rosewood keyline → gold bevel ring → dark keyline → fill with a top sheen. Gold filigree corner pieces on large panels; hanging red tassels on the top plaque and the hero button |
-| Shapes | **Octagonal (bagua) badges** for rail icons; **temple plaques** (clipped corners) for the hero button; **carved tablets** (radius 10) for activity tiles; ribbon banners for status; scroll labels with wooden rollers |
+| Shapes | **Illustrated objects with an outlined label** for the Hub's rail icons (see Icons below); **temple plaques** (clipped corners) for the hero button; big illustrated **activity tiles** (Battle · Cultivate · Train) with a multiplier chip; ribbon banners for location and status; **vermilion seals** on every screen header; scroll labels with wooden rollers; round medallions for the Character sub-nav, exercises and helpers |
 | Buttons | Chunky, with a 7 px dark base below. **Pressed** = moves down 4 px and the base shrinks. **Disabled** = desaturated stone with a dulled rim |
 | Primary vs secondary | One hero action per screen = **red-lacquer temple plaque with a gold 突破-style brush character** + English label. Secondary = rosewood. Active choice = glowing jade |
 | Activity symbols | Battle = crossed jian over a flame crest · Cultivate = glowing lotus with a golden core · **Train = wooden wing-chun training dummy** (木人桩). Not a stone-lock weight: it reads as a padlock, which means "locked" in UI |
 | Icons | **Illustrated objects, not line glyphs.** Each button is a full-colour painted object (cauldron, lantern, map scroll, spirit fox, samsara wheel…) that **breaks out of** a small round coloured backing disc. Thick rosewood outline, top-left light, one white highlight, sparkles on valuable items. Label underneath in **white text with a thick dark outline** (Baloo 2, 13 pt). Status = glossy red number badge (top-right), ribbon tags ("Best Value!", "FREE"), or a timer chip. Idle micro-motion: smoke puffs, lantern sway, wheel spin, gem twinkle |
 | Banners | Ribbon banners with folded tails (location), speech-bubble goal cards with a red header ribbon and a **Go!** button, gold plaques with a flaming pearl crest for the hero action. Headline text is gold-gradient or white with a thick dark stroke |
 | Ornament | Cloud-scroll corners, wave carving, seal stamps, tassels. Rich, but always framing the character, never covering them |
-| Touch | Minimum 48 × 48 pt targets. Primary actions sit in the bottom third, for one-handed play |
+| Touch | Minimum 44 × 44 pt targets (text buttons ≥ 48 high). Primary actions sit in the bottom half, for one-handed play |
 | Haptics | Light tap on buttons, medium on breakthrough, heavy + long on realm breakthrough and Immortal drops |
 
 ### Motion language
