@@ -40,7 +40,7 @@ A breakthrough is allowed whenever **current ≥ cost**. Because Max is uncapped
 - Players who wait longer than needed grow Max beyond the next cost, which they later spend as a chain; total Qi to reach a given level is about the same.
 - **Balancing.xlsx must be re-checked** against this model (it was built on the capped model).
 
-After a realm breakthrough, Max Qi starts the new realm at `cap(R+1, 1) / 1.15`, and current Qi is whatever was left after the gate cost. That's the **consolidation** refill.
+After a realm breakthrough, Max Qi becomes **max(current Max, `cap(R+1, 1) / 1.15`)**, so it never shrinks, and current Qi is whatever was left after the gate cost. That's the **consolidation** refill.
 
 **Tapping** (online only): each tap on the cultivator adds 0.5 s of the current rate, at most 10 taps/s, so a player tapping flat out adds up to ×6 the rate while tapping (×3.5 with the *Hold to auto-tap* accessibility setting at 5 taps/s). It replaces the old Focus boost (+50% for 30 s). The pacing tables assume **no tapping**; measure real tap time in playtests.
 
