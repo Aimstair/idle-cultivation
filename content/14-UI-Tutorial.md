@@ -4,7 +4,7 @@
 > - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
 > - Removed: the always-visible top bar with square Mail/Menu icons, the Qi | Body sub-tabs, the "More" tab, bottom tabs, and the activity chip on every screen.
 > - New: the Hub top bar and round fan **Menu** (F01, F66), the full side-rail lists, **Train** as its own activity screen (F02), the Character sub-nav (F30–F38), secondary-screen chrome, a design-system summary, and a board index (§0.1).
-> - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; the four toast types; Memory Fragments I–IX from QC on; a failed roll spends the chance pills (shown on F08, confirm).
+> - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; the four toast types; Memory Fragments I–IX from QC on; a failed roll spends the chance pills (decided 2026-10-21).
 
 Portrait, one-handed. The main actions sit in the bottom half of the screen. There is **no navigation bar**. The **Hub** has side rails of illustrated icons and a round **Menu** button. Every secondary screen has a round **back** button (§1).
 
@@ -476,4 +476,4 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 - **Achievement bonuses** apply only once claimed (tap ✓ on F55).
 - **Tabs are text only** (no icons), to keep them roomy and stop overflow (2026-10-21). Badges stay.
 - **Achievement rings:** bronze ≤3%, silver 4–9%, gold 10–19%, jade ≥20%.
-- **Chance pills:** a failed roll spends them; the gate pill is kept (shown on F08, confirm).
+- **Chance pills:** a failed roll spends them; the gate pill is kept (decided 2026-10-21).
