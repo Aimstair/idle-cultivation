@@ -8,7 +8,7 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 - Each day at the **fixed server reset time for your region**, **5 quests** are drawn from the pool below. Only quests whose system is unlocked can be drawn.
 - **Reward scaling:** Spirit Stone rewards scale with the player's realm (`× realm tier`). Material rewards use the player's current tier (T#).
 - Completing all 5 also gives **+20 Jade** and **1 Weekly Chest point**.
-- **Daily Merit track** (board F54, top of the Daily tab): a progress track of the 5 quests with a **jade chest at 3/5** and a **gold chest at 5/5** (the +20 Jade and the Weekly point). A ready chest says "Open!". The 3/5 chest's contents are still to set (Balancing.xlsx).
+- **Daily Merit track** (board F54, top of the Daily tab): a progress track of the 5 quests with a **jade chest at 3/5** and a **gold chest at 5/5** (the +20 Jade and the Weekly point). A ready chest says "Open!". The 3/5 chest is a normal reward: Spirit Stones equal to one daily quest's stone reward, plus 1 Qi Gathering Pill.
 - **Quests screen** (board F54): tabs **Daily · Weekly · Path · Honours** (achievements), the reset timer in the header, one row per quest with its progress bar, reward slots and a round **›** (go there) or **✓** (claim), the Weekly Chest row, the current Path step on parchment, and **Claim all**. Spec: [14-UI-Tutorial §2.5](14-UI-Tutorial.md).
 - **Reroll:** 1 free reroll per day. A rewarded ad gives +1 more (counts toward the ad caps in [05-Monetization](../05-Monetization.md)).
 

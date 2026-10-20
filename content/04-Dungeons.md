@@ -20,7 +20,7 @@ Unused entries **don't** stack.
 - **10 waves + boss.** Waves 1–9 use 3–6 monsters drawn from the dungeon's pool. Wave 5 is an **elite** (one monster ×3 HP). Wave 10 is a **mini-boss**.
 - **Enter with your current pools.** A run starts with whatever HP and Qi you have now (shared Vessel pools, [02-Systems §0](../02-Systems.md)). HP, Qi, statuses, and pill cooldowns carry over between waves, and **your pools stay depleted after the run.** The entry screen warns below 70% HP or Qi.
 - **No retreat point inside a run.** Dungeons count as the Battle activity, so only slow base regen applies (10% of the Meditate/Train rate). Reaching 0 HP ends the run (a loss) and adds one **Internal Injury** stack (5 min). Healer pets and Healing Pills are the only in-run heals.
-- **Consumable slot:** 1 Healing Pill stack and 1 buff pill. Auto-used at <30% HP or at run start.
+- **Consumable slot:** 1 Healing Pill stack and 1 buff pill. The Healing Pill fires at the one **Healing Pill auto-use** setting (Combat settings, default 40% HP); the buff pill is used at run start.
 - **Time limit:** 3 min total. The boss enrages at 60 s into its fight (A7).
 - **Loss:** the run ends, cleared waves pay **50%**, and the entry is consumed.
 
