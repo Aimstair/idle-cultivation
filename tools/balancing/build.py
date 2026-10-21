@@ -37,19 +37,19 @@ realms=[("Meridian Opening","MO","T1",15,0.6,0,0,0,0,False),
 ("Qi Sea","QS","T1",250,2,0.05,0.03,0,0,False),
 ("Foundation Establishment","FE","T2",12000,5,0.15,0.08,0,0,False),
 ("Golden Core","GC","T3",4e5,25,1.1,0.6,0.5,2,False),
-("Nascent Soul","NS","T4",2.0e7,125,8,4.3,1,3,True),
-("Soul Formation","SF","T5",5.5e8,625,32,17,2,4,True),
-("Void Breaking","VB","T6",4.0e9,3125,53,29,4,5,True),
-("Mahayana","MA","T7",2.7e10,15625,71,39,8,6,False),
+("Nascent Soul","NS","T4",1.5e7,125,8,4.3,1,3,True),
+("Soul Formation","SF","T5",3.5e8,625,27,14.5,2,4,True),
+("Void Breaking","VB","T6",3.0e9,3125,40,22,4,5,True),
+("Mahayana","MA","T7",2.7e10,15625,54,29,8,6,False),
 ("Great Ascension","GA","T8–T9",4.6e11,78125,110,60,16,7,False)]
 ext_in=[(1,1,1,0,1),(1.1,1.05,1,0,1),(1.1,1.06,1,0.003,1),(1.25,1.17,1.2,0.01,1.1),(1.4,1.31,1.35,0.02,1.1),(1.65,1.40,1.5,0.04,1.1),
 (2.05,1.57,1.7,0.1,1.1),(2.3,1.70,2.0,0.2,1.1),(2.85,1.85,2.3,0.33,1.1),(3.6,2.0,2.6,0.6,1.1)]
-doc_ext=[1,1,1,1.5,2.5,4,None,None,None,None]
+doc_ext=[1,1.15,1.2,2.0,2.9,4.3,None,None,None,None]  # 03-Economy EXT line (updated 2026-10-21 to the budget)
 # stage, BODY_BASE, EXT_body, STAGE_GAIN, Body Karma add, era note, retuned?
 stages=[("Copper Skin",400,1,0,0,"done in FE (first session)",False),("Iron Bone",12500,1.5,0.5,1,"done in GC",False),
-("Silver Marrow",1.4e6,2.5,1,2,"done around NS peak",True),("Jade Flesh",4.5e7,4,2,3,"done around VB reach",True),
-("Golden Body",4.0e8,6,4,4,"mid/late around MA reach",True),("Diamond Vajra Body",4.4e9,9,8,5,"MA–GA (M3)",True),
-("Immortal Body",2.9e10,13,16,6,"GA+ (M3)",True)]
+("Silver Marrow",1.1e6,2.5,1,2,"done around NS peak",True),("Jade Flesh",2.9e7,4,2,3,"done around VB reach",True),
+("Golden Body",2.9e8,6,4,4,"mid/late around MA reach",True),("Diamond Vajra Body",3.2e9,9,8,5,"MA–GA (M3)",True),
+("Immortal Body",2.1e10,13,16,6,"GA+ (M3)",True)]
 # recommended rebirth route: (realm, level, kind)
 route=[("GC",9,"Rebirth"),("NS",5,"Rebirth"),("NS",9,"Rebirth"),("MA",1,"Final")]
 
@@ -60,7 +60,7 @@ lines=[("Idle Cultivation: Balancing Model (Vessel Model v2, retuned 2026-10-21)
 ("What this is",BOLD),("A working model of the progression math from 03-Economy.md, 02-Systems.md §0 (Vessel Model v2) and content/*.md. Change the blue inputs and every sheet recalculates.",BLACK),("",None),
 ("Color legend",BOLD),("Blue text = input you can change · Black = formula · Green = pulled from another sheet · Yellow fill = value retuned 2026-10-21",BLACK),("",None),
 ("Pacing goal (decided 2026-10-21)",BOLD),
-("The v1.0 content tops out at Void Breaking. The FASTEST realistic player (plays daily, good split, follows the recommended rebirth route, uses free ad boosts, taps a little, buys nothing) reaches VB in about 30 days. The TYPICAL player (40/30/30 split, 12 effective h/day, no tapping, no ad boosts) follows the same route and lands around day 53.",BLACK),("",None),
+("The v1.0 content tops out at Void Breaking. The TYPICAL player (40/30/30 split, 12 effective h/day, no tapping, no ad boosts) reaches VB around day 40; the FASTEST realistic player (plays daily, good split, free ad boosts, taps a little, buys nothing) around day 22. Both follow the recommended rebirth route.",BLACK),("",None),
 ("Sheets",BOLD),
 ("Inputs: global constants, both player profiles, the realm table (BASE, REALM_RATE, target days, rebirth gains, Karma) and the body-stage table.",BLACK),
 ("EXT_Budget: builds each realm's Qi multiplier (EXT) from grounds × Talisman × method × achievements × element match.",BLACK),
@@ -127,7 +127,7 @@ hdr(wi,35,["Idx","Realm","Abbrev","Tier","BASE (L1 work)","REALM_RATE","Target r
 for i,(name,ab,tier,base,rr,tdt,tdf,gain,karma,ret) in enumerate(realms):
     r=RT0+i
     put(wi,f"A{r}",i+1); put(wi,f"B{r}",name); put(wi,f"C{r}",ab); put(wi,f"D{r}",tier)
-    put(wi,f"E{r}",base,BLUE,"#,##0" if base<1e7 else "0.00E+00",YEL if ret else None,"Retuned 2026-10-21 (fastest player reaches VB in ~30 days)." if ret else None)
+    put(wi,f"E{r}",base,BLUE,"#,##0" if base<1e7 else "0.00E+00",YEL if ret else None,"Retuned 2026-10-21 (typical player reaches VB at ~day 40, fastest ~day 22)." if ret else None)
     put(wi,f"F{r}",rr,BLUE,"#,##0.0"); put(wi,f"G{r}",tdt,BLUE,"0.00"); put(wi,f"H{r}",tdf,BLUE,"0.00"); put(wi,f"I{r}",gain,BLUE,"0.0"); put(wi,f"J{r}",karma,BLUE,"0")
     put(wi,f"K{r}",None,BLUE,"0.00")
 put(wi,"B46","Ascension (GA complete)"); put(wi,"C46","ASC"); put(wi,"G46",180,BLUE,"0"); put(wi,"H46",98,BLUE,"0")
@@ -329,10 +329,10 @@ for k in range(9):
     put(wc,f"C{r}",f"=Rebirth!G{s}",GREEN,"0.00"); put(wc,f"D{r}",f"=Rebirth!I{s}",GREEN,"0.00")
     put(wc,f"E{r}",f"=Rebirth!H{s}",GREEN,"0.00"); put(wc,f"F{r}",f"=Rebirth!J{s}",GREEN,"0.00")
     put(wc,f"G{r}",f"=Rebirth!K{s}",GREEN)
-put(wc,"A14","Goal: Void Breaking at ~30 days for the fastest player (27–33 OK) and 45–60 days for the typical one.",BOLD)
+put(wc,"A14","Goal (2026-10-21): Void Breaking at ~day 40 for the typical player (36–44 OK) and ~day 22 for the fastest (20–24 OK).",BOLD)
 vbrow=M0+1+6
-put(wc,"A15","Fastest VB day"); put(wc,"B15",f"=Rebirth!H{vbrow}",fmt="0.0"); put(wc,"C15",'=IF(AND(B15>=27,B15<=33),"OK","Retune")')
-put(wc,"A16","Typical VB day"); put(wc,"B16",f"=Rebirth!G{vbrow}",fmt="0.0"); put(wc,"C16",'=IF(AND(B16>=45,B16<=60),"OK","Retune")')
+put(wc,"A15","Fastest VB day"); put(wc,"B15",f"=Rebirth!H{vbrow}",fmt="0.0"); put(wc,"C15",'=IF(AND(B15>=20,B15<=24),"OK","Retune")')
+put(wc,"A16","Typical VB day"); put(wc,"B16",f"=Rebirth!G{vbrow}",fmt="0.0"); put(wc,"C16",'=IF(AND(B16>=36,B16<=44),"OK","Retune")')
 put(wc,"A17","Typical ÷ fastest (profile ratio)"); put(wc,"B17","=Inputs!B30/Inputs!B29",fmt="0.00"); put(wc,"C17","info")
 put(wc,"A19","2. Body vs the Qi realm (body trails Qi by about one step)",BOLD,fill=SEC)
 hdr(wc,20,["Moment","Typical body","Fastest body","Intended"])

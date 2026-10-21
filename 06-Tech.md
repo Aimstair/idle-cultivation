@@ -3,7 +3,7 @@
 > **✅ DECIDED: Flutter + Flame + Supabase.** Solo developer, AI-assisted for code and art. **No code until the plan is approved.**
 
 ## Requirements from the design
-- **Real mobile app** (iOS + Android) with **chibi 2D art** and lots of effects: auras, lightning tribulations, sword light, "pill cloud".
+- **Real mobile app** (Android and iOS; **Google Play launches first, the Apple App Store later**, decided 2026-10-21) with **chibi 2D art** and lots of effects: auras, lightning tribulations, sword light, "pill cloud".
 - **A backend at launch:** accounts, cloud save, server-validated saves, **leaderboards**. Later, a **player marketplace** (server-authoritative trades) and Sects.
 - **Big numbers** (Planes go far beyond 1e300), offline simulation, Routines, and data-driven content (hundreds of items, 26+ maps).
 - **Rewarded ads + IAP**, 5 languages, remote config for tuning.
@@ -54,7 +54,7 @@
 ## Save, Cloud & Anti-Cheat
 - **Local save:** a single serialized state with a `version` field. Autosave every 30 s, on app background, and on key actions. Keep 2 rotating backups.
 - **Migrations:** each version bump has a migration step. Never break old saves.
-- **Cloud save (v1.0):** Supabase Auth (Apple / Google sign-in, or guest upgraded later). Saves are uploaded periodically. On conflict, a "choose save" prompt.
+- **Cloud save (v1.0):** Supabase Auth (Google sign-in at the Play launch, Apple sign-in added with the iOS release, or guest upgraded later). Saves are uploaded periodically. On conflict, a "choose save" prompt.
 - **Server validation:**
   - **Leaderboard** submissions go through an Edge Function. It checks progression against the server clock and the maximum possible rates, and rejects impossible growth.
   - Offline time is validated against server time when online.
@@ -92,7 +92,8 @@
 - Debug menu: time acceleration (×10, ×100), grant resources, jump to realm.
 
 ## Decisions
-- **Guest play first.** Prompt to link Apple/Google after the first breakthrough.
+- **Guest play first.** Prompt to link a Google account (Apple once on iOS) after the first breakthrough.
+- **Stores:** Google Play first (Play Billing via RevenueCat, Play internal/closed testing tracks); the Apple App Store follows later with the same codebase.
 - **Local save:** JSON for v1.0. Switch to SQLite (`drift`) only if large inventories get slow.
 - **Leaderboards:** global plus a friends filter at launch. Regional seasons later if needed.
 - **Daily reset:** a fixed server time per region.

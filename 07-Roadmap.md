@@ -38,7 +38,8 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Life skills: **Mining + Alchemy**, worker slots
 - [ ] Tutorial (first 10 min) and unlock tips
 - [ ] **Game feel pass:** breakthrough flashes, loot bursts by rarity, number tick-ups, the offline chest reveal, the rebirth jackpot animation (see 01-GDD § Reward Cadence)
-- [ ] Rewarded ads (all placements) + IAP (Remove Ads, Starter Pack, Monthly Card, Jade packs)
+- [ ] Rewarded ads (all placements) + IAP (Remove Ads, Starter Pack, Monthly Card, Jade packs), set up for **Google Play Billing** first
+- [ ] **Google Play first** (decided 2026-10-21): Google Play Console account, app listing draft, internal testing track for the alpha builds. The Apple App Store comes later (M3)
 - [ ] Analytics, crash reporting, Remote Config
 - [ ] Local notifications
 - [ ] Final art for the MVP scope, SFX + music
@@ -61,17 +62,18 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Loadouts (3 one-tap gear sets)
 - [ ] Character appearance presets
 - [ ] Localization (5 languages)
-- [ ] Store page, trailer, ASO
-- [ ] **Closed beta (2–4 weeks before launch):** the full v1.0 build via TestFlight / Play internal testing, about 100–500 players. Checks retention, the economy, and crashes, then a final tuning pass. It's private, not a public soft launch
-- [ ] Worldwide launch on iOS + Android
+- [ ] Google Play store page, trailer, ASO (App Store page later)
+- [ ] **Closed beta (2–4 weeks before launch):** the full v1.0 build via Google Play closed testing (TestFlight only once the iOS build exists), about 100–500 players. Checks retention, the economy, and crashes, then a final tuning pass. It's private, not a public soft launch
+- [ ] Worldwide launch on **Google Play (Android) first**; the Apple App Store follows later (decided 2026-10-21)
 - **Beta KPI gates to proceed to launch:** D1 ≥ 40%, D7 ≥ 15%, crash-free ≥ 99.5%.
 - **Launch KPI targets:** D1 45%, D7 18%, D30 7%, ARPDAU ≥ $0.08.
-- **Content at launch:** realms 1–8 (Meridian Opening → Void Breaking) are about 6 weeks of first-life play, plus rebirth loops and the Karma tree. That's comfortably past the D30 target.
+- **Content at launch:** realms 1–8 (Meridian Opening → Void Breaking), reached around day 40 by a typical player and day 22 by the fastest, on the recommended rebirth route ([03-Economy](03-Economy.md)), then VB levels and rebirth loops until Mahayana ships about a month after launch. That covers the D30 target.
 
 ## M3: Post-launch (ongoing, ~6-week update cadence)
 - [ ] Sects (guilds): sect shop, co-op boss (async), Friends list + gifts, Sect-owned Meditation Site
 - [ ] Pet expeditions, event-only herbs
 - [ ] Tablet landscape support (later)
+- [ ] **iOS release on the Apple App Store** (after the Google Play launch is stable): Apple Developer account, Sign in with Apple, StoreKit via RevenueCat, TestFlight beta
 - [ ] Monthly events and a seasonal battle pass
 - [ ] Realms 9–10 (Mahayana, Great Ascension), Tribulations V–VI, then **Ascension** to the Immortal Plane (first expansion). Later Planes: one per major expansion (see content/16-Planes-Ascension)
 - [ ] **Player Marketplace** (future): trade materials and gear for Spirit Stones (see content/13-Sect-Events §5)

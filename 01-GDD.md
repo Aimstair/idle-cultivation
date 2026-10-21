@@ -59,9 +59,9 @@ Days below are for a **typical** player (40/30/30 split, no tapping), with the *
 - **First hour:** a level-up every 15–60 s, three realms (Meridian Opening → Qi Sea) in about 30 minutes of meditation, the first sword drop and the first Cultivation Ground. Foundation Establishment around the 1–2 h mark. Hooks the player.
 - **Day 1:** Golden Core and the first Heavenly Tribulation. Rebirth unlocks.
 - **Day ~4 (2):** the first Rebirth at Golden Core peak. **Day ~8 (4):** Nascent Soul. Spirit Fields are running.
-- **Days 8–23 (4–13):** two more lives in Nascent Soul (middle, then peak), each faster and stronger.
-- **Day ~32 (17):** Soul Formation. **Day ~53 (29):** Void Breaking, the top of the v1.0 launch content. The body is at Jade Flesh.
-- **Month 2+:** Mahayana (M3, ~day 71 (39)) and deeper rebirth loops. Each new life replays the fast early game at a higher multiplier.
+- **Days 8–20 (4–11):** two more lives in Nascent Soul (middle, then peak), each faster and stronger.
+- **Day ~27 (15):** Soul Formation. **Day ~40 (22):** Void Breaking, the top of the v1.0 launch content. The body has finished Jade Flesh.
+- **Month 2+:** Mahayana (M3, ~day 54 (29)) and deeper rebirth loops. Each new life replays the fast early game at a higher multiplier.
 
 ## Reward Cadence (the "rush")
 The rush comes from **how often** something good happens, not from racing through realms.

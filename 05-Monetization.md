@@ -114,5 +114,5 @@ Cosmetics, extra dungeon entries (max 2 per day), field and job speed-ups, shop 
 ## Decisions
 - **Remove Ads** gives no power bonus. It auto-claims ad rewards instead.
 - **Monthly Card** (subscription) stays the recurring product. *Immortal Cave* acts as the one-time "VIP" purchase.
-- **Free Jade:** about 1 cosmetic per month from play.
+- **Free Jade (corrected 2026-10-21):** an engaged free player earns about **1,300 Jade per month** (dailies ~25/day, Weekly Chest 80/week, the 28-day login calendar ~300 per cycle, Trial Tower chests, one-off first clears and achievements). That's intended: generous free premium currency helps retention, and Jade never buys power. At that rate a free player can afford a Jade dye or Auto-Breakthrough within the first month; paid Jade mostly buys time on convenience and cosmetics sooner.
 - **Battle pass:** post-launch (M3).

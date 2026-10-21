@@ -14,4 +14,4 @@ Replaces the "each level has a cap" rule. Applies to Qi (Meditate) and HP (Train
    - **Train:** shows the **HP gauge** with current / max only, **no cost tick and no cap line**; tap hint "Tap to train faster".
    - Breakthrough modals read "Qi 296K · cost 185K" instead of "% of cap"; "pool full" is no longer a requirement.
    - Tutorial: "**Tap** to open your meridians" (not hold).
-8. Pacing: total Qi to produce per level is about the same (cost + the Max growth needed to hold it). Re-checked and retuned in Balancing.xlsx on 2026-10-21 (fastest player reaches Void Breaking in ~30 days, typical ~53; 03-Economy).
+8. Pacing: total Qi to produce per level is about the same (cost + the Max growth needed to hold it). Re-checked and retuned in Balancing.xlsx on 2026-10-21 (typical player reaches Void Breaking around day 40, fastest around day 22; 03-Economy).

@@ -124,14 +124,14 @@ The route that reaches Void Breaking fastest (Balancing.xlsx, Rebirth sheet; mat
 | Life | Rebirth at | Qi × during this life | Length · typical | Length · fastest | Body at rebirth (typical) | Karma earned | Total Karma | Ends · typical | Ends · fastest |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | **Golden Core peak** (GC 9) | ×1.00 | ~4 days | ~2 days | Silver Marrow 2 | 2 + 3 = 5 | 5 | ~Day 4 | ~Day 2 |
-| 2 | **Nascent Soul 5** (middle) | ×1.50 | ~10 days | ~5 days | Silver Marrow 8 | 5 + 3 = 8 | **13** | ~Day 14 | ~Day 7.5 |
-| 3 | **Nascent Soul peak** (NS 9) | ×2.78 | ~9 days | ~5 days | Jade Flesh 1 | 5 + 6 = 11 | 24 | ~Day 23 | ~Day 13 |
-| 4 | No rebirth: push through SF (day ~32 · ~17) into **Void Breaking** (day **~53** · **~29**) | ×4.28 | — | — | Jade Flesh 9 at VB | (a VB rebirth later: 14 + 6–10) | | VB peak ≈ Mahayana's arrival (day ~71 · ~39) | |
+| 2 | **Nascent Soul 5** (middle) | ×1.50 | ~8 days | ~4.5 days | Silver Marrow 8 | 5 + 3 = 8 | **13** | ~Day 12 | ~Day 7 |
+| 3 | **Nascent Soul peak** (NS 9) | ×2.78 | ~8 days | ~4 days | Jade Flesh 1 | 5 + 6 = 11 | 24 | ~Day 20 | ~Day 11 |
+| 4 | No rebirth: push through SF (day ~27 · ~15) into **Void Breaking** (day **~40** · **~22**) | ×4.28 | — | — | Jade Flesh done at VB | (a VB rebirth later: 14 + 6–10) | | VB peak ≈ Mahayana's arrival (day ~54 · ~29) | |
 
-- **10 Karma arrives at the second rebirth** (day ~14 typical, ~7.5 fastest), so Map Memory (10) is a week-2–3 purchase once the cheap perks are bought.
+- **10 Karma arrives at the second rebirth** (day ~12 typical, ~7 fastest), so Map Memory (10) is a week-2–3 purchase once the cheap perks are bought.
 - Deep lives pay a lot: a Void Breaking rebirth gives 14 and a Mahayana rebirth gives 20, so the full tree (~222) is a roughly 3–4 month goal.
 - Life lengths include a ×1.25 overhead for materials, failed rolls and tribulations. The Qi multiplier doesn't speed up material farming, so a player who rebirths with few pills ready runs a little longer.
-- Variations are cheap: an extra rebirth at SF 5 costs ~1–2 days; skipping one of the two NS rebirths costs ~4–7 days; never rebirthing puts VB at day ~129 (typical).
+- Variations are cheap: an extra rebirth at SF 5 costs ~1–2 days; skipping one of the two NS rebirths costs ~2–7 days; never rebirthing puts VB at day ~87 (typical).
 
 **Respec:** free once. After that, 200 Jade or a Rebirth Token (event reward). This is the only Jade touchpoint, and it never buys Karma.
 
@@ -139,9 +139,9 @@ The route that reaches Void Breaking fastest (Balancing.xlsx, Rebirth sheet; mat
 | Phase | Recommendation |
 |---|---|
 | Life 1 | Push to **Golden Core Peak** (~16 h of meditation: day ~4 typical, ~2 fastest). Rebirth there (+0.5×). Buy Lingering Qi, and Steady Palm if you tap (Disciplined Routine if idling a lot) |
-| Life 2 | Reach Nascent Soul (day ~8 · ~4) and rebirth at **NS 5** (+1.28×, the next level takes ~7 h). Train the body into Silver Marrow. Take Lingering Qi 2 → Reincarnated Prodigy, and Iron Will |
+| Life 2 | Reach Nascent Soul (day ~8 · ~4) and rebirth at **NS 5** (+1.28×, the next level takes ~5 h). Train the body into Silver Marrow. Take Lingering Qi 2 → Reincarnated Prodigy, and Iron Will |
 | Life 3 | Rebirth at **Nascent Soul Peak** (+1.5×, ×4.28 in total). Body to Silver Marrow peak / Jade Flesh 1 for the Body multiplier. Map Memory once you have 10 Karma |
-| Life 4 | **Don't rebirth:** push through Soul Formation into **Void Breaking**, the top of v1.0 (day ~53 typical, ~29 fastest). Body to Jade Flesh. An SF rebirth only costs a day or two if you want the Karma |
+| Life 4 | **Don't rebirth:** push through Soul Formation into **Void Breaking**, the top of v1.0 (day ~40 typical, ~22 fastest). Body to Jade Flesh peak / Golden Body. An SF rebirth only costs a day or two if you want the Karma |
 | Lives 5+ (M3) | Rebirth deep (VB+ gives +5.7–7.5×) and aim for a new deepest realm each life. Deep rebirths dwarf early ones, so spamming shallow rebirths is inefficient by design |
 | Endgame | Once Great Ascension and Diamond Vajra Body are in reach, do one last strong life and **Ascend**. Dao Marks scale with √(Qi × Body multiplier), so the final rebirths still pay off |
 | Rule of thumb | Rebirth when **gain ≥ 25% of your current total multiplier** and the next level takes more than 4 h |

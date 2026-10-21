@@ -21,18 +21,18 @@ System overview: [02-Systems §2b](../02-Systems.md). Formulas: [03-Economy → 
 | 0 | Mortal Body | — | — | — | Starting state | — | M1 |
 | 1 | Copper Skin | 400 | ~1.2 h | ~1.2 h | DEF ×1.4 | Copper Ore ×20, Viper Blood ×3 | M1 |
 | 2 | Iron Bone | 12,500 | ~6.6 h | ~7.7 h | DEF ×1.4 | Iron Ore ×40, Flame Ape Blood ×3 | M1 |
-| 3 | Silver Marrow | 1,400,000 | ~110 h | ~118 h | DEF ×1.4, Tempering +10% (faster HP regen) | Spirit Crystal ×20, Thunder Hawk Blood ×3, Marrow Pill ×1 | M1 |
-| 4 | Jade Flesh | 45,000,000 | ~550 h | ~670 h | DEF ×1.4, +10% Physical ATK, Tempering +10% | Ice Jade ×10, Qilin Blood ×1, Wyrm Blood ×2 | M2 |
-| 5 | Golden Body | 400,000,000 | ~820 h | ~1,490 h | DEF ×1.4, +15% element resist, Tempering +10% | Starsilver ×30, Roc Blood ×3, Salamander Heart ×2 | M2 |
-| 6 | Diamond Vajra Body | 4.4B | ~1,500 h | ~3,000 h | DEF ×1.6, +20% tribulation resist, Tempering +10% | Void Stone ×40, Leviathan Blood ×3, Thunder Essence ×10 | M3 |
-| 7 | Immortal Body | 29B | ~1,700 h | ~4,700 h | DEF ×1.8, all stats +10%, Tempering +20% | Dragon-Vein Jade ×50, Dragon Blood ×3, Phoenix Blood ×3, Kirin Blood ×1 | M3 |
+| 3 | Silver Marrow | 1,100,000 | ~87 h | ~94 h | DEF ×1.4, Tempering +10% (faster HP regen) | Spirit Crystal ×20, Thunder Hawk Blood ×3, Marrow Pill ×1 | M1 |
+| 4 | Jade Flesh | 29,000,000 | ~357 h | ~451 h | DEF ×1.4, +10% Physical ATK, Tempering +10% | Ice Jade ×10, Qilin Blood ×1, Wyrm Blood ×2 | M2 |
+| 5 | Golden Body | 290,000,000 | ~595 h | ~1,046 h | DEF ×1.4, +15% element resist, Tempering +10% | Starsilver ×30, Roc Blood ×3, Salamander Heart ×2 | M2 |
+| 6 | Diamond Vajra Body | 3.2B | ~1,094 h | ~2,139 h | DEF ×1.6, +20% tribulation resist, Tempering +10% | Void Stone ×40, Leviathan Blood ×3, Thunder Essence ×10 | M3 |
+| 7 | Immortal Body | 21B | ~1,242 h | ~3,381 h | DEF ×1.8, all stats +10%, Tempering +20% | Dragon-Vein Jade ×50, Dragon Blood ×3, Phoenix Blood ×3, Kirin Blood ×1 | M3 |
 
-*Hours of **Train** activity in a **first life** (Body multiplier ×1), typical bonuses, excluding material farming and the refill after battles. Retuned 2026-10-21 with the Qi pacing ([03-Economy → Body Cultivation Pacing](../03-Economy.md)). The body resets every life, and each life trains faster with the Body multiplier, so on the recommended rebirth route (typical, ~3.6 h of training per day): Copper Skin done in the first session, Iron Bone by day ~2, Silver Marrow 2 at the first rebirth (day ~4) and done around the NS-peak rebirth (day ~23), **Jade Flesh 9 at Void Breaking (day ~53)**, Golden Body well under way when Mahayana arrives (day ~71). The fastest player's body trails a bit more (Jade Flesh 6 at VB, day ~29).
+*Hours of **Train** activity in a **first life** (Body multiplier ×1), typical bonuses, excluding material farming and the refill after battles. Retuned 2026-10-21 with the Qi pacing ([03-Economy → Body Cultivation Pacing](../03-Economy.md)). The body resets every life, and each life trains faster with the Body multiplier, so on the recommended rebirth route (typical, ~3.6 h of training per day): Copper Skin done in the first session, Iron Bone by day ~2, Silver Marrow 2 at the first rebirth (day ~4) and done around the NS-peak rebirth (day ~20), **Jade Flesh done at Void Breaking (day ~40)**, Golden Body well under way when Mahayana arrives (day ~54). The fastest player's body trails a bit more (Jade Flesh 5 at VB, day ~22).
 
 **Body and the realm ladder:**
 - Body Cultivation unlocks at Qi Condensation 1 (about 6 min in).
 - **Ascension** from Great Ascension needs **Diamond Vajra Body or higher** ([16-Planes-Ascension](16-Planes-Ascension.md)). Diamond Vajra Body (M3) is paced for the Mahayana–Great Ascension stretch, before the day ~180 first-Ascension target.
-- Immortal Body (~4,700 h of first-life training) is only reached with rebirth Body multipliers.
+- Immortal Body (~3,400 h of first-life training) is only reached with rebirth Body multipliers.
 
 - **Max HP** is the pool, with no cap. The cost of each layer comes from the cost scale `cap = 0.76 × work` (Vessel Model, [03-Economy](../03-Economy.md)). Each stage starts Max HP at the next stage's base, which is the big HP jump players feel on a stage breakthrough. (The old fixed "HP ×1.6 per stage" is replaced by the cost ladder. Tune the stage bases so the jump still feels about that size.)
 - **DEF:** ×1.06 per layer, plus the stage multiplier above.

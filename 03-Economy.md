@@ -5,7 +5,7 @@
 |---|---|---|---|
 | **Qi** | Soft, primary | Cultivation per second | Levels, breakthroughs |
 | **Spirit Stones** | Soft, main currency | Combat, salvage, dailies, selling | Forging/enhancing, shop, field plots, worker upgrades |
-| **Jade** | Premium | IAP, dailies, achievements, events (free players earn about 1 cosmetic's worth per month) | Cosmetics, convenience (extra dungeon entry, field speed-up, the Auto-Breakthrough toggle), shop refresh |
+| **Jade** | Premium | IAP, dailies, achievements, events. An engaged free player earns **~1,300 Jade per month** (see Decisions) | Cosmetics, convenience (extra dungeon entry, field speed-up, the Auto-Breakthrough toggle), shop refresh |
 | **Materials** | Crafting | Life skills, combat, dungeons | Forging, alchemy, cooking, breakthroughs |
 | **Insight** | Pity counter | Failed breakthroughs | Consumed on next attempt (+5% each) |
 | **Comprehension** | Technique XP | Duplicate manuals | Technique levels |
@@ -58,12 +58,12 @@ After a realm breakthrough, Max Qi becomes **max(current Max, `cap(R+1, 1) / 1.1
 | Qi Sea | 250 | ×2 |
 | Foundation Establishment | 12,000 | ×5 |
 | Golden Core | 400,000 | ×25 |
-| Nascent Soul | **20,000,000** (was 13M) | ×125 |
-| Soul Formation | **550,000,000** (was 130M) | ×625 |
-| Void Breaking | **4.0 × 10⁹** (was 1.6 × 10⁹) | ×3,125 |
+| Nascent Soul | **15,000,000** (was 13M) | ×125 |
+| Soul Formation | **350,000,000** (was 130M) | ×625 |
+| Void Breaking | **3.0 × 10⁹** (was 1.6 × 10⁹) | ×3,125 |
 | Mahayana | 2.7 × 10¹⁰ | ×15,625 |
 | Great Ascension | 4.6 × 10¹¹ | ×78,125 |
-*NS, SF and VB were retuned on 2026-10-21 in [Balancing.xlsx](Balancing.xlsx) (Vessel Model v2 + the recommended rebirth route) so the fastest player reaches Void Breaking in ~30 days and a typical one in ~53 ("Resulting milestones" below). MA and GA keep their old values (M3 content, retune when built). **The spreadsheet is the source of truth.***
+*NS, SF and VB were retuned on 2026-10-21 in [Balancing.xlsx](Balancing.xlsx) (Vessel Model v2 + the recommended rebirth route) so a typical player reaches Void Breaking around day 40 and the fastest around day 22 ("Resulting milestones" below). MA and GA keep their old values (M3 content, retune when built). **The spreadsheet is the source of truth.***
 Later Planes restart their own BASE/REALM_RATE ladders ([content/16-Planes-Ascension](content/16-Planes-Ascension.md)).
 
 ### Qi rate
@@ -72,8 +72,8 @@ rate(R, L) = 1.0 × REALM_RATE[R] × 1.10^(L−1) × EXT
 ```
 - `REALM_RATE[R]`: realm multiplier from the table above. The three short opening realms ramp up to the old ×5-per-realm curve from Foundation Establishment on.
 - `1.10^(L−1)`: per-level growth. This is deliberately **below** cost growth (1.15), so each level takes a bit longer than the last, and a breakthrough feels like a big release.
-- `EXT`: product of all bonuses (technique, pills, pets, fields, achievements). The pacing table assumes a typical player at **1.0 / 1.5 / 2.5 / 4.0** in realms 1–4.
-- `EXT` now includes the **Cultivation Ground** multiplier (best unlocked Meditation Site or Training Ground: about ×1.1 / ×1.3 / ×1.5 / ×1.65 in realms 1–4). Together with accessory stats and techniques, this makes up the 1.0 / 1.5 / 2.5 / 4.0 assumption. Re-check this in the balancing spreadsheet, since all three stack multiplicatively.
+- `EXT`: product of all bonuses (technique, pills, pets, fields, achievements). The pacing model uses the EXT budget from Balancing.xlsx (EXT_Budget): **MO 1.0 · QC 1.16 · QS 1.18 · FE 2.0 · GC 2.9 · NS 4.3 · SF 7.8 · VB 13.8** (updated 2026-10-21; the old "1.0 / 1.5 / 2.5 / 4.0" note no longer matched the budget).
+- `EXT` now includes the **Cultivation Ground** multiplier (best unlocked Meditation Site or Training Ground: about ×1.1 / ×1.3 / ×1.5 / ×1.65 in realms 1–4). Together with accessory stats, techniques, achievements and element match, this makes up the EXT budget above (all stack multiplicatively).
 - `EXT` also includes **achievement bonuses: up to +300% Qi** (×4) at full completion. It's a long-term chase that ramps slowly, so the early-realm assumption barely changes, but the spreadsheet must model achievement progress over time.
 - The **Rebirth multiplier** is applied on top of `EXT`. The pacing table below is for the **first life** (multiplier ×1).
 
@@ -123,20 +123,20 @@ Vessel Model v2, the player breaks through as soon as current Qi covers the cost
 | Golden Core | 7 | 562,536 | 127.9 | 1.7 h | 14.2 h |
 | Golden Core | 8 | 646,917 | 140.6 | 1.8 h | 16.0 h |
 | Golden Core | 9 → BT | 1,293,834 | 154.7 | 5.8 h | 21.8 h |
-| Nascent Soul | 1 | 12,160,000 | 533.6 | 6.3 h | 28.1 h |
-| Nascent Soul | 2 | 13,984,000 | 587.0 | 7.7 h | 35.8 h |
-| Nascent Soul | 3 | 16,081,600 | 645.7 | 9.6 h | 45.5 h |
-| Nascent Soul | 4 | 18,493,840 | 710.2 | 10.1 h | 55.5 h |
-| Nascent Soul | 5 | 21,267,916 | 781.3 | 10.5 h | 66.0 h |
-| Nascent Soul | 6 | 24,458,103 | 859.4 | 11.0 h | 77.0 h |
-| Nascent Soul | 7 | 28,126,819 | 945.3 | 11.5 h | 88.5 h |
-| Nascent Soul | 8 | 32,345,842 | 1,039.9 | 12.0 h | 100.6 h |
-| Nascent Soul | 9 → BT | 64,691,683 | 1,143.8 | 39.3 h | 139.8 h |
+| Nascent Soul | 1 | 9,120,000 | 533.6 | 4.7 h | 26.5 h |
+| Nascent Soul | 2 | 10,488,000 | 587.0 | 5.8 h | 32.3 h |
+| Nascent Soul | 3 | 12,061,200 | 645.7 | 7.2 h | 39.5 h |
+| Nascent Soul | 4 | 13,870,380 | 710.2 | 7.5 h | 47.1 h |
+| Nascent Soul | 5 | 15,950,937 | 781.3 | 7.9 h | 55.0 h |
+| Nascent Soul | 6 | 18,343,578 | 859.4 | 8.2 h | 63.2 h |
+| Nascent Soul | 7 | 21,095,114 | 945.3 | 8.6 h | 71.9 h |
+| Nascent Soul | 8 | 24,259,381 | 1,039.9 | 9.0 h | 80.9 h |
+| Nascent Soul | 9 → BT | 48,518,763 | 1,143.8 | 29.5 h | 110.3 h |
 
-Soul Formation (first life: levels ~19–36 h, peak ~118 h) and Void Breaking (levels ~16–30 h) are only reached in a later life, where the Qi multiplier divides these times (life 4 on the recommended route: ×4.28 → SF levels 4–8 h, VB levels 4–7 h).
+Soul Formation (first life: levels ~12–23 h, peak ~75 h) and Void Breaking (levels ~12–22 h, peak ~73 h) are only reached in a later life, where the Qi multiplier divides these times (life 4 on the recommended route: ×4.28 → SF and VB levels about 3–5 h, peaks ~17 h).
 
 ### Resulting milestones (retuned 2026-10-21)
-**Goal (user, 2026-10-21):** v1.0 tops out at **Void Breaking**, and the next realms ship about a month after launch. The **fastest** realistic player should reach Void Breaking in **about 30 days**; a **typical** player lands later. Both follow the **recommended rebirth route** ([content/12-Rebirth](content/12-Rebirth.md)): rebirth at **GC peak → NS 5 → NS peak**, then the fourth life pushes through SF into VB.
+**Goal (user, 2026-10-21):** v1.0 tops out at **Void Breaking**, and the next realms ship about a month after launch. A **typical** player should reach Void Breaking around **day 40**, the **fastest** realistic player around **day 22**. The first session and day 1 stay as they were. Both follow the **recommended rebirth route** ([content/12-Rebirth](content/12-Rebirth.md)): rebirth at **GC peak → NS 5 → NS peak**, then the fourth life pushes through SF into VB.
 
 **Two player profiles** (Balancing.xlsx, Inputs):
 | Profile | Effective h/day | Split (Meditate / Train / Battle) | Extras | Qi-equivalent meditation per day |
@@ -144,17 +144,17 @@ Soul Formation (first life: levels ~19–36 h, peak ~118 h) and Void Breaking (l
 | **Typical** | 12 (3–6 check-ins, 8 h offline cap) | 40 / 30 / 30 | No tapping, no ad boosts | 12 × 0.40 = **4.8 h** |
 | **Fastest** (dedicated, free-to-play) | 14 (checks in every few hours, collects right before and after sleep) | 45 / 30 / 25 | Qi Surge ads (×2 for 2 h, 3/day): ~2 h land on Meditate → +2 h. Taps ~5 min/day at ~6 taps/s = 1,800 taps × 1 s of rate → +0.5 h | 6.3 + 2 + 0.5 = **8.8 h** |
 
-Both profiles also pay a **gate overhead ×1.25** on Qi time (materials, failed success rolls, tribulation prep; the old notes said +20–40%). So a calendar day gives 4.8 ÷ 1.25 = **3.84 h** (typical) or 8.8 ÷ 1.25 = **7.04 h** (fastest) of first-life-equivalent Qi time. The typical player is therefore 8.8 ÷ 4.8 = **1.83×** slower than the fastest on the same route: **fastest VB ≈ day 29 → typical VB ≈ day 53**. Typical ~53 (inside the 45–60 window) was chosen because it falls straight out of the two profiles; nothing else differs between them.
+Both profiles also pay a **gate overhead ×1.25** on Qi time (materials, failed success rolls, tribulation prep; the old notes said +20–40%). So a calendar day gives 4.8 ÷ 1.25 = **3.84 h** (typical) or 8.8 ÷ 1.25 = **7.04 h** (fastest) of first-life-equivalent Qi time. The typical player is 8.8 ÷ 4.8 = **1.83×** slower than the fastest on the same route, which is why ~40 and ~22 go together.
 
 **The maths (Qi hours on the route):**
 | Life | Rebirth at | Qi × during life | Qi h in this life | Ends at (Qi h) | Typical: ends day | Fastest: ends day |
 |---|---|---|---|---|---|---|
 | 1 | GC peak (GC 9) | ×1.00 | 16.0 | 16.0 | 4.2 | 2.3 |
-| 2 | NS 5 | ×1.50 (+0.50) | 55.5 ÷ 1.50 = 37.0 | 53.0 | 13.8 | 7.5 |
-| 3 | NS peak (NS 9) | ×2.78 (+1.28) | 100.6 ÷ 2.78 = 36.2 | 89.2 | 23.2 | 12.7 |
-| 4 | — (push to VB, then MA) | ×4.28 (+1.50) | SF at 139.8 ÷ 4.28 = 32.7 → **121.9**; VB at 494.1 ÷ 4.28 = 115.5 → **204.7**; MA at 787 ÷ 4.28 = 184 → **273.2** | | SF 31.7 · VB **53.3** · MA 71.1 | SF 17.3 · VB **29.1** · MA 38.8 |
+| 2 | NS 5 | ×1.50 (+0.50) | 47.1 ÷ 1.50 = 31.4 | 47.4 | 12.3 | 6.7 |
+| 3 | NS peak (NS 9) | ×2.78 (+1.28) | 80.9 ÷ 2.78 = 29.1 | 76.5 | 19.9 | 10.9 |
+| 4 | — (push to VB, then MA) | ×4.28 (+1.50) | SF at 110.3 ÷ 4.28 = 25.8 → **102.3**; VB at 335.7 ÷ 4.28 = 78.4 → **155.0**; MA at 555.4 ÷ 4.28 = 129.8 → **206.3** | | SF 26.6 · VB **40.4** · MA 53.7 | SF 14.5 · VB **22.0** · MA 29.3 |
 
-Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8).
+Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8). Checked with pycel (`tools/balancing/verify.py`) on Balancing.xlsx.
 
 | Milestone | First life meditation | Typical (route) | Fastest (route) |
 |---|---|---|---|
@@ -165,11 +165,11 @@ Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8).
 | Reach Golden Core | ~4.3 h | **Day 1** | **Day 1** (~0.6) |
 | First rebirth (GC peak) | ~16 h | Day ~4 | Day ~2 |
 | Reach Nascent Soul (life 2) | — | **Day ~8** | **Day ~4** |
-| Reach Soul Formation (life 4) | — | **Day ~32** | **Day ~17** |
-| Reach Void Breaking (life 4) | — | **Day ~53** | **Day ~29** |
-| Reach Mahayana (M3, if life 4 continues) | — | Day ~71 | Day ~39 |
+| Reach Soul Formation (life 4) | — | **Day ~27** | **Day ~15** |
+| Reach Void Breaking (life 4) | — | **Day ~40** | **Day ~22** |
+| Reach Mahayana (M3, if life 4 continues) | — | Day ~54 | Day ~29 |
 
-Without any rebirth, the typical player would need ~129 days to reach VB: rebirths are the intended path, and the Rebirth screen's advice tag nudges the route above.
+Without any rebirth, the typical player would need ~87 days to reach VB: rebirths are the intended path, and the Rebirth screen's advice tag nudges the route above.
 
 ### Pacing philosophy: fast start, steady later (decided)
 | Phase | Pace | Where the rush comes from |
@@ -179,9 +179,9 @@ Without any rebirth, the typical player would need ~129 days to reach VB: rebirt
 | Day 8+ | Steady | Levels take hours, realms take days, but every session has small wins: drops, crafts, perks, harvests |
 | Rebirths | Spikes | Each new life replays the fast early realms at ×1.5 → ×2.8 → ×4.3 speed |
 
-Why not faster: v1.0 ends at Void Breaking, and Mahayana ships about a month after launch. The fastest player arrives at VB around day 29, just as the next realms land; typical players get there in their second month. The rush comes from **reward frequency and feedback**, not from burning through realms ([01-GDD § Reward Cadence](01-GDD.md)).
+Why not faster: v1.0 ends at Void Breaking, and Mahayana ships about a month after launch. The fastest player arrives at VB around day 22 and finishes it about when Mahayana lands (~day 29); typical players reach VB around day 40. The rush comes from **reward frequency and feedback**, not from burning through realms ([01-GDD § Reward Cadence](01-GDD.md)).
 
-**Retune 2026-10-21 (what changed):** under Vessel Model v2 the old constants put the fastest player at VB by ~day 16 (typical ~29) once rebirths were counted; the old "VB day ~40" figure was a first-life, no-rebirth number. To hit "fastest ≈ 30 days" the mid-game was lengthened: `BASE[NS]` 13M → **20M**, `BASE[SF]` 130M → **550M**, `BASE[VB]` 1.6B → **4.0B** (so VB lasts until MA, instead of being shorter than SF). FE and GC (the first session and day 1) are unchanged. MA and GA keep their old BASE (M3; retune when they're built).
+**Retune 2026-10-21 (what changed):** under Vessel Model v2 the old constants put VB at ~day 29 (typical) / ~16 (fastest) once rebirths were counted; the old "VB day ~40" figure was a first-life, no-rebirth number. Target set by the user: typical ~40, fastest ~22. Changes: `BASE[NS]` 13M → **15M**, `BASE[SF]` 130M → **350M**, `BASE[VB]` 1.6B → **3.0B** (so VB lasts until Mahayana arrives, instead of being shorter than SF). FE and GC (the first session and day 1) are unchanged. MA and GA keep their old BASE (M3; retune when built).
 
 **Notes:**
 - The Qi times include no tapping for the typical player. Real tapping (each tap = 1 s of rate) and ad boosts move a player toward the fastest column.
@@ -202,13 +202,13 @@ The body **resets every life** too, so it's paced on the same rebirth route as Q
 |---|---|---|---|---|
 | Copper Skin | 400 | ~1.2 h | ~1.2 h | Done in the first session, during FE |
 | Iron Bone | 12,500 | ~6.6 h | ~7.7 h | Done in Golden Core, life 1 (day ~2 · ~2) |
-| Silver Marrow | **1,400,000** (was 300,000) | ~110 h | ~118 h | Silver 2 at the first rebirth, Silver 8 at the second; done around NS peak (life 3, day ~23 · fastest Silver 8) |
-| Jade Flesh | **45,000,000** (was 4.7M) | ~550 h | ~670 h | Jade 3 at SF reach (day ~32), **Jade 9 at VB reach (day ~53)** · fastest Jade 6 at VB (day ~29) |
-| Golden Body | **4.0 × 10⁸** (was 77M) | ~820 h | ~1,490 h | Golden 7 at MA reach (day ~71) · fastest Jade 9 (day ~39) |
-| Diamond Vajra Body | **4.4 × 10⁹** (was 840M) | ~1,500 h | ~3,000 h | MA–GA (M3) |
-| Immortal Body | **2.9 × 10¹⁰** (was 5.5B) | ~1,700 h | ~4,700 h | GA and beyond (M3) |
+| Silver Marrow | **1,100,000** (was 300,000) | ~87 h | ~94 h | Silver 2 at the first rebirth (day ~4), Silver 8 at the second (day ~12); done around the NS-peak rebirth (life 3, day ~20) · fastest Silver 8 there |
+| Jade Flesh | **29,000,000** (was 4.7M) | ~357 h | ~451 h | Jade 3 at SF reach (day ~27), **done at VB reach (day ~40)** · fastest Jade 5 at VB (day ~22) |
+| Golden Body | **2.9 × 10⁸** (was 77M) | ~595 h | ~1,046 h | Golden 7 at MA reach (day ~54) · fastest Jade 9 (day ~29) |
+| Diamond Vajra Body | **3.2 × 10⁹** (was 840M) | ~1,094 h | ~2,139 h | MA–GA (M3) |
+| Immortal Body | **2.1 × 10¹⁰** (was 5.5B) | ~1,242 h | ~3,381 h | GA and beyond (M3) |
 
-**Design intent:** the body stage trails the Qi realm by about one step, so the player always feels "my body needs to catch up" before a tribulation. Durations exclude the time spent farming breakthrough materials. The fastest player trains less per day relative to their Qi pace, so their body trails by a bit more (Jade 6 at VB); Training more, Beast Blood and baths close the gap.
+**Design intent:** the body stage trails the Qi realm by about one step, so the player always feels "my body needs to catch up" before a tribulation. Durations exclude the time spent farming breakthrough materials. The fastest player trains less per day relative to their Qi pace, so their body trails by a bit more (Jade 5 at VB); Training more, Beast Blood and baths close the gap.
 
 ## Rebirth
 ### Multipliers gained: Qi and Body, both stacking
@@ -237,7 +237,7 @@ REALM_GAIN starts at Golden Core, and STAGE_GAIN starts at Iron Bone (body runs 
 - **Body is now rewarded:** a player who rebirths at Nascent Soul peak with an Iron Bone body gets +1.5× Qi but only +0.28–0.5× Body. Training the body before rebirthing pays off.
 - **Example:** first life to Golden Core peak (~16 h of meditation). Rebirth gives ×1.5 Qi. Second life reaches the same point in about 11 h, then pushes on to NS 5 (+1.28, total ×2.78); a third life to NS peak adds +1.5 (total ×4.28). That's the recommended route ([content/12-Rebirth](content/12-Rebirth.md)).
 - **Balance watch:** stacking makes later lives much faster than the old rule did (for example, ×4.5 Qi after three early lives). Check the realm targets in [content/00-Registry](content/00-Registry.md) in the balancing spreadsheet, and lower `REALM_GAIN` if lives 4+ fly by.
-- **Break-even check (2026-10-21 constants):** to reach Soul Formation, pushing straight through Nascent Soul takes ~140 h of meditation; rebirthing at the Golden Core peak first takes 16 + 140 ÷ 1.5 ≈ 109 h. The first rebirth is worth it, but not free: it delays the first Nascent Soul from day ~6 to day ~8 (typical). The full route (GC peak → NS 5 → NS peak → VB) is the fastest found: skipping one of the NS rebirths costs ~4 days (fastest) / ~7 days (typical), an extra rebirth at SF 5 costs only ~1–2 days, and never rebirthing costs months (VB at day ~129 typical).
+- **Break-even check (2026-10-21 constants):** to reach Soul Formation, pushing straight through Nascent Soul takes ~110 h of meditation; rebirthing at the Golden Core peak first takes 16 + 110 ÷ 1.5 ≈ 90 h. The first rebirth is worth it, but not free: it delays the first Nascent Soul from day ~6 to day ~8 (typical). The full route (GC peak → NS 5 → NS peak → VB) is the fastest found: skipping one of the NS rebirths costs ~2–4 days (fastest) / ~3–7 days (typical), an extra rebirth at SF 5 costs ~1–2 days, and never rebirthing more than doubles the time (VB at day ~87 typical).
 
 ### Karma (M2)
 **Karma stacks by realm reached.** Each realm you reach before rebirthing adds its own Karma on top of the realms before it:
@@ -285,7 +285,7 @@ Numbers grow large past Soul Formation. Use suffixes K, M, B, T, then aa, ab… 
 ## Decisions
 - **Qi overflow:** resolved by the Vessel Model v2. Max Qi has no cap, so nothing overflows; whatever's left in the pool after a breakthrough spend stays and can pay the next cost (chained breakthroughs).
 - **Offline combat efficiency:** 80%.
-- **Free Jade:** yes, about 1 cosmetic per month from dailies, achievements, and events.
+- **Free Jade (corrected 2026-10-21):** an engaged free player earns about **1,300 Jade per month**: daily quests ~25/day (+20 for all 5, +5 from the offline-gains quest) ≈ 750; Weekly Chest 80/week (30 + 50) ≈ 340; the 28-day login calendar ~300 per cycle; plus Trial Tower weekly chests and one-offs (tribulation first clears, main quest, achievements). **This is intended:** a generous free premium currency is a retention tool. It buys cosmetics and convenience only (never Qi, realms or power), so it doesn't touch the pacing above. The old line "about 1 cosmetic per month" was wrong.
 - **Minimum rebirth point:** Golden Core.
 - **Achievements:** up to +300% Qi in total (counted in `EXT`).
 - **Heaven's Favor:** +10% per rank, 3 ranks.

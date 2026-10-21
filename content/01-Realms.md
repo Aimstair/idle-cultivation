@@ -37,9 +37,9 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 | 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~32 min of meditation (~1–2 h of play) | Day 1 | M0 |
 | 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~4.3 h of meditation) | Day 1 (~0.6) | M1 |
 | 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~8 (life 2) | Day ~4 | M2 |
-| 7 | Soul Formation | 625 | 39 | 50% | Day ~32 (life 4) | Day ~17 | M2 |
-| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~53** (life 4) | **Day ~29** | M2 (top of v1.0) |
-| 9 | Mahayana | 15,625 | 244 | 40% | Day ~71 | Day ~39 | M3 |
+| 7 | Soul Formation | 625 | 39 | 50% | Day ~27 (life 4) | Day ~15 | M2 |
+| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~40** (life 4) | **Day ~22** | M2 (top of v1.0) |
+| 9 | Mahayana | 15,625 | 244 | 40% | Day ~54 | Day ~29 | M3 |
 | 10 | Great Ascension | 78,125 | 610 | 35% | Day ~110 (target) | Day ~60 (target) | M3 |
 | → | **Ascension** (Immortal Plane) | new Plane ladder | — | 30% | Day ~180 (target) | Day ~100 (target) | M3+ |
 
@@ -119,19 +119,19 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
 - **Unlocks:** Pets, 3rd worker slot, Dungeon 3.
 - **Gate out:** Soul Nurturing Pill (Alchemy 50) + Soul Lotus ×3 → **Tribulation III**.
 - **Visual:** a translucent miniature of the character floats above the head while meditating. Elder robe.
-- **Pacing:** 6–12 h per level and ~39 h for the peak in a first life (~118 h total). It's first reached in life 2 at ×1.5 (4–8 h per level), and life 3 at ×2.8 runs it at 2–4 h per level.
+- **Pacing:** 5–9 h per level and ~30 h for the peak in a first life (~89 h total). It's first reached in life 2 at ×1.5 (3–6 h per level), and life 3 at ×2.8 runs it at 2–3 h per level.
 
 ### 7. Soul Formation (化神)
 *"Your soul expands beyond your body. You sense everything within a hundred li."*
 - **Unlocks:** Sect, combat art slot 3, Dungeon 4.
 - **Gate out:** Void Pill (Alchemy 60) → **Tribulation IV**.
 - **Visual:** a soul-sense ripple ring pulses around the character. Eyes glow.
-- **Pacing:** first reached in life 4 (×4.28 Qi on the recommended route): 4–8 h per level, ~28 h for the peak. Day ~32 typical, ~17 fastest.
+- **Pacing:** first reached in life 4 (×4.28 Qi on the recommended route): 3–5 h per level, ~17 h for the peak. Day ~27 typical, ~15 fastest.
 
 ### 8. Void Breaking (破虚)
 *"You strike, and space itself cracks. The void is no longer a wall but a door."*
 - **Unlocks:** Reforge tier 2, 2nd cultivation-method slot, Dungeon 5.
-- **Pacing:** the top of the v1.0 launch content. Reached around day ~53 (typical) / ~29 (fastest); at ×4.28, 4–7 h per level and ~23 h for the peak, so a life-4 player finishes it around the time Mahayana ships (day ~71 / ~39).
+- **Pacing:** the top of the v1.0 launch content. Reached around day ~40 (typical) / ~22 (fastest); at ×4.28, 3–5 h per level and ~17 h for the peak, so the fastest life-4 player finishes it around the time Mahayana ships (day ~29; typical ~54).
 - **Gate out:** Mahayana Pill (Alchemy 70) → **Tribulation V**.
 - **Visual:** cracks of starry void flicker around the silhouette.
 

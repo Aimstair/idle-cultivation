@@ -1,6 +1,7 @@
 """Evaluates every formula in Balancing.xlsx with pycel and prints the checks.
 Needs `pip install pycel`. Without pycel, run tools/balancing/tune.py (Python mirror of the model)."""
 import sys
+sys.stdout.reconfigure(encoding="utf-8")
 from pycel import ExcelCompiler
 from openpyxl import load_workbook
 p=sys.argv[1] if len(sys.argv)>1 else "Balancing.xlsx"
