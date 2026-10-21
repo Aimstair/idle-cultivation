@@ -60,7 +60,10 @@ Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money neve
 | Extra dungeon entry | 20 | 2 per day per dungeon (plus 2 by ad) |
 | Sword Pavilion refresh | 20 | 3 per day |
 | Karma perk respec | 200 | First respec free |
-| Field / job speed-up (−30 min) | 10 | — |
+| Speed-up (−30 min) on any timer: worker jobs (Mining, Alchemy, Forge), Spirit Fields, incubator | 10 | — |
+| "Finish now" on any timer | 10 per 30 min left (rounded up) | — |
+| Instant injury cure (Qi Deviation or Internal Injury, all stacks) | 30 | — (injuries also heal on their own in 5 min) |
+| **Jade instead of an ad** on every rewarded placement (offline ×2, +10% breakthrough chance, Qi Surge, daily chest, dungeon entry, speed-up) | 20 (speed-up: 10) | Same daily caps as the ad, shared with it |
 | Bag +10 slots | 100 → 200 → 300 (each step) | 3 purchases |
 | **Auto-Breakthrough** (permanent toggle) | 300 | One-time; kept through every rebirth (and Ascension) |
 
@@ -84,7 +87,7 @@ Your **realm aura is always free**; robes change with each realm and the chosen 
 Character creation (board F63) lets the player pick any one dye for free; that dye stays owned. All other dyes follow the table.
 
 ### What Jade buys
-Cosmetics, extra dungeon entries (max 2 per day), field and job speed-ups, shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
+Cosmetics, extra dungeon entries (max 2 per day), speed-ups on every timer, instant injury cures, **Jade in place of any rewarded ad** (same caps), shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
 **Never:** Qi, Tempering, levels, breakthrough success, Karma, rebirth multipliers, or exclusive power gear.
 
 ### Rebirth & Body
