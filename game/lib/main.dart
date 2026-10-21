@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'app/env.dart';
 import 'app/providers.dart';
 import 'app/router/routes.dart';
+import 'l10n/app_localizations.dart';
 
 void main() => bootstrap(const Env(Flavor.dev));
 
@@ -42,6 +43,8 @@ class _IdleCultivationAppState extends ConsumerState<IdleCultivationApp> with Ti
         title: 'Idle Cultivation',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF120806)),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
         routerConfig: router,
       );
 }

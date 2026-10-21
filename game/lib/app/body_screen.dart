@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/data.dart';
 import '../core/sim.dart';
+import '../l10n/app_localizations.dart';
 import 'controller.dart';
 import 'sheets.dart';
 import 'ui.dart';
@@ -166,11 +167,11 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
   }
 
   Widget _tapHint() => RosePill(pad: const EdgeInsets.fromLTRB(10, 3, 10, 2), border: kGold,
-      child: Text('Tap to train faster', style: baloo(12, color: kCream)));
+      child: Text(L10n.of(context).tapToTrainFaster, style: baloo(12, color: kCream)));
 
   Widget _temperButton(BuildContext context) {
     final s = g.state, sim = g.sim;
-    var title = 'Temper Through';
+    var title = L10n.of(context).temperThrough;
     String sub;
     var lit = false;
     VoidCallback onTap = () => g.audio.sfx('ui_error');
@@ -181,7 +182,7 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
       // F02: the plaque shows only the destination; whether HP covers the cost is revealed on tap.
       final st = sim.bodyStatus;
       final next = s.bodyLayer >= 9 ? (s.bodyStage + 1 < bodyStages.length ? bodyStages[s.bodyStage + 1].name : '') : '${_stageNames[s.bodyStage]} ${s.bodyLayer + 1}';
-      sub = '→ $next';
+      sub = L10n.of(context).toDestination(next);
       lit = true;
       switch (st) {
         case BtStatus.ready:

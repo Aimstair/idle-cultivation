@@ -9,6 +9,7 @@ import '../core/model.dart';
 import '../core/sim.dart';
 import 'controller.dart';
 import 'env.dart';
+import '../l10n/app_localizations.dart';
 import 'sheets.dart';
 import 'ui.dart';
 
@@ -322,7 +323,7 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
   }
 
   Widget _tapHint() => RosePill(pad: const EdgeInsets.fromLTRB(10, 3, 10, 2), border: kGold,
-      child: Text('Tap to gather Qi', style: baloo(12, color: kCream)));
+      child: Text(L10n.of(context).tapToGatherQi, style: baloo(12, color: kCream)));
 
   // ------------------------------------------------------------------ the hero action
   Widget _breakThrough(BuildContext context) {
@@ -332,8 +333,8 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
     final target = gate ? (s.realm + 1 < realms.length ? realms[s.realm + 1].name : '') : '${realms[s.realm].name} ${s.level + 1}';
     // F01: the plaque shows only the destination. Affordability is never shown; the cost appears
     // after tapping (the breakthrough sheet), so the plaque never lights up or dims for it.
-    var title = 'Breakthrough';
-    var sub = '→ $target';
+    var title = L10n.of(context).breakthrough;
+    var sub = L10n.of(context).toDestination(target);
     var lit = true;
     if (st == BtStatus.nextMilestone) {
       title = 'Golden Core';

@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "tapToGatherQi": "Tap to gather Qi",
+  "@tapToGatherQi": {"description": "Hub tap hint over the cultivator (F01)"},
+  "tapToTrainFaster": "Tap to train faster",
+  "@tapToTrainFaster": {"description": "Train tap hint (F02)"},
+  "breakthrough": "Breakthrough",
+  "@breakthrough": {"description": "Hub plaque title (F01). One word"},
+  "temperThrough": "Temper Through",
+  "@temperThrough": {"description": "Train plaque title (F02)"},
+  "toDestination": "→ {target}",
+  "@toDestination": {"description": "Plaque subtitle: only the destination, never affordability", "placeholders": {"target": {"type": "String"}}},
+  "zoneReset": "Defeated · {zone} back to 0/{wins}",
+  "@zoneReset": {"description": "Battle banner when the hero dies: the zone restarts (03-Combat-Maps A8)", "placeholders": {"zone": {"type": "String"}, "wins": {"type": "int"}}}
+}
