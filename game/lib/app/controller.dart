@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 import '../core/state/save_codec.dart';
 import '../core/data.dart';
 import '../core/model.dart';
@@ -43,7 +44,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
-    final demo = Env.current.debugTools ? Uri.base.queryParameters['demo'] : null;
+    final q = Uri.base.queryParameters;
+    final demo = Env.current.debugTools ? (q['demo'] ?? boardDemos[q['board']?.toUpperCase()]) : null;
     var saves = const <String>[];
     try {
       store = await SaveStore.open();
@@ -74,7 +76,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// `?demo=hub|train|battle|boss|offline|gate|character|realm|fail` loads a prepared state (for screenshots; never saved over).
+  /// `?board=F01` (or the older `?demo=hub`) loads a prepared state matching a board, for screenshots
+  /// compared against the canvas (never saved over). Dev builds only.
+  static const boardDemos = {
+    'F01': 'hub', 'F02': 'train', 'F03': 'gate', 'F04': 'fail', 'F06': 'realm', 'F10': 'battle',
+    'F16': 'boss', 'F30': 'character', 'F61': 'offline',
+  };
+
   void _demo(String which) {
     demoMode = true;
     final st = GameState()
@@ -126,14 +134,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         sim.addItem('foundation_pill');
       case 'character':
         st.activity = Activity.meditate;
-        overlay = 'character';
+        initialRoute = '/gear';
       case 'realm':
         st.realm = 1;
-        result = {'type': 'realm', 'realm': 1, 'from': 0};
+        _pushResult({'type': 'realm', 'realm': 1, 'from': 0});
       case 'fail':
         st.activity = Activity.meditate;
         st.injuries.add(Injury(InjuryType.qiDeviation, 300));
-        result = {'type': 'fail', 'kind': 'pool', 'had': 290.0, 'need': 370.0};
+        _pushResult({'type': 'fail', 'kind': 'pool', 'had': 290.0, 'need': 370.0});
       default:
         st.activity = Activity.meditate;
         st.injuries.add(Injury(InjuryType.qiDeviation, 184));
@@ -141,19 +149,28 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   bool demoMode = false;
-  /// Full-screen views inside the phone frame: 'character' (Gear) or null.
-  String? overlay;
-  /// Breakthrough result screen: {'type': 'realm'|'body'|'fail'|'roll'|'bodyFail', ...}
-  Map<String, dynamic>? result;
+  /// Set by the app: full-screen views are routes (router/routes.dart).
+  GoRouter? router;
+  /// A route to open once init finishes (board demos).
+  String? initialRoute;
 
+  /// Opens a full-screen view by name ('character' = Gear), or closes the current one with null.
   void openOverlay(String? o) {
-    overlay = o;
+    if (o == 'character') {
+      router?.push('/gear');
+    } else if (router?.canPop() ?? false) {
+      router!.pop();
+    }
     audio.sfx('ui_tap');
-    notifyListeners();
   }
 
+  /// Result cards queue up (chained breakthroughs can produce several): the overlay host shows the first.
+  final List<Map<String, dynamic>> resultQueue = [];
+  Map<String, dynamic>? get result => resultQueue.isEmpty ? null : resultQueue.first;
+  void _pushResult(Map<String, dynamic> r) => resultQueue.add(r);
+
   void closeResult() {
-    result = null;
+    if (resultQueue.isNotEmpty) resultQueue.removeAt(0);
     audio.sfx('ui_tap');
     notifyListeners();
   }
@@ -237,16 +254,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.sfx('prg_level');
         case 'realmUp':
           audio.stinger('stg_realm');
-          result = {'type': 'realm', 'realm': e.d['realm'], 'from': e.d['from']};
+          _pushResult({'type': 'realm', 'realm': e.d['realm'], 'from': e.d['from']});
         case 'bodyUp':
           audio.sfx('prg_level');
         case 'bodyStageUp':
           audio.stinger('stg_breakthrough');
-          result = {'type': 'body', 'stage': e.d['stage']};
+          _pushResult({'type': 'body', 'stage': e.d['stage']});
         case 'btFail':
           audio.stinger('stg_fail');
           final k = e.d['kind'];
-          result = {'type': k == 'pool' ? 'fail' : k == 'roll' ? 'roll' : 'bodyFail', ...e.d};
+          _pushResult({'type': k == 'pool' ? 'fail' : k == 'roll' ? 'roll' : 'bodyFail', ...e.d});
         case 'phase2':
           battleEvents.add(e);
           audio.sfx('boss_phase2');
