@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -120,10 +120,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .lv .pl::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:14px;border-radius:12px;background:linear-gradient(rgba(255,246,200,.28),rgba(255,246,200,0))}
 .tip{position:absolute;left:76px;top:176px;width:236px;height:52px;z-index:30;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008,0 6px 14px rgba(0,0,0,.45);animation:popin 6s ease-out infinite}
 .tip .tail{position:absolute;left:-9px;top:-9px;width:16px;height:16px;background:linear-gradient(135deg,#E8B657 0 50%,#3A190C 50% 100%);border-left:2px solid #E8B657;border-top:2px solid #E8B657;transform:rotate(-8deg) skew(8deg,8deg);box-shadow:-1.5px -1.5px 0 #2A1008}
-.stack{position:absolute;left:100px;top:374px;width:188px;z-index:30;display:flex;flex-direction:column;gap:6px}
-.lt{position:relative;display:flex;align-items:center;gap:7px;height:34px;padding:0 10px 0 4px;border-radius:17px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 3px 0 1px rgba(20,8,4,.5);font-size:11.5px;color:#FFF3D6;font-weight:800;white-space:nowrap}
-.lt .slot{width:28px;height:28px}
-.lt .slot .n{font-size:9px;line-height:12px;padding:0 3px;right:-4px;bottom:-4px}
+.stack{position:absolute;left:100px;top:371px;width:188px;z-index:30;display:flex;flex-direction:column;gap:5px}
+.lt{position:relative;display:flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 6px;border-radius:17px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 3px 0 1px rgba(20,8,4,.5);font-size:11.5px;color:#FFF3D6;font-weight:800;white-space:nowrap}
+.lt .slot{width:24px;height:24px}
+.lt .slot .n{font-size:9px;line-height:13px;padding:1px 4px 0;right:-4px;bottom:-4px}
 .lt b{color:#FFE7A0;font-weight:800}
 
 </style>
@@ -218,8 +218,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <span style="font-weight:800;font-size:11.5px;color:#FFF3D6;line-height:1.1;white-space:nowrap">Defeat the<br>Bamboo Viper King</span>
       <span style="display:flex;align-items:center;gap:6px"><span style="position:relative;flex:1;height:9px;border-radius:5px;background:#120402;border:1.5px solid #8A5A1E;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:66%;background:linear-gradient(#FFE7A0,#E8A030)"></span></span><span class="st" style="font-size:11px;color:#FFE7A0">2/3</span></span>
     </div>
-    <span style="position:absolute;left:170px;top:17px;width:30px;height:30px"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="30" height="30"><span class="st" style="position:absolute;right:-6px;bottom:-3px;font-size:10.5px">×25</span></span>
-    <span style="position:absolute;left:162px;top:54px;width:44px;height:24px"><img src="@/art/ui/hub/btn_go.svg" alt="" width="44" height="24" style="position:absolute;inset:0"><span class="st" style="position:absolute;inset:0;display:grid;place-items:center;font-size:12px;padding-bottom:2px">Go!</span></span>
+    <span style="position:absolute;left:170px;top:13px;width:30px;height:30px"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="30" height="30"><span class="st" style="position:absolute;right:-6px;bottom:-3px;font-size:10.5px">×25</span></span>
+    <span style="position:absolute;left:162px;top:47px;width:44px;height:24px"><img src="@/art/ui/hub/btn_go.svg" alt="" width="44" height="24" style="position:absolute;inset:0"><span class="st" style="position:absolute;inset:0;display:grid;place-items:center;font-size:12px;padding-bottom:2px">Go!</span></span>
   </div>
 
   <!-- left rail -->
@@ -302,18 +302,18 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:-13px;top:-13px;overflow:visible"><path d="M2 2 L22 7 L7 22Z" fill="#3A190C" stroke="#E8B657" stroke-width="2" stroke-linejoin="round" paint-order="stroke"/><path d="M8 8 L22 7 L7 22Z" fill="#3A190C"/></svg>
     <img src="@/art/ui/kit/map/node_ground_meditate.svg" alt="" width="40" height="40" style="position:absolute;left:4px;top:4px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
     <span style="position:absolute;left:50px;top:7px;width:108px;font-size:11px;line-height:1.25;color:#FFF3D6;font-weight:800">A better Meditation Site is unlocked. Switch?</span>
-    <a class="btn" href="#switch-site" style="position:absolute;right:4px;top:6px;width:70px;height:36px;min-height:36px;border-width:10px 12px"><span class="st thin" style="font-size:12px">Switch</span></a>
+    <a class="btn" href="#switch-site" style="position:absolute;right:5px;top:8.5px;width:70px;height:36px;min-height:36px;border-width:10px 12px"><span class="st thin" style="font-size:12px">Switch</span></a>
   </div>
 
   <!-- 3 · bottom stack: loot + quest complete (oldest on top, fading) -->
   <div class="stack">
-    <span class="lt" style="opacity:.55"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="26" height="26"><span>+<b>1,240</b> Spirit Stones</span></span>
+    <span class="lt" style="opacity:.55"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="24" height="24"><span>+<b>1,240</b> Spirit Stones</span></span>
     <span class="lt" style="opacity:.78"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/armor/bracers_t3.svg" alt=""></span><span>Earth Bracers T3</span><img src="@/art/ui/kit/rewards/tag_new.svg" alt="New" width="36" height="16" style="margin-left:auto"></span>
     <span class="lt" style="opacity:.92"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/beast_core.svg" alt=""><span class="n">3</span></span><span>+3 <b>Beast Core</b> T3</span></span>
   </div>
   <!-- 4 · quest complete (newest, wider, just above the location ribbon) -->
   <div class="toast" role="status" style="position:absolute;left:60px;top:496px;width:270px;height:60px;z-index:30;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">
-    <img src="@/art/ui/kit/rewards/quest_daily.svg" alt="" width="44" height="44" style="position:absolute;left:-12px;top:-12px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+    <img src="@/art/ui/kit/rewards/quest_daily.svg" alt="" width="44" height="44" style="position:absolute;left:-10px;top:-10px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
     <span class="st" style="position:absolute;left:38px;top:-6px;font-size:13px;color:#C8FFE6">Quest complete</span>
     <span style="position:absolute;left:38px;top:11px;font-size:10px;color:#E9D9C0;font-weight:800;white-space:nowrap">Defeat 200 monsters · <b style="color:#FFE7A0">+2.5K</b></span>
     <a class="st thin" href="#quests" style="position:absolute;right:-8px;top:0;font-size:11px;color:#FFE7A0;padding:4px 9px 3px;border-radius:9px;background:linear-gradient(#0E6A50,#0A3F30);border:1.5px solid #3FC79A;text-decoration:none">Claim ›</a>

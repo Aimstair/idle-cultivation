@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
 .btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
 .btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
@@ -115,20 +115,20 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .shadow{position:absolute;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,30,.6),rgba(20,8,30,0))}
 .plate{position:absolute;display:flex;flex-direction:column;gap:3px;z-index:5}
 .plate .nm{display:flex;align-items:center;gap:4px}
-.plate .el{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;border:1.5px solid #2A1008;flex:none;background:radial-gradient(circle at 35% 30%,#FFFFFF,#CFD6E4 60%,#7E8698)}
+.plate .el{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;color:#2A1008;border:1.5px solid #2A1008;flex:none;background:radial-gradient(circle at 35% 30%,#FFFFFF,#CFD6E4 60%,#7E8698)}
 .plate .bar{height:8px}
 .nextp{position:absolute;z-index:5}
 .vs{position:absolute;z-index:5}
 .pow{position:absolute;left:14px;right:14px;top:352px;z-index:5;display:flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;border-radius:11px;background:linear-gradient(rgba(58,25,12,.92),rgba(26,8,4,.92));border:1.5px solid #8A5A1E;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:0 10px}
 /* weekly chest track */
 .track{position:absolute;left:10px;top:408px;width:370px;height:140px}
-.track .rail{position:absolute;left:30px;right:30px;top:62px;height:12px;border-radius:6px;background:linear-gradient(#5A2A16,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5)}
+.track .rail{position:absolute;left:32px;right:32px;top:58px;height:12px;border-radius:6px;background:linear-gradient(#5A2A16,#2A1008);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5)}
 .track .fill{position:absolute;left:2px;top:2px;bottom:2px;border-radius:4px;background:linear-gradient(#FFF6C8,#FFD45A 40%,#E8A030);box-shadow:0 0 8px rgba(255,212,90,.9)}
 .track .me{position:absolute;top:-16px;width:26px;height:26px;margin-left:-13px}
-.cn{position:absolute;top:36px;width:60px;margin-left:-30px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cn{position:absolute;top:32px;width:60px;margin-left:-30px;display:flex;flex-direction:column;align-items:center;gap:1px}
 .cn img.ch{width:46px;height:46px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
 .cn .fl{font-size:11px}
-.cn .rw{font-size:9px;color:#E9D9C0;text-align:center;white-space:nowrap}
+.cn .rw{font-size:9px;line-height:1.15;color:#E9D9C0;text-align:center;white-space:normal}
 .cn.next img.ch{animation:bob 2.4s ease-in-out infinite}
 .cn.next::before{content:"";position:absolute;left:7px;top:-3px;width:46px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(160,255,214,.75),rgba(63,199,154,0));animation:pulse 2.2s ease-in-out infinite}
 .cn.lk img.ch{filter:grayscale(.6) brightness(.6) drop-shadow(0 2px 0 rgba(20,8,4,.5))}
@@ -218,12 +218,12 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="st" style="position:absolute;left:2px;top:-2px;font-size:13px;color:#FFE7A0">Weekly chest</span>
     <span class="body" style="position:absolute;right:2px;top:0;font-size:10px;color:#E9D9C0">by highest floor · claim on reset</span>
     <div class="rail"><span class="fill" style="width:30%"></span><img class="me" src="/_blob/fdfa99c2726d53298fd5fb2c5ef56092" alt="You, floor 37" style="left:30%"></div>
-    <span class="cn" style="left:30px"><img class="stamp" src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed"><img class="ch" src="/_blob/a580de0588288a6197c4d1b3e36e2723" alt=""><span class="st fl">10</span><span class="rw">20 Jade</span></span>
-    <span class="cn" style="left:92px"><img class="stamp" src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed"><img class="ch" src="/_blob/a580de0588288a6197c4d1b3e36e2723" alt=""><span class="st fl">25</span><span class="rw">40 Jade</span></span>
-    <span class="cn next" style="left:154px"><img class="ch" src="/_blob/27ee5820751618b88c1e14fcb2a99d70" alt=""><span class="st fl jadet">50</span><span class="rw">60 Jade · 5 Frag.</span></span>
-    <span class="cn lk" style="left:216px"><img class="ch" src="/_blob/27ee5820751618b88c1e14fcb2a99d70" alt=""><span class="st fl">75</span><span class="rw">100 Jade</span></span>
-    <span class="cn lk" style="left:278px"><img class="ch" src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt=""><span class="st fl">100</span><span class="rw">150 Jade · Egg</span></span>
-    <span class="cn lk" style="left:334px"><img class="ch" src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt=""><span class="st fl">150</span><span class="rw">200 Jade</span></span>
+    <span class="cn" style="left:32px"><img class="stamp" src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed"><img class="ch" src="/_blob/a580de0588288a6197c4d1b3e36e2723" alt=""><span class="st fl">10</span><span class="rw">20 Jade</span></span>
+    <span class="cn" style="left:88px"><img class="stamp" src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed"><img class="ch" src="/_blob/a580de0588288a6197c4d1b3e36e2723" alt=""><span class="st fl">25</span><span class="rw">40 Jade</span></span>
+    <span class="cn next" style="left:145px"><img class="ch" src="/_blob/27ee5820751618b88c1e14fcb2a99d70" alt=""><span class="st fl jadet">50</span><span class="rw">60 Jade<br>5 Frag.</span></span>
+    <span class="cn lk" style="left:201px"><img class="ch" src="/_blob/27ee5820751618b88c1e14fcb2a99d70" alt=""><span class="st fl">75</span><span class="rw">100 Jade</span></span>
+    <span class="cn lk" style="left:258px"><img class="ch" src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt=""><span class="st fl">100</span><span class="rw">150 Jade<br>Egg</span></span>
+    <span class="cn lk" style="left:314px"><img class="ch" src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt=""><span class="st fl">150</span><span class="rw">200 Jade</span></span>
   </div>
 
   <!-- leaderboard link -->

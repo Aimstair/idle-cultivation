@@ -32,7 +32,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
 .btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
 .btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
@@ -87,7 +87,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .q .rw{position:absolute;left:228px;top:2px;display:flex;gap:6px}
 .q .rw .slot{width:34px;height:34px}
 .q .rw .slot .n{font-size:9.5px;line-height:13px;padding:0 4px;right:-5px;bottom:-5px}
-.q .act{position:absolute;right:-2px;top:-4px;width:46px;height:46px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none}
+.q .act{position:absolute;right:-1px;top:-1px;width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none}
 .act.claim{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,200,.9),0 3px 0 rgba(20,8,4,.5),0 0 12px rgba(63,199,154,.9);animation:glowj 1.6s ease-in-out infinite}
 .act.go{background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
 @keyframes glowj{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,246,200,.9),0 3px 0 rgba(20,8,4,.5),0 0 6px rgba(63,199,154,.6)}50%{box-shadow:inset 0 0 0 2px #FFFFFF,0 3px 0 rgba(20,8,4,.5),0 0 16px rgba(63,199,154,1)}}
@@ -128,12 +128,12 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- daily merit track -->
-  <div class="card" style="position:absolute;left:12px;top:126px;width:366px;height:98px">
+  <div class="card" style="position:absolute;left:12px;top:126px;width:366px;height:110px">
     <span class="st" style="position:absolute;left:0;top:0;font-size:14px">Daily Merit</span>
     <span class="st thin" style="position:absolute;left:92px;top:2px;font-size:11.5px;color:#C8FFE6">3 / 5 done</span>
-    <a class="btn dark" href="#reroll" style="position:absolute;right:-2px;top:-8px;width:104px;height:34px;min-height:34px;border-width:10px 14px;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="st thin" style="font-size:11.5px">Reroll · 1 free</span></a>
+    <a class="btn dark" href="#reroll" style="position:absolute;right:-2px;top:-2px;width:104px;height:34px;min-height:34px;border-width:10px 14px;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 16M4 21v-5h5"/></svg><span class="st thin" style="font-size:11.5px">Reroll · 1 free</span></a>
     <!-- track: a rail with 5 beads, chests at 3 and 5 -->
-    <div style="position:absolute;left:4px;top:34px;width:290px;height:44px">
+    <div style="position:absolute;left:4px;top:37px;width:290px;height:44px">
       <span style="position:absolute;left:8px;right:8px;top:19px;height:10px;border-radius:6px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:56%;background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)"></span></span>
       <span class="node on" style="left:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <span class="node on" style="left:68px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
@@ -142,49 +142,49 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <span class="node todo" style="left:196px"></span>
       <span style="position:absolute;left:244px;top:-4px;width:52px;height:52px"><img src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt="" width="52" height="52" style="display:block;opacity:.9;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="20" height="20" style="position:absolute;right:-4px;bottom:0"></span>
     </div>
-    <span class="st thin" style="position:absolute;left:112px;top:78px;font-size:10px;color:#C8FFE6">Open!</span>
-    <span class="st thin" style="position:absolute;right:20px;top:78px;font-size:10px;color:#FFE7A0;white-space:nowrap">5/5 · +20 Jade · +1 pt</span>
+    <span class="st thin" style="position:absolute;left:124px;top:80px;width:44px;text-align:center;font-size:10px;color:#C8FFE6">Open!</span>
+    <span class="st thin" style="position:absolute;right:20px;top:80px;font-size:10px;color:#FFE7A0;white-space:nowrap">5/5 · +20 Jade · +1 pt</span>
       </div>
 
   <!-- quest rows -->
-  <div class="card q" style="top:234px">
+  <div class="card q" style="top:246px">
     <img class="qi" src="/_blob/31c716eae0c54cdb85b314c6bbfd1271" alt="">
     <span class="nm" style="font-weight:800">Defeat 200 monsters</span>
     <span class="bar"><span style="width:72%"></span></span><span class="st thin ct">143 / 200</span>
     <div class="rw"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/8943a1386fdad3a725bd13b60be7a24f" alt=""><span class="n">2.5K</span></span><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/d6826b033deac844028c9732b038304e" alt=""><span class="n">5</span></span></div>
     <a class="act go" href="#battle" aria-label="Go to Battle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
-  <div class="card q" style="top:308px">
+  <div class="card q" style="top:320px">
     <img class="qi" src="/_blob/cccb2d14333734676064ee76456cea53" alt="">
     <span class="nm" style="font-weight:800">Craft 3 pills</span>
     <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">3 / 3</span>
     <div class="rw"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/d4c0b2199f7f0d387930e67839f3dbf9" alt=""><span class="n">10</span></span></div>
     <button class="act claim" aria-label="Claim reward"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
   </div>
-  <div class="card q" style="top:382px">
+  <div class="card q" style="top:394px">
     <img class="qi" src="/_blob/eb66f8b7bc1ab2e3b90e3305e1c7e943" alt="">
     <span class="nm" style="font-weight:800">Defeat any map boss 3 times</span>
     <span class="bar hp"><span style="width:33%"></span></span><span class="st thin ct">1 / 3</span>
     <div class="rw"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/7df5e8d8a127b12db2252985cca2b92c" alt=""><span class="n">3</span></span></div>
     <a class="act go" href="#boss" aria-label="Go to Thunder Peak boss"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
-  <div class="card q" style="top:456px">
+  <div class="card q" style="top:468px">
     <img class="qi" src="/_blob/b27b1ede9b1f977c09a600d15cfafeaf" alt="">
     <span class="nm" style="font-weight:800">Mine 50 ore</span>
     <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">50 / 50</span>
     <div class="rw"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/27db2e184a40ffb27ca60cd5bde174e1" alt=""><span class="n">10</span></span></div>
     <button class="act claim" aria-label="Claim reward"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
   </div>
-  <div class="card q done" style="top:530px">
+  <div class="card q done" style="top:542px">
     <img class="qi" src="/_blob/1e4c496ca7878ee7b89997c88a3973d7" alt="">
     <span class="nm" style="font-weight:800">Collect offline gains once</span>
     <span class="bar jade"><span style="width:100%"></span></span><span class="st thin ct">1 / 1</span>
     <div class="rw"><span class="slot"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt=""><span class="n">5</span></span></div>
   </div>
-  <img src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed" width="96" height="60" style="position:absolute;left:286px;top:532px;transform:rotate(-8deg);filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+  <img src="/_blob/c11aefe6c0a4a665e9583242aa7e0edc" alt="Claimed" width="96" height="60" style="position:absolute;left:286px;top:544px;transform:rotate(-8deg);filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
 
   <!-- weekly chest points -->
-  <div class="card" style="position:absolute;left:12px;top:606px;width:366px;height:60px">
+  <div class="card" style="position:absolute;left:12px;top:616px;width:366px;height:60px">
     <img src="/_blob/0dbab2d9516f77b7d7a2e71d2a1ee06d" alt="" width="44" height="44" style="position:absolute;left:-4px;top:-4px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))">
     <span class="st" style="position:absolute;left:48px;top:0;font-size:13px">Weekly Chest <span style="color:#FFE7A0">4 / 7</span></span>
     <span style="position:absolute;left:48px;top:20px;font-size:10.5px;color:#E9D9C0;white-space:nowrap">Next at 6 pts: Spirit Beast Egg (T3) · 1 pt per full day</span>
@@ -192,7 +192,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- Path of Cultivation: next step -->
-  <a class="parch" href="#path" style="position:absolute;left:12px;top:676px;width:366px;height:82px;text-decoration:none;display:block">
+  <a class="parch" href="#path" style="position:absolute;left:12px;top:686px;width:366px;height:82px;text-decoration:none;display:block">
     <img src="/_blob/619b711104a5b269fe4d748cf2a5dedc" alt="" width="40" height="40" style="position:absolute;left:-6px;top:0;filter:drop-shadow(0 2px 0 rgba(20,8,4,.35))">
     <span class="lbl" style="position:absolute;left:42px;top:-2px;color:#B0281A">Path · Chapter 3 · 4/7</span>
     <span class="disp ink" style="position:absolute;left:42px;top:14px;font-size:14.5px">Defeat the Thunder Hawk</span>
@@ -202,7 +202,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </a>
 
   <!-- claim all -->
-  <a class="btn gold" href="#claim-all" style="position:absolute;left:95px;top:776px;width:200px;height:50px;min-height:50px"><span class="st" style="font-size:16px">Claim all</span><span class="st" style="font-size:12px;color:#FFF6C8;padding:2px 7px 1px;border-radius:9px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008">2</span></a>
+  <a class="btn gold" href="#claim-all" style="position:absolute;left:95px;top:784px;width:200px;height:50px;min-height:50px"><span class="st" style="font-size:16px">Claim all</span><span class="st" style="font-size:12px;color:#FFF6C8;padding:2px 7px 1px;border-radius:9px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008">2</span></a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>

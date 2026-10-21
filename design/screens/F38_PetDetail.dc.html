@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -142,13 +142,13 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .seg{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:0;border-radius:14px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:2px}
 .seg button{height:24px;padding:0 12px;border:0;border-radius:11px;font:800 11.5px "Baloo 2",sans-serif;color:#E9D9C0;cursor:pointer;display:flex;align-items:center;gap:4px}
 .seg button[aria-checked="true"]{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50);color:#0E3A2C;box-shadow:inset 0 0 0 1.5px #FFF6C8,0 0 10px rgba(63,199,154,.9)}
-.food{position:relative;width:56px;height:56px;flex:none;padding:0;border:0;background:none;cursor:pointer}
-.food>img:first-child{position:absolute;inset:0;width:56px;height:56px}
-.food>img+img{position:absolute;left:9px;top:9px;width:38px;height:38px}
+.food{position:relative;width:50px;height:50px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.food>img:first-child{position:absolute;inset:0;width:50px;height:50px}
+.food>img+img{position:absolute;left:8px;top:8px;width:34px;height:34px}
 .food .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
 .food .xp{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:0 5px;border-radius:7px;background:linear-gradient(#C8FFE6,#3FC79A);border:1.5px solid #2A1008;font:800 9.5px/13px "Baloo 2",sans-serif;color:#0E3A2C;white-space:nowrap;z-index:2}
 .food.sel::before{content:"";position:absolute;inset:-4px;border-radius:12px;box-shadow:0 0 0 2.5px #9AFFD8,0 0 14px rgba(63,199,154,.95);animation:pulse 2.2s ease-in-out infinite}
-.req{display:flex;align-items:center;gap:7px;height:22px}
+.req{display:flex;align-items:center;gap:7px;height:20px}
 .req .k{font-size:11px;color:#3A1A0C;flex:1;white-space:nowrap}
 .req .v{font-size:12px;white-space:nowrap}
 .req .ok{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50)}
@@ -208,26 +208,26 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- level -->
-  <section class="card" aria-label="Level" style="position:absolute;left:10px;right:10px;top:356px;height:62px;padding:0 2px;display:flex;align-items:center;gap:10px">
+  <section class="card" aria-label="Level" style="position:absolute;left:10px;right:10px;top:355px;height:58px;padding:0 2px;display:flex;align-items:center;gap:10px">
     <span class="st" style="font-size:24px;color:#FFE7A0;margin-top:-4px">Lv 28</span>
-    <span style="display:flex;flex-direction:column;gap:4px;flex:1;margin-top:-2px">
+    <span style="display:flex;flex-direction:column;gap:4px;flex:1">
       <span style="display:flex;align-items:center;gap:6px"><span class="bar" style="flex:1;height:11px"><span style="width:92%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">440 / 478 XP</span></span>
       <span style="display:flex;align-items:center;gap:6px"><span class="body" style="font-size:10.5px;color:#E9D9C0">38 XP to Lv 29</span><span style="flex:1"></span><span class="mini" title="Stage 1 level cap">Stage cap Lv 30</span></span>
     </span>
   </section>
 
   <!-- assist + passive -->
-  <section class="card" aria-label="Abilities" style="position:absolute;left:10px;right:10px;top:424px;height:74px;padding:0 2px;display:flex;flex-direction:column;justify-content:center;gap:5px">
-    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/kit/status/st_regen.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#C8FFE6">Assist · Healer</span><span class="mini j">every 8 s</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">Heals you <b class="jadet">5% Max HP</b> ≈ <b class="jadet">11.7K HP/min</b> in battle</span></span></div>
-    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Passive</span><span class="mini">Stage ×1 · +28% from levels</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2"><b class="gold">+12.8% Farming speed</b> · works from any slot</span></span></div>
+  <section class="card" aria-label="Abilities" style="position:absolute;left:10px;right:10px;top:416px;height:82px;padding:0 2px;display:flex;flex-direction:column;justify-content:center;gap:1px">
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/kit/status/st_regen.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px;height:16px"><span class="st thin" style="font-size:12px;color:#C8FFE6">Assist · Healer</span><span class="mini j" style="font-size:9.5px;line-height:13px">every 8 s</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">Heals you <b class="jadet">5% Max HP</b> ≈ <b class="jadet">11.7K HP/min</b> in battle</span></span></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px;height:16px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Passive</span><span class="mini" style="font-size:9.5px;line-height:13px">Stage ×1 · +28% from levels</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2"><b class="gold">+12.8% Farming speed</b> · works from any slot</span></span></div>
   </section>
 
   <!-- feed -->
-  <section class="card" aria-label="Feed" style="position:absolute;left:10px;right:10px;top:504px;height:94px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:13.5px">Feed</span><span class="body" style="font-size:10.5px;color:#E9D9C0">Spirit Beast Feast ×1 → <b class="jadet">+1,500 XP</b> · reaches <b class="gold">Lv 30</b> (cap)</span></div>
+  <section class="card" aria-label="Feed" style="position:absolute;left:10px;right:10px;top:501px;height:110px;padding:0 2px;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:13.5px">Feed</span><span class="body" style="font-size:10.5px;color:#E9D9C0">Spirit Beast Feast ×1 → <b class="jadet">+1,500 XP</b> · reaches <b class="gold">Lv 30</b> (cap)</span></div>
     <span class="body" style="display:block;font-size:9.5px;color:#9A8A7A;line-height:1;margin-top:1px">T3 food on a T1 pet: +50% XP · cores give 25% of same-tier food</span>
-    <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
-      <button class="food sel" type="button" aria-label="Spirit Beast Feast, 4 owned, +1,500 XP, higher tier bonus"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/pills/pill_beast_growth.svg" alt="" style="left:9px;top:9px"><span class="xp">+1,500</span><span class="n">4</span></button>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:11px;margin-bottom:4px">
+      <button class="food sel" type="button" aria-label="Spirit Beast Feast, 4 owned, +1,500 XP, higher tier bonus"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/pills/pill_beast_growth.svg" alt=""><span class="xp">+1,500</span><span class="n">4</span></button>
       <button class="food" type="button" aria-label="Beast Core tier 3, 142 owned, +250 XP"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/beast_core.svg" alt=""><span class="xp" style="background:linear-gradient(#FFE7A0,#D6A443)">+250</span><span class="n">142</span></button>
       <button class="food" type="button" aria-label="Beast Growth Pill, 2 owned, +2,000 XP"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/pills/pill_greater_beast_growth.svg" alt=""><span class="xp" style="background:linear-gradient(#FFE7A0,#D6A443)">+2,000</span><span class="n">2</span></button>
       <span style="flex:1"></span>
@@ -236,10 +236,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </section>
 
   <!-- evolve requirements -->
-  <section class="parch" aria-label="Evolve to Stage 2" style="position:absolute;left:10px;right:10px;top:604px;height:114px;padding:0 2px">
-    <span class="pseal" style="position:absolute;right:-6px;top:-10px;width:34px;height:34px;font-size:12px">进<br>化</span>
-    <div style="display:flex;align-items:center;gap:6px;margin-top:-6px"><span class="disp ink" style="font-size:14px">Evolve → Moon Rabbit</span><span class="mini" style="background:#FBF1DC;border-color:#B0281A;color:#B0281A">Stage 2</span></div>
-    <div style="display:flex;flex-direction:column;gap:1px;margin-top:4px">
+  <section class="parch" aria-label="Evolve to Stage 2" style="position:absolute;left:10px;right:10px;top:614px;height:106px;padding:0 2px;display:flex;flex-direction:column;justify-content:center">
+    <span class="pseal" style="position:absolute;right:-8px;top:-21px;width:34px;height:34px;font-size:12px">进<br>化</span>
+    <div style="display:flex;align-items:center;gap:6px"><span class="disp ink" style="font-size:14px">Evolve → Moon Rabbit</span><span class="mini" style="background:#FBF1DC;border-color:#B0281A;color:#B0281A">Stage 2</span></div>
+    <div style="display:flex;flex-direction:column;gap:1px;margin-top:3px">
       <div class="req"><span class="no"></span><span class="k body">Pet level 30</span><span class="bar" style="width:80px;height:8px;border-color:#B0281A"><span style="width:93%"></span></span><span class="v disp" style="color:#B0281A">28 / 30</span></div>
       <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/items/materials/beast_core.svg" alt="" width="18" height="18"><span class="k body">Beast Core (T2) ×20</span><span class="v disp" style="color:#0E6A50">36 / 20</span></div>
       <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/hub/cur_stone.svg" alt="" width="18" height="18"><span class="k body">Spirit Stones 130</span><span class="mini" style="background:#FBF1DC;border-color:#7A5A44;color:#7A5A44;height:17px">Stage 3 later: Moon Pearl ×5</span><span class="v disp" style="color:#0E6A50">48.2K</span></div>

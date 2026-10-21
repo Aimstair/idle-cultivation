@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -75,10 +75,11 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#C8FFE6;box-shadow:0 0 8px 2px rgba(120,255,200,.9);animation:rise 4.2s ease-out infinite}
 .mote.g{background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9)}
 .spin{animation:spin 22s linear infinite}
-.grow{position:absolute;top:0;width:157px;height:52px;box-sizing:border-box;border-radius:10px;border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(255,231,160,.55),0 2px 0 rgba(20,8,4,.5)}
-.grow img{position:absolute;left:8px;top:9px;width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
-.grow .k{position:absolute;left:46px;top:7px;font-size:9.5px}
-.grow .v{position:absolute;left:46px;top:21px;font-size:19px}
+.grow{position:absolute;top:0;width:157px;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(255,231,160,.55),0 2px 0 rgba(20,8,4,.5)}
+.grow img{flex:none;width:30px;height:30px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.grow .tx{display:flex;flex-direction:column;gap:3px}
+.grow .k{font-size:9.5px;line-height:1}
+.grow .v{font-size:19px}
 .sp{position:relative;width:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .sp .slot{width:50px;height:50px}
 .sp .nm{font-size:9.5px;line-height:1.05;text-align:center;color:#E9D9C0;white-space:nowrap}
@@ -210,25 +211,25 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
     <!-- grown cards -->
     <div style="position:absolute;left:0;top:138px;width:322px;height:52px">
-      <div class="grow" style="left:0;background:linear-gradient(#143A40,#0C1E22)"><img src="@/art/ui/kit/rarity/stat_qi.svg" alt=""><span class="lbl k" style="color:#9AF6FF">Max Qi grew</span><span class="st v" style="color:#C8FBFF">+38.4K</span></div>
-      <div class="grow" style="left:165px;background:linear-gradient(#2A2450,#160F2E)"><img src="@/art/ui/kit/rarity/stat_hp.svg" alt=""><span class="lbl k" style="color:#DCD6F5">Max HP grew</span><span class="st v" style="color:#E6DCFF">+2,140</span></div>
+      <div class="grow" style="left:0;background:linear-gradient(#143A40,#0C1E22)"><img src="@/art/ui/kit/rarity/stat_qi.svg" alt=""><span class="tx"><span class="lbl k" style="color:#9AF6FF">Max Qi grew</span><span class="st v" style="color:#C8FBFF">+38.4K</span></span></div>
+      <div class="grow" style="left:165px;background:linear-gradient(#2A2450,#160F2E)"><img src="@/art/ui/kit/rarity/stat_hp.svg" alt=""><span class="tx"><span class="lbl k" style="color:#DCD6F5">Max HP grew</span><span class="st v" style="color:#E6DCFF">+2,140</span></span></div>
     </div>
 
     <!-- spoils -->
     <span class="lbl" style="position:absolute;left:0;top:200px;color:#FFE7A0">Spoils · <span style="color:#FFD9C8">512 kills</span> in Thunder Peak</span>
     <div style="position:absolute;left:0;top:216px;width:322px;display:flex;justify-content:space-between">
-      <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/swords/saber_t3_frostbite.svg" alt=""><img src="@/art/ui/kit/rewards/tag_new.svg" alt="new" style="position:absolute;left:-8px;top:-6px;width:30px;height:16px;inset:auto"></span><span class="nm">Frostbite<br>Saber</span></div>
+      <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/swords/saber_t3_frostbite.svg" alt=""><img src="@/art/ui/kit/rewards/tag_new.svg" alt="new" style="position:absolute;left:4px;top:4px;width:26px;height:14px;inset:auto"></span><span class="nm">Frostbite<br>Saber</span></div>
       <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/hub/cur_stone.svg" alt=""></span><span class="nm">Spirit Stones<br><b style="color:#FFE7A0">+12.4K</b></span></div>
       <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/materials/thunder_essence.svg" alt=""><span class="n">6</span></span><span class="nm">Thunder<br>Essence</span></div>
       <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/beast_core.svg" alt=""><span class="n">42</span></span><span class="nm">Beast<br>Cores</span></div>
       <div class="sp"><span class="slot"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/pills/pill_healing.svg" alt=""><span class="n">6</span></span><span class="nm">Healing<br>Pills</span></div>
     </div>
 
-    <!-- ready to break through -->
-    <a href="#breakthrough" class="ribbon" style="position:absolute;left:-6px;top:300px;width:334px;height:46px;text-decoration:none;gap:8px">
-      <img src="@/art/ui/kit/rarity/stat_breakthrough.svg" alt="" width="26" height="26" style="filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))">
-      <span class="st" style="font-size:14px">Ready to break through ×1</span>
-      <span class="st thin" style="font-size:11.5px;color:#FFE7A0">GC 4 → 5</span>
+    <!-- vessel grew (no affordability hint: Vessel v2) -->
+    <a href="#hub" class="ribbon" style="position:absolute;left:-6px;top:300px;width:334px;height:46px;text-decoration:none;gap:8px">
+      <img src="@/art/ui/kit/rarity/stat_qi.svg" alt="" width="26" height="26" style="filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))">
+      <span class="st" style="font-size:14px">Your Qi pool is full</span>
+      <span class="st thin" style="font-size:11.5px;color:#FFE7A0">462K / 462K</span>
     </a>
 
     <!-- life skills · injuries · cap -->
@@ -237,7 +238,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <div class="line" style="top:412px;color:#9A8A7A;font-size:10.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><span>Within the <b style="color:#E9D9C0">8 h</b> offline cap · 1h 48m unused · no upkeep</span></div>
 
     <!-- actions -->
-    <a class="btn" href="#collect" style="position:absolute;left:0;top:446px;width:150px;height:60px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="st" style="font-size:17px">Collect</span></a>
+    <a class="btn" href="#collect" style="position:absolute;left:0;top:446px;width:150px;height:60px;padding-right:4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="st" style="font-size:17px">Collect</span></a>
     <a class="btn gold" href="#collect2x" style="position:absolute;left:158px;top:446px;width:164px;height:60px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2A1008" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#2A1008" stroke-width="2.6"/><path d="M10 9l5 3-5 3z"/></svg><span class="st" style="font-size:17px">Collect ×2</span><span class="bdg" style="right:-10px;top:-12px;font-size:11px">ad</span></a>
     <span style="position:absolute;left:0;top:514px;width:322px;text-align:center;font-size:10px;color:#9A8A7A">Spoils go to your Bag · levels are never bought while you're away</span>
   </div>

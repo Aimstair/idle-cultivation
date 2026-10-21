@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -78,7 +78,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .halo2{position:absolute;left:105px;top:220px;width:180px;height:180px;border-radius:50%;border:1.5px dotted rgba(255,246,214,.9);animation:spin 26s linear infinite reverse}
 .mote{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
 .mote.v{background:#E6DCFF;box-shadow:0 0 8px 2px rgba(154,106,232,.9)}
-.schip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 4px;border-radius:13px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12.5px;color:#FFF3D6;white-space:nowrap}
+.schip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 5px;border-radius:13px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12.5px;color:#FFF3D6;white-space:nowrap}
 .schip b{color:#FFE7A0;font-weight:800}
 .path{position:absolute;width:88px;height:86px;text-decoration:none}
 .path .d{position:absolute;left:50%;top:0;transform:translateX(-50%);width:58px;height:58px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),radial-gradient(circle,#5A2A16,#2A1008);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.85),0 0 12px rgba(255,212,90,.55),0 3px 0 rgba(20,8,4,.45)}
@@ -132,9 +132,9 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- stat jumps -->
   <div style="position:absolute;left:0;right:0;top:548px;display:flex;justify-content:center;gap:6px">
-    <span class="schip"><img src="@/art/ui/kit/rarity/stat_atk.svg" alt="" width="22" height="22">ATK <b>×2.5</b></span>
-    <span class="schip"><img src="@/art/ui/kit/rarity/stat_qi.svg" alt="" width="22" height="22">Qi rate <b>×5</b></span>
-    <span class="schip"><img src="@/art/ui/hub/cap_qi.svg" alt="" width="22" height="22">Max Qi <b>8.59M</b></span>
+    <span class="schip"><img src="@/art/ui/kit/rarity/stat_atk.svg" alt="" width="20" height="20">ATK <b>×2.5</b></span>
+    <span class="schip"><img src="@/art/ui/kit/rarity/stat_qi.svg" alt="" width="20" height="20">Qi rate <b>×5</b></span>
+    <span class="schip"><img src="@/art/ui/hub/cap_qi.svg" alt="" width="18" height="18">Max Qi <b>8.59M</b></span>
   </div>
   <div style="position:absolute;left:0;right:0;top:582px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:11.5px;color:#E9D9C0">
     <span>Tribulation rewards:</span><img src="@/art/ui/items/materials/thunder_essence.svg" alt="" width="20" height="20"><b style="color:#FFF3D6">Thunder Essence ×6</b><img src="@/art/ui/hub/cur_jade.svg" alt="" width="20" height="20"><b style="color:#FFF3D6">Jade ×80</b>

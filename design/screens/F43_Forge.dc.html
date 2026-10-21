@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -250,7 +250,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- ===== selected piece: what changes, what it costs, the odds ===== -->
   <section class="card sel" aria-label="Selected: Iron Jian +6" style="position:absolute;left:10px;right:10px;top:382px;height:146px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:9px;margin-top:-4px">
+    <div style="display:flex;align-items:center;gap:9px">
       <span class="slot" style="width:52px;height:52px;flex:none"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/swords/jian_t1_iron.svg" alt=""><span class="n">+6</span></span>
       <span style="display:flex;flex-direction:column;gap:5px;flex:1;min-width:0">
         <span class="st" style="font-size:16px">Iron Jian</span>
@@ -293,7 +293,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- ===== actions: auto-strike · STRIKE · transfer ===== -->
   <button class="act help" type="button" aria-label="Strike repeatedly until +10 or out of Refining Stones" style="position:absolute;left:62px;top:734px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l8 8-8 8M13 4l6 8-6 8"/></svg><span class="lab st thin" style="font-size:11px">To +10</span></button>
   <button class="act big red ready" type="button" aria-label="Strike: enhance the Iron Jian to +7 for 300 Spirit Stones and 5 Refining Stones, 80% success" style="position:absolute;left:147px;top:708px">
-    <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><path d="M22 50L42 22" stroke="#2A1008" stroke-width="9" stroke-linecap="round"/><path d="M22 50L42 22" stroke="#C07A3E" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-55 44 18)"><rect x="32" y="10" width="24" height="16" rx="3" fill="#FFF6C8" stroke="#2A1008" stroke-width="3"/><rect x="35" y="13" width="9" height="3.5" rx="1.5" fill="#FFFFFF"/></g><path d="M14 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFF6C8"/></svg>
+    <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5));transform:translateY(5px)"><path d="M22 50L42 22" stroke="#2A1008" stroke-width="9" stroke-linecap="round"/><path d="M22 50L42 22" stroke="#C07A3E" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-55 44 18)"><rect x="32" y="10" width="24" height="16" rx="3" fill="#FFF6C8" stroke="#2A1008" stroke-width="3"/><rect x="35" y="13" width="9" height="3.5" rx="1.5" fill="#FFFFFF"/></g><path d="M14 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFF6C8"/></svg>
     <span class="lab st" style="font-size:16px">Strike</span>
   </button>
   <button class="act help" type="button" aria-label="Transfer this +6 to another sword for 20% of its cost, about 165 Spirit Stones" style="position:absolute;left:276px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span class="lab st thin" style="font-size:11px">Transfer</span></button>

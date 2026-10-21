@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
 .btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
 .btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
@@ -103,9 +103,9 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .tile .ico{position:absolute;left:0;right:0;top:0;width:38px;height:38px;margin:0 auto;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
 .tile .nm{position:absolute;left:-4px;right:-4px;top:40px;text-align:center;font-size:9.5px;line-height:1.05;white-space:normal}
 .tile .lim{position:absolute;left:-4px;right:-4px;top:61px;text-align:center;font-size:8.5px;line-height:1;color:#9A8A7A;white-space:nowrap}
-.tile .pr{position:absolute;left:-3px;right:-3px;top:70px;height:16px;display:flex;align-items:center;justify-content:center;gap:2px;border-radius:9px;background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);border:1.5px solid #2A1008;box-shadow:0 1.5px 0 rgba(20,8,4,.45);text-decoration:none}
-.tile .pr .st{font-size:10.5px}
-.tile .pr img{width:12px;height:12px}
+.tile .pr{position:absolute;left:-1px;right:-1px;top:70px;height:16px;display:flex;align-items:center;justify-content:center;gap:1px;border-radius:9px;background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);border:1.5px solid #2A1008;box-shadow:0 1.5px 0 rgba(20,8,4,.45);text-decoration:none}
+.tile .pr .st{font-size:10px;letter-spacing:-.2px}
+.tile .pr img{width:11px;height:11px}
 .tile .pr.off{background:linear-gradient(#5A4A3A,#2A1A10);box-shadow:none}
 .tile .pr.off .st{color:#C9B49A}
 /* wheel plaque: red lacquer, gold rim */
@@ -254,10 +254,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="shine" aria-hidden="true"></span>
     <span class="glow" aria-hidden="true" style="left:6px;top:-6px;width:72px;height:72px;opacity:.6"></span>
     <img class="spin" src="/_blob/46475a8b13c819ece006e583f5bcf226" alt="" width="48" height="48" style="position:absolute;left:18px;top:6px;animation-duration:12s;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
-    <span class="st" style="position:absolute;left:84px;top:8px;font-size:19px">Fortune Wheel</span>
-    <span class="st thin" style="position:absolute;left:84px;top:33px;font-size:11px;color:#FFD9C8">Tokens 3 · spin 18 / 50 to the aura</span>
-    <span class="pill g" style="position:absolute;right:62px;top:8px;height:18px;background:rgba(26,8,4,.6)"><img src="/_blob/46475a8b13c819ece006e583f5bcf226" alt="" width="13" height="13">×3</span>
-    <span class="rbtn" aria-hidden="true" style="position:absolute;right:10px;top:8px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    <span class="st" style="position:absolute;left:84px;top:10px;font-size:19px">Fortune Wheel</span>
+    <span class="st thin" style="position:absolute;left:84px;top:34px;font-size:11px;color:#FFD9C8">Tokens 3 · spin 18 / 50 to the aura</span>
+    <span class="pill g" style="position:absolute;right:62px;top:11px;height:18px;background:rgba(26,8,4,.6)"><img src="/_blob/46475a8b13c819ece006e583f5bcf226" alt="" width="13" height="13">×3</span>
+    <span class="rbtn" aria-hidden="true" style="position:absolute;right:11px;top:11px;width:38px;height:38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
   </a>
 
   <!-- ===== end of event ===== -->

@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
 .btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
 .btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
@@ -164,7 +164,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <button class="back" type="button" aria-label="Back to Workers"><img src="/_blob/1e6872089d0107b2cf5c12e00c24550d" alt="" width="44" height="44"></button>
   <span class="seal hseal" aria-hidden="true">炼<br>丹</span>
   <span class="st title">Alchemy</span>
-  <a href="#" class="pill" style="position:absolute;right:10px;top:12px;height:22px;text-decoration:none" aria-label="Bronze Furnace: +5% success, +2% quality, ×0.9 time. Upgrade to the Spirit Furnace for 300K Spirit Stones"><img src="/_blob/cf1729b80e94b6aa5d62a88f56a2b803" alt="" width="20" height="20">Bronze Furnace</a>
+  <a href="#" class="pill" style="position:absolute;right:10px;top:12px;height:22px;text-decoration:none" aria-label="Bronze Furnace: +5% success, +2% quality, ×0.9 time. Upgrade to the Spirit Furnace for 300K Spirit Stones"><img src="/_blob/cf1729b80e94b6aa5d62a88f56a2b803" alt="" width="18" height="18">Bronze Furnace</a>
   <span class="mini g" style="position:absolute;right:10px;top:39px;height:16px">Spirit Furnace · 300K <img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="Spirit Stones" width="12" height="12"> ›</span>
   <div style="position:absolute;left:14px;right:14px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:14px;color:#FFE7A0">Lv 36</span><span class="bar" style="flex:1;height:11px"><span style="width:40%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">610 / 1,545 XP</span></div>
 
@@ -236,13 +236,13 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <button class="rc" type="button" role="option" aria-selected="false" aria-label="Medicinal Bath, 5 owned"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/5de9ff3945286cd231b32062ff1b82aa" alt=""><span class="n">5</span></button>
     <button class="rc" type="button" role="option" aria-selected="false" aria-label="Purple Cloud Bath, 1 owned"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/72c13251e49f00e269a351ae4ba887b4" alt=""><span class="n">1</span></button>
     <button class="rc lk" type="button" role="option" aria-selected="false" aria-label="Lightning Ward Pill, needs Alchemy 38"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/0904a260aaec39bb3d19eeaf9a65a56a" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="20" height="20" style="width:20px;height:20px"><span class="n" style="color:#FFE7A0">Lv 38</span></button>
-    <button class="rc lk" type="button" role="option" aria-selected="false" aria-label="Greater Healing Pill, needs Alchemy 42"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/2108e79a2ebb5729781efa70e2659b69" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="20" height="20" style="width:20px;height:20px"><span class="n" style="color:#FFE7A0">Lv 42</span></button>
+    <button class="rc lk" type="button" role="option" aria-selected="false" aria-label="Greater Healing Pill, needs Alchemy 42"><img src="/_blob/800b0c68a13c9684a90be71e76954885" alt=""><img src="/_blob/2108e79a2ebb5729781efa70e2659b69" alt="" style="top:10px"><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="20" height="20" style="width:20px;height:20px"><span class="n" style="color:#FFE7A0">Lv 42</span></button>
   </div>
 
   <!-- ===== selected recipe ===== -->
-  <section class="card sel" aria-label="Selected recipe: Nascent Pill" style="position:absolute;left:10px;right:10px;top:440px;height:236px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:7px;margin-top:-5px">
-      <span class="seal" style="width:30px;height:30px;font-size:11.5px;flex:none">元<br>婴</span>
+  <section class="card sel" aria-label="Selected recipe: Nascent Pill" style="position:absolute;left:10px;right:10px;top:439px;height:238px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:7px;margin-top:-.5px">
+      <span class="seal" style="width:30px;height:30px;font-size:10.5px;flex:none">元<br>婴</span>
       <span class="st" style="font-size:15px">Nascent Pill</span>
       <span style="flex:1"></span>
       <span class="mini r">Gate · GC 9 → NS</span>
@@ -272,7 +272,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </section>
 
   <!-- queue -->
-  <div style="position:absolute;left:14px;right:14px;top:682px;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:10px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E" aria-label="Queue: Qi Recovery Pill 4 of 10, then Healing Pill times 20, ends in 2 hours 5 minutes">
+  <div style="position:absolute;left:14px;right:14px;top:681px;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:10px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E" aria-label="Queue: Qi Recovery Pill 4 of 10, then Healing Pill times 20, ends in 2 hours 5 minutes">
     <span class="lbl st thin" style="font-size:9px;color:#E9D9C0">Queue 2/3</span>
     <span class="mini r" style="height:16px"><img src="/_blob/73aa83889c99565779aed56eb3aaea92" alt="" width="12" height="12">4 / 10</span>
     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9A8A7A" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -284,7 +284,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- ===== actions: quantity · brew · queue · repeat ===== -->
   <button class="act help" type="button" aria-label="Fewer" style="position:absolute;left:12px;top:748px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   <span class="st" style="position:absolute;left:60px;top:760px;width:38px;text-align:center;font-size:20px">×1</span>
-  <span class="body" style="position:absolute;left:52px;top:782px;width:54px;text-align:center;font-size:9px;color:#9A8A7A">batch 1 of 1</span>
+  <span class="body" style="position:absolute;left:49px;top:782px;width:60px;text-align:center;font-size:9px;color:#9A8A7A">batch 1 of 1</span>
   <button class="act help" type="button" aria-label="More" style="position:absolute;left:100px;top:748px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="act big off" type="button" aria-disabled="true" aria-label="Brew: not possible, 1 Frost Qilin Horn missing" style="position:absolute;left:152px;top:716px;width:88px;height:88px"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13h18l-2 9a3 3 0 0 1-3 2H12a3 3 0 0 1-3-2z" fill="#9A94A4"/><path d="M5 13h22M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/><path d="M8 24l-2 4M24 24l2 4"/></svg><span class="lab st" style="color:#DCD6E0">Brew</span><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="26" height="26" style="position:absolute;right:-6px;top:-4px"></button>
   <span class="body" style="position:absolute;left:120px;right:120px;top:828px;text-align:center;font-size:9.5px;color:#FF9A86;white-space:nowrap">missing 1 ingredient</span>

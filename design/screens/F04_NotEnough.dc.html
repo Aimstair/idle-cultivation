@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -158,11 +158,11 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- what will be lost -->
   <span class="lbl" style="position:absolute;left:52px;top:332px;color:#FF9A86">What you would lose</span>
   <div class="cell" style="left:40px;right:40px;top:350px;height:116px">
-    <div class="row" style="position:absolute;left:12px;right:12px;top:10px">
+    <div class="row" style="position:absolute;left:12px;right:12px;top:8px">
       <img class="orb" src="@/art/ui/kit/rarity/stat_qi.svg" alt="" width="30" height="30">
       <span><b>Qi drained to 0.</b> <span style="color:#E9D9C0">The 290K you have is gone; Max Qi and your level stay.</span></span>
     </div>
-    <div class="row" style="position:absolute;left:12px;right:12px;top:52px">
+    <div class="row" style="position:absolute;left:12px;right:12px;top:50px">
       <svg class="orb" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ne-orb" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#C8FBFF"/><stop offset=".55" stop-color="#5FD3E0"/><stop offset="1" stop-color="#1A8E98"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#ne-orb)" stroke="#2A1008" stroke-width="2.2"/><path d="M16 3.5 L13 11 L18 15 L12 21 L16 28.5" fill="none" stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 15 L24 13 M12 21 L7 23" fill="none" stroke="#2A1008" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="11" cy="9" rx="3" ry="1.8" transform="rotate(-30 11 9)" fill="#FFFFFF" opacity=".8"/></svg>
       <span style="flex:1"><b style="color:#9AF6FF">+1 Qi Deviation stack</b> <span style="color:#E9D9C0">·</span> <b>Qi rate ×0.8 · ATK −5%</b> <span style="color:#E9D9C0">· 5:00</span>
         <span style="display:block;font-size:11px;color:#E9D9C0;margin-top:3px">You already carry <b style="color:#FFF3D6">×1</b> (2:41 left) → together <b style="color:#FF9A86">×2: Qi rate ×0.64 · ATK −10%</b></span>
@@ -173,7 +173,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- fixes -->
   <span class="lbl" style="position:absolute;left:52px;top:476px;color:#B8FFE0">Refill first</span>
   <a href="#" class="btn" aria-label="Meditate to refill, about 14 minutes" style="position:absolute;left:40px;right:40px;top:494px;height:56px">
-    <img src="@/art/ui/hub/act_cultivate.svg" alt="" width="40" height="40" style="margin:-6px 0 -6px -4px">
+    <img src="@/art/ui/hub/act_cultivate.svg" alt="" width="36" height="36" style="margin:-4px 0 -4px -4px">
     <span class="st" style="font-size:17px">Meditate to refill</span>
     <span class="chip st thin" style="font-size:11px;color:#B8FFE0;margin-left:2px">~14 min</span>
   </a>

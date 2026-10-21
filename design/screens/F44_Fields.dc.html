@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -170,7 +170,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <span class="seal hseal" aria-hidden="true">灵<br>田</span>
   <span class="st title">Spirit Fields</span>
   <span class="pill" style="position:absolute;right:10px;top:12px;height:22px" title="Pill Residue: fertilizer from failed brews"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14l-2 10H7z" fill="#C9954C" stroke="#2A1008" stroke-width="1.8"/><circle cx="9" cy="8" r="2.2" fill="#8C7BD9" stroke="#2A1008" stroke-width="1.2"/><circle cx="14" cy="6" r="2.2" fill="#E0533D" stroke="#2A1008" stroke-width="1.2"/></svg>Residue <b class="gold">6</b></span>
-  <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Seeds in the pouch"><img src="@/art/ui/items/materials/seed_pouch.svg" alt="Seeds" width="20" height="20"><b class="gold">23</b> seeds</span>
+  <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Seeds in the pouch"><img src="@/art/ui/items/materials/seed_pouch.svg" alt="Seeds" width="20" height="20" style="margin-top:-4px"><b class="gold">23</b> seeds</span>
   <div style="position:absolute;left:14px;width:240px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:13px;color:#FFE7A0">Farming 18</span><span class="bar jade" style="flex:1;height:10px"><span style="width:68%"></span></span><span class="st thin" style="font-size:10px;color:#E9D9C0">190 / 278 XP</span></div>
 
   <!-- ===== terraces (three stepped shelves with stone walls and a water channel) ===== -->
@@ -291,7 +291,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="mini g" style="height:20px"><img src="@/art/ui/items/materials/herb_fire_lotus.svg" alt="Fire Lotus" width="16" height="16">7</span>
     <span class="mini g" style="height:20px"><img src="@/art/ui/items/materials/herb_purple_cloud_grass.svg" alt="Purple Cloud Grass" width="16" height="16">14</span>
     <span style="flex:1"></span>
-    <span class="body" style="font-size:9.5px;color:#9A8A7A;white-space:nowrap">crops never wither</span>
+    <span class="body" style="font-size:9px;color:#9A8A7A;white-space:nowrap">crops never wither</span>
   </div>
 
   <!-- seed pouch -->
@@ -299,7 +299,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <div role="listbox" aria-label="Seeds" style="position:absolute;left:14px;top:660px;display:flex;gap:16px;align-items:center">
     <button class="seed" type="button" role="option" aria-selected="true" aria-label="Spirit Grass seed, 14, 30 minute grow"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt=""><span class="sd">seed</span><span class="n">14</span></button>
     <button class="seed" type="button" role="option" aria-selected="false" aria-label="Spirit Rice seed, 6, 1 hour grow"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/herb_spirit_rice.svg" alt=""><span class="sd">seed</span><span class="n">6</span></button>
-    <button class="seed" type="button" role="option" aria-selected="false" aria-label="Fire Lotus seed, 3, 2 hour grow"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/herb_fire_lotus.svg" alt=""><span class="sd">seed</span><span class="n">3</span></button>
+    <button class="seed" type="button" role="option" aria-selected="false" aria-label="Fire Lotus seed, 3, 2 hour grow"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/materials/herb_fire_lotus.svg" alt="" style="top:6px"><span class="sd">seed</span><span class="n">3</span></button>
     <button class="seed lk" type="button" role="option" aria-selected="false" aria-label="Purple Cloud Grass seed, needs Farming 30"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/materials/herb_purple_cloud_grass.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="18" height="18" style="width:18px;height:18px"><span class="n" style="color:#FFE7A0">Lv 30</span></button>
   </div>
   <span class="body" style="position:absolute;left:276px;top:664px;width:100px;font-size:9.5px;color:#C9B49A;line-height:1.25">Every harvest returns a seed, 20% chance of two.</span>

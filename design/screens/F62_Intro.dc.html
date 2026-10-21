@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
 .btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
 .btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
@@ -213,10 +213,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <!-- the plain Mortal robe (official art): the weak new body -->
       <img src="@/art/masters/hero_official/m_mortal_stand_cutout.png" alt="" width="176" height="375" style="position:absolute;left:107px;top:270px;filter:drop-shadow(0 0 10px rgba(255,226,170,.35))">
       <div class="parch" style="position:absolute;left:22px;top:84px;width:346px;height:126px">
-        <span class="pseal" style="position:absolute;right:-8px;top:-10px;width:30px;height:30px;font-size:11px">醒</span>
-        <span class="disp ink" style="position:absolute;left:-2px;top:-6px;font-size:19px;line-height:1.1">"This body… so weak."</span>
-        <span class="disp ink" style="position:absolute;left:-2px;top:34px;font-size:19px;line-height:1.1;color:#B0281A">"But I remember everything."</span>
-        <span class="ink2" style="position:absolute;left:-2px;top:66px;font-size:11px">Tap to continue</span>
+        <span class="pseal" style="position:absolute;right:-3px;top:-3px;width:30px;height:30px;font-size:11px">醒</span>
+        <span class="disp ink" style="position:absolute;left:4px;top:0;font-size:19px;line-height:1.1">"This body… so weak."</span>
+        <span class="disp ink" style="position:absolute;left:4px;top:36px;font-size:19px;line-height:1.1;color:#B0281A">"But I remember everything."</span>
+        <span class="ink2" style="position:absolute;left:4px;top:68px;font-size:11px">Tap to continue</span>
       </div>
       <a href="#skip" class="skip chip st thin">Skip<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a>
       <div class="sub"><span class="l" style="font-style:normal;font-size:13px;color:#E9D9C0">Morning · a village hut · Meridian Opening 1</span><div class="dots"><span></span><span></span><span class="on"></span><span></span><span></span></div></div>
@@ -232,7 +232,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 78% 12%,rgba(255,226,170,.55),rgba(255,226,170,0) 46%)"></div>
       <div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:140px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 55%,rgba(16,6,8,0))"></div>
       <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:380px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.78) 35%,rgba(26,8,4,.92))"></div>
-      <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">启<br>程</span>
+      <span class="seal" style="position:absolute;left:60px;top:13px;width:42px;height:42px;font-size:16.5px">启<br>程</span>
       <span class="st" style="position:absolute;left:112px;top:14px;font-size:21px">Your new body</span>
       <span style="position:absolute;left:113px;top:40px;font-size:11.5px;color:#E9D9C0">Reborn as a mortal</span>
       <span class="breath" aria-hidden="true" style="position:absolute;left:55px;top:150px;width:280px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.5),rgba(255,226,170,0))"></span>
@@ -247,7 +247,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       </div>
       <span class="lbl" style="position:absolute;left:14px;top:626px;color:#FFE7A0">Name</span>
       <span class="field" style="position:absolute;left:12px;top:642px;width:188px;height:46px;display:flex;align-items:center;padding:0 4px"><span class="disp ink" style="font-size:16px;line-height:1">Lin Yue</span></span>
-      <span style="position:absolute;left:206px;top:646px;width:128px;height:38px"><img src="@/art/ui/hub/plate_name.svg" alt="" width="128" height="38" style="position:absolute;inset:0"><span class="brush" style="position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span></span>
+      <span style="position:absolute;left:206px;top:646px;width:128px;height:38px"><img src="@/art/ui/hub/plate_name.svg" alt="" width="128" height="38" style="position:absolute;inset:0"><span class="brush" style="position:absolute;inset:0;display:grid;place-items:center;padding-bottom:.6px;box-sizing:border-box;font-size:22px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">林月</span></span>
       <span class="btn red" style="position:absolute;left:45px;top:712px;width:300px;height:70px;gap:10px"><span class="brush" style="font-size:30px;line-height:1;color:#FFE7A0;text-shadow:0 2px 0 #4A0A04">启程</span><span class="st" style="font-size:22px">Begin</span></span>
     </div>
   </div>

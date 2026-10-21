@@ -31,7 +31,7 @@ body{margin:0;background:#1E1A2A}
 .btn.gold{border-image-source:url("/_blob/a4ad8d2971197cfb3beac6a70221ae54")}
 .btn.dark{border-image-source:url("/_blob/b0845084319291fa35d61e2f5dc0f29d")}
 .btn.off{border-image-source:url("/_blob/464d9614ab24d608809621f09b80f159")}
-.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("/_blob/57bcf4c6d2f8bde2102588ef7c501c38") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-bottom:9px}
 .tab.on{border-image-source:url("/_blob/d4b9adc4c606a798435f9cff9b6a4b62")}
 .field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("/_blob/e7e3da9f35fbcdaed60631b88a4a3747") 24 fill stretch}
 .toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("/_blob/4c4b7f1d0862e0061c1d99bffffb24b8") 48 fill stretch}
@@ -93,10 +93,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .item{position:absolute;left:12px;width:366px;height:56px;padding:0 2px;display:flex;align-items:center;gap:8px}
 .item .ico{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
 .item .ico img,.item .ico svg{filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
-.item .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;margin-top:-2px}
-.item .nm{font-size:13px}
-.item .ds{font-size:10px;line-height:1.2;color:#E9D9C0;white-space:nowrap}
-.item .lim{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:15px;padding:0 6px;border-radius:8px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 9px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.item .tx{display:flex;flex-direction:column;gap:0;flex:1;min-width:0}
+.item .nm{font-size:13px;line-height:1.15}
+.item .ds{font-size:10px;line-height:1.15;color:#E9D9C0;white-space:nowrap}
+.item .lim{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:14px;box-sizing:border-box;margin-top:1px;padding:0 6px;border-radius:8px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 9px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
 .item .lim.j{border-color:#3FC79A;color:#B8FFE0}.item .lim.d{color:#9A8A7A}
 .item .btn{width:88px;height:40px;min-height:40px;flex:none;gap:4px;border-width:12px 14px}
 .item .btn .st{font-size:15px}
@@ -106,7 +106,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .pips i.on{background:linear-gradient(#FFE7A0,#E8A030);border-color:#FFF6C8}
 /* boost tiles (2 x 2): icon well + name + effect on top, uses chip + price button below; .sel frame + jade pill = running */
 .bst{position:absolute;width:177px;height:86px;padding:0}
-.bst .ico{position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
+.bst .ico{position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
 .bst .ico img,.bst .ico svg{filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
 .bst .nm{position:absolute;left:36px;top:1px;font-size:12px}
 .bst .ds{position:absolute;left:36px;top:17px;font-size:9.5px;color:#E9D9C0;white-space:nowrap}
@@ -116,11 +116,11 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .bst .live{position:absolute;left:36px;top:15px;height:16px;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;padding:0 7px 0 5px;border-radius:8px;background:rgba(14,106,80,.55);border:1.5px solid #3FC79A;font:800 9.5px "Baloo 2",sans-serif;color:#C8FFE6;white-space:nowrap}
 .bst .live i{width:6px;height:6px;border-radius:50%;background:#9AFFD8;box-shadow:0 0 5px #9AFFD8;animation:pulse 1.6s ease-in-out infinite}
 /* instant tiles (three across) */
-.inst{position:absolute;top:830px;width:116px;height:104px;padding:0}
-.inst .ico{position:absolute;left:30px;top:-8px;width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
-.inst .nm{position:absolute;left:-6px;right:-6px;top:24px;text-align:center;font-size:11.5px}
-.inst .ds{position:absolute;left:-8px;right:-8px;top:39px;text-align:center;font-size:9px;color:#C9B49A;white-space:nowrap}
-.inst .btn{position:absolute;left:-2px;right:-2px;bottom:-6px;height:36px;min-height:36px;gap:3px;border-width:12px 14px}
+.inst{position:absolute;top:830px;width:116px;height:110px;padding:0}
+.inst .ico{position:absolute;left:30px;top:-2px;width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.inst .nm{position:absolute;left:-6px;right:-6px;top:30px;text-align:center;font-size:11.5px}
+.inst .ds{position:absolute;left:-8px;right:-8px;top:45px;text-align:center;font-size:9px;color:#C9B49A;white-space:nowrap}
+.inst .btn{position:absolute;left:-2px;right:-2px;bottom:-4px;height:36px;min-height:36px;gap:3px;border-width:12px 14px}
 .inst .btn .st{font-size:14px}
 @keyframes shine{0%{transform:translateX(-120px) skewX(-18deg)}55%,100%{transform:translateX(420px) skewX(-18deg)}}
 .shine{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));animation:shine 4.2s ease-in-out infinite;pointer-events:none}
@@ -173,7 +173,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="st" style="position:absolute;left:108px;top:6px;font-size:17px">Auto-Breakthrough</span>
     <span style="position:absolute;left:108px;top:28px;width:236px;font-size:10.5px;line-height:1.25;color:#E9D9C0">Breaks through levels 1–8 for you when your pool already covers the cost. Never gates, never cheaper or more likely.</span>
     <span class="chip st" style="position:absolute;left:108px;top:72px;font-size:9.5px;color:#C8FFE6;padding:3px 7px 2px;white-space:nowrap">On / off in Settings</span>
-    <a class="btn gold" href="#buy-auto" style="position:absolute;left:246px;top:58px;width:104px;height:42px;min-height:42px;gap:4px"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:16px">300</span></a>
+    <a class="btn gold" href="#buy-auto" style="position:absolute;left:242px;top:58px;width:104px;height:42px;min-height:42px;gap:4px"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:16px">300</span></a>
   </div>
 
   <!-- ===== Permanent ===== -->
@@ -260,14 +260,14 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- the promise -->
-  <div style="position:absolute;left:24px;top:942px;width:342px;display:flex;align-items:center;gap:8px">
+  <div style="position:absolute;left:24px;top:948px;width:342px;display:flex;align-items:center;gap:8px">
     <img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt="" width="26" height="26" style="flex:none">
     <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys realms or permanent power.</span>
   </div>
 
   <!-- restore -->
-  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:978px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
-  <span style="position:absolute;left:0;right:0;top:1034px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
+  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:984px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
+  <span style="position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1056}}'>
