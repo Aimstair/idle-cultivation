@@ -1,0 +1,25 @@
+{
+  "art": "vine_bind", "name": "Vine Bind", "element": "Wood", "target": "single",
+  "parts": {
+    "ground": { "file": "vfx_vine_bind_ground.svg", "display": [160, 80],  "anchor": [0.5, 1.0] },
+    "impact": { "file": "vfx_vine_bind_impact.svg", "display": [120, 120], "anchor": [0.5, 0.92] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 160, "part": "kit:fx_glow",  "at": "hero.hand",  "tint": "#5DBB63", "scale": [0.4, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 40,  "dur": 200, "part": "kit:fx_swirl", "at": "hero.hand",  "tint": "#9BE37E", "scale": [0.5, 1.1], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 140, "dur": 140, "part": "ground",       "at": "enemy.feet", "scale": [0.3, 1.0], "opacity": [0.7, 1], "ease": "easeOut" },
+    { "t": 220, "dur": 220, "part": "impact",       "at": "enemy.feet", "scale": [0.6, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 260, "dur": 300, "part": "kit:fx_ring",  "at": "enemy.feet", "tint": "#C8FFD0", "scale": [0.3, 1.4], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 560, "dur": 420, "part": "impact",       "at": "enemy.feet", "scale": [1.0, 1.04], "opacity": [1, 0], "ease": "easeIn" },
+    { "t": 600, "dur": 500, "part": "ground",       "at": "enemy.feet", "scale": [1.0, 1.0], "opacity": [1, 0], "ease": "easeIn" }
+  ],
+  "hitAt": 260, "hitStopMs": 50, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_leaf",  "count": 4, "tint": "#5DBB63", "at": "hero.hand",    "spread": 30, "dur": 300 },
+    { "kit": "fx_leaf",  "count": 7, "tint": "#5DBB63", "at": "enemy.center", "spread": 60, "dur": 700 },
+    { "kit": "fx_shard", "count": 4, "tint": "#8A5A32", "at": "enemy.feet",   "spread": 50, "dur": 420 },
+    { "kit": "fx_spark", "count": 5, "tint": "#C8FFD0", "at": "enemy.center", "spread": 50, "dur": 500 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_wood", "hit_wood"],
+  "notes": "Scale `ground` from y only (anchor at the feet) so the vines shoot up; scale `impact` to about 0.9 x enemy height so the coil wraps the legs. On Root: skip the two fade steps and hold `impact` at 0.85 / `ground` at 0.6 with a slow 2% breathe until the Root ends, then fade both over 300 ms."
+}

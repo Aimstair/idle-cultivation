@@ -119,11 +119,11 @@ class Medallion extends StatelessWidget {
           if (tone == MedTone.gold) const BoxShadow(color: Color(0xE6FFD45A), blurRadius: 14),
         ],
       ),
-      child: Stack(alignment: Alignment.center, children: [
-        // inset 0 0 0 2px rgba(255,231,160,.8)
+      child: Stack(fit: StackFit.expand, children: [
+        // inset 0 0 0 2px rgba(255,231,160,.8) (the ring hugs the rim, so the stack fills the disc)
         Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle,
             border: Border.all(color: tone == MedTone.dark ? const Color(0xCCFFE7A0) : const Color(0xE6FFF6D6), width: 2)))),
-        ?child,
+        if (child != null) Center(child: child),
       ]),
     );
     if (locked) w = ColorFiltered(colorFilter: grayBright(.7, .75), child: w);

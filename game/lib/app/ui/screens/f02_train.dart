@@ -7,6 +7,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../sheets.dart';
+import '../modals/breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
@@ -56,9 +57,8 @@ class F02Train extends StatelessWidget {
         Positioned.fromRect(rect: heroBox, child: Semantics(
           button: true,
           label: t.trainHeroTapLabel,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapDown: (_) => g.act((sm) => sm.tap()),
+          child: HeroTap(
+            g,
             child: glowImage(Art.char(hero), heroBox, const Color(0x99968CDC), 12, filter: saturate(.92), legacy: hero),
           ),
         )),
@@ -142,19 +142,9 @@ class F02Train extends StatelessWidget {
     );
   }
 
-  /// F02: a layer breakthrough spends its cost from current HP (layers chain); short HP opens the
-  /// warning sheet that reveals the cost; a gate without its materials stays put.
-  void _temper(BuildContext context) {
-    switch (g.sim.bodyStatus) {
-      case BtStatus.ready:
-        g.act((sm) => sm.attemptBody());
-      case BtStatus.short:
-        g.audio.sfx('ui_tap');
-        showBodyConfirm(context, g);
-      default:
-        g.audio.sfx('ui_error');
-    }
-  }
+  /// F02: a layer breakthrough spends its cost from current HP (layers chain); short HP warns first
+  /// (F04, HP), layer 9 opens the stage gate (F05).
+  void _temper(BuildContext context) => openBodyBreakthrough(g);
 
   List<Widget> _ladder(PlayVm vm, L10n t) {
     final st = vm.bodyStage;

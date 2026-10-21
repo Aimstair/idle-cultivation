@@ -1,0 +1,769 @@
+// F10 Battle · a 1:1 port of the ★ Battle · live sim board (design/screens/F10_Battle.dc.html; final
+// look as drawn under F11): no top bar, the map pill and the combat-settings button, the zone progress
+// rail with its hanging medallions, nameplates with HP / Qi bars (retreat tick), the 2 x 2 readouts,
+// the combat-art cooldown medallions with Qi-cost chips and the boss button, the loot feed, Auto, and
+// the activity tiles with the Hub's geometry. The stage itself is Flame (flame/battle_game.dart).
+
+import 'dart:async';
+import 'dart:math' as math;
+import 'package:flame/game.dart' show GameWidget;
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/data.dart';
+import '../../../core/model.dart';
+import '../../../core/sim.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../controller.dart';
+import '../../flame/battle_game.dart';
+import '../kit/kit.dart';
+import '../modals/f11_combat_settings.dart';
+import '../vm/battle_vm.dart';
+import '../vm/m1_fixture.dart';
+
+class F10Battle extends StatefulWidget {
+  final GameController g;
+  const F10Battle(this.g, {super.key});
+  @override
+  State<F10Battle> createState() => _F10BattleState();
+}
+
+class _F10BattleState extends State<F10Battle> {
+  GameController get g => widget.g;
+  late final BattleGame game = BattleGame.of(g);
+  bool settings = false;
+  StreamSubscription<SimEvent>? _sub;
+  bool _unlockQueued = false;
+
+  @override
+  void initState() {
+    super.initState();
+    settings = M1Fixture.of(g)?.openSettings ?? false;
+    game.onBossDefeated = (d) {
+      if (_unlockQueued) return;
+      _unlockQueued = true;
+      final m = maps[mapIndexById(d['map'] as String)];
+      Future.delayed(const Duration(milliseconds: 1700), () {
+        _unlockQueued = false;
+        if (mounted) context.push('/map/unlock/${m.n}');
+      });
+    };
+    _sub = g.battleEvents.stream.listen((e) {
+      if (e.type == 'dungeonEnd' && e.d['why'] != 'sweep' && mounted) {
+        Future.delayed(const Duration(milliseconds: 900), () {
+          if (mounted) context.push('/dungeons/clear');
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    game.onBossDefeated = null;
+    super.dispose();
+  }
+
+  void _stageText(L10n t) {
+    final x = game.text;
+    x.zoneCleared = t.bvZoneCleared;
+    x.bossAwakens = t.bvBossAwakens;
+    x.bossRises = t.bvBossRises;
+    x.retreat = t.bvRetreatBanner;
+    x.defeated = (z, w) => t.zoneReset(z, w);
+    x.defeatedBoss = t.bvDefeated;
+    x.miss = t.bvMiss;
+    x.dodge = t.bvDodge;
+    x.rooted = t.bvStRooted;
+    x.frozen = t.bvStFrozen;
+    x.stunned = t.bvStStunned;
+    x.burning = t.bvStBurn;
+    x.poison = t.bvStPoison;
+    x.submerges = t.bvSubmerges;
+    x.emerges = t.bvEmerges;
+    x.phase2 = t.bvPhase2;
+    x.shieldBroken = t.bvShieldBroken;
+    x.interrupted = t.bvInterrupted;
+    x.enraged = t.bvEnraged;
+    x.bossSkill = (s, st) => st == null || st.isEmpty ? s : t.bvBossSkill(s, st);
+    x.channel = t.bvChannel;
+    x.stones = t.bvStonesFloat;
+    x.wave = (w) => t.bvWave('$w');
+    x.elite = t.bvElite;
+    x.miniBoss = t.bvMiniBoss;
+    x.dungeonBoss = t.bvDungeonBoss;
+    x.statusName = (s) => switch (s) {
+          'slow' => t.bvStSlow,
+          'stun' => t.bvStStun,
+          'freeze' => t.bvStFreeze,
+          'burn' => t.bvStBurn,
+          'bleed' => t.bvStBleed,
+          'armorBreak' => t.bvStArmorBreak,
+          'poison' => t.bvStPoison,
+          _ => s,
+        };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    _stageText(t);
+    final vm = BattleVm(g, t, liveKills: game.sessionKills);
+    final e = vm.enemy;
+    return SizedBox(
+      width: 390,
+      height: 844,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+            colors: [Color(0xFF0E1626), Color(0xFF0E1626), K.rose], stops: [0, 560 / 844, 1])),
+        child: Stack(clipBehavior: Clip.none, children: [
+          // ===== stage (Flame), darkened under the HUD
+          Positioned(left: 0, top: 0, width: 390, height: 560, child: GameWidget(game: game)),
+          const Positioned(left: 0, right: 0, top: 0, height: 140, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x8C0E0814), Color(0x000E0814)]))))),
+
+          // ===== nameplates
+          Positioned(left: 36, top: 186, width: 98, child: _HeroHud(vm)),
+          if (e != null && !e.boss && game.enemyBox != null) _enemyHud(vm, e),
+
+          // ===== map pill + settings
+          Positioned(left: 10, top: 14, child: _MapPill(vm, onTap: () {
+            g.audio.sfx('ui_tap');
+            context.push('/map/stage/${vm.map.n}');
+          })),
+          Positioned(right: 10, top: 9, child: _SettingsButton(on: settings, label: t.bvSettingsLabel, onTap: () {
+            g.audio.sfx('ui_tap');
+            setState(() => settings = !settings);
+          })),
+
+          // ===== zone progress rail
+          Positioned(left: 36, top: 60, width: 318, height: 68, child: _Rail(vm)),
+          if (e != null && e.boss) Positioned(left: 62, right: 62, top: 136, child: _BossBar(vm, e)),
+
+          // ===== readouts 2 x 2
+          Positioned(left: 40, right: 40, top: 418, child: _Readouts(vm)),
+
+          // ===== combat arts + boss
+          Positioned(left: 0, right: 0, top: 500, height: 96, child: _ArtsRow(vm, onBoss: () {
+            if (vm.bossBtn == BossBtn.ready) {
+              g.act((s) => s.challengeBoss(), sfx: 'ui_tap');
+            } else {
+              g.audio.sfx('ui_error');
+            }
+          })),
+
+          // ===== loot feed
+          Positioned(left: 0, right: 0, top: 600, height: 112, child: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
+              border: Border(top: BorderSide(color: Color(0xFFD6A443), width: 2)),
+            ),
+            foregroundDecoration: const BoxDecoration(border: Border(top: BorderSide(color: K.rose, width: 2))),
+          )),
+          Positioned(left: 12, right: 12, top: 612, child: Row(children: [
+            St(t.bvLoot, size: 13, color: K.goldEdge),
+            const Spacer(),
+            St(vm.killsText, size: 11.5, color: K.tan),
+          ])),
+          Positioned(left: 14, right: 70, top: 636, height: 56, child: Row(children: [
+            for (final l in vm.loot.take(5)) Padding(padding: const EdgeInsets.only(right: 12), child: _LootSlot(l, key: ValueKey('${l.icon}${l.frame}${l.count}'))),
+          ])),
+
+          // ===== Auto (Routine)
+          Positioned(right: 4, top: 660, child: AutoButton(
+            label: g.sim.autoOn ? t.auto : t.autoOff,
+            on: g.sim.autoOn,
+            semantics: t.autoLabel(g.sim.autoOn ? t.routineOn : t.routineOff),
+            onTap: () => g.sim.routinesUnlocked ? g.router?.push('/routine') : g.act((sm) => sm.toggleAuto(), sfx: 'ui_tap'),
+          )),
+
+          // ===== activity tiles (Hub geometry, Battle active)
+          ..._tiles(t, vm),
+
+          // ===== F11 Combat settings
+          if (settings) Positioned.fill(child: F11CombatSettings(g, onClose: () => setState(() => settings = false))),
+        ]),
+      ),
+    );
+  }
+
+  List<Widget> _tiles(L10n t, BattleVm vm) {
+    final sim = g.sim;
+    void go(Activity a, bool locked) => locked ? g.audio.sfx('ui_error') : g.setActivity(a);
+    final med = sim.activeGround('meditate'), tr = sim.activeGround('train');
+    final trainLocked = !sim.bodyUnlocked;
+    final where = '${vm.map.name} ${g.state.zone >= 3 ? '' : 'Z${g.state.zone + 1}'}'.trim();
+    return ActivityTilesBar(
+      active: TileKind.battle,
+      battle: TileData(label: t.tileBattle, chip: vm.battleChip, onTap: () => g.audio.sfx('ui_tap'), semantics: t.tileBattleLabel(where)),
+      cultivate: TileData(label: t.tileCultivate, chip: fmtMult(sim.groundEffMult(med)), onTap: () => go(Activity.meditate, false),
+          semantics: t.tileCultivateLabel(med.name, fmtMult(sim.groundEffMult(med)))),
+      train: TileData(label: t.tileTrain, chip: trainLocked ? t.realmShort('QC', '1') : fmtMult(sim.groundEffMult(tr)), locked: trainLocked,
+          onTap: () => go(Activity.train, trainLocked),
+          semantics: trainLocked ? t.lockedUntil(t.tileTrain, t.realmShort('QC', '1')) : t.tileTrainLabel(tr.name, fmtMult(sim.groundEffMult(tr)))),
+    ).positioned();
+  }
+
+  Widget _enemyHud(BattleVm vm, Enemy e) {
+    final b = game.enemyBox!;
+    final left = (b.center.dx - 52).clamp(214.0, 280.0);
+    final top = math.max(150.0, b.top - 34);
+    return Positioned(left: left, top: top, width: 104, child: IgnorePointer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        _GlyphDisc(elemHanzi[e.def.element] ?? '', color: elemDisc[e.def.element]!, glyphColor: K.rose),
+        const SizedBox(width: 4),
+        Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(e.def.name, size: 12))),
+      ]),
+      const SizedBox(height: 3),
+      PoolBar(value: e.hp / e.hpMax, height: 9, tone: BarTone.hp),
+      if (vm.enemyStatus(e).isNotEmpty) ...[
+        const SizedBox(height: 3),
+        _StatusRow(vm.enemyStatus(e)),
+      ],
+    ])));
+  }
+}
+
+// ------------------------------------------------------------------ parts
+
+/// `.bar` of the Battle board: a 9-10 px well with a 1.5 px gold rim, the fill easing over .35 s and a
+/// pale ghost trailing it (.9 s after .25 s); optional white tick (retreat point).
+class PoolBar extends StatelessWidget {
+  final double value;
+  final double height;
+  final BarTone tone;
+  final double? tick;
+  const PoolBar({super.key, required this.value, this.height = 9, this.tone = BarTone.hp, this.tick});
+  @override
+  Widget build(BuildContext context) {
+    final v = value.clamp(0.0, 1.0);
+    final grad = tone == BarTone.qi
+        ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.qi1, K.qi2, K.qi3], stops: [0, .45, 1])
+        : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.hp1, K.hp2, K.hp3], stops: [0, .45, 1]);
+    return SizedBox(
+      height: height,
+      child: Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(child: Container(
+          decoration: BoxDecoration(color: K.rose3, borderRadius: BorderRadius.circular(5), border: Border.all(color: K.goldRim, width: 1.5),
+              boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.2)]),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(3.5),
+            child: LayoutBuilder(builder: (c, box) => Stack(children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: v),
+                duration: const Duration(milliseconds: 900),
+                curve: const Interval(.28, 1, curve: Curves.easeIn),
+                builder: (c, g, _) => Positioned(left: 0, top: 0, bottom: 0, width: box.maxWidth * math.max(g, v),
+                    child: const ColoredBox(color: Color(0x8CFFECBE))),
+              ),
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: v),
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeOut,
+                builder: (c, f, _) => Positioned(left: 0, top: 0, bottom: 0, width: box.maxWidth * f,
+                    child: DecoratedBox(decoration: BoxDecoration(gradient: grad))),
+              ),
+            ])),
+          ),
+        )),
+        if (tick != null)
+          Positioned.fill(child: LayoutBuilder(builder: (c, box) => Stack(clipBehavior: Clip.none, children: [
+            Positioned(left: box.maxWidth * tick! - 1, top: -2, bottom: -2, width: 2,
+                child: const DecoratedBox(decoration: BoxDecoration(color: K.white, boxShadow: [BoxShadow(color: K.rose, spreadRadius: 1)]))),
+          ]))),
+      ]),
+    );
+  }
+}
+
+/// The 17 px disc with a brush glyph (realm on the hero, element on monsters).
+class _GlyphDisc extends StatelessWidget {
+  final String glyph;
+  final Color? color;
+  final Gradient? gradient;
+  final Color glyphColor;
+  const _GlyphDisc(this.glyph, {this.color, this.gradient, this.glyphColor = K.goldEdge});
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 17,
+        height: 17,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: color, gradient: gradient, border: Border.all(color: K.rose, width: 1.5)),
+        child: Text(glyph, style: brush(12, color: glyphColor)),
+      );
+}
+
+class _StatusRow extends StatelessWidget {
+  final List<StatusVm> list;
+  final bool vertical;
+  const _StatusRow(this.list, {this.vertical = false});
+  @override
+  Widget build(BuildContext context) {
+    final kids = [
+      for (final s in list)
+        Semantics(label: s.label, child: SizedBox(width: 22, height: 22, child: Stack(clipBehavior: Clip.none, children: [
+          KitImage(s.icon, width: 22, height: 22),
+          if (s.stacks > 1) Positioned(right: -4, bottom: -3, child: St.thin('×${s.stacks}', size: 9.5)),
+        ]))),
+    ];
+    return vertical
+        ? Column(mainAxisSize: MainAxisSize.min, children: [for (final k in kids) Padding(padding: const EdgeInsets.only(bottom: 2), child: k)])
+        : Wrap(spacing: 2, runSpacing: 2, children: kids);
+  }
+}
+
+class _HeroHud extends StatelessWidget {
+  final BattleVm vm;
+  const _HeroHud(this.vm);
+  @override
+  Widget build(BuildContext context) => IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            _GlyphDisc(vm.realmGlyph, gradient: realmDisc(vm.s.realm)),
+            const SizedBox(width: 4),
+            Flexible(child: St(vm.heroName, size: 12)),
+          ]),
+          const SizedBox(height: 3),
+          PoolBar(value: vm.hpFrac, height: 10, tick: vm.retreatPct),
+          const SizedBox(height: 3),
+          PoolBar(value: vm.qiFrac, height: 6, tone: BarTone.qi),
+        ]),
+        if (vm.heroStatus.isNotEmpty) Positioned(right: -26, top: 16, child: _StatusRow(vm.heroStatus, vertical: true)),
+      ]));
+}
+
+class _MapPill extends StatelessWidget {
+  final BattleVm vm;
+  final VoidCallback onTap;
+  const _MapPill(this.vm, {required this.onTap});
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        semantics: L10n.of(context).bvMapPillLabel(vm.placeName),
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.fromLTRB(3, 0, 12, 0),
+          decoration: BoxDecoration(
+            gradient: KGrad.roseV,
+            borderRadius: BorderRadius.circular(17),
+            border: Border.all(color: K.goldRim, width: 2),
+            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow50, offset: Offset(0, 3), spreadRadius: 1.5)],
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            KitImage(vm.elemIcon, width: 28, height: 28),
+            const SizedBox(width: 6),
+            St(vm.placeName, size: 15),
+            if (vm.zoneGlyph.isNotEmpty) ...[const SizedBox(width: 6), Text('· ${vm.zoneGlyph}', style: brush(17))],
+            const SizedBox(width: 6),
+            const PictIcon(Pict.chevronDown, size: 12, color: K.goldEdge),
+          ]),
+        ),
+      );
+}
+
+class _SettingsButton extends StatelessWidget {
+  final bool on;
+  final String label;
+  final VoidCallback onTap;
+  const _SettingsButton({required this.on, required this.label, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        semantics: label,
+        child: Container(
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const RadialGradient(center: Alignment(-.24, -.44), radius: .95, colors: [Color(0xFF8A4A26), K.rose1, K.rose], stops: [0, .55, 1]),
+            border: Border.all(color: K.rose, width: 2.5),
+            boxShadow: [const BoxShadow(color: Color(0x8C140804), offset: Offset(0, 3)), if (on) const BoxShadow(color: Color(0xE6FFD45A), blurRadius: 12)],
+          ),
+          foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: on ? K.goldEdge : const Color(0xFFD6A443), width: 2)),
+          child: const PictIcon(Pict.sliders, size: 22, color: K.goldEdge),
+        ),
+      );
+}
+
+/// The zone progress rail: flaming pearl, carved rail with a gold channel, the plaque riding the tip and
+/// four hanging medallions (一 二 三 and the boss).
+class _Rail extends StatelessWidget {
+  final BattleVm vm;
+  const _Rail(this.vm);
+
+  static const _discGrad = {
+    StationState.done: RadialGradient(center: Alignment(-.24, -.4), radius: .95, colors: [K.jadeBar1, K.jadeBar2, K.jade3], stops: [0, .55, 1]),
+    StationState.now: RadialGradient(center: Alignment(-.24, -.4), radius: .95, colors: [K.gold1, K.goldRim, K.roseRim], stops: [0, .55, 1]),
+    StationState.todo: RadialGradient(center: Alignment(-.24, -.4), radius: .95, colors: [Color(0xFF8A6A50), Color(0xFF4A2A16)]),
+  };
+  static const _discInk = {StationState.done: Color(0xFF0E3A2C), StationState.now: K.lacInk, StationState.todo: K.tanDim2};
+
+  @override
+  Widget build(BuildContext context) {
+    final f = vm.railFill;
+    final st = vm.stations;
+    final zones = vm.inDungeon ? const ['一', '二', '三'] : [for (final z in vm.map.zones) z.glyph];
+    return Semantics(
+      label: vm.railLabel,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: f),
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOut,
+        builder: (context, fill, _) {
+          const inner = BattleVm.railWidth - 4;
+          final head = BattleVm.railLeft + 2 + fill * inner;
+          return Stack(clipBehavior: Clip.none, children: [
+            // the carved rail
+            Positioned(left: BattleVm.railLeft, top: 22, width: BattleVm.railWidth, height: 14, child: Container(
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(color: K.rose, width: 2),
+                boxShadow: const [BoxShadow(color: Color(0x8C140804), offset: Offset(0, 3))],
+              ),
+              child: Stack(clipBehavior: Clip.none, children: [
+                Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(5),
+                    border: Border.all(color: const Color(0xFFD6A443), width: 1.5)))),
+                const Positioned(left: 1, right: 1, top: 1, bottom: 1, child: CustomPaint(painter: _RailNotches())),
+                Positioned(left: 0, top: 0, bottom: 0, width: math.max(0, fill * inner), child: DecoratedBox(decoration: BoxDecoration(
+                  gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold1, K.gold2, K.goldDeep], stops: [0, .4, 1]),
+                  borderRadius: BorderRadius.circular(5),
+                  boxShadow: const [BoxShadow(color: Color(0xE6FFD45A), blurRadius: 8)],
+                ))),
+              ]),
+            )),
+            // flickering head
+            Positioned(left: head - 9, top: 20, child: IgnorePointer(child: Looping(builder: (c, tm) {
+              final w = Kf.wave(tm, 1.4);
+              return Opacity(opacity: .8 + .2 * w, child: Transform.scale(scale: .85 + .3 * w,
+                  child: const RadialGlow(width: 18, height: 18, colors: [K.white, Color(0xE6FFE28C), Color(0x00FFB43C)], stops: [0, .45, 1])));
+            }))),
+            // medallions
+            for (var z = 0; z < 3; z++)
+              Positioned(left: BattleVm.stationX[z], top: 30, child: _station(_disc(st[z], zones[z]))),
+            Positioned(left: BattleVm.stationX[3], top: 30, child: _station(_bossDisc())),
+            // the flaming pearl
+            Positioned(left: -6, top: 3, child: Looping(builder: (c, tm) {
+              final w = Kf.wave(tm, 2.2);
+              return Transform(
+                alignment: const Alignment(0, 3 / 23),
+                transform: Matrix4.identity()
+                  ..rotateZ((-3 + 6 * w) * math.pi / 180)
+                  ..scaleByDouble(1 + .06 * w, 1 + .06 * w, 1, 1),
+                child: const CustomPaint(size: Size(46, 46), painter: _Pearl()),
+              );
+            })),
+            // the plaque riding the tip
+            Positioned(left: head.clamp(52.0, 318 - 52.0) - 52, top: 0, width: 104, child: _plaque(vm.plaque)),
+          ]);
+        },
+      ),
+    );
+  }
+
+  Widget _station(Widget disc) => SizedBox(width: 28, height: 36, child: Stack(clipBehavior: Clip.none, children: [
+        const Positioned(left: 13, top: 0, width: 2, height: 8, child: DecoratedBox(decoration: BoxDecoration(color: K.goldRim, boxShadow: [BoxShadow(color: K.rose, spreadRadius: 1)]))),
+        disc,
+      ]));
+
+  Widget _disc(StationState s, String glyph) {
+    Widget d = Container(
+      width: 28,
+      height: 28,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: _discGrad[s], border: Border.all(color: K.rose, width: 2),
+          boxShadow: const [BoxShadow(color: K.shadow50, offset: Offset(0, 2))]),
+      foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: s == StationState.now ? K.gold1 : const Color(0xFFD6A443), width: 1.5)),
+      child: Text(glyph, style: brush(16, color: _discInk[s]!)),
+    );
+    if (s == StationState.now) {
+      final child = d;
+      d = Looping(builder: (c, tm) => DecoratedBox(
+            decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: const Color(0xFFFFD45A).withValues(alpha: .6 + .4 * Kf.wave(tm, 1.6)), blurRadius: 4 + 10 * Kf.wave(tm, 1.6))]),
+            child: child,
+          ));
+    }
+    return Positioned(left: 0, top: 7, child: d);
+  }
+
+  Widget _bossDisc() {
+    final b = vm.bossDisc;
+    Widget d = SizedBox(width: 32, height: 32, child: Stack(alignment: Alignment.center, children: [
+      CropCircle(img: vm.bossSprite, size: 32, imgRect: vm.bossCrop(32), ring: const Color(0xFFE0533D), ringWidth: 2,
+          background: const RadialGradient(colors: [Color(0xFF1A2448), Color(0xFF1A2448)]),
+          filter: b == BossDisc.lock ? grayBright(.85, .6) : null),
+      if (b == BossDisc.beat)
+        Text('击', style: brush(22, color: const Color(0xFFFF5A3C)).copyWith(shadows: const [Shadow(color: K.goldEdge, blurRadius: 3), Shadow(color: K.rose, offset: Offset(0, 2))])),
+    ]));
+    if (b == BossDisc.ready) {
+      final child = d;
+      d = Looping(builder: (c, tm) => DecoratedBox(
+            decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: const Color(0xFFF04A30).withValues(alpha: .6 + .4 * Kf.wave(tm, 1.2)), blurRadius: 4 + 12 * Kf.wave(tm, 1.2))]),
+            child: child,
+          ));
+    }
+    return Positioned(left: -2, top: 6, child: DecoratedBox(
+        decoration: const BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: K.shadow50, offset: Offset(0, 2))]), child: d));
+  }
+
+  Widget _plaque(String text) => Stack(clipBehavior: Clip.none, children: [
+        Container(
+          height: 18,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.goldEdge, Color(0xFFD6A443), K.roseRim], stops: [0, .55, 1]),
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(color: K.rose, width: 1.5),
+            boxShadow: const [BoxShadow(color: K.shadow50, offset: Offset(0, 2))],
+          ),
+          child: FittedBox(fit: BoxFit.scaleDown, child: St(text, size: 11.5)),
+        ),
+        const Positioned(left: 47, bottom: -6, child: CustomPaint(size: Size(10, 5), painter: _Tri())),
+      ]);
+}
+
+class _Tri extends CustomPainter {
+  const _Tri();
+  @override
+  void paint(Canvas c, Size s) => c.drawPath(Path()..moveTo(0, 0)..lineTo(s.width, 0)..lineTo(s.width / 2, s.height)..close(), Paint()..color = K.rose);
+  @override
+  bool shouldRepaint(_Tri o) => false;
+}
+
+/// `.rail::before`: dark notches every 13 px inside the rail.
+class _RailNotches extends CustomPainter {
+  const _RailNotches();
+  @override
+  void paint(Canvas c, Size s) {
+    final p = Paint()..color = const Color(0x8C140804);
+    for (var x = 11.0; x < s.width; x += 13) {
+      c.drawRect(Rect.fromLTWH(x, 0, 2, s.height), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RailNotches o) => false;
+}
+
+/// The flaming Qi pearl at the start of the rail (the board's inline SVG, 46 x 46).
+class _Pearl extends CustomPainter {
+  const _Pearl();
+  static final _outer = parsePictPath('M23 2 C27 8 31 6 33 11 C38 12 41 18 40 24 C40 35 32 42 23 42 C14 42 6 35 6 24 C5 18 9 12 13 11 C15 6 19 8 23 2Z');
+  static final _inner = parsePictPath('M23 8 C26 12 30 11 31 16 C35 18 36 22 35 26 C34 33 29 37 23 37 C17 37 12 33 11 26 C10 22 11 18 15 16 C16 11 20 12 23 8Z');
+  @override
+  void paint(Canvas c, Size s) {
+    c.drawPath(_outer, Paint()..color = const Color(0x8CFF8A3A));
+    c.drawPath(_inner, Paint()..color = const Color(0xBFFFB84A));
+    const core = Rect.fromLTWH(13, 16, 20, 20);
+    c.drawCircle(const Offset(23, 26), 10, Paint()..shader = const RadialGradient(center: Alignment(-.2, -.3), radius: 1.2,
+        colors: [Color(0xFFFFFDF0), Color(0xFFFFD45A), Color(0xFFC8781A)], stops: [0, .45, 1]).createShader(core));
+    c.drawCircle(const Offset(23, 26), 10, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = K.rose);
+    c.drawCircle(const Offset(19.5, 22.5), 3, Paint()..color = const Color(0xD9FFFFFF));
+  }
+
+  @override
+  bool shouldRepaint(_Pearl o) => false;
+}
+
+class _BossBar extends StatelessWidget {
+  final BattleVm vm;
+  final Enemy e;
+  const _BossBar(this.vm, this.e);
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    final chan = e.v['chan'] ?? 0;
+    final adds = (e.v['adds'] ?? 0) > 0 || (e.v['sum'] ?? 0) > 0;
+    return IgnorePointer(child: Column(children: [
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(6, 2, 6, 1),
+          decoration: BoxDecoration(color: K.lac2, borderRadius: BorderRadius.circular(6), border: Border.all(color: K.goldEdge, width: 1.5)),
+          child: St(t.bvBossTag, size: 10),
+        ),
+        const SizedBox(width: 6),
+        St(e.def.name, size: 14),
+      ]),
+      const SizedBox(height: 3),
+      SizedBox(height: 12, child: Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(child: PoolBar(value: e.hp / e.hpMax, height: 12, tick: .5)),
+        if (e.shield > 0)
+          Positioned.fill(child: LayoutBuilder(builder: (c, box) => Stack(children: [
+            Positioned(left: 2, top: 3, height: 6, width: (box.maxWidth - 4) * (e.shield / e.hpMax).clamp(0.0, 1.0),
+                child: DecoratedBox(decoration: BoxDecoration(color: const Color(0xD9C8FBFF), borderRadius: BorderRadius.circular(3),
+                    boxShadow: const [BoxShadow(color: Color(0xB39AF6FF), blurRadius: 5)]))),
+          ]))),
+      ])),
+      if (chan > 0 || adds || e.phase2) ...[
+        const SizedBox(height: 4),
+        Wrap(spacing: 4, alignment: WrapAlignment.center, children: [
+          if (e.phase2) KitMini(t.bvPhase2, tone: MiniTone.red),
+          if (chan > 0) KitMini(t.bvChannelLeft(t.bvAbsoluteZero, chan.toStringAsFixed(1)), tone: MiniTone.violet),
+          if (adds) KitMini(t.bvAdds, tone: MiniTone.gold),
+        ]),
+      ],
+    ]));
+  }
+}
+
+class _Readouts extends StatelessWidget {
+  final BattleVm vm;
+  const _Readouts(this.vm);
+  Widget _pill(String label, List<Widget> kids) => Semantics(label: label, child: KitPill(padding: const EdgeInsets.fromLTRB(7, 0, 9, 0), children: kids));
+  TextSpan _b(String s) => TextSpan(text: s, style: baloo(12, color: K.goldEdge, height: 1.2));
+  Widget _txt(List<TextSpan> spans) => Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+      child: Text.rich(TextSpan(children: spans, style: baloo(12, color: K.cream, height: 1.2)), maxLines: 1)));
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    final row1 = [
+      _pill(t.bvKpmLabel(vm.kpm), [const PictIcon(Pict.kills, size: 14, color: K.goldEdge), _txt([_b(vm.kpm), TextSpan(text: t.bvPerMin)])]),
+      _pill(t.bvSphLabel(vm.sph), [KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18), _txt([_b(vm.sph), TextSpan(text: t.bvPerHour)])]),
+    ];
+    final row2 = [
+      _pill(t.bvDphLabel(vm.dph), [const PictIcon(Pict.drops, size: 14, color: K.goldEdge), _txt([_b(vm.dph), TextSpan(text: t.bvPerHour)])]),
+      vm.inDungeon
+          ? _pill(t.bvTimeLeftLabel(vm.retreatEta), [const PictIcon(Pict.stopwatch, size: 14, color: K.goldEdge), _txt([_b(vm.retreatEta)])])
+          : _pill(t.bvRetreatLabel(vm.retreatEta), [const PictIcon(Pict.retreat, size: 14, color: Color(0xFFFF8A72)), _txt([TextSpan(text: '${t.bvRetreat} '), _b(vm.retreatEta)])]),
+    ];
+    Widget line(List<Widget> p) => Row(children: [Expanded(child: p[0]), const SizedBox(width: 8), Expanded(child: p[1])]);
+    return IgnorePointer(child: Column(children: [line(row1), const SizedBox(height: 5), line(row2)]));
+  }
+}
+
+class _ArtsRow extends StatelessWidget {
+  final BattleVm vm;
+  final VoidCallback onBoss;
+  const _ArtsRow(this.vm, {required this.onBoss});
+  @override
+  Widget build(BuildContext context) {
+    final skills = vm.skills;
+    return Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final k in skills) ...[_ArtMedallion(k), const SizedBox(width: 6)],
+      if (!vm.inDungeon) ...[
+        Padding(padding: const EdgeInsets.only(top: 25), child: Container(width: 14, height: 3,
+            decoration: BoxDecoration(color: K.goldRim, borderRadius: BorderRadius.circular(2), boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]))),
+        const SizedBox(width: 6),
+        _BossButton(vm, onTap: onBoss),
+      ],
+    ]);
+  }
+}
+
+class _ArtMedallion extends StatelessWidget {
+  final SkillVm k;
+  const _ArtMedallion(this.k);
+  @override
+  Widget build(BuildContext context) {
+    final pop = k.veil > .9 && k.secs != null ? 1 + 2 * (k.veil - .9) : 1.0;
+    Widget face = Container(
+      width: 54,
+      height: 54,
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: k.face, border: Border.all(color: K.rose, width: 2.5),
+          boxShadow: const [BoxShadow(color: Color(0x8C140804), offset: Offset(0, 3))]),
+      foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: const Color(0xFFD6A443), width: 2)),
+      child: ClipOval(child: Stack(alignment: Alignment.center, children: [
+        if (k.icon != null) KitImage(k.icon!, width: 40, height: 40) else if (k.locked) const PictIcon(Pict.lock, size: 22, color: K.tanDim2, strokeWidth: 2.8),
+        if (k.veil > 0)
+          Positioned(left: 0, right: 0, bottom: 0, height: 49 * k.veil, child: const DecoratedBox(decoration: BoxDecoration(
+              color: Color(0xB80A0612), border: Border(top: BorderSide(color: Color(0x8CFFE7A0), width: 1.5))))),
+        if (k.secs != null) St(k.secs!, size: 16),
+      ])),
+    );
+    if (k.ready) {
+      final f = face;
+      face = Looping(builder: (c, tm) {
+        final w = Kf.wave(tm, 1.6);
+        return DecoratedBox(
+          decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+            BoxShadow(color: Color.lerp(const Color(0x8CFFE7A0), K.goldEdge, w)!, spreadRadius: 2),
+            BoxShadow(color: const Color(0xFFFFD45A).withValues(alpha: .5 + .5 * w), blurRadius: 6 + 8 * w, spreadRadius: 4),
+          ]),
+          child: f,
+        );
+      });
+    }
+    return Semantics(
+      label: k.label,
+      child: SizedBox(width: 68, height: 76, child: Column(children: [
+        Transform.scale(scale: pop, child: SizedBox(width: 54, height: 54, child: Stack(clipBehavior: Clip.none, children: [
+          face,
+          if (k.cost != null)
+            Positioned(right: -6, bottom: -4, child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.qi3, Color(0xFF0E5A62)]),
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(color: K.rose, width: 1.5),
+              ),
+              child: Text(k.cost!, style: baloo(10, height: 14 / 10)),
+            )),
+        ]))),
+        const SizedBox(height: 2),
+        FittedBox(fit: BoxFit.scaleDown, child: St(k.name, size: 10.5, color: k.color)),
+      ])),
+    );
+  }
+}
+
+class _BossButton extends StatelessWidget {
+  final BattleVm vm;
+  final VoidCallback onTap;
+  const _BossButton(this.vm, {required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    final b = vm.bossBtn;
+    final open = b != BossBtn.locked;
+    final tag = switch (b) {
+      BossBtn.ready => t.bvChallenge,
+      BossBtn.fighting => t.bvFighting,
+      BossBtn.cooling => vm.bossCountdown,
+      BossBtn.locked => '',
+    };
+    return Pressable(
+      onTap: onTap,
+      sink: 2,
+      semantics: vm.bossLabel,
+      child: SizedBox(width: 96, height: 96, child: Column(children: [
+        Transform.translate(offset: const Offset(0, -8), child: SizedBox(width: 64, height: 64, child: Stack(clipBehavior: Clip.none, children: [
+          if (open)
+            Positioned(left: 10, top: 9, child: CropCircle(img: vm.bossSprite, size: 44, imgRect: vm.bossCrop(44), border: 0, ringWidth: 0,
+                background: const RadialGradient(center: Alignment(0, -.3), radius: .8, colors: [Color(0xFF3E7FD9), Color(0xFF0E1A3A)]))),
+          Positioned.fill(child: KitImage(Art.ui(open ? 'kit/map/node_boss' : 'kit/map/node_boss_locked'))),
+        ]))),
+        Transform.translate(offset: const Offset(0, -6), child: open
+            ? Container(
+                padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+                decoration: BoxDecoration(color: b == BossBtn.cooling ? const Color(0xFF4A3E5A) : K.lac2, borderRadius: BorderRadius.circular(7),
+                    border: Border.all(color: K.goldEdge, width: 1.5)),
+                child: St(tag, size: 11),
+              )
+            : FittedBox(fit: BoxFit.scaleDown, child: St(vm.bossName, size: 10.5, color: K.dim))),
+      ])),
+    );
+  }
+}
+
+class _LootSlot extends StatelessWidget {
+  final LootVm l;
+  const _LootSlot(this.l, {super.key});
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: .4, end: 1),
+        duration: const Duration(milliseconds: 400),
+        curve: const Cubic(.3, 1.5, .5, 1),
+        builder: (c, k, child) => Opacity(opacity: ((k - .4) / .6).clamp(0.0, 1.0), child: Transform.scale(scale: k, child: child)),
+        child: Semantics(label: l.name, child: SizedBox(width: 46, height: 46, child: Stack(clipBehavior: Clip.none, children: [
+          Positioned.fill(child: KitImage(l.frame)),
+          Positioned(left: 8, top: 8, width: 30, height: 30, child: KitImage(l.icon)),
+          Positioned(right: -5, bottom: -5, child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
+            child: Text(l.count, style: baloo(11, color: K.cream, height: 15 / 11)),
+          )),
+        ]))),
+      );
+}
+

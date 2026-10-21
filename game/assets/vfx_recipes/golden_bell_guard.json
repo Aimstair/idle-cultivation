@@ -1,0 +1,22 @@
+{
+  "art": "golden_bell_guard", "name": "Golden Bell Guard", "element": "Metal", "target": "self",
+  "parts": {
+    "cast": { "file": "vfx_golden_bell_guard_cast.svg", "display": [80, 80],   "anchor": [0.5, 0.5] },
+    "aura": { "file": "vfx_golden_bell_guard_aura.svg", "display": [150, 190], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 180,  "part": "cast", "at": "hero.hand", "scale": [0.4, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 40,  "dur": 160,  "part": "kit:fx_glow", "at": "hero.hand", "tint": "#FFD45A", "scale": [0.3, 1.2], "opacity": [0, 0.9], "ease": "easeOut" },
+    { "t": 160, "dur": 200,  "part": "aura", "from": "hero.center", "to": "hero.center", "scale": [1.12, 1.0], "opacity": [0, 1], "ease": "easeIn" },
+    { "t": 360, "dur": 140,  "part": "cast", "at": "hero.center", "scale": [1.0, 2.4], "opacity": [0.9, 0], "ease": "easeOut" },
+    { "t": 360, "dur": 320,  "part": "kit:fx_ring", "at": "hero.feet", "tint": "#FFD45A", "scale": [0.6, 1.8], "opacity": [0.9, 0], "ease": "easeOut" },
+    { "t": 360, "dur": 6000, "part": "aura", "at": "hero.center", "scale": [1.0, 1.0], "opacity": [1, 0.55], "ease": "easeOut" }
+  ],
+  "loop": { "part": "aura", "durationMs": 6000 },
+  "hitAt": 360, "hitStopMs": 0, "shakePx": 0,
+  "particles": [
+    { "kit": "fx_spark", "count": 8, "tint": "#FFD45A", "at": "hero.center", "spread": 70, "dur": 520 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_metal", "shield_up"],
+  "notes": "The bell drops: spawn the aura 50 px above hero.center and settle it onto hero.center over the 160-360 ms step (the scale 1.12->1.0 is the squash as it lands); at 360 it rings once (the cast flash expands + the floor ring). While looping, hold the aura at opacity 0.55 with a slow 0.5->0.6 breathing (period 1.6 s) and a 2 px side-to-side sway; the hero stays readable through the clear middle. Fade out over 250 ms at the end of the buff. The aura's bands are drawn additively only for the rim glow."
+}

@@ -60,6 +60,13 @@ class GameAudio {
     }
   }
 
+  /// Settings (F67): the music and effects volumes (0..1).
+  void setVolumes({required double music, required double sfx}) {
+    musicVol = music.clamp(0.0, 1.0);
+    sfxVol = sfx.clamp(0.0, 1.0);
+    if (unlocked && !muted) _music.setVolume(musicVol).catchError((_) {});
+  }
+
   void sfx(String id, {double vol = 1.0, int minGapMs = 40}) {
     if (!unlocked || muted) return;
     final now = DateTime.now();

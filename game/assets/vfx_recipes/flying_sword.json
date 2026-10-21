@@ -1,0 +1,158 @@
+{
+  "art": "flying_sword",
+  "name": "Flying Sword",
+  "element": "Metal",
+  "target": "single",
+  "parts": {
+    "proj": {
+      "file": "vfx_flying_sword_proj.svg",
+      "display": [
+        130,
+        65
+      ],
+      "anchor": [
+        0.85,
+        0.5
+      ]
+    },
+    "impact": {
+      "file": "vfx_flying_sword_impact.svg",
+      "display": [
+        120,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "t": 0,
+      "dur": 160,
+      "part": "kit:fx_glow",
+      "at": "hero.hand",
+      "tint": "#D8DDE6",
+      "scale": [
+        0.3,
+        1.1
+      ],
+      "opacity": [
+        0,
+        1
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 60,
+      "dur": 140,
+      "part": "kit:fx_ring",
+      "at": "hero.hand",
+      "tint": "#D8DDE6",
+      "scale": [
+        0.2,
+        0.9
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 120,
+      "dur": 220,
+      "part": "proj",
+      "from": "hero.hand",
+      "to": "enemy.center",
+      "scale": [
+        0.8,
+        1.0
+      ],
+      "opacity": [
+        1,
+        1
+      ],
+      "ease": "easeIn",
+      "trail": {
+        "count": 3,
+        "gapMs": 35
+      }
+    },
+    {
+      "t": 340,
+      "dur": 90,
+      "part": "kit:fx_glow",
+      "at": "enemy.center",
+      "tint": "#FFFFFF",
+      "scale": [
+        0.6,
+        1.6
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 340,
+      "dur": 320,
+      "part": "impact",
+      "at": "enemy.center",
+      "scale": [
+        0.55,
+        1.2
+      ],
+      "opacity": [
+        1,
+        0
+      ],
+      "ease": "easeOut"
+    },
+    {
+      "t": 360,
+      "dur": 240,
+      "part": "kit:fx_slash",
+      "at": "enemy.center",
+      "tint": "#D8DDE6",
+      "scale": [
+        0.6,
+        1.3
+      ],
+      "opacity": [
+        0.9,
+        0
+      ],
+      "ease": "easeOut"
+    }
+  ],
+  "hitAt": 340,
+  "hitStopMs": 50,
+  "shakePx": 2,
+  "particles": [
+    {
+      "kit": "fx_shard",
+      "count": 8,
+      "tint": "#D8DDE6",
+      "at": "enemy.center",
+      "spread": 48,
+      "dur": 340
+    },
+    {
+      "kit": "fx_spark",
+      "count": 6,
+      "tint": "#FFFFFF",
+      "at": "enemy.center",
+      "spread": 40,
+      "dur": 280
+    }
+  ],
+  "heroPose": "cast",
+  "sfx": [
+    "cast_metal",
+    "hit_metal"
+  ],
+  "notes": "proj spins 0 deg (already points +x); fade the proj out over the first 60 ms of the impact. Impact: draw the star core and the glow with additive blending, the shards normal. Total 0.66 s."
+}

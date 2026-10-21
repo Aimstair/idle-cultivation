@@ -1,0 +1,30 @@
+{
+  "art": "frost_needle", "name": "Frost Needle", "element": "Water", "target": "single",
+  "parts": {
+    "proj":   { "file": "vfx_frost_needle_proj.svg",   "display": [100, 50],  "anchor": [0.92, 0.5] },
+    "impact": { "file": "vfx_frost_needle_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] },
+    "ground": { "file": "vfx_frost_needle_ground.svg", "display": [160, 80],  "anchor": [0.5, 1.0] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 140, "part": "kit:fx_glow",  "at": "hero.hand", "tint": "#C8F4FF", "scale": [0.3, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 40,  "dur": 120, "part": "proj",         "at": "hero.hand", "scale": [0.4, 0.7], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 160, "dur": 180, "part": "proj",         "from": "hero.hand", "to": "enemy.center", "scale": [0.7, 1.0], "ease": "easeIn", "trail": { "count": 2, "gapMs": 35 } },
+    { "t": 340, "dur": 60,  "part": "kit:fx_glow",  "at": "enemy.center", "tint": "#FFFFFF", "scale": [0.5, 1.3], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 340, "dur": 360, "part": "impact",       "at": "enemy.center", "scale": [0.5, 1.15], "opacity": [1, 0], "ease": "easeOut", "rotate": [-8, 8] }
+  ],
+  "onStatus": {
+    "freeze": [
+      { "t": 0,    "dur": 220,  "part": "ground", "at": "enemy.feet", "scale": [0.5, 1.0], "opacity": [0, 1], "ease": "easeOutBack" },
+      { "t": 220,  "dur": 1060, "part": "ground", "at": "enemy.feet", "opacity": [1, 1] },
+      { "t": 1280, "dur": 220,  "part": "ground", "at": "enemy.feet", "opacity": [1, 0], "ease": "easeIn" }
+    ]
+  },
+  "hitAt": 340, "hitStopMs": 60, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_shard", "count": 6, "tint": "#C8F4FF", "at": "enemy.center", "spread": 46, "dur": 340 },
+    { "kit": "fx_spark", "count": 5, "tint": "#FFFFFF", "at": "enemy.center", "spread": 36, "dur": 260 },
+    { "kit": "fx_smoke", "count": 2, "tint": "#C8F4FF", "at": "enemy.feet",   "spread": 30, "dur": 500, "when": "onStatus:freeze" }
+  ],
+  "heroPose": "cast", "sfx": ["cast_water", "hit_water", "st_freeze"],
+  "notes": "The fan of three needles is one sprite; the flower impact spins a few degrees while it blooms. onStatus.freeze runs only on the 30% Freeze proc (1.5 s): ice crust at the enemy's feet, tint the enemy #C8F4FF 40% for the duration; play st_freeze then."
+}

@@ -42,6 +42,7 @@ flutter:
     - assets/m1/bg/maps/islands/
     - assets/m1/bg/maps/stage/
     - assets/m1/chars/
+    - assets/vfx_recipes/ # combat-art VFX timelines, copies of art/vfx/recipes (test/app/vfx_recipes_sync_test.dart)
     - assets/m1/ui/hub/act_auto.webp
     - assets/m1/ui/hub/act_battle.webp
     - assets/m1/ui/hub/act_cultivate.webp

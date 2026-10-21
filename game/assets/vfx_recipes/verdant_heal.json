@@ -1,0 +1,23 @@
+{
+  "art": "verdant_heal", "name": "Verdant Heal", "element": "Wood", "target": "self",
+  "parts": {
+    "aura": { "file": "vfx_verdant_heal_aura.svg", "display": [150, 190], "anchor": [0.5, 0.5] },
+    "cast": { "file": "vfx_verdant_heal_cast.svg", "display": [80, 80],   "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 220, "part": "kit:fx_glow", "at": "hero.center", "tint": "#5CD9A8", "scale": [0.5, 1.6], "opacity": [0.9, 0], "ease": "easeOut" },
+    { "t": 0,   "dur": 240, "part": "cast",        "at": "hero.center", "scale": [0.3, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 120, "dur": 320, "part": "aura",        "at": "hero.center", "scale": [0.85, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 240, "dur": 460, "part": "cast",        "at": "hero.center", "scale": [1.0, 1.35], "opacity": [1, 0], "ease": "easeIn" },
+    { "t": 440, "dur": 260, "part": "aura",        "at": "hero.center", "scale": [1.0, 1.0], "opacity": [1, 1], "ease": "linear" },
+    { "t": 700, "dur": 500, "part": "aura",        "at": "hero.center", "scale": [1.0, 1.12], "opacity": [1, 0], "ease": "easeIn" }
+  ],
+  "hitAt": 240, "hitStopMs": 0, "shakePx": 0,
+  "particles": [
+    { "kit": "fx_leaf",  "count": 8, "tint": "#5CD9A8", "at": "hero.feet",   "spread": 70, "dur": 1000 },
+    { "kit": "fx_spark", "count": 6, "tint": "#C8FFE6", "at": "hero.center", "spread": 60, "dur": 800 },
+    { "kit": "fx_petal", "count": 4, "tint": "#E8FFF2", "at": "hero.center", "spread": 50, "dur": 900 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_wood"],
+  "notes": "Drift `aura` up about 24 px over its life and sway it 2 deg either way; the leaves should read as rising. `hitAt` is when the green heal number pops at the bloom. Additive blend on the bloom core only."
+}

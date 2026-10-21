@@ -3,6 +3,7 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +13,14 @@ import '../core/model.dart';
 import '../core/sim.dart';
 import 'audio.dart';
 import 'env.dart';
+import 'services/prefs.dart';
 import 'services/save_store.dart';
+import 'ui/vm/shell_fixture.dart';
+import 'ui/vm/gear_fixture.dart';
+import 'ui/vm/m1_fixture.dart';
+import 'ui/vm/life_fixture.dart';
+import 'ui/modals/modal_queue.dart';
+import 'ui/vm/modal_fixtures.dart';
 
 class Toast {
   final String kind, text;
@@ -27,6 +35,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   double timeScale = 1;
   OfflineSummary? pendingOffline;
   final List<Toast> toasts = [];
+  /// The overlay queue (modals F03-F08, F21/F22, F06, F69, F70, tips) and the F71 toast lane.
+  final modals = ModalQueue();
   final battleEvents = StreamController<SimEvent>.broadcast();
   final audio = GameAudio();
   Ticker? _ticker;
@@ -53,14 +63,17 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     } catch (e) {
       storageError = '$e';
     }
+    await AppPrefs.i.load(demo: demo != null); // app-side settings and onboarding flags (services/prefs.dart)
     if (demo != null) _demo(demo);
+    // a fresh install starts at character creation (F63)
+    if (demo == null && saves.isEmpty && storageError == null) initialRoute ??= '/create';
     // newest first; a corrupt main file falls back to bak1, then bak2 (M1-PLAN §2.4)
     for (final raw in saves) {
       try {
         state = SaveCodec.decode(raw);
         sim = Sim(state);
         final away = (DateTime.now().millisecondsSinceEpoch - state.lastSaveMs) / 1000.0;
-        if (away > 60) pendingOffline = sim.simulateOffline(away);
+        if (away > 60) await _offline(away);
         break;
       } on SaveCorrupt catch (e) {
         storageError = '$e'; // M1: report as a Crashlytics non-fatal
@@ -76,14 +89,48 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// The offline return runs off the UI thread (`compute(runOfflineJob)`, M1-PLAN §2.5), so F61 never janks.
+  Future<void> _offline(double away) async {
+    final Map<String, dynamic> res;
+    try {
+      res = await compute(runOfflineJob, <String, dynamic>{'state': state.toJson(), 'seconds': away, 'nowMs': DateTime.now().millisecondsSinceEpoch});
+    } catch (e) {
+      storageError = '$e'; // fall back to the same run on this thread
+      pendingOffline = sim.simulateOffline(away);
+      return;
+    }
+    state = GameState.fromJson(Map<String, dynamic>.from(res['state'] as Map));
+    sim = Sim(state);
+    pendingOffline = OfflineSummary.fromJson(Map<String, dynamic>.from(res['summary'] as Map));
+    for (final n in res['notices'] as List) {
+      final m = Map<String, dynamic>.from(n as Map);
+      _toast('${m['kind']}', '${m['text']}');
+    }
+  }
+
   /// `?board=F01` (or the older `?demo=hub`) loads a prepared state matching a board, for screenshots
   /// compared against the canvas (never saved over). Dev builds only.
   static const boardDemos = {
-    'F01': 'hub', 'F02': 'train', 'F03': 'gate', 'F04': 'fail', 'F06': 'realm', 'F10': 'battle',
-    'F16': 'boss', 'F30': 'character', 'F61': 'offline',
+    'F01': 'hub', 'F02': 'train',
+    // F10-F18 battle, maps and dungeons (ui/vm/m1_fixture.dart; F16A-F16D = the four storyboard beats)
+    'F10': 'm1:F10', 'F11': 'm1:F11', 'F12': 'm1:F12', 'F13': 'm1:F13', 'F14': 'm1:F14', 'F15': 'm1:F15', 'F16': 'm1:F16D',
+    'F16A': 'm1:F16A', 'F16B': 'm1:F16B', 'F16C': 'm1:F16C', 'F16D': 'm1:F16D', 'F17': 'm1:F17', 'F18': 'm1:F18',
+    // the modal boards (ui/vm/modal_fixtures.dart)
+    'F03': 'm:F03', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
+    'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71',
+    'F30': 'equipment',
+    // life skills, Rebirth, Routine, Offline return (ui/vm/life_fixture.dart)
+    'F23': 'life:F23', 'F40': 'life:F40', 'F41': 'life:F41', 'F42': 'life:F42', 'F43': 'life:F43', 'F45': 'life:F45', 'F46': 'life:F46',
+    'F47': 'life:F47', 'F60': 'life:F60', 'F61': 'life:F61',
+    'F31': 'overview', 'F32': 'compare', 'F33': 'techniques', 'F34': 'bag', 'F53': 'pavilion',
+    // the shell boards (ui/vm/shell_fixture.dart)
+    'F50': 'shell:F50', 'F51': 'shell:F51', 'F52': 'shell:F52', 'F57': 'shell:F57', 'F63': 'shell:F63', 'F64': 'shell:F64',
+    'F66': 'shell:F66', 'F67': 'shell:F67', 'F64B': 'shell:F64B', 'F64C': 'shell:F64C', 'F64D': 'shell:F64D',
   };
 
   void _demo(String which) {
+    if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
+    if (which.startsWith('life:')) return LifeFixture.apply(this, which);
     demoMode = true;
     final st = GameState()
       ..realm = 1
@@ -108,6 +155,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     st.artSlots[0] = 'vine_bind';
     st.zoneWins = [20, 14, 0];
     st.zone = 1;
+    if (which.startsWith('m:')) return applyModalFixture(this, st, which.substring(2));
+    if (which.startsWith('shell:')) {
+      _boardSample(st);
+      st.activity = Activity.meditate;
+      return ShellFixture.apply(this, which.substring(6)); // ui/vm/shell_fixture.dart (F50-F67)
+    }
     switch (which) {
       case 'hub':
         _boardSample(st);
@@ -128,24 +181,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         st.activity = Activity.battle;
       case 'offline':
         pendingOffline = sim.simulateOffline(3 * 3600);
-      case 'gate':
-        st.realm = 2;
-        st.level = 9;
-        st.qiMax = qiCap(2, 9);
-        st.qi = st.qiMax;
-        st.insight = 1;
-        st.activity = Activity.meditate;
-        sim.addItem('foundation_pill');
       case 'character':
         st.activity = Activity.meditate;
         initialRoute = '/gear';
-      case 'realm':
-        st.realm = 1;
-        _pushResult({'type': 'realm', 'realm': 1, 'from': 0});
-      case 'fail':
-        st.activity = Activity.meditate;
-        st.injuries.add(Injury(InjuryType.qiDeviation, 300));
-        _pushResult({'type': 'fail', 'kind': 'pool', 'had': 290.0, 'need': 370.0});
+      case 'equipment' || 'overview' || 'compare' || 'techniques' || 'bag' || 'pavilion':
+        _boardSample(st);
+        initialRoute = gearBoardDemo(this, which); // ui/vm/gear_fixture.dart
       default:
         st.activity = Activity.meditate;
         st.injuries.add(Injury(InjuryType.qiDeviation, 184));
@@ -192,22 +233,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   void openOverlay(String? o) {
     if (o == 'character') {
       router?.push('/gear');
+    } else if (o == 'overview' || o == 'pavilion') {
+      router?.push(o == 'overview' ? '/character/overview' : '/pavilion');
     } else if (router?.canPop() ?? false) {
       router!.pop();
     }
     audio.sfx('ui_tap');
   }
 
-  /// Result cards queue up (chained breakthroughs can produce several): the overlay host shows the first.
-  final List<Map<String, dynamic>> resultQueue = [];
-  Map<String, dynamic>? get result => resultQueue.isEmpty ? null : resultQueue.first;
-  void _pushResult(Map<String, dynamic> r) => resultQueue.add(r);
-
-  void closeResult() {
-    if (resultQueue.isNotEmpty) resultQueue.removeAt(0);
-    audio.sfx('ui_tap');
-    notifyListeners();
-  }
   String? storageError;
 
   void _onTick(Duration elapsed) {
@@ -267,6 +300,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     sim.events.clear();
     final fast = timeScale > 10;
     for (final e in evs) {
+      modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
       switch (e.type) {
         case 'notice':
           _toast(e.d['kind'], e.d['text']);
@@ -288,21 +322,18 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.sfx('prg_level');
         case 'realmUp':
           audio.stinger('stg_realm');
-          _pushResult({'type': 'realm', 'realm': e.d['realm'], 'from': e.d['from']});
         case 'bodyUp':
           audio.sfx('prg_level');
         case 'bodyStageUp':
           audio.stinger('stg_breakthrough');
-          _pushResult({'type': 'body', 'stage': e.d['stage']});
         case 'btFail':
           audio.stinger('stg_fail');
-          final k = e.d['kind'];
-          _pushResult({'type': k == 'pool' ? 'fail' : k == 'roll' ? 'roll' : 'bodyFail', ...e.d});
         case 'phase2':
           battleEvents.add(e);
           audio.sfx('boss_phase2');
         case 'bossDefeated':
           audio.stinger('stg_boss_win');
+          battleEvents.add(e); // F10 opens the F16 storyboard on a first clear
         case 'retreat':
           battleEvents.add(e);
         case 'tapGained':
@@ -372,7 +403,10 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     state = GameState();
     sim = Sim(state);
     toasts.clear();
+    modals.clear();
     audio.setScene('hub');
+    AppPrefs.i.reset(); // a fresh install: creation (F63) and the tutorial again
+    router?.go('/create');
     notifyListeners();
   }
 

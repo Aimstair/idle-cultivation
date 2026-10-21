@@ -1,0 +1,22 @@
+{
+  "art": "poison_mist", "name": "Poison Mist", "element": "Wood", "target": "all",
+  "parts": {
+    "field": { "file": "vfx_poison_mist_field.svg", "display": [260, 150], "anchor": [0.55, 1.0] }
+  },
+  "timeline": [
+    { "t": 0,    "dur": 180, "part": "kit:fx_glow",  "at": "hero.hand", "tint": "#9A6AE8", "scale": [0.4, 1.1], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 60,   "dur": 240, "part": "kit:fx_swirl", "at": "hero.hand", "tint": "#B89AF0", "scale": [0.5, 1.3], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 160,  "dur": 360, "part": "field", "from": "hero.hand", "to": "enemy.feet", "scale": [0.35, 1.0], "opacity": [0, 0.9], "ease": "easeOut" },
+    { "t": 520,  "dur": 6000, "part": "field", "at": "enemy.feet", "scale": [1.0, 1.04], "opacity": [0.9, 0.85], "ease": "linear" },
+    { "t": 6520, "dur": 600, "part": "field", "at": "enemy.feet", "scale": [1.04, 1.1], "opacity": [0.85, 0], "ease": "easeIn" }
+  ],
+  "hitAt": 520, "hitStopMs": 0, "shakePx": 0,
+  "loop": { "part": "field", "durationMs": 6000 },
+  "particles": [
+    { "kit": "fx_smoke", "count": 6, "tint": "#9A6AE8", "at": "enemySide.center", "spread": 100, "dur": 6000 },
+    { "kit": "fx_spark", "count": 6, "tint": "#7CC44A", "at": "enemySide.center", "spread": 90,  "dur": 6000 },
+    { "kit": "fx_glow",  "count": 3, "tint": "#D2FF9A", "at": "enemy.feet",       "spread": 80,  "dur": 6000 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_wood"],
+  "notes": "The cloud rolls in low from the hero: clamp its bottom edge to the ground line during the `from/to` move. While looping, scroll the field 6 px left-right at 0.4 Hz and let the smoke/spark particles rise slowly and respawn so it bubbles for the 6 s poison; keep field opacity <= 0.9 so enemy heads stay readable. Poison tick numbers pop in #9A6AE8."
+}

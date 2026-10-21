@@ -1,0 +1,214 @@
+// F31 Character overview: a 1:1 port of design/screens/F31_Overview.dc.html (390 x 844). Hero card
+// (portrait with the realm seal, name plate, realm and body lines with their hanzi), Combat Power,
+// the Title row, the Stats window (HP and Qi current / max, ATK, DEF, SPD, Crit, Dodge, Crit Dmg,
+// element and what it beats) and the Multipliers window (Qi rate, Tempering, Damage, Spirit Stones,
+// Life skills, each with its sources), and the injury line.
+
+import 'package:flutter/widgets.dart';
+import '../../../core/data.dart';
+import '../../../core/sim.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../controller.dart';
+import '../kit/kit.dart';
+import '../modals/f32_item_compare.dart';
+import '../vm/gear_vm.dart';
+import '../vm/play_vm.dart';
+import 'character_common.dart';
+
+class F31Overview extends StatelessWidget {
+  final GameController g;
+  const F31Overview(this.g, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    return CharacterPage(g: g, tab: CharTab.overview, title: t.chCharacterTitle, seal: '修士', dim: .66, body: (c, vm) => _body(c, vm, t));
+  }
+
+  List<Widget> _body(BuildContext context, GearVm vm, L10n t) {
+    final sim = g.sim, s = g.state;
+    final pv = PlayVm(g, t);
+    final body = sim.bodyUnlocked ? pv.stage(s.bodyStage) : pv.stage(-1);
+    return [
+      // portrait with the realm seal
+      Positioned(left: 8, top: 70, width: 76, height: 76, child: Stack(clipBehavior: Clip.none, children: [
+        Positioned(left: 9, top: 10, width: 58, height: 56, child: ClipRect(child: DecoratedBox(
+          decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
+          child: Stack(clipBehavior: Clip.hardEdge, children: [
+            Positioned(left: -46, top: -14, width: 150, height: 225, child: KitImage(pv.portrait, width: 150, height: 225, legacy: 'hero_m_portrait')),
+          ]),
+        ))),
+        Positioned.fill(child: KitImage(Art.ui('hub/frame_portrait'))),
+        Positioned(left: -2, top: 55, child: MiniSeal(realms[s.realm].hanzi)),
+      ])),
+      // name plate
+      Positioned(left: 88, top: 70, width: 128, height: 32, child: Stack(children: [
+        Positioned.fill(child: KitImage(Art.ui('hub/plate_name'))),
+        Positioned(left: 10, top: 0, bottom: 0, child: Row(children: [
+          if (pv.nameHanzi.isNotEmpty) ...[
+            Text(pv.nameHanzi, style: brush(16, color: K.goldEdge).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)])),
+            const SizedBox(width: 6),
+          ],
+          St(pv.name, size: 11, color: K.tan),
+        ])),
+      ])),
+      // realm and body
+      Positioned(left: 92, top: 104, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        St(pv.realm, size: 13, color: K.goldEdge),
+        const SizedBox(width: 6),
+        Text(realms[s.realm].hanzi, style: brush(14, color: K.goldEdge).copyWith(shadows: KOutline.drop15)),
+      ])),
+      Positioned(left: 92, top: 123, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        St(pv.bodyTitle, size: 13, color: K.vioText),
+        const SizedBox(width: 6),
+        Text(body.hanzi, style: brush(14, color: K.vioText).copyWith(shadows: KOutline.drop15)),
+      ])),
+      // combat power
+      Positioned(right: 10, top: 74, width: 140, height: 66, child: Semantics(label: t.chPowerLabel(vm.power), child: Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: K.rose, width: 2.5),
+          boxShadow: const [BoxShadow(color: K.shadow50, offset: Offset(0, 3))],
+        ),
+        child: Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(9.5), border: Border.all(color: const Color(0xFFD6A443), width: 2)),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            lblSt(t.chCombatPower, size: 9.5),
+            const SizedBox(height: 2),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              KitImage(Art.ui('kit/rarity/stat_atk'), width: 22, height: 22),
+              const SizedBox(width: 5),
+              St(vm.power, size: 22, color: K.goldEdge),
+            ]),
+          ]),
+        ),
+      ))),
+      // title row
+      Positioned(left: 10, right: 10, top: 148, height: 44, child: Pressable(
+        sink: 0,
+        semantics: t.chTitleRowLabel(vm.fx?.title ?? t.chNoTitle),
+        onTap: () => toast(g, t.chTitlesLater, sfx: 'ui_tap'),
+        child: FrameBox(Frame.field, padding: const EdgeInsets.symmetric(horizontal: 4), child: Row(children: [
+          const PaperSeal('称号', size: 24),
+          const SizedBox(width: 8),
+          Text(t.chTitleCaps.toUpperCase(), style: lbl(color: K.ink2, size: 9.5)),
+          const SizedBox(width: 8),
+          Expanded(child: Text(vm.fx?.title ?? (s.titles.isEmpty ? t.chNoTitle : s.titles.last), maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: baloo(14, color: K.ink))),
+          if (vm.fx?.titleBonus != null) Text(vm.fx!.titleBonus!, style: baloo(11, color: K.jade3)),
+          const SizedBox(width: 8),
+          const Glyph(Glyphs.chevronDown, size: 14, color: K.ink2),
+        ])),
+      )),
+      // stats
+      Positioned(left: 10, right: 10, top: 212, height: 190, child: _win(t.chStatsTitle, 150, _stats(vm, t))),
+      // multipliers
+      Positioned(left: 10, right: 10, top: 416, height: 324, child: _win(t.chMultipliersTitle, 170, _mults(vm, t))),
+    ];
+  }
+
+  Widget _win(String title, double bannerW, Widget child) => Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(child: KitWindow(padding: const EdgeInsets.symmetric(horizontal: 2), child: child)),
+        Positioned(left: 0, right: 0, top: 2, child: Center(child: FrameBox(Frame.banner, width: bannerW, height: 36,
+            padding: const EdgeInsets.only(bottom: 2), child: Center(child: St(title, size: 14))))),
+      ]);
+
+  Widget _stats(GearVm vm, L10n t) {
+    final sim = g.sim, s = g.state;
+    final hpMax = sim.hpMaxEff;
+    Widget pool(String icon, String label, double cur, double max, BarTone tone, Color c) => Row(children: [
+          KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
+          const SizedBox(width: 6),
+          SizedBox(width: 26, child: St.thin(label, size: 11)),
+          const SizedBox(width: 6),
+          Expanded(child: KitBar(max <= 0 ? 0 : cur / max, tone: tone, height: 13)),
+          const SizedBox(width: 6),
+          SizedBox(width: 112, child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown, child: Text.rich(TextSpan(children: [
+            TextSpan(text: fmtCount(cur), style: TextStyle(color: c)),
+            TextSpan(text: ' / ${fmtCount(max)}'),
+          ]), maxLines: 1, style: baloo(12).copyWith(shadows: KOutline.thin))))),
+        ]);
+    Widget srow(String icon, String k, String v, {Color color = K.cream}) => SizedBox(height: 22, child: Row(children: [
+          KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
+          const SizedBox(width: 6),
+          Expanded(child: Text(k, maxLines: 1, style: nunito(11.5, color: K.muted, weight: FontWeight.w800, height: 1))),
+          St.thin(v, size: 13.5, color: color),
+        ]));
+    final e = sim.methodElement;
+    final beats = elemBeats[e];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 6),
+      pool('stat_hp', t.chStatHp, s.hp, hpMax, BarTone.hp, K.hp1),
+      const SizedBox(height: 4),
+      pool('stat_qi', t.chStatQi, s.qi, s.qiMax, BarTone.qi, K.qiText),
+      const SizedBox(height: 4),
+      Row(children: [
+        Expanded(child: Column(children: [
+          srow('stat_atk', t.chStatAtk, fmtInt(sim.atk)),
+          srow('stat_spd', t.chStatSpd, fmtInt(sim.spd)),
+          srow('stat_dodge', t.chStatDodge, fmtPct(sim.dodge, fixed: true)),
+        ])),
+        const SizedBox(width: 14),
+        Expanded(child: Column(children: [
+          srow('stat_def', t.chStatDef, fmtInt(sim.def)),
+          srow('stat_crit', t.chStatCrit, fmtPct(sim.crit, fixed: true), color: K.goldEdge),
+          srow('stat_critdmg', t.chStatCritDmg, '+${fmtPct(sim.critDmg)}', color: K.goldEdge),
+        ])),
+      ]),
+      const SizedBox(height: 3),
+      Container(
+        padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
+        decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0x4DE8B657)))),
+        child: Row(children: [
+          if (e != Elem.none) KitImage(Art.ui('kit/rarity/el_${e.name}'), width: 20, height: 20),
+          if (e != Elem.none) const SizedBox(width: 6),
+          Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text.rich(TextSpan(children: [
+            TextSpan(text: '${t.chElementWord} '),
+            TextSpan(text: elemNames[e], style: baloo(11.5, color: K.white).copyWith(shadows: KOutline.thin)),
+            TextSpan(text: ' · ${sim.methodDef.name}'),
+          ]), maxLines: 1, style: nunito(10.5, color: K.muted, height: 1.2)))),
+          if (beats != null) Tag.jade(t.chBeatsElement(elemNames[beats]!)),
+        ]),
+      ),
+    ]);
+  }
+
+  Widget _mults(GearVm vm, L10n t) {
+    final rows = vm.multipliers;
+    final inj = g.state.injuries.length;
+    Tag chip(SourceChip c) => switch (c.tone) {
+          ChipTone.jade => Tag.jade(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.red => Tag.red(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.violet => Tag.violet(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.gold => Tag.gold(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.plain => Tag(text: c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+        };
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 4),
+      for (var i = 0; i < rows.length; i++)
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          decoration: i == rows.length - 1 ? null : rowRule,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              KitImage(Art.ui(rows[i].icon), width: 22, height: 22),
+              const SizedBox(width: 7),
+              Expanded(child: St.thin(rows[i].label, size: 13)),
+              St(rows[i].total, size: 17, color: rows[i].color),
+            ]),
+            const SizedBox(height: 2),
+            Padding(padding: const EdgeInsets.only(left: 29), child: Wrap(spacing: 4, runSpacing: 4, children: [
+              for (final c in rows[i].sources) chip(c),
+            ])),
+          ]),
+        ),
+      const SizedBox(height: 3),
+      Row(children: [
+        KitImage(Art.ui(inj == 0 ? 'kit/status/st_regen' : 'kit/status/st_injury'), width: 16, height: 16),
+        const SizedBox(width: 6),
+        Expanded(child: bodyText(inj == 0 ? t.chNoInjuries : t.chInjuriesLine('$inj'), color: inj == 0 ? K.jadeBar1 : K.hp1)),
+      ]),
+    ]);
+  }
+}

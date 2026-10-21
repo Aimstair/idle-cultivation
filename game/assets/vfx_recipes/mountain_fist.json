@@ -1,0 +1,24 @@
+{
+  "art": "mountain_fist", "name": "Mountain Fist", "element": "Earth", "target": "single",
+  "parts": {
+    "strike": { "file": "vfx_mountain_fist_strike.svg", "display": [120, 120], "anchor": [0.85, 0.5] },
+    "impact": { "file": "vfx_mountain_fist_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 200, "part": "kit:fx_glow",  "at": "hero.hand", "tint": "#C9954C", "scale": [0.4, 1.3], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 40,  "dur": 240, "part": "kit:fx_smoke", "at": "hero.feet", "tint": "#D8C09A", "scale": [0.5, 1.3], "opacity": [0.8, 0], "ease": "easeOut" },
+    { "t": 180, "dur": 150, "part": "strike", "from": "hero.hand", "to": "enemy.center", "scale": [0.7, 1.0], "opacity": [0.9, 1], "ease": "easeIn", "trail": { "count": 2, "gapMs": 40 } },
+    { "t": 330, "dur": 340, "part": "impact",       "at": "enemy.center", "scale": [0.4, 1.2], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 330, "dur": 300, "part": "kit:fx_ring",  "at": "enemy.feet",   "tint": "#C9954C", "scale": [0.4, 1.8], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 330, "dur": 120, "part": "strike",       "at": "enemy.center", "scale": [1.0, 1.0], "opacity": [1, 1], "ease": "linear" },
+    { "t": 450, "dur": 200, "part": "strike",       "at": "enemy.center", "scale": [1.0, 1.1], "opacity": [1, 0], "ease": "easeIn" }
+  ],
+  "hitAt": 330, "hitStopMs": 70, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_shard", "count": 8, "tint": "#FFFFFF", "at": "enemy.center", "spread": 70, "dur": 450 },
+    { "kit": "fx_smoke", "count": 4, "tint": "#D8C09A", "at": "enemy.feet",   "spread": 60, "dur": 500 },
+    { "kit": "fx_spark", "count": 5, "tint": "#FFE2A8", "at": "enemy.center", "spread": 50, "dur": 350 }
+  ],
+  "heroPose": "attack", "sfx": ["cast_earth", "hit_earth"],
+  "notes": "The fist flies knuckles-first (anchor on the leading knuckle) and freezes on the target during hit-stop before crumbling out; `fx_shard` is already stone-coloured so leave its tint white. 4 px shake because it is the heavy single-target hitter; use 2 px if that reads too strong next to crits. On Stun, keep three small ochre fx_spark orbiting the enemy's head for 1 s."
+}

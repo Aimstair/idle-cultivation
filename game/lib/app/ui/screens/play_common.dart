@@ -1,13 +1,16 @@
 // Parts shared by the activity screens F01 Hub and F02 Train: the Hub top bar, the activity tiles,
 // the toast lane, the hero placement, and the sheets their controls open.
 
+import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import '../../../core/model.dart';
+import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
-import '../../env.dart';
+import '../../services/prefs.dart';
 import '../../sheets.dart';
+import '../modals/f71_toasts.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 
@@ -45,18 +48,73 @@ void soon(BuildContext context, GameController g, String title) {
   showSoon(context, g, title, L10n.of(context).comingSoonBody);
 }
 
+/// The Menu panel (F66; dev builds reach the debug sheet from it).
+void openMenu(GameController g) {
+  if (!g.modals.isOpen('F66')) g.modals.open('F66');
+  g.act((_) {}, sfx: 'ui_tap');
+}
+
+/// A Shop tab (F50 featured, F51 jade, noads, F57 jadeshop).
+void openShop(GameController g, [String tab = 'featured']) {
+  g.audio.sfx('ui_tap');
+  g.router?.push('/shop/$tab');
+}
+
+/// The Starter Pack offer (F52) from its rail icon.
+void openStarterOffer(GameController g) {
+  if (!g.modals.isOpen('F52')) g.modals.open('F52');
+  g.act((_) {}, sfx: 'ui_tap');
+}
+
+/// The tap target over the cultivator (Hub, Train): a tap = one second of the rate; with Settings ·
+/// Hold to auto-tap, holding keeps tapping at 5 taps/s (14-UI-Tutorial §9).
+class HeroTap extends StatefulWidget {
+  final GameController g;
+  final Widget child;
+  const HeroTap(this.g, {super.key, required this.child});
+  @override
+  State<HeroTap> createState() => _HeroTapState();
+}
+
+class _HeroTapState extends State<HeroTap> {
+  Timer? _hold;
+  void _tap() => widget.g.act((sm) => sm.tap());
+  void _stop() {
+    _hold?.cancel();
+    _hold = null;
+  }
+
+  @override
+  void dispose() {
+    _stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) {
+          _tap();
+          if (AppPrefs.i.holdAutoTap) {
+            _stop();
+            _hold = Timer.periodic(const Duration(milliseconds: 200), (_) => _tap());
+          }
+        },
+        onPointerUp: (_) => _stop(),
+        onPointerCancel: (_) => _stop(),
+        child: widget.child,
+      );
+}
+
 /// The Hub top bar (F01/F02 share it).
 List<Widget> topBar(BuildContext context, GameController g, PlayVm vm) {
   final t = vm.t;
   return hubTopBar(
     TopBarData(portrait: vm.portrait, nameHanzi: vm.nameHanzi, name: vm.name, realm: vm.realm, realmSeal: vm.realmSeal,
         stones: vm.stones, jade: vm.jade),
-    onProfile: () => g.openOverlay('character'),
-    onJade: () => soon(context, g, t.buyJade),
-    onMenu: () {
-      g.audio.sfx('ui_tap');
-      Env.current.debugTools ? showDebug(context, g) : soon(context, g, t.menu);
-    },
+    onProfile: () => g.openOverlay('overview'),
+    onJade: () => openShop(g, 'jade'),
+    onMenu: () => openMenu(g),
     menuLabel: t.menu,
     buyJadeLabel: t.buyJade,
     profileLabel: t.profileOpen(vm.name, vm.realm),
@@ -94,10 +152,7 @@ List<Widget> tiles(GameController g, PlayVm vm, TileKind active) {
   ).positioned();
 }
 
-/// The toast lane (F71 frame) under the goal bubble.
-Widget toastLane(GameController g, {double top = 176}) {
-  final ts = g.liveToasts;
-  return Positioned(left: 30, right: 30, top: top, child: IgnorePointer(child: Column(children: [
-    for (final x in ts) Padding(padding: const EdgeInsets.only(bottom: 4), child: KitToast(x.text)),
-  ])));
-}
+/// The F71 toast lane (level-up banner, tip, loot / notice stack, quest complete): ui/modals/f71_toasts.dart.
+/// [top] moves the whole lane on screens whose centre column sits lower or higher than the Hub's.
+Widget toastLane(GameController g, {double top = 176}) =>
+    Positioned.fill(child: Transform.translate(offset: Offset(0, top - 176), child: F71ToastLane(g)));

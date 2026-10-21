@@ -7,6 +7,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../sheets.dart';
+import '../modals/breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
@@ -55,9 +56,8 @@ class F01Hub extends StatelessWidget {
               child: Semantics(
                 button: true,
                 label: t.heroTapLabel,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: (_) => g.act((sm) => sm.tap()),
+                child: HeroTap(
+                  g,
                   child: glowImage(Art.char(hero), heroBox, const Color(0x8CFFECBE), 14, legacy: hero),
                 ),
               ),
@@ -100,7 +100,7 @@ class F01Hub extends StatelessWidget {
         // left rail
         Positioned(left: 6, top: 90, child: RailIcon(icon: Art.ui('hub/map'), label: t.railMap, onTap: () => _grounds(context))),
         Positioned(left: 6, top: 166, child: RailIcon(icon: Art.ui('hub/alchemy'), label: t.railAlchemy, badge: vm.alchemyBadge,
-            onTap: () => soon(context, g, t.railAlchemy))),
+            onTap: () => g.router?.push('/life/workers'))),
         Positioned(left: 6, top: 242, child: RailIcon(icon: Art.ui('hub/gear'), label: t.railGear, badge: vm.gearBadge ? '!' : null,
             onTap: () => g.openOverlay('character'))),
         Positioned(left: 6, top: 318, child: vm.petsUnlocked
@@ -111,16 +111,16 @@ class F01Hub extends StatelessWidget {
             onTap: () => soon(context, g, t.railMail))),
         if (vm.starterOffer)
           Positioned(left: 6, top: 484, child: RailIcon(icon: Art.ui('hub/starter'), label: t.railStarter, bestValueTag: t.tagBestValue,
-              motion: RailMotion.wobble, onTap: () => soon(context, g, t.railStarter))),
+              motion: RailMotion.wobble, onTap: () => openStarterOffer(g))),
 
         // right rail (84 px pitch so a status tag never touches the label above)
         Positioned(left: 320, top: 90, child: RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge,
             onTap: () => soon(context, g, t.railQuests))),
         Positioned(left: 320, top: 174, child: RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null,
-            onTap: () => soon(context, g, t.railShop))),
+            onTap: () => openShop(g))),
         Positioned(left: 320, top: 258, child: RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway,
             onTap: () => soon(context, g, t.railEvent))),
-        Positioned(left: 320, top: 342, child: RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => soon(context, g, t.railRebirth))),
+        Positioned(left: 320, top: 342, child: RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth'))),
         Positioned(left: 320, top: 426, child: RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => soon(context, g, t.railRanks))),
 
         // Qi gauge: current / max, no HP pillar on the Hub, no cap, no cost hint
@@ -162,10 +162,10 @@ class F01Hub extends StatelessWidget {
 
         // Auto (Routine)
         Positioned(left: 330, top: 660, child: AutoButton(
-          label: s.autoRoutine ? t.auto : t.autoOff,
-          on: s.autoRoutine,
-          semantics: t.autoLabel(s.autoRoutine ? t.routineOn : t.routineOff),
-          onTap: () => g.act((sm) => sm.s.autoRoutine = !sm.s.autoRoutine, sfx: 'ui_tap'),
+          label: g.sim.autoOn ? t.auto : t.autoOff,
+          on: g.sim.autoOn,
+          semantics: t.autoLabel(g.sim.autoOn ? t.routineOn : t.routineOff),
+          onTap: () => g.sim.routinesUnlocked ? g.router?.push('/routine') : g.act((sm) => sm.toggleAuto(), sfx: 'ui_tap'),
         )),
 
         // activities
@@ -180,17 +180,9 @@ class F01Hub extends StatelessWidget {
     showGrounds(context, g);
   }
 
-  /// F01: a level breakthrough spends the cost when current Qi covers it (tap again to chain);
-  /// otherwise (short, gate, pill, tribulation) the breakthrough sheet reveals the cost.
-  void _breakthrough(BuildContext context) {
-    final st = g.sim.qiStatus;
-    if (st == BtStatus.ready && g.state.level < 9) {
-      g.act((sm) => sm.attemptQi());
-    } else {
-      g.audio.sfx('ui_tap');
-      showBreakthrough(context, g);
-    }
-  }
+  /// F01: a level breakthrough spends the cost when current Qi covers it (tap again to chain); a short
+  /// attempt warns first (F04), level 9 opens the gate (F03), a pending tribulation F21.
+  void _breakthrough(BuildContext context) => openQiBreakthrough(g);
 }
 
 /// The Next Goal bubble (`hub/bubble_goal`, 216 x 80).

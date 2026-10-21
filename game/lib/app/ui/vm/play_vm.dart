@@ -7,6 +7,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../../services/prefs.dart';
 import '../kit/art.dart';
 import '../kit/tokens.dart';
 import 'board_fixture.dart';
@@ -52,9 +53,8 @@ class PlayVm {
 
   // ------------------------------------------------------------------ top bar
   String get portrait => Art.char(s.female ? 'hero_f_portrait' : 'hero_m_portrait');
-  /// STUB(core): the brush name. GameState has only `name`; the sample hero Lin Yue is 林月 (F63 Create
-  /// will pick a hanzi name).
-  String get nameHanzi => s.name == 'Lin Yue' ? '林月' : '';
+  /// The brush name picked at creation (F63, AppPrefs); the sample hero Lin Yue is 林月.
+  String get nameHanzi => AppPrefs.i.nameHanzi.isNotEmpty ? AppPrefs.i.nameHanzi : (s.name == 'Lin Yue' ? '林月' : '');
   String get name => s.name;
   String get realm => '${realms[s.realm].name} ${s.level}';
   String get realmSeal => realms[s.realm].hanzi;
@@ -67,9 +67,11 @@ class PlayVm {
   String? get alchemyBadge => fx?.alchemyBadge;
   String? get mailBadge => fx?.mailBadge;
   String? get questsBadge => fx?.questsBadge;
-  bool get shopFree => fx?.shopFree ?? false;
+  /// FREE on Shop: the Daily Chest can be opened now (F50).
+  bool get shopFree => fx?.shopFree ?? sim.adBlockReason('daily_chest') == null;
   String? get eventChip => fx?.eventChip;
-  bool get starterOffer => true;
+  /// The Starter rail icon stays until the pack is bought (F52).
+  bool get starterOffer => !s.starterBought;
 
   /// "!" on Gear when the bag holds an unequipped piece of a higher rarity than the equipped one.
   bool get gearBadge {
