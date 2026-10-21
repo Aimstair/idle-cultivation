@@ -32,3 +32,9 @@ Never invent names, prices or numbers. If something is missing, take it from the
 - Several agents run at once. Build web into your own folder: `flutter build web --release --output build/web_<you>` and serve it on your own port.
 - Shared files (`lib/core/model.dart`, the `part` lists in `sim.dart` / `data.dart`, `controller.dart`, `lib/l10n/app_en.arb`, `pubspec.yaml`, `tool/assets_m1.txt`): re-read right before editing, change only the lines you need with small Edit insertions, never reformat or rewrite the file. Add new GameState fields to `toJson`/`fromJson` with defaults so old saves load (save v2 codec: `lib/core/state/save_codec.dart`; eternal vs life keys there).
 - Keep public `Sim` APIs that other code uses working; if you must change one, update its callers.
+
+## Fidelity standard (the user, 2026-10-22: "make sure the screens are identical to the UI design we've agreed on the artifact")
+- A screen is done only when it is **identical** to its board at 390×844: same positions, sizes, colours, fonts, wording, icons, spacing and art. "Close" is not done.
+- Check with a side-by-side **and** an amplified pixel-difference image (Pillow `ImageChops.difference`) against `design/screens/FNN_*.png` (re-rendered from the current `.dc.html`; F10 is a live board — compare with the battle view under F11).
+- The `?board=` fixture must reproduce the board's sample data exactly (override live values in the fixture where the sim differs), so differences can only be layout, never data.
+- Allowed residue: font anti-aliasing / sub-pixel text rendering. Anything else is a bug to fix, or a rule conflict to report to the lead (never silently "improve" the board).
