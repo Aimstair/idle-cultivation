@@ -1,0 +1,6 @@
+{
+  "name": "idle-cultivation-export",
+  "private": true,
+  "description": "SVG -> PNG (1x/2x/3x) for the Flutter app, rendered in headless Chrome",
+  "dependencies": { "puppeteer-core": "23.11.1" }
+}
