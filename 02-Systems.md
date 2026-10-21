@@ -59,7 +59,7 @@ The cultivator does **one activity at a time**:
   - Each realm has **9 levels** (Early 1–3, Middle 4–6, Late 7–9). Each level-up raises **ATK** and the Max Qi base. Most HP and DEF come from **Body Cultivation** (§2b).
   - Qi only refills and grows while **Meditating** (§0b).
   - **Max Qi is also the combat Qi pool:** combat arts spend it, so after a fight you must meditate to refill it before Max Qi can grow again (§3).
-- **Unlock:** start of game. **UI:** the Hub (Cultivate) screen, board F01: the meditating hero beside the **Qi gauge only** (no HP pillar; it reads current / max only, e.g. "296K / 462K", with **no cost tick**), the location ribbon with Qi/s, and the **Break Through** plaque showing only the destination ("→ Golden Core 5"; no "ready" count, no affordability glow). The cost is revealed only after tapping the plaque (Breakthrough / Not-enough modals): whether the pool is enough is the player's guess ([content/14-UI-Tutorial §2.1](content/14-UI-Tutorial.md)). **Milestone:** M0.
+- **Unlock:** start of game. **UI:** the Hub (Cultivate) screen, board F01: the meditating hero beside the **Qi gauge only** (no HP pillar; it reads current / max only, e.g. "296K / 462K", with **no cost tick**), the location ribbon with Qi/s, and the **Breakthrough** plaque showing only the destination ("→ Golden Core 5"; no "ready" count, no affordability glow). The cost is revealed only after tapping the plaque (Breakthrough / Not-enough modals): whether the pool is enough is the player's guess ([content/14-UI-Tutorial §2.1](content/14-UI-Tutorial.md)). **Milestone:** M0.
 
 ## 1b. Injuries
 | Injury | Caused by | Effect | Duration | Cure |

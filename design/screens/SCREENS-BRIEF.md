@@ -96,11 +96,11 @@ Rosewood `#5A2A16 → #3A190C → #1A0804` (frames, panels), outline `#2A1008`, 
 - `.slot` item slot: `<span class="slot" style="width:56px;height:56px"><img src="@/art/ui/kit/rarity/rarity_spirit.svg"><img src="@/art/ui/items/swords/jian_t1_iron.svg"><span class="n">3</span></span>`.
 - `.rbtn` round dark glyph button (inline stroke SVG inside).
 - Rail-icon recipe `.ico` (in the Hub board's own style block) for big illustrated round icons with labels.
-- The **Hub's** pillars, portrait frame, name plate, goal bubble, location ribbon, Break Through plaque and activity tiles: copy their markup exactly when a screen shows them.
+- The **Hub's** pillars, portrait frame, name plate, goal bubble, location ribbon, Breakthrough plaque and activity tiles: copy their markup exactly when a screen shows them.
 
 ### 3.5 Art you can use (all real, all ours)
 - UI kit: `art/ui/kit/controls/`, `kit/rarity/` (rarity frames, `slot_empty`, element glyphs `el_*`, stat icons `stat_*`), `kit/status/` (realm seals `seal_01_mo … seal_10_ga`, status icons `st_*`), `kit/rewards/` (chests, achievement frames, quest icons, `stamp_claimed`, `tag_new`, `burst_levelup`, `toast_frame`, `ribbon_reward`, `daily_card`), `kit/map/` (nodes, beads, markers, fog, stars, `lock_badge`), `kit/vfx/` (fx sprites). A contact sheet of controls/rewards/map: `C:/Users/Eric/AppData/Local/Temp/claude/C--Users-Eric-Documents-Passion-Projects-idle-cultivation/fb60a4bf-79ad-45a4-a81a-eed2e865d204/scratchpad/boards/kit_sheet.png`.
-- Hub kit: `art/ui/hub/` (rail icons, currency bar, portrait frame, plates, ribbons, activity tiles, Break Through plaque).
+- Hub kit: `art/ui/hub/` (rail icons, currency bar, portrait frame, plates, ribbons, activity tiles, Breakthrough plaque).
 - 230 item icons: `art/ui/items/{swords,armor,materials,drops,pills,techniques}/` (`ls` them; names match the registry).
 - Combat-art VFX: `art/vfx/arts/*.svg`.
 - Backgrounds: `art/bg/grounds/` (19 grounds), `art/bg/battle/` (map01–17, dun01–05, tower, each far/mid/near), `art/bg/maps/` (world, 6 regions, `islands/`, `stage/`).

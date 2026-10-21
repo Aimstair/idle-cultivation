@@ -20,7 +20,7 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 - **Tap to cultivate:** while Meditating, each tap on the cultivator adds one second of the current Qi rate (at "+96 Qi/s", a tap gives +96 Qi), max one tap per 0.1 s; online only. The Karma perk *Steady Palm* adds +25% per rank.
 
 **Breaking through:**
-- Each level has a fixed **cost** in Qi ([03-Economy](../03-Economy.md)), paid from **current** Qi; Max Qi stays. You may break through whenever current Qi ≥ cost, so a large pool can **chain** several breakthroughs in a row. The game doesn't show whether the pool is enough: the cost is revealed only after tapping the Break Through plaque.
+- Each level has a fixed **cost** in Qi ([03-Economy](../03-Economy.md)), paid from **current** Qi; Max Qi stays. You may break through whenever current Qi ≥ cost, so a large pool can **chain** several breakthroughs in a row. The game doesn't show whether the pool is enough: the cost is revealed only after tapping the Breakthrough plaque.
 - **Levels 1→8:** breaking through **spends the level's cost** (`0.8 × cap(R,L)`). There's no success roll: with enough Qi, it always succeeds. With too little, it fails, Qi is drained, and the cultivator gets **Qi Deviation** ([02-Systems §1b](../02-Systems.md)).
 - **Level 9 → next realm** is the **Breakthrough**. It needs **current Qi ≥ the gate cost** (`cap(R,9)`, ×1.6 a normal level's scale); a full pool is no longer required.
   - From QS → FE onward, it also needs a gate pill and passes a success roll.

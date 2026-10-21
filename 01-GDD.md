@@ -31,7 +31,7 @@ Two cultivation tracks run in parallel: **Qi** (ATK, Max Qi, realms) and **Body*
 
 **The Vessel Model** ([02-Systems §0](02-Systems.md)): Qi and HP are pools.
 - Training refills them, and max grows while they're full, with **no cap** at any level.
-- Every level has a fixed **cost**, paid from the current pool (max stays). Once current ≥ cost you may break through, so a big pool can chain several level-ups; trying without enough fails with an injury. The game never says whether you have enough: the cost shows only when you tap Break Through.
+- Every level has a fixed **cost**, paid from the current pool (max stays). Once current ≥ cost you may break through, so a big pool can chain several level-ups; trying without enough fails with an injury. The game never says whether you have enough: the cost shows only when you tap Breakthrough.
 - While Meditating or Training, **tapping the cultivator** gathers faster (each tap = one second of the rate, e.g. +96 Qi at "+96 Qi/s"; up to 10 taps/s).
 - Combat drains the **same** pools.
 - The cultivator does **one activity at a time**: **Battle** (loot), **Meditate** (Qi), or **Train** (Body). Nothing grows in battle. **Routines** automate the cycle for idle and offline play.

@@ -110,7 +110,7 @@ The look is a premium mobile RPG menu set in Chinese martial-sect materials, not
 
 ### 0.4 UX patterns (all boards follow them)
 - **The main action sits in the bottom half**, one-handed: one big plaque or round action, small round helpers beside it.
-- **The hero action carries its destination** ("Break Through → Golden Core 5", "Temper Through → Iron Bone 7 · ~4 min").
+- **The hero action carries its destination** ("Breakthrough → Golden Core 5", "Temper Through → Iron Bone 7 · ~4 min").
 - **Prices are always the button.** Locked things say exactly what unlocks them ("Defeat Thunder Hawk", "Reach NS 1").
 - **Missing ingredients say where to get them** ("Need 1 Frost Qilin Horn: defeat the Frost Qilin · Frozen Abyss, Region 3 (GC 8)"), and the action greys out instead of failing.
 - **Failure screens teach, they don't punish:** had vs needed on a bar, the exact injury effect and timer, "your level is safe", and three fixes.
@@ -198,7 +198,7 @@ The character screens share a bottom row of six round medallions: **Overview · 
 Not drawn on the boards yet (the sample save has none active). The behaviour stays: active pills, meals, baths and ad boosts show as small icons with timers; **Qi Deviation** (cracked blue orb) and **Internal Injury** (cracked red heart) show a stack count ("×3") and the time until the next stack ends. Tap → every stack with its own 5-min timer, the combined effect ("Qi rate ×0.51, ATK −15%"), and **Use Meridian Mending Pill**. On Train, active buffs sit in the medallion row (F02: Medicinal Bath "×3 · 18m"). The Character overview shows "No injuries · all multipliers at full strength" (F31).
 
 ### 1.10 Icon-first rule
-Buttons are **icons, not words**, wherever the icon is unambiguous (back, close, info, add to Routine, watch ad with a "+10%" / "×2" tag, claim ✓, go ›). Every icon has an accessible label and a long-press tooltip, and the tutorial introduces each rail icon the first time it lights up. **Text stays for the one hero action per screen** (Break Through, Temper Through, Attempt Breakthrough, Face the Heavens, Hold to Reincarnate, Enter, Brew, Claim all) and for numbers.
+Buttons are **icons, not words**, wherever the icon is unambiguous (back, close, info, add to Routine, watch ad with a "+10%" / "×2" tag, claim ✓, go ›). Every icon has an accessible label and a long-press tooltip, and the tutorial introduces each rail icon the first time it lights up. **Text stays for the one hero action per screen** (Breakthrough, Temper Through, Attempt Breakthrough, Face the Heavens, Hold to Reincarnate, Enter, Brew, Claim all) and for numbers.
 
 ---
 
@@ -214,7 +214,7 @@ The Hub is the Meditate screen and the home of the game.
 | Qi gauge (current / max; no HP pillar) | §1.8 |
 | **Location ribbon**: element glyph medallion (水), site name, "+96 Qi/s", × multiplier | Tap → Region map with the Meditate filter (§2.8) |
 | **Tap the hero** (while Meditating) | Each tap adds one second of the Qi rate ("+96 Qi" at "+96 Qi/s"; max 10 taps/s), "+N" floats up. No hold, no cooldown |
-| **Break Through** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Always shows only the destination: no "×N ready", no glow, no red state. Tap: if current Qi ≥ the level's cost, the cost is spent (Max stays) and the next level shows; tap again to chain while the pool lasts. If Qi is short, it opens **Not enough Qi** (F04, §3.1), which reveals the cost. At level 9 it becomes **Realm Breakthrough** (F03) |
+| **Breakthrough** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Always shows only the destination: no "×N ready", no glow, no red state. Tap: if current Qi ≥ the level's cost, the cost is spent (Max stays) and the next level shows; tap again to chain while the pool lasts. If Qi is short, it opens **Not enough Qi** (F04, §3.1), which reveals the cost. At level 9 it becomes **Realm Breakthrough** (F03) |
 | **Auto** button and activity tiles | §1.5 |
 | Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** |
 
@@ -332,7 +332,7 @@ Meditation Sites and Training Grounds are **places on the Region map**, like dun
 | **Qi Deviation** (F07): pool failure | 走火 seal, "Your Qi ran wild before it could break through." **Had vs needed** bar, the stack card (×1, effect, "Heals by itself in 5:00 · stacks are unlimited", live timer), "**Your level and Max Qi are safe.** Only the Qi you had is gone.", a "Next time" tip | **Three ways out:** **Cure now** (Meridian Mending Pill, clears all stacks) · **Meditate** (~time at the reduced rate) · **Qi Recovery Pill** |
 | **The Heavens refused** (F08): roll failure | 未成 seal, "Not this time. Your foundation is unharmed." **Half the cost is lost** (−647K Qi, the pool bar after the loss), **+1 Insight** (stack count, "+10% on the next roll · spent on success"), "No injury · Nascent Pill kept". **"Gate pill kept; the chance pill was spent by the roll."** *(shown on the board, confirm)* "Next roll 77% · 87% with a new chance pill" | **Meditate to refill** · **Try again** (greyed until Qi ≥ the gate cost) · **Qi Recovery Pill** |
 
-Levels 1–8 have no modal: the **Break Through** plaque on the Hub does it directly (one tap per level, so a big pool chains with repeated taps), with **Not enough Qi** (F04) as the only interruption.
+Levels 1–8 have no modal: the **Breakthrough** plaque on the Hub does it directly (one tap per level, so a big pool chains with repeated taps), with **Not enough Qi** (F04) as the only interruption.
 
 ### 3.2 Body stage breakthrough (Board F05)
 | Contents | Actions |
@@ -394,7 +394,7 @@ Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", c
 |---|---|---|
 | 0:00 | **Tutorial 1 of 6 · First breath** (F64): the Hub at MO 1 with Battle ("MO 5") and Train ("QC 1") tiles locked, Next Goal "Open your meridians". A parchment tip: "Tap your cultivator to gather Qi faster. Your dantian expands only when it is full, and only while you Meditate." A hand pointer on the hero, "+N" floating up with each tap. "The first level-up lands in seconds". **Skip tutorial** sits top-right | Meditate, tap, grow-when-full |
 | 0:20 | The Cultivate tile is active at the **Humble Hut**. The Qi gauge is full and shows "Growing…" as Max Qi keeps rising (no cap). (Tutorial levels run at ×3 speed) | Grow-when-full |
-| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Break Through** once the pool covers the first cost (only the tutorial points this out). Current Qi drops by the cost; Max stays. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
+| 0:40 | Meridian Opening 1 → 2. Hand pointer on **Breakthrough** once the pool covers the first cost (only the tutorial points this out). Current Qi drops by the cost; Max stays. Tip: "Breaking through spends Qi. Refill, then grow again." | Spend → refill → grow |
 | 1:30 | Tip: "Max Qi never stops growing. A big pool can pay for several breakthroughs in a row, but you'll only see the cost when you try." | Chaining, hidden cost |
 | 2:00 | **Mining** unlocks (the Alchemy rail icon lights up). Assign the worker to Copper Vein. Tip: "Workers keep going whatever you're doing." | Workers run in parallel |
 | 3:00 | MO 5: **Battle** unlocks. Pointer on the **Battle** tile; auto-battle starts in Misty Bamboo Grove. The first sword (Mortal Iron Jian) drops (guaranteed). Tip on the fighter bars: "In battle, HP and Qi drain much faster than they slowly regenerate, and nothing grows while fighting." | Battle activity, shared pools |
