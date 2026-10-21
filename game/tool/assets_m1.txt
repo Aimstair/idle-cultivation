@@ -128,6 +128,26 @@ bg art/bg/maps/islands/island_map0[1-8].svg
 bg art/bg/maps/islands/island_dun0[12].svg
 bg art/bg/maps/islands/island_tower.svg
 
+# --- Shown on the M1 boards as locked or next-tier previews (Mining/Forge ladders, Dungeons list, Techniques) ---
+ui art/ui/items/materials/ore_ice_jade.svg
+ui art/ui/items/materials/ore_starsilver.svg
+ui art/ui/items/materials/ore_void_stone.svg
+ui art/ui/items/materials/wood_ironwood.svg
+ui art/ui/items/materials/beast_egg.svg
+ui art/ui/items/materials/dao_pattern_stone.svg
+ui art/ui/items/materials/pearl_spirit.svg
+ui art/ui/items/materials/seed_pouch.svg
+ui art/ui/items/drops/axe_iron.svg
+ui art/ui/items/pills/rod_iron.svg
+ui art/ui/items/pills/pill_greater_healing.svg
+ui art/ui/items/pills/pill_insight.svg
+ui art/ui/items/swords/flying_t4_ghost_light.svg
+ui art/ui/items/swords/leg_sword_saints_last_intent.svg
+ui art/ui/items/techniques/art_thousand_blades.svg
+ui art/ui/items/techniques/art_tidal_wave.svg
+bg art/bg/battle/dun02_*.svg
+bg art/bg/battle/dun03_mid.svg
+
 # --- Characters: the 74 M1 manifest rows (hero M/F, maps 1-8, D1) + the base hero set ---
 char art/masters/hero_official/[mf]_stand_cutout.png 520
 char art/masters/hero_official/[mf]_mortal_stand_cutout.png 520

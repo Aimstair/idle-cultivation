@@ -222,7 +222,7 @@ def report(made):
     sizes["fonts"] = sum(os.path.getsize(os.path.join(FONTS, f)) for f in FONTS_M1) / MB
     labels = {"ui": "UI + icons + VFX (2x/3x WebP)", "bg": "Backgrounds + grounds + maps", "char": "Characters",
               "audio": "Audio (OGG)", "fonts": "Fonts"}
-    print("\nSize report (M1-PLAN §7.2)")
+    print("\nSize report (M1-PLAN 7.2)")
     ok = True
     for k, label in labels.items():
         n = len(made[k]) if k in made else len(FONTS_M1)
@@ -266,7 +266,8 @@ def build_m1():
         made["audio"].append(out)
     print(f"  {len(made['audio'])} OGG files in assets/m1/audio/")
     keep = {os.path.normcase(p) for v in made.values() for p in v}
-    stale = [p for p in glob.glob(os.path.join(M1, "**", "*.*"), recursive=True) if os.path.normcase(p) not in keep]
+    stale = [p for p in glob.glob(os.path.join(M1, "**", "*.*"), recursive=True)
+             if os.path.isfile(p) and os.path.normcase(p) not in keep]
     for p in stale:
         os.remove(p)
     if stale:

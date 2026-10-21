@@ -4,6 +4,11 @@
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 
+/// M1 builds bundle OGG in assets/m1/audio/ (`build_assets.py --m1`, run with --dart-define=M1_ASSETS=true);
+/// the M0 build keeps WAV in assets/audio/.
+const _m1Assets = bool.fromEnvironment('M1_ASSETS');
+String _src(String id) => _m1Assets ? 'm1/audio/$id.ogg' : 'audio/$id.wav';
+
 class GameAudio {
   final _music = AudioPlayer();
   final _stinger = AudioPlayer();
@@ -40,7 +45,7 @@ class GameAudio {
     try {
       await _music.stop();
       await _music.setVolume(musicVol);
-      await _music.play(AssetSource('audio/$track.wav'));
+      await _music.play(AssetSource(_src(track)));
     } catch (_) {}
   }
 
@@ -64,13 +69,13 @@ class GameAudio {
     final p = _pool[_next];
     _next = (_next + 1) % _pool.length;
     final v = (sfxVol * vol * (0.9 + 0.1 * _rng.nextDouble())).clamp(0.0, 1.0);
-    p.stop().then((_) => p.play(AssetSource('audio/$id.wav'), volume: v)).catchError((_) {});
+    p.stop().then((_) => p.play(AssetSource(_src(id)), volume: v)).catchError((_) {});
   }
 
   void stinger(String id) {
     if (!unlocked || muted) return;
     _music.setVolume(musicVol * 0.6);
-    _stinger.stop().then((_) => _stinger.play(AssetSource('audio/$id.wav'), volume: 0.9)).catchError((_) {});
+    _stinger.stop().then((_) => _stinger.play(AssetSource(_src(id)), volume: 0.9)).catchError((_) {});
     Future.delayed(const Duration(seconds: 4), () {
       if (!muted) _music.setVolume(musicVol);
     });
