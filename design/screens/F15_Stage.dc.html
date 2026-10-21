@@ -96,7 +96,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .pop{position:absolute;left:12px;top:548px;width:228px;z-index:9;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
 .pop .tail{position:absolute;right:-13px;top:196px;width:0;height:0;border:9px solid transparent;border-left:13px solid #2A1008;border-right:0}
 .mon{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 3px;border-radius:12px;background:rgba(26,8,4,.6);border:1.5px solid #8A5A1E}
-.mon .mt{position:relative;width:22px;height:22px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:1.5px solid #2A1008;box-shadow:inset 0 0 0 1px #D8DDE6;background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A);flex:none}
+.mon .mt{position:relative;width:30px;height:30px;margin:-3px 0;border-radius:50%;overflow:hidden;box-sizing:border-box;border:1.5px solid #2A1008;box-shadow:inset 0 0 0 1px #D8DDE6;background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A);flex:none}
 .mon .mt img{position:absolute}
 .dslot{position:relative;width:36px;height:36px;flex:none}
 .dslot img.fr{position:absolute;inset:0;width:36px;height:36px}
@@ -132,7 +132,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <a href="#" class="gnode" aria-label="Thunderstruck Summit, Training Ground ×1.35, sealed until Thunder Hawk falls" style="left:308px;top:206px;text-decoration:none">
     <img src="@/art/ui/kit/map/node_ground_train.svg" alt=""><span class="dash" aria-hidden="true"></span>
     <img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="22" height="22" style="position:absolute;left:12px;top:-30px">
-    <span class="plate" style="position:absolute;left:0;top:34px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="rbanner" style="position:relative;width:190px;margin-left:-30px"><span class="st" style="font-size:11.5px;color:#E9D9C0">Thunderstruck Summit</span></span><span class="sub st thin" style="font-size:10.5px;color:#DCD6F5">Train ×1.35 · sealed</span></span>
+    <span class="plate" style="position:absolute;left:0;top:34px;display:flex;flex-direction:column;align-items:center;gap:3px;width:0"><span class="rbanner" style="position:relative;width:210px;margin-left:-40px"><span class="st" style="font-size:11.5px;color:#E9D9C0">Thunderstruck Summit</span></span><span class="sub st thin" style="font-size:10.5px;color:#DCD6F5">Train ×1.35 · sealed</span></span>
   </a>
 
   <!-- ===== ZONE 3 · Lightning Crown (next, locked) ===== -->
@@ -170,7 +170,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </span>
 
   <!-- below the fold: Zone 1 (cleared) and the mountain gate -->
-  <span class="chip st thin" style="position:absolute;left:12px;bottom:12px;font-size:10.5px;color:#E9D9C0;padding:3px 9px 2px;border-color:#9A8A7A;display:inline-flex;align-items:center;gap:5px;z-index:8"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Storm Steps 一 · cleared · Gate</span>
+  <span class="chip st thin" style="position:absolute;left:12px;bottom:12px;font-size:10.5px;color:#E9D9C0;padding:3px 9px 2px;border-color:#9A8A7A;display:inline-flex;align-items:center;gap:5px;z-index:8"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#E9D9C0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Storm Steps 一 · cleared</span>
 
   <!-- ===== ZONE CARD (tap on Zone 2) ===== -->
   <div class="pop" role="dialog" aria-label="Zone 2 Cloud Nest">
@@ -179,8 +179,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="st" style="font-size:15px">Zone 2 · Cloud Nest</span><span class="brush" style="font-size:20px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">二</span></div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span class="bar" style="flex:1;height:10px"><span style="width:80%"></span></span><span class="st thin" style="font-size:11px;color:#FFE7A0">16/20 wins</span></div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
-        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_fledglings.png" alt="" width="70" height="67" style="left:-32px;top:2px"></span><span class="st thin" style="font-size:11.5px">Hawk Fledgling Flock</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swarm</span></span>
-        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_mantis.png" alt="" width="64" height="43" style="left:-7px;top:-3px"></span><span class="st thin" style="font-size:11.5px">Storm Mantis</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swift</span></span>
+        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_fledglings.png" alt="" width="110" height="105" style="left:-53px;top:-6px"></span><span class="st thin" style="font-size:11.5px">Hawk Fledgling Flock</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swarm</span></span>
+        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_mantis.png" alt="" width="120" height="81" style="left:-19px;top:-12px"></span><span class="st thin" style="font-size:11.5px">Storm Mantis</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swift</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
         <span class="dslot"><img class="fr" src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img class="it" src="@/art/ui/items/armor/bracers_t3.svg" alt="Gear T3"></span>
@@ -191,8 +191,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:10.5px;color:#E9D9C0"><span><b style="color:#FFF3D6">7.2</b> kills/min</span><span><b style="color:#FFF3D6">17.3K</b> stones/h</span><span><b style="color:#FFF3D6">38</b> drops/h</span></div>
       <div style="display:flex;gap:8px;margin-top:9px">
-        <a href="#" class="btn red" aria-label="Battle here, Zone 2" style="flex:1;height:48px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><span class="st" style="font-size:14px">Battle here</span></a>
-        <a href="#" class="btn dark" aria-label="Add Zone 2 to a Routine" style="width:96px;height:48px"><span class="st" style="font-size:12.5px;color:#DCD6F5">+ Routine</span></a>
+        <a href="#" class="btn red" aria-label="Battle here, Zone 2" style="flex:1;min-width:0;height:48px"><span class="st" style="font-size:12px">Battle here</span></a>
+        <a href="#" class="btn dark" aria-label="Add Zone 2 to a Routine" style="width:88px;flex:none;height:48px"><span class="st" style="font-size:11px;color:#DCD6F5">+ Routine</span></a>
       </div>
     </div>
   </div>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge · Salvage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- E · Pets & life skills: shared rules ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
+.hband{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.5) 55%,rgba(16,6,8,0))}
+.bband{position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.88))}
+.back{position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.back img{display:block}
+.hseal{position:absolute;left:60px;top:11px;width:44px;height:44px;font-size:17px}
+.title{position:absolute;left:112px;top:22px;font-size:21px}
+.body{font-family:"Nunito",sans-serif;font-weight:700}
+.gold{color:#FFE7A0}.jadet{color:#9AFFD8}.cyan{color:#9AF6FF}.red{color:#FF9A86}.vio{color:#DCD6F5}.muted{color:#E9D9C0}.dimt{color:#9A8A7A}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 12px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 0;border-radius:7px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 10px/15px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.mini.j{border-color:#3FC79A;color:#B8FFE0}.mini.r{border-color:#E0533D;color:#FFD9C8}.mini.v{border-color:#8C7BD9;color:#DCD6F5}.mini.g{border-color:#FFE7A0;color:#FFE7A0}.mini.c{border-color:#5FD3E0;color:#C8FBFF}
+.med{position:relative;width:48px;height:48px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+.med.on{background:radial-gradient(circle at 38% 28%,#9AFFD8,#2FC49A 55%,#0E6A50);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(63,199,154,.9)}
+.med.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#E8B657 55%,#8A5A1E);box-shadow:inset 0 0 0 2px rgba(255,246,214,.9),0 3px 0 rgba(20,8,4,.45),0 0 14px rgba(255,212,90,.9)}
+.med.lock{filter:saturate(.3) brightness(.75)}
+/* currency bars (copied from the Hub) */
+.cur{position:absolute;width:108px;height:26px}
+.cur>img:first-child{position:absolute;inset:0}
+.cur .ci{position:absolute;left:-13px;top:-3px}
+.cur .cv{position:absolute;right:26px;top:6px;font-size:14px}
+/* crafting layout: one big round action + small round helpers */
+.act{position:relative;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;cursor:pointer;padding:0;text-decoration:none;flex:none}
+.act.help{width:52px;height:52px;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55)}
+.act.big{width:96px;height:96px;border-width:3px}
+.act.big.red{background:radial-gradient(circle at 38% 28%,#FF9A7A,#C21E10 55%,#5A0A04);box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,106,68,.75)}
+.act.big.gold{background:radial-gradient(circle at 38% 28%,#FFF6C8,#FFD45A 50%,#B07A1E);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(255,212,90,.8)}
+.act.big.jade{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 22px rgba(63,199,154,.8)}
+.act.big.off{background:radial-gradient(circle at 38% 28%,#C8C2CC,#7E7888 55%,#3E3848);box-shadow:inset 0 0 0 3px #DCD6E0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5)}
+.act .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:5px;font-size:12px}
+.act.big .lab{font-size:14px;margin-top:6px}
+.act .n{position:absolute;right:-5px;top:-4px}
+@keyframes glowred{0%,100%{box-shadow:inset 0 0 0 3px #FFE7A0,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,106,68,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,106,68,1)}}
+@keyframes glowgold{0%,100%{box-shadow:inset 0 0 0 3px #FFF6C8,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 10px rgba(255,212,90,.5)}50%{box-shadow:inset 0 0 0 3px #FFFFFF,0 0 0 2px #2A1008,0 5px 0 2px rgba(20,8,4,.5),0 0 28px rgba(255,212,90,1)}}
+.act.big.red.ready{animation:glowred 1.8s ease-in-out infinite}
+.act.big.gold.ready{animation:glowgold 1.8s ease-in-out infinite}
+/* 4-colour quality bar (Low · Mid · High · Perfect) */
+.qbar{display:flex;height:12px;border-radius:7px;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden;background:#1A0804}
+.qbar>span{height:100%}
+.qbar .lo{background:linear-gradient(#E4DEEC,#A69EB8)}.qbar .mi{background:linear-gradient(#C8FFE6,#3FC79A)}.qbar .hi{background:linear-gradient(#E6DCFF,#8C7BD9)}.qbar .pf{background:linear-gradient(#FFF6C8,#FFD45A)}
+/* progress ring (an SVG circle with dasharray) */
+.ring{position:relative;flex:none}
+.ring svg{display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center}
+/* level badge on tiles */
+.lv{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 10.5px/15px "Baloo 2",sans-serif;color:#FFF3D6}
+.tag{position:absolute;left:-4px;top:-4px;padding:0 5px;border-radius:8px;background:linear-gradient(#9AFFD8,#2FC49A);border:1.5px solid #2A1008;font:800 10px/14px "Baloo 2",sans-serif;color:#0E3A2C;z-index:2}
+.tag.g{background:linear-gradient(#FFE7A0,#D6A443);color:#2A1008}
+.tag.r{background:radial-gradient(circle at 35% 30%,#FF9A7A,#C21E10);color:#FFFFFF}
+.lkb{position:absolute;right:-5px;top:-5px;width:22px;height:22px;z-index:2}
+/* chevron "go" round button (as on Quests) */
+.go{width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;border:2.5px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 2px #D6A443,0 3px 0 rgba(20,8,4,.55);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF0B8;box-shadow:0 0 8px 2px rgba(255,224,138,.9);animation:rise 4.5s ease-out infinite}
+.mote.j{background:#B8FFE0;box-shadow:0 0 8px 2px rgba(120,255,200,.9)}
+.mote.r{background:#FFC8A0;box-shadow:0 0 8px 2px rgba(255,140,60,.9)}
+.halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
+.aura{position:absolute;border-radius:50%;animation:breathe 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mote{display:none}}
+/* ---- F47_ForgeSalvage · Salvage tab (GC 4 save, Forging 28) ---- */
+.tabs{position:absolute;left:8px;top:92px;width:374px;display:flex;gap:4px}
+.tabs .tab{flex:1;text-decoration:none;position:relative}
+.tabs .tab img{width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+.pip{width:16px;height:16px;transform:rotate(45deg);box-sizing:border-box;border:1.5px solid #2A1008;background:#1A0804;box-shadow:inset 0 0 0 1px #5A2A16}
+.pip.on{background:linear-gradient(135deg,#FFF6C8,#FFD45A 50%,#D69A2A);box-shadow:inset 0 0 0 1px #FFF6C8}
+.pip.nx{background:linear-gradient(135deg,#FFE7A0,#FF6A44);box-shadow:0 0 10px rgba(255,106,68,.95),inset 0 0 0 1px #FFF6C8;animation:pulse 1.6s ease-in-out infinite}
+.pip.cap{background:#2A1008;box-shadow:inset 0 0 0 1px #8A5A1E}
+.gear{position:relative;width:44px;height:44px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.gear>img:first-child{position:absolute;inset:0;width:44px;height:44px}
+.gear>img+img{position:absolute;left:7px;top:7px;width:30px;height:30px}
+.gear .n{position:absolute;right:-4px;bottom:-4px;padding:0 4px;border-radius:7px;background:#2A1008;border:1.5px solid #E8B657;font:800 9.5px/13px "Baloo 2",sans-serif;color:#FFF3D6}
+.gear.sel::before{content:"";position:absolute;inset:-4px;border-radius:11px;box-shadow:0 0 0 2.5px #9AFFD8,0 0 14px rgba(63,199,154,.95);animation:pulse 2.2s ease-in-out infinite}
+.spk{position:absolute;width:22px;height:22px;transform-box:fill-box;animation:twinkle 1.3s ease-in-out infinite}
+.hmr{transform-origin:290px 150px;animation:strike 2.6s ease-in-out infinite}
+@keyframes strike{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-26deg)}78%{transform:rotate(4deg)}84%{transform:rotate(0)}}
+.flash{position:absolute;left:150px;top:214px;width:110px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,180,.95),rgba(255,200,100,0));opacity:0;animation:fl 2.6s ease-out infinite}
+@keyframes fl{0%,77%,100%{opacity:0}79%{opacity:1}90%{opacity:0}}
+.ring .fg{transform:rotate(-90deg);transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.spk,.flash{display:none}}
+.seg{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:0;border-radius:14px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);padding:2px;z-index:4}
+.seg button{height:24px;padding:0 11px;border:0;border-radius:11px;font:800 11.5px "Baloo 2",sans-serif;color:#E9D9C0;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.seg button[aria-checked="true"]{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50);color:#0E3A2C;box-shadow:inset 0 0 0 1.5px #FFF6C8,0 0 10px rgba(63,199,154,.9)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:50%;box-sizing:border-box;border:2px solid #2A1008;background:radial-gradient(circle at 38% 28%,#8A4A26,#5A2A16 55%,#2A1008);box-shadow:inset 0 0 0 1.5px #D6A443,0 2px 0 rgba(20,8,4,.5);cursor:pointer;display:grid;place-items:center;padding:0}
+.bag{position:absolute;left:20px;right:20px;display:grid;grid-template-columns:repeat(6,44px);justify-content:space-between;row-gap:12px}
+.gear .ck{position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008;display:grid;place-items:center;z-index:3}
+.gear .e{position:absolute;left:-4px;top:-4px;padding:0 4px;border-radius:7px;background:linear-gradient(#FFE7A0,#D6A443);border:1.5px solid #2A1008;font:800 9px/13px "Baloo 2",sans-serif;color:#2A1008;z-index:2}
+.gear.lk>img+img{filter:brightness(.55) saturate(.6)}
+.ret{display:flex;align-items:center;gap:5px;height:26px}
+.tbtn{padding:0;border:0;background:none;width:40px;height:20px;display:block;flex:none;cursor:pointer}
+.tbtn img{width:40px;height:20px;display:block}
+.heap{animation:bob 3s ease-in-out infinite}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the Volcano Crater Forge, smithy side -->
+  <img class="bg" src="@/art/bg/grounds/ground13_volcano_crater_forge.svg" alt="" style="object-position:50% 100%">
+  <div class="dim" aria-hidden="true" style="background:rgba(22,14,26,.62)"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div class="bband" aria-hidden="true"></div>
+
+  <!-- header with the currencies this screen spends -->
+  <button class="back" type="button" aria-label="Back to Workers"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
+  <span class="seal hseal" aria-hidden="true">锻<br>造</span>
+  <span class="st title">Forge</span>
+  <div class="cur" style="left:272px;top:8px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26"><img class="ci" src="@/art/ui/hub/cur_stone.svg" alt="Spirit Stones" width="32" height="32"><span class="st cv">48.2K</span></div>
+  <div class="cur" style="left:272px;top:40px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26"><img class="ci" src="@/art/ui/items/materials/refining_stone.svg" alt="Refining Stones" width="30" height="30" style="left:-11px;top:-2px"><span class="st cv">9</span></div>
+  <div style="position:absolute;left:14px;width:240px;top:68px;display:flex;align-items:center;gap:8px"><span class="st" style="font-size:13px;color:#FFE7A0">Forging 28</span><span class="bar" style="flex:1;height:10px"><span style="width:22%"></span></span><span class="st thin" style="font-size:10px;color:#E9D9C0">+10 XP a strike</span></div>
+
+  <!-- tabs -->
+  <div class="tabs" role="tablist">
+    <a class="tab" role="tab" aria-selected="false" href="#craft"><span class="st thin" style="font-size:13px">Craft</span></a>
+    <a class="tab" role="tab" aria-selected="false" href="#enhance"><span class="st thin" style="font-size:13px">Enhance</span></a>
+    <a class="tab" role="tab" aria-selected="false" href="#reforge"><span class="st thin" style="font-size:13px">Reforge</span></a>
+    <a class="tab on" role="tab" aria-selected="true" href="#salvage"><span class="st thin" style="font-size:13px">Salvage</span></a>
+  </div>
+
+  <!-- ===== the anvil (station) ===== -->
+  <div aria-hidden="true" style="position:absolute;left:0;top:132px;width:390px;height:200px;pointer-events:none">
+    <span class="aura" style="left:75px;top:10px;width:240px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,90,.5),rgba(255,170,90,0))"></span>
+    <svg width="390" height="200" viewBox="0 0 390 200" style="position:absolute;inset:0">
+      <defs>
+        <linearGradient id="f43ir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DEEC"/><stop offset=".5" stop-color="#8A8E98"/><stop offset="1" stop-color="#3E424C"/></linearGradient>
+        <linearGradient id="f43face" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C8CED8"/><stop offset="1" stop-color="#7E8698"/></linearGradient>
+        <linearGradient id="f43wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4A26"/><stop offset="1" stop-color="#3A190C"/></linearGradient>
+        <linearGradient id="f43hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFD45A"/><stop offset="1" stop-color="#9A5E14"/></linearGradient>
+        <radialGradient id="f43hot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF2A0"/><stop offset=".5" stop-color="#FFA020" stop-opacity=".8"/><stop offset="1" stop-color="#E8301A" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- stump -->
+      <ellipse cx="195" cy="188" rx="96" ry="12" fill="#120604" opacity=".6"/>
+      <path d="M130 150 H260 L254 190 H136Z" fill="url(#f43wd)" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M140 160 h18 M150 176 h26 M228 162 h14 M222 178 h20" stroke="#2A1008" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <!-- anvil -->
+      <path d="M160 132 H230 L236 152 H154Z" fill="url(#f43ir)" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M172 116 H218 V132 H172Z" fill="#6E7482" stroke="#2A1008" stroke-width="2.5"/>
+      <path d="M96 102 C96 94 104 90 114 90 H282 C296 90 304 96 304 104 V110 C304 114 300 116 294 116 H130 C116 116 104 112 96 102Z" fill="url(#f43ir)" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M118 94 H280" stroke="url(#f43face)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="200" cy="92" rx="52" ry="7" fill="url(#f43hot)"/>
+    </svg>
+    <!-- the heap on the anvil: the three picked pieces -->
+    <img src="@/art/ui/items/swords/saber_t2_moonlit.svg" alt="" width="120" height="120" style="position:absolute;left:178px;top:0;transform:rotate(-40deg) scaleY(.8);filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <img src="@/art/ui/items/swords/jian_t1_iron.svg" alt="" width="120" height="120" style="position:absolute;left:96px;top:4px;transform:rotate(48deg) scaleY(.8);filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <img src="@/art/ui/items/armor/bracers_t3.svg" alt="" width="74" height="74" style="position:absolute;left:158px;top:38px;filter:drop-shadow(0 0 10px rgba(255,200,120,.9)) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <span class="flash"></span>
+    <!-- hammer -->
+    <svg width="390" height="200" viewBox="0 0 390 200" style="position:absolute;inset:0">
+      <g class="hmr">
+        <path d="M292 152 L238 76" stroke="#2A1008" stroke-width="12" stroke-linecap="round"/>
+        <path d="M292 152 L238 76" stroke="url(#f43wd)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M286 146 L246 90" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+        <g transform="rotate(-54 236 70)"><rect x="210" y="56" width="52" height="28" rx="5" fill="url(#f43hd)" stroke="#2A1008" stroke-width="3"/><rect x="216" y="61" width="18" height="6" rx="2" fill="#FFFFFF" opacity=".75"/><path d="M236 56v28" stroke="#2A1008" stroke-width="2" opacity=".5"/></g>
+      </g>
+    </svg>
+    <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:150px;top:60px;animation-delay:0s">
+    <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:236px;top:44px;width:16px;height:16px;animation-delay:.4s">
+    <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:120px;top:96px;width:14px;height:14px;animation-delay:.9s">
+    <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:262px;top:102px;width:18px;height:18px;animation-delay:.2s">
+    <span class="mote r" style="left:170px;top:150px;animation-delay:0s"></span><span class="mote r" style="left:224px;top:144px;animation-delay:1.1s"></span><span class="mote" style="left:198px;top:156px;animation-delay:2.2s"></span><span class="mote r" style="left:140px;top:140px;animation-delay:3.1s"></span>
+  </div>
+  <!-- what the heap is worth, riding above the anvil -->
+  <div style="position:absolute;left:0;right:0;top:138px;display:flex;justify-content:center;align-items:center;gap:14px" aria-label="3 items selected: 5,120 Spirit Stones and 7 Refining Stones back">
+    <span style="display:flex;align-items:center;gap:5px"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:28px;color:#FFE7A0">+5,120</span></span>
+    <span style="display:flex;align-items:center;gap:5px"><img src="@/art/ui/items/materials/refining_stone.svg" alt="" width="28" height="28" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:24px;color:#C8FFE6">+7</span></span>
+  </div>
+
+  <!-- ===== the bag: unequipped gear, tap to pick ===== -->
+  <div style="position:absolute;left:10px;right:10px;top:338px;height:134px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E"></div>
+  <span class="lbl st thin" style="position:absolute;left:22px;top:344px;font-size:9.5px;color:#E9D9C0">Bag · gear · tap to pick</span>
+  <span class="mini" style="position:absolute;right:18px;top:342px;height:16px;color:#E9D9C0">12 of 62 / 90 slots</span>
+  <div class="bag" role="listbox" aria-multiselectable="true" aria-label="Gear in your bag" style="top:362px">
+    <button class="gear sel" type="button" role="option" aria-selected="true" aria-label="Iron Jian, Mortal, tier 1, selected"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/swords/jian_t1_iron.svg" alt=""><span class="ck" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></button>
+    <button class="gear sel" type="button" role="option" aria-selected="true" aria-label="Moonlit Saber, Spirit, tier 2, selected"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/swords/saber_t2_moonlit.svg" alt=""><span class="ck" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></button>
+    <button class="gear sel" type="button" role="option" aria-selected="true" aria-label="Earth Bracers +2, tier 3, selected: you will be asked to confirm"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/armor/bracers_t3.svg" alt=""><span class="ck" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="n">+2</span></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Mortal Robe, tier 1"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/armor/robe_t1.svg" alt=""></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Spirit Boots, tier 2"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/armor/boots_t2.svg" alt=""></button>
+    <button class="gear lk" type="button" role="option" aria-selected="false" aria-label="Spirit Ring, tier 2, locked: never salvaged" aria-disabled="true"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/armor/ring_t2.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Mortal Talisman, tier 1"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/armor/talisman_t1.svg" alt=""></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Spirit Pendant, tier 2"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/armor/pendant_t2.svg" alt=""></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Copper Greatsword, Mortal, tier 1"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/swords/great_t1_copper.svg" alt=""></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Spirit Steel Jian +1, tier 2"><img src="@/art/ui/kit/rarity/rarity_spirit.svg" alt=""><img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt=""><span class="n">+1</span></button>
+    <button class="gear" type="button" role="option" aria-selected="false" aria-label="Bamboo-Cutter Saber, Mortal, tier 1"><img src="@/art/ui/kit/rarity/rarity_mortal.svg" alt=""><img src="@/art/ui/items/swords/saber_t1_bamboo_cutter.svg" alt=""></button>
+    <button class="gear lk" type="button" role="option" aria-selected="false" aria-label="Heaven Talisman, tier 3, locked: never salvaged" aria-disabled="true"><img src="@/art/ui/kit/rarity/rarity_heaven.svg" alt=""><img src="@/art/ui/items/armor/talisman_t3.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""></button>
+  </div>
+
+  <!-- ===== what you get back ===== -->
+  <section class="card" aria-label="Returns for the 3 selected items" style="position:absolute;left:10px;right:10px;top:480px;height:118px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:14px">You get back</span><span class="mini g" style="height:16px">3 items</span><span style="flex:1"></span><span class="mini" style="height:16px">+12 XP</span></div>
+    <div style="display:flex;align-items:center;gap:5px;margin-top:6px">
+      <span class="pill" style="height:26px;padding-right:9px"><img src="@/art/ui/hub/cur_stone.svg" alt="Spirit Stones" width="20" height="20"><b class="gold">5,120</b></span>
+      <span class="pill" style="height:26px;padding-right:8px"><img src="@/art/ui/items/materials/refining_stone.svg" alt="Refining Stones" width="20" height="20"><b class="gold">7</b><span class="mini" style="height:14px;padding:0 4px;font-size:9px;border-color:#5FD3E0;color:#C8FBFF">30% +1</span></span>
+      <span class="pill" style="height:26px;padding-right:8px"><img src="@/art/ui/items/materials/ore_spirit_crystal.svg" alt="Spirit Crystal" width="20" height="20"><b class="gold">1</b><span class="body" style="font-size:10px;color:#9A8A7A">T3 ore</span></span>
+    </div>
+    <span class="body" style="display:block;margin-top:5px;font-size:10px;color:#E9D9C0;line-height:1.2;white-space:nowrap">Mortal 10 · Spirit 210 · Earth 4,900 stones · Earth adds <b class="jadet">1 ore of its tier</b></span>
+    <span class="body" style="display:block;margin-top:2px;font-size:10px;color:#E9D9C0;line-height:1.2;white-space:nowrap">The +2 Bracers return <b class="jadet">half the Refining Stones</b> spent on them (3)</span>
+    <span class="body" style="display:block;margin-top:2px;font-size:9.5px;color:#9A8A7A;line-height:1.2;white-space:nowrap">Heaven: 10% Dao Pattern Stone · Immortal: 1 Dao Pattern Stone</span>
+  </section>
+
+  <!-- rarity confirm -->
+  <div style="position:absolute;left:14px;right:14px;top:604px;display:flex;align-items:center;gap:7px;padding:3px 8px;height:32px;box-sizing:border-box;border-radius:9px;background:rgba(90,10,4,.5);border:1.5px solid #E0533D">
+    <img src="@/art/ui/kit/rarity/rarity_earth.svg" alt="" width="20" height="20">
+    <span class="body" style="font-size:10.5px;color:#FFD9C8;line-height:1.15;flex:1;white-space:nowrap"><b style="color:#FFFFFF">1 Earth item</b> picked · it asks first</span>
+    <span class="st thin" style="font-size:10.5px;color:#FFD9C8">Confirm Earth+</span>
+    <button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Confirm before salvaging Earth rarity and above"><img src="@/art/ui/kit/controls/toggle_on.svg" alt=""></button>
+  </div>
+
+  <!-- auto-salvage, sealed behind the achievement -->
+  <a class="parch" href="#autosalvage" aria-label="Auto-salvage, locked: salvage 200 items by hand for the achievement Hoarder's Regret, 61 of 200" style="position:absolute;left:10px;right:10px;top:644px;height:60px;padding:0 2px;text-decoration:none;display:flex;align-items:center;gap:8px;filter:saturate(.8)">
+    <span class="pseal" style="width:30px;height:30px;font-size:10.5px;flex:none">自<br>动</span>
+    <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;margin-top:-2px">
+      <span style="display:flex;align-items:center;gap:6px"><span class="disp ink" style="font-size:13px;line-height:1">Auto-salvage</span><span class="mini" style="height:15px;background:#FBF1DC;border-color:#B0281A;color:#B0281A">Hoarder's Regret</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="body ink2" style="font-size:10px;line-height:1;white-space:nowrap">Salvage 200 by hand</span><span class="bar" style="flex:1;height:8px;border-color:#B0281A"><span style="width:30.5%"></span></span><span class="disp" style="font-size:11px;color:#B0281A;line-height:1">61 / 200</span></span>
+    </span>
+    <img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="22" height="22" style="flex:none">
+  </a>
+
+  <!-- ===== actions: select all · SALVAGE · filters ===== -->
+  <button class="act help" type="button" aria-label="Select every unlocked Spirit-or-lower item" style="position:absolute;left:62px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14 17l2.5 2.5L21 15"/></svg><span class="lab st thin" style="font-size:11px">Select all</span></button>
+  <button class="act big red ready" type="button" aria-label="Salvage the 3 selected items for 5,120 Spirit Stones, 7 Refining Stones and 1 Spirit Crystal" style="position:absolute;left:147px;top:708px">
+    <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><path d="M14 22h36l-4 30H18z" fill="#FFF6C8" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/><path d="M22 30v16M32 30v16M42 30v16" stroke="#C07A3E" stroke-width="3" stroke-linecap="round"/><path d="M10 22h44" stroke="#2A1008" stroke-width="4" stroke-linecap="round"/><path d="M26 14h12l2 8H24z" fill="#FFF6C8" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/><path d="M50 8l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#FFFFFF"/></svg>
+    <span class="lab st" style="font-size:16px">Salvage ×3</span>
+  </button>
+  <button class="act help" type="button" aria-label="Filters: rarity, tier, slot, set pieces" style="position:absolute;left:276px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg><span class="lab st thin" style="font-size:11px">Filters</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
