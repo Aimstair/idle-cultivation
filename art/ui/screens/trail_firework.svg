@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="trail_firework-trail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#C21E10" stop-opacity=".15"/>
+      <stop offset=".45" stop-color="#FF6A44"/>
+      <stop offset="1" stop-color="#FFF6C8"/>
+    </linearGradient>
+    <linearGradient id="trail_firework-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#CFD6E4"/>
+      <stop offset="1" stop-color="#7E8698"/>
+    </linearGradient>
+    <radialGradient id="trail_firework-burst" gradientUnits="userSpaceOnUse" cx="48" cy="16" r="14">
+      <stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FF6A44" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="30" cy="60" rx="20" ry="2.4" fill="#2A1008" opacity=".22"/>
+
+  <!-- burst glow -->
+  <circle cx="48" cy="16" r="14" fill="url(#trail_firework-burst)"/>
+
+  <!-- the trail: a sweeping arc -->
+  <path d="M6 52C14 30 28 18 48 16" fill="none" stroke="#2A1008" stroke-width="11" stroke-linecap="round"/>
+  <path d="M6 52C14 30 28 18 48 16" fill="none" stroke="url(#trail_firework-trail)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M22 32C30 24 38 19 48 17" fill="none" stroke="#FFF6C8" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+
+  <!-- the blade tip -->
+  <path d="M40 24l10-10 3 3-10 10z" fill="url(#trail_firework-blade)" stroke="#2A1008" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- firework sparks -->
+  <g stroke="#2A1008" stroke-width="3.2" stroke-linecap="round"><path d="M48 16l6-9M48 16l10-2M48 16l8 7M48 16l-2-9M48 16l1 10"/></g>
+  <g stroke="#FFD45A" stroke-width="1.6" stroke-linecap="round"><path d="M48 16l6-9M48 16l10-2M48 16l8 7M48 16l-2-9M48 16l1 10"/></g>
+  <g stroke="#2A1008" stroke-width="1">
+    <circle cx="54" cy="7" r="2.6" fill="#FF6A44"/>
+    <circle cx="58" cy="14" r="2.6" fill="#FFF6C8"/>
+    <circle cx="56" cy="23" r="2.6" fill="#FFD45A"/>
+    <circle cx="46" cy="7" r="2.2" fill="#FFD45A"/>
+    <circle cx="49" cy="26" r="2.2" fill="#FF6A44"/>
+  </g>
+  <!-- stray sparks along the trail -->
+  <g stroke="#2A1008" stroke-width=".8">
+    <circle cx="14" cy="38" r="1.8" fill="#FFD45A"/>
+    <circle cx="30" cy="30" r="1.6" fill="#FF6A44"/>
+    <circle cx="10" cy="48" r="1.4" fill="#FFF6C8"/>
+  </g>
+  <!-- glint -->
+  <path d="M0-1Q.18-.18 1 0Q.18.18 0 1Q-.18.18-1 0Q-.18-.18 0-1Z" transform="translate(52 18) scale(1.8)" fill="#FFFFFF" stroke="#2A1008" stroke-width=".25" stroke-opacity=".5"/>
+</svg>

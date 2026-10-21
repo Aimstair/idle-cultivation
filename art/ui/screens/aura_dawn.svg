@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="aura_dawn-sky" gradientUnits="userSpaceOnUse" cx="32" cy="40" r="30">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".35" stop-color="#FFB04A"/>
+      <stop offset=".7" stop-color="#E8507A"/>
+      <stop offset="1" stop-color="#5A2A8A"/>
+    </radialGradient>
+    <linearGradient id="aura_dawn-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#FFF2A0"/>
+      <stop offset="1" stop-color="#FFA020"/>
+    </linearGradient>
+    <linearGradient id="aura_dawn-ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/>
+      <stop offset=".5" stop-color="#FFD45A"/>
+      <stop offset="1" stop-color="#D69A2A"/>
+    </linearGradient>
+    <radialGradient id="aura_dawn-sheen" gradientUnits="userSpaceOnUse" cx="22" cy="20" r="26">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="aura_dawn-clip"><circle cx="32" cy="33" r="25"/></clipPath>
+  </defs>
+
+  <ellipse cx="33" cy="60.5" rx="18" ry="2.4" fill="#2A1008" opacity=".22"/>
+
+  <!-- sky disc -->
+  <circle cx="32" cy="33" r="25" fill="url(#aura_dawn-sky)" stroke="#2A1008" stroke-width="2.5"/>
+  <g clip-path="url(#aura_dawn-clip)">
+    <!-- rays -->
+    <g stroke="#FFF6C8" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+      <path d="M32 10v9M32 47v9M9 33h9M46 33h9M15.7 16.7l6.4 6.4M41.9 42.9l6.4 6.4M15.7 49.3l6.4-6.4M41.9 23.1l6.4-6.4"/>
+    </g>
+    <!-- horizon -->
+    <path d="M4 42h56v20H4z" fill="#3A1E7A" opacity=".55"/>
+    <path d="M4 42h56" stroke="#2A1008" stroke-width="1.6"/>
+    <!-- rising sun -->
+    <path d="M18 42a14 14 0 0 1 28 0Z" fill="url(#aura_dawn-sun)" stroke="#2A1008" stroke-width="2"/>
+    <path d="M23 36.5a9.5 9.5 0 0 1 8-6.3" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+    <circle cx="32" cy="33" r="26" fill="url(#aura_dawn-sheen)"/>
+  </g>
+  <!-- gold ring -->
+  <circle cx="32" cy="33" r="25" fill="none" stroke="url(#aura_dawn-ring)" stroke-width="3"/>
+  <circle cx="32" cy="33" r="27" fill="none" stroke="#2A1008" stroke-width="1.8"/>
+  <circle cx="32" cy="33" r="23.2" fill="none" stroke="#2A1008" stroke-width="1" opacity=".8"/>
+  <!-- glint -->
+  <path d="M0-1Q.18-.18 1 0Q.18.18 0 1Q-.18.18-1 0Q-.18-.18 0-1Z" transform="translate(50 12) scale(2.4)" fill="#FFFFFF" stroke="#2A1008" stroke-width=".25" stroke-opacity=".5"/>
+</svg>

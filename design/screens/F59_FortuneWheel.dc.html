@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fortune Wheel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F59 Fortune Wheel (event) ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(40,8,14,.7)}
+.hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(24,4,6,.92),rgba(24,4,6,.5) 55%,rgba(24,4,6,0))}
+.rays{position:absolute;left:-45px;top:20px;width:480px;height:480px;border-radius:50%;opacity:.5;background:conic-gradient(from 0deg,rgba(255,224,138,0) 0deg,rgba(255,224,138,.55) 8deg,rgba(255,224,138,0) 15deg,rgba(255,224,138,0) 30deg,rgba(255,224,138,.55) 38deg,rgba(255,224,138,0) 45deg,rgba(255,224,138,0) 60deg,rgba(255,224,138,.55) 68deg,rgba(255,224,138,0) 75deg,rgba(255,224,138,0) 90deg,rgba(255,224,138,.55) 98deg,rgba(255,224,138,0) 105deg,rgba(255,224,138,0) 120deg,rgba(255,224,138,.55) 128deg,rgba(255,224,138,0) 135deg,rgba(255,224,138,0) 150deg,rgba(255,224,138,.55) 158deg,rgba(255,224,138,0) 165deg,rgba(255,224,138,0) 180deg,rgba(255,224,138,.55) 188deg,rgba(255,224,138,0) 195deg,rgba(255,224,138,0) 210deg,rgba(255,224,138,.55) 218deg,rgba(255,224,138,0) 225deg,rgba(255,224,138,0) 240deg,rgba(255,224,138,.55) 248deg,rgba(255,224,138,0) 255deg,rgba(255,224,138,0) 270deg,rgba(255,224,138,.55) 278deg,rgba(255,224,138,0) 285deg,rgba(255,224,138,0) 300deg,rgba(255,224,138,.55) 308deg,rgba(255,224,138,0) 315deg,rgba(255,224,138,0) 330deg,rgba(255,224,138,.55) 338deg,rgba(255,224,138,0) 345deg,rgba(255,224,138,0) 360deg);-webkit-mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);animation:spin 60s linear infinite}
+.lan{position:absolute;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5)) drop-shadow(0 0 6px rgba(255,120,60,.55))}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sway{transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite}
+/* prizes on the wheel */
+.pz{position:absolute;width:36px;height:36px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.55))}
+.amt{position:absolute;width:64px;text-align:center;font-size:10.5px}
+.odd{position:absolute;width:46px;height:17px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(26,8,4,.82);border:1.5px solid #E8B657;font:800 10px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.odd.r{border-color:#FFF6C8;background:linear-gradient(#FF6A44,#C21E10 60%,#8A0E06);color:#FFFFFF}
+.stud{transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,100%{opacity:.5}50%{opacity:1}}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.hub{position:absolute;left:161px;top:226px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 40%,#D69A2A 75%,#9A5E14);border:2.5px solid #2A1008;box-shadow:0 3px 0 rgba(20,8,4,.5),0 0 14px rgba(255,212,90,.5);display:grid;place-items:center}
+.hub .in{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF6A44,#C21E10 55%,#5A0A04);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #FFE7A0;display:grid;place-items:center}
+.pointer{position:absolute;left:173px;top:92px;width:44px;height:36px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))}
+/* two-line spin buttons */
+.spin2{position:absolute;top:430px;width:170px;height:56px;min-height:56px;flex-direction:column;gap:1px;padding:0}
+.spin2 .a{font-size:18px}.spin2 .b{font-size:10.5px;color:#FFE7A0;display:flex;align-items:center;gap:3px}
+/* milestone nodes */
+.node{position:absolute;top:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.75),0 2px 0 rgba(20,8,4,.45);font:800 11px "Baloo 2",sans-serif;color:#FFF3D6}
+.node.done{background:radial-gradient(circle at 38% 28%,#C8FFE6,#3FC79A 55%,#0E6A50);color:#FFFFFF}
+.node.big{width:34px;height:34px;top:-11px;background:radial-gradient(circle at 38% 28%,#FFF6C8,#FFD45A 50%,#D69A2A);color:#4A2A08;box-shadow:inset 0 0 0 1.5px #FFF6C8,0 2px 0 rgba(20,8,4,.45),0 0 10px rgba(255,212,90,.6)}
+.ml{position:absolute;top:26px;width:82px;text-align:center;font-size:9px;line-height:1.15;color:#E9D9C0}
+.ml b{display:block;color:#FFF3D6;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:9.5px}
+/* odds list */
+.orow{position:absolute;height:17px;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#E9D9C0}
+.orow .st{font-size:11px}
+.orow img{width:16px;height:16px;margin-right:5px;flex:none;filter:drop-shadow(0 1px 0 rgba(20,8,4,.5))}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the sect gate, deep red for the ceremony -->
+  <img class="bg" src="@/art/bg/grounds/ground00b_village_courtyard.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.9) 40%)"></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">福<br>轮</span>
+  <span class="st" style="position:absolute;left:110px;top:14px;font-size:19px">Fortune Wheel</span>
+  <span class="brush" style="position:absolute;left:110px;top:38px;font-size:15px;color:#FFE7A0;text-shadow:0 2px 0 #2A1008">转运轮</span>
+  <span class="st thin" style="position:absolute;left:162px;top:43px;font-size:10.5px;color:#FFD9C8">Mountain Gate event</span>
+  <!-- tokens + Jade -->
+  <div style="position:absolute;left:270px;top:8px;width:108px;height:26px" aria-label="3 free wheel tokens"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/screens/token_wheel.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">3</span><span class="st thin" style="position:absolute;right:52px;top:9px;font-size:9px;color:#FFE7A0">TOKENS</span></div>
+  <div style="position:absolute;left:270px;top:40px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span><img src="@/art/ui/hub/btn_plus.svg" alt="Buy Jade" width="26" height="26" style="position:absolute;right:-6px;top:0"></div>
+
+  <!-- two lanterns flanking the wheel -->
+  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:8px;top:120px" aria-hidden="true">
+  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:352px;top:120px;animation-delay:1.4s" aria-hidden="true">
+  <svg aria-hidden="true" width="390" height="30" viewBox="0 0 390 30" style="position:absolute;left:0;top:98px"><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#2A1008" stroke-width="3"/><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#D69A2A" stroke-width="1.2"/></svg>
+
+  <!-- ===== the wheel ===== -->
+  <div style="position:absolute;left:37px;top:102px;width:316px;height:316px" role="img" aria-label="Fortune Wheel, 8 prizes with their odds: Dawn of the Sect aura 0.5%, Lanterns ×100 20%, Spirit Stones 25%, Jade ×10 15%, Opening Firework trail 0.5%, Materials 25%, Lanterns ×300 8%, Jade ×50 6%">
+    <svg width="316" height="316" viewBox="-2 -2 316 316" aria-hidden="true" style="position:absolute;inset:0;filter:drop-shadow(0 6px 0 rgba(20,8,4,.5))">
+      <defs>
+        <radialGradient id="fw-red" gradientUnits="userSpaceOnUse" cx="156" cy="156" r="150"><stop offset="0" stop-color="#FF6A44"/><stop offset=".55" stop-color="#C21E10"/><stop offset="1" stop-color="#6A0C06"/></radialGradient>
+        <radialGradient id="fw-wood" gradientUnits="userSpaceOnUse" cx="156" cy="156" r="150"><stop offset="0" stop-color="#6A3A1E"/><stop offset=".6" stop-color="#3A190C"/><stop offset="1" stop-color="#1A0804"/></radialGradient>
+        <radialGradient id="fw-gold" gradientUnits="userSpaceOnUse" cx="156" cy="156" r="150"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".55" stop-color="#FFD45A"/><stop offset="1" stop-color="#C98A1E"/></radialGradient>
+        <linearGradient id="fw-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD45A"/><stop offset="1" stop-color="#9A5E14"/></linearGradient>
+        <radialGradient id="fw-sheen" gradientUnits="userSpaceOnUse" cx="100" cy="90" r="170"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- segments, clockwise from the top: 0 aura · 1 Lanterns ×100 · 2 Stones · 3 Jade ×10 · 4 trail · 5 Materials · 6 Lanterns ×300 · 7 Jade ×50 -->
+      <path d="M156 156L100.1 21.1A146 146 0 0 1 211.9 21.1Z" fill="url(#fw-gold)"/>
+      <path d="M156 156L211.9 21.1A146 146 0 0 1 290.9 100.1Z" fill="url(#fw-red)"/>
+      <path d="M156 156L290.9 100.1A146 146 0 0 1 290.9 211.9Z" fill="url(#fw-wood)"/>
+      <path d="M156 156L290.9 211.9A146 146 0 0 1 211.9 290.9Z" fill="url(#fw-red)"/>
+      <path d="M156 156L211.9 290.9A146 146 0 0 1 100.1 290.9Z" fill="url(#fw-gold)"/>
+      <path d="M156 156L100.1 290.9A146 146 0 0 1 21.1 211.9Z" fill="url(#fw-red)"/>
+      <path d="M156 156L21.1 211.9A146 146 0 0 1 21.1 100.1Z" fill="url(#fw-wood)"/>
+      <path d="M156 156L21.1 100.1A146 146 0 0 1 100.1 21.1Z" fill="url(#fw-red)"/>
+      <!-- chase-segment shimmer -->
+      <path d="M156 156L100.1 21.1A146 146 0 0 1 211.9 21.1Z" fill="#FFFFFF" opacity=".18" class="pulse" style="animation-duration:2.6s"/>
+      <path d="M156 156L211.9 290.9A146 146 0 0 1 100.1 290.9Z" fill="#FFFFFF" opacity=".18" class="pulse" style="animation-duration:2.6s;animation-delay:1.3s"/>
+      <!-- dividers -->
+      <g stroke="#2A1008" stroke-width="3.5" stroke-linecap="round"><path d="M156 156L100.1 21.1M156 156L211.9 21.1M156 156L290.9 100.1M156 156L290.9 211.9M156 156L211.9 290.9M156 156L100.1 290.9M156 156L21.1 211.9M156 156L21.1 100.1"/></g>
+      <g stroke="#FFE7A0" stroke-width="1.2" stroke-linecap="round" opacity=".85"><path d="M156 156L100.1 21.1M156 156L211.9 21.1M156 156L290.9 100.1M156 156L290.9 211.9M156 156L211.9 290.9M156 156L100.1 290.9M156 156L21.1 211.9M156 156L21.1 100.1"/></g>
+      <circle cx="156" cy="156" r="146" fill="url(#fw-sheen)"/>
+      <!-- rim -->
+      <circle cx="156" cy="156" r="146" fill="none" stroke="#2A1008" stroke-width="16"/>
+      <circle cx="156" cy="156" r="146" fill="none" stroke="url(#fw-rim)" stroke-width="12"/>
+      <circle cx="156" cy="156" r="141" fill="none" stroke="#FFF6C8" stroke-width="1" opacity=".6"/>
+      <!-- studs -->
+      <g fill="#FFF6C8" stroke="#2A1008" stroke-width="1.2">
+        <circle class="stud blink" cx="156" cy="10" r="3.4"/><circle class="stud" cx="211.9" cy="21.1" r="2.6" fill="#C21E10"/><circle class="stud blink" cx="259.2" cy="52.8" r="3.4" style="animation-delay:.4s"/><circle class="stud" cx="290.9" cy="100.1" r="2.6" fill="#C21E10"/>
+        <circle class="stud blink" cx="302" cy="156" r="3.4" style="animation-delay:.8s"/><circle class="stud" cx="290.9" cy="211.9" r="2.6" fill="#C21E10"/><circle class="stud blink" cx="259.2" cy="259.2" r="3.4" style="animation-delay:1.2s"/><circle class="stud" cx="211.9" cy="290.9" r="2.6" fill="#C21E10"/>
+        <circle class="stud blink" cx="156" cy="302" r="3.4" style="animation-delay:.2s"/><circle class="stud" cx="100.1" cy="290.9" r="2.6" fill="#C21E10"/><circle class="stud blink" cx="52.8" cy="259.2" r="3.4" style="animation-delay:.6s"/><circle class="stud" cx="21.1" cy="211.9" r="2.6" fill="#C21E10"/>
+        <circle class="stud blink" cx="10" cy="156" r="3.4" style="animation-delay:1s"/><circle class="stud" cx="21.1" cy="100.1" r="2.6" fill="#C21E10"/><circle class="stud blink" cx="52.8" cy="52.8" r="3.4" style="animation-delay:1.4s"/><circle class="stud" cx="100.1" cy="21.1" r="2.6" fill="#C21E10"/>
+      </g>
+    </svg>
+  </div>
+  <!-- prizes (page coordinates; centre 195,260) -->
+  <img class="pz" src="@/art/ui/screens/aura_dawn.svg" alt="" aria-hidden="true" style="left:177px;top:146px">
+  <span class="st thin amt" aria-hidden="true" style="left:163px;top:193px;color:#FFF6C8">Aura</span>
+  <span class="odd r" aria-hidden="true" style="left:172px;top:126px">0.5%</span>
+
+  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:245px;top:174px">
+  <span class="st thin amt" aria-hidden="true" style="left:207px;top:211px">×100</span>
+  <span class="odd" aria-hidden="true" style="left:258px;top:160px">20%</span>
+
+  <img class="pz" src="@/art/ui/hub/cur_stone.svg" alt="" aria-hidden="true" style="left:274px;top:242px">
+  <span class="st thin amt" aria-hidden="true" style="left:225px;top:255px">×2.5K</span>
+  <span class="odd" aria-hidden="true" style="left:294px;top:252px">25%</span>
+
+  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:245px;top:311px">
+  <span class="st thin amt" aria-hidden="true" style="left:207px;top:299px">×10</span>
+  <span class="odd" aria-hidden="true" style="left:258px;top:343px">15%</span>
+
+  <img class="pz" src="@/art/ui/screens/trail_firework.svg" alt="" aria-hidden="true" style="left:177px;top:339px">
+  <span class="st thin amt" aria-hidden="true" style="left:163px;top:317px;color:#FFF6C8">Trail</span>
+  <span class="odd r" aria-hidden="true" style="left:172px;top:378px">0.5%</span>
+
+  <img class="pz" src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="" aria-hidden="true" style="left:109px;top:311px">
+  <span class="st thin amt" aria-hidden="true" style="left:119px;top:299px">×5</span>
+  <span class="odd" aria-hidden="true" style="left:86px;top:343px">25%</span>
+
+  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:81px;top:242px">
+  <span class="st thin amt" aria-hidden="true" style="left:101px;top:255px">×300</span>
+  <span class="odd" aria-hidden="true" style="left:50px;top:252px">8%</span>
+
+  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:109px;top:174px">
+  <span class="st thin amt" aria-hidden="true" style="left:119px;top:211px">×50</span>
+  <span class="odd" aria-hidden="true" style="left:86px;top:160px">6%</span>
+
+  <!-- hub + pointer -->
+  <span class="hub" aria-hidden="true"><span class="in"><span class="brush" style="font-size:26px;color:#FFE7A0;text-shadow:0 2px 0 #2A1008;line-height:1">福</span></span></span>
+  <svg class="pointer bob" viewBox="0 0 44 36" aria-hidden="true" style="animation-duration:1.8s"><defs><linearGradient id="fw-pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFD45A"/><stop offset="1" stop-color="#D69A2A"/></linearGradient></defs><path d="M6 6h32l-16 28z" fill="url(#fw-pt)" stroke="#2A1008" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 9h22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".8"/><circle cx="22" cy="9" r="5.5" fill="#3FC79A" stroke="#2A1008" stroke-width="1.8"/><circle cx="20.5" cy="7.5" r="1.6" fill="#C8FFE6"/></svg>
+
+  <!-- ===== spin ===== -->
+  <a class="btn red spin2" href="#spin1" style="left:12px"><span class="st a">Spin ×1</span><span class="st thin b"><img src="@/art/ui/screens/token_wheel.svg" alt="" width="13" height="13">1 token</span></a>
+  <a class="btn gold spin2" href="#spin10" style="left:208px"><span class="st a">Spin ×10</span><span class="st thin b">3 tokens + <img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="13" height="13">140 Jade</span></a>
+  <span class="st thin" style="position:absolute;left:0;right:0;top:493px;text-align:center;font-size:10.5px;color:#FFD9C8">Out of tokens: 20 Jade a spin · Jade spins today 12 / 30</span>
+
+  <!-- ===== milestone track ===== -->
+  <div class="card" style="position:absolute;left:12px;top:512px;width:366px;height:100px;padding:0" aria-label="Milestone track, spin 18 of 50">
+    <span class="st" style="position:absolute;left:2px;top:1px;font-size:14px">Milestones</span>
+    <span style="position:absolute;left:86px;top:4px;font-size:9.5px;color:#C9B49A;white-space:nowrap">every spin counts, free or Jade</span>
+    <span class="chip st" style="position:absolute;right:0;top:0;font-size:10.5px;color:#FFE7A0;padding:3px 7px 2px">Spin 18 / 50</span>
+    <div style="position:absolute;left:10px;right:10px;top:36px;height:12px">
+      <span class="bar" style="position:absolute;left:0;right:0;top:0;height:12px"><span style="width:25%"></span></span>
+      <span class="node done" style="left:25px" aria-label="Spin 10, claimed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span class="node" style="left:102px">25</span>
+      <span class="node big" style="left:189px">50</span>
+      <span class="node" style="left:282px">100</span>
+      <span class="ml" style="left:-2px"><b>500 Lanterns</b>claimed</span>
+      <span class="ml" style="left:75px"><b>50 Jade</b>+ 12.5K Stones</span>
+      <span class="ml" style="left:165px"><b>Aura or trail</b>your choice</span>
+      <span class="ml" style="left:260px;width:72px"><b>The other one</b>≤ 2,000 Jade</span>
+    </div>
+  </div>
+
+  <!-- ===== odds + guarantee ===== -->
+  <a class="btn dark" href="#odds" style="position:absolute;left:12px;top:622px;width:118px;height:48px;min-height:48px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="12" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="18" r="1.2" fill="#FFE7A0"/></svg><span class="st" style="font-size:15px">Odds</span></a>
+  <div class="card" style="position:absolute;left:136px;top:622px;width:242px;height:48px;padding:0;display:flex;align-items:center;gap:6px" aria-label="Guaranteed by spin 50, at most 1,000 Jade">
+    <span class="seal" style="width:26px;height:26px;font-size:10px;flex:none;transform:rotate(-8deg)">保<br>证</span>
+    <span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span class="st thin" style="font-size:12px">Guaranteed by spin 50</span><span style="font-size:9.5px;color:#C9B49A;white-space:nowrap">max 1,000 Jade from zero tokens</span></span>
+  </div>
+
+  <!-- ===== every prize and its chance ===== -->
+  <div class="card" style="position:absolute;left:12px;top:678px;width:366px;height:106px;padding:0" aria-label="Every prize and its chance">
+    <span class="st" style="position:absolute;left:2px;top:1px;font-size:13px">Every prize, every chance</span>
+    <span style="position:absolute;right:0;top:4px;font-size:9.5px;color:#C9B49A">adds up to 100%</span>
+    <div class="orow" style="left:2px;top:22px;width:162px"><span style="display:flex;align-items:center;min-width:0"><img src="@/art/ui/screens/aura_dawn.svg" alt="">Dawn of the Sect</span><span class="st thin" style="color:#FFE7A0">0.5%</span></div>
+    <div class="orow" style="left:180px;top:22px;width:162px"><span style="display:flex;align-items:center;min-width:0"><img src="@/art/ui/screens/trail_firework.svg" alt="">Opening Firework</span><span class="st thin" style="color:#FFE7A0">0.5%</span></div>
+    <div class="orow" style="left:2px;top:41px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×100</span><span class="st thin">20%</span></div>
+    <div class="orow" style="left:180px;top:41px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×300</span><span class="st thin">8%</span></div>
+    <div class="orow" style="left:2px;top:60px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_stone.svg" alt="">Stones ×2.5K</span><span class="st thin">25%</span></div>
+    <div class="orow" style="left:180px;top:60px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="">Materials ×5</span><span class="st thin">25%</span></div>
+    <div class="orow" style="left:2px;top:79px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×10</span><span class="st thin">15%</span></div>
+    <div class="orow" style="left:180px;top:79px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×50</span><span class="st thin">6%</span></div>
+  </div>
+
+  <!-- footer -->
+  <div style="position:absolute;left:24px;top:796px;width:342px;display:flex;align-items:center;gap:8px">
+    <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="26" height="26" style="flex:none">
+    <span style="font-size:10.5px;line-height:1.25;color:#E9D9C0">Never power, Qi, realms or Karma. A chase item you already own lands as 1,000 Lanterns.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

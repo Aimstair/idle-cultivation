@@ -8,8 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
 <style>
 /* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
 body{margin:0;background:#1E1A2A}
@@ -83,24 +82,35 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .tabfade.l{right:auto;left:0;width:30px;background:linear-gradient(270deg,rgba(30,16,22,0),rgba(30,16,22,.85))}
 .tag{position:absolute;left:-4px;top:12px;padding:3px 8px 2px 10px;border-radius:0 9px 9px 0;font-size:10px;letter-spacing:.6px;color:#FFFFFF;border:2px solid #2A1008;border-left:0;z-index:3}
 .tag.jade{background:linear-gradient(#9AFFD8,#2FC49A 60%,#0E6A50)}
-.tag.gold{background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);color:#4A2A08}
 .glowjade{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(154,255,216,.7),rgba(154,255,216,0))}
 .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 6px 2px rgba(255,224,138,.9)}
+/* section rule: small caps label + a thin gold line */
+.sec{position:absolute;left:14px;width:362px;height:16px;display:flex;align-items:center;gap:8px}
+.sec .lbl{color:#FFE7A0;text-shadow:0 1.5px 0 #2A1008;flex:none}
+.sec .hint{font-size:9.5px;color:#C9B49A;white-space:nowrap;flex:none}
+.sec i{flex:1;height:2px;background:linear-gradient(90deg,#E8B657,rgba(232,182,87,0));box-shadow:0 1px 0 rgba(42,16,8,.6)}
 /* convenience rows: icon · name + line + limit chip · the price is the button */
-.item{position:absolute;left:12px;width:366px;height:74px;padding:0 2px;display:flex;align-items:center;gap:9px}
-.item .ico{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
+.item{position:absolute;left:12px;width:366px;height:56px;padding:0 2px;display:flex;align-items:center;gap:8px}
+.item .ico{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
 .item .ico img,.item .ico svg{filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
-.item .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;margin-top:-3px}
-.item .nm{font-size:13.5px}
-.item .ds{font-size:10.5px;line-height:1.2;color:#E9D9C0;white-space:nowrap}
-.item .lim{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:16px;padding:0 6px;border-radius:8px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 9.5px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.item .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;margin-top:-2px}
+.item .nm{font-size:13px}
+.item .ds{font-size:10px;line-height:1.2;color:#E9D9C0;white-space:nowrap}
+.item .lim{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;height:15px;padding:0 6px;border-radius:8px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 9px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
 .item .lim.j{border-color:#3FC79A;color:#B8FFE0}.item .lim.d{color:#9A8A7A}
-.item .btn{width:92px;height:44px;min-height:44px;flex:none;gap:4px}
+.item .btn{width:88px;height:40px;min-height:40px;flex:none;gap:4px;border-width:12px 14px}
 .item .btn .st{font-size:15px}
-.item .btn.off .st{color:#E9D9C0;font-size:11px;white-space:normal;text-align:center;line-height:1.05}
+.item .btn.off .st{color:#E9D9C0;font-size:10.5px;white-space:normal;text-align:center;line-height:1.05}
 .pips{display:inline-flex;gap:3px;align-items:center}
-.pips i{width:8px;height:8px;border-radius:50%;background:#1A0804;border:1.5px solid #8A5A1E;box-sizing:border-box}
+.pips i{width:7px;height:7px;border-radius:50%;background:#1A0804;border:1.5px solid #8A5A1E;box-sizing:border-box}
 .pips i.on{background:linear-gradient(#FFE7A0,#E8A030);border-color:#FFF6C8}
+/* instant tiles (three across) */
+.inst{position:absolute;top:620px;width:116px;height:104px;padding:0}
+.inst .ico{position:absolute;left:30px;top:-8px;width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.inst .nm{position:absolute;left:-6px;right:-6px;top:24px;text-align:center;font-size:11.5px}
+.inst .ds{position:absolute;left:-8px;right:-8px;top:39px;text-align:center;font-size:9px;color:#C9B49A;white-space:nowrap}
+.inst .btn{position:absolute;left:-2px;right:-2px;bottom:-6px;height:36px;min-height:36px;gap:3px;border-width:12px 14px}
+.inst .btn .st{font-size:14px}
 @keyframes shine{0%{transform:translateX(-120px) skewX(-18deg)}55%,100%{transform:translateX(420px) skewX(-18deg)}}
 .shine{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));animation:shine 4.2s ease-in-out infinite;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.shine{display:none}}
@@ -138,60 +148,84 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <div class="tabfade" aria-hidden="true"></div>
 
   <!-- ===== hero card: Auto-Breakthrough (permanent) ===== -->
-  <div class="card sel" style="position:absolute;left:12px;top:132px;width:366px;height:150px;padding:0 2px" aria-label="Auto-Breakthrough, permanent, 300 Jade">
-    <span class="tag jade st" style="color:#FFFFFF">PERMANENT</span>
+  <div class="card sel" style="position:absolute;left:12px;top:132px;width:366px;height:122px;padding:0 2px" aria-label="Auto-Breakthrough, permanent, 300 Jade">
+    <span class="tag jade st" style="color:#FFFFFF;top:6px">PERMANENT</span>
     <div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;border-radius:10px"><span class="shine"></span></div>
     <!-- medallion: the 突破 seal with a gold burst, a toggle under it -->
-    <div aria-hidden="true" style="position:absolute;left:4px;top:16px;width:100px;height:100px">
-      <span class="glowjade pulse" style="left:6px;top:0;width:88px;height:88px;animation-duration:3s"></span>
-      <img class="spin" src="/_blob/7aa910ec39beee814bf16912f4ec06f8" alt="" width="104" height="104" style="position:absolute;left:-2px;top:-8px;opacity:.75;animation-duration:30s">
-      <span class="seal" style="position:absolute;left:24px;top:14px;width:52px;height:52px;font-size:20px;transform:rotate(-8deg);box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45),0 0 16px rgba(255,120,80,.6)">突<br>破</span>
-      <img src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt="" width="44" height="22" style="position:absolute;left:28px;top:70px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
-      <span class="spark tw" style="left:14px;top:10px"></span><span class="spark tw" style="left:84px;top:26px;animation-delay:.7s"></span><span class="spark tw" style="left:72px;top:4px;animation-delay:1.3s"></span>
+    <div aria-hidden="true" style="position:absolute;left:2px;top:4px;width:96px;height:92px">
+      <span class="glowjade pulse" style="left:8px;top:2px;width:80px;height:80px;animation-duration:3s"></span>
+      <img class="spin" src="/_blob/7aa910ec39beee814bf16912f4ec06f8" alt="" width="96" height="96" style="position:absolute;left:0;top:-8px;opacity:.75;animation-duration:30s">
+      <span class="seal" style="position:absolute;left:24px;top:12px;width:48px;height:48px;font-size:18.5px;transform:rotate(-8deg);box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45),0 0 16px rgba(255,120,80,.6)">突<br>破</span>
+      <img src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt="" width="40" height="20" style="position:absolute;left:28px;top:64px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))">
+      <span class="spark tw" style="left:12px;top:8px"></span><span class="spark tw" style="left:82px;top:24px;animation-delay:.7s"></span><span class="spark tw" style="left:70px;top:2px;animation-delay:1.3s"></span>
     </div>
-    <span class="st" style="position:absolute;left:112px;top:12px;font-size:18px">Auto-Breakthrough</span>
-    <span style="position:absolute;left:112px;top:36px;width:232px;font-size:11px;line-height:1.25;color:#E9D9C0">Breaks through levels 1–8 for you when your pool already covers the cost. Never gates. Never cheaper or more likely.</span>
-    <span class="chip st" style="position:absolute;left:112px;top:88px;font-size:10px;color:#C8FFE6;padding:3px 7px 2px;white-space:nowrap">Kept through every rebirth</span>
-    <a class="btn gold" href="#buy-auto" style="position:absolute;left:250px;top:82px;width:104px;height:44px;min-height:44px;gap:4px"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:16px">300</span></a>
+    <span class="st" style="position:absolute;left:108px;top:6px;font-size:17px">Auto-Breakthrough</span>
+    <span style="position:absolute;left:108px;top:28px;width:236px;font-size:10.5px;line-height:1.25;color:#E9D9C0">Breaks through levels 1–8 for you when your pool already covers the cost. Never gates, never cheaper or more likely.</span>
+    <span class="chip st" style="position:absolute;left:108px;top:72px;font-size:9.5px;color:#C8FFE6;padding:3px 7px 2px;white-space:nowrap">On / off in Settings</span>
+    <a class="btn gold" href="#buy-auto" style="position:absolute;left:246px;top:58px;width:104px;height:42px;min-height:42px;gap:4px"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:16px">300</span></a>
   </div>
-  <span style="position:absolute;left:12px;top:288px;width:366px;font-size:10px;line-height:1.2;color:#9A8A7A;text-align:center">One-time · its on / off switch then lives in Settings · Cultivation</span>
 
-  <!-- ===== convenience list ===== -->
-  <div class="card item" style="top:308px" aria-label="Extra dungeon entry, 20 Jade, 0 of 2 bought today, plus 2 by ad">
-    <span class="ico"><img src="/_blob/5254ee4e82bbbdaee85b121197892821" alt="" width="40" height="40"></span>
-    <span class="tx"><span class="st nm">Extra dungeon entry</span><span class="ds">One more dungeon run today</span><span class="lim">0 / 2 today <span class="pips" aria-hidden="true"><i></i><i></i></span> · +2 by ad</span></span>
-    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
-  </div>
-  <div class="card item" style="top:388px" aria-label="Sword Pavilion refresh, 20 Jade, 1 of 3 used today">
-    <span class="ico"><img src="/_blob/60ae57d1ecb7071ee248dd2496175fc9" alt="" width="40" height="40"></span>
-    <span class="tx"><span class="st nm">Sword Pavilion refresh</span><span class="ds">Three new swords, right now</span><span class="lim">1 / 3 today <span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span></span>
-    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
-  </div>
-  <div class="card item" style="top:468px" aria-label="Field or job speed-up, 10 Jade, minus 30 minutes on one timer">
-    <span class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 19h5l-2.5-3z" fill="#FFE7A0"/></svg></span>
-    <span class="tx"><span class="st nm">Field / job speed-up</span><span class="ds">−30 min on one field or job</span><span class="lim d">No limit · pick the timer next</span></span>
-    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">10</span></a>
-  </div>
-  <div class="card item" style="top:548px" aria-label="Bag plus 10 slots, 100 Jade, step 1 of 3, next steps 200 then 300">
-    <span class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8c-3 2-5 5-5 9a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4c0-4-2-7-5-9"/><path d="M8 8h8l-1-4H9z"/><path d="M12 11v6M9 14h6" stroke="#9AFFD8"/></svg></span>
+  <!-- ===== Permanent ===== -->
+  <div class="sec" style="top:260px"><span class="lbl">Permanent</span><span class="hint">bought once · kept through every rebirth</span><i aria-hidden="true"></i></div>
+  <div class="card item" style="top:278px" aria-label="Bag plus 10 slots, 100 Jade, step 1 of 3, next steps 200 then 300">
+    <span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8c-3 2-5 5-5 9a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4c0-4-2-7-5-9"/><path d="M8 8h8l-1-4H9z"/><path d="M12 11v6M9 14h6" stroke="#9AFFD8"/></svg></span>
     <span class="tx"><span class="st nm">Bag +10 slots</span><span class="ds">90 → <b style="color:#C8FFE6">100</b> slots · every life</span><span class="lim">Step 1 of 3 · then 200, then 300</span></span>
-    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="22" height="22" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">100</span></a>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">100</span></a>
   </div>
-  <div class="card item" style="top:628px" aria-label="Karma respec, first one free, then 200 Jade. Available after your first Rebirth">
-    <span class="ico"><img src="/_blob/2745b04a9b0cf6fe4ec2eadea9b0e63c" alt="" width="40" height="40" style="filter:grayscale(.6) brightness(.8)"></span>
+  <div class="card item" style="top:340px" aria-label="Karma respec, first one free, then 200 Jade. Available after your first Rebirth">
+    <span class="ico"><img src="/_blob/2745b04a9b0cf6fe4ec2eadea9b0e63c" alt="" width="34" height="34" style="filter:grayscale(.6) brightness(.8)"></span>
     <span class="tx"><span class="st nm">Karma respec</span><span class="ds">Reset all Karma perks</span><span class="lim j">First free · then 200 Jade</span></span>
     <a class="btn off" href="#buy"><span class="st">After<br>Rebirth</span></a>
   </div>
 
+  <!-- ===== Daily ===== -->
+  <div class="sec" style="top:404px"><span class="lbl">Daily</span><span class="hint">resets at 04:00 · caps shared with the ad</span><i aria-hidden="true"></i></div>
+  <div class="card item" style="top:422px" aria-label="Extra dungeon entry, 20 Jade, 0 of 2 bought today, plus 2 by ad">
+    <span class="ico"><img src="/_blob/5254ee4e82bbbdaee85b121197892821" alt="" width="34" height="34"></span>
+    <span class="tx"><span class="st nm">Extra dungeon entry</span><span class="ds">One more dungeon run today</span><span class="lim">0 / 2 today <span class="pips" aria-hidden="true"><i></i><i></i></span> · +2 by ad</span></span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
+  </div>
+  <div class="card item" style="top:484px" aria-label="Sword Pavilion refresh, 20 Jade, 1 of 3 used today">
+    <span class="ico"><img src="/_blob/60ae57d1ecb7071ee248dd2496175fc9" alt="" width="34" height="34"></span>
+    <span class="tx"><span class="st nm">Sword Pavilion refresh</span><span class="ds">Three new swords, right now</span><span class="lim">1 / 3 today <span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span></span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
+  </div>
+  <div class="card item" style="top:546px" aria-label="Jade instead of an ad, 20 Jade, 2 of 3 used today, same daily caps as the ad">
+    <span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5" fill="none" stroke="#FFE7A0" stroke-width="2"/><path d="M10 9l5 2.5-5 2.5z" fill="#FFE7A0"/><path d="M4 20L20 4" stroke="#FF6A44" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    <span class="tx"><span class="st nm">Jade instead of an ad</span><span class="ds">Skip any rewarded ad (speed-up: 10)</span><span class="lim">2 / 3 today <span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span> · same cap as the ad</span></span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
+  </div>
+
+  <!-- ===== Instant ===== -->
+  <div class="sec" style="top:604px"><span class="lbl">Instant</span><span class="hint">no limit · pick the timer next</span><i aria-hidden="true"></i></div>
+  <div class="card inst" style="left:12px" aria-label="Speed-up, minus 30 minutes on any timer, 10 Jade">
+    <span class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 19h5l-2.5-3z" fill="#FFE7A0"/></svg></span>
+    <span class="st nm">Speed-up −30 min</span>
+    <span class="ds">jobs · fields · eggs</span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">10</span></a>
+  </div>
+  <div class="card inst" style="left:137px" aria-label="Finish now, 10 Jade per 30 minutes left">
+    <span class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/><path d="M19 4l2 2" stroke="#9AFFD8"/></svg></span>
+    <span class="st nm">Finish now</span>
+    <span class="ds">10 per 30 min left</span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">10<span style="font-size:9px;color:#FFF6C8"> / 30 m</span></span></a>
+  </div>
+  <div class="card inst" style="left:262px" aria-label="Instant injury cure, all stacks, 30 Jade; injuries also heal on their own in 5 minutes">
+    <span class="ico"><img src="/_blob/5d3a814d9ce6a771c4f17ac2046e648e" alt="" width="34" height="34"></span>
+    <span class="st nm">Injury cure</span>
+    <span class="ds">or wait 5 min</span>
+    <a class="btn gold" href="#buy"><img src="/_blob/403e191209b2a78ce7d3ee97eda3f0fd" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
+  </div>
+
   <!-- the promise -->
-  <div style="position:absolute;left:24px;top:716px;width:342px;display:flex;align-items:center;gap:8px">
+  <div style="position:absolute;left:24px;top:730px;width:342px;display:flex;align-items:center;gap:8px">
     <img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt="" width="26" height="26" style="flex:none">
     <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys Qi, realms or power.</span>
   </div>
 
   <!-- restore -->
-  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:756px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
-  <span style="position:absolute;left:0;right:0;top:812px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
+  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:766px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
+  <span style="position:absolute;left:0;right:0;top:822px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>

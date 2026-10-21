@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event · Opening of the Mountain Gate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@700;800&amp;family=Ma+Shan+Zheng&amp;display=swap">
+<style>
+/* ===== Idle Cultivation · final-look base (paste VERBATIM into every board's <helmet><style>) ===== */
+body{margin:0;background:#1E1A2A}
+.ic{font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-weight:700;color:#FFF3D6}
+.disp{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800}
+.brush{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+/* thick outlined game text: titles, labels on art, numbers */
+.st{font-family:"Baloo 2","Nunito",ui-rounded,sans-serif;font-weight:800;color:#FFFFFF;line-height:1;white-space:nowrap;text-shadow:1.6px 0 #2A1008,-1.6px 0 #2A1008,0 1.6px #2A1008,0 -1.6px #2A1008,1.2px 1.2px #2A1008,-1.2px 1.2px #2A1008,1.2px -1.2px #2A1008,-1.2px -1.2px #2A1008,0 3px 0 #2A1008}
+.st.thin{text-shadow:1px 0 #2A1008,-1px 0 #2A1008,0 1px #2A1008,0 -1px #2A1008,0 2px 0 #2A1008}
+/* ink text on parchment */
+.ink{color:#3A1A0C}.ink2{color:#7A5A44}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+/* ---- 9-slice frames from the UI kit (corner sizes from the SVGs' 9slice comments; border width = on-screen corner) ---- */
+.win{box-sizing:border-box;border:solid transparent;border-width:22px;border-image:url("@/art/ui/kit/controls/panel_window.svg") 72 fill stretch}
+.card{box-sizing:border-box;border:solid transparent;border-width:12px;border-image:url("@/art/ui/kit/controls/panel_card.svg") 32 fill stretch}
+.card.sel{border-image:url("@/art/ui/kit/controls/panel_card_selected.svg") 32 fill stretch}
+.parch{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/controls/panel_parchment.svg") 56 fill stretch;color:#3A1A0C}
+.btn{box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url("@/art/ui/kit/controls/btn_primary.svg") 36 fill stretch;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;text-decoration:none}
+.btn.red{border-image-source:url("@/art/ui/kit/controls/btn_danger.svg")}
+.btn.gold{border-image-source:url("@/art/ui/kit/controls/btn_gold.svg")}
+.btn.dark{border-image-source:url("@/art/ui/kit/controls/btn_secondary.svg")}
+.btn.off{border-image-source:url("@/art/ui/kit/controls/btn_disabled.svg")}
+.tab{box-sizing:border-box;border:solid transparent;border-width:11px 12px 0;border-image:url("@/art/ui/kit/controls/tab_inactive.svg") 28 28 0 fill stretch;display:flex;align-items:center;justify-content:center;gap:5px;height:40px}
+.tab.on{border-image-source:url("@/art/ui/kit/controls/tab_active.svg")}
+.field{box-sizing:border-box;border:solid transparent;border-width:10px;border-image:url("@/art/ui/kit/controls/field_input.svg") 24 fill stretch}
+.toast{box-sizing:border-box;border:solid transparent;border-width:18px;border-image:url("@/art/ui/kit/rewards/toast_frame.svg") 48 fill stretch}
+.banner{box-sizing:border-box;border:solid transparent;border-width:0 30px;border-image:url("@/art/ui/kit/controls/header_banner.svg") 0 80 fill stretch;height:44px;display:flex;align-items:center;justify-content:center}
+.ribbon{box-sizing:border-box;border:solid transparent;border-width:0 38px;border-image:url("@/art/ui/kit/rewards/ribbon_reward.svg") 0 100 fill stretch;height:50px;display:flex;align-items:center;justify-content:center}
+/* ---- small parts (from the Hub board) ---- */
+.chip{display:inline-block;padding:2px 6px 1px;border-radius:8px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008;font-size:11px}
+.bdg{position:absolute;right:-1px;top:0;min-width:21px;height:21px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008,0 2px 0 1.5px rgba(20,8,4,.5);font:800 12.5px/17px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:3}
+/* vermilion seal stamp: two hanzi stacked */
+.seal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:5px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px #2A1008,0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.95;text-align:center;transform:rotate(-6deg)}
+/* paper seal (on parchment): red ink on paper */
+.pseal{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:4px;background:#FBF1DC;border:2.5px solid #B0281A;outline:1px solid rgba(176,40,26,.45);outline-offset:-6px;color:#B0281A;font-family:"Ma Shan Zheng","Kaiti SC",serif;line-height:.9;text-align:center;transform:rotate(-4deg)}
+/* progress bars: a dark well with a gold rim; fill = a child span with width:% */
+.bar{position:relative;display:block;height:12px;border-radius:7px;background:#1A0804;border:2px solid #E8B657;box-shadow:0 0 0 1.5px #2A1008;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(#FFE7A0,#E8A030)}
+.bar.qi>span{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}
+.bar.hp>span{background:linear-gradient(#FF9A86,#F0503A 55%,#A81A0E)}
+.bar.jade>span{background:linear-gradient(#9AFFD8,#2FC49A 55%,#0E6A50)}
+.bar.violet>span{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
+/* item slot: rarity frame image + item icon centred at 66% */
+.slot{position:relative;display:inline-block;flex:none}
+.slot>img:first-child{position:absolute;inset:0;width:100%;height:100%}
+.slot>img+img{position:absolute;left:17%;top:17%;width:66%;height:66%}
+.slot .n{position:absolute;right:-4px;bottom:-4px;padding:0 5px;border-radius:8px;background:#2A1008;border:1.5px solid #E8B657;font:800 11px/16px "Baloo 2",sans-serif;color:#FFF3D6}
+/* round icon button (Hub rail / back / close are SVGs; this is for inline-svg glyph buttons) */
+.rbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45)}
+/* motion (keep it gentle; everything stops under reduced motion) */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.1);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}.bob{animation:bob 2.4s ease-in-out infinite}.spin{animation:spin 18s linear infinite}
+.breath{animation:breathe 4s ease-in-out infinite}.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
+/* ===== end base ===== */
+/* ---- F58 Event · Opening of the Mountain Gate (开山大典) ---- */
+.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(52,10,14,.62)}
+.hband{position:absolute;left:0;top:0;width:390px;height:160px;background:linear-gradient(rgba(24,4,6,.92),rgba(24,4,6,.55) 55%,rgba(24,4,6,0))}
+.lan{position:absolute;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5)) drop-shadow(0 0 6px rgba(255,120,60,.55))}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sway{transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite}
+.tag{position:absolute;padding:3px 7px 2px;border-radius:9px;font-size:9.5px;letter-spacing:.5px;color:#FFFFFF;border:2px solid #2A1008;z-index:3;white-space:nowrap}
+.tag.red{background:linear-gradient(#FF6A44,#C21E10 60%,#8A0E06)}
+.tag.gold{background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);color:#4A2A08}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.7),rgba(255,196,120,0))}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 6px 2px rgba(255,224,138,.9)}
+/* exclusives: 2 × 2 cards, art on top */
+.ex{position:absolute;width:177px;height:118px;padding:0}
+.ex .art{position:absolute;left:0;right:0;top:4px;height:56px;display:grid;place-items:center}
+.ex .nm{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:12.5px}
+.ex .ds{position:absolute;left:4px;right:4px;top:82px;text-align:center;font-size:10px;line-height:1.2;color:#E9D9C0;white-space:nowrap}
+.ex .how{position:absolute;left:0;right:0;top:96px;display:flex;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 7px 0 4px;border-radius:9px;background:rgba(26,8,4,.78);border:1.5px solid #8A5A1E;font:800 9.5px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.pill.g{border-color:#E8B657;color:#FFE7A0}.pill.j{border-color:#3FC79A;color:#B8FFE0}.pill.d{color:#9A8A7A}
+/* earn card columns */
+.col{position:absolute;top:30px;width:110px;height:38px;display:flex;align-items:center;gap:6px}
+.col .ic3{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7)}
+.col .t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.col .t .a{font-size:11.5px}.col .t .b{font-size:9.5px;color:#C9B49A;white-space:nowrap}
+/* shop tiles */
+.tile{position:absolute;top:0;width:70px;height:104px;padding:0}
+.tile .ico{position:absolute;left:14px;top:4px;width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.tile .nm{position:absolute;left:1px;right:1px;top:48px;text-align:center;font-size:9.5px;line-height:1.05;white-space:normal}
+.tile .lim{position:absolute;left:-9px;right:-9px;top:70px;text-align:center;font-size:8.5px;color:#9A8A7A;white-space:nowrap}
+.tile .pr{position:absolute;left:4px;right:4px;top:82px;height:19px;display:flex;align-items:center;justify-content:center;gap:2px;border-radius:9px;background:linear-gradient(#FFF6C8,#FFD45A 55%,#D69A2A);border:1.5px solid #2A1008;box-shadow:0 1.5px 0 rgba(20,8,4,.45);text-decoration:none}
+.tile .pr .st{font-size:10.5px}
+.tile .pr.off{background:linear-gradient(#5A4A3A,#2A1A10);box-shadow:none}
+.tile .pr.off .st{color:#C9B49A}
+/* wheel plaque: red lacquer, gold rim */
+.plaque{position:absolute;left:12px;top:652px;width:366px;height:68px;border-radius:16px;background:radial-gradient(ellipse at 30% 0%,#FF6A44,#C21E10 45%,#6A0C06);border:2.5px solid #2A1008;box-shadow:inset 0 0 0 3px #E8B657,inset 0 0 0 4.5px #2A1008,0 4px 0 rgba(20,8,4,.5);text-decoration:none;overflow:hidden}
+.plaque .cloud{position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(255,231,160,.18),rgba(255,231,160,0) 40%)}
+@keyframes shine{0%{transform:translateX(-120px) skewX(-18deg)}55%,100%{transform:translateX(420px) skewX(-18deg)}}
+.shine{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));animation:shine 4.2s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.shine{display:none}}
+</style>
+</helmet>
+<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+
+  <!-- painted place: the sect gate (village courtyard), dimmed warm red for the ceremony -->
+  <img class="bg" src="@/art/bg/grounds/ground00b_village_courtyard.svg" alt="">
+  <div class="dim" aria-hidden="true"></div>
+  <div class="hband" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(26,8,4,0),rgba(26,8,4,.88))"></div>
+
+  <!-- header -->
+  <button aria-label="Back" style="position:absolute;left:8px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44" style="display:block"></button>
+  <span class="seal" style="position:absolute;left:60px;top:11px;width:42px;height:42px;font-size:16.5px">开<br>山</span>
+  <span class="st" style="position:absolute;left:110px;top:14px;font-size:19px">Mountain Gate</span>
+  <span class="brush" style="position:absolute;left:110px;top:38px;font-size:15px;color:#FFE7A0;text-shadow:0 2px 0 #2A1008">开山大典</span>
+  <span class="st thin" style="position:absolute;left:180px;top:43px;font-size:10.5px;color:#FFD9C8">Day 4 of 14</span>
+  <!-- Lantern count (event currency) -->
+  <div style="position:absolute;left:270px;top:8px;width:108px;height:26px" aria-label="1,240 Lanterns"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/screens/cur_lantern.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">1,240</span></div>
+  <!-- event timer -->
+  <span class="chip" style="position:absolute;left:270px;top:40px;width:108px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:13px" aria-label="Ends in 10 days 6 hours"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="st thin" style="font-size:11.5px">Ends 10d 06h</span></span>
+
+  <!-- festive lantern string -->
+  <div aria-hidden="true" style="position:absolute;left:0;top:58px;width:390px;height:44px">
+    <svg width="390" height="44" viewBox="0 0 390 44" style="position:absolute;inset:0"><path d="M0 2Q195 30 390 2" fill="none" stroke="#2A1008" stroke-width="3.5"/><path d="M0 2Q195 30 390 2" fill="none" stroke="#D69A2A" stroke-width="1.6"/><path d="M40 6v8M108 11v9M176 15v12M248 14v8M316 10v10M366 5v9" stroke="#2A1008" stroke-width="2.2" stroke-linecap="round"/><path d="M40 6v8M108 11v9M176 15v12M248 14v8M316 10v10M366 5v9" stroke="#D69A2A" stroke-width=".9" stroke-linecap="round"/></svg>
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="22" height="22" style="left:29px;top:13px">
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="26" height="26" style="left:95px;top:19px;animation-delay:.6s">
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="20" height="20" style="left:166px;top:26px;animation-delay:1.2s">
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="26" height="26" style="left:235px;top:21px;animation-delay:1.8s">
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="22" height="22" style="left:305px;top:19px;animation-delay:2.4s">
+    <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="20" height="20" style="left:356px;top:13px;animation-delay:3s">
+  </div>
+
+  <!-- title ribbon -->
+  <div class="ribbon" style="position:absolute;left:24px;top:102px;width:342px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.45))"><span class="st" style="font-size:15px;margin-top:-4px">Opening of the Mountain Gate</span></div>
+
+  <!-- ===== the four exclusives ===== -->
+  <!-- 1 · Opening Ceremony robe set -->
+  <div class="card ex" style="left:12px;top:156px" aria-label="Opening Ceremony robe set, event shop 2,000 Lanterns, never returns">
+    <span class="tag red st" style="left:-4px;top:-8px;transform:rotate(-4deg)">NEVER RETURNS</span>
+    <div class="art"><span class="glow pulse" aria-hidden="true" style="left:60px;top:-2px;width:58px;height:58px;animation-duration:3s"></span><img src="@/art/ui/items/armor/robe_t5.svg" alt="" width="54" height="54" style="position:relative;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="spark tw" aria-hidden="true" style="left:60px;top:8px"></span><span class="spark tw" aria-hidden="true" style="left:112px;top:30px;animation-delay:.8s"></span></div>
+    <span class="st nm">Opening Ceremony</span>
+    <span class="ds">Robe set · M and F</span>
+    <span class="how"><span class="pill g"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13">2,000 · event shop</span></span>
+  </div>
+  <!-- 2 · Founder's frame -->
+  <div class="card ex" style="left:201px;top:156px" aria-label="Founder's frame and name plate, event shop 1,000 Lanterns, never returns">
+    <span class="tag red st" style="left:-4px;top:-8px;transform:rotate(-4deg)">NEVER RETURNS</span>
+    <div class="art">
+      <span style="position:relative;width:54px;height:54px;display:block">
+        <span style="position:absolute;left:4px;top:4px;width:46px;height:46px;border-radius:9px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#C04A2A,#4A1008)"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt="" width="138" height="207" style="position:absolute;left:-46px;top:-18px"></span>
+        <img src="@/art/ui/hub/frame_portrait.svg" alt="" width="54" height="54" style="position:absolute;inset:0;filter:sepia(1) saturate(2.4) hue-rotate(-12deg) drop-shadow(0 0 4px rgba(255,200,90,.7))">
+      </span>
+    </div>
+    <span class="st nm">Founder's frame</span>
+    <span class="ds">Portrait frame + name plate</span>
+    <span class="how"><span class="pill g"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13">1,000 · event shop</span></span>
+  </div>
+  <!-- 3 · Dawn of the Sect aura -->
+  <div class="card ex" style="left:12px;top:280px" aria-label="Dawn of the Sect aura, Fortune Wheel chase item, guaranteed at spin 50, never returns">
+    <span class="tag red st" style="left:-4px;top:-8px;transform:rotate(-4deg)">NEVER RETURNS</span>
+    <div class="art"><span class="glow pulse" aria-hidden="true" style="left:60px;top:-2px;width:58px;height:58px;animation-duration:3s;animation-delay:1s"></span><img src="@/art/ui/screens/aura_dawn.svg" alt="" width="56" height="56" style="position:relative;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"></div>
+    <span class="st nm">Dawn of the Sect</span>
+    <span class="ds">Aura · a sunrise around you</span>
+    <span class="how"><span class="pill j"><img src="@/art/ui/screens/token_wheel.svg" alt="Wheel" width="13" height="13">Wheel · sure by spin 50</span></span>
+  </div>
+  <!-- 4 · Opening Firework trail -->
+  <div class="card ex" style="left:201px;top:280px" aria-label="Opening Firework sword trail, Fortune Wheel chase item, guaranteed at spin 50 or 100, never returns">
+    <span class="tag red st" style="left:-4px;top:-8px;transform:rotate(-4deg)">NEVER RETURNS</span>
+    <div class="art"><img src="@/art/ui/screens/trail_firework.svg" alt="" width="58" height="58" style="position:relative;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="spark tw" aria-hidden="true" style="left:118px;top:10px;animation-delay:.4s"></span><span class="spark tw" aria-hidden="true" style="left:62px;top:40px;animation-delay:1.1s"></span></div>
+    <span class="st nm">Opening Firework</span>
+    <span class="ds">Sword trail · firework bursts</span>
+    <span class="how"><span class="pill j"><img src="@/art/ui/screens/token_wheel.svg" alt="Wheel" width="13" height="13">Wheel · spin 50 or 100</span></span>
+  </div>
+
+  <!-- ===== earn Lanterns · today ===== -->
+  <div class="card" style="position:absolute;left:12px;top:406px;width:366px;height:100px;padding:0" aria-label="How to earn Lanterns, today's progress">
+    <span class="st" style="position:absolute;left:2px;top:2px;font-size:14px">Earn Lanterns</span>
+    <span style="position:absolute;left:112px;top:5px;font-size:9.5px;color:#C9B49A;white-space:nowrap">about 300 a day if you play daily</span><span class="pill g" style="position:absolute;right:0;top:0"><img src="@/art/ui/screens/cur_lantern.svg" alt="" width="13" height="13">Today +240</span>
+    <div class="col" style="left:0">
+      <span class="ic3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l9-9M13 11l6-8-1 7-5 2M4 20l-1-3M4 20l3 1"/></svg></span>
+      <span class="t"><span class="st a">Battle</span><span class="b">+120 · 12 wins</span></span>
+    </div>
+    <div class="col" style="left:118px;width:118px">
+      <span class="ic3"><img src="@/art/ui/kit/rewards/quest_daily.svg" alt="" width="26" height="26"></span>
+      <span class="t"><span class="st a">Dailies</span><span class="b">+60 · 3 / 5 done</span></span>
+    </div>
+    <div class="col" style="left:240px;width:102px">
+      <span class="ic3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span>
+      <span class="t"><span class="st a">Offline</span><span class="b">+60 · 6 h</span></span>
+    </div>
+    <span class="bar" style="position:absolute;left:2px;right:2px;top:68px;height:12px" aria-label="1,240 of 2,000 Lanterns toward the robe set"><span style="width:62%;background:linear-gradient(#FFB08A,#E0301A 55%,#8A0E06)"></span></span>
+    <span class="st thin" style="position:absolute;left:0;right:0;top:67px;text-align:center;font-size:9.5px">1,240 / 2,000 · robe set in about 3 days</span>
+  </div>
+
+  <!-- ===== event shop ===== -->
+  <span class="st" style="position:absolute;left:14px;top:514px;font-size:14px">Event shop</span>
+  <span style="position:absolute;left:104px;top:517px;font-size:10px;color:#C9B49A">paid in Lanterns · also Shop → Events</span>
+  <div style="position:absolute;left:13px;top:534px;width:366px;height:104px" role="list" aria-label="Event shop">
+    <div class="card tile" role="listitem" style="left:0" aria-label="Opening Ceremony robe set, 2,000 Lanterns, 760 more needed">
+      <img class="ico" src="@/art/ui/items/armor/robe_t5.svg" alt="">
+      <span class="st thin nm">Robe<br>set</span>
+      <span class="lim">760 more</span>
+      <span class="pr off"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13"><span class="st thin">2,000</span></span>
+    </div>
+    <div class="card tile" role="listitem" style="left:74px" aria-label="Founder's frame, 1,000 Lanterns, buy">
+      <span style="position:absolute;left:14px;top:4px;width:42px;height:42px"><span style="position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:7px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#C04A2A,#4A1008)"><img src="@/art/masters/hero_official/m_stand_cutout.png" alt="" width="102" height="153" style="position:absolute;left:-34px;top:-13px"></span><img src="@/art/ui/hub/frame_portrait.svg" alt="" width="42" height="42" style="position:absolute;inset:0;filter:sepia(1) saturate(2.4) hue-rotate(-12deg)"></span>
+      <span class="st thin nm">Founder's<br>frame</span>
+      <span class="lim">once</span>
+      <a class="pr" href="#buy-frame"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13"><span class="st thin">1,000</span></a>
+    </div>
+    <div class="card tile" role="listitem" style="left:148px" aria-label="Fortune Wheel token, 150 Lanterns, 1 of 3 bought today">
+      <img class="ico" src="@/art/ui/screens/token_wheel.svg" alt="">
+      <span class="st thin nm">Wheel<br>token</span>
+      <span class="lim">1/3 today</span>
+      <a class="pr" href="#buy-token"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13"><span class="st thin">150</span></a>
+    </div>
+    <div class="card tile" role="listitem" style="left:222px" aria-label="Materials of your tier, 100 Lanterns, 0 of 5 bought today">
+      <img class="ico" src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="">
+      <span class="st thin nm">Materials<br>(your tier)</span>
+      <span class="lim">0/5 today</span>
+      <a class="pr" href="#buy-mat"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13"><span class="st thin">100</span></a>
+    </div>
+    <div class="card tile" role="listitem" style="left:296px" aria-label="Spirit Stones, 50 Lanterns, 2 of 5 bought today">
+      <img class="ico" src="@/art/ui/hub/cur_stone.svg" alt="">
+      <span class="st thin nm">Spirit<br>Stones</span>
+      <span class="lim">2/5 today</span>
+      <a class="pr" href="#buy-stones"><img src="@/art/ui/screens/cur_lantern.svg" alt="Lanterns" width="13" height="13"><span class="st thin">50</span></a>
+    </div>
+  </div>
+
+  <!-- ===== Fortune Wheel entry ===== -->
+  <a class="plaque" href="#wheel" aria-label="Fortune Wheel: 3 free tokens, spin 18 of 50">
+    <span class="cloud" aria-hidden="true"></span>
+    <span class="shine" aria-hidden="true"></span>
+    <span class="glow" aria-hidden="true" style="left:4px;top:-2px;width:84px;height:84px;opacity:.6"></span>
+    <img class="spin" src="@/art/ui/screens/token_wheel.svg" alt="" width="54" height="54" style="position:absolute;left:18px;top:6px;animation-duration:12s;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <span class="st" style="position:absolute;left:92px;top:10px;font-size:19px">Fortune Wheel</span>
+    <span class="st thin" style="position:absolute;left:92px;top:36px;font-size:11px;color:#FFD9C8">Tokens 3 · spin 18 / 50 to the aura</span>
+    <span class="pill g" style="position:absolute;right:62px;top:10px;height:18px;background:rgba(26,8,4,.6)"><img src="@/art/ui/screens/token_wheel.svg" alt="" width="13" height="13">×3</span>
+    <span class="rbtn" aria-hidden="true" style="position:absolute;right:12px;top:10px;width:44px;height:44px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <!-- ===== end of event ===== -->
+  <div class="card" style="position:absolute;left:12px;top:728px;width:366px;height:62px;padding:0" aria-label="End of event rules">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:2px;top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span style="position:absolute;left:26px;top:1px;width:316px;font-size:10.5px;line-height:1.25;color:#E9D9C0"><b style="color:#FFE7A0">Ends in 10d 06h.</b> Unused Lanterns turn into Spirit Stones; unused wheel tokens count as 150 Lanterns each.</span>
+    <img src="@/art/ui/kit/map/lock_badge.svg" alt="" width="16" height="16" style="position:absolute;left:3px;top:31px">
+    <span style="position:absolute;left:26px;top:33px;width:334px;font-size:10px;line-height:1.25;color:#C9B49A;white-space:nowrap">Jade → Lanterns: last 3 days only, 20 Jade → 100, max 5 a day.</span>
+  </div>
+
+  <!-- footer -->
+  <div style="position:absolute;left:24px;top:800px;width:342px;display:flex;align-items:center;gap:8px">
+    <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="26" height="26" style="flex:none">
+    <span style="font-size:10.5px;line-height:1.25;color:#E9D9C0">All four exclusives are cosmetic. Never power, never sold again.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
