@@ -26,7 +26,8 @@ class OfflineSummary {
       this.activityTime, this.retreats, this.injuriesHealed, this.capped);
 }
 
-enum BtStatus { growing, ready, short, needPill, nextMilestone }
+/// Vessel v2 has no `growing` state: a breakthrough is either affordable (ready) or short.
+enum BtStatus { locked, ready, short, needPill, nextMilestone }
 
 class Sim {
   final GameState s;
@@ -71,8 +72,7 @@ class Sim {
   }
 
   double get qiRateNow {
-    var r = qiRate(s.realm, s.level) * groundMult('meditate');
-    if (s.focusTime > 0 && s.activity == Activity.meditate) r *= 1 + focusBoost;
+    final r = qiRate(s.realm, s.level) * groundMult('meditate');
     return r * math.pow(0.8, stacks(InjuryType.qiDeviation));
   }
 
@@ -80,8 +80,7 @@ class Sim {
 
   double get temperNow {
     final base = bodyUnlocked ? temperRate(s.bodyStage, s.bodyLayer) : mortalTemper;
-    var r = base * groundMult('train');
-    if (s.focusTime > 0 && s.activity == Activity.train) r *= 1 + focusBoost;
+    final r = base * groundMult('train');
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
@@ -135,8 +134,6 @@ class Sim {
       _healed += before - s.injuries.length;
       emit('injuryHealed');
     }
-    if (s.focusTime > 0) s.focusTime = math.max(0, s.focusTime - dt);
-    if (s.focusCd > 0) s.focusCd = math.max(0, s.focusCd - dt);
     for (final k in s.artCd.keys.toList()) {
       s.artCd[k] = math.max(0, s.artCd[k]! - dt);
     }
@@ -163,28 +160,26 @@ class Sim {
     _checkGift();
   }
 
-  void _vesselQi(double rate, bool grow, double dt) {
-    if (s.qi < s.qiMax) {
-      s.qi = math.min(s.qiMax, s.qi + rate * dt);
-    } else if (grow) {
-      final cap = qiCap(s.realm, s.level);
-      if (s.qiMax < cap) {
-        s.qiMax = math.min(cap, s.qiMax + growthEfficiency * rate * dt);
-        s.qi = s.qiMax;
-      }
+  void _vesselQi(double rate, bool grow, double dt) => _addQi(rate * dt, grow);
+  void _vesselHp(double rate, bool grow, double dt) => _addHp(rate * dt, grow);
+
+  /// Vessel v2: the amount refills the pool first; with [grow], what is left raises Max at
+  /// 25% efficiency, with no ceiling.
+  void _addQi(double amount, bool grow) {
+    final fill = math.min(amount, math.max(0.0, s.qiMax - s.qi));
+    s.qi += fill;
+    if (grow && amount > fill) {
+      s.qiMax += growthEfficiency * (amount - fill);
+      s.qi = s.qiMax;
     }
   }
 
-  void _vesselHp(double rate, bool grow, double dt) {
-    final max = hpMaxEff;
-    if (s.hp < max) {
-      s.hp = math.min(max, s.hp + rate * dt);
-    } else if (grow && bodyUnlocked) {
-      final cap = hpCap(s.bodyStage, s.bodyLayer);
-      if (s.hpMax < cap) {
-        s.hpMax = math.min(cap, s.hpMax + growthEfficiency * rate * dt);
-        s.hp = hpMaxEff;
-      }
+  void _addHp(double amount, bool grow) {
+    final fill = math.min(amount, math.max(0.0, hpMaxEff - s.hp));
+    s.hp += fill;
+    if (grow && bodyUnlocked && amount > fill) {
+      s.hpMax += growthEfficiency * (amount - fill);
+      s.hp = hpMaxEff;
     }
   }
 
@@ -208,24 +203,32 @@ class Sim {
     }
   }
 
-  bool focus() {
-    if (s.focusCd > 0 || s.activity == Activity.battle) return false;
-    s.focusTime = focusSeconds;
-    s.focusCd = focusCooldown;
-    return true;
+  /// Tap to cultivate (online only): one second of the current rate, at most once per 0.1 s.
+  /// The gain follows the vessel rules (fill the pool, then raise Max at 25%). Returns the gain.
+  double tap() {
+    if (s.activity == Activity.battle) return 0;
+    if (s.lastTapAt >= 0 && s.playSeconds - s.lastTapAt < tapMinInterval - 1e-9) return 0;
+    s.lastTapAt = s.playSeconds;
+    final meditate = s.activity == Activity.meditate;
+    final amount = (meditate ? qiRateNow : temperNow) * tapSeconds;
+    if (meditate) {
+      _addQi(amount, true);
+    } else {
+      _addHp(amount, true);
+    }
+    emit('tapGained', {'amount': amount, 'kind': meditate ? 'qi' : 'hp'});
+    return amount;
   }
 
   // ------------------------------------------------------------------ actions: Qi breakthrough
+  /// Ready whenever current Qi covers the cost; the pool need not be full (Vessel v2).
   BtStatus get qiStatus {
-    final cap = qiCap(s.realm, s.level);
     if (s.level >= 9 && s.realm >= m0MaxRealm) return BtStatus.nextMilestone;
-    if (s.qiMax < cap - 1e-6) return BtStatus.growing;
     if (s.level >= 9) {
       final pill = realms[s.realm + 1].gatePill;
       if (pill != null && count(pill) == 0) return BtStatus.needPill;
-      return s.qi >= cap - 1e-6 ? BtStatus.ready : BtStatus.short;
     }
-    return s.qi >= levelSpend * cap - 1e-6 ? BtStatus.ready : BtStatus.short;
+    return s.qi >= qiCost - 1e-6 ? BtStatus.ready : BtStatus.short;
   }
 
   double get qiCost => s.level >= 9 ? qiCap(s.realm, 9) : levelSpend * qiCap(s.realm, s.level);
@@ -240,7 +243,7 @@ class Sim {
   /// Returns 'level', 'realm', 'failPool', 'failRoll' or 'blocked'.
   String attemptQi() {
     final st = qiStatus;
-    if (st == BtStatus.growing || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
+    if (st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
     final cost = qiCost;
     if (st == BtStatus.short) {
       final had = s.qi;
@@ -270,7 +273,7 @@ class Sim {
     s.qi = math.max(0, s.qi - cost);
     s.realm = next;
     s.level = 1;
-    s.qiMax = qiStartMax(next);
+    s.qiMax = math.max(s.qiMax, qiStartMax(next)); // Max never shrinks
     s.insight = 0;
     emit('realmUp', {'realm': next, 'from': next - 1});
     if (next == 1 && !bodyUnlocked) {
@@ -283,42 +286,46 @@ class Sim {
   }
 
   // ------------------------------------------------------------------ actions: body breakthrough
-  BtStatus get bodyStatus {
-    if (!bodyUnlocked) return BtStatus.growing;
+  /// HP cost of the next layer (80% of the cost scale) or of the stage gate (the layer-9 scale).
+  double get bodyCost {
+    if (!bodyUnlocked) return double.infinity;
     final cap = hpCap(s.bodyStage, s.bodyLayer);
+    return s.bodyLayer >= 9 ? cap : levelSpend * cap;
+  }
+
+  BtStatus get bodyStatus {
+    if (!bodyUnlocked) return BtStatus.locked;
     if (s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length) return BtStatus.nextMilestone;
-    if (s.hpMax < cap - 1e-6) return BtStatus.growing;
     if (s.bodyLayer >= 9) {
       final mats = bodyStages[s.bodyStage].materials;
       if (mats.entries.any((e) => count(e.key) < e.value)) return BtStatus.needPill;
-      return s.hp >= hpMaxEff - 1e-6 ? BtStatus.ready : BtStatus.short;
     }
-    return s.hp >= levelSpend * cap - 1e-6 ? BtStatus.ready : BtStatus.short;
+    return s.hp >= bodyCost - 1e-6 ? BtStatus.ready : BtStatus.short;
   }
 
   String attemptBody() {
     final st = bodyStatus;
-    if (st == BtStatus.growing || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
-    final cap = hpCap(s.bodyStage, s.bodyLayer);
+    if (st == BtStatus.locked || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
+    final cost = bodyCost;
     if (st == BtStatus.short) {
       final had = s.hp;
       s.hp = 1;
       s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
-      emit('btFail', {'kind': 'body', 'had': had, 'need': levelSpend * cap});
+      emit('btFail', {'kind': 'body', 'had': had, 'need': cost});
       notice('injury', 'Internal Injury · not enough HP');
       return 'failPool';
     }
     if (s.bodyLayer < 9) {
-      s.hp -= levelSpend * cap;
+      s.hp -= cost;
       s.bodyLayer++;
       emit('bodyUp', {'stage': s.bodyStage, 'layer': s.bodyLayer});
       return 'level';
     }
     bodyStages[s.bodyStage].materials.forEach((k, v) => removeItem(k, v));
-    s.hp = 1;
+    s.hp = math.max(1, s.hp - cost);
     s.bodyStage++;
     s.bodyLayer = 1;
-    s.hpMax = hpStartMax(s.bodyStage);
+    s.hpMax = math.max(s.hpMax, hpStartMax(s.bodyStage)); // Max never shrinks
     emit('bodyStageUp', {'stage': s.bodyStage});
     return 'stage';
   }
@@ -662,8 +669,18 @@ class Sim {
     s.hp = math.max(s.hp, 0);
     s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
     s.consecutiveLosses++;
-    notice('defeat', '$why · Internal Injury');
-    if (s.zone == 3) s.zone = 2;
+    if (s.zone == 3) {
+      s.zone = 2;
+      notice('defeat', '$why · Internal Injury');
+    } else if (s.zoneWins[s.zone] < winsToClear) {
+      // A death or lost fight restarts the zone from its first fight (03-Combat-Maps A8).
+      final lost = s.zoneWins[s.zone];
+      s.zoneWins[s.zone] = 0;
+      emit('zoneReset', {'zone': s.zone, 'lost': lost, 'name': map1.zones[s.zone].name});
+      notice('defeat', '$why · ${map1.zones[s.zone].name} back to 0/$winsToClear');
+    } else {
+      notice('defeat', '$why · Internal Injury');
+    }
     if (s.consecutiveLosses >= 3 && s.zone > 0) {
       s.zone--;
       s.consecutiveLosses = 0;

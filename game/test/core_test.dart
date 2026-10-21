@@ -20,15 +20,52 @@ double meditateTo(Sim sim, int realm, {double maxSeconds = 4 * 3600}) {
 }
 
 void main() {
-  test('Vessel: Max Qi grows only while the pool is full, and stops at the cap', () {
+  test('Vessel v2: Max Qi grows only while the pool is full, at 25%, with no cap', () {
     final sim = Sim(GameState());
     sim.s.qi = 0;
     final max0 = sim.s.qiMax;
     sim.advance(2);
     expect(sim.s.qiMax, max0, reason: 'refilling, not growing');
-    sim.advance(200);
-    expect(sim.s.qiMax, closeTo(qiCap(0, 1), 1e-6), reason: 'grew to the level cap and stopped');
+    sim.advance(2000);
+    expect(sim.s.qiMax, greaterThan(3 * qiCap(0, 1)), reason: 'no ceiling at the old cap');
     expect(sim.s.qi, closeTo(sim.s.qiMax, 1e-6));
+    final m = sim.s.qiMax;
+    sim.advance(10);
+    expect(sim.s.qiMax - m, closeTo(growthEfficiency * sim.qiRateNow * 10, 1e-6));
+  });
+
+  test('Chained breakthroughs: a big pool pays several costs in a row', () {
+    final sim = Sim(GameState());
+    sim.s.qiMax = 10 * qiCap(0, 1);
+    sim.s.qi = sim.s.qiMax;
+    var levels = 0;
+    while (sim.qiStatus == BtStatus.ready && sim.s.level < 9) {
+      expect(sim.attemptQi(), 'level');
+      levels++;
+    }
+    expect(levels, greaterThan(2));
+    expect(sim.s.qiMax, 10 * qiCap(0, 1), reason: 'spending lowers current only');
+    expect(sim.s.qi, lessThan(sim.qiCost));
+  });
+
+  test('Tap: one second of the rate, at most once per 0.1 s, never in battle', () {
+    final sim = Sim(GameState());
+    sim.s.qi = 0;
+    final rate = sim.qiRateNow;
+    expect(sim.tap(), closeTo(rate, 1e-9));
+    expect(sim.s.qi, closeTo(rate, 1e-9));
+    expect(sim.tap(), 0, reason: 'too soon');
+    sim.advance(0.1);
+    expect(sim.tap(), greaterThan(0));
+    expect(sim.events.where((e) => e.type == 'tapGained').length, 2);
+    sim.s.qi = sim.s.qiMax;
+    sim.advance(0.1);
+    final m = sim.s.qiMax;
+    sim.tap();
+    expect(sim.s.qiMax, closeTo(m + growthEfficiency * rate, 1e-9), reason: 'a full pool grows Max at 25%');
+    sim.s.activity = Activity.battle;
+    sim.advance(0.1);
+    expect(sim.tap(), 0);
   });
 
   test('Battle and Train give only 10% base regen to Qi, and never grow Max Qi', () {
@@ -61,7 +98,7 @@ void main() {
     expect(slowed, closeTo(sim.qiRateNow * 0.8, 1e-9));
   });
 
-  test('Pacing: MO ~6 min, Foundation Establishment ~46 min of meditation (03-Economy)', () {
+  test('Pacing: QC within minutes, Foundation Establishment within the first hour of meditation (03-Economy)', () {
     final sim = Sim(GameState());
     final tQC = meditateTo(sim, 1);
     final tFE = tQC + meditateTo(sim, 3);
@@ -142,6 +179,30 @@ void main() {
     expect(s.bossCleared, true);
     expect(s.knownArts, contains('vine_bind'));
     expect(s.unlockedGrounds, contains('bamboo_hermitage'));
+  });
+
+  test('Death resets the current zone to 0/20; cleared zones stay cleared', () {
+    final s = GameState()
+      ..zone = 1
+      ..zoneWins = [20, 6, 0]
+      ..activity = Activity.battle;
+    final sim = Sim(s);
+    sim.advance(1); // spawn
+    s.hp = -1; // a killing blow (regen this step can't lift it above 0)
+    sim.advance(0.1);
+    expect(s.zoneWins, [20, 0, 0]);
+    expect(sim.events.any((e) => e.type == 'zoneReset'), true);
+    // retreating at the retreat point keeps progress
+    final s2 = GameState()
+      ..zone = 1
+      ..zoneWins = [20, 6, 0]
+      ..activity = Activity.battle;
+    final sim2 = Sim(s2);
+    sim2.advance(1);
+    s2.hp = s2.hpMax * 0.2;
+    sim2.advance(0.1);
+    expect(s2.activity, Activity.train);
+    expect(s2.zoneWins, [20, 6, 0]);
   });
 
   test('Save round-trip keeps the state', () {

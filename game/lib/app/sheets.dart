@@ -262,9 +262,11 @@ Future<void> showBreakthrough(BuildContext context, GameController g) => showDia
           _card(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _step('STEP 1 · VESSEL CHECK'),
             _check(full, Text.rich(TextSpan(style: nunito(13, color: kInk), children: [
-              TextSpan(text: full ? 'Qi is full: ' : 'Qi: '),
-              TextSpan(text: '${fmt(s.qi)} / ${fmt(cost)}', style: baloo(13, color: kInk)),
-            ])), gate ? '100% needed' : '80% needed'),
+              const TextSpan(text: 'Qi '),
+              TextSpan(text: fmt(s.qi), style: baloo(13, color: kInk)),
+              const TextSpan(text: ' · cost '),
+              TextSpan(text: fmt(cost), style: baloo(13, color: kInk)),
+            ])), 'a full pool is not required'),
             if (pill != null) _check(pillOk, Text.rich(TextSpan(style: nunito(13, color: kInk), children: [
               const TextSpan(text: 'Gate pill: '),
               TextSpan(text: items[pill]!.name, style: baloo(13, color: kInk)),
@@ -279,7 +281,7 @@ Future<void> showBreakthrough(BuildContext context, GameController g) => showDia
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               _step("STEP 2 · HEAVEN'S ROLL"),
-              if (rows.isEmpty) Text(gate ? 'A tutorial gate: no roll. A full vessel is all it takes.' : 'A minor level: no roll. Spend 80% of the cap and rise.',
+              if (rows.isEmpty) Text(gate ? 'A tutorial gate: no roll. Pay the cost and rise.' : 'A minor level: no roll. Pay the cost and rise.',
                   style: nunito(12, color: kInk)),
               for (final r in rows) Padding(padding: const EdgeInsets.symmetric(vertical: 1.5), child: Row(children: [
                 Expanded(child: Text(r.$1, style: nunito(12, color: kInk))),
@@ -288,7 +290,7 @@ Future<void> showBreakthrough(BuildContext context, GameController g) => showDia
             ])),
           ])),
           const SizedBox(height: 10),
-          if (!full) _note(Icons.warning_amber_rounded, kBad, 'Not enough Qi: this attempt fails. Qi drains to 0 and you take Qi Deviation (Qi rate ×0.8 for 5 min). Level and Max Qi are safe.'),
+          if (!full) _note(Icons.warning_amber_rounded, kBad, 'Not enough Qi: this attempt fails. Qi drains to 0 and you take Qi Deviation (Qi rate ×0.8 for 5 min). Level and Max Qi are safe. Keep meditating: Max Qi has no cap.'),
           if (chance != null) _note(Icons.warning_amber_rounded, kBad, 'If the roll fails: lose half the Qi spent, gain +1 Insight (+5% next time). No injury.'),
           if (next != null && s.realm + 1 == m0MaxRealm) _note(Icons.auto_awesome, const Color(0xFF6E5DC0), 'Foundation is the last realm in this prototype. Golden Core and its tribulation arrive in M1.'),
           const SizedBox(height: 8),
@@ -490,8 +492,8 @@ Future<void> showDebug(BuildContext context, GameController g) => _panel(context
         row([
           _button('Fill Qi', () => g.act((sm) => sm.s.qi = sm.s.qiMax), color: const Color(0xFF1A8E98)),
           _button('Fill HP', () => g.act((sm) => sm.s.hp = sm.hpMaxEff)),
-          _button('Max Qi → cap', () => g.act((sm) {
-                sm.s.qiMax = qiCap(sm.s.realm, sm.s.level);
+          _button('Qi → cost', () => g.act((sm) {
+                sm.s.qiMax = math.max(sm.s.qiMax, sm.qiCost);
                 sm.s.qi = sm.s.qiMax;
               }), color: const Color(0xFF1A8E98)),
         ]),

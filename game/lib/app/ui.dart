@@ -107,36 +107,6 @@ class PoolBar extends StatelessWidget {
   }
 }
 
-/// Vertical Vessel pillar for the hub (current solid, max pale, cap marker).
-class Pillar extends StatelessWidget {
-  final double value, max, cap;
-  final bool qi;
-  final bool glow;
-  const Pillar({super.key, required this.value, required this.max, required this.cap, this.qi = false, this.glow = false});
-  @override
-  Widget build(BuildContext context) {
-    final fMax = cap <= 0 ? 0.0 : (max / cap).clamp(0.0, 1.0);
-    final fCur = cap <= 0 ? 0.0 : (value / cap).clamp(0.0, 1.0);
-    final colors = qi ? const [kQi3, kQi1, kQi3] : const [kHp3, kHp2, kHp3];
-    return Container(
-      width: 18,
-      decoration: BoxDecoration(color: kRoseDark, borderRadius: BorderRadius.circular(4), border: Border.all(color: kGold, width: 2),
-          boxShadow: [const BoxShadow(color: kRose, spreadRadius: 1.4), if (glow) BoxShadow(color: kQi2.withValues(alpha: 0.8), blurRadius: 14)]),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(2),
-        child: LayoutBuilder(builder: (c, box) {
-          return Stack(alignment: Alignment.bottomCenter, children: [
-            Container(height: box.maxHeight * fMax, color: (qi ? kQi2 : kHp2).withValues(alpha: 0.28)),
-            AnimatedContainer(duration: const Duration(milliseconds: 200), height: box.maxHeight * fCur,
-                decoration: BoxDecoration(gradient: LinearGradient(colors: colors))),
-            Positioned(top: 0, left: 0, right: 0, child: Container(height: 2, color: kGoldLight)),
-          ]);
-        }),
-      ),
-    );
-  }
-}
-
 class RosePill extends StatelessWidget {
   final Widget child;
   final EdgeInsets pad;
@@ -284,5 +254,25 @@ class ToastLayer extends StatelessWidget {
   }
 }
 
-String realmLabel(GameState s) => '${realms[s.realm].name} ${s.level}';
+/// "+N" floats rising from the cultivator after each tap (Vessel v2 tap to cultivate).
+class TapFloats extends StatelessWidget {
+  final GameController g;
+  final double left, top;
+  const TapFloats(this.g, {super.key, required this.left, required this.top});
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    g.tapFloats.removeWhere((f) => now.difference(f.at).inMilliseconds > 900);
+    return Positioned(left: left, top: top, child: IgnorePointer(child: SizedBox(width: 120, height: 90, child: Stack(clipBehavior: Clip.none, children: [
+      for (final (i, f) in g.tapFloats.indexed)
+        Builder(builder: (_) {
+          final k = now.difference(f.at).inMilliseconds / 900;
+          return Positioned(left: 30 + 14 * math.sin(i * 2.1), top: 60 - 70 * k, child: Opacity(opacity: (1 - k).clamp(0.0, 1.0),
+              child: St('+${fmt(f.amount)}', size: 16, color: f.kind == 'qi' ? kQi1 : kHp1)));
+        }),
+    ]))));
+  }
+}
+
+String realmLabel(GameState s) =>'${realms[s.realm].name} ${s.level}';
 String realmShort(GameState s) => '${realms[s.realm].id} ${s.level}';

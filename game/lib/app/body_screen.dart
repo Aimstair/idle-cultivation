@@ -1,5 +1,5 @@
 // The Train screen: the "Cultivate · Body" board's layout (stage seal + layer bar, stage ladder,
-// body with meridian points, tall HP pillar, hold-to-push, Temper Through, exercise row, tiles),
+// body with meridian points, tall HP pillar, tap to train, Temper Through, exercise row, tiles),
 // drawn in the final rosewood-and-gold style of the ★ Hub board.
 
 import 'dart:math' as math;
@@ -36,8 +36,7 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
     final ground = groundById(s.trainGround);
     final unlocked = sim.bodyUnlocked;
     final stage = s.bodyStage;
-    final cap = unlocked ? hpCap(stage, s.bodyLayer) + sim.gearStat(ItemKind.robe, 'hp') : sim.hpMaxEff;
-    final layerFrac = unlocked ? (s.hpMax / hpCap(stage, s.bodyLayer)).clamp(0.0, 1.0) : 0.0;
+    // F02: whole layers only (no in-layer progress: that would hint at affordability)
     return Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: img(ground.image!, fit: BoxFit.cover)),
       Positioned(left: 0, right: 0, top: 0, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
@@ -54,7 +53,7 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
             width: 22, height: 8, margin: const EdgeInsets.only(right: 4),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: kRose, width: 1.5), color: kRoseDark),
             child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(
-              widthFactor: !unlocked ? 0 : i < s.bodyLayer ? 1 : i == s.bodyLayer ? layerFrac : 0,
+              widthFactor: !unlocked ? 0 : i <= s.bodyLayer ? 1 : 0, // F02: Layer N of 9 lights N segments
               child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(3),
                   gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFE6DCFF), Color(0xFF8C7BD9), Color(0xFF5A48B0)]))),
             )),
@@ -71,29 +70,27 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
       // ===== the body, with meridian points lit per tempered layer
       AnimatedBuilder(animation: clock, builder: (c, _) {
         final t = clock.value * 12;
-        final pump = s.focusTime > 0 ? 3.0 * math.sin(t * math.pi * 2 * 1.5).abs() : 1.5 * math.sin(t / 2.4 * math.pi * 2);
+        final pump = 1.5 * math.sin(t / 2.4 * math.pi * 2);
         return Positioned(left: 116, top: 150 - pump, child: GestureDetector(
-          onLongPress: () => g.act((sm) => sm.focus(), sfx: 'prg_train_start'),
-          onTap: () => g.act((sm) => sm.focus(), sfx: 'prg_train_start'),
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (_) => g.act((sm) => sm.tap()),
           child: SizedBox(width: 158, height: 330, child: Stack(clipBehavior: Clip.none, children: [
-            if (s.focusTime > 0)
-              Positioned(left: -40, top: 40, child: Container(width: 238, height: 238, decoration: const BoxDecoration(shape: BoxShape.circle,
-                  gradient: RadialGradient(colors: [Color(0x80B8A8FF), Color(0x00B8A8FF)])))),
             img(s.female ? 'hero_f_battle' : 'hero_m_stand', w: 158, h: 330),
-            ..._meridians(t, unlocked ? s.bodyLayer - 1 + layerFrac : 0),
+            ..._meridians(t, unlocked ? s.bodyLayer.toDouble() : 0),
           ])),
         ));
       }),
 
       // ===== tall HP pillar
-      Positioned(right: 30, top: 118, child: _hpPillar(s.hp, sim.hpMaxEff, cap)),
+      TapFloats(g, left: 150, top: 230),
+      Positioned(right: 30, top: 118, child: _hpPillar(s.hp, sim.hpMaxEff)),
       Positioned(right: 14, top: 430, width: 64, child: Column(children: [
         img('cap_hp', w: 22, h: 22),
         St(fmt(s.hp), size: 13),
-        St('/${fmt(cap)}', size: 11, color: kMuted),
+        St('/ ${fmt(sim.hpMaxEff)}', size: 11, color: kMuted),
       ])),
 
-      Positioned(left: 0, right: 0, top: 490, child: Center(child: IgnorePointer(child: _pushPill()))),
+      Positioned(left: 0, right: 0, top: 490, child: Center(child: IgnorePointer(child: _tapHint()))),
       Positioned(left: 60, top: 516, child: _temperButton(context)),
       Positioned(left: 0, right: 0, top: 628, child: _exercises(context)),
 
@@ -154,29 +151,22 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
     return out;
   }
 
-  Widget _hpPillar(double cur, double max, double cap) {
-    final fMax = cap <= 0 ? 0.0 : (max / cap).clamp(0.0, 1.0);
-    final fCur = cap <= 0 ? 0.0 : (cur / cap).clamp(0.0, 1.0);
+  // F02: current / max only, no cost tick and no cap line
+  Widget _hpPillar(double cur, double max) {
+    final fCur = max <= 0 ? 0.0 : (cur / max).clamp(0.0, 1.0);
     return SizedBox(width: 30, height: 310, child: Container(
       decoration: BoxDecoration(color: kRoseDark, borderRadius: BorderRadius.circular(8), border: Border.all(color: kGold, width: 2.2),
           boxShadow: const [BoxShadow(color: kRose, spreadRadius: 1.5)]),
       child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LayoutBuilder(builder: (c, box) => Stack(alignment: Alignment.bottomCenter, children: [
-        Container(height: box.maxHeight * fMax, color: const Color(0x4DF0786E)),
         AnimatedContainer(duration: const Duration(milliseconds: 200), height: box.maxHeight * fCur, decoration: const BoxDecoration(gradient: LinearGradient(
             colors: [Color(0xFF8E140A), Color(0xFFF0503A), Color(0xFFA81A0E)], stops: [0, 0.45, 1]))),
         Positioned(left: 4, top: 0, bottom: 0, child: Container(width: 4, color: Colors.white.withValues(alpha: 0.35))),
-        if (fMax < 0.995) Positioned(left: 0, right: 0, bottom: box.maxHeight * fMax - 1, child: Container(height: 2, color: kGoldLight)),
       ]))),
     ));
   }
 
-  Widget _pushPill() {
-    final s = g.state;
-    final active = s.focusTime > 0;
-    final text = active ? 'Pushing · ${s.focusTime.ceil()}s' : s.focusCd > 0 ? 'Push in ${s.focusCd.ceil()}s' : '◎ Hold body to push · +50%';
-    return RosePill(pad: const EdgeInsets.fromLTRB(9, 2, 10, 1), border: active ? const Color(0xFFB8A8FF) : kGold,
-        child: Text(text, style: baloo(11, color: active ? const Color(0xFFDCD6F5) : s.focusCd > 0 ? kDim : kCream)));
-  }
+  Widget _tapHint() => RosePill(pad: const EdgeInsets.fromLTRB(10, 3, 10, 2), border: kGold,
+      child: Text('Tap to train faster', style: baloo(12, color: kCream)));
 
   Widget _temperButton(BuildContext context) {
     final s = g.state, sim = g.sim;
@@ -188,26 +178,26 @@ class _BodyScreenState extends State<BodyScreen> with SingleTickerProviderStateM
       title = 'Rest & Heal';
       sub = 'Body Cultivation opens at Qi Condensation';
     } else {
+      // F02: the plaque shows only the destination; whether HP covers the cost is revealed on tap.
       final st = sim.bodyStatus;
-      final cap = hpCap(s.bodyStage, s.bodyLayer);
       final next = s.bodyLayer >= 9 ? (s.bodyStage + 1 < bodyStages.length ? bodyStages[s.bodyStage + 1].name : '') : '${_stageNames[s.bodyStage]} ${s.bodyLayer + 1}';
+      sub = '→ $next';
+      lit = true;
       switch (st) {
         case BtStatus.ready:
-          sub = '→ $next';
-          lit = true;
           onTap = () => g.act((sm) => sm.attemptBody());
-        case BtStatus.growing:
-          final left = (cap - s.hpMax) / math.max(0.01, growthEfficiency * sim.temperNow);
-          sub = s.hp < sim.hpMaxEff - 0.01 ? 'Refilling HP · ${fmtTime((sim.hpMaxEff - s.hp) / math.max(0.01, sim.temperNow))}' : 'Tempering · ~${fmtTime(left)}';
         case BtStatus.short:
-          sub = 'Not enough HP · refilling';
           onTap = () => showBodyConfirm(context, g);
         case BtStatus.needPill:
           final mats = bodyStages[s.bodyStage].materials.entries.map((e) => '${items[e.key]!.name} ${sim.count(e.key)}/${e.value}').join(' · ');
           sub = mats;
+          lit = false;
         case BtStatus.nextMilestone:
           title = 'Iron Bone peak';
           sub = 'Silver Marrow · M1';
+          lit = false;
+        case BtStatus.locked:
+          lit = false;
       }
     }
     return GestureDetector(

@@ -92,7 +92,7 @@ class GameState {
   bool autoRoutine = true; // default routine: Battle -> Train when HP is low -> back to Battle at the resume point
   bool routineReturnToBattle = false;
   double retreatPct = retreatDefault, resumePct = resumeDefault, qiFloor = 0.0;
-  double focusTime = 0, focusCd = 0;
+  double lastTapAt = -1; // playSeconds of the last accepted tap (not saved)
   String meditateGround = 'humble_hut';
   String trainGround = 'village_courtyard';
   List<String> unlockedGrounds = ['humble_hut', 'village_courtyard'];
@@ -131,7 +131,7 @@ class GameState {
         'realm': realm, 'level': level, 'qi': qi, 'qiMax': qiMax, 'insight': insight,
         'bodyStage': bodyStage, 'bodyLayer': bodyLayer, 'hp': hp, 'hpMax': hpMax,
         'activity': activity.index, 'autoRoutine': autoRoutine, 'rtb': routineReturnToBattle,
-        'retreat': retreatPct, 'resume': resumePct, 'qiFloor': qiFloor, 'focusTime': focusTime, 'focusCd': focusCd,
+        'retreat': retreatPct, 'resume': resumePct, 'qiFloor': qiFloor,
         'medGround': meditateGround, 'trainGround': trainGround, 'grounds': unlockedGrounds,
         'injuries': injuries.map((e) => e.toJson()).toList(),
         'zone': zone, 'zoneWins': zoneWins, 'bossCleared': bossCleared, 'bossRespawn': bossRespawn,
@@ -161,8 +161,6 @@ class GameState {
     s.retreatPct = d('retreat', retreatDefault);
     s.resumePct = d('resume', resumeDefault);
     s.qiFloor = d('qiFloor', 0);
-    s.focusTime = d('focusTime', 0);
-    s.focusCd = d('focusCd', 0);
     s.meditateGround = j['medGround'] ?? 'humble_hut';
     s.trainGround = j['trainGround'] ?? 'village_courtyard';
     s.unlockedGrounds = List<String>.from(j['grounds'] ?? s.unlockedGrounds);

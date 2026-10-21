@@ -1,6 +1,6 @@
 // The Cultivate hub: a 1:1 port of the ★ Hub · visual target board (HubFinal.dc.html, 390 x 844),
 // driven by live state. Background = the selected Meditation Site (Cultivation Grounds were drawn
-// as the hub backgrounds). Hold the cultivator for Meditation Focus.
+// as the hub backgrounds). Tap the cultivator to gather Qi (Vessel v2; the full F01 port is M1 S4).
 
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -34,9 +34,6 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     final s = g.state, sim = g.sim;
     final ground = groundById(s.meditateGround);
-    final qiCapNow = qiCap(s.realm, s.level);
-    final hpCapNow = sim.bodyUnlocked ? hpCap(s.bodyStage, s.bodyLayer) + sim.gearStat(ItemKind.robe, 'hp') : sim.hpMaxEff;
-    final ready = sim.qiStatus == BtStatus.ready;
     return Stack(clipBehavior: Clip.none, children: [
       // ===== painted world: the meditation site
       Positioned.fill(child: img(ground.image!, fit: BoxFit.cover)),
@@ -58,13 +55,13 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
         ]);
       }),
 
-      // ===== the cultivator (hold for Meditation Focus)
+      // ===== the cultivator (tap to gather Qi: one second of the rate per tap, at most 10 taps/s)
       AnimatedBuilder(animation: clock, builder: (c, _) {
         final t = clock.value * 36;
         final y = 4 * math.sin(t / 4 * math.pi * 2);
         return Positioned(left: 70, top: 208 - y, child: GestureDetector(
-          onLongPress: () => g.act((sm) => sm.focus(), sfx: 'shield_up'),
-          onTap: () => g.act((sm) => sm.focus(), sfx: 'shield_up'),
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (_) => g.act((sm) => sm.tap()),
           child: Container(
             decoration: BoxDecoration(boxShadow: [BoxShadow(color: const Color(0x8CFFECBE), blurRadius: 14, spreadRadius: -30)]),
             child: img(s.female ? 'hero_f_meditate' : 'hero_m_meditate', w: 250, h: 344),
@@ -77,9 +74,7 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
         return Positioned(left: 171, top: 378, child: IgnorePointer(child: Opacity(opacity: p, child: Container(width: 48, height: 48,
             decoration: const BoxDecoration(shape: BoxShape.circle, gradient: RadialGradient(colors: [Color(0xD9FFF0B4), Color(0x00FFD678)]))))));
       }),
-      if (s.focusTime > 0)
-        Positioned(left: 70, top: 220, child: IgnorePointer(child: Container(width: 250, height: 250,
-            decoration: const BoxDecoration(shape: BoxShape.circle, gradient: RadialGradient(colors: [Color(0x99FFE7A0), Color(0x00FFE7A0)]))))),
+      TapFloats(g, left: 196, top: 300),
 
       // ===== live VFX in front: rising motes and drifting petals
       AnimatedBuilder(animation: clock, builder: (c, _) {
@@ -123,13 +118,15 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
       Positioned(right: 6, top: 318, child: _rail('rebirth', 'Rebirth', () => showSoon(context, g, 'Rebirth', 'Reincarnation unlocks at Golden Core (M1).'))),
       Positioned(right: 6, top: 394, child: _rail('ranks', 'Ranks', () => showSoon(context, g, 'Leaderboards', 'Realm, power and Trial Tower ranks arrive with cloud save (M2).'))),
 
-      // HP / Qi pillars
-      Positioned(left: 76, top: 296, child: GestureDetector(onTap: () => g.setActivity(Activity.train),
-          child: _pillar(s.hp, sim.hpMaxEff, hpCapNow, false, false))),
-      Positioned(right: 76, top: 296, child: _pillar(s.qi, s.qiMax, qiCapNow, true, ready)),
+      // Qi gauge only (F01: current / max, no HP pillar, no cost tick, no affordability glow)
+      Positioned(right: 76, top: 296, child: _pillar(s.qi, s.qiMax)),
+      Positioned(right: 50, width: 76, top: 506, child: IgnorePointer(child: Column(children: [
+        St(fmt(s.qi), size: 12.5, color: kQi1, align: TextAlign.center),
+        St('/ ${fmt(s.qiMax)}', size: 11, color: kMuted, align: TextAlign.center),
+      ]))),
 
-      // focus hint
-      Positioned(left: 0, right: 0, top: 532, child: Center(child: IgnorePointer(child: _focusPill()))),
+      // tap hint (F01)
+      Positioned(left: 0, right: 0, top: 180, child: Center(child: IgnorePointer(child: _tapHint()))),
 
       // location ribbon
       Positioned(left: 77, top: 560, width: 236, height: 62, child: GestureDetector(onTap: () => showGrounds(context, g), child: Stack(children: [
@@ -177,8 +174,6 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
   // ------------------------------------------------------------------ top bar (portrait, name, realm, progress, currencies, menu)
   List<Widget> _topBar() {
     final s = g.state, sim = g.sim;
-    final cap = qiCap(s.realm, s.level);
-    final prog = (s.qiMax / cap).clamp(0.0, 1.0);
     final hanzi = realms[s.realm].hanzi;
     return [
       Positioned(left: 4, top: 4, width: 76, height: 76, child: GestureDetector(
@@ -211,13 +206,6 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
         ])),
       ])),
       Positioned(left: 88, top: 35, child: St('${realms[s.realm].name} ${s.level}', size: realms[s.realm].name.length > 18 ? 11.5 : 13.5, color: kGoldLight)),
-      Positioned(left: 84, top: 54, width: 128, height: 16, child: Stack(children: [
-        Positioned(left: 4, top: 4, child: Container(width: 120 * prog, height: 8, decoration: BoxDecoration(borderRadius: BorderRadius.circular(4),
-            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9AFFD8), Color(0xFF2FC49A), Color(0xFF0E6A50)]),
-            boxShadow: const [BoxShadow(color: Color(0xFF6FE0B4), blurRadius: 6)]))),
-        img('bar_progress', w: 128, h: 16, fit: BoxFit.fill),
-        Center(child: St('${(prog * 100).floor()}%', size: 10)),
-      ])),
       _currency(8, 'cur_stone', fmt(s.stones), plus: false),
       _currency(40, 'cur_jade', '${s.jade}', plus: true),
       Positioned(left: 332, top: 0, child: GestureDetector(onTap: () => showDebug(context, g), child: SizedBox(width: 56, height: 70,
@@ -314,39 +302,26 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
   }
 
   // ------------------------------------------------------------------ HP / Qi pillar
-  Widget _pillar(double cur, double max, double cap, bool qi, bool glow) {
-    final fMax = cap <= 0 ? 0.0 : (max / cap).clamp(0.0, 1.0);
-    final fCur = cap <= 0 ? 0.0 : (cur / cap).clamp(0.0, 1.0);
+  // the pool fills against Max (no cap: Max keeps growing)
+  Widget _pillar(double cur, double max) {
+    final fCur = max <= 0 ? 0.0 : (cur / max).clamp(0.0, 1.0);
     return SizedBox(width: 24, height: 206, child: Stack(clipBehavior: Clip.none, children: [
-      if (glow)
-        Positioned(left: -12, top: -12, right: -12, bottom: -12, child: AnimatedBuilder(animation: clock, builder: (c, _) {
-          final p = 0.45 + 0.55 * (0.5 + 0.5 * math.sin(clock.value * 36 / 2.2 * math.pi * 2));
-          return Opacity(opacity: p, child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(14),
-              gradient: const RadialGradient(colors: [Color(0xCC7FE6EE), Color(0x007FE6EE)]))));
-        })),
       Positioned(left: 3, right: 3, top: 8, bottom: 4, child: Container(
         decoration: BoxDecoration(color: kRoseDark, borderRadius: BorderRadius.circular(4), border: Border.all(color: kGold, width: 2),
             boxShadow: const [BoxShadow(color: kRose, spreadRadius: 1.5)]),
         child: ClipRRect(borderRadius: BorderRadius.circular(2), child: LayoutBuilder(builder: (c, box) => Stack(alignment: Alignment.bottomCenter, children: [
-          Container(height: box.maxHeight * fMax, color: qi ? const Color(0x4D8FF0F6) : const Color(0x4DF0786E)),
           AnimatedContainer(duration: const Duration(milliseconds: 200), height: box.maxHeight * fCur,
-              decoration: BoxDecoration(gradient: LinearGradient(colors: qi ? const [Color(0xFF0E6E78), Color(0xFF8FF0F6), Color(0xFF1A8E98)] : const [Color(0xFF8E140A), Color(0xFFF0503A), Color(0xFFA81A0E)],
+              decoration: BoxDecoration(gradient: LinearGradient(colors: const [Color(0xFF0E6E78), Color(0xFF8FF0F6), Color(0xFF1A8E98)],
                   stops: const [0, 0.45, 1]))),
-          Positioned(left: 3, top: 0, bottom: 0, child: Container(width: 3, color: Colors.white.withValues(alpha: qi ? 0.5 : 0.35))),
-          if (fMax < 0.995) Positioned(left: 0, right: 0, bottom: box.maxHeight * fMax - 1, child: Container(height: 2, color: kGoldLight)),
+          Positioned(left: 3, top: 0, bottom: 0, child: Container(width: 3, color: Colors.white.withValues(alpha: 0.5))),
         ]))),
       )),
-      Positioned(left: -3, top: qi ? -22 : -20, child: img(qi ? 'cap_qi' : 'cap_hp', w: 30, h: 30)),
+      Positioned(left: -3, top: -22, child: img('cap_qi', w: 30, h: 30)),
     ]));
   }
 
-  Widget _focusPill() {
-    final s = g.state;
-    final active = s.focusTime > 0;
-    final text = active ? 'Focused · ${s.focusTime.ceil()}s' : s.focusCd > 0 ? 'Focus in ${s.focusCd.ceil()}s' : 'Hold to focus · +50% Qi';
-    return RosePill(pad: const EdgeInsets.fromLTRB(8, 2, 9, 1), border: active ? kGoldLight : kGold,
-        child: Text(text, style: baloo(11, color: active ? kGoldLight : s.focusCd > 0 ? kDim : kCream)));
-  }
+  Widget _tapHint() => RosePill(pad: const EdgeInsets.fromLTRB(10, 3, 10, 2), border: kGold,
+      child: Text('Tap to gather Qi', style: baloo(12, color: kCream)));
 
   // ------------------------------------------------------------------ the hero action
   Widget _breakThrough(BuildContext context) {
@@ -354,32 +329,22 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
     final st = sim.qiStatus;
     final gate = s.level >= 9;
     final target = gate ? (s.realm + 1 < realms.length ? realms[s.realm + 1].name : '') : '${realms[s.realm].name} ${s.level + 1}';
-    var title = 'Break Through';
-    String sub;
+    // F01: the plaque shows only the destination. Affordability is never shown; the cost appears
+    // after tapping (the breakthrough sheet), so the plaque never lights up or dims for it.
+    var title = 'Breakthrough';
+    var sub = '→ $target';
     var lit = true;
-    switch (st) {
-      case BtStatus.ready:
-        sub = '→ $target';
-      case BtStatus.growing:
-        sub = 'Gathering Qi · ${(s.qiMax / qiCap(s.realm, s.level) * 100).floor()}%';
-        lit = false;
-      case BtStatus.short:
-        sub = 'Refilling Qi · ${(s.qi / sim.qiCost * 100).clamp(0, 99).floor()}%';
-        lit = false;
-      case BtStatus.needPill:
-        sub = 'Needs a Foundation Pill';
-        lit = false;
-      case BtStatus.nextMilestone:
-        title = 'Golden Core';
-        sub = 'Tribulation arrives in M1';
-        lit = false;
+    if (st == BtStatus.nextMilestone) {
+      title = 'Golden Core';
+      sub = 'Tribulation arrives in M1';
+      lit = false;
     }
     return GestureDetector(
       onTap: () {
-        if (st == BtStatus.ready && !gate) {
-          g.act((sm) => sm.attemptQi());
-        } else if (st == BtStatus.growing || st == BtStatus.nextMilestone) {
+        if (st == BtStatus.nextMilestone) {
           g.audio.sfx('ui_error');
+        } else if (st == BtStatus.ready && !gate) {
+          g.act((sm) => sm.attemptQi());
         } else {
           showBreakthrough(context, g);
         }

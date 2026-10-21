@@ -37,6 +37,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   final List<Map<String, dynamic>> recentLoot = [];
   final List<List<double>> hpSamples = [];
   double _lastSample = -1;
+  // "+N" floats from taps on the cultivator (Hub and Train)
+  final List<({DateTime at, double amount, String kind})> tapFloats = [];
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
@@ -248,6 +250,10 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.stinger('stg_boss_win');
         case 'retreat':
           battleEvents.add(e);
+        case 'tapGained':
+          tapFloats.add((at: DateTime.now(), amount: e.d['amount'] as double, kind: e.d['kind'] as String));
+          if (tapFloats.length > 8) tapFloats.removeAt(0);
+          audio.sfx('ui_tap', vol: 0.25);
         default:
           battleEvents.add(e);
       }

@@ -134,6 +134,9 @@ class BattleStage extends FlameGame {
       case 'retreat':
         enemy?.die();
         enemy = null;
+      case 'zoneReset':
+        // a death restarts the zone from its first fight (03-Combat-Maps A8)
+        _float('Defeated · ${d['name']} back to 0/$winsToClear', Vector2(24, 200), const Color(0xFFFF6A52), size: 16);
     }
   }
 
