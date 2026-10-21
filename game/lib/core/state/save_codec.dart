@@ -1,0 +1,90 @@
+// Save format v2 (M1-PLAN §2.4): { v, meta: {savedAt, deviceId, sha}, eternal: {...}, life: {...} }.
+// `eternal` survives Rebirth (identity, Jade, settings-like choices); `life` is reset by it.
+// The checksum is sha256 of the JSON body (eternal + life); a mismatch means the file is corrupt.
+// Pure Dart (crypto is pure Dart too), so saves can be checked in tests and isolates.
+
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
+import '../model.dart';
+
+class SaveCorrupt implements Exception {
+  final String why;
+  SaveCorrupt(this.why);
+  @override
+  String toString() => 'SaveCorrupt: $why';
+}
+
+class SaveCodec {
+  static const version = 2;
+
+  /// GameState keys kept across lives (12-Rebirth "Your soul keeps": Jade, Routines, retreat points).
+  /// Purchases, rebirth multipliers and first-buy flags join this set when they exist.
+  static const eternalKeys = {'name', 'female', 'jade', 'autoRoutine', 'retreat', 'resume', 'qiFloor'};
+
+  /// Fields that existed in older versions and are gone now.
+  static const _dropped = {'v', 'focusTime', 'focusCd', 'lastSaveMs'};
+
+  static String encode(GameState s, {required int savedAt, String deviceId = ''}) {
+    final flat = s.toJson();
+    final eternal = <String, dynamic>{}, life = <String, dynamic>{};
+    flat.forEach((k, v) {
+      if (_dropped.contains(k)) return;
+      (eternalKeys.contains(k) ? eternal : life)[k] = v;
+    });
+    return jsonEncode({
+      'v': version,
+      'meta': {'savedAt': savedAt, 'deviceId': deviceId, 'sha': _sha(eternal, life)},
+      'eternal': eternal,
+      'life': life,
+    });
+  }
+
+  /// Parses any known version (migrating older ones). Throws [SaveCorrupt] on bad JSON or checksum.
+  static GameState decode(String raw) {
+    Map<String, dynamic> doc;
+    try {
+      doc = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    } catch (e) {
+      throw SaveCorrupt('not JSON');
+    }
+    var v = (doc['v'] as num?)?.toInt() ?? 1;
+    if (v > version) throw SaveCorrupt('save v$v is newer than this build (v$version)');
+    final verify = v >= 2;
+    while (v < version) {
+      doc = migrations[v]!(doc);
+      v++;
+    }
+    final meta = Map<String, dynamic>.from(doc['meta'] as Map? ?? const {});
+    final eternal = Map<String, dynamic>.from(doc['eternal'] as Map? ?? const {});
+    final life = Map<String, dynamic>.from(doc['life'] as Map? ?? const {});
+    if (verify && meta['sha'] != _sha(eternal, life)) throw SaveCorrupt('checksum mismatch');
+    try {
+      final s = GameState.fromJson({...life, ...eternal});
+      s.lastSaveMs = (meta['savedAt'] as num?)?.toInt() ?? 0;
+      return s;
+    } catch (e) {
+      throw SaveCorrupt('bad fields: $e');
+    }
+  }
+
+  /// One step per version: migrations[n] turns a vN document into v(n+1).
+  static final Map<int, Map<String, dynamic> Function(Map<String, dynamic>)> migrations = {
+    // v1 (M0): one flat map. Focus fields are gone (Vessel v2 tap); Max Qi/HP are kept (no cap now).
+    1: (flat) {
+      final eternal = <String, dynamic>{}, life = <String, dynamic>{};
+      flat.forEach((k, v) {
+        if (_dropped.contains(k)) return;
+        (eternalKeys.contains(k) ? eternal : life)[k] = v;
+      });
+      return {
+        'v': 2,
+        'meta': {'savedAt': flat['lastSaveMs'] ?? 0, 'deviceId': '', 'sha': null},
+        'eternal': eternal,
+        'life': life,
+      };
+    },
+  };
+
+  static String _sha(Map<String, dynamic> eternal, Map<String, dynamic> life) =>
+      sha256.convert(utf8.encode(jsonEncode({'eternal': eternal, 'life': life}))).toString();
+}

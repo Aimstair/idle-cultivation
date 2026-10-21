@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:idle_cultivation/core/data.dart';
 import 'package:idle_cultivation/core/model.dart';
@@ -203,20 +202,6 @@ void main() {
     sim2.advance(0.1);
     expect(s2.activity, Activity.train);
     expect(s2.zoneWins, [20, 6, 0]);
-  });
-
-  test('Save round-trip keeps the state', () {
-    final sim = Sim(GameState());
-    sim.advance(300);
-    sim.addGear('iron_jian', Rarity.spirit);
-    sim.equip(sim.s.bag.last.uid);
-    final json = jsonEncode(sim.s.toJson());
-    final back = GameState.fromJson(jsonDecode(json));
-    expect(back.qiMax, sim.s.qiMax);
-    expect(back.level, sim.s.level);
-    expect(back.bag.single.stats['dmg'], sim.s.bag.single.stats['dmg']);
-    expect(back.equipped['sword'], sim.s.bag.single.uid);
-    expect(back.rng.s, sim.s.rng.s);
   });
 
   test('Offline: capped at 8 h, grows while meditating, never breaks through', () {

@@ -3,15 +3,15 @@
 
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:convert';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../core/state/save_codec.dart';
 import '../core/data.dart';
 import '../core/model.dart';
 import '../core/sim.dart';
 import 'audio.dart';
 import 'env.dart';
+import 'services/save_store.dart';
 
 class Toast {
   final String kind, text;
@@ -20,7 +20,7 @@ class Toast {
 }
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
-  static const saveKey = 'idle_cultivation_save_v1';
+  late SaveStore store;
   GameState state = GameState();
   late Sim sim = Sim(state);
   double timeScale = 1;
@@ -44,21 +44,24 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
     final demo = Env.current.debugTools ? Uri.base.queryParameters['demo'] : null;
-    String? raw;
+    var saves = const <String>[];
     try {
-      final prefs = await SharedPreferences.getInstance();
-      raw = demo != null ? null : prefs.getString(saveKey);
+      store = await SaveStore.open();
+      if (demo == null) saves = await store.candidates();
     } catch (e) {
       storageError = '$e';
     }
     if (demo != null) _demo(demo);
-    if (raw != null) {
+    // newest first; a corrupt main file falls back to bak1, then bak2 (M1-PLAN §2.4)
+    for (final raw in saves) {
       try {
-        state = GameState.fromJson(jsonDecode(raw));
+        state = SaveCodec.decode(raw);
         sim = Sim(state);
         final away = (DateTime.now().millisecondsSinceEpoch - state.lastSaveMs) / 1000.0;
         if (away > 60) pendingOffline = sim.simulateOffline(away);
-      } catch (_) {
+        break;
+      } on SaveCorrupt catch (e) {
+        storageError = '$e'; // M1: report as a Crashlytics non-fatal
         state = GameState();
         sim = Sim(state);
       }
@@ -307,16 +310,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (demoMode) return;
     state.lastSaveMs = DateTime.now().millisecondsSinceEpoch;
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(saveKey, jsonEncode(state.toJson()));
+      await store.write(SaveCodec.encode(state, savedAt: state.lastSaveMs));
     } catch (e) {
       storageError = '$e';
     }
   }
 
   Future<void> resetSave() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(saveKey);
+    await store.clear();
     state = GameState();
     sim = Sim(state);
     toasts.clear();
