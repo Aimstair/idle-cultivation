@@ -171,6 +171,15 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .cbtn .ch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 7px;border-radius:16px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 11.5px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
 .cbtn.lk .ch{border-color:#8A5A1E;color:#C9B49A;filter:saturate(.6)}
 .pile{position:absolute;left:224px;top:132px;height:22px;padding:0 8px;border-radius:11px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #FFE7A0;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 13px/20px "Baloo 2",sans-serif;color:#FFE7A0}
+/* ---- fill pass (2026-10-21): note strip under the picker (element row + one plain rule), bottom edge at y 696 ---- */
+.note{position:absolute;left:10px;right:10px;box-sizing:border-box;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E;padding:6px 12px 0;display:flex;flex-direction:column;gap:4px}
+.note .r{display:flex;align-items:center;gap:5px;min-height:18px}
+.note .r .lbl{font-size:9.5px;color:#E9D9C0;margin-right:1px}
+.note .tx{display:flex;align-items:flex-start;gap:6px}
+.note .tx svg{flex:none;margin-top:1px}
+.note .t{font:700 11px/13.5px "Nunito",sans-serif;color:#E9D9C0;margin:0}
+.note .t b{color:#FFE7A0;font-weight:800}
+.mini.mo{border-color:#A69EB8;color:#E4DEEC}
 </style>
 </helmet>
 <div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
@@ -246,14 +255,14 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- mode + the rules behind an info button -->
-  <div class="seg" role="radiogroup" aria-label="Reforge mode" style="top:334px">
+  <div class="seg" role="radiogroup" aria-label="Reforge mode" style="top:328px">
     <button type="button" role="radio" aria-checked="true">Reroll value</button>
     <button type="button" role="radio" aria-checked="false">Reroll type</button>
   </div>
-  <button class="info" type="button" aria-label="How reforging works: pick one affix. Reroll value keeps its type and rolls a new value in the tier's range; Reroll type draws a new affix from the Robe pool. Rarity, set, main stat, enhancement level and the number of accessory stats never change; a legendary's unique effect can't be reforged" style="position:absolute;right:10px;top:334px"><img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt=""></button>
+  <button class="info" type="button" aria-label="How reforging works: pick one affix. Reroll value keeps its type and rolls a new value in the tier's range; Reroll type draws a new affix from the Robe pool. Rarity, set, main stat, enhancement level and the number of accessory stats never change; a legendary's unique effect can't be reforged" style="position:absolute;right:10px;top:328px"><img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt=""></button>
 
   <!-- ===== selected piece: the two affixes (pick one) and the cost ===== -->
-  <section class="card sel" aria-label="Selected: Earth Robe +5, two affixes" style="position:absolute;left:10px;right:10px;top:392px;height:190px;padding:0 2px">
+  <section class="card sel" aria-label="Selected: Earth Robe +5, two affixes" style="position:absolute;left:10px;right:10px;top:380px;height:176px;padding:0 2px">
     <div style="display:flex;align-items:center;gap:9px;margin-top:-4px">
       <span class="slot" style="width:48px;height:48px;flex:none"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img src="/_blob/0e35e44e39d7a9d36522d6868062b0d2" alt=""><span class="n">+5</span></span>
       <span style="display:flex;flex-direction:column;gap:5px;flex:1;min-width:0">
@@ -261,11 +270,11 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
         <span style="display:flex;gap:5px"><span class="mini j">Earth · T3</span><span class="mini g">+5 · 2 affixes</span></span>
       </span>
     </div>
-    <div role="radiogroup" aria-label="Affix to reforge" style="display:flex;flex-direction:column;gap:6px;margin-top:9px">
+    <div role="radiogroup" aria-label="Affix to reforge" style="display:flex;flex-direction:column;gap:6px;margin-top:7px">
       <button class="afx sel" type="button" role="radio" aria-checked="true" aria-label="+HP %, 5.2%, tier 3 range 4 to 7%, selected"><span class="rd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="/_blob/13849689b975f4f85652585afe581a4d" alt="" width="22" height="22"><span class="st thin" style="font-size:12.5px;flex:1">+HP %</span><span class="st" style="font-size:15px;color:#FFE7A0">5.2%</span><span class="mini j" style="height:17px">4 – 7%</span></button>
       <button class="afx" type="button" role="radio" aria-checked="false" aria-label="+Tempering Rate %, 4.8%, tier 3 range 4 to 6%"><span class="rd"></span><img src="/_blob/86c503b70229653683ab9d84663a9567" alt="" width="22" height="22"><span class="st thin" style="font-size:12.5px;flex:1">+Tempering Rate %</span><span class="st" style="font-size:15px;color:#E9D9C0">4.8%</span><span class="mini" style="height:17px">4 – 6%</span></button>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;margin-top:9px" aria-label="Costs 1 of your 2 Dao Pattern Stones and 6,370 Spirit Stones; gives 150 Forging XP">
+    <div style="display:flex;align-items:center;gap:6px;margin-top:7px" aria-label="Costs 1 of your 2 Dao Pattern Stones and 6,370 Spirit Stones; gives 150 Forging XP">
       <span class="pill" style="height:26px;padding-right:8px"><img src="/_blob/1a23885b625fe1ccbdc6b4666a786616" alt="Dao Pattern Stone" width="20" height="20"><b class="gold">1</b><span class="body" style="font-size:10px;color:#9A8A7A">/ 2</span></span>
       <span class="pill" style="height:26px;padding-right:9px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="Spirit Stones" width="20" height="20"><b class="gold">6,370</b></span>
       <span style="flex:1"></span>
@@ -274,10 +283,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </section>
 
   <!-- the rest of the loadout: tap to reforge another piece -->
-  <div style="position:absolute;left:10px;right:10px;top:596px;height:64px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E"></div>
-  <span class="lbl st thin" style="position:absolute;left:22px;top:601px;font-size:9.5px;color:#E9D9C0">Equipped · tap to reforge</span>
-  <span class="mini" style="position:absolute;right:18px;top:599px;height:17px;gap:4px;color:#C9B49A" aria-label="Reforge II, locked: lock up to 2 affixes and reroll the rest, or pick 1 of 3 offered. Reach Void Breaking 1"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="13" height="13">Reforge II · VB 1</span>
-  <div role="listbox" aria-label="Equipped gear" style="position:absolute;left:20px;right:20px;top:613px;display:flex;justify-content:space-between">
+  <div style="position:absolute;left:10px;right:10px;top:564px;height:64px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E"></div>
+  <span class="lbl st thin" style="position:absolute;left:22px;top:569px;font-size:9.5px;color:#E9D9C0">Equipped · tap to reforge</span>
+  <span class="mini" style="position:absolute;right:18px;top:567px;height:17px;gap:4px;color:#C9B49A" aria-label="Reforge II, locked: lock up to 2 affixes and reroll the rest, or pick 1 of 3 offered. Reach Void Breaking 1"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="13" height="13">Reforge II · VB 1</span>
+  <div role="listbox" aria-label="Equipped gear" style="position:absolute;left:20px;right:20px;top:581px;display:flex;justify-content:space-between">
     <button class="gear" type="button" role="option" aria-selected="false" aria-label="Iron Jian +6"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/8c7de9ae1e08c898f0514dfcd2edc68a" alt=""><span class="n">+6</span></button>
     <button class="gear sel" type="button" role="option" aria-selected="true" aria-label="Earth Robe +5, selected"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img src="/_blob/0e35e44e39d7a9d36522d6868062b0d2" alt=""><span class="n">+5</span></button>
     <button class="gear" type="button" role="option" aria-selected="false" aria-label="Earth Bracers +4"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img src="/_blob/1acd1a86343b1dfd16522b32c0c61cc8" alt=""><span class="n">+4</span></button>
@@ -286,6 +295,12 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <button class="gear" type="button" role="option" aria-selected="false" aria-label="Earth Ring +3"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt=""><img src="/_blob/8a3a091c0d752e817b1f936e93950a8c" alt=""><span class="n">+3</span></button>
     <button class="gear" type="button" role="option" aria-selected="false" aria-label="Spirit Pendant +0"><img src="/_blob/756fba7bcd78738abb420cd5afc9ae42" alt=""><img src="/_blob/8471e8a68d9bee680fca61b37b6a3a66" alt=""><span class="n">+0</span></button>
   </div>
+
+  <!-- ===== the band under the picker: one useful row + the rule in one breath (the full rules stay behind the info button) ===== -->
+  <aside class="note" aria-label="Last rolls of +HP %: 4.4%, 6.1%, now 5.2%. Reforging never changes rarity, set, main stat or the number of affixes; Reroll type draws a new affix instead" style="top:636px;height:60px">
+    <div class="r"><span class="lbl st thin">Last rolls</span><span class="mini">4.4%</span><span class="mini">6.1%</span><span class="mini j">5.2% · now</span></div>
+    <div class="tx"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#E8B657" stroke-width="2.4"/><path d="M12 10.5v6.5" stroke="#FFE7A0" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="6.8" r="1.7" fill="#FFE7A0"/></svg><p class="t">Never changes rarity, set, main stat or affix count. Reroll type draws a new affix instead.</p></div>
+  </aside>
 
   <!-- ===== actions: history · REFORGE · lock (sealed) ===== -->
   <button class="act help" type="button" aria-label="Reforge history for this piece" style="position:absolute;left:62px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span class="lab st thin" style="font-size:11px">History</span></button>
