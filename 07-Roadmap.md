@@ -58,7 +58,9 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Cloud save + backend (accounts, server-validated saves)
 - [ ] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events)
 - [ ] Story: opening cutscene, Memory Fragments journal, main-quest story text (realms 1–8)
-- [ ] Cosmetics shop
+- [ ] Cosmetics shop: robe dyes, robe sets, auras, sword trails, portrait frames + name plates (see 05-Monetization); pet skins and Hub themes later in M2
+- [ ] **Launch event "Opening of the Mountain Gate"** (开山大典), 2 weeks from launch: Lanterns, event shop, four "Never returns" cosmetics (see content/13-Sect-Events)
+- [ ] **Fortune Wheel** (events): odds on the wheel + odds sheet, milestone track (chase item at spin 50), Jade top-up 20/spin max 30/day, no Jade spins in BE/NL; declare random items in the Play listing and IARC questionnaire
 - [ ] Loadouts (3 one-tap gear sets)
 - [ ] Character appearance presets
 - [ ] Localization (5 languages)

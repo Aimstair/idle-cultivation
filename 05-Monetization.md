@@ -27,7 +27,7 @@ There are **no "watch an ad" daily quests**, keeping the "ads are always your ch
 | **Monthly Jade Card** | $4.99 / 30 days | 100 Jade per day on login + 10% Qi | Main recurring revenue |
 | **Immortal Cave** | $9.99 | Offline cap 8 h → 12 h, +1 worker slot | Permanent, high-value |
 | **Jade packs** | $0.99–$49.99 | 60 → 3,600 Jade (+ bonus) | Standard ladder, see below |
-| **Cosmetics** | Jade | Robes, auras, pet skins | Pure cosmetic, see below |
+| **Cosmetics** | Jade | Robe dyes, robe sets, auras, sword trails, portrait frames (pet skins, Hub themes: M2) | Pure cosmetic, see below |
 | **Battle Pass (M3)** | $4.99 / season | Seasonal cosmetics + materials track | Post-launch |
 
 ### Jade pack ladder (decided 2026-10-20, from the Shop boards F50/F51)
@@ -69,8 +69,18 @@ Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money neve
 
 **Auto-Breakthrough** (added 2026-10-21; replaces the old Karma perk *Old Habits*): a permanent on/off toggle (Settings, default on once bought). While on, the game automatically attempts **levels 1–8 only** (Qi levels and body layers), online and offline, and **only when current Qi/HP already covers the cost**, so it can chain several levels but never fails and never causes an injury. It **never** attempts a realm or stage gate and never starts a tribulation. It's **convenience, not power**: it never makes a breakthrough cheaper or more likely, and a player who taps Break Through by hand progresses exactly as fast. Priced like the other permanent conveniences (Bag slots 100–300 per step): 300 Jade (a little under the $4.99 pack), and free players can earn it.
 
-### Cosmetics (Jade or earned)
-Your **realm aura is always free**; robes change with each realm and the chosen **dye stays**. Jade cosmetics are kept in every life.
+### Cosmetics at launch (decided 2026-10-21)
+Five types, each with a **free**, a **Jade** and a **limited** (event or achievement) path. **Rules:** cosmetic only, never stats; Jade cosmetics are kept in every life; event-only items carry a **"Never returns"** tag and are never sold again, in any shop, at any price. Your **realm aura and realm robe are always free**.
+
+| Type | What it changes | Free | Jade | Limited |
+|---|---|---|---|---|
+| **Robe dye** | The colour of whatever robe you wear | Royal Blue (default), the dye picked at creation, Vermilion, Jade Green | Plum Blossom, Ink Black, Sunset Gold | Moon White (Lantern Festival), Thunder Violet (achievement) |
+| **Robe set** | A full outfit that overrides the realm robe, with a toggle back to the realm robe | — | Scholar of the Azure Sect, Crimson Phoenix Dancer | Ink-Wash Hermit (earned), Opening Ceremony set (opening event only) |
+| **Aura** | The glow around the hero on Hub, Train and Battle | Realm aura, Awakened (element) | Starfall, Lotus Bloom | Thunder Crown (achievement), Dawn of the Sect (opening event only) |
+| **Sword trail** | Colour and shape of the slash and Flying Sword VFX | Default | Jade Ribbon, Golden Dragon | Opening Firework trail (opening event only) |
+| **Portrait frame + name plate** | The frame and plate shown on the Hub, leaderboards and Mail | Ink Scroll (default), Heavenly Cloud (earned) | Jade Lattice | Founder's frame (opening event only), Tower Lord frame (Trial Tower top 10) |
+| Pet skins, Hub themes | — | — | — | **M2**, priced with the pet set |
+
 | Type | Item | How |
 |---|---|---|
 | Robe dye | Royal Blue (default) | Free |
@@ -79,15 +89,41 @@ Your **realm aura is always free**; robes change with each realm and the chosen 
 | Robe dye | Sunset Gold | 120 Jade |
 | Robe dye | Moon White | Lantern Festival event |
 | Robe dye | Thunder Violet | Achievement: win 7 tribulations |
+| Robe set | Scholar of the Azure Sect | 600 Jade |
+| Robe set | Crimson Phoenix Dancer | 600 Jade |
+| Robe set | Ink-Wash Hermit | Earned: 100 tribulation wins (all lives count) |
+| Robe set | Opening Ceremony set | Opening of the Mountain Gate event only · **Never returns** |
+| Aura | Realm aura | Free, changes with each major realm |
 | Aura | Awakened (element) | Cultivation method Lv 10 ([06-Techniques](content/06-Techniques.md)) |
-| Aura | Lantern Glow | Lantern Festival event |
-| Aura | Starfall | 120 Jade |
-| Pet skins | — | From NS 1 (pets); prices set with the pet set |
+| Aura | Starfall | 300 Jade (raised from 120, 2026-10-21) |
+| Aura | Lotus Bloom | 300 Jade |
+| Aura | Thunder Crown | Achievement *Thunder Walker* (win 3 tribulations on the first try) |
+| Aura | Dawn of the Sect | Opening event only (Fortune Wheel) · **Never returns** |
+| Aura | Lantern Glow | Lantern Festival event (M3) |
+| Sword trail | Default | Free |
+| Sword trail | Jade Ribbon | 200 Jade |
+| Sword trail | Golden Dragon | 400 Jade |
+| Sword trail | Opening Firework trail | Opening event only (Fortune Wheel) · **Never returns** |
+| Frame + plate | Ink Scroll | Free (default) |
+| Frame + plate | Heavenly Cloud | Earned: reach Void Breaking |
+| Frame + plate | Jade Lattice | 200 Jade |
+| Frame + plate | Founder's frame | Opening event only · **Never returns** |
+| Frame + plate | Tower Lord frame | Finish a weekly Trial Tower board in the top 10 (kept for good) |
+| Pet skins, Hub themes | — | M2; prices set with the pet set |
 
-Character creation (board F63) lets the player pick any one dye for free; that dye stays owned. All other dyes follow the table.
+Character creation (board F63) lets the player pick any one dye for free; that dye stays owned. All other dyes follow the table. A robe set keeps its own colours (dyes don't apply while it's worn). *Ink Scroll*, *Heavenly Cloud* and *Jade Lattice* are working names. Event cosmetics: [13-Sect-Events §2](content/13-Sect-Events.md).
+
+### Fortune Wheel (events only, decided 2026-10-21)
+The **only** random reward that Jade can pay for. It appears during events (first at the opening event), never as a permanent shop item. Full mechanics in [13-Sect-Events §2](content/13-Sect-Events.md).
+- **Odds first:** every segment shows its odds on the wheel, and an **Odds** sheet lists every prize and its exact chance before any spin (Google Play policy).
+- **Guaranteed milestone track:** every spin fills a bar. Small milestones at spins **10** and **25**; the event's limited chase item is **guaranteed at spin 50**. From zero free tokens that costs at most **1,000 Jade** (50 × 20), spread over at least 2 days by the daily cap.
+- **Tokens come from play** (dailies, the event currency). Jade can only **top up once tokens run out**: **20 Jade per spin, max 30 Jade spins per day**.
+- **Belgium and the Netherlands:** no Jade spins at all (region check); free tokens only.
+- **Prizes:** event cosmetics, event currency, materials, Spirit Stones, small amounts of Jade. **Never** power gear, Qi, realm progress or Karma.
+- **Store disclosure:** the Play listing and the IARC questionnaire declare "in-game purchases (includes random items)" for the wheel.
 
 ### What Jade buys
-Cosmetics, extra dungeon entries (max 2 per day), speed-ups on every timer, instant injury cures, **Jade in place of any rewarded ad** (same caps), shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
+Cosmetics (robe dyes, **robe sets**, **auras**, **sword trails**, **portrait frames**), **Fortune Wheel top-ups** (20 Jade per spin once free tokens run out, max 30 per day, none in BE/NL), **event top-ups** (Jade for event currency in an event's last 3 days, capped), extra dungeon entries (max 2 per day), speed-ups on every timer, instant injury cures, **Jade in place of any rewarded ad** (same caps), shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
 **Never:** Qi, Tempering, levels, breakthrough success, Karma, rebirth multipliers, or exclusive power gear.
 
 ### Rebirth & Body
@@ -99,7 +135,9 @@ Cosmetics, extra dungeon entries (max 2 per day), speed-ups on every timer, inst
 - No interstitials, no forced ads, and no ads in the first 10 minutes.
 - No "limited offer" pop-up more than once per day. None during the first 3 days except the Starter Pack.
 - Every paid boost is also obtainable free (by ad or by play), just slower.
-- Show prices clearly, no loot boxes with paid currency (avoids regulatory risk in BE/NL and app-store disclosure requirements).
+- Show prices clearly. **No loot boxes with paid currency, with one exception: the event Fortune Wheel** (changed 2026-10-21), and only on these terms: odds shown on the wheel and in an odds sheet before any spin; a guaranteed chase item at spin 50 (max 1,000 Jade from zero tokens); tokens from play first, Jade only as a top-up (20 per spin, max 30 per day); **no Jade spins in Belgium or the Netherlands** (region check, free tokens only); prizes never include power gear, Qi, realms or Karma; the random-item disclosure is declared in the Play listing and the IARC questionnaire. No other random paid reward exists.
+- Event top-ups (Jade for event currency) open only in an event's last 3 days and are capped per day.
+- Event-only cosmetics are tagged "Never returns" and are never sold again.
 
 ## Revenue Targets (closed beta and launch benchmarks)
 | Metric | Target |
@@ -111,6 +149,7 @@ Cosmetics, extra dungeon entries (max 2 per day), speed-ups on every timer, inst
 
 ## LiveOps (M2+)
 - **Weekly:** dungeon bonus weekend (+1 entry).
+- **Launch:** the **Opening of the Mountain Gate** (开山大典), 2 weeks from launch, with the first Fortune Wheel ([13-Sect-Events §2](content/13-Sect-Events.md)).
 - **Monthly:** themed event map with a cosmetic reward track (for example, Lantern Festival, Mid-Autumn Moon).
 - **Each major update:** a new realm + 2 maps + 1 dungeon + a pet.
 
@@ -119,3 +158,6 @@ Cosmetics, extra dungeon entries (max 2 per day), speed-ups on every timer, inst
 - **Monthly Card** (subscription) stays the recurring product. *Immortal Cave* acts as the one-time "VIP" purchase.
 - **Free Jade (corrected 2026-10-21):** an engaged free player earns about **1,300 Jade per month** (dailies ~25/day, Weekly Chest 80/week, the 28-day login calendar ~300 per cycle, Trial Tower chests, one-off first clears and achievements). That's intended: generous free premium currency helps retention, and Jade never buys power. At that rate a free player can afford a Jade dye or Auto-Breakthrough within the first month; paid Jade mostly buys time on convenience and cosmetics sooner.
 - **Battle pass:** post-launch (M3).
+- **Cosmetics at launch (2026-10-21):** five types (robe dyes, robe sets, auras, sword trails, portrait frames + name plates), each with free / Jade / limited paths; pet skins and Hub themes in M2. Starfall raised to 300 Jade. Event-only items never return.
+- **Jade sinks (2026-10-21):** robe sets (600), auras (300), sword trails (200–400), frames (200), Fortune Wheel top-ups (20 per spin, max 30 per day), event top-ups (last 3 days, capped), plus the convenience items in the Jade prices table.
+- **Fortune Wheel (2026-10-21):** the one compliant random reward with paid currency; replaces the blanket "no loot boxes" rule (see Guardrails).

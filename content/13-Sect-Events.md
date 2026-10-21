@@ -73,7 +73,58 @@ Tech bonuses apply only **while you're a member**.
 
 ## 2. Events
 All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and titles are fine. Unused Event Tokens convert to Spirit Stones at the end.
+**Event cosmetics** (decided 2026-10-21): an event-only item carries the tag **"Never returns"** and is never sold again, in any shop, at any price. Cosmetic types and the full list: [05-Monetization](../05-Monetization.md) §Cosmetics.
+**Event top-ups:** in an event's **last 3 days** only, Jade can buy event currency (20 Jade → 100 of the event currency (e.g. Lanterns), max 5 per day; tuning default), so a player who fell a little short can finish a track. Never earlier, never uncapped.
 **Where:** the **Event** icon (lantern) on the Hub's right rail, with a countdown chip ("1d 13h"), and **Menu → Events** (board F66). Event shop: the **Events** tab of the Shop (board F50). No Events screen board yet.
+
+### Opening of the Mountain Gate 开山大典 (launch event, Milestone: M2)
+The first event, live for **2 weeks from launch day**. The sect gates open to the world; lanterns hang along the stairs to the Hub.
+- **Currency: Lanterns** (this event's Event Tokens). Earned from **battle** (a chance on every win, more from bosses), **dailies** (each daily quest +20, all five +50) and **offline play** (+10 per offline hour, up to the offline cap). A daily player earns about **300 Lanterns a day**, ~4,000 over the event (tuning default).
+- **Event shop** (Shop → Events tab): Opening Ceremony robe set, Founder's frame, Fortune Wheel tokens, materials and Spirit Stones.
+- **Fortune Wheel:** the first wheel (below), with the two chase items.
+- **End:** unused Lanterns convert to Spirit Stones, like every event. Unused wheel tokens convert too (each counts as 150 Lanterns).
+
+| Exclusive | Type | How | Free for a daily player? |
+|---|---|---|---|
+| **Opening Ceremony** set | Robe set | Event shop, 2,000 Lanterns | **Yes** (about 7 days of dailies) |
+| **Founder's frame** | Portrait frame + name plate | Event shop, 1,000 Lanterns | **Yes** |
+| **Dawn of the Sect** | Aura | Fortune Wheel (chase item) | Through the milestone track (spin 50) |
+| **Opening Firework trail** | Sword trail | Fortune Wheel (chase item) | Through the milestone track (spin 50 / 100) |
+
+All four are tagged **"Never returns"**. The robe set and frame are reachable by any player who plays daily; the aura and trail are the chase items.
+
+**Event shop (Lanterns):**
+| Item | Cost | Limit |
+|---|---|---|
+| Opening Ceremony robe set | 2,000 | 1 |
+| Founder's frame | 1,000 | 1 |
+| Fortune Wheel token | 150 | 3 per day |
+| Materials (current tier) | 100 | 5 per day |
+| Spirit Stones ×S | 50 | 5 per day |
+
+### Fortune Wheel (events, Milestone: M2)
+The only random reward Jade can pay for. Rules from [05-Monetization](../05-Monetization.md) (Guardrails, Fortune Wheel); screen in [14-UI-Tutorial](14-UI-Tutorial.md) §2.5.
+- **Tokens from play:** 1 free token per day on login, 1 for finishing all five dailies, and tokens from the event shop (150 Lanterns each, 3 per day). A daily player gets about 40 spins over the opening event (tuning default).
+- **Jade top-up:** only once tokens run out. **20 Jade per spin, max 30 Jade spins per day.** **Belgium and the Netherlands: no Jade spins** (region check on the store country); free tokens only, and the Jade button is hidden.
+- **Odds first:** each segment shows its odds on the wheel; the **Odds** sheet lists every prize and its exact chance, and is reachable before the first spin.
+- **Milestone track:** every spin (free or Jade) adds 1 to a bar. **10:** 500 Lanterns · **25:** 50 Jade + Spirit Stones ×5S · **50:** the chase item of your choice (Dawn of the Sect aura or Opening Firework trail) · **100:** the other one. From zero free tokens, spin 50 costs at most **1,000 Jade** (50 × 20; at least 2 days with the 30-a-day cap); both chase items at most 2,000 Jade.
+- **Duplicates:** a chase item you already own lands as 1,000 Lanterns instead.
+- **Prizes:** event cosmetics, event currency, materials, Spirit Stones, small Jade. **Never** power gear, Qi, realm progress or Karma.
+- **Disclosure:** the Play listing and the IARC questionnaire declare "in-game purchases (includes random items)".
+
+**Opening wheel odds** (8 segments; tuning default, must always sum to 100%):
+| Prize | Chance |
+|---|---|
+| Dawn of the Sect aura | 0.5% |
+| Opening Firework trail | 0.5% |
+| Lanterns ×100 | 20% |
+| Lanterns ×300 | 8% |
+| Spirit Stones ×S | 25% |
+| Materials (current tier) | 25% |
+| Jade ×10 | 15% |
+| Jade ×50 | 6% |
+
+Later events reuse the wheel with their own chase item, prizes and odds sheet.
 
 ### Weekly (Milestone: M2)
 | Day | Event | Mechanic |
@@ -88,7 +139,7 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 |---|---|---|
 | **Beast Tide** | Special event map with waves of beasts. Kills give Event Tokens | Pet skin, Spirit Beast Egg |
 | **Alchemy Contest** | Craft pills to score points. Rare pills score more | Alchemy title, furnace cosmetic |
-| **Tower Rush** | Trial Tower floors give double tokens | Tower Lord frame |
+| **Tower Rush** | Trial Tower floors give double tokens | Tower Rush title, Refining Stones (the Tower Lord frame comes from the weekly Trial Tower board, top 10) |
 | **Great Fishing Festival** | Fishing ranks by rarest catch | Fishing rod cosmetic, Pearls |
 | **Demon Invasion** | Sect-wide: defeat the Demon General's army (map 17 monsters at your tier) | Sect cosmetic, Sect Merit |
 
@@ -106,7 +157,7 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 |---|---|---|---|
 | Realm | Highest realm + level in the current life, tie-break by time | Never (all-time) + seasonal | Title frame for Top 100 |
 | Power | Combat power score | Seasonal (6 weeks) | Jade, title |
-| Trial Tower | Highest floor | Weekly | Jade, Tower Lord title (Top 100) |
+| Trial Tower | Highest floor | Weekly | Jade, Tower Lord title (Top 100), **Tower Lord frame** (Top 10, kept for good) |
 | Sect | Sect level + Sect Boss damage | Weekly | Sect chest |
 | Rebirths | Total Qi multiplier | All-time | Cosmetic only |
 
@@ -146,3 +197,5 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 - Leaderboards are **global** at launch (friends filter later). Regional seasons only if needed.
 - Battle pass is **post-launch** (M3).
 - A **Sect-owned shared ground** comes with Sects.
+- **Launch event (2026-10-21):** *Opening of the Mountain Gate* (开山大典), 2 weeks from launch, Lantern currency, four "Never returns" cosmetics; robe set and frame free for daily players, aura and trail via the Fortune Wheel.
+- **Fortune Wheel (2026-10-21):** odds shown before any spin, chase item guaranteed at spin 50, Jade only as a top-up (20 per spin, max 30 per day), no Jade spins in BE/NL.

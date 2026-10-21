@@ -44,6 +44,7 @@
 | Pets (F37/F38), Spirit Fields + Farming (F44), Woodcutting, Fishing, Cooking | M2 | Hub rail icons hidden until their unlock |
 | Daily quests, weekly chest, achievements (F54/F55) | M2 | The daily chest ad lives in the Shop, so it stays in M1 |
 | Leaderboards (F56), Mail (F68), Memory Fragments journal (F65), opening cutscene (F62) | M2 | Tutorial "Memory Fragment I" becomes a toast only |
+| Robe sets, auras, sword trails, frames; opening event (Opening of the Mountain Gate) + Fortune Wheel | M2 (launch) | Wheel needs the BE/NL region check and the Play/IARC random-item disclosure ([05-Monetization](05-Monetization.md)) |
 | Cosmetics shop (F35), Loadouts | M2 | **Registry says Loadouts are M1 at FE 1, but 07-Roadmap puts them in M2.** Recommended: M2. See §10 |
 | 4 more languages, text size XL, colour-blind palettes | M2 | |
 | iOS, Sign in with Apple, StoreKit | M3 | |

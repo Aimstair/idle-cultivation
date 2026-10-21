@@ -5,7 +5,7 @@
 |---|---|---|---|
 | **Qi** | Soft, primary | Cultivation per second | Levels, breakthroughs |
 | **Spirit Stones** | Soft, main currency | Combat, salvage, dailies, selling | Forging/enhancing, shop, field plots, worker upgrades |
-| **Jade** | Premium | IAP, dailies, achievements, events. An engaged free player earns **~1,300 Jade per month** (see Decisions) | Cosmetics, convenience (extra dungeon entry, field speed-up, the Auto-Breakthrough toggle), shop refresh |
+| **Jade** | Premium | IAP, dailies, achievements, events. An engaged free player earns **~1,300 Jade per month** (see Decisions) | Cosmetics (robe dyes, robe sets, auras, sword trails, frames), convenience (extra dungeon entry, speed-ups, the Auto-Breakthrough toggle), shop refresh, Fortune Wheel top-ups (events), event top-ups (last 3 days, capped) |
 | **Materials** | Crafting | Life skills, combat, dungeons | Forging, alchemy, cooking, breakthroughs |
 | **Insight** | Pity counter | Failed breakthroughs | Consumed on next attempt (+5% each) |
 | **Comprehension** | Technique XP | Duplicate manuals | Technique levels |
@@ -286,6 +286,7 @@ Numbers grow large past Soul Formation. Use suffixes K, M, B, T, then aa, ab… 
 - **Qi overflow:** resolved by the Vessel Model v2. Max Qi has no cap, so nothing overflows; whatever's left in the pool after a breakthrough spend stays and can pay the next cost (chained breakthroughs).
 - **Offline combat efficiency:** 80%.
 - **Free Jade (corrected 2026-10-21):** an engaged free player earns about **1,300 Jade per month**: daily quests ~25/day (+20 for all 5, +5 from the offline-gains quest) ≈ 750; Weekly Chest 80/week (30 + 50) ≈ 340; the 28-day login calendar ~300 per cycle; plus Trial Tower weekly chests and one-offs (tribulation first clears, main quest, achievements). **This is intended:** a generous free premium currency is a retention tool. It buys cosmetics and convenience only (never Qi, realms or power), so it doesn't touch the pacing above. The old line "about 1 cosmetic per month" was wrong.
+- **Jade sinks (2026-10-21):** besides convenience, Jade now buys robe sets (600), auras (300), sword trails (200–400) and frames (200); during events, **Fortune Wheel** spins once free tokens run out (20 Jade each, max 30 per day = 600 Jade/day, none in BE/NL; the chase item costs at most 1,000 Jade from zero tokens) and **event top-ups** (event currency for Jade, last 3 days only, max 100 Jade/day). None of these touch Qi, realms or power, so the pacing above is unchanged. Full list in [05-Monetization](05-Monetization.md).
 - **Minimum rebirth point:** Golden Core.
 - **Achievements:** up to +300% Qi in total (counted in `EXT`).
 - **Heaven's Favor:** +10% per rank, 3 ranks.
