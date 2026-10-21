@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 import 'data.dart';
 import 'model.dart';
+import 'state/save_codec.dart';
 
 part 'sim/vessel.dart';
 part 'sim/breakthrough.dart';
@@ -19,24 +20,18 @@ part 'sim/grounds.dart';
 part 'sim/progression.dart';
 part 'sim/dungeon.dart';
 part 'sim/pavilion.dart';
+part 'sim/workers.dart';
+part 'sim/mining.dart';
+part 'sim/alchemy.dart';
+part 'sim/forge.dart';
+part 'sim/routines.dart';
+part 'sim/rebirth.dart';
+part 'sim/economy.dart';
 
 class SimEvent {
   final String type;
   final Map<String, dynamic> d;
   SimEvent(this.type, [this.d = const {}]);
-}
-
-class OfflineSummary {
-  final double seconds;
-  final double qiMaxGained, hpMaxGained, stonesGained;
-  final int kills;
-  final Map<String, int> itemsGained;
-  final Map<Activity, double> activityTime;
-  final int retreats;
-  final int injuriesHealed;
-  final bool capped;
-  OfflineSummary(this.seconds, this.qiMaxGained, this.hpMaxGained, this.stonesGained, this.kills, this.itemsGained,
-      this.activityTime, this.retreats, this.injuriesHealed, this.capped);
 }
 
 /// Vessel v2 has no `growing` state: a breakthrough is either affordable (ready) or short.
@@ -60,6 +55,8 @@ class Sim {
   double extraQiMult = 1.0, extraTemperMult = 1.0;
   /// Combat runtime (statuses, boss timers, dungeon run, estimates): sim/combat.dart. Not saved.
   final CombatRt cr = CombatRt();
+  /// S3 runtime (life-skill output log, Routine driving flag): sim/workers.dart. Not saved.
+  final S3Rt rt3 = S3Rt();
   /// Wall clock (ms since epoch) for daily resets, dungeon entries and the Pavilion's 6 h stock; tests inject one.
   int Function() clock = wallClockMs;
   // offline counters
@@ -95,7 +92,7 @@ class Sim {
   }
 
   double get qiRateNow {
-    final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult;
+    final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult * econQiMult; // rebirth, Monthly Card, Qi Surge, Qi pills (sim/economy.dart)
     return r * math.pow(0.8, stacks(InjuryType.qiDeviation));
   }
 
@@ -103,7 +100,7 @@ class Sim {
 
   double get temperNow {
     final base = bodyUnlocked ? temperRate(s.bodyStage, s.bodyLayer) : mortalTemper;
-    final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult; // exercise, bath, stages (sim/body.dart)
+    final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult * econTemperMult; // exercise, bath, stages (sim/body.dart), rebirth
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
@@ -111,7 +108,7 @@ class Sim {
 
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
-    return gearAtk(base) * masteryMult('atk') * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
+    return gearAtk(base) * masteryMult('atk') * buffMult('atk') * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
   }
 
   double get def {
@@ -122,12 +119,12 @@ class Sim {
         d *= bodyStages[i].defMult;
       }
     }
-    d = gearDef(d); // robe DEF, +DEF % (sim/gear.dart)
+    d = gearDef(d) * buffMult('def'); // robe DEF, +DEF % (sim/gear.dart), Iron Skin Pill
     return d * masteryMult('def') * (1 - 0.05 * stacks(InjuryType.internalInjury)).clamp(0.2, 1.0);
   }
 
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
-  double get spd => gearSpd(playerBaseSpd);
+  double get spd => gearSpd(playerBaseSpd) * buffMult('spd');
   double get crit => gearCrit(playerBaseCrit);
   double get critDmg => gearCritDmg(playerCritDmg);
   double get dodge => gearDodge();
@@ -162,6 +159,7 @@ class Sim {
       s.artCd[k] = math.max(0, s.artCd[k]! - dt);
     }
     _progressionTick(dt); // bath timer, tribulation cooldown (sim/progression.dart)
+    _systemsTick(dt); // pill buffs, Qi Surge, worker jobs (sim/economy.dart, sim/workers.dart)
     if (trib != null) {
       // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms).
       _vesselQi(qiRateNow * baseRegen, false, dt);
@@ -189,6 +187,7 @@ class Sim {
         _combat(dt); // includes the boss respawn timer and dungeon runs (sim/combat.dart)
     }
     _afterActivity(dt); // mastery XP, Postpone & refill, Auto-Breakthrough (sim/progression.dart)
+    _routineTick(dt); // Routines (sim/routines.dart)
     _checkGift();
   }
 

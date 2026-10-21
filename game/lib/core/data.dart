@@ -23,3 +23,7 @@ part 'content/methods.dart';
 part 'content/tribulations.dart';
 part 'content/progression_items.dart';
 part 'content/unlocks.dart';
+part 'content/mining.dart';
+part 'content/recipes.dart';
+part 'content/workers.dart';
+part 'content/iap.dart';

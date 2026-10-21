@@ -8,6 +8,7 @@ extension SimVessel on Sim {
     s.activity = a;
     s.routineReturnToBattle = false;
     s.refillPlan = 0; // a manual choice ends Postpone & refill
+    if (!rt3.driving) pauseRoutine(); // tapping a tile pauses the Routine (14-UI-Tutorial §2: "Routine paused")
     if (a == Activity.battle) {
       respawnTimer = 0.6;
       enemy = null;

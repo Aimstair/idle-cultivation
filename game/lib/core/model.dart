@@ -1,6 +1,8 @@
 // Game state: everything that is saved. Pure Dart, JSON round-trip, versioned.
 
 import 'data.dart';
+import 'state/systems_state.dart';
+export 'state/systems_state.dart';
 
 /// Small seeded RNG (xorshift32) whose state is saved, so loot rolls are reproducible.
 class Rng {
@@ -197,6 +199,36 @@ class GameState {
   int lastSaveMs = 0;
   Rng rng = Rng(20261019);
 
+  // S3: life skills, workers, routines, rebirth, economy (sim/workers, routines, rebirth, economy.dart).
+  // Eternal unless noted (SaveCodec.eternalKeys).
+  int rebirths = 0;
+  double rebirthQiMult = 1, rebirthBodyMult = 1; // 1 + Σ gains of past lives (03-Economy "Rebirth")
+  int bestLadder = 0; // deepest ladderPos ever reached (lifetime stat; keeps life skills and slots unlocked)
+  Map<String, int> skillLv = {}; // life skill -> level (1-99)
+  Map<String, double> skillXp = {}; // XP into the current level
+  List<WorkerSlot> workers = [];
+  int furnace = 0, pickaxe = 0; // furnace index (content/recipes.dart), pickaxe tier (content/mining.dart)
+  bool autoFuel = false;
+  bool firstFoundationCrafted = false; // the first Foundation Pill craft always succeeds (Mid)
+  Rng wrng = Rng(424242); // worker rolls, separate from combat so offline jobs replay exactly
+  RoutineDef? routine;
+  bool removeAds = false, immortalCave = false, starterBought = false;
+  int monthlyUntilMs = 0, monthlyClaimDay = -1, installDay = -1;
+  Map<String, bool> firstBuy = {}; // Jade pack id -> bought once (first buy ×2 used)
+  List<String> grantedTx = []; // store transaction ids already granted
+  List<Map<String, dynamic>> jadeLog = []; // recent Jade grants/spends {t, n, why}
+  // life keys
+  bool routineOn = false, routineFought = false, routineWait = false;
+  int routineStep = 0, routineLoops = 0;
+  double routineT = 0; // seconds in the current step
+  Map<String, double> routineLoop0 = {}, routineLast = {}; // F60 "Last loop · 2h 40m +12.1K Max Qi ..."
+  Map<String, double> buffs = {}; // pill buff / Qi Surge id -> seconds left
+  Map<String, double> buffPow = {}; // its effect (+0.5 = +50%)
+  int lifeStartMs = 0; // wall clock at the start of this life (0 = unknown: first life of an older save)
+  double lifePlay0 = 0; // playSeconds at the start of this life
+  /// Not saved: the last reforge rolls per item uid (F46 "Last rolls").
+  final Map<int, List<double>> reforgeLog = {};
+
   int get realmIndexForAtk => realm * 8 + (level - 1);
 
   Map<String, dynamic> toJson() => {
@@ -219,10 +251,23 @@ class GameState {
         'exercise': exercise, 'bath': bath, 'bathLeft': bathLeft, 'method': equippedMethod, 'methods': knownMethods,
         'mastery': mastery, 'masteryXp': masteryXp, 'autoBtOwned': autoBtOwned, 'autoBtOn': autoBtOn,
         'titles': titles, 'tribCleared': tribCleared, 'unlocksSeen': unlocksSeen,
+        'rebirths': rebirths, 'rbQi': rebirthQiMult, 'rbBody': rebirthBodyMult, 'best': bestLadder,
+        'skillLv': skillLv, 'skillXp': skillXp, 'workers': [for (final w in workers) w.toJson()],
+        'furnace': furnace, 'pickaxe': pickaxe, 'autoFuel': autoFuel, 'firstFP': firstFoundationCrafted, 'wrng': wrng.s,
+        'routine': routine?.toJson(), 'removeAds': removeAds, 'cave': immortalCave, 'starter': starterBought,
+        'monthlyUntil': monthlyUntilMs, 'monthlyDay': monthlyClaimDay, 'installDay': installDay, 'firstBuy': firstBuy,
+        'grantedTx': grantedTx, 'jadeLog': jadeLog,
+        'rtOn': routineOn, 'rtFought': routineFought, 'rtWait': routineWait, 'rtStep': routineStep, 'rtLoops': routineLoops,
+        'rtT': routineT, 'rtLoop0': routineLoop0, 'rtLast': routineLast, 'buffs': buffs, 'buffPow': buffPow,
+        'lifeStart': lifeStartMs, 'lifePlay0': lifePlay0,
       };
 
-  static GameState fromJson(Map<String, dynamic> j) {
-    final s = GameState();
+  static GameState fromJson(Map<String, dynamic> j) => GameState()..loadJson(j);
+
+  /// Loads every saved field from [j] in place (missing keys take their defaults). Rebirth uses it to
+  /// reset the life keys of the live state object.
+  void loadJson(Map<String, dynamic> j) {
+    final s = this;
     double d(String k, double def) => (j[k] as num?)?.toDouble() ?? def;
     s.name = j['name'] ?? s.name;
     s.female = j['female'] ?? false;
@@ -303,6 +348,41 @@ class GameState {
     s.titles = List<String>.from(j['titles'] ?? []);
     s.tribCleared = List<String>.from(j['tribCleared'] ?? []);
     s.unlocksSeen = List<String>.from(j['unlocksSeen'] ?? []);
-    return s;
+    Map<String, double> dm(Object? m) => (m as Map? ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
+    s.rebirths = j['rebirths'] ?? 0;
+    s.rebirthQiMult = d('rbQi', 1);
+    s.rebirthBodyMult = d('rbBody', 1);
+    s.bestLadder = (j['best'] as int? ?? 0) > ladderPos(s.realm, s.level) ? j['best'] as int : ladderPos(s.realm, s.level);
+    s.skillLv = Map<String, int>.from(j['skillLv'] ?? {});
+    s.skillXp = dm(j['skillXp']);
+    s.workers = [for (final e in (j['workers'] as List? ?? const [])) WorkerSlot.fromJson(Map<String, dynamic>.from(e as Map))];
+    s.furnace = j['furnace'] ?? 0;
+    s.pickaxe = j['pickaxe'] ?? 0;
+    s.autoFuel = j['autoFuel'] ?? false;
+    s.firstFoundationCrafted = j['firstFP'] ?? false;
+    s.wrng = Rng(j['wrng'] ?? 424242);
+    s.routine = j['routine'] is Map ? RoutineDef.fromJson(Map<String, dynamic>.from(j['routine'] as Map)) : null;
+    s.removeAds = j['removeAds'] ?? false;
+    s.immortalCave = j['cave'] ?? false;
+    s.starterBought = j['starter'] ?? false;
+    s.monthlyUntilMs = j['monthlyUntil'] ?? 0;
+    s.monthlyClaimDay = j['monthlyDay'] ?? -1;
+    s.installDay = j['installDay'] ?? -1;
+    s.firstBuy = Map<String, bool>.from(j['firstBuy'] ?? {});
+    s.grantedTx = List<String>.from(j['grantedTx'] ?? []);
+    s.jadeLog = [for (final e in (j['jadeLog'] as List? ?? const [])) Map<String, dynamic>.from(e as Map)];
+    s.routineOn = j['rtOn'] ?? false;
+    s.routineFought = j['rtFought'] ?? false;
+    s.routineWait = j['rtWait'] ?? false;
+    s.routineStep = j['rtStep'] ?? 0;
+    s.routineLoops = j['rtLoops'] ?? 0;
+    s.routineT = d('rtT', 0);
+    s.routineLoop0 = dm(j['rtLoop0']);
+    s.routineLast = dm(j['rtLast']);
+    s.buffs = dm(j['buffs']);
+    s.buffPow = dm(j['buffPow']);
+    s.lifeStartMs = j['lifeStart'] ?? 0;
+    s.lifePlay0 = d('lifePlay0', 0);
+    s.reforgeLog.clear();
   }
 }

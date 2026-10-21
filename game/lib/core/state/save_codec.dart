@@ -18,7 +18,7 @@ class SaveCodec {
   static const version = 2;
 
   /// GameState keys kept across lives (12-Rebirth "Your soul keeps": Jade, Routines, retreat points).
-  /// Purchases, rebirth multipliers and first-buy flags join this set when they exist.
+  /// Checked against 12-Rebirth "Your soul keeps" / "Left behind" in test/core/rebirth_test.dart.
   static const eternalKeys = {'name', 'female', 'jade', 'autoRoutine', 'retreat', 'resume', 'qiFloor',
     // M1 progression: methods and exercise mastery are kept (06-Techniques, 02-Body), Auto-Breakthrough
     // is a permanent Jade-shop toggle (05-Monetization), titles and first clears are one-time.
@@ -26,7 +26,14 @@ class SaveCodec {
     // M1 world/gear (12-Rebirth: gear and inventory, techniques and comprehension are kept; first-kill
     // rewards don't repeat; bag expansions, combat settings and the daily caps carry over)
     'bag', 'equipped', 'nextUid', 'knownArts', 'artSlots', 'artModes', 'techLv', 'compre', 'firstClears',
-    'bagBuys', 'salvaged', 'autoSalvage', 'healPill', 'daily'};
+    'bagBuys', 'salvaged', 'autoSalvage', 'healPill', 'daily',
+    // 02-Systems §2c: legendary sword pity counters are kept ("the soul remembers"); lifetime stats
+    // (kills, play time, deepest realm) and the one-time Elder's gift don't repeat.
+    'pity', 'kills', 'playSeconds', 'gifted', 'best',
+    // S3 (12-Rebirth "Your soul keeps"): rebirth multipliers, life skills, recipes and worker slots
+    // (jobs, furnace, pickaxe), saved Routines, IAP perks, first-buy flags, granted transactions.
+    'rebirths', 'rbQi', 'rbBody', 'skillLv', 'skillXp', 'workers', 'furnace', 'pickaxe', 'autoFuel', 'firstFP', 'wrng',
+    'routine', 'removeAds', 'cave', 'starter', 'monthlyUntil', 'monthlyDay', 'installDay', 'firstBuy', 'grantedTx', 'jadeLog'};
 
   /// Fields that existed in older versions and are gone now.
   static const _dropped = {'v', 'focusTime', 'focusCd', 'lastSaveMs'};
