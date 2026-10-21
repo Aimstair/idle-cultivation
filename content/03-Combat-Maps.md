@@ -86,6 +86,7 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 ## A8. Defeat & Retreat
 - **Retreat point:** when HP drops below **Retreat %** (default 30%), the cultivator stops battling so they don't die. With a **Routine** ([02-Systems §0b](../02-Systems.md)), the next step runs (usually **Train** to heal), and Battle resumes at the **resume point** (default **100%**, so every Battle step starts at full HP and the Train step can grow Max HP once full). Without a Routine, the cultivator just stops and waits. Both points are adjustable in **Combat settings** (board F11, the settings button on the Battle screen), together with the Qi floor and the Healing Pill auto-use threshold (default below 40% HP). The settings apply to every map.
 - **HP reaches 0:** one **Internal Injury** stack ([02-Systems §1b](../02-Systems.md): −20% Tempering, −5% DEF per stack, 5 min each, unlimited stacks), then a forced retreat. No item or currency loss.
+- **Losing a fight resets the zone's progress (decided 2026-10-21):** if the cultivator dies (HP reaches 0) or loses a fight in a zone, that zone's win count goes back to **0/20** and the zone starts again from its first fight (e.g. Zone 2 at 6/20 → 0/20). Zones already cleared stay cleared, and the boss stays unlocked once Zone 3 is cleared. A lost boss fight (HP 0 or the 120 s hard timer) sends the cultivator back to Zone 3 and the boss is tried again from full HP. Stopping at the **retreat point** is not a loss: progress is kept and resumes after Train. The Battle screen shows a red banner over the hero ("Defeated · Moon Pier back to 0/20") and the rail's gold channel drains.
 - **Maps:** after **3 consecutive losses** in a zone, the player auto-retreats to the previous zone (or zone 1 of the previous map), and the notice "Your cultivation is insufficient" appears.
 - **Boss attempts:** unlimited, with a 10 s cooldown. The boss UI shows a **Power Check** (green/yellow/red) based on simulated win rate.
 - **Dungeons:** a loss ends the run. Waves cleared still pay **50%** of their rewards. The entry is consumed.
@@ -99,7 +100,7 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 | **Farm** | Stay in the chosen zone forever (for a specific drop). The zone is chosen on the stage map (**Battle here**); the Battle screen itself has no zone selector |
 | **Boss Farm** (after first clear) | Zone 3 + the boss respawns every 10 min and is auto-fought (see A10) |
 
-- **Zone clear rule (decided 2026-10-19):** 20 wins clears a zone and opens the next one; clearing Zone 3 unlocks the boss. Until then the boss button shows the locked shield. Progress shows on the Battle screen's zone progress rail ([14-UI-Tutorial §2.2](14-UI-Tutorial.md)).
+- **Zone clear rule (decided 2026-10-19):** 20 wins clears a zone and opens the next one; clearing Zone 3 unlocks the boss. Wins must come without dying: a death or lost fight resets the current zone to 0/20 (A8). Until then the boss button shows the locked shield. Progress shows on the Battle screen's zone progress rail ([14-UI-Tutorial §2.2](14-UI-Tutorial.md)).
 
 ## A10. Boss Respawn
 - After the first clear, each map boss **respawns every 10 minutes** while you battle in that map's zone 3, and is fought automatically, including offline (only during Battle steps).

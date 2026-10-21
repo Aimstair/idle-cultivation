@@ -156,6 +156,7 @@ The cultivator does **one activity at a time**:
     - With a Routine, they switch to Train to heal, then return to Battle at the **resume point** (default **100%**, so every Battle step starts at full HP and the Train step can grow Max HP once full). Without a Routine, they just stop and wait.
     - Both points are adjustable.
     - If HP still hits 0 (for example, from one big hit), the cultivator gets an **Internal Injury** stack and retreats.
+    - **Dying or losing a fight resets the current zone's progress to 0/20** (the stage starts again from its first fight; cleared zones stay cleared). Retreating at the retreat point keeps progress ([03-Combat-Maps A8](content/03-Combat-Maps.md)).
   - **Qi floor:** combat arts stop when Qi drops below a set % (default 0%). Set it to 100% to never spend Qi in battle, which saves meditation time later.
   - **Healer pets matter:** they're the main way to extend a battle session, so they're a strong pet choice for loot-focused players.
   - Each map has 3 zones with increasing difficulty, and a **boss**. The first kill gives a one-time reward plus a guaranteed technique manual, and unlocks the next map. After that, the boss **respawns every 10 min** while you farm zone 3, so bloods and pet captures can be farmed. Signature drops have **bad-luck protection** (guaranteed by kill ≈ 2 ÷ drop rate). Pet capture is boss-only.

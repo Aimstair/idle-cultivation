@@ -380,6 +380,14 @@ M0 replays 100 ms ticks (288,000 steps for 8 h). That gets slow with routines, w
 | R10 | **Docs and boards change during M1** (the board wins) | Registry sync tests fail loudly. Update docs and data in the same commit |
 | R11 | **Tap autoclickers** | The 10/s cap is part of the design; tap gains are online-only; no leaderboards in M1 |
 
+### Answered by the user (2026-10-21)
+- **Screens approved** (all v1.0 boards): M1 may start.
+- **Application id:** `com.aimteralabs.idlecultivation` (dev flavour `com.aimteralabs.idlecultivation.dev`).
+- **Play account:** the user's existing **personal** account, which already has published apps. The 12-tester × 14-day closed-test rule applies only to personal accounts created after 13 Nov 2023; if the Console asks for it on this app, recruit testers during M1 (R2).
+- **Defaults OK** for Q3–Q7: Monthly Card is a subscription ("$4.99 / month"), reset at 00:00 UTC, Remove Ads respects the caps, Loadouts in M2, cloud save in M1.
+- **Tooling approved:** `soundfile` and `fontTools`.
+- **New battle rule:** dying or losing a fight resets the current zone to 0/20 (03-Combat-Maps A8). Retreating at the retreat point keeps progress.
+
 ### Open questions (with a recommended default)
 1. **Application id / publisher name?** Needed before S0 ends.
 2. **Play account type:** personal or organization (R2)?
