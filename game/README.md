@@ -25,8 +25,7 @@ flutter pub get
 
 ## Release (Play internal testing)
 1. Once: `powershell -ExecutionPolicy Bypass -File game\tool\make_upload_key.ps1` (creates the upload key and `android/key.properties`; back both up off the PC).
-2. Each upload: `powershell -ExecutionPolicy Bypass -File game	ool
-elease.ps1` (M1 assets, build number +1, obfuscated prod AAB), then upload the AAB in the Play Console.
+2. Each upload: `powershell -ExecutionPolicy Bypass -File game\tool\release.ps1` (M1 assets, build number +1, obfuscated prod AAB), then upload the AAB in the Play Console.
 
 ## Saves
 Save v2 (`lib/core/state/save_codec.dart`): `life` + `eternal` sections with a sha256 checksum, migrated from older versions; on phones a file in the app documents dir with two rotating backups (`lib/app/services/save_store.dart`). The M0 save is imported once.
