@@ -130,7 +130,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .halo{position:absolute;border-radius:50%;border:2px dashed rgba(255,231,160,.75);animation:spin 18s linear infinite}
 .aura{position:absolute;border-radius:50%;animation:breathe 4s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.mote{display:none}}
-/* ---- F38 Pet detail · Moon Rabbit (NS 3 save) ---- */
+/* ---- F38 Pet detail · Jade Rabbit, stage 1 (NS 3 save) ---- */
 .stg{position:absolute;right:10px;width:66px;height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
 .stg .m{position:relative;width:44px;height:44px;border-radius:50%;box-sizing:border-box;border:2.5px solid #2A1008;box-shadow:inset 0 0 0 2px rgba(255,231,160,.8),0 3px 0 rgba(20,8,4,.45);background:radial-gradient(circle at 38% 28%,#3A5A80,#16233E 60%,#0A1020)}
 .stg .m .cl{position:absolute;inset:2px;border-radius:50%;overflow:hidden;display:grid;place-items:center}
@@ -166,8 +166,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- header -->
   <button class="back" type="button" aria-label="Back to Pets"><img src="@/art/ui/kit/controls/btn_back.svg" alt="" width="44" height="44"></button>
-  <span class="seal hseal" aria-hidden="true">月<br>兔</span>
-  <span class="st title">Moon Rabbit</span>
+  <span class="seal hseal" aria-hidden="true">玉<br>兔</span>
+  <span class="st title">Jade Rabbit</span>
   <span class="pill" style="position:absolute;right:10px;top:12px;height:22px" title="Beast Cores (T3)"><img src="@/art/ui/items/materials/beast_core.svg" alt="Beast Cores" width="20" height="20"><b class="gold">142</b></span>
   <span class="pill" style="position:absolute;right:10px;top:38px;height:22px" title="Spirit Beast Feast"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z" fill="#E8B657" stroke="#2A1008" stroke-width="1.6"/><path d="M3 12h18" stroke="#2A1008" stroke-width="1.6" stroke-linecap="round"/><path d="M9 9c0-2 1.5-2 1.5-4M13 9c0-2 1.5-2 1.5-4" stroke="#FFF3D6" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><b class="gold">4</b></span>
 
@@ -179,8 +179,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <svg width="300" height="60" viewBox="0 0 300 60" style="position:absolute;left:45px;top:248px"><defs><linearGradient id="f38st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD9B8"/><stop offset="1" stop-color="#2E6A58"/></linearGradient></defs><ellipse cx="150" cy="40" rx="124" ry="16" fill="#0E3A2C" opacity=".55"/><ellipse cx="150" cy="30" rx="120" ry="18" fill="url(#f38st)" stroke="#2A1008" stroke-width="1.5" opacity=".95"/><ellipse cx="150" cy="28" rx="90" ry="10" fill="none" stroke="#C8FFE6" stroke-width="1.5" opacity=".7"/></svg>
     <span class="mote j" style="left:110px;top:262px;animation-delay:0s"></span><span class="mote j" style="left:200px;top:268px;animation-delay:1.2s"></span><span class="mote" style="left:160px;top:256px;animation-delay:2.4s"></span><span class="mote j" style="left:250px;top:262px;animation-delay:3.4s"></span><span class="mote" style="left:130px;top:270px;animation-delay:4s"></span>
   </div>
-  <!-- stand-in art: the Mist Fox cutout stands in for the Moon Rabbit until the p02 pet art exists -->
-  <img class="bob" src="@/art/monsters/m01_mistfox.png" alt="Moon Rabbit" width="236" height="159" style="position:absolute;left:76px;top:112px;animation-duration:3.6s;filter:drop-shadow(0 0 14px rgba(180,255,220,.6)) drop-shadow(0 3px 0 rgba(20,8,4,.4))">
+  <!-- the Jade Rabbit, stage 1 (official pet art p02_s1) -->
+  <img class="bob" src="@/art/pets/p02_s1.png" alt="Jade Rabbit" width="166" height="170" style="position:absolute;left:112px;top:108px;animation-duration:3.6s;filter:drop-shadow(0 0 14px rgba(180,255,220,.6)) drop-shadow(0 3px 0 rgba(20,8,4,.4))">
   <span class="pulse" aria-hidden="true" style="position:absolute;left:150px;top:258px;width:90px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,255,230,.85),rgba(200,255,230,0));animation-duration:3s"></span>
 
   <!-- left column: element, rarity, bond -->
@@ -195,12 +195,12 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- right column: the evolution line -->
   <span class="lbl st thin" style="position:absolute;right:12px;top:72px;font-size:9.5px;color:#E9D9C0">Line</span>
-  <a class="stg" href="#" aria-label="Stage 1: Jade Rabbit, done" style="top:88px"><span class="m"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span><span class="tag" style="left:auto;right:-6px;top:-6px;padding:0 3px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0E3A2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="t st thin" style="color:#E9D9C0">Jade Rabbit</span></a>
-  <a class="stg" href="#" aria-label="Stage 2: Moon Rabbit, current" aria-current="true" style="top:152px"><span class="m on"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span></span><span class="t st thin" style="color:#C8FFE6">Moon Rabbit</span></a>
-  <a class="stg" href="#" aria-label="Stage 3: Lunar Jade Rabbit, locked" style="top:216px"><span class="m lk"><span class="cl"><img src="@/art/monsters/m01_mistfox.png" alt=""></span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="20" height="20" style="right:-6px;top:-6px"></span><span class="t st thin" style="color:#9A8A7A">Lunar Jade Rabbit</span></a>
+  <a class="stg" href="#" aria-label="Stage 1: Jade Rabbit, current" aria-current="true" style="top:88px"><span class="m on"><span class="cl"><img src="@/art/pets/p02_s1.png" alt=""></span></span><span class="t st thin" style="color:#C8FFE6">Jade Rabbit</span></a>
+  <a class="stg" href="#" aria-label="Stage 2: Moon Rabbit, next, at level 30" style="top:152px"><span class="m lk"><span class="cl"><img src="@/art/pets/p02_s1.png" alt=""></span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="20" height="20" style="right:-6px;top:-6px"></span><span class="t st thin" style="color:#E9D9C0">Moon Rabbit</span></a>
+  <a class="stg" href="#" aria-label="Stage 3: Lunar Jade Rabbit, locked" style="top:216px"><span class="m lk"><span class="cl"><img src="@/art/pets/p02_s1.png" alt=""></span><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt="" width="20" height="20" style="right:-6px;top:-6px"></span><span class="t st thin" style="color:#9A8A7A">Lunar Jade Rabbit</span></a>
 
   <!-- chips + role switch -->
-  <div style="position:absolute;left:0;right:0;top:296px;display:flex;justify-content:center;gap:4px"><span class="mini g">Stage 2 of 3</span><span class="mini">Jade Rabbit line</span><span class="mini">T1 · from a Beast Valley egg</span></div>
+  <div style="position:absolute;left:0;right:0;top:296px;display:flex;justify-content:center;gap:4px"><span class="mini g">Stage 1 of 3</span><span class="mini">Jade Rabbit line</span><span class="mini">T1 · from a Beast Valley egg</span></div>
   <div class="seg" role="radiogroup" aria-label="Role" style="top:320px">
     <button type="button" role="radio" aria-checked="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.2"/><circle cx="18" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><path d="M12 10c-3.5 0-6 3-6 6a3 3 0 0 0 3 3c1 0 2-.5 3-.5s2 .5 3 .5a3 3 0 0 0 3-3c0-3-2.5-6-6-6z"/></svg>Active</button>
     <button type="button" role="radio" aria-checked="false">Passive</button>
@@ -209,22 +209,22 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 
   <!-- level -->
   <section class="card" aria-label="Level" style="position:absolute;left:10px;right:10px;top:356px;height:62px;padding:0 2px;display:flex;align-items:center;gap:10px">
-    <span class="st" style="font-size:24px;color:#FFE7A0;margin-top:-4px">Lv 38</span>
+    <span class="st" style="font-size:24px;color:#FFE7A0;margin-top:-4px">Lv 28</span>
     <span style="display:flex;flex-direction:column;gap:4px;flex:1;margin-top:-2px">
-      <span style="display:flex;align-items:center;gap:6px"><span class="bar" style="flex:1;height:11px"><span style="width:96%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">1,420 / 1,480 XP</span></span>
-      <span style="display:flex;align-items:center;gap:6px"><span class="body" style="font-size:10.5px;color:#E9D9C0">60 XP to Lv 39</span><span style="flex:1"></span><span class="mini" title="Stage 2 level cap">Stage cap Lv 60</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="bar" style="flex:1;height:11px"><span style="width:92%"></span></span><span class="st thin" style="font-size:11px;color:#E9D9C0">440 / 478 XP</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><span class="body" style="font-size:10.5px;color:#E9D9C0">38 XP to Lv 29</span><span style="flex:1"></span><span class="mini" title="Stage 1 level cap">Stage cap Lv 30</span></span>
     </span>
   </section>
 
   <!-- assist + passive -->
   <section class="card" aria-label="Abilities" style="position:absolute;left:10px;right:10px;top:424px;height:74px;padding:0 2px;display:flex;flex-direction:column;justify-content:center;gap:5px">
-    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/kit/status/st_regen.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#C8FFE6">Assist · Healer</span><span class="mini j">every 8 s</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">Heals you <b class="jadet">7.5% Max HP</b> ≈ <b class="jadet">17.5K HP/min</b> in battle</span></span></div>
-    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Passive</span><span class="mini">Stage ×1.5 · +8% from levels</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2"><b class="gold">+16% Farming speed</b> · works from any slot</span></span></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/kit/status/st_regen.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#C8FFE6">Assist · Healer</span><span class="mini j">every 8 s</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">Heals you <b class="jadet">5% Max HP</b> ≈ <b class="jadet">11.7K HP/min</b> in battle</span></span></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="@/art/ui/items/materials/herb_spirit_grass.svg" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))"><span style="display:flex;flex-direction:column;gap:1px;flex:1"><span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:12px;color:#FFE7A0">Passive</span><span class="mini">Stage ×1 · +28% from levels</span></span><span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2"><b class="gold">+12.8% Farming speed</b> · works from any slot</span></span></div>
   </section>
 
   <!-- feed -->
   <section class="card" aria-label="Feed" style="position:absolute;left:10px;right:10px;top:504px;height:94px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:13.5px">Feed</span><span class="body" style="font-size:10.5px;color:#E9D9C0">Spirit Beast Feast ×1 → <b class="jadet">+1,500 XP</b> · reaches <b class="gold">Lv 39</b></span></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:13.5px">Feed</span><span class="body" style="font-size:10.5px;color:#E9D9C0">Spirit Beast Feast ×1 → <b class="jadet">+1,500 XP</b> · reaches <b class="gold">Lv 30</b> (cap)</span></div>
     <span class="body" style="display:block;font-size:9.5px;color:#9A8A7A;line-height:1;margin-top:1px">T3 food on a T1 pet: +50% XP · cores give 25% of same-tier food</span>
     <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
       <button class="food sel" type="button" aria-label="Spirit Beast Feast, 4 owned, +1,500 XP, higher tier bonus"><img src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img src="@/art/ui/items/pills/pill_beast_growth.svg" alt="" style="left:9px;top:9px"><span class="xp">+1,500</span><span class="n">4</span></button>
@@ -236,18 +236,18 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </section>
 
   <!-- evolve requirements -->
-  <section class="parch" aria-label="Evolve to Stage 3" style="position:absolute;left:10px;right:10px;top:604px;height:114px;padding:0 2px">
+  <section class="parch" aria-label="Evolve to Stage 2" style="position:absolute;left:10px;right:10px;top:604px;height:114px;padding:0 2px">
     <span class="pseal" style="position:absolute;right:-6px;top:-10px;width:34px;height:34px;font-size:12px">进<br>化</span>
-    <div style="display:flex;align-items:center;gap:6px;margin-top:-6px"><span class="disp ink" style="font-size:14px">Evolve → Lunar Jade Rabbit</span><span class="mini" style="background:#FBF1DC;border-color:#B0281A;color:#B0281A">Stage 3</span></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-6px"><span class="disp ink" style="font-size:14px">Evolve → Moon Rabbit</span><span class="mini" style="background:#FBF1DC;border-color:#B0281A;color:#B0281A">Stage 2</span></div>
     <div style="display:flex;flex-direction:column;gap:1px;margin-top:4px">
-      <div class="req"><span class="no"></span><span class="k body">Pet level 60</span><span class="bar" style="width:80px;height:8px;border-color:#B0281A"><span style="width:63%"></span></span><span class="v disp" style="color:#B0281A">38 / 60</span></div>
-      <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/items/materials/beast_core.svg" alt="" width="18" height="18"><span class="k body">Beast Core (T3) ×40</span><span class="v disp" style="color:#0E6A50">142 / 40</span></div>
-      <div class="req"><span class="no"></span><img src="@/art/ui/items/materials/pearl_moon.svg" alt="" width="18" height="18"><span class="k body">Moon Pearl ×5</span><a href="#" class="mini" style="text-decoration:none;background:#FBF1DC;border-color:#B0281A;color:#B0281A;height:17px">Fishing 30 · Jade Lake ›</a><span class="v disp" style="color:#B0281A">2 / 5</span></div>
+      <div class="req"><span class="no"></span><span class="k body">Pet level 30</span><span class="bar" style="width:80px;height:8px;border-color:#B0281A"><span style="width:93%"></span></span><span class="v disp" style="color:#B0281A">28 / 30</span></div>
+      <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/items/materials/beast_core.svg" alt="" width="18" height="18"><span class="k body">Beast Core (T2) ×20</span><span class="v disp" style="color:#0E6A50">36 / 20</span></div>
+      <div class="req"><span class="ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><img src="@/art/ui/hub/cur_stone.svg" alt="" width="18" height="18"><span class="k body">Spirit Stones 130</span><span class="mini" style="background:#FBF1DC;border-color:#7A5A44;color:#7A5A44;height:17px">Stage 3 later: Moon Pearl ×5</span><span class="v disp" style="color:#0E6A50">48.2K</span></div>
     </div>
   </section>
 
   <!-- actions: evolve (not yet) · feed (ready) · feed max -->
-  <a class="btn off" href="#" aria-disabled="true" style="position:absolute;left:14px;top:750px;width:132px;height:48px;min-height:48px;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="st" style="font-size:13px">Evolve · Lv 60</span></a>
+  <a class="btn off" href="#" aria-disabled="true" style="position:absolute;left:14px;top:750px;width:132px;height:48px;min-height:48px;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="st" style="font-size:13px">Evolve · Lv 30</span></a>
   <button class="act big gold ready" type="button" aria-label="Feed one Spirit Beast Feast" style="position:absolute;left:176px;top:726px"><svg width="52" height="52" viewBox="0 0 32 32" fill="none" stroke="#4A2A08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22a11 11 0 0 1-22 0z" fill="#FFF6C8"/><path d="M4 16h24"/><path d="M12 12c0-3 2-3 2-6M18 12c0-3 2-3 2-6" stroke="#FFFFFF"/><path d="M9 22h14" stroke="#D69A2A"/></svg><span class="lab st">Feed</span></button>
   <button class="act help" type="button" aria-label="Feed as much as it takes to reach the next level" style="position:absolute;left:300px;top:748px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l8 8-8 8M13 4l6 8-6 8"/></svg><span class="lab st thin" style="font-size:11px">Max</span></button>
 </div>

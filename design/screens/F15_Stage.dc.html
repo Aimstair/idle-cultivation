@@ -88,7 +88,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .lair .ring{position:absolute;left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;border:2.5px dashed rgba(255,120,90,.9);animation:spin 14s linear infinite;box-sizing:border-box}
 .lair .glow{position:absolute;left:-80px;top:-80px;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,74,48,.55),rgba(240,74,48,.2) 55%,rgba(240,74,48,0))}
 .lair .med{position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:4px solid #C21E10;box-shadow:0 0 0 2.5px #2A1008,inset 0 0 0 2px #FFE7A0,0 5px 0 2.5px rgba(20,8,4,.5);background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A)}
-.lair .med img{position:absolute;left:-137px;top:-120px;width:560px;height:373px}
+.lair .med img{position:absolute;left:-22px;top:-131px;width:280px;height:426px}
 .lair .veil{position:absolute;inset:0;background:rgba(10,6,18,.42)}
 .gnode{position:absolute;width:0;height:0}
 .gnode>img:first-child{position:absolute;left:-26px;top:-26px;width:52px;height:52px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5)) grayscale(.6) brightness(.72)}
@@ -96,7 +96,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .pop{position:absolute;left:12px;top:548px;width:228px;z-index:9;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
 .pop .tail{position:absolute;right:-13px;top:196px;width:0;height:0;border:9px solid transparent;border-left:13px solid #2A1008;border-right:0}
 .mon{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 3px;border-radius:12px;background:rgba(26,8,4,.6);border:1.5px solid #8A5A1E}
-.mon .brush{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#2A1008;background:#D8DDE6;border:1.5px solid #2A1008;flex:none}
+.mon .mt{position:relative;width:22px;height:22px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:1.5px solid #2A1008;box-shadow:inset 0 0 0 1px #D8DDE6;background:radial-gradient(circle at 50% 35%,#2E4A8A,#0E1A3A);flex:none}
+.mon .mt img{position:absolute}
 .dslot{position:relative;width:36px;height:36px;flex:none}
 .dslot img.fr{position:absolute;inset:0;width:36px;height:36px}
 .dslot img.it{position:absolute;left:6px;top:6px;width:24px;height:24px}
@@ -178,8 +179,8 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="st" style="font-size:15px">Zone 2 · Cloud Nest</span><span class="brush" style="font-size:20px;color:#FFE7A0;line-height:1;text-shadow:0 2px 0 #2A1008">二</span></div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span class="bar" style="flex:1;height:10px"><span style="width:80%"></span></span><span class="st thin" style="font-size:11px;color:#FFE7A0">16/20 wins</span></div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
-        <span class="mon"><span class="brush">金</span><span class="st thin" style="font-size:11.5px">Hawk Fledgling Flock</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swarm</span></span>
-        <span class="mon"><span class="brush">金</span><span class="st thin" style="font-size:11.5px">Storm Mantis</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swift</span></span>
+        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_fledglings.png" alt="" width="70" height="67" style="left:-32px;top:2px"></span><span class="st thin" style="font-size:11.5px">Hawk Fledgling Flock</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swarm</span></span>
+        <span class="mon"><span class="mt"><img src="@/art/monsters/m06_mantis.png" alt="" width="64" height="43" style="left:-7px;top:-3px"></span><span class="st thin" style="font-size:11.5px">Storm Mantis</span><span style="font-size:10px;color:#C9B49A;margin-left:auto">Swift</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
         <span class="dslot"><img class="fr" src="@/art/ui/kit/rarity/rarity_earth.svg" alt=""><img class="it" src="@/art/ui/items/armor/bracers_t3.svg" alt="Gear T3"></span>
