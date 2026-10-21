@@ -11,6 +11,7 @@ import '../core/data.dart';
 import '../core/model.dart';
 import '../core/sim.dart';
 import 'audio.dart';
+import 'env.dart';
 
 class Toast {
   final String kind, text;
@@ -42,7 +43,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
-    final demo = Uri.base.queryParameters['demo'];
+    final demo = Env.current.debugTools ? Uri.base.queryParameters['demo'] : null;
     String? raw;
     try {
       final prefs = await SharedPreferences.getInstance();

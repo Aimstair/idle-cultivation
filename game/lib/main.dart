@@ -1,4 +1,5 @@
-// Idle Cultivation · M0 prototype. Shows the phone-sized game (390 x 844) scaled to the window.
+// Idle Cultivation. Shows the phone-sized game (390 x 844) scaled to the window.
+// Entry points: main_dev.dart / main_prod.dart (Android flavours); plain `main()` runs dev (web, tests).
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,12 +7,16 @@ import 'app/battle_screen.dart';
 import 'app/body_screen.dart';
 import 'app/character_screen.dart';
 import 'app/controller.dart';
+import 'app/env.dart';
 import 'app/hub_screen.dart';
 import 'app/result_screen.dart';
 import 'app/sheets.dart';
 import 'core/model.dart';
 
-void main() {
+void main() => bootstrap(const Env(Flavor.dev));
+
+void bootstrap(Env env) {
+  Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const IdleCultivationApp());

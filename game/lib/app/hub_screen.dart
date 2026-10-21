@@ -8,6 +8,7 @@ import '../core/data.dart';
 import '../core/model.dart';
 import '../core/sim.dart';
 import 'controller.dart';
+import 'env.dart';
 import 'sheets.dart';
 import 'ui.dart';
 
@@ -208,7 +209,7 @@ class _HubScreenState extends State<HubScreen> with SingleTickerProviderStateMix
       Positioned(left: 88, top: 35, child: St('${realms[s.realm].name} ${s.level}', size: realms[s.realm].name.length > 18 ? 11.5 : 13.5, color: kGoldLight)),
       _currency(8, 'cur_stone', fmt(s.stones), plus: false),
       _currency(40, 'cur_jade', '${s.jade}', plus: true),
-      Positioned(left: 332, top: 0, child: GestureDetector(onTap: () => showDebug(context, g), child: SizedBox(width: 56, height: 70,
+      Positioned(left: 332, top: 0, child: GestureDetector(onTap: () => Env.current.debugTools ? showDebug(context, g) : showSoon(context, g, 'Menu', 'Settings, mail and the codex arrive later in M1.'), child: SizedBox(width: 56, height: 70,
           child: Stack(alignment: Alignment.topCenter, children: [img('menu', w: 56, h: 56), const Positioned(top: 50, child: St('Menu', size: 12))])))),
       if (sim.offline) const SizedBox(),
     ];

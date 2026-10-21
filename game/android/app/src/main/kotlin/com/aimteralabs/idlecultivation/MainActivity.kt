@@ -1,4 +1,4 @@
-package com.idlecultivation.idle_cultivation
+package com.aimteralabs.idlecultivation
 
 import io.flutter.embedding.android.FlutterActivity
 
