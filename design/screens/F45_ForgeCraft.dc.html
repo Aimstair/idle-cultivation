@@ -164,6 +164,16 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .rcp .bang{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 35% 28%,#FF9A7A,#E01C0C 55%,#8E0A04);border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #2A1008;font:800 12px/14px "Baloo 2",sans-serif;color:#FFFFFF;text-align:center;z-index:2}
 .qbar .mo{background:linear-gradient(#E4DEEC,#A69EB8)}.qbar .sp{background:linear-gradient(#C8FBFF,#5FD3E0 55%,#1A8E98)}.qbar .ea{background:linear-gradient(#C8FFE6,#3FC79A 55%,#0E6A50)}.qbar .he{background:linear-gradient(#E6DCFF,#8C7BD9 55%,#5A48B0)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #2A1008;flex:none}
+/* ---- declutter pass (2026-10-21): taller segmented switch, info button, chip buttons ---- */
+.seg{padding:3px}
+.seg button{height:38px;padding:0 12px;font-size:12px}
+.info{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.info img{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.info.inrow{margin:-6px -8px -6px 0}
+.cbtn{display:flex;align-items:center;height:44px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none}
+.cbtn .ch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 7px;border-radius:16px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 11.5px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.cbtn.lk .ch{border-color:#8A5A1E;color:#C9B49A;filter:saturate(.6)}
+.pile{position:absolute;left:224px;top:132px;height:22px;padding:0 8px;border-radius:11px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #FFE7A0;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 13px/20px "Baloo 2",sans-serif;color:#FFE7A0}
 </style>
 </helmet>
 <div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
@@ -212,17 +222,17 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <path d="M118 94 H280" stroke="url(#f43face)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
       <ellipse cx="200" cy="92" rx="52" ry="7" fill="url(#f43hot)"/>
     </svg>
-    <!-- the blade being forged (the selected recipe's item icon, laid flat) -->
-    <img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt="" width="150" height="150" style="position:absolute;left:122px;top:-12px;transform:rotate(45deg) scaleY(.75);filter:drop-shadow(0 0 10px rgba(255,200,120,.9)) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <!-- the blade being forged: the selected recipe's icon, centred and upright on the anvil -->
+    <img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt="" width="104" height="104" style="position:absolute;left:143px;top:56px;filter:drop-shadow(0 0 12px rgba(255,200,120,.9)) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
     <span class="flash"></span>
     <!-- hammer -->
     <svg width="390" height="200" viewBox="0 0 390 200" style="position:absolute;inset:0">
-      <g class="hmr">
+      <g transform="translate(20 0)"><g class="hmr">
         <path d="M292 152 L238 76" stroke="#2A1008" stroke-width="12" stroke-linecap="round"/>
         <path d="M292 152 L238 76" stroke="url(#f43wd)" stroke-width="7" stroke-linecap="round"/>
         <path d="M286 146 L246 90" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
         <g transform="rotate(-54 236 70)"><rect x="210" y="56" width="52" height="28" rx="5" fill="url(#f43hd)" stroke="#2A1008" stroke-width="3"/><rect x="216" y="61" width="18" height="6" rx="2" fill="#FFFFFF" opacity=".75"/><path d="M236 56v28" stroke="#2A1008" stroke-width="2" opacity=".5"/></g>
-      </g>
+      </g></g>
     </svg>
     <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:150px;top:60px;animation-delay:0s">
     <img class="spk" src="@/art/ui/kit/vfx/fx_spark.svg" alt="" style="left:236px;top:44px;width:16px;height:16px;animation-delay:.4s">
@@ -231,13 +241,13 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="mote r" style="left:170px;top:150px;animation-delay:0s"></span><span class="mote r" style="left:224px;top:144px;animation-delay:1.1s"></span><span class="mote" style="left:198px;top:156px;animation-delay:2.2s"></span><span class="mote r" style="left:140px;top:140px;animation-delay:3.1s"></span>
   </div>
   <!-- the recipe, riding above the anvil -->
-  <div style="position:absolute;left:0;right:0;top:138px;display:flex;flex-direction:column;align-items:center;gap:4px" aria-label="Selected recipe: Spirit Steel Jian, tier 2, one minute, 60 Forging XP">
+  <div style="position:absolute;left:0;right:0;top:138px;display:flex;flex-direction:column;align-items:center;gap:5px" aria-label="Selected recipe: Spirit Steel Jian, tier 2 jian, forges in one minute for 60 Forging XP">
     <span class="st" style="font-size:24px;color:#FFE7A0">Spirit Steel Jian</span>
-    <span style="display:flex;gap:4px"><span class="mini c">T2 · Jian</span><span class="mini">1 min</span><span class="mini g">+60 XP</span></span>
+    <span style="display:flex;gap:5px"><span class="mini c">T2 · Jian</span><span class="mini">1 min</span><span class="mini g">+60 XP</span></span>
   </div>
 
-  <!-- slot filter -->
-  <div class="seg" role="radiogroup" aria-label="Recipe slot" style="top:334px">
+  <!-- recipe category (text only) -->
+  <div class="seg" role="radiogroup" aria-label="Recipe category" style="top:338px">
     <button type="button" role="radio" aria-checked="true">Swords</button>
     <button type="button" role="radio" aria-checked="false">Armor</button>
     <button type="button" role="radio" aria-checked="false">Accessories</button>
@@ -245,59 +255,45 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- recipe strip: swords by tier (T3 opens at Forging 30) -->
-  <div role="listbox" aria-label="Sword recipes" style="position:absolute;left:8px;right:8px;top:372px;padding:0 12px;display:flex;justify-content:space-between">
+  <div role="listbox" aria-label="Sword recipes" style="position:absolute;left:8px;right:8px;top:398px;padding:0 12px;display:flex;justify-content:space-between">
     <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Iron Jian, tier 1, Forging 1"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/jian_t1_iron.svg" alt=""><span class="t st thin">T1</span></a>
     <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Bamboo-Cutter Saber, tier 1, Forging 1"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/saber_t1_bamboo_cutter.svg" alt=""><span class="t st thin">T1</span></a>
-    <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Copper Greatsword, tier 1, needs Viper Fang ×2"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/great_t1_copper.svg" alt=""><span class="t st thin">T1</span></a>
+    <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Copper Greatsword, tier 1, needs Viper Fang times 2"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/great_t1_copper.svg" alt=""><span class="t st thin">T1</span></a>
     <a class="rcp sel" href="#" role="option" aria-selected="true" aria-label="Spirit Steel Jian, tier 2, selected"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt=""><span class="t st thin">T2</span></a>
     <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Moonlit Saber, tier 2"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/saber_t2_moonlit.svg" alt=""><span class="t st thin">T2</span></a>
     <a class="rcp" href="#" role="option" aria-selected="false" aria-label="Ember Greatsword, tier 2, missing Flame Ape Blood"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/great_t2_ember.svg" alt=""><span class="bang" aria-hidden="true">!</span><span class="t st thin">T2</span></a>
     <a class="rcp lk" href="#" role="option" aria-selected="false" aria-label="Thunder Crystal Jian, tier 3, locked until Forging 30, 2 levels to go"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/jian_t3_thunder_crystal.svg" alt=""><img class="lkb" src="@/art/ui/kit/map/lock_badge.svg" alt=""><span class="t st thin" style="left:-18px;right:-6px">Forging 30</span></a>
   </div>
 
-  <!-- ===== selected recipe ===== -->
-  <section class="card sel" aria-label="Recipe: Spirit Steel Jian" style="position:absolute;left:10px;right:10px;top:436px;height:180px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:9px;margin-top:-5px">
-      <span class="slot" style="width:58px;height:58px;flex:none"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt=""></span>
-      <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
-        <span style="display:flex;align-items:center;gap:6px"><span class="st" style="font-size:15px">Spirit Steel Jian</span><span class="mini c">T2 · Forging 15</span><span class="mini g">+1 affix slot</span></span>
-        <span class="body" style="font-size:10.5px;color:#E9D9C0;line-height:1.2">× Damage rolls in the rarity's range, <b class="gold">+0.05</b> for T2. Equip from Foundation Establishment.</span>
-        <span class="body" style="font-size:10px;color:#9A8A7A;white-space:nowrap">Forges in 1 min · +60 Forging XP · lands in your Bag</span>
+  <!-- ===== selected recipe: ingredients, cost, odds ===== -->
+  <section class="card sel" aria-label="Recipe: Spirit Steel Jian" style="position:absolute;left:10px;right:10px;top:470px;height:152px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:9px;margin-top:-4px">
+      <span class="slot" style="width:52px;height:52px;flex:none"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/jian_t2_spirit_steel.svg" alt=""></span>
+      <span style="display:flex;flex-direction:column;gap:5px;flex:1;min-width:0">
+        <span class="st" style="font-size:16px">Spirit Steel Jian</span>
+        <span style="display:flex;gap:5px"><span class="mini c">T2 · Forging 15</span><span class="mini g">+1 affix slot</span></span>
       </span>
+      <span class="pill" style="height:28px;padding-right:10px;flex:none" aria-label="Costs 700 Spirit Stones"><img src="@/art/ui/hub/cur_stone.svg" alt="" width="22" height="22"><b class="gold" style="font-size:13px">700</b></span>
     </div>
-    <div style="display:flex;align-items:center;gap:5px;margin-top:8px" aria-label="Ingredients: Iron Ore 15 of 42, Ironwood 6 of 9, Beast Core tier 2 5 of 14, 700 Spirit Stones">
+    <div style="display:flex;align-items:center;gap:6px;margin-top:8px" aria-label="Ingredients: Iron Ore 15 of 42 owned, Ironwood 6 of 9, Beast Core tier 2 5 of 14">
+      <span class="lbl st thin" style="font-size:9px;color:#E9D9C0;margin-right:2px">Needs</span>
       <span class="pill" style="height:26px;padding-right:8px"><img src="@/art/ui/items/materials/ore_iron.svg" alt="Iron Ore" width="20" height="20"><b class="gold">15</b><span class="body" style="font-size:10px;color:#9A8A7A">/ 42</span></span>
       <span class="pill" style="height:26px;padding-right:8px"><img src="@/art/ui/items/materials/wood_ironwood.svg" alt="Ironwood" width="20" height="20"><b class="gold">6</b><span class="body" style="font-size:10px;color:#9A8A7A">/ 9</span></span>
       <span class="pill" style="height:26px;padding-right:8px"><img src="@/art/ui/items/materials/beast_core.svg" alt="Beast Core, tier 2" width="20" height="20"><b class="gold">5</b><span class="body" style="font-size:10px;color:#9A8A7A">/ 14</span></span>
-      <span style="flex:1"></span>
-      <span class="pill" style="height:26px;padding-right:9px"><img src="@/art/ui/hub/cur_stone.svg" alt="Spirit Stones" width="20" height="20"><b class="gold">700</b></span>
     </div>
-    <div style="margin-top:8px" role="img" aria-label="Rarity odds at Forging 28: Mortal 37%, Spirit 41.5%, Earth 17.5%, Heaven 4%. Immortal is never craftable">
-      <span style="display:flex;align-items:center;gap:6px"><span class="lbl st thin" style="font-size:9px;color:#E9D9C0">Rarity odds</span><span class="body" style="font-size:9.5px;color:#9A8A7A;white-space:nowrap">Forging 28 · +13 over the recipe</span><span style="flex:1"></span><span class="body" style="font-size:9.5px;color:#9A8A7A;white-space:nowrap;margin-right:4px">Immortal never crafts</span></span>
-      <div class="qbar" style="margin-top:4px"><span class="mo" style="width:37%"></span><span class="sp" style="width:41.5%"></span><span class="ea" style="width:17.5%"></span><span class="he" style="width:4%"></span></div>
-      <span style="display:flex;align-items:center;gap:9px;margin-top:5px;font-size:10px;color:#E9D9C0">
-        <span style="display:flex;align-items:center;gap:4px"><i class="dot" style="background:#C8C2D0"></i>Mortal <b class="gold">37%</b></span>
-        <span style="display:flex;align-items:center;gap:4px"><i class="dot" style="background:#5FD3E0"></i>Spirit <b class="gold">41.5%</b></span>
-        <span style="display:flex;align-items:center;gap:4px"><i class="dot" style="background:#3FC79A"></i>Earth <b class="gold">17.5%</b></span>
-        <span style="display:flex;align-items:center;gap:4px"><i class="dot" style="background:#8C7BD9"></i>Heaven <b class="gold">4%</b></span>
+    <div style="margin-top:9px" role="img" aria-label="Rarity odds at Forging 28: Mortal 37%, Spirit 41.5%, Earth 17.5%, Heaven 4%">
+      <span style="display:flex;align-items:center;gap:7px"><span class="lbl st thin" style="font-size:9px;color:#E9D9C0">Rarity odds</span><span class="qbar" style="flex:1"><span class="mo" style="width:37%"></span><span class="sp" style="width:41.5%"></span><span class="ea" style="width:17.5%"></span><span class="he" style="width:4%"></span></span></span>
+      <span style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:5px;font-size:10px;color:#E9D9C0">
+        <span style="display:flex;align-items:center;justify-content:center;gap:4px"><i class="dot" style="background:#C8C2D0"></i>Mortal <b class="gold">37%</b></span>
+        <span style="display:flex;align-items:center;justify-content:center;gap:4px"><i class="dot" style="background:#5FD3E0"></i>Spirit <b class="gold">41.5%</b></span>
+        <span style="display:flex;align-items:center;justify-content:center;gap:4px"><i class="dot" style="background:#3FC79A"></i>Earth <b class="gold">17.5%</b></span>
+        <span style="display:flex;align-items:center;justify-content:center;gap:4px"><i class="dot" style="background:#8C7BD9"></i>Heaven <b class="gold">4%</b></span>
       </span>
     </div>
   </section>
 
-  <!-- craft queue + quantity -->
-  <div style="position:absolute;left:10px;right:10px;top:624px;height:72px;border-radius:14px;background:rgba(26,8,4,.72);border:1.5px solid #8A5A1E"></div>
-  <span class="lbl st thin" style="position:absolute;left:22px;top:630px;font-size:9.5px;color:#E9D9C0">Craft queue · 1 of 3</span>
-  <div style="position:absolute;left:20px;top:648px;width:214px;display:flex;align-items:center;gap:8px" aria-label="Forging now: Moonlit Saber, 19 seconds left">
-    <span class="slot" style="width:38px;height:38px"><img src="@/art/ui/kit/rarity/slot_empty.svg" alt=""><img src="@/art/ui/items/swords/saber_t2_moonlit.svg" alt=""></span>
-    <span style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
-      <span style="display:flex;align-items:center;gap:6px"><span class="st thin" style="font-size:11.5px">Moonlit Saber</span><span class="mini g" style="height:15px">0:19</span></span>
-      <span class="bar" style="height:9px"><span style="width:68%"></span></span>
-    </span>
-  </div>
-  <span class="qty" style="position:absolute;right:20px;top:652px" aria-label="Quantity"><button type="button" aria-label="Fewer"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="st" style="font-size:18px;width:38px;text-align:center">×1</span><button type="button" aria-label="More"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#FFE7A0" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span>
-
-  <!-- ===== actions: queue · FORGE · repeat ===== -->
-  <button class="act help" type="button" aria-label="Add this craft to the queue instead of forging now" style="position:absolute;left:62px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M18 14v6M15 17h6"/></svg><span class="lab st thin" style="font-size:11px">Queue</span></button>
+  <!-- ===== actions: queue (with the queue count) · FORGE · repeat ===== -->
+  <button class="act help" type="button" aria-label="Craft queue: 1 of 3 slots busy, Moonlit Saber 19 seconds left. Add this craft to the queue" style="position:absolute;left:62px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M18 14v6M15 17h6"/></svg><span class="mini g" aria-hidden="true" style="position:absolute;right:-18px;top:-7px;height:17px;padding:0 6px;font-size:10.5px">1 / 3</span><span class="lab st thin" style="font-size:11px">Queue</span></button>
   <button class="act big red ready" type="button" aria-label="Forge one Spirit Steel Jian for 700 Spirit Stones, Iron Ore times 15, Ironwood times 6 and Beast Cores times 5" style="position:absolute;left:147px;top:708px">
     <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><path d="M22 50L42 22" stroke="#2A1008" stroke-width="9" stroke-linecap="round"/><path d="M22 50L42 22" stroke="#C07A3E" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-55 44 18)"><rect x="32" y="10" width="24" height="16" rx="3" fill="#FFF6C8" stroke="#2A1008" stroke-width="3"/><rect x="35" y="13" width="9" height="3.5" rx="1.5" fill="#FFFFFF"/></g><path d="M14 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFF6C8"/></svg>
     <span class="lab st" style="font-size:16px">Forge</span>

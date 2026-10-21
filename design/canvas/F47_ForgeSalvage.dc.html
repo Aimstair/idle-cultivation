@@ -163,6 +163,16 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .tbtn{padding:0;border:0;background:none;width:40px;height:20px;display:block;flex:none;cursor:pointer}
 .tbtn img{width:40px;height:20px;display:block}
 .heap{animation:bob 3s ease-in-out infinite}
+/* ---- declutter pass (2026-10-21): taller segmented switch, info button, chip buttons ---- */
+.seg{padding:3px}
+.seg button{height:38px;padding:0 12px;font-size:12px}
+.info{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.info img{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 0 rgba(20,8,4,.45))}
+.info.inrow{margin:-6px -8px -6px 0}
+.cbtn{display:flex;align-items:center;height:44px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none}
+.cbtn .ch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 7px;border-radius:16px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #E8B657;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 11.5px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.cbtn.lk .ch{border-color:#8A5A1E;color:#C9B49A;filter:saturate(.6)}
+.pile{position:absolute;left:224px;top:132px;height:22px;padding:0 8px;border-radius:11px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid #FFE7A0;box-shadow:0 0 0 1px #2A1008,0 2px 0 1px rgba(20,8,4,.5);font:800 13px/20px "Baloo 2",sans-serif;color:#FFE7A0}
 </style>
 </helmet>
 <div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
@@ -211,19 +221,20 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       <path d="M118 94 H280" stroke="url(#f43face)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
       <ellipse cx="200" cy="92" rx="52" ry="7" fill="url(#f43hot)"/>
     </svg>
-    <!-- the heap on the anvil: the three picked pieces -->
-    <img src="/_blob/60ae57d1ecb7071ee248dd2496175fc9" alt="" width="120" height="120" style="position:absolute;left:178px;top:0;transform:rotate(-40deg) scaleY(.8);filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
-    <img src="/_blob/8c7de9ae1e08c898f0514dfcd2edc68a" alt="" width="120" height="120" style="position:absolute;left:96px;top:4px;transform:rotate(48deg) scaleY(.8);filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))">
-    <img src="/_blob/1acd1a86343b1dfd16522b32c0c61cc8" alt="" width="74" height="74" style="position:absolute;left:158px;top:38px;filter:drop-shadow(0 0 10px rgba(255,200,120,.9)) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <!-- the picked pieces, piled on the anvil: two behind, the last pick in front, a count badge -->
+    <img src="/_blob/8c7de9ae1e08c898f0514dfcd2edc68a" alt="" width="82" height="82" style="position:absolute;left:100px;top:52px;transform:rotate(-28deg);filter:brightness(.82) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <img src="/_blob/60ae57d1ecb7071ee248dd2496175fc9" alt="" width="82" height="82" style="position:absolute;left:208px;top:52px;transform:rotate(28deg);filter:brightness(.82) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <img src="/_blob/1acd1a86343b1dfd16522b32c0c61cc8" alt="" width="88" height="88" style="position:absolute;left:151px;top:66px;filter:drop-shadow(0 0 12px rgba(255,200,120,.9)) drop-shadow(0 3px 0 rgba(20,8,4,.5))">
+    <span class="pile">×3</span>
     <span class="flash"></span>
     <!-- hammer -->
     <svg width="390" height="200" viewBox="0 0 390 200" style="position:absolute;inset:0">
-      <g class="hmr">
+      <g transform="translate(20 0)"><g class="hmr">
         <path d="M292 152 L238 76" stroke="#2A1008" stroke-width="12" stroke-linecap="round"/>
         <path d="M292 152 L238 76" stroke="url(#f43wd)" stroke-width="7" stroke-linecap="round"/>
         <path d="M286 146 L246 90" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
         <g transform="rotate(-54 236 70)"><rect x="210" y="56" width="52" height="28" rx="5" fill="url(#f43hd)" stroke="#2A1008" stroke-width="3"/><rect x="216" y="61" width="18" height="6" rx="2" fill="#FFFFFF" opacity=".75"/><path d="M236 56v28" stroke="#2A1008" stroke-width="2" opacity=".5"/></g>
-      </g>
+      </g></g>
     </svg>
     <img class="spk" src="/_blob/a4d504a22401f4924229ffe4eee9c046" alt="" style="left:150px;top:60px;animation-delay:0s">
     <img class="spk" src="/_blob/a4d504a22401f4924229ffe4eee9c046" alt="" style="left:236px;top:44px;width:16px;height:16px;animation-delay:.4s">
@@ -232,7 +243,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <span class="mote r" style="left:170px;top:150px;animation-delay:0s"></span><span class="mote r" style="left:224px;top:144px;animation-delay:1.1s"></span><span class="mote" style="left:198px;top:156px;animation-delay:2.2s"></span><span class="mote r" style="left:140px;top:140px;animation-delay:3.1s"></span>
   </div>
   <!-- what the heap is worth, riding above the anvil -->
-  <div style="position:absolute;left:0;right:0;top:138px;display:flex;justify-content:center;align-items:center;gap:14px" aria-label="3 items selected: 5,120 Spirit Stones and 7 Refining Stones back">
+  <div style="position:absolute;left:0;right:0;top:138px;display:flex;justify-content:center;align-items:center;gap:14px" aria-label="3 items picked: 5,120 Spirit Stones and 7 Refining Stones back">
     <span style="display:flex;align-items:center;gap:5px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="" width="30" height="30" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:28px;color:#FFE7A0">+5,120</span></span>
     <span style="display:flex;align-items:center;gap:5px"><img src="/_blob/7df5e8d8a127b12db2252985cca2b92c" alt="" width="28" height="28" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st" style="font-size:24px;color:#C8FFE6">+7</span></span>
   </div>
@@ -256,36 +267,21 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <button class="gear lk" type="button" role="option" aria-selected="false" aria-label="Heaven Talisman, tier 3, locked: never salvaged" aria-disabled="true"><img src="/_blob/68a4572b2c4f7f72388893284db9927e" alt=""><img src="/_blob/863e7ed3279aeeb4e7622404007368dc" alt=""><img class="lkb" src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt=""></button>
   </div>
 
-  <!-- ===== what you get back ===== -->
-  <section class="card" aria-label="Returns for the 3 selected items" style="position:absolute;left:10px;right:10px;top:480px;height:118px;padding:0 2px">
-    <div style="display:flex;align-items:center;gap:6px;margin-top:-5px"><span class="st" style="font-size:14px">You get back</span><span class="mini g" style="height:16px">3 items</span><span style="flex:1"></span><span class="mini" style="height:16px">+12 XP</span></div>
-    <div style="display:flex;align-items:center;gap:5px;margin-top:6px">
+  <!-- ===== what you get back: one row of chips, the rules behind the info button ===== -->
+  <section class="card" aria-label="Returns for the 3 selected items" style="position:absolute;left:10px;right:10px;top:484px;height:88px;padding:0 2px">
+    <div style="display:flex;align-items:center;gap:6px;margin-top:-4px"><span class="st" style="font-size:14px">You get back</span><span class="mini g" style="height:16px">3 items</span><span class="mini" style="height:16px">+12 XP</span><span style="flex:1"></span><button class="info inrow" type="button" aria-label="Salvage returns: Mortal 10, Spirit 210, Earth 4,900 Spirit Stones; Earth adds 1 ore of its tier; enhanced pieces return half their Refining Stones; Heaven has a 10% Dao Pattern Stone chance, Immortal always gives 1"><img src="/_blob/40d2177b181d2e5bdc7b053286442c46" alt=""></button></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
       <span class="pill" style="height:26px;padding-right:9px"><img src="/_blob/5577fd3a7a73fbe5a53552e73fbd0b54" alt="Spirit Stones" width="20" height="20"><b class="gold">5,120</b></span>
-      <span class="pill" style="height:26px;padding-right:8px"><img src="/_blob/7df5e8d8a127b12db2252985cca2b92c" alt="Refining Stones" width="20" height="20"><b class="gold">7</b><span class="mini" style="height:14px;padding:0 4px;font-size:9px;border-color:#5FD3E0;color:#C8FBFF">30% +1</span></span>
+      <span class="pill" style="height:26px;padding-right:9px"><img src="/_blob/7df5e8d8a127b12db2252985cca2b92c" alt="Refining Stones" width="20" height="20"><b class="gold">7</b></span>
       <span class="pill" style="height:26px;padding-right:8px"><img src="/_blob/d6be0d1c3e66eea4e8347076d33971ea" alt="Spirit Crystal" width="20" height="20"><b class="gold">1</b><span class="body" style="font-size:10px;color:#9A8A7A">T3 ore</span></span>
     </div>
-    <span class="body" style="display:block;margin-top:5px;font-size:10px;color:#E9D9C0;line-height:1.2;white-space:nowrap">Mortal 10 · Spirit 210 · Earth 4,900 stones · Earth adds <b class="jadet">1 ore of its tier</b></span>
-    <span class="body" style="display:block;margin-top:2px;font-size:10px;color:#E9D9C0;line-height:1.2;white-space:nowrap">The +2 Bracers return <b class="jadet">half the Refining Stones</b> spent on them (3)</span>
-    <span class="body" style="display:block;margin-top:2px;font-size:9.5px;color:#9A8A7A;line-height:1.2;white-space:nowrap">Heaven: 10% Dao Pattern Stone · Immortal: 1 Dao Pattern Stone</span>
   </section>
 
-  <!-- rarity confirm -->
-  <div style="position:absolute;left:14px;right:14px;top:604px;display:flex;align-items:center;gap:7px;padding:3px 8px;height:32px;box-sizing:border-box;border-radius:9px;background:rgba(90,10,4,.5);border:1.5px solid #E0533D">
-    <img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt="" width="20" height="20">
-    <span class="body" style="font-size:10.5px;color:#FFD9C8;line-height:1.15;flex:1;white-space:nowrap"><b style="color:#FFFFFF">1 Earth item</b> picked · it asks first</span>
-    <span class="st thin" style="font-size:10.5px;color:#FFD9C8">Confirm Earth+</span>
-    <button type="button" class="tbtn" role="switch" aria-checked="true" aria-label="Confirm before salvaging Earth rarity and above"><img src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt=""></button>
+  <!-- the Earth+ confirm toggle and the sealed auto-salvage, as chips -->
+  <div style="position:absolute;left:10px;right:10px;top:582px;display:flex;align-items:center;justify-content:space-between">
+    <button class="cbtn" type="button" role="switch" aria-checked="true" aria-label="Confirm before salvaging Earth rarity and above: on. 1 Earth item is picked"><span class="ch"><img src="/_blob/ba03712aca65ef841a6c1675db85d270" alt="" width="18" height="18"><span>Confirm Earth+</span><img src="/_blob/ba2014061140351b8af9c4ddb2af52fa" alt="" width="40" height="20"></span></button>
+    <a class="cbtn lk" href="#autosalvage" aria-label="Auto-salvage, locked: salvage 200 items by hand for the achievement Hoarder's Regret, 61 of 200"><span class="ch"><img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="16" height="16"><span>Auto-salvage 61/200</span></span></a>
   </div>
-
-  <!-- auto-salvage, sealed behind the achievement -->
-  <a class="parch" href="#autosalvage" aria-label="Auto-salvage, locked: salvage 200 items by hand for the achievement Hoarder's Regret, 61 of 200" style="position:absolute;left:10px;right:10px;top:644px;height:60px;padding:0 2px;text-decoration:none;display:flex;align-items:center;gap:8px;filter:saturate(.8)">
-    <span class="pseal" style="width:30px;height:30px;font-size:10.5px;flex:none">自<br>动</span>
-    <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;margin-top:-2px">
-      <span style="display:flex;align-items:center;gap:6px"><span class="disp ink" style="font-size:13px;line-height:1">Auto-salvage</span><span class="mini" style="height:15px;background:#FBF1DC;border-color:#B0281A;color:#B0281A">Hoarder's Regret</span></span>
-      <span style="display:flex;align-items:center;gap:6px"><span class="body ink2" style="font-size:10px;line-height:1;white-space:nowrap">Salvage 200 by hand</span><span class="bar" style="flex:1;height:8px;border-color:#B0281A"><span style="width:30.5%"></span></span><span class="disp" style="font-size:11px;color:#B0281A;line-height:1">61 / 200</span></span>
-    </span>
-    <img src="/_blob/5749092d77a732fd710a8ec61cdb778b" alt="" width="22" height="22" style="flex:none">
-  </a>
 
   <!-- ===== actions: select all · SALVAGE · filters ===== -->
   <button class="act help" type="button" aria-label="Select every unlocked Spirit-or-lower item" style="position:absolute;left:62px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14 17l2.5 2.5L21 15"/></svg><span class="lab st thin" style="font-size:11px">Select all</span></button>
@@ -293,7 +289,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><path d="M14 22h36l-4 30H18z" fill="#FFF6C8" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/><path d="M22 30v16M32 30v16M42 30v16" stroke="#C07A3E" stroke-width="3" stroke-linecap="round"/><path d="M10 22h44" stroke="#2A1008" stroke-width="4" stroke-linecap="round"/><path d="M26 14h12l2 8H24z" fill="#FFF6C8" stroke="#2A1008" stroke-width="3" stroke-linejoin="round"/><path d="M50 8l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#FFFFFF"/></svg>
     <span class="lab st" style="font-size:16px">Salvage ×3</span>
   </button>
-  <button class="act help" type="button" aria-label="Filters: rarity, tier, slot, set pieces" style="position:absolute;left:276px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg><span class="lab st thin" style="font-size:11px">Filters</span></button>
+  <button class="act help" type="button" aria-label="Filters: rarity, tier, slot, set pieces; auto-salvage rules once unlocked" style="position:absolute;left:276px;top:734px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg><span class="lab st thin" style="font-size:11px">Filters</span></button>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
