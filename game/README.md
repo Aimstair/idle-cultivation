@@ -24,8 +24,9 @@ flutter pub get
 - Board states for screenshots (dev only, never saved): `?board=F01` (Hub), `F02` (Train), `F03` (gate), `F04` (not enough), `F06` (realm up), `F10` (Battle), `F16` (boss), `F30` (Gear), `F61` (offline). The old `?demo=hub|train|...` still works.
 
 ## Release (Play internal testing)
-1. Once: `powershell -ExecutionPolicy Bypass -File game	ool\make_upload_key.ps1` (creates the upload key and `android/key.properties`; back both up off the PC).
-2. Each upload: `powershell -ExecutionPolicy Bypass -File game	oolelease.ps1` (M1 assets, build number +1, obfuscated prod AAB), then upload the AAB in the Play Console.
+1. Once: `powershell -ExecutionPolicy Bypass -File game\tool\make_upload_key.ps1` (creates the upload key and `android/key.properties`; back both up off the PC).
+2. Each upload: `powershell -ExecutionPolicy Bypass -File game	ool
+elease.ps1` (M1 assets, build number +1, obfuscated prod AAB), then upload the AAB in the Play Console.
 
 ## Saves
 Save v2 (`lib/core/state/save_codec.dart`): `life` + `eternal` sections with a sha256 checksum, migrated from older versions; on phones a file in the app documents dir with two rotating backups (`lib/app/services/save_store.dart`). The M0 save is imported once.
