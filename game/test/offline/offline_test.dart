@@ -40,6 +40,12 @@ void main() {
   test('F61 data: time bands per activity and place, Max Qi/HP grown, spoils, life-skill output, injuries healed', () {
     final sim = simOf(fixtureRoutine());
     sim.s.injuries.add(Injury(InjuryType.qiDeviation, 600));
+    // a body that trails the zone (Max HP below the zone's reference), so Battle steps end at the retreat
+    // point rather than at the 1 h Battle-step limit (field monsters hit for ~the reference Tempering rate)
+    sim.s.bodyStage = 0;
+    sim.s.bodyLayer = 5;
+    sim.s.hpMax = 500;
+    sim.s.hp = sim.hpMaxEff;
     final sum = sim.simulateOffline(6 * 3600);
     final acts = {for (final b in sum.bands) b.activity};
     expect(acts, {Activity.battle, Activity.train, Activity.meditate});

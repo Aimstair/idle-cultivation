@@ -30,9 +30,13 @@ void main() {
     final p = sim.tribulationPreview()!;
     expect(p.strikeDamage.length, 3);
     expect(p.resistParts, {'Copper Skin': 0.05});
-    // "Heaven asks": at the recommended Max HP from full HP the strikes take about 80% of it
-    expect(p.totalDamage / d.recHp, inInclusiveRange(0.75, 0.85));
-    expect(p.recDef, closeTo(sim.def, 1e-6), reason: 'the intended body is Iron Bone 5, which this cultivator has');
+    // "Heaven asks": three strikes of ~43.5% of the recommended Max HP (one Healing Pill needed there)
+    expect(p.totalDamage / d.recHp, inInclusiveRange(1.25, 1.36));
+    // the recommended DEF is the intended body (Iron Bone 3) plus its robe: not a tiny number
+    expect(p.recDef, closeTo(baseDef * 1.06 * 1.06 * 1.4 + d.recGearDef, 1e-6));
+    expect(p.recDef, greaterThan(15));
+    // on the intended cultivator one strike takes strikeShare of recHp
+    expect(sim.tribStrikeDamage(d, 0, defense: d.recDef), closeTo(d.strikeShare * d.recHp, 1e-6));
   });
 
   test('win: GC 1, Max Qi jumps, HP keeps the damage, first-clear rewards once', () {
@@ -92,13 +96,13 @@ void main() {
   });
 
   test('Healing Pills auto-fire below the 40% threshold and can turn a loss into a win', () {
-    final none = pending(9000);
-    expect(none.tribulationPreview()!.survival, lessThan(0.05));
-    final sim = pending(9000);
+    final none = pending(11000);
+    expect(none.tribulationPreview()!.survival, lessThan(0.40));
+    final sim = pending(11000);
     sim.addItem('healing_pill', count: 2);
     final p = sim.tribulationPreview()!;
     expect(p.healingPills, 2);
-    expect(p.survival, greaterThan(0.95));
+    expect(p.survival, greaterThan(0.90));
     expect(sim.resolveTribulationNow(), true);
     expect(sim.count('healing_pill'), 1);
     expect(sim.events.any((e) => e.type == 'tribHeal'), true);
@@ -132,5 +136,51 @@ void main() {
     expect(sim.s.tribPending, 'trib1');
     expect(sim.tribulationActive, false);
     expect(sim.events.any((e) => e.type == 'refillDone'), true);
+  });
+
+  test('F21 balance: the typical GC-entry body faces a real but fair risk; pills help, Train fixes it', () {
+    // the typical player of the playthrough bot at GC entry: Iron Bone 3, Max HP ~1.12x what Heaven asks
+    // (F21: needed 36.0K, yours 40.4K), DEF ~30 with a T2 robe, 3 Healing Pills (F21: "3 owned")
+    final d = tribulations['trib1']!;
+    Sim typical({required double hpShare, int pills = 3}) {
+      final sim = pending(1.12 * d.recHp, hp: hpShare * 1.12 * d.recHp)
+        ..s.bodyLayer = 3;
+      if (pills > 0) sim.addItem('healing_pill', count: pills);
+      return sim;
+    }
+
+    final after = typical(hpShare: 0.82).tribulationPreview()!; // F21: 33.1K / 40.4K "not full"
+    expect(after.rating, TribRating.fair, reason: 'F21: 61% Fair from the current HP');
+    expect(after.survival, inInclusiveRange(0.55, 0.75));
+    expect(after.ratingAtFull, TribRating.good, reason: 'F21: "Train to full first and it becomes Good"');
+    expect(after.survivalAtFull, inInclusiveRange(0.80, 0.95));
+    // pills help but do not trivialise: without them the same body is Low, with 8 it is no better than with 3
+    expect(typical(hpShare: 1, pills: 0).tribulationPreview()!.rating, TribRating.low);
+    expect(typical(hpShare: 1, pills: 8).tribulationPreview()!.survival, closeTo(after.survivalAtFull, 0.03));
+    // at exactly what Heaven asks, full HP and pills give a Fair-to-Low shot
+    final rec = pending(d.recHp)..s.bodyLayer = 3;
+    rec.addItem('healing_pill', count: 3);
+    expect(rec.tribulationPreview()!.survival, inInclusiveRange(0.35, 0.65));
+    // postponing to Train grows Max HP (no cap): +30% makes it Certain even without pills
+    expect(typical(hpShare: 1, pills: 3).tribulationPreview(hp: null)!.survival, greaterThan(after.survival));
+    final trained = pending(1.12 * 1.3 * d.recHp)..s.bodyLayer = 3;
+    trained.addItem('healing_pill', count: 3);
+    expect(trained.tribulationPreview()!.rating, TribRating.certain);
+  });
+
+  test('F21 balance: the estimate matches the real fight (win share over many fights)', () {
+    final d = tribulations['trib1']!;
+    var wins = 0;
+    const n = 200;
+    double? est;
+    for (var k = 0; k < n; k++) {
+      final sim = pending(1.12 * d.recHp, hp: 0.82 * 1.12 * d.recHp)
+        ..s.bodyLayer = 3
+        ..s.rng = Rng(1000 + k);
+      sim.addItem('healing_pill', count: 3);
+      est ??= sim.tribulationPreview()!.survival;
+      if (sim.resolveTribulationNow()) wins++;
+    }
+    expect(wins / n, closeTo(est!, 0.10));
   });
 }

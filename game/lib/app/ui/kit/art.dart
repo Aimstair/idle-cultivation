@@ -1,16 +1,13 @@
 // Image helper and 9-slice frames.
 //
-// Paths: every image comes from the M1 WebP set made by `py tool/build_assets.py --m1` (list in
+// Paths: every image comes from the M1 WebP set made by `py tool/build_assets.py` (list in
 // tool/assets_m1.txt, pubspec entries from tool/pubspec_m1.yaml):
 //   Art.ui('hub/menu')                   -> assets/m1/ui/hub/menu.webp     (2.0x/3.0x variants only;
 //                                           Flutter picks the variant for the device pixel ratio)
 //   Art.bg('grounds/ground04_...')       -> assets/m1/bg/grounds/....webp  (one 2x file, BoxFit.cover)
 //   Art.char('hero_m_meditate')          -> assets/m1/chars/hero_m_meditate.webp (trimmed to alpha)
 //   Art.vfx('arts/vfx_vine_bind_ground') -> assets/m1/vfx/arts/....webp
-// While screens migrate, `KitImage` falls back to the M0 PNG in assets/img/ (by basename, or the
-// `legacy` name given) when an M1 file is missing, so a half-built asset folder never shows a hole.
-// Images are always M1 now; `--dart-define=M1_ASSETS=true` only switches the audio (OGG in
-// assets/m1/audio/ instead of the M0 WAVs, see app/audio.dart).
+// A missing file draws an empty box of the same size (run `py tool/build_assets.py` after art changes).
 
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
@@ -22,9 +19,6 @@ abstract final class Art {
   static String bg(String p) => '$root/bg/$p.webp';
   static String char(String id) => '$root/chars/$id.webp';
   static String vfx(String p) => '$root/vfx/$p.webp';
-  /// The M0 PNG of the same art (`assets/img/<name>.png`).
-  static String legacy(String name) => 'assets/img/$name.png';
-  static String _base(String path) => path.split('/').last.split('.').first;
 }
 
 /// `<img>` of the boards: an M1 asset at a fixed box, with an optional CSS-like drop shadow
@@ -33,14 +27,13 @@ class KitImage extends StatelessWidget {
   final String path;
   final double? width, height;
   final BoxFit fit;
-  final String? legacy;
   final double opacity;
   final Offset? dropShadow;
   final Color dropColor;
   final ColorFilter? filter;
   final Alignment alignment;
   final String? semanticLabel;
-  const KitImage(this.path, {super.key, this.width, this.height, this.fit = BoxFit.fill, this.legacy, this.opacity = 1,
+  const KitImage(this.path, {super.key, this.width, this.height, this.fit = BoxFit.fill, this.opacity = 1,
       this.dropShadow, this.dropColor = K.shadow40, this.filter, this.alignment = Alignment.center, this.semanticLabel});
 
   Widget _img(BuildContext context, {Color? tint}) => Image.asset(
@@ -55,10 +48,7 @@ class KitImage extends StatelessWidget {
         gaplessPlayback: true,
         excludeFromSemantics: semanticLabel == null,
         semanticLabel: semanticLabel,
-        errorBuilder: (c, e, s) => Image.asset(legacy == null ? Art.legacy(Art._base(path)) : Art.legacy(legacy!),
-            width: width, height: height, fit: fit, alignment: alignment, color: tint,
-            colorBlendMode: tint == null ? null : BlendMode.srcIn, filterQuality: FilterQuality.medium,
-            errorBuilder: (c, e, s) => SizedBox(width: width, height: height)),
+        errorBuilder: (c, e, s) => SizedBox(width: width, height: height),
       );
 
   @override

@@ -114,7 +114,7 @@ void main() {
     s.hp = -1;
     sim.advance(0.1);
     expect(s.zoneWins, [20, 0, 0]);
-    expect(s.activity, Activity.train);
+    expect(s.activity, Activity.meditate, reason: 'a Mortal Body (MO 9) rests on Meditate: Train opens at QC 1');
     expect(s.injuries.where((i) => i.type == InjuryType.internalInjury).length, 1);
 
     // boss: lose -> zone 3, progress kept, cooldown before the next attempt
@@ -141,7 +141,7 @@ void main() {
     sim.advance(1);
     s.hp = s.hpMax * 0.2;
     sim.advance(0.1);
-    expect(s.activity, Activity.train);
+    expect(s.activity, Activity.meditate, reason: 'a Mortal Body (MO 9) rests on Meditate: Train opens at QC 1');
     expect(s.zoneWins, [20, 6, 0]);
 
     final s2 = refState(8)

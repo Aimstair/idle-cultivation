@@ -13,6 +13,12 @@ const routineMaxSteps = 3;
 /// A "full" condition holds only after the step has run this long, so a loop whose pools are already
 /// full can't flip every tick (Vessel v2 has no cap; assumption, 1 min).
 const routineMinFullSeconds = 60.0;
+/// A Battle step "until HP below X%" also ends after this long (playthrough hardening 2026-10-22,
+/// assumption): in a zone the cultivator over-powers, base regen covers the damage (A7 "Easy zones last
+/// longer", A11 "dmgPerFight <= 0 -> never retreats"), so without a limit the step never ends and the
+/// loop stops cultivating (no Train or Meditate step ever runs again, online or offline). One hour
+/// matches the Battle steps of boards F60/F61.
+const routineBattleMaxSeconds = 3600.0;
 
 /// The three presets of F60 / 14-UI-Tutorial §2.6. Locations default to where you are / your best ground.
 RoutineDef routinePreset(String id, {double retreat = retreatDefault}) => switch (id) {
@@ -221,16 +227,21 @@ extension SimRoutines on Sim {
     final st = routineStepNow;
     if (st == null) return double.infinity;
     if (st.until == 'minutes') return math.max(0, st.v * 60 - s.routineT);
+    if (st.until == 'hpBelow' && st.act == Activity.battle.index) return math.max(0, routineBattleMaxSeconds - s.routineT);
     final minLeft = math.max(0.0, routineMinFullSeconds - s.routineT);
     if (st.until == 'hpFull' && s.activity == Activity.train) return math.max(minLeft, _secondsToHpNow(hpMaxEff));
     if (st.until == 'qiFull' && s.activity == Activity.meditate) return math.max(minLeft, _secondsToQiNow(s.qiMax));
     return double.infinity;
   }
 
+  /// A Battle step that has run [routineBattleMaxSeconds] (see there).
+  bool _routineBattleTimedOut(RoutineStep st) =>
+      st.act == Activity.battle.index && st.until == 'hpBelow' && s.routineT >= routineBattleMaxSeconds - 1e-9;
+
   bool _routineConditionMet(RoutineStep st) {
     switch (st.until) {
       case 'hpBelow':
-        return s.hp < st.v * hpMaxEff;
+        return s.hp < st.v * hpMaxEff || _routineBattleTimedOut(st);
       case 'hpFull':
         return s.routineT >= routineMinFullSeconds - 1e-9 && s.hp >= hpMaxEff - 1e-6;
       case 'qiFull':
@@ -264,7 +275,7 @@ extension SimRoutines on Sim {
       } else if (s.activity != Activity.train) {
         _routineActivity(Activity.train);
       }
-      if (st.until == 'minutes' && _routineConditionMet(st)) _nextRoutineStep();
+      if ((st.until == 'minutes' && _routineConditionMet(st)) || _routineBattleTimedOut(st)) _nextRoutineStep();
       return;
     }
     if (act == Activity.battle && s.routineFought && s.activity != Activity.battle) {

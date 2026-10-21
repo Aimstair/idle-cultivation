@@ -149,7 +149,7 @@ extension SimZones on Sim {
       if (boss) c.s.qi = c.s.qiMax;
       c._clearFightStatus();
       c.s.artCd.clear();
-      final e = c.makeEnemy(id, power, dmgF: boss ? cr.calibBossDmg : 1);
+      final e = c.makeEnemy(id, power, dmgF: boss ? cr.calibBossDmg : 1, field: !boss);
       c._startFight(e, power);
       final hp0 = c.s.hp;
       var r = FightResult.none;
@@ -178,7 +178,10 @@ extension SimZones on Sim {
     }
     if (boss) drops += m.bossSig.values.fold(0.0, (a, b) => a + b);
     final band = (s.resumePct - s.retreatPct) * hpMaxEff;
-    final retreat = dpf <= 1e-9 ? double.infinity : band / dpf * (ft + respawnDelay);
+    // net HP lost per fight cycle: the fight's damage (base regen during it included) minus the base
+    // regen of the 1 s respawn gap; in a zone you over-power it can reach 0 (A11: never retreats)
+    final net = dpf - temperNow * baseRegen * respawnDelay;
+    final retreat = net <= 1e-9 ? double.infinity : band / net * (ft + respawnDelay);
     final est = CombatEstimate(winRate, ft, dpf, kpm, kpm * 60 * spk, kpm * 60 * drops, retreat);
     if (cr.est.length > 64) cr.est.clear();
     cr.est[key] = est;

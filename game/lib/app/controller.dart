@@ -21,6 +21,7 @@ import 'ui/vm/m1_fixture.dart';
 import 'ui/vm/life_fixture.dart';
 import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
+import 'ui/vm/onboarding.dart';
 
 class Toast {
   final String kind, text;
@@ -63,14 +64,20 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     } catch (e) {
       storageError = '$e';
     }
-    await AppPrefs.i.load(demo: demo != null); // app-side settings and onboarding flags (services/prefs.dart)
-    if (demo != null) _demo(demo);
+    await AppPrefs.i.load(demo: demo != null); // device settings (services/prefs.dart)
+    if (demo != null) {
+      _demo(demo);
+      // board demos show no tutorial (the F64 fixtures turn it on); the tap hints show as on F01/F02
+      if (!ShellDirector.fixtureTutorial) state.tutorialSkipped = true;
+      state.playerId = '7F3K-92QA';
+    }
     // a fresh install starts at character creation (F63)
     if (demo == null && saves.isEmpty && storageError == null) initialRoute ??= '/create';
     // newest first; a corrupt main file falls back to bak1, then bak2 (M1-PLAN §2.4)
     for (final raw in saves) {
       try {
         state = SaveCodec.decode(raw);
+        AppPrefs.i.migrateInto(state); // brush name, dye, tutorial and tips from an older build's prefs (once)
         sim = Sim(state);
         final away = (DateTime.now().millisecondsSinceEpoch - state.lastSaveMs) / 1000.0;
         if (away > 60) await _offline(away);
@@ -81,6 +88,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         sim = Sim(state);
       }
     }
+    if (demo == null && state.playerId.isEmpty) state.playerId = AppPrefs.newPlayerId();
     _drainNotices();
     ready = true;
     _ticker = vsync.createTicker(_onTick)..start();
@@ -295,12 +303,17 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  /// Key actions save soon after (M1-PLAN §2.4: breakthroughs, purchases, rebirth, first clears).
+  static const _saveAfter = {'levelUp', 'realmUp', 'bodyUp', 'bodyStageUp', 'btFail', 'tribulationWon', 'tribulationLost', 'rebirth',
+    'purchase', 'jadeSpent', 'bossDefeated', 'unlocked', 'dungeonEnd', 'forged', 'pavilionBuy', 'routineSaved'};
+
   void _route() {
     final evs = List<SimEvent>.of(sim.events);
     sim.events.clear();
     final fast = timeScale > 10;
     for (final e in evs) {
       modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
+      if (_saveAfter.contains(e.type)) saveSoon();
       switch (e.type) {
         case 'notice':
           _toast(e.d['kind'], e.d['text']);
@@ -388,6 +401,17 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  Timer? _saveTimer;
+
+  /// Saves within a second (several key actions in a row share one write).
+  void saveSoon() {
+    if (demoMode || !ready) return;
+    _saveTimer ??= Timer(const Duration(seconds: 1), () {
+      _saveTimer = null;
+      save();
+    });
+  }
+
   Future<void> save() async {
     if (demoMode) return;
     state.lastSaveMs = DateTime.now().millisecondsSinceEpoch;
@@ -400,12 +424,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> resetSave() async {
     await store.clear();
-    state = GameState();
+    final id = state.playerId;
+    state = GameState()..playerId = id; // a fresh start: creation (F63) and the tutorial again, same player id
     sim = Sim(state);
     toasts.clear();
     modals.clear();
     audio.setScene('hub');
-    AppPrefs.i.reset(); // a fresh install: creation (F63) and the tutorial again
     router?.go('/create');
     notifyListeners();
   }
@@ -418,13 +442,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.detached) save();
+    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.hidden || s == AppLifecycleState.detached) save();
   }
 
   @override
   void dispose() {
     _ticker?.dispose();
     _autosave?.cancel();
+    _saveTimer?.cancel();
     save();
     super.dispose();
   }

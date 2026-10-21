@@ -73,7 +73,7 @@ class _F67SettingsState extends State<F67Settings> {
           (148, [
             _row(const Glyph(_cloud, size: 15, color: K.dim), t.seCloud, BtnBox(tone: BtnTone.off, width: 64, height: 26, side: 12,
                 child: St.thin(t.seLink, size: 10.5, color: K.muted)), sub: t.seCloudSoon),
-            _row(null, t.seExport, _value(p.playerId, () => setState(() {
+            _row(null, t.seExport, _value(s.playerId, () => setState(() {
                   exportCode = exportSaveCode(SaveCodec.encode(s, savedAt: DateTime.now().millisecondsSinceEpoch));
                   g.audio.sfx('ui_tap');
                 }))),

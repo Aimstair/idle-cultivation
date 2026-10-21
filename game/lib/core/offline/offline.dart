@@ -283,12 +283,14 @@ extension SimOffline on Sim {
     // Auto-Breakthrough: the moment current covers the next cost
     if (autoBreakthroughActive) {
       if (s.level < 9 && s.tribPending == null && qiStatus == BtStatus.short) at(_secondsToQiNow(qiCost) + eps);
-      if (bodyUnlocked && s.bodyLayer < 9 && bodyStatus == BtStatus.short) at(_secondsToHpNow(bodyCost) + eps);
+      if (bodyUnlocked && s.bodyLayer < 9 && s.tribPending == null && bodyStatus == BtStatus.short) at(_secondsToHpNow(bodyCost) + eps);
     }
     // the default routine's resume point, Postpone & refill, the Routine's conditions
     // the default routine's resume check runs before mastery XP in step(), so the segment stops just short
     // of it and the switch happens in a normal 100 ms step (as in the fine replay)
-    if (s.activity == Activity.train && s.routineReturnToBattle && !s.routineOn) at(_secondsToHpNow(s.resumePct * hpMaxEff) - eps);
+    if ((s.activity == Activity.train || (s.activity == Activity.meditate && !bodyUnlocked)) && s.routineReturnToBattle && !s.routineOn) {
+      at(_secondsToHpNow(s.resumePct * hpMaxEff) - eps);
+    }
     if (s.refillPlan == 1 && s.activity == Activity.train) at(_secondsToHpNow(hpMaxEff) + eps);
     if (s.refillPlan == 2 && s.activity == Activity.meditate) at(_secondsToQiNow(s.qiMax) + eps);
     if (s.routineOn) {
@@ -390,6 +392,7 @@ extension SimOffline on Sim {
       at(v);
     }
     if (st != null && st.until == 'minutes') at(st.v * 60 - s.routineT);
+    if (st != null && st.until == 'hpBelow' && s.routineOn) at(routineBattleMaxSeconds - s.routineT);
     return math.max(0, d);
   }
 
@@ -405,7 +408,7 @@ extension SimOffline on Sim {
     for (var i = 0; i < n; i++) {
       if (s.zone != zone0 || s.mapIdx != map0 || s.zone > 2) break;
       final z = curMap.zones[s.zone];
-      _onMapWin(makeEnemy(s.rng.pick(z.roster), z.power));
+      _onMapWin(makeEnemy(s.rng.pick(z.roster), z.power, field: true));
     }
     if (s.zone == zone0 && s.mapIdx == map0) {
       enemy = keep;

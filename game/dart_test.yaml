@@ -1,0 +1,4 @@
+tags:
+  playthrough:
+    # The full M1 playthrough bot (test/playthrough/): slow; CI may skip it with --exclude-tags playthrough.
+    timeout: 10m

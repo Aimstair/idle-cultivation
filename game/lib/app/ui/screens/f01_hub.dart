@@ -6,7 +6,6 @@ import 'package:flutter/widgets.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
-import '../../sheets.dart';
 import '../modals/breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
@@ -30,7 +29,7 @@ class F01Hub extends StatelessWidget {
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
         // ===== painted world: the Meditation Site, darkened under the top bar and the tiles
-        Positioned.fill(child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter, legacy: ground.image)),
+        Positioned.fill(child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter)),
         const Positioned(left: 0, top: 0, width: 390, height: 130, child: IgnorePointer(child: ColoredBox(color: Color(0x381E1428)))),
         const Positioned(left: 0, top: 610, width: 390, height: 234, child: IgnorePointer(child: ColoredBox(color: Color(0x521E1428)))),
         // realm aura (circle 195,400 r150)
@@ -58,7 +57,7 @@ class F01Hub extends StatelessWidget {
                 label: t.heroTapLabel,
                 child: HeroTap(
                   g,
-                  child: glowImage(Art.char(hero), heroBox, const Color(0x8CFFECBE), 14, legacy: hero),
+                  child: glowImage(Art.char(hero), heroBox, const Color(0x8CFFECBE), 14),
                 ),
               ),
             ))),
@@ -97,31 +96,10 @@ class F01Hub extends StatelessWidget {
         // next goal bubble
         Positioned(left: 98, top: 84, child: _GoalBubble(vm.goal, t)),
 
-        // left rail
-        Positioned(left: 6, top: 90, child: RailIcon(icon: Art.ui('hub/map'), label: t.railMap, onTap: () => _grounds(context))),
-        Positioned(left: 6, top: 166, child: RailIcon(icon: Art.ui('hub/alchemy'), label: t.railAlchemy, badge: vm.alchemyBadge,
-            onTap: () => g.router?.push('/life/workers'))),
-        Positioned(left: 6, top: 242, child: RailIcon(icon: Art.ui('hub/gear'), label: t.railGear, badge: vm.gearBadge ? '!' : null,
-            onTap: () => g.openOverlay('character'))),
-        Positioned(left: 6, top: 318, child: vm.petsUnlocked
-            ? RailIcon(icon: Art.ui('hub/pets'), label: t.railPets, onTap: () => soon(context, g, t.railPets))
-            : RailIcon(icon: Art.ui('hub/pets'), label: vm.petsAt, locked: true, semantics: t.lockedUntil(t.railPets, vm.petsAt),
-                onTap: () => g.audio.sfx('ui_error'))),
-        Positioned(left: 6, top: 394, child: RailIcon(icon: Art.ui('hub/mail'), label: t.railMail, badge: vm.mailBadge,
-            onTap: () => soon(context, g, t.railMail))),
-        if (vm.starterOffer)
-          Positioned(left: 6, top: 484, child: RailIcon(icon: Art.ui('hub/starter'), label: t.railStarter, bestValueTag: t.tagBestValue,
-              motion: RailMotion.wobble, onTap: () => openStarterOffer(g))),
-
-        // right rail (84 px pitch so a status tag never touches the label above)
-        Positioned(left: 320, top: 90, child: RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge,
-            onTap: () => soon(context, g, t.railQuests))),
-        Positioned(left: 320, top: 174, child: RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null,
-            onTap: () => openShop(g))),
-        Positioned(left: 320, top: 258, child: RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway,
-            onTap: () => soon(context, g, t.railEvent))),
-        Positioned(left: 320, top: 342, child: RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth'))),
-        Positioned(left: 320, top: 426, child: RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => soon(context, g, t.railRanks))),
+        // side rails (14-UI-Tutorial §1.3): icons appear as their systems unlock (00-Registry §1), stacked
+        // at the board's pitch; Pets shows locked until NS 1; the M2 systems (Mail, Event, Ranks) stand as
+        // on the board. None during the first tutorial steps (F64 board).
+        if (vm.railsShown) ..._rails(context, vm, t),
 
         // Qi gauge: current / max, no HP pillar on the Hub, no cap, no cost hint
         Positioned(left: 290, top: 296, child: PoolPillar(current: vm.qi, max: vm.qiMax, qi: true, width: 24, height: 206, glow: true,
@@ -146,7 +124,7 @@ class F01Hub extends StatelessWidget {
             const SizedBox(width: 7),
             St(fmtMult(vm.meditateMult), size: 12.5, color: K.goldEdge),
           ]),
-          onTap: () => _grounds(context),
+          onTap: () => openGrounds(g, 'meditate'),
           semantics: t.meditateGroundLabel(ground.name, fmtNum(vm.qiRate), fmtMult(vm.meditateMult)),
         )),
 
@@ -175,9 +153,44 @@ class F01Hub extends StatelessWidget {
     );
   }
 
-  void _grounds(BuildContext context) {
-    g.audio.sfx('ui_tap');
-    showGrounds(context, g);
+  List<Widget> _rails(BuildContext context, PlayVm vm, L10n t) {
+    final left = <(Widget, double)>[
+      if (vm.mapRail) (RailIcon(icon: Art.ui('hub/map'), label: t.railMap, onTap: () {
+        g.audio.sfx('ui_tap');
+        g.router?.push('/map');
+      }), 0),
+      if (vm.alchemyRail) (RailIcon(icon: Art.ui('hub/alchemy'), label: t.railAlchemy, badge: vm.alchemyBadge,
+          onTap: () => g.router?.push('/life/workers')), 0),
+      if (vm.gearRail) (RailIcon(icon: Art.ui('hub/gear'), label: t.railGear, badge: vm.gearBadge ? '!' : null,
+          onTap: () => g.openOverlay('character')), 0),
+      (vm.petsUnlocked
+          ? RailIcon(icon: Art.ui('hub/pets'), label: t.railPets, onTap: () => soon(context, g, t.railPets))
+          : RailIcon(icon: Art.ui('hub/pets'), label: vm.petsAt, locked: true, semantics: t.lockedUntil(t.railPets, vm.petsAt),
+              onTap: () => g.audio.sfx('ui_error')), 0),
+      (RailIcon(icon: Art.ui('hub/mail'), label: t.railMail, badge: vm.mailBadge, onTap: () => soon(context, g, t.railMail)), 0),
+      // the Starter gift box sits 14 px lower for its "Best Value!" tag
+      if (vm.starterOffer) (RailIcon(icon: Art.ui('hub/starter'), label: t.railStarter, bestValueTag: t.tagBestValue,
+          motion: RailMotion.wobble, onTap: () => openStarterOffer(g)), 14),
+    ];
+    // right rail: 84 px pitch so a status tag never touches the label above
+    final right = <Widget>[
+      if (vm.questsRail) RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge, onTap: () => soon(context, g, t.railQuests)),
+      RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null, onTap: () => openShop(g)),
+      RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway, onTap: () => soon(context, g, t.railEvent)),
+      if (vm.rebirthRail) RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth')),
+      RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => soon(context, g, t.railRanks)),
+    ];
+    final out = <Widget>[];
+    var y = 90.0;
+    for (final (w, extra) in left) {
+      y += extra;
+      out.add(Positioned(left: 6, top: y, child: w));
+      y += 76;
+    }
+    for (var i = 0; i < right.length; i++) {
+      out.add(Positioned(left: 320, top: 90 + 84.0 * i, child: right[i]));
+    }
+    return out;
   }
 
   /// F01: a level breakthrough spends the cost when current Qi covers it (tap again to chain); a short

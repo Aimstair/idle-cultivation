@@ -20,7 +20,7 @@ Never invent names, prices or numbers. If something is missing, take it from the
 - `lib/core/` pure Dart (test enforces it; `package:crypto` allowed). `sim.dart` and `data.dart` are libraries of `part` files: `sim/*.dart` (extensions on `Sim`), `content/*.dart`, `balance/*.dart`. Keep the `Sim` facade.
 - `lib/app/ui/kit/` shared widgets ported from `_base.css`. Screens in `lib/app/ui/screens/fNN_name.dart`, modals in `lib/app/ui/modals/fNN_name.dart` (file name = board id).
 - Strings through ARB (`lib/l10n/app_en.arb`, `flutter gen-l10n`). English only.
-- Images: `assets/m1/...` WebP made by `py tool/build_assets.py --m1` (list in `tool/assets_m1.txt`; add art you need there and re-run). Use the kit's image helper, never hard-code `assets/img`.
+- Images: `assets/m1/...` WebP made by `py tool/build_assets.py` (list in `tool/assets_m1.txt`; add art you need there and re-run). Use the kit's image helper (`Art.ui/bg/char/vfx`). Audio is OGG in `assets/m1/audio/`. The M0 `assets/img` / `assets/audio` folders are gone from the app.
 - Run Python as `py`. Flutter: `C:\src\flutter\bin\flutter.bat` (bash: `/c/src/flutter/bin/flutter`).
 
 ## Checking your work

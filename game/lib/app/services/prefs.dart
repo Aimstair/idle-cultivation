@@ -1,30 +1,22 @@
-// App-side preferences and onboarding flags that the pure core has no fields for yet (F63 creation,
-// F64 tutorial, contextual tips, F67 Settings). Stored as one JSON string in shared_preferences, so they
-// survive app restarts but not a reinstall; they move into the save's `eternal` block (M1-PLAN §2.4:
-// `dyes`, `tutorial`) once the core grows the fields. Board demos use the defaults and never write.
+// Device-only settings (F67: volumes, Reduce Motion, Hold to auto-tap, notifications, quiet hours),
+// stored as one JSON string in shared_preferences. They stay on this phone and are not part of the save.
+// Identity and onboarding (brush name, robe dye, player id, tutorial progress, tips seen) live in the
+// save's `eternal` block (GameState, SaveCodec.eternalKeys) so cloud saves carry them; older installs
+// kept them here, and [migrateInto] moves them into the save once.
 
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/model.dart';
 
 class AppPrefs extends ChangeNotifier {
   static final i = AppPrefs();
   static const _key = 'idle_cultivation_prefs_v1';
 
   bool _demo = false;
-
-  // ---- identity (F63)
-  String dye = 'moon_white';
-  /// The brush name picked or matched at creation ("林月"); empty for a typed name without hanzi.
-  String nameHanzi = '';
-  /// Short player id shown in the Menu and Settings ("7F3K-92QA"); made once per install.
-  String playerId = '';
-
-  // ---- onboarding (F64 steps 0..6, 6 = done; tips shown once)
-  int tutorialStep = 0;
-  bool tutorialSkipped = false;
-  final Set<String> seen = {};
+  /// Identity/onboarding values an older build stored here (empty once migrated).
+  Map<String, dynamic> _legacy = const {};
 
   // ---- settings (F67)
   double music = .7, effects = .85, ambience = .5;
@@ -33,41 +25,58 @@ class AppPrefs extends ChangeNotifier {
   bool notifyOfflineCap = true, notifyRoutine = true;
   int quietFrom = 22, quietTo = 8;
 
-  bool get tutorialDone => tutorialSkipped || tutorialStep >= 6;
+  static const _identityKeys = {'dye', 'hz', 'id', 'tut', 'tutSkip', 'seen'};
 
   Future<void> load({bool demo = false}) async {
     _demo = demo;
-    if (demo) tutorialSkipped = true; // board demos show no tutorial (the F64 fixture turns it on)
-    if (!demo) {
-      try {
-        final raw = (await SharedPreferences.getInstance()).getString(_key);
-        if (raw != null) _fromJson(jsonDecode(raw) as Map<String, dynamic>);
-      } catch (_) {}
-    }
-    if (playerId.isEmpty) {
-      playerId = demo ? '7F3K-92QA' : _newId();
-      _persist();
-    }
+    if (demo) return;
+    try {
+      final raw = (await SharedPreferences.getInstance()).getString(_key);
+      if (raw != null) {
+        final j = jsonDecode(raw) as Map<String, dynamic>;
+        _legacy = {for (final e in j.entries) if (_identityKeys.contains(e.key)) e.key: e.value};
+        _fromJson(j);
+      }
+    } catch (_) {}
   }
 
-  static String _newId() {
+  /// A new short player id ("7F3K-92QA").
+  static String newPlayerId() {
     const a = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
     final r = math.Random.secure();
     String part(int n) => List.generate(n, (_) => a[r.nextInt(a.length)]).join();
     return '${part(4)}-${part(4)}';
   }
 
-  /// Changes something and saves.
+  /// One-time move of the identity/onboarding values an older build kept here into the save [s]
+  /// (only for a save that predates those keys, `s.legacyOnboarding`). A pre-tutorial save with no
+  /// stored progress is treated as past the tutorial. Returns true when [s] changed.
+  bool migrateInto(GameState s) {
+    if (!s.legacyOnboarding) return false;
+    final j = _legacy;
+    if (j['dye'] is String) s.dye = j['dye'] as String;
+    if (j['hz'] is String) s.nameHanzi = j['hz'] as String;
+    if (j['id'] is String && s.playerId.isEmpty) s.playerId = j['id'] as String;
+    if (j.containsKey('tut') || j.containsKey('tutSkip')) {
+      s.tutorialStep = (j['tut'] as num?)?.toInt() ?? 0;
+      s.tutorialSkipped = j['tutSkip'] as bool? ?? false;
+    } else if (s.realm > 0 || s.level > 2 || s.playSeconds > 600) {
+      s.tutorialSkipped = true; // saves from before the tutorial existed: nothing to teach
+    }
+    for (final f in (j['seen'] as List? ?? const [])) {
+      if (!s.tipsSeen.contains(f)) s.tipsSeen.add('$f');
+    }
+    s.legacyOnboarding = false;
+    _legacy = const {};
+    _persist(); // rewrites the stored map without the identity keys
+    return true;
+  }
+
+  /// Changes a setting and saves.
   void update(void Function(AppPrefs p) f) {
     f(this);
     _persist();
     notifyListeners();
-  }
-
-  bool once(String flag) {
-    if (seen.contains(flag)) return false;
-    update((p) => p.seen.add(flag));
-    return true;
   }
 
   void _persist() {
@@ -77,40 +86,21 @@ class AppPrefs extends ChangeNotifier {
   }
 
   Map<String, dynamic> _toJson() => {
-        'dye': dye, 'hz': nameHanzi, 'id': playerId, 'tut': tutorialStep, 'tutSkip': tutorialSkipped, 'seen': seen.toList(),
+        ..._legacy, // kept until migrated into a save
         'music': music, 'fx': effects, 'amb': ambience, 'rm': reduceMotion, 'hold': holdAutoTap,
         'nCap': notifyOfflineCap, 'nRoutine': notifyRoutine, 'qFrom': quietFrom, 'qTo': quietTo,
       };
 
   void _fromJson(Map<String, dynamic> j) {
     double d(String k, double def) => (j[k] as num?)?.toDouble() ?? def;
-    dye = j['dye'] as String? ?? dye;
-    nameHanzi = j['hz'] as String? ?? nameHanzi;
-    playerId = j['id'] as String? ?? playerId;
-    tutorialStep = j['tut'] as int? ?? 0;
-    tutorialSkipped = j['tutSkip'] as bool? ?? false;
-    seen
-      ..clear()
-      ..addAll((j['seen'] as List? ?? const []).cast<String>());
-    music = d('music', music);
-    effects = d('fx', effects);
-    ambience = d('amb', ambience);
+    music = d('music', .7);
+    effects = d('fx', .85);
+    ambience = d('amb', .5);
     reduceMotion = j['rm'] as bool? ?? false;
     holdAutoTap = j['hold'] as bool? ?? false;
     notifyOfflineCap = j['nCap'] as bool? ?? true;
     notifyRoutine = j['nRoutine'] as bool? ?? true;
     quietFrom = j['qFrom'] as int? ?? 22;
     quietTo = j['qTo'] as int? ?? 8;
-  }
-
-  /// Forget everything (debug "Reset save" starts a fresh install).
-  void reset() {
-    final id = playerId;
-    _fromJson(const {});
-    dye = 'moon_white';
-    nameHanzi = '';
-    playerId = id;
-    _persist();
-    notifyListeners();
   }
 }

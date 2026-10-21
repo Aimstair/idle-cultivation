@@ -7881,6 +7881,12 @@ abstract class L10n {
   /// **'Retreat · Train to full'**
   String get bvRetreatBanner;
 
+  /// Retreat banner before Body Cultivation opens (QC 1): the hero meditates to recover
+  ///
+  /// In en, this message translates to:
+  /// **'Retreat · Rest to full'**
+  String get bvRetreatRestBanner;
+
   /// Stage banner after a lost boss fight
   ///
   /// In en, this message translates to:
@@ -9266,6 +9272,54 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'1 entry'**
   String get dnOneEntry;
+
+  /// Injury stacks dialog title (Hub injury chip)
+  ///
+  /// In en, this message translates to:
+  /// **'Injuries'**
+  String get injuriesTitle;
+
+  /// Injury dialog row
+  ///
+  /// In en, this message translates to:
+  /// **'Qi Deviation ×{n}'**
+  String injQiDeviation(String n);
+
+  /// Injury dialog effect
+  ///
+  /// In en, this message translates to:
+  /// **'Qi rate ×0.8^{n} · ATK −{pct}%'**
+  String injQiDeviationEffect(String n, String pct);
+
+  /// Injury dialog row
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Injury ×{n}'**
+  String injInternal(String n);
+
+  /// Injury dialog effect
+  ///
+  /// In en, this message translates to:
+  /// **'Tempering ×0.8^{n} · DEF −{pct}%'**
+  String injInternalEffect(String n, String pct);
+
+  /// Injury dialog button
+  ///
+  /// In en, this message translates to:
+  /// **'Use Meridian Mending Pill ({n})'**
+  String injUseMending(String n);
+
+  /// Next Goal at Meridian Opening 1 (F64 board)
+  ///
+  /// In en, this message translates to:
+  /// **'Open your\nmeridians'**
+  String get goalOpenMeridians;
+
+  /// Next Goal: the next unlock
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {at}\nto unlock {name}'**
+  String goalUnlockAt(String at, String name);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

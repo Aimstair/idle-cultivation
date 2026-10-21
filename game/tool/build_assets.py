@@ -1,10 +1,10 @@
-"""Builds game/assets/ from the repo's art and audio (re-run after art changes).
+"""Builds game/assets/ from the repo's art and audio (re-run after art or audio changes).
 
-  py game/tool/build_assets.py                     M0 prototype: PNG + WAV into assets/img/ and assets/audio/
-  py game/tool/build_assets.py --m1 [--force]      M1 (M1-PLAN §7): WebP + OGG into assets/m1/, the Ma Shan Zheng
-                                                   subset into assets/fonts/, a size report against the §7.2 budget
-                                                   (exit 1 above it) and game/tool/pubspec_m1.yaml
+  py game/tool/build_assets.py [--force]   M1-PLAN §7: WebP + OGG into assets/m1/ (list in tool/assets_m1.txt), the
+                                           Ma Shan Zheng subset into assets/fonts/, a size report against the §7.2
+                                           budget (exit 1 above it) and game/tool/pubspec_m1.yaml
   --no-svg skips the SVG export, --no-audio skips the OGG encode (both skip up-to-date files anyway).
+  --m1 is accepted and ignored (the M0 PNG/WAV mode is gone; the app only reads assets/m1/).
 """
 import csv, glob, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
@@ -12,8 +12,6 @@ from PIL import Image
 
 GAME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(GAME)
-IMG = os.path.join(GAME, "assets", "img")
-AUD = os.path.join(GAME, "assets", "audio")
 M1 = os.path.join(GAME, "assets", "m1")
 PNG = os.path.join(GAME, "assets", "art")          # tools/export/export.js output (1x, 2.0x/, 3.0x/)
 FONTS = os.path.join(GAME, "assets", "fonts")
@@ -30,54 +28,6 @@ FONT_TEXT = ["design/screens/*.dc.html", "game/lib/**/*.dart", "game/lib/**/*.ar
              "content/01-Realms.md", "content/14-UI-Tutorial.md"]
 FONT_SRC, FONT_OUT = "MaShanZheng-Regular.ttf", "MaShanZheng-M1.ttf"
 FONTS_M1 = ["Baloo2-Bold.ttf", "Baloo2-ExtraBold.ttf", "Nunito-Bold.ttf", "Nunito-ExtraBold.ttf", FONT_OUT]
-
-
-# ---------- M0 ----------
-
-def sprite(src, name, height):
-    im = Image.open(os.path.join(ROOT, src)).convert("RGBA")
-    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
-    im = im.resize((round(height * im.width / im.height), height), Image.LANCZOS)
-    im.save(os.path.join(IMG, name + ".png"), optimize=True)
-    print(f"  {name}.png {im.size[0]}x{im.size[1]}")
-
-
-def build_m0():
-    os.makedirs(IMG, exist_ok=True)
-    os.makedirs(AUD, exist_ok=True)
-    # 1. vector art -> PNG (headless Chrome keeps the blur filters)
-    if "--no-svg" not in sys.argv:
-        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "export_png.py"), os.path.join(GAME, "tool", "assets_m0.txt"), IMG], check=True)
-    # 2. painted characters: trim to the alpha box, scale to 2x their on-screen height
-    H = "art/masters/hero_official/"
-    sprite(H + "m_battle_cutout.png", "hero_m_battle", 340)
-    sprite(H + "m_meditate_cutout.png", "hero_m_meditate", 640)
-    sprite(H + "m_stand_cutout.png", "hero_m_stand", 520)
-    # untrimmed stand for the portrait crop (the boards place a 150x225 image at -46,-14 in a 58x56 window)
-    _p = Image.open(os.path.join(ROOT, H + "m_stand_cutout.png")).convert("RGBA").resize((300, 450), Image.LANCZOS)
-    _p.save(os.path.join(IMG, "hero_m_portrait.png"), optimize=True)
-    sprite(H + "f_battle_cutout.png", "hero_f_battle", 340)
-    sprite(H + "f_meditate_cutout.png", "hero_f_meditate", 640)
-    M = "art/monsters/"
-    for src, name, h in [("B1.png", "mon_bamboo_snake", 190), ("m01_boar.png", "mon_wild_boar", 240), ("m01_rats.png", "mon_bamboo_rats", 180),
-                         ("m01_mistfox.png", "mon_mist_fox", 190), ("B4.png", "mon_viper_king", 380),
-                         ("m05_guardian.png", "mon_standin_tank", 220)]:
-        sprite(M + src, name, h)
-    # 3. audio
-    A = os.path.join(ROOT, "audio")
-    music = ["mus_hub_day", "mus_battle"]
-    sfx = ["ui_tap", "ui_claim", "ui_error", "ui_equip", "prg_level", "prg_bt_flash", "prg_fail_crack", "prg_meditate_start", "prg_train_start",
-           "hit_wood", "hit_earth", "hit_metal", "hit_water", "hit_crit", "atk_light", "miss", "enemy_death", "swarm_death", "enemy_spawn",
-           "loot_common", "loot_spirit", "loot_earth", "loot_heaven", "st_poison", "cast_wood", "cast_metal", "boss_roar_beast", "boss_death",
-           "boss_phase2", "map_seal_slam", "chest_open", "prg_injury", "shield_up"]
-    stingers = ["stg_breakthrough", "stg_realm", "stg_fail", "stg_boss_win", "stg_offline", "stg_unlock"]
-    for n in music:
-        shutil.copy(os.path.join(A, "music", n + ".wav"), os.path.join(AUD, n + ".wav"))
-    for n in sfx:
-        shutil.copy(os.path.join(A, "sfx", n + ".wav"), os.path.join(AUD, n + ".wav"))
-    for n in stingers:
-        shutil.copy(os.path.join(A, "stingers", n + ".wav"), os.path.join(AUD, n + ".wav"))
-    print(len(music) + len(sfx) + len(stingers), "audio files copied")
 
 
 # ---------- M1 ----------
@@ -202,10 +152,11 @@ def check_coverage(sets, manifest, made):
 
 def pubspec(made):
     rel = lambda p: os.path.relpath(p, GAME).replace("\\", "/")
-    lines = ["# Generated by game/tool/build_assets.py --m1: the pubspec.yaml `flutter:` entries for the M1 asset set.",
+    lines = ["# Generated by game/tool/build_assets.py: the pubspec.yaml `flutter:` entries for the M1 asset set.",
              "# UI/icon/VFX images have only 2.0x/ and 3.0x/ variants, so each needs its own main entry (Flutter",
              "# resolves variants per listed file; a directory entry would not see them).", "flutter:", "  assets:"]
-    for d in sorted({os.path.dirname(rel(p)) + "/" for k in ("bg", "char", "audio") for p in made[k]}):
+    # assets/vfx_recipes/: the combat-art VFX timelines (copies of art/vfx/recipes, test/app/vfx_recipes_sync_test.dart)
+    for d in sorted({os.path.dirname(rel(p)) + "/" for k in ("bg", "char", "audio") for p in made[k]} | {"assets/vfx_recipes/"}):
         lines.append(f"    - {d}")
     for p in sorted({rel(p).replace("/2.0x/", "/").replace("/3.0x/", "/") for p in made["ui"]}):
         lines.append(f"    - {p}")
@@ -282,4 +233,4 @@ def build_m1():
 
 
 if __name__ == "__main__":
-    build_m1() if "--m1" in sys.argv else build_m0()
+    build_m1()

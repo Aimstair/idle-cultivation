@@ -82,7 +82,8 @@ extension SimProgression on Sim {
   void setAutoBreakthrough(bool on) => s.autoBtOn = on;
 
   /// Attempts Qi levels and body layers 1-8 only, and only when current already covers the cost, so
-  /// it never fails or injures; never a realm/stage gate, never a tribulation. Chains while the pool
+  /// it never fails or injures; never a realm/stage gate, never a tribulation, and no body layer while a
+  /// tribulation is pending. Chains while the pool
   /// holds the next cost. Runs online and offline (simulateOffline replays this step).
   int _autoBreakthrough() {
     var n = 0;
@@ -90,7 +91,9 @@ extension SimProgression on Sim {
       attemptQi(auto: true);
       n++;
     }
-    while (n < 40 && bodyUnlocked && s.bodyLayer < 9 && bodyStatus == BtStatus.ready) {
+    // body layers wait while a tribulation is pending: the fight uses current HP, and spending it on a
+    // layer would undo Postpone & refill (Train to full) again and again (playthrough fix 2026-10-22)
+    while (n < 40 && bodyUnlocked && s.bodyLayer < 9 && s.tribPending == null && bodyStatus == BtStatus.ready) {
       attemptBody(auto: true);
       n++;
     }

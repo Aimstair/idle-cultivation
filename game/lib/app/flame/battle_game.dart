@@ -31,6 +31,7 @@ class StageText {
   String Function(String boss) bossAwakens = (b) => '$b awakens!';
   String Function(String boss) bossRises = (b) => '$b rises!';
   String retreat = 'Retreat · Train to full';
+  String retreatRest = 'Retreat · Rest to full'; // before QC 1 the hero recovers by meditating
   String Function(String zone, int wins) defeated = (z, w) => 'Defeated · $z back to 0/$w';
   String defeatedBoss = 'Defeated';
   String miss = 'Miss', dodge = 'Dodge', rooted = 'Rooted', frozen = 'Frozen', stunned = 'Stunned', burning = 'Burn', poison = 'Poison';
@@ -347,7 +348,7 @@ class BattleGame extends FlameGame {
         e?.die();
         enemy = null;
         enemyBox = null;
-        if (_clock - _lastDeath > .5) banner(text.retreat, 85, 176, boss: true);
+        if (_clock - _lastDeath > .5) banner(d['to'] == 'meditate' ? text.retreatRest : text.retreat, 85, 176, boss: true);
       case 'dungeonWave':
         final k = d['kind'] as String;
         banner(k == 'boss' ? text.dungeonBoss : k == 'miniboss' ? text.miniBoss : k == 'elite' ? text.elite : text.wave(d['wave'] as int), 195, 150,

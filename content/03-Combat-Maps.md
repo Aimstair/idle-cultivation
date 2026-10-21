@@ -20,6 +20,7 @@ damage   = raw × mitig × elementMod × critMult × variance(0.95–1.05)
 ```
 - Basic attack `skillMult` = 1.0. Combat arts list their own (for example, Flying Sword 1.5).
 - The `ATK/(ATK+DEF)` mitigation means equal ATK and DEF gives 50% damage. DEF never fully blocks damage.
+- **Map monster hit size (M1 tuning, 2026-10-22):** zone monsters keep their ATK (so DEF matters as above), but each hit is scaled to **0.75 × the reference Tempering rate** of that zone, so a Battle step lasts about 1–3× its Train refill at every zone. Bosses, their adds and dungeons are not scaled.
 - **Minimum damage:** 1.
 - **Physical vs Qi damage:** basic attacks and Iron Sand Palm bonuses are *physical*. Combat arts are *Qi* damage. Body-stage resists apply to physical, element resists to Qi. (Both use the same formula. The split only matters for which bonuses apply.)
 
@@ -85,6 +86,7 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 
 ## A8. Defeat & Retreat
 - **Retreat point:** when HP drops below **Retreat %** (default 30%), the cultivator stops battling so they don't die. With a **Routine** ([02-Systems §0b](../02-Systems.md)), the next step runs (usually **Train** to heal), and Battle resumes at the **resume point** (default **100%**, so every Battle step starts at full HP and the Train step can grow Max HP once full). Without a Routine, the cultivator just stops and waits. Both points are adjustable in **Combat settings** (board F11, the settings button on the Battle screen), together with the Qi floor and the Healing Pill auto-use threshold (default below 40% HP). The settings apply to every map.
+- **Before Body Cultivation (QC 1):** Train is locked, so a retreat sends the cultivator to **Meditate**, where HP returns at the 10% base regen; the default routine resumes Battle at the resume point (banner "Retreat · Rest to full").
 - **HP reaches 0:** one **Internal Injury** stack ([02-Systems §1b](../02-Systems.md): −20% Tempering, −5% DEF per stack, 5 min each, unlimited stacks), then a forced retreat. No item or currency loss.
 - **Losing a fight resets the zone's progress (decided 2026-10-21):** if the cultivator dies (HP reaches 0) or loses a fight in a zone, that zone's win count goes back to **0/20** and the zone starts again from its first fight (e.g. Zone 2 at 6/20 → 0/20). Zones already cleared stay cleared, and the boss stays unlocked once Zone 3 is cleared. A lost boss fight (HP 0 or the 120 s hard timer) sends the cultivator back to Zone 3 and the boss is tried again from full HP. Stopping at the **retreat point** is not a loss: progress is kept and resumes after Train. The Battle screen shows a red banner over the hero ("Defeated · Moon Pier back to 0/20") and the rail's gold channel drains.
 - **Maps:** after **3 consecutive losses** in a zone, the player auto-retreats to the previous zone (or zone 1 of the previous map), and the notice "Your cultivation is insufficient" appears.

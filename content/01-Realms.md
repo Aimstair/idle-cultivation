@@ -194,6 +194,8 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
 | VI | Nine Heavens Thunder | MA → GA | 9 + guardian | After strike 9, a **Heavenly Guardian** boss appears that you must defeat | Everything | Thunder Essence ×30, 250 Jade, title *Calamity Walker* |
 | Final | Heavenly Dao Judgement | GA peak → Ascension | 3 phases | Phase 1: lightning. Phase 2: heart demon. Phase 3: Heavenly Dao Avatar fight | Everything | Immortal title, **Ascension** (M3+) |
 
+**Tribulation I numbers (set in M1 playtests, 2026-10-22):** "Heaven asks" Max HP **9,000** (the median typical player at GC entry, ~10K HP at Iron Bone ~3, ÷ 1.12 as F21 shows); each strike deals about **43.5%** of that (strike power ≈ 4,100, damage = power × (1 − resist) × power/(power + DEF), variance **±30%**); recommended DEF ≈ 21 (Iron Bone 3 + a T2 robe). Healing Pills fire at most twice between the 3 strikes. Results: full HP + 3 pills ≈ 84% (Good); 82% HP + 3 pills ≈ 65% (Fair, the F21 sample); full HP, no pills ≈ 7% (Low). Training to full and more Max HP are the intended answers.
+
 *The Fire & Wind Calamity (Fire waves apply Burn, Wind waves remove buffs) has moved to the Immortal Plane ([16-Planes-Ascension](16-Planes-Ascension.md)).*
 
 ### Tribulation presentation

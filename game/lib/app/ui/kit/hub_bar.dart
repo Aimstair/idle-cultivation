@@ -32,7 +32,7 @@ class ProfilePlate extends StatelessWidget {
               child: DecoratedBox(
                 decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
                 child: Stack(clipBehavior: Clip.hardEdge, children: [
-                  Positioned(left: -50, top: -20, width: 150, height: 225, child: KitImage(portrait, width: 150, height: 225, legacy: 'hero_m_portrait')),
+                  Positioned(left: -50, top: -20, width: 150, height: 225, child: KitImage(portrait, width: 150, height: 225)),
                 ]),
               ),
             )),

@@ -34,16 +34,17 @@ extension SimCombat on Sim {
   MapDef get curMap => maps[s.mapIdx.clamp(0, maps.length - 1)];
 
   // ------------------------------------------------------------------ enemies
-  Enemy makeEnemy(String id, double power, {double hpF = 1, double dmgF = 1, DungeonModifier? mod, Elem? surge}) {
+  /// [field]: a zone monster of a map (Tempering-scaled damage, content/maps.dart monFieldK).
+  Enemy makeEnemy(String id, double power, {double hpF = 1, double dmgF = 1, DungeonModifier? mod, Elem? surge, bool field = false}) {
     final m = monsters[id]!;
-    final st = monsterStats(m, power, hpF: hpF, dmgF: dmgF);
+    final st = monsterStats(m, power, hpF: hpF, dmgF: dmgF, field: field);
     var atk = st.atk, def = st.def, spd = st.spd;
     if (mod != null) {
       if (mod.id != 'surge' || surge == m.element) atk *= mod.atk;
       def *= mod.def;
       spd *= mod.spd;
     }
-    final e = Enemy(m, m.isBoss, st.hp, atk, def, spd);
+    final e = Enemy(m, m.isBoss, st.hp, atk, def, spd)..hitScale = st.hitScale;
     final mech = m.mech;
     if (mech != null && mech.shieldStartPct > 0) e.shield = mech.shieldStartPct * e.hpMax;
     return e;
@@ -87,7 +88,7 @@ extension SimCombat on Sim {
       }
     }
     final z = m.zones[s.zone];
-    _startFight(makeEnemy(s.rng.pick(z.roster), z.power), z.power);
+    _startFight(makeEnemy(s.rng.pick(z.roster), z.power, field: true), z.power);
   }
 
   // ------------------------------------------------------------------ damage
@@ -367,6 +368,7 @@ extension SimCombat on Sim {
   double _enemyHit(Enemy e, double mult) {
     final atkNow = e.atk * (enraged ? 1.5 : 1);
     var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
+    if (e.hitScale != 1) d = math.max(1, d * e.hitScale); // field monsters (A2: minimum damage 1)
     if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
     return d;
   }
@@ -732,8 +734,11 @@ extension SimCombat on Sim {
     _clearFightStatus();
     _retreats++;
     if (s.zone == 3) s.zone = 2;
-    s.activity = Activity.train;
+    // Train (and Body Cultivation) open at QC 1 (00-Registry §1): a Mortal Body retreats to Meditate,
+    // where HP still base-regenerates (A7, 10% of the Tempering rate), and the default routine resumes
+    // Battle at the resume point from there.
+    s.activity = bodyUnlocked ? Activity.train : Activity.meditate;
     s.routineReturnToBattle = s.autoRoutine;
-    emit('retreat');
+    emit('retreat', {'to': s.activity.name});
   }
 }

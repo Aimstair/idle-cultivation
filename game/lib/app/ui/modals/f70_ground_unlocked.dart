@@ -68,7 +68,7 @@ class F70GroundUnlocked extends StatelessWidget {
                 boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)]),
             child: ClipRRect(borderRadius: BorderRadius.circular(10), child: Stack(clipBehavior: Clip.hardEdge, children: [
               Positioned(left: -50, top: -152, width: 390, height: 844, child: KitImage(Art.bg(gr.art.replaceFirst('bg/', '')), width: 390, height: 844,
-                  fit: BoxFit.cover, legacy: gr.image)),
+                  fit: BoxFit.cover)),
               const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                   colors: [Color(0x00140804), Color(0x00140804), Color(0x8C140804)], stops: [0, .55, 1])))),
               Positioned(left: 10, bottom: 8, child: St(gr.name, size: 17)),

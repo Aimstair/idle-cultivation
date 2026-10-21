@@ -368,7 +368,7 @@ class _Wheel extends StatelessWidget {
           ShapeArt([Shape(circlePath(120, 120, 50), fill: const Color(0xFF1A1030), stroke: K.rose, width: 2, opacity: .55)],
               viewBox: const Size(240, 240), width: 220, height: 220),
           Positioned(left: 62, top: 52 + Kf.bob(tm, 4), child: Opacity(opacity: .95,
-              child: glowImage(Art.char(hero), const Rect.fromLTWH(0, 0, 96, 132), const Color(0xBFEAD8FF), 14, legacy: hero))),
+              child: glowImage(Art.char(hero), const Rect.fromLTWH(0, 0, 96, 132), const Color(0xBFEAD8FF), 14))),
           Positioned(left: 0, right: 0, top: 0, child: Text('轮回', textAlign: TextAlign.center,
               style: brush(17, color: K.goldEdge).copyWith(letterSpacing: 6, shadows: KOutline.glyph))),
           const MoteLayer([Mote.violet(90, 140, 0), Mote(120, 136, 1.1), Mote.violet(138, 150, 2.2), Mote(76, 158, 3.3), Mote.violet(106, 164, 4.1)],
@@ -437,7 +437,7 @@ class _JackpotView extends StatelessWidget {
                 child: Transform.scale(scale: 1 + .5 * flare, child: const RadialGlow(width: 300, height: 300,
                     colors: [Color(0xE6FFE7A0), Color(0x59C9B8FF), Color(0x00C9B8FF)], stops: [0, .5, 1])))),
             Positioned(left: 120, top: 316, child: Opacity(opacity: 1 - dissolve,
-                child: KitImage(Art.char(hero), width: 150, height: 206, legacy: hero))),
+                child: KitImage(Art.char(hero), width: 150, height: 206))),
             // 2 · motes rising from the dissolving body
             if (dissolve > 0 && s < 3.4)
               for (var i = 0; i < 14; i++)

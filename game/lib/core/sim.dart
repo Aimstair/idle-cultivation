@@ -172,6 +172,13 @@ class Sim {
       case Activity.meditate:
         _vesselQi(qiRateNow, true, dt);
         _vesselHp(temperNow * baseRegen, false, dt);
+        // a Mortal Body's retreat waits here (Train opens at QC 1, sim/combat.dart _retreat)
+        if (s.routineReturnToBattle && !bodyUnlocked && s.hp >= s.resumePct * hpMaxEff - 1e-6) {
+          s.routineReturnToBattle = false;
+          s.activity = Activity.battle;
+          respawnTimer = 0.6;
+          notice('resume', 'HP full · back to battle');
+        }
       case Activity.train:
         _vesselHp(temperNow, bodyUnlocked, dt);
         _vesselQi(qiRateNow * baseRegen, false, dt);

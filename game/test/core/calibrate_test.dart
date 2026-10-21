@@ -17,7 +17,10 @@ void main() {
       for (var z = 0; z < 3; z++) {
         final sim = Sim(refState(m.zones[z].power))..s.mapIdx = i;
         final e = sim.combatEstimate(i, z, fights: 30);
-        row.add('z${z + 1} win ${(e.winRate * 100).round()}% t ${e.fightTime.toStringAsFixed(1)}s dmg ${(e.dmgPerFight / sim.hpMaxEff * 100).toStringAsFixed(1)}%');
+        // Battle step (resume 100% -> retreat 30%) vs the Train step that refills it, in minutes
+        final train = (sim.s.resumePct - sim.s.retreatPct) * sim.hpMaxEff / sim.temperNow / 60;
+        row.add('z${z + 1} win ${(e.winRate * 100).round()}% t ${e.fightTime.toStringAsFixed(1)}s dmg ${(e.dmgPerFight / sim.hpMaxEff * 100).toStringAsFixed(2)}% '
+            'battle ${(e.retreatSeconds / 60).toStringAsFixed(0)}m/train ${train.toStringAsFixed(0)}m');
       }
       var lo = 0.2, hi = 3.0;
       double wr(double f) {

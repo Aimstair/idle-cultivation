@@ -4,10 +4,8 @@
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 
-/// M1 builds bundle OGG in assets/m1/audio/ (`build_assets.py --m1`, run with --dart-define=M1_ASSETS=true);
-/// the M0 build keeps WAV in assets/audio/.
-const _m1Assets = bool.fromEnvironment('M1_ASSETS');
-String _src(String id) => _m1Assets ? 'm1/audio/$id.ogg' : 'audio/$id.wav';
+/// The audio ships as OGG Vorbis in assets/m1/audio/ (`py tool/build_assets.py`; gapless loops on Android).
+String _src(String id) => 'm1/audio/$id.ogg';
 
 class GameAudio {
   final _music = AudioPlayer();

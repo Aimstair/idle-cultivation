@@ -1,7 +1,7 @@
 // The shell director (14-UI-Tutorial §5-6, 05-Monetization guardrails): watches the running game a few
 // times a second and drives what no single screen owns.
 //  - Tutorial 1-6 (board F64, the tap model): which guided step is due, read from the live state, with
-//    saved progress (AppPrefs.tutorialStep). 1 First breath (tap the cultivator until the pool covers
+//    saved progress (GameState.tutorialStep, in the save). 1 First breath (tap the cultivator until the pool covers
 //    the first cost) · 2 Breakthrough · 3 Chaining (tip) · 4 Battle (MO 5) · 5 The fighter bars and the
 //    retreat point (tip, on Battle) · 6 Train (QC 1). Skip tutorial ends it.
 //  - Contextual tips (one line + one action in the F71 lane), each shown once.
@@ -43,6 +43,14 @@ class ShellDirector with WidgetsBindingObserver {
   static ShellDirector? get current => _i;
 
   AppPrefs get p => AppPrefs.i;
+  GameState get st => g.state;
+
+  /// Marks a one-time flag (tips, hints, Memory Fragment I) as seen in the save; false if it already was.
+  bool once(String flag) {
+    if (st.tipsSeen.contains(flag)) return false;
+    st.tipsSeen.add(flag);
+    return true;
+  }
   L10n get t => lookupL10n(const Locale('en'));
   bool _busy = false, _started = false;
   DateTime _last = DateTime.fromMillisecondsSinceEpoch(0);
@@ -98,8 +106,8 @@ class ShellDirector with WidgetsBindingObserver {
     final s = g.state;
     g.audio.setVolumes(music: .45 / .7 * p.music, sfx: .8 / .85 * p.effects); // Settings · Sound (F67)
     // saves from before the tutorial existed: nothing to teach
-    if (!g.demoMode && p.tutorialStep == 0 && !p.tutorialSkipped && (s.realm > 0 || s.level > 2 || s.playSeconds > 600)) {
-      p.update((p) => p.tutorialSkipped = true);
+    if (!g.demoMode && s.tutorialStep == 0 && !s.tutorialSkipped && (s.realm > 0 || s.level > 2 || s.playSeconds > 600)) {
+      s.tutorialSkipped = true;
     }
     _busy = false;
     _login();
@@ -110,15 +118,15 @@ class ShellDirector with WidgetsBindingObserver {
 
   /// The guided step to draw now (null = nothing on screen).
   TutorialStep? get step {
-    if (p.tutorialDone || _quietDemo) return null;
+    if (st.tutorialDone || _quietDemo) return null;
     if (path != '/' || g.modals.modal != null || g.pendingOffline != null) return null;
     final s = g.state;
     final sim = g.sim;
     final onBattle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle);
     final onHub = s.activity == Activity.meditate && !onBattle;
-    switch (p.tutorialStep) {
+    switch (s.tutorialStep) {
       case 0 || 1 || 2:
-        return onHub ? TutorialStep(p.tutorialStep, forced: p.tutorialStep != 2) : null;
+        return onHub ? TutorialStep(s.tutorialStep, forced: s.tutorialStep != 2) : null;
       case 3:
         return sim.battleUnlocked && !onBattle ? const TutorialStep(3) : null;
       case 4:
@@ -130,35 +138,40 @@ class ShellDirector with WidgetsBindingObserver {
   }
 
   void _advanceTutorial() {
-    if (p.tutorialDone) return;
+    if (st.tutorialDone) return;
     final s = g.state;
     final sim = g.sim;
     final past = s.realm > 0 || s.level > 1;
-    var n = p.tutorialStep;
+    var n = s.tutorialStep;
     if (n == 0 && (past || sim.qiStatus == BtStatus.ready)) n = 1;
     if (n == 1 && past) n = 2;
     if (n == 3 && s.activity == Activity.battle) n = 4;
     if (n == 5 && s.activity == Activity.train && !s.routineReturnToBattle) n = 6;
-    if (n != p.tutorialStep) p.update((p) => p.tutorialStep = n);
+    if (n != s.tutorialStep) {
+      s.tutorialStep = n;
+      g.saveSoon();
+    }
   }
 
   /// "Got it" on the info steps (3 Chaining, 5 Fighter bars).
   void next() {
     g.audio.sfx('ui_tap');
-    p.update((p) => p.tutorialStep = p.tutorialStep + 1);
+    st.tutorialStep++;
     g.act((_) {});
+    g.saveSoon();
   }
 
   void skip() {
     g.audio.sfx('ui_tap');
-    p.update((p) => p.tutorialSkipped = true);
+    st.tutorialSkipped = true;
     g.act((_) {});
+    g.saveSoon();
   }
 
   // ------------------------------------------------------------------ Memory Fragment I
 
   void _memory() {
-    if (g.state.realm >= 1 && p.once('memory_1')) {
+    if (g.state.realm >= 1 && once('memory_1')) {
       g.modals.addRow(LaneRow('notice', t.tuMemory1, icon: 'unlock'));
       g.audio.stinger('stg_unlock');
     }
@@ -177,7 +190,7 @@ class ShellDirector with WidgetsBindingObserver {
   // ------------------------------------------------------------------ contextual tips (14-UI-Tutorial §6)
 
   void _tip(String flag, {required String text, required String icon, required String action, required VoidCallback onTap}) {
-    if (g.modals.tip != null || !p.once(flag)) return;
+    if (g.modals.tip != null || !once(flag)) return;
     g.modals.open('tip', d: {'kind': 'note', 'text': text, 'icon': icon, 'action': action, 'onTap': onTap}, pri: ModalPri.tip);
   }
 
@@ -186,11 +199,11 @@ class ShellDirector with WidgetsBindingObserver {
     final s = g.state;
     final sim = g.sim;
     void go(String r) => g.router?.push(r);
-    if (sim.isUnlocked('mining') && p.tutorialStep >= 3 && !p.seen.contains('tip_workers')) {
+    if (sim.isUnlocked('mining') && s.tutorialStep >= 3 && !s.tipsSeen.contains('tip_workers')) {
       _tip('tip_workers', text: t.tuTipWorkers, icon: 'hub/alchemy', action: t.tuOk, onTap: () {});
       return;
     }
-    if (sim.isUnlocked('sword_pavilion') && p.tutorialStep >= 5 && !p.seen.contains('tip_pavilion')) {
+    if (sim.isUnlocked('sword_pavilion') && s.tutorialStep >= 5 && !s.tipsSeen.contains('tip_pavilion')) {
       _tip('tip_pavilion', text: t.tuTipPavilion, icon: 'items/swords/jian_t1_iron', action: t.tuVisit,
           onTap: () => go('/pavilion'));
       return;

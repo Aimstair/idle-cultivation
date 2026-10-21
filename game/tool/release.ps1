@@ -1,4 +1,4 @@
-# Builds the Play upload (M1-PLAN §8.2): M1 assets -> build number +1 -> prod AAB, obfuscated, with
+# Builds the Play upload (M1-PLAN §8.2): assets -> build number +1 -> prod AAB, obfuscated, with
 # symbols kept for crash reports. Upload build\app\outputs\bundle\prodRelease\app-prod-release.aab to
 # the Play Console internal testing track by hand.
 #   powershell -ExecutionPolicy Bypass -File game\tool\release.ps1 [-NoAssets]
@@ -12,9 +12,10 @@ if (-not (Test-Path (Join-Path $game 'android\key.properties'))) {
   throw 'No upload key: run game\tool\make_upload_key.ps1 first (Play rejects debug-signed bundles).'
 }
 
-if (-not $NoAssets) { py (Join-Path $game 'tool\build_assets.py') --m1; if ($LASTEXITCODE) { throw 'build_assets failed' } }
+# WebP images + OGG audio into assets/m1/ (the only assets the app bundles), size report against the budget
+if (-not $NoAssets) { py (Join-Path $game 'tool\build_assets.py'); if ($LASTEXITCODE) { throw 'build_assets failed' } }
 
-# version: 0.2.0+N -> 0.2.0+(N+1); Play needs a higher versionCode on every upload
+# version: 1.0.0+N -> 1.0.0+(N+1); Play needs a higher versionCode on every upload
 $pub = Join-Path $game 'pubspec.yaml'
 $text = Get-Content $pub -Raw
 if ($text -notmatch '(?m)^version:\s*([\d.]+)\+(\d+)') { throw 'version line not found in pubspec.yaml' }

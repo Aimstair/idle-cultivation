@@ -3,7 +3,7 @@
 // name with its brush name (random-name button), Begin. The sim waits (time scale 0) until Begin.
 //
 // Dye art: only the default robe (Moon White & Blue) exists in art/masters/hero_official; the other six
-// swatches are selectable and saved (AppPrefs.dye), and the preview keeps the default robe until their
+// swatches are selectable and saved (GameState.dye, in the save), and the preview keeps the default robe until their
 // recoloured masters are made. The board's back arrow leads to the opening cutscene (F62, M2), so it is
 // not drawn in M1.
 
@@ -15,7 +15,6 @@ import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
-import '../../services/prefs.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
 
@@ -76,7 +75,7 @@ class F63Create extends StatefulWidget {
 
 class _F63CreateState extends State<F63Create> {
   late bool female = widget.g.state.female;
-  String dye = AppPrefs.i.dye;
+  late String dye = widget.g.state.dye;
   late final name = TextEditingController(text: widget.g.state.name);
   final _rng = math.Random();
   double _savedScale = 1;
@@ -112,14 +111,12 @@ class _F63CreateState extends State<F63Create> {
     g.act((s) {
       s.s.name = n;
       s.s.female = female;
+      s.s.dye = dye;
+      s.s.nameHanzi = brush?.$1 ?? '';
+      s.s.tutorialStep = 0;
+      s.s.tutorialSkipped = false;
+      s.s.tipsSeen.clear();
     }, sfx: 'ui_claim');
-    AppPrefs.i.update((p) {
-      p.dye = dye;
-      p.nameHanzi = brush?.$1 ?? '';
-      p.tutorialStep = 0;
-      p.tutorialSkipped = false;
-      p.seen.clear();
-    });
     if (!g.demoMode) g.timeScale = _savedScale;
     g.audio.unlock();
     g.audio.stinger('stg_unlock');

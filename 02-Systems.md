@@ -40,6 +40,7 @@ The cultivator does **one activity at a time**:
 - **Offline:** the current activity (or Routine) continues while you're away.
 - **Routine (unlocks FE 1):** a simple loop of up to 3 steps that the game follows automatically, online and offline. Example: *Battle until HP < 30% → Train until HP full → Meditate for 1 h → repeat*. More steps and conditions come from Karma perks. This is the main tool for idle play. There is **no "until the next breakthrough is affordable" condition** (decided 2026-10-21): affordability stays hidden everywhere.
 - **Default Routine (before FE):** Battle → Train when HP is low → back to Battle at the resume point. The tutorial teaches switching to Meditate by hand.
+- **A Battle step ends after 1 hour** even if HP never falls to the retreat point (in a zone you overpower, base regen can cover the damage), so a Routine always moves on (M1 tuning, 2026-10-22). Before QC 1 a retreat goes to Meditate, since Train is locked ([03-Combat-Maps A8](content/03-Combat-Maps.md)).
 - **Where you do it matters (Cultivation Grounds):**
   - **Battle** happens on **Combat Maps**.
   - **Meditate** at a **Meditation Site** (× Qi rate).

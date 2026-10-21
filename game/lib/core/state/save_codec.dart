@@ -33,7 +33,10 @@ class SaveCodec {
     // S3 (12-Rebirth "Your soul keeps"): rebirth multipliers, life skills, recipes and worker slots
     // (jobs, furnace, pickaxe), saved Routines, IAP perks, first-buy flags, granted transactions.
     'rebirths', 'rbQi', 'rbBody', 'skillLv', 'skillXp', 'workers', 'furnace', 'pickaxe', 'autoFuel', 'firstFP', 'wrng',
-    'routine', 'removeAds', 'cave', 'starter', 'monthlyUntil', 'monthlyDay', 'installDay', 'firstBuy', 'grantedTx', 'jadeLog'};
+    'routine', 'removeAds', 'cave', 'starter', 'monthlyUntil', 'monthlyDay', 'installDay', 'firstBuy', 'grantedTx', 'jadeLog',
+    // identity and onboarding (F63 brush name and robe dye, player id, F64 tutorial progress, tips seen):
+    // carried by cloud saves and kept through Rebirth (no second tutorial)
+    'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips'};
 
   /// Fields that existed in older versions and are gone now.
   static const _dropped = {'v', 'focusTime', 'focusCd', 'lastSaveMs'};

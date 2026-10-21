@@ -88,6 +88,8 @@ class Enemy {
   final Map<String, double> st = {};
   final Map<String, double> v = {};
   bool elite = false;
+  /// Multiplier on this enemy's hits after DEF (field monsters, content/maps.dart fieldHitScale).
+  double hitScale = 1;
   Enemy(this.def, this.boss, this.hpMax, this.atk, this.def_, this.spd) : hp = hpMax;
 }
 
@@ -97,6 +99,17 @@ class GameState {
   // identity
   String name = 'Lin Yue';
   bool female = false;
+  // identity and onboarding set by the app (F63 creation, F64 tutorial, tips): eternal, so cloud saves
+  // carry them (SaveCodec.eternalKeys 'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips')
+  String nameHanzi = ''; // brush name picked or matched at creation ("林月"); empty for a name without hanzi
+  String dye = 'moon_white'; // robe dye (F63)
+  String playerId = ''; // short player id ("7F3K-92QA"), made once by the app
+  int tutorialStep = 0; // F64 steps 0..6 (6 = done)
+  bool tutorialSkipped = false;
+  List<String> tipsSeen = []; // one-time tips and hints already shown
+  bool get tutorialDone => tutorialSkipped || tutorialStep >= 6;
+  /// Not saved: the loaded save predates the onboarding keys (the app migrates them once).
+  bool legacyOnboarding = false;
 
   // Qi track
   int realm = 0;
@@ -260,6 +273,7 @@ class GameState {
         'rtOn': routineOn, 'rtFought': routineFought, 'rtWait': routineWait, 'rtStep': routineStep, 'rtLoops': routineLoops,
         'rtT': routineT, 'rtLoop0': routineLoop0, 'rtLast': routineLast, 'buffs': buffs, 'buffPow': buffPow,
         'lifeStart': lifeStartMs, 'lifePlay0': lifePlay0,
+        'hz': nameHanzi, 'dye': dye, 'pid': playerId, 'tut': tutorialStep, 'tutSkip': tutorialSkipped, 'tips': tipsSeen,
       };
 
   static GameState fromJson(Map<String, dynamic> j) => GameState()..loadJson(j);
@@ -383,6 +397,13 @@ class GameState {
     s.buffPow = dm(j['buffPow']);
     s.lifeStartMs = j['lifeStart'] ?? 0;
     s.lifePlay0 = d('lifePlay0', 0);
+    s.nameHanzi = j['hz'] ?? '';
+    s.dye = j['dye'] ?? 'moon_white';
+    s.playerId = j['pid'] ?? '';
+    s.tutorialStep = j['tut'] ?? 0;
+    s.tutorialSkipped = j['tutSkip'] ?? false;
+    s.tipsSeen = List<String>.from(j['tips'] ?? []);
+    s.legacyOnboarding = !j.containsKey('tut');
     s.reforgeLog.clear();
   }
 }

@@ -35,7 +35,7 @@ class F31Overview extends StatelessWidget {
         Positioned(left: 9, top: 10, width: 58, height: 56, child: ClipRect(child: DecoratedBox(
           decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
           child: Stack(clipBehavior: Clip.hardEdge, children: [
-            Positioned(left: -46, top: -14, width: 150, height: 225, child: KitImage(pv.portrait, width: 150, height: 225, legacy: 'hero_m_portrait')),
+            Positioned(left: -46, top: -14, width: 150, height: 225, child: KitImage(pv.portrait, width: 150, height: 225)),
           ]),
         ))),
         Positioned.fill(child: KitImage(Art.ui('hub/frame_portrait'))),

@@ -71,15 +71,9 @@ extension SimTribulation on Sim {
     return p * (1 - _resist(ward)) * p / (p + df);
   }
 
-  /// The recommended DEF: what the sim gives the intended body (no gear), so "needed vs yours" compare
-  /// like with like.
-  double tribRecDef(TribulationDef d) {
-    var x = baseDef * math.pow(1.06, d.intendedLayer - 1);
-    for (var i = 0; i < d.intendedStage; i++) {
-      x *= bodyStages[i].defMult;
-    }
-    return x;
-  }
+  /// The recommended DEF: the intended body's DEF plus the robe it wears (TribulationDef.recDef), so
+  /// "needed vs yours" compare like with like.
+  double tribRecDef(TribulationDef d) => d.recDef;
 
   /// The F11 combat setting "Healing Pill auto-use" (default 40%), used everywhere, tribulations included.
   double get healPillThreshold => s.healPillPct;

@@ -11,8 +11,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../env.dart';
-import '../../services/prefs.dart';
-import '../../sheets.dart';
+import '../sheets.dart';
 import '../kit/kit.dart';
 import '../kit/svg_art.dart';
 import '../screens/play_common.dart';
@@ -121,14 +120,14 @@ class F66Menu extends StatelessWidget {
         Positioned(left: 24, top: 470, width: 314, child: Row(children: [
           Expanded(child: Pressable(
             onTap: () {
-              Clipboard.setData(ClipboardData(text: AppPrefs.i.playerId));
+              Clipboard.setData(ClipboardData(text: g.state.playerId));
               g.modals.addRow(LaneRow('notice', t.muIdCopied, icon: 'gift'));
               g.act((_) {}, sfx: 'ui_tap');
             },
-            semantics: t.muIdLabel(AppPrefs.i.playerId),
+            semantics: t.muIdLabel(g.state.playerId),
             child: _IdRow(spread: true, children: [
               Text(t.muId, style: _idStyle),
-              Text(AppPrefs.i.playerId, style: _idStyle.copyWith(color: K.goldEdge, letterSpacing: .5)),
+              Text(g.state.playerId, style: _idStyle.copyWith(color: K.goldEdge, letterSpacing: .5)),
               const Glyph(_copyGlyph, size: 13, color: K.muted),
             ]),
           )),

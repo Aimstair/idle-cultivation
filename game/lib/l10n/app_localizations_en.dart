@@ -5169,6 +5169,9 @@ class L10nEn extends L10n {
   String get bvRetreatBanner => 'Retreat · Train to full';
 
   @override
+  String get bvRetreatRestBanner => 'Retreat · Rest to full';
+
+  @override
   String get bvDefeated => 'Defeated';
 
   @override
@@ -6070,4 +6073,40 @@ class L10nEn extends L10n {
 
   @override
   String get dnOneEntry => '1 entry';
+
+  @override
+  String get injuriesTitle => 'Injuries';
+
+  @override
+  String injQiDeviation(String n) {
+    return 'Qi Deviation ×$n';
+  }
+
+  @override
+  String injQiDeviationEffect(String n, String pct) {
+    return 'Qi rate ×0.8^$n · ATK −$pct%';
+  }
+
+  @override
+  String injInternal(String n) {
+    return 'Internal Injury ×$n';
+  }
+
+  @override
+  String injInternalEffect(String n, String pct) {
+    return 'Tempering ×0.8^$n · DEF −$pct%';
+  }
+
+  @override
+  String injUseMending(String n) {
+    return 'Use Meridian Mending Pill ($n)';
+  }
+
+  @override
+  String get goalOpenMeridians => 'Open your\nmeridians';
+
+  @override
+  String goalUnlockAt(String at, String name) {
+    return 'Reach $at\nto unlock $name';
+  }
 }

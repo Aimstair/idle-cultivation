@@ -286,19 +286,42 @@ double refDef(double g) {
   return d;
 }
 
-/// Monster stat tuning against the reference (calibrated in test/core/world_test.dart):
+/// Reference Tempering rate at [g]: the trailing body's rate × the EXT_body budget (Balancing.xlsx), i.e.
+/// how fast the reference refills HP while Training.
+double refTemper(double g) {
+  final (st, layer) = refBody(g);
+  if (st < 0) return mortalTemper;
+  return temperRate(st, layer) * Balance.extBody[st];
+}
+
+/// Monster stat tuning against the reference (calibrated in test/core/calibrate_test.dart):
 /// HP = 3.3 reference hits (TTK ~4-5 s at SPD 100, A11: 3-8 s), DEF = 25% of the reference ATK
-/// (mitigation 0.8), each enemy hit takes 1.5% of the reference Max HP (~6-7% per fight, about
-/// 10 fights per Battle step from 100% to the 30% retreat point).
-const monHpK = 3.3, monDefK = 0.25, monDmgK = 0.015;
+/// (mitigation 0.8), each enemy hit takes 1.5% of the reference Max HP (bosses: scaled per boss by
+/// BossMech.atkScale for the ~60% win rate).
+///
+/// Field monsters (the zones of maps 1-8) keep that ATK, so DEF mitigates them exactly as before, but
+/// their hits are scaled (MonStats.hitScale) to [monFieldK] × the reference Tempering rate per hit
+/// (playthrough retune 2026-10-22): a Battle step from full HP to the 30% retreat point then lasts
+/// about as long as the Train step that refills it, at every realm (A11 "Routine cycle", boards
+/// F60/F61: hour-long Battle steps, Grind & Grow near the 40/30/30 split). At 1.5% of Max HP a fight
+/// took 6-7% of the pool, a Battle step lasted ~1 min and battle was ~2% of a Grind & Grow day, which
+/// starved stones, map materials and boss respawns. A body that trails the zone (less HP and Tempering
+/// than the reference) still gets short Battle steps and long refills.
+const monHpK = 3.3, monDefK = 0.25, monDmgK = 0.015, monFieldK = 0.75;
 
 class MonStats {
   final double hp, atk, def, spd;
-  const MonStats(this.hp, this.atk, this.def, this.spd);
+  /// Multiplier on each hit after DEF mitigation (field monsters; 1 for bosses, adds and dungeons).
+  final double hitScale;
+  const MonStats(this.hp, this.atk, this.def, this.spd, {this.hitScale = 1});
 }
 
+/// Hit scale of field monsters at [g]: [monFieldK] × reference Tempering over the boss-scale hit.
+double fieldHitScale(double g) => monFieldK * refTemper(g) / (monDmgK * refHp(g));
+
 /// Stats of [m] at power point [g] (zone or boss), with optional HP/damage factors (dungeons).
-MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1}) {
+/// [field]: a zone monster on a map (its hits scaled by [fieldHitScale]).
+MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1, bool field = false}) {
   final a = archetypes[m.statArchetype]!;
   final atkRef = refAtk(g);
   final hp = monHpK * atkRef * a.hp * hpF;
@@ -306,7 +329,7 @@ MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1})
   final d = monDmgK * refHp(g) * a.atk * dmgF * (m.mech?.atkScale ?? 1);
   final dp = refDef(g);
   final atk = (d + math.sqrt(d * d + 4 * d * dp)) / 2; // A2: dmg = ATK²/(ATK + DEF) solved for ATK
-  return MonStats(hp, atk, def, playerBaseSpd * a.spd);
+  return MonStats(hp, atk, def, playerBaseSpd * a.spd, hitScale: field ? fieldHitScale(g) : 1);
 }
 
 String zoneGlyph(int z) => z >= 3 ? '首' : _z[z];

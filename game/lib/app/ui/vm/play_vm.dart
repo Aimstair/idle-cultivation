@@ -7,10 +7,11 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
-import '../../services/prefs.dart';
 import '../kit/art.dart';
 import '../kit/tokens.dart';
 import 'board_fixture.dart';
+import 'modal_vm.dart' show realmAt;
+import 'onboarding.dart';
 
 class GoalVm {
   final String text, count;
@@ -53,8 +54,8 @@ class PlayVm {
 
   // ------------------------------------------------------------------ top bar
   String get portrait => Art.char(s.female ? 'hero_f_portrait' : 'hero_m_portrait');
-  /// The brush name picked at creation (F63, AppPrefs); the sample hero Lin Yue is 林月.
-  String get nameHanzi => AppPrefs.i.nameHanzi.isNotEmpty ? AppPrefs.i.nameHanzi : (s.name == 'Lin Yue' ? '林月' : '');
+  /// The brush name picked at creation (F63, saved); the sample hero Lin Yue is 林月.
+  String get nameHanzi => s.nameHanzi.isNotEmpty ? s.nameHanzi : (s.name == 'Lin Yue' ? '林月' : '');
   String get name => s.name;
   String get realm => '${realms[s.realm].name} ${s.level}';
   String get realmSeal => realms[s.realm].hanzi;
@@ -70,8 +71,19 @@ class PlayVm {
   /// FREE on Shop: the Daily Chest can be opened now (F50).
   bool get shopFree => fx?.shopFree ?? sim.adBlockReason('daily_chest') == null;
   String? get eventChip => fx?.eventChip;
-  /// The Starter rail icon stays until the pack is bought (F52).
-  bool get starterOffer => !s.starterBought;
+  /// The Starter rail icon stays until the pack is bought (F52); no offers in the first 10 minutes of
+  /// play (05-Monetization guardrails).
+  bool get starterOffer => !s.starterBought && (g.demoMode || s.playSeconds >= adMinPlaySeconds);
+
+  /// The side rails stay hidden during the first tutorial steps (F64 board: First breath, Breakthrough,
+  /// Chaining); each icon then appears when its system unlocks (00-Registry §1, 14-UI-Tutorial §1.3).
+  bool get railsShown => s.tutorialDone || s.tutorialStep >= 3;
+  bool get mapRail => reached('combat_maps');
+  bool get alchemyRail => reached('mining');
+  bool get gearRail => reached('equipment');
+  bool get rebirthRail => reached('rebirth');
+  /// Quests (F54) is an M2 system; its icon stands as on the board from Daily Quests' unlock (FE 1).
+  bool get questsRail => reached('daily_quests');
 
   /// "!" on Gear when the bag holds an unequipped piece of a higher rarity than the equipped one.
   bool get gearBadge {
@@ -91,26 +103,47 @@ class PlayVm {
   bool get petsUnlocked => reached('pets');
   String get petsAt => unlockById('pets').at; // "NS 1"
 
-  // ------------------------------------------------------------------ next goal (M0 chain until the main quest lands)
-  /// STUB(core): the main-quest step. Until quests exist this walks the M0 chain (battle unlock, the
-  /// three zones and the boss of map 1, the next realm). The reward is unknown without quests.
+  // ------------------------------------------------------------------ next goal
+  /// The Next Goal bubble (14-UI-Tutorial §1.2). M1 has no quest system, so the goal is derived from the
+  /// live state: open the meridians (MO 1), reach Battle (MO 5), then each combat map in order (maps 1-8:
+  /// defeat its boss, progress = zones cleared of 3), with the realm the next map starts at, or the next
+  /// unlock (00-Registry §1) if that comes first, whenever the next map is still above you. No reward
+  /// without quests.
   GoalVm get goal {
     void battle() => g.setActivity(Activity.battle);
     void meditate() => g.setActivity(Activity.meditate);
     if (fx?.goalBoss != null) {
       return GoalVm(t.goalDefeatBoss(fx!.goalBoss!), fx!.goalDone! / fx!.goalOf!, '${fx!.goalDone}/${fx!.goalOf}', fx!.goalReward, battle);
     }
+    final cur = ladderPos(s.realm, s.level);
+    if (cur == 0) return GoalVm(t.goalOpenMeridians, 0, '0/1', null, meditate);
     if (!sim.battleUnlocked) {
       return GoalVm(t.goalReachBattle('${realms[0].name} 5'), s.level / 5, '${s.level}/5', null, meditate);
     }
-    for (var z = 0; z < 3; z++) {
-      if (s.zoneWins[z] < winsToClear) {
-        return GoalVm(t.goalClearZone(map1.zones[z].name, map1.name), s.zoneWins[z] / winsToClear, '${s.zoneWins[z]}/$winsToClear', null, battle);
-      }
+    final next = unlocks.where((u) => u.shipped && u.card && ladderPos(u.realm, u.level) > cur).firstOrNull;
+    GoalVm reach(int realm, int level, [UnlockDef? u]) {
+      final same = realm == s.realm;
+      final of = same ? level : 9; // across a realm gate: this realm's levels first
+      final text = u != null ? t.goalUnlockAt(u.at, u.name) : t.goalReachRealm(level > 1 ? '${realmAt(realm).name} $level' : realmAt(realm).name);
+      return GoalVm(text, (s.level / of).clamp(0.0, 1.0), '${s.level}/$of', null, meditate);
     }
-    if (!s.bossCleared) return GoalVm(t.goalDefeatBoss(monsters[map1.boss]?.name ?? ''), 3 / 4, '3/4', null, battle);
-    final next = s.realm + 1 < realms.length ? realms[s.realm + 1] : realmBeyond;
-    return GoalVm(t.goalReachRealm(next.name), s.level / 9, '${s.level}/9', null, meditate);
+    for (var i = 0; i < maps.length; i++) {
+      if (sim.bossClearedOn(i)) continue;
+      final m = maps[i];
+      final need = ladderPos(m.minRealm, m.minLevel);
+      if (cur >= need && sim.mapUnlocked(i)) {
+        final k = sim.zonesCleared(i);
+        final w = sim.winsOn(i);
+        final part = k < 3 ? w[k] / winsToClear : 0.0;
+        return GoalVm(t.goalDefeatBoss(monsters[m.boss]?.name ?? m.name), ((k + part) / 3).clamp(0.0, 1.0), '$k/3', null,
+            () => s.mapIdx == i ? battle() : g.router?.push('/map/stage/${i + 1}'));
+      }
+      if (next != null && ladderPos(next.realm, next.level) <= need) return reach(next.realm, next.level, next);
+      return reach(m.minRealm, m.minLevel);
+    }
+    if (next != null) return reach(next.realm, next.level, next);
+    final nr = s.realm + 1 < realms.length ? realms[s.realm + 1] : realmBeyond;
+    return GoalVm(t.goalReachRealm(nr.name), s.level / 9, '${s.level}/9', null, meditate);
   }
 
   // ------------------------------------------------------------------ Qi (Hub)
@@ -129,9 +162,10 @@ class PlayVm {
   /// The plaque destination: the next level, or at level 9 the realm behind the gate.
   String get qiDestination => s.level < 9 ? '${realms[s.realm].name} ${s.level + 1}' : (sim.gateRealm?.name ?? '');
 
-  /// STUB(core): "shown on first use" needs a tutorial flag; for now the hint shows until the first tap
-  /// of the session (`lastTapAt` is not saved).
-  bool get showTapHint => s.lastTapAt < 0;
+  /// The tap hint shows until the first tap on this screen (saved flags 'tap_qi' / 'tap_train', set by
+  /// HeroTap), and not while a tutorial step draws its own pointer.
+  bool get showTapHint =>
+      !s.tipsSeen.contains(s.activity == Activity.train ? 'tap_train' : 'tap_qi') && ShellDirector.current?.step == null;
 
   // ------------------------------------------------------------------ body (Train)
   StageVm stage(int i) {
@@ -197,15 +231,16 @@ class PlayVm {
   }
 
   // ------------------------------------------------------------------ activity tiles
-  /// Map short name + zone ("Grove Z2"; the board's "Peak Z2" is Thunder Peak).
+  /// The current combat map's short name + zone ("Grove Z2"; the board's "Peak Z2" is Thunder Peak).
+  MapDef get _map => maps[s.mapIdx.clamp(0, maps.length - 1)];
   String get battleChip {
     if (!sim.battleUnlocked) return t.realmShort(realms[0].id, '5');
     if (fx?.battleChip != null) return fx!.battleChip!;
-    final short = map1.name.split(' ').last;
+    final short = _map.name.split(' ').last;
     return s.zone >= 3 ? t.bossChip(short) : t.zoneChip(short, '${s.zone + 1}');
   }
 
-  String get battleWhere => '${map1.name} ${s.zone >= 3 ? '' : 'Z${s.zone + 1}'}'.trim();
+  String get battleWhere => '${_map.name} ${s.zone >= 3 ? '' : 'Z${s.zone + 1}'}'.trim();
   bool get battleLocked => !sim.battleUnlocked;
   bool get trainLocked => !sim.bodyUnlocked;
   String get trainLockChip => t.realmShort(realms[1].id, '1');

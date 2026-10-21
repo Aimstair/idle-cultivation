@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
-import '../../sheets.dart';
+import '../sheets.dart';
 import '../modals/breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
@@ -31,7 +31,7 @@ class F02Train extends StatelessWidget {
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
         // ===== painted world: the Training Ground
-        Positioned.fill(child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter, legacy: ground.image)),
+        Positioned.fill(child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter)),
         const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x801A0804), Color(0x001A0804)]))))),
 
@@ -59,7 +59,7 @@ class F02Train extends StatelessWidget {
           label: t.trainHeroTapLabel,
           child: HeroTap(
             g,
-            child: glowImage(Art.char(hero), heroBox, const Color(0x99968CDC), 12, filter: saturate(.92), legacy: hero),
+            child: glowImage(Art.char(hero), heroBox, const Color(0x99968CDC), 12, filter: saturate(.92)),
           ),
         )),
         // meridian chart over the body: tempered layers glow
@@ -118,10 +118,7 @@ class F02Train extends StatelessWidget {
           nameWidth: 128,
           nameTop: 14,
           chip: KitChip(fmtMult(vm.trainMult), size: 10.5, thin: true, color: K.vioText),
-          onTap: () {
-            g.audio.sfx('ui_tap');
-            showGrounds(context, g);
-          },
+          onTap: () => openGrounds(g, 'train'),
           semantics: t.trainGroundLabel(ground.name, fmtMult(vm.trainMult)),
         )),
 

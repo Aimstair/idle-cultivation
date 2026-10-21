@@ -69,6 +69,7 @@ class _F10BattleState extends State<F10Battle> {
     x.bossAwakens = t.bvBossAwakens;
     x.bossRises = t.bvBossRises;
     x.retreat = t.bvRetreatBanner;
+    x.retreatRest = t.bvRetreatRestBanner;
     x.defeated = (z, w) => t.zoneReset(z, w);
     x.defeatedBoss = t.bvDefeated;
     x.miss = t.bvMiss;

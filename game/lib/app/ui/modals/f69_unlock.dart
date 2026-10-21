@@ -127,13 +127,13 @@ class F69Unlock extends StatelessWidget {
         g.setActivity(Activity.train);
       case 'combat_maps':
         g.setActivity(Activity.battle);
-      case 'routines' || 'alchemy' || 'forging' || 'mining' || 'rebirth':
+      case 'routines' || 'alchemy' || 'forging' || 'mining' || 'rebirth' || 'sword_pavilion' || 'dungeon_1':
         g.router?.push(const {'routines': '/routine', 'alchemy': '/life/alchemy', 'forging': '/life/forge?tab=craft', 'mining': '/life/mining',
-          'rebirth': '/rebirth'}[id]!);
+          'rebirth': '/rebirth', 'sword_pavilion': '/pavilion', 'dungeon_1': '/dungeons'}[id]!);
         g.act((_) {}, sfx: 'ui_tap');
       default:
-        // STUB: Routines (F60), Alchemy (F42), Forge (F43), Dungeons (F17), Pavilion (F53) and Rebirth (F23)
-        // open their routes once those boards land; until then Go there just closes the card.
+        // Heavenly Tribulations has no screen of its own: it starts after a successful roll at a realm
+        // gate (F21), so Go there just closes the card. The M2 unlocks are not shipped in M1.
         g.act((_) {}, sfx: 'ui_tap');
     }
   }

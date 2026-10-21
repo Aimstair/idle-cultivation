@@ -9,8 +9,8 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../services/prefs.dart';
-import '../../sheets.dart';
 import '../modals/f71_toasts.dart';
+import '../sheets.dart';
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 
@@ -34,18 +34,25 @@ Rect heroRect(String sprite, Rect boardBox) {
 }
 
 /// A soft coloured glow around a cutout (CSS `filter: drop-shadow(0 0 Rpx color)`).
-Widget glowImage(String path, Rect r, Color glow, double radius, {ColorFilter? filter, String? legacy}) => Stack(clipBehavior: Clip.none, children: [
+Widget glowImage(String path, Rect r, Color glow, double radius, {ColorFilter? filter}) => Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: ImageFiltered(
         imageFilter: ui.ImageFilter.blur(sigmaX: radius / 2, sigmaY: radius / 2, tileMode: TileMode.decal),
         child: Image.asset(path, width: r.width, height: r.height, fit: BoxFit.fill, color: glow, colorBlendMode: BlendMode.srcIn,
             errorBuilder: (c, e, s) => const SizedBox()),
       )),
-      KitImage(path, width: r.width, height: r.height, filter: filter, legacy: legacy),
+      KitImage(path, width: r.width, height: r.height, filter: filter),
     ]);
 
 void soon(BuildContext context, GameController g, String title) {
   g.audio.sfx('ui_tap');
   showSoon(context, g, title, L10n.of(context).comingSoonBody);
+}
+
+/// The ground picker (F14): the region map of the current combat map with the Meditate or Train filter.
+void openGrounds(GameController g, String kind) {
+  g.audio.sfx('ui_tap');
+  final r = g.sim.regionOf(g.state.mapIdx);
+  g.router?.push('/map/region/${(r < 0 ? 0 : r) + 1}?f=$kind');
 }
 
 /// The Menu panel (F66; dev builds reach the debug sheet from it).
@@ -78,7 +85,12 @@ class HeroTap extends StatefulWidget {
 
 class _HeroTapState extends State<HeroTap> {
   Timer? _hold;
-  void _tap() => widget.g.act((sm) => sm.tap());
+  void _tap() {
+    final s = widget.g.state;
+    final hint = s.activity == Activity.train ? 'tap_train' : 'tap_qi'; // the first-use tap hint is done
+    if (!s.tipsSeen.contains(hint)) s.tipsSeen.add(hint);
+    widget.g.act((sm) => sm.tap());
+  }
   void _stop() {
     _hold?.cancel();
     _hold = null;

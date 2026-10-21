@@ -6,7 +6,6 @@
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
-import '../../services/prefs.dart';
 import 'onboarding.dart';
 
 abstract final class ShellFixture {
@@ -43,7 +42,7 @@ abstract final class ShellFixture {
         g.state = f;
         g.sim = Sim(f);
         f.qi = g.sim.qiCost * .3; // the first pool, not yet covering the first cost (board: 12 / 40)
-        AppPrefs.i
+        f
           ..tutorialSkipped = false
           ..tutorialStep = 0;
         ShellDirector.fixtureTutorial = true;
@@ -60,7 +59,7 @@ abstract final class ShellFixture {
         }
         g.state = f;
         g.sim = Sim(f);
-        AppPrefs.i
+        f
           ..tutorialSkipped = false
           ..tutorialStep = board == 'F64B' ? 3 : board == 'F64C' ? 4 : 5;
         ShellDirector.fixtureTutorial = true;

@@ -28,13 +28,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true # l10n: lib/l10n/app_en.arb -> AppLocalizations
-  # M1 asset set (tool/pubspec_m1.yaml, made by `py tool/build_assets.py --m1`). UI/icon/VFX images have
-  # only 2.0x/ and 3.0x/ variants, so each is listed by its main path. Images always load from here (the
-  # kit's Art helper); `--dart-define=M1_ASSETS=true` switches the audio to assets/m1/audio/*.ogg.
-  # assets/img/ and assets/audio/ (M0) stay until every screen has migrated.
+  # M1 asset set (tool/pubspec_m1.yaml, made by `py tool/build_assets.py`). UI/icon/VFX images have
+  # only 2.0x/ and 3.0x/ variants, so each is listed by its main path. Images load through the kit's Art
+  # helper; the audio is OGG in assets/m1/audio/.
   assets:
-    - assets/img/
-    - assets/audio/
     - assets/m1/audio/
     - assets/m1/bg/battle/
     - assets/m1/bg/grounds/

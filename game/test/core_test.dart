@@ -131,7 +131,7 @@ void main() {
     expect(sim.s.injuries, isEmpty);
   });
 
-  test('Combat: an MO 5 cultivator wins zone 1 fights and retreats to train when HP is low', () {
+  test('Combat: an MO 5 cultivator wins zone 1 fights and retreats to rest (Meditate, Train is locked) when HP is low', () {
     final s = GameState()
       ..level = 5
       ..activity = Activity.battle;
@@ -145,7 +145,7 @@ void main() {
     }
     // ignore: avoid_print
     print('10 min at MO 5 in zone 1: ${s.kills} kills, stones ${s.stones.toStringAsFixed(1)}, zone wins ${s.zoneWins}');
-    expect(s.kills, greaterThan(20));
+    expect(s.kills, greaterThan(15));
     expect(sawRetreat, true);
     expect(s.injuries.where((i) => i.type == InjuryType.internalInjury), isEmpty, reason: 'zone 1 should be safe at MO 5');
   });
@@ -200,7 +200,7 @@ void main() {
     sim2.advance(1);
     s2.hp = s2.hpMax * 0.2;
     sim2.advance(0.1);
-    expect(s2.activity, Activity.train);
+    expect(s2.activity, Activity.meditate, reason: 'MO 1: Train opens at QC 1');
     expect(s2.zoneWins, [20, 6, 0]);
   });
 
