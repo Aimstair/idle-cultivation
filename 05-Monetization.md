@@ -64,6 +64,10 @@ Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money neve
 | "Finish now" on any timer | 10 per 30 min left (rounded up) | — |
 | Instant injury cure (Qi Deviation or Internal Injury, all stacks) | 30 | — (injuries also heal on their own in 5 min) |
 | **Jade instead of an ad** on every rewarded placement (offline ×2, +10% breakthrough chance, Qi Surge, daily chest, dungeon entry, speed-up) | 20 (speed-up: 10) | Same daily caps as the ad, shared with it |
+| **Qi Surge** (×2 Qi rate, 1 h) | 30 | 3 per day, shared with the Qi Surge ad; stacks to 6 h |
+| **Tempering Surge** (×2 Tempering, 1 h) | 30 | 3 per day; stacks to 6 h |
+| **Fortune Charm** (×2 Spirit Stones from battle, 1 h) | 30 | 3 per day |
+| **Artisan's Focus** (×2 life-skill speed, 1 h) | 30 | 3 per day |
 | Bag +10 slots | 100 → 200 → 300 (each step) | 3 purchases |
 | **Auto-Breakthrough** (permanent toggle) | 300 | One-time; kept through every rebirth (and Ascension) |
 
@@ -124,7 +128,7 @@ The **only** random reward that Jade can pay for. It appears during events (firs
 
 ### What Jade buys
 Cosmetics (robe dyes, **robe sets**, **auras**, **sword trails**, **portrait frames**), **Fortune Wheel top-ups** (20 Jade per spin once free tokens run out, max 30 per day, none in BE/NL), **event top-ups** (Jade for event currency in an event's last 3 days, capped), extra dungeon entries (max 2 per day), speed-ups on every timer, instant injury cures, **Jade in place of any rewarded ad** (same caps), shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
-**Never:** Qi, Tempering, levels, breakthrough success, Karma, rebirth multipliers, or exclusive power gear.
+**Never:** permanent Qi or Tempering, levels, breakthrough success, Karma, rebirth multipliers, or exclusive power gear. **Timed boosts** (Qi Surge, Tempering Surge, Fortune Charm, Artisan's Focus) are the one exception (decided 2026-10-21): each mirrors a boost that free players get from ads or play, at most 3 per day, and they share caps with the ad version.
 
 ### Rebirth & Body
 - The Rebirth multiplier and Karma are **earned only**. Nothing paid touches the prestige layer.
