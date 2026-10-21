@@ -33,9 +33,10 @@ Never invent names, prices or numbers. If something is missing, take it from the
 - Shared files (`lib/core/model.dart`, the `part` lists in `sim.dart` / `data.dart`, `controller.dart`, `lib/l10n/app_en.arb`, `pubspec.yaml`, `tool/assets_m1.txt`): re-read right before editing, change only the lines you need with small Edit insertions, never reformat or rewrite the file. Add new GameState fields to `toJson`/`fromJson` with defaults so old saves load (save v2 codec: `lib/core/state/save_codec.dart`; eternal vs life keys there).
 - Keep public `Sim` APIs that other code uses working; if you must change one, update its callers.
 
-## Fidelity standard (the user, 2026-10-22: "make sure the screens are identical to the UI design we've agreed on the artifact")
-- A screen is done only when it is **identical** to its board at 390×844: same positions, sizes, colours, fonts, wording, icons, spacing and art. "Close" is not done.
-- Check with a side-by-side **and** an amplified pixel-difference image (Pillow `ImageChops.difference`) against `design/screens/FNN_*.png` (re-rendered from the current `.dc.html`; F10 is a live board — compare with the battle view under F11).
+## Fidelity standard (user, 2026-10-22)
+- Screens follow the **design** of their board: the same layout and structure, components, visual style (kit), colours, typography, wording, icons and art. Not a 1:1 pixel copy ("not really 1:1 identical, just the design"): small offsets, sizes or spacing differences are fine as long as the screen clearly reads as the board.
+- Check with a side-by-side against `design/screens/FNN_*.png` (F10 is a live board — compare with the battle view under F11). No pixel-diff passes needed.
+- Never "redesign" a board: if a rule conflicts with it, report it to the lead.
 - **Numbers are live** (user, 2026-10-22: "use live numbers"): screens show the values the game computes, even where the board's sample shows a different number (power, stones/kill, enhance level…). Do not override live values to copy the board. Everything else (layout, sizes, colours, fonts, wording, icons, art) must be identical; when comparing, a differing number in the same place and style is fine.
 - **Hub background** = the selected Cultivation Ground image (user, 2026-10-22: option B), not the board's painted dawn sky.
 - Allowed residue: font anti-aliasing / sub-pixel text rendering. Anything else is a bug to fix, or a rule conflict to report to the lead (never silently "improve" the board).
