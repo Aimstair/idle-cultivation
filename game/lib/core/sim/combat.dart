@@ -1,247 +1,735 @@
-// Action-gauge combat, loot, defeat and retreat (03-Combat-Maps A1-A12).
+// Action-gauge combat (03-Combat-Maps A1-A8): damage, crits, dodge, pierce, Wu Xing, combat arts,
+// status effects (A6), boss mechanics (Part B), Healing Pill auto-use (F11), map loot (A12) and the
+// win / loss / retreat outcomes. Dungeon runs reuse the same fight step (sim/dungeon.dart).
 part of '../sim.dart';
 
+/// Combat runtime that is not saved (a reload starts a fresh fight).
+class CombatRt {
+  // gear totals cache (sim/gear.dart)
+  int gearVersion = 0, gearTotalsKey = 0;
+  GearTotals? gearTotals;
+  // player statuses besides Sim.poison: stun, freeze, slow, armorBreak, defBuff, shield, storm (seconds left)
+  final Map<String, double> pst = {};
+  double shield = 0, defBuff = 0;
+  double poisonPct = 0.02, burnPct = 0.03, stormPct = 0; // per-stack % of Max HP per second of the active source
+  final List<double> burn = [], bleed = [];
+  double bleedDps = 0;
+  int chill = 0;
+  double pillCd = 0;
+  double bossCd = 0; // A8: 10 s between boss attempts after a loss
+  double power = 0; // power point of the current enemy
+  int fightsHere = 0, winsHere = 0; // A9 auto-advance window (fights since arriving in the zone)
+  DungeonRun? run;
+  DungeonResult? lastRun;
+  final Map<String, CombatEstimate> est = {};
+  // recent readouts: damage taken in the last fights, for the retreat ETA
+  double lastFightDmg = 0, lastFightTime = 0;
+  /// Tuning hook for test/core/calibrate_test.dart: scales boss damage in estimates (1 = as shipped).
+  double calibBossDmg = 1;
+}
+
+enum FightResult { none, won, lost, timeout }
+
 extension SimCombat on Sim {
-  Enemy _makeEnemy(String id, bool boss) {
+  MapDef get curMap => maps[s.mapIdx.clamp(0, maps.length - 1)];
+
+  // ------------------------------------------------------------------ enemies
+  Enemy makeEnemy(String id, double power, {double hpF = 1, double dmgF = 1, DungeonModifier? mod, Elem? surge}) {
     final m = monsters[id]!;
-    final a = archetypes[boss ? 'Boss' : m.archetype]!;
-    final zm = map1.zones[math.min(s.zone, 2)].mult;
-    return Enemy(m, boss, map1.baseHp * zm * a.hp, map1.baseAtk * zm * a.atk, map1.baseDef * zm * a.def, map1.baseSpd * a.spd);
+    final st = monsterStats(m, power, hpF: hpF, dmgF: dmgF);
+    var atk = st.atk, def = st.def, spd = st.spd;
+    if (mod != null) {
+      if (mod.id != 'surge' || surge == m.element) atk *= mod.atk;
+      def *= mod.def;
+      spd *= mod.spd;
+    }
+    final e = Enemy(m, m.isBoss, st.hp, atk, def, spd);
+    final mech = m.mech;
+    if (mech != null && mech.shieldStartPct > 0) e.shield = mech.shieldStartPct * e.hpMax;
+    return e;
+  }
+
+  void _clearFightStatus() {
+    poison.clear();
+    cr.burn.clear();
+    cr.bleed.clear();
+    cr.pst.clear();
+    cr.shield = 0;
+    cr.chill = 0;
+  }
+
+  void _startFight(Enemy e, double power) {
+    enemy = e;
+    cr.power = power;
+    fightTime = 0;
+    enraged = false;
+    cr.lastFightDmg = 0;
+    playerGauge = s.rng.range(0, 300);
+    e.gauge = s.rng.range(0, 200);
+    emit('spawn', {'enemy': e});
   }
 
   void _spawn() {
-    final autoBoss = s.zone == 2 && s.bossCleared && s.bossRespawn <= 0;
-    if (s.zone == 3 || autoBoss) {
-      s.zone = 3;
-      enemy = _makeEnemy(map1.boss, true);
-    } else {
-      enemy = _makeEnemy(s.rng.pick(map1.zones[s.zone].roster), false);
+    final m = curMap;
+    if (s.zone > 3 || s.zone < 0) s.zone = 0;
+    final wins = s.zoneWins;
+    final bossOpen = wins[2] >= winsToClear;
+    final farmBoss = s.zone == 2 && s.bossCleared && s.bossRespawn <= 0; // A10: Boss Farm auto-fights the respawn
+    final autoFirst = !s.farmMode && s.zone == 2 && bossOpen && !s.bossCleared && cr.bossCd <= 0 && powerCheck(s.mapIdx) >= powerGreen;
+    _clearFightStatus();
+    if (s.zone == 3 || farmBoss || autoFirst) {
+      if (!bossOpen) {
+        s.zone = 2;
+      } else {
+        s.zone = 3;
+        _startFight(makeEnemy(m.boss, m.bossPower), m.bossPower);
+        return;
+      }
     }
-    fightTime = 0;
-    enraged = false;
-    poison.clear();
-    playerGauge = s.rng.range(0, 300);
-    enemy!.gauge = s.rng.range(0, 200);
-    emit('spawn', {'enemy': enemy});
+    final z = m.zones[s.zone];
+    _startFight(makeEnemy(s.rng.pick(z.roster), z.power), z.power);
   }
 
-  double _damage(double atk, double mult, double def, double elem, bool crit, double critMul) {
-    final mitig = atk / (atk + def);
+  // ------------------------------------------------------------------ damage
+  double _damage(double atk, double mult, double def, double elem, bool crit, double critMul, {double pierce = 0}) {
+    final mitig = atk / (atk + def * (1 - pierce));
     final v = s.rng.range(0.95, 1.05);
     return math.max(1, atk * mult * mitig * elem * (crit ? critMul : 1) * v);
   }
 
+  double get _playerDefNow {
+    var d = def * (1 + cr.defBuff * ((cr.pst['defBuff'] ?? 0) > 0 ? 1 : 0));
+    if ((cr.pst['armorBreak'] ?? 0) > 0) d *= 0.7; // A6 Armor Break −30% DEF
+    return d;
+  }
+
+  bool _paused(Map<String, double> st) => (st['stun'] ?? 0) > 0 || (st['freeze'] ?? 0) > 0;
+
+  // ------------------------------------------------------------------ the map fight loop
   void _combat(double dt) {
+    cr.pillCd = math.max(0, cr.pillCd - dt);
+    cr.bossCd = math.max(0, cr.bossCd - dt);
+    if (cr.run != null) {
+      _dungeonTick(dt);
+      return;
+    }
+    _bossTimerTick(dt);
     final e = enemy;
     if (e == null) {
       respawnTimer -= dt;
       if (respawnTimer <= 0) _spawn();
       return;
     }
-    fightTime += dt;
-    if (e.boss && !enraged && fightTime >= bossEnrageSeconds) {
-      enraged = true;
-      e.atk *= 1.5;
-      e.spd *= 1.3;
-      emit('enrage');
+    switch (_fightTick(e, dt)) {
+      case FightResult.won:
+        _onMapWin(e);
+      case FightResult.lost:
+        _lose(e.boss ? '${e.def.name} defeated you' : 'You were defeated');
+      case FightResult.timeout:
+        _lose('${e.def.name} outlasted you');
+      case FightResult.none:
+        if (s.hp < s.retreatPct * hpMaxEff) _retreat();
     }
-    if (e.boss && fightTime >= bossTimeoutSeconds) {
-      _lose('The Viper King outlasted you');
-      return;
-    }
-    // poison on the player (A6: 2% max HP per second per stack)
-    if (poison.isNotEmpty) {
-      s.hp -= bossPoisonPct * hpMaxEff * poison.length * dt;
-      for (var i = 0; i < poison.length; i++) {
-        poison[i] -= dt;
-      }
-      poison.removeWhere((p) => p <= 0);
-    }
-    if (e.rootTime > 0) e.rootTime = math.max(0, e.rootTime - dt);
+  }
 
-    playerGauge += spd;
-    e.gauge += e.spd * (e.rootTime > 0 ? 0.75 : 1.0);
+  /// One combat tick of the current fight. Pure fight logic: no zone, loot or retreat handling.
+  FightResult _fightTick(Enemy e, double dt) {
+    fightTime += dt;
+    final mech = e.def.mech;
+    if (e.boss && !enraged && fightTime >= bossEnrageSeconds) _enrage(e);
+    if (e.boss && fightTime >= bossTimeoutSeconds) return FightResult.timeout;
+
+    // damage over time on both sides
+    _playerDots(dt);
+    _enemyDots(e, dt);
+    if (e.hp <= 0) return FightResult.won;
+    if (s.hp <= 0) return FightResult.lost;
+    _tickStatus(e, dt);
+    if (mech != null) _bossTick(e, mech, dt);
+    if (s.hp <= 0) return FightResult.lost;
+    _autoPill();
+
+    // A1 gauges: Stun/Freeze pause, Slow halves, Root −25%
+    if (!_paused(cr.pst)) playerGauge += spd * ((cr.pst['slow'] ?? 0) > 0 ? 0.5 : 1);
+    final busy = (e.v['chan'] ?? 0) > 0 || (e.v['sub'] ?? 0) > 0;
+    if (!_paused(e.st) && !busy) e.gauge += e.spd * ((e.st['root'] ?? 0) > 0 ? 0.75 : 1) * (enraged ? 1.3 : 1);
 
     if (playerGauge >= gaugeFull) {
       playerGauge -= gaugeFull;
       _playerAct(e);
-      if (enemy == null) return;
+      if (e.hp <= 0) return FightResult.won;
     }
     if (e.gauge >= gaugeFull) {
       e.gauge -= gaugeFull;
       _enemyAct(e);
     }
-    if (s.hp <= 0) {
-      _lose('You were defeated');
-      return;
-    }
-    if (s.hp < s.retreatPct * hpMaxEff) _retreat();
+    if (s.hp <= 0) return FightResult.lost;
+    return FightResult.none;
   }
 
-  void _playerAct(Enemy e) {
-    ArtDef? art;
+  void _enrage(Enemy e) {
+    enraged = true; // A6 Enrage: +50% ATK (in _enemyAct) and +30% SPD (in the gauge)
+    emit('enrage');
+  }
+
+  void _playerDots(double dt) {
+    final mx = hpMaxEff;
+    var dmg = 0.0;
+    if (poison.isNotEmpty) {
+      dmg += cr.poisonPct * mx * poison.length * dt;
+      for (var i = 0; i < poison.length; i++) {
+        poison[i] -= dt;
+      }
+      poison.removeWhere((p) => p <= 0);
+    }
+    if (cr.burn.isNotEmpty) {
+      dmg += cr.burnPct * mx * cr.burn.length * dt;
+      for (var i = 0; i < cr.burn.length; i++) {
+        cr.burn[i] -= dt;
+      }
+      cr.burn.removeWhere((p) => p <= 0);
+    }
+    if (cr.bleed.isNotEmpty) {
+      dmg += cr.bleedDps * cr.bleed.length * dt;
+      for (var i = 0; i < cr.bleed.length; i++) {
+        cr.bleed[i] -= dt;
+      }
+      cr.bleed.removeWhere((p) => p <= 0);
+    }
+    if ((cr.pst['storm'] ?? 0) > 0) dmg += cr.stormPct * mx * dt;
+    if (dmg > 0) {
+      s.hp -= dmg;
+      cr.lastFightDmg += dmg;
+    }
+  }
+
+  void _enemyDots(Enemy e, double dt) {
+    var dmg = 0.0;
+    if ((e.st['burn'] ?? 0) > 0) dmg += 0.03 * e.hpMax * (e.v['burnN'] ?? 0) * dt; // A6 Burn: 3% max HP/s per stack
+    if ((e.st['pmist'] ?? 0) > 0) dmg += (e.v['pmistDps'] ?? 0) * dt; // Poison Mist: 4% ATK/s
+    if (dmg > 0) e.hp -= dmg;
+  }
+
+  void _tickStatus(Enemy e, double dt) {
+    for (final k in e.st.keys.toList()) {
+      e.st[k] = math.max(0, e.st[k]! - dt);
+    }
+    if ((e.st['burn'] ?? 0) <= 0) e.v['burnN'] = 0;
+    for (final k in cr.pst.keys.toList()) {
+      cr.pst[k] = math.max(0, cr.pst[k]! - dt);
+    }
+    if ((cr.pst['shield'] ?? 0) <= 0) cr.shield = 0;
+  }
+
+  /// Healing Pill auto-use in battle below the F11 threshold (default 40% HP), one per second.
+  void _autoPill() {
+    if (cr.pillCd > 0 || s.hp >= s.healPillPct * hpMaxEff) return;
+    for (final id in const ['healing_pill', 'greater_healing_pill']) {
+      if (count(id) > 0 && usePill(id)) {
+        cr.pillCd = 1.0;
+        return;
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ the player's turn
+  ArtDef? _pickArt(Enemy e) {
+    final mx = s.qiMax;
     for (var i = 0; i < openArtSlots; i++) {
       final id = s.artSlots[i];
       if (id == null) continue;
-      final a = arts[id]!;
-      final cost = a.qiCost * s.qiMax;
-      if ((s.artCd[id] ?? 0) <= 0 && s.qi >= cost && s.qi / s.qiMax >= s.qiFloor) {
-        art = a;
-        s.qi -= cost;
-        s.artCd[id] = a.cooldown;
-        break;
+      final mode = i < s.artModes.length ? s.artModes[i] : artModeAuto;
+      if (mode == artModeOff || (mode == artModeBoss && !e.boss && e.def.rank != 'miniboss')) continue;
+      final a = arts[id];
+      if (a == null || (s.artCd[id] ?? 0) > 0) continue;
+      final cost = artCost(a) * mx;
+      if (s.qi < cost || (mx > 0 && (s.qi - cost) / mx < s.qiFloor - 1e-9)) continue; // A5 Qi floor
+      if (a.effect == 'heal' && s.hp > 0.8 * hpMaxEff) continue; // heals wait for missing HP
+      if (a.effect == 'shield' && cr.shield > 0) continue;
+      if (a.effect == 'defBuff' && (cr.pst['defBuff'] ?? 0) > 0) continue;
+      if (a.effect == 'poison' && (e.st['pmist'] ?? 0) > 0) continue;
+      s.qi -= cost;
+      s.artCd[id] = artCooldown(a);
+      return a;
+    }
+    return null;
+  }
+
+  void _playerAct(Enemy e) {
+    final art = _pickArt(e);
+    final t = gearTotals;
+    if (art != null && art.support) {
+      final p = artPower(art);
+      switch (art.effect) {
+        case 'heal':
+          s.hp = math.min(hpMaxEff, s.hp + art.value * p * hpMaxEff * healFactor);
+        case 'shield':
+          cr.shield = art.value * p * hpMaxEff;
+          cr.pst['shield'] = art.duration;
+        case 'defBuff':
+          cr.defBuff = art.value * p;
+          cr.pst['defBuff'] = art.duration;
+      }
+      emit('hit', {'byPlayer': true, 'amount': 0.0, 'crit': false, 'art': art.id, 'elem': 1.0, 'support': art.effect});
+      return;
+    }
+    if (art != null && art.effect == 'poison') {
+      e.st['pmist'] = art.duration;
+      e.v['pmistDps'] = art.value * artPower(art) * atk;
+      emit('hit', {'byPlayer': true, 'amount': 0.0, 'crit': false, 'art': art.id, 'elem': 1.0, 'status': 'poison'});
+      return;
+    }
+    if ((e.v['sub'] ?? 0) > 0) {
+      // Lake Serpent submerged: untargetable
+      emit('hit', {'byPlayer': true, 'amount': 0.0, 'miss': true, 'art': art?.id});
+      return;
+    }
+    final mech = e.def.mech;
+    if (mech != null && mech.dodge > 0 && (e.st['root'] ?? 0) <= 0 && s.rng.chance(mech.dodge)) {
+      emit('hit', {'byPlayer': true, 'amount': 0.0, 'dodged': true, 'art': art?.id});
+      return;
+    }
+    final element = art?.element ?? methodElement;
+    var mult = (art == null ? 1.0 : art.mult * artPower(art)) * damageMult;
+    var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
+    if (art != null && generates(methodElement, art.element)) mult *= 1 + generateBonus;
+    if (schoolActive) mult *= 1 + schoolBonus;
+    final frozen = (e.st['freeze'] ?? 0) > 0;
+    if (frozen) mult *= 1.2 * (t.legendary == 'frost_qilin_horn_blade' ? 1.2 : 1); // A6 Freeze: next hit +20%
+    final isCrit = s.rng.chance(crit);
+    final defNow = e.def_ * (e.phase2 ? (mech?.p2DefMult ?? 1) : 1);
+    final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0));
+    var dmg = _damage(atk, mult, defNow, elem, isCrit, critDmg, pierce: pierce);
+    if (t.swordType == 'twin' && s.rng.chance(0.25)) dmg *= 1.5; // Twin Swords: extra hit for 50%
+    _hurtEnemy(e, dmg);
+    String? status;
+    if (art != null && art.effect != null && s.rng.chance(art.chance)) status = _applyArtStatus(e, art);
+    if (t.legendary == 'frost_qilin_horn_blade' && s.rng.chance(0.10)) {
+      e.st['freeze'] = 1.5;
+      status ??= 'freeze';
+    }
+    emit('hit', {'byPlayer': true, 'amount': dmg, 'crit': isCrit, 'art': art?.id, 'elem': elem, 'root': status == 'root', 'status': status});
+    if (mech != null) _bossHpTriggers(e, mech);
+  }
+
+  /// Player damage goes to the boss's adds/summons first, then its shield, then its HP.
+  void _hurtEnemy(Enemy e, double dmg) {
+    final mech = e.def.mech;
+    for (final pool in const ['adds', 'sum']) {
+      final hp = e.v[pool] ?? 0;
+      if (hp > 0) {
+        final took = math.min(hp, dmg);
+        e.v[pool] = hp - took;
+        dmg -= took;
+        if (e.v[pool]! <= 0) emit(pool == 'adds' ? 'addsDown' : 'summonsDown');
+        if (pool == 'adds' && dmg > 0) dmg *= 1 - (mech?.addsDr ?? 0);
       }
     }
-    final crit = s.rng.chance(crit_);
-    final elem = art == null ? 1.0 : elementMod(art.element, e.def.element);
-    var dmg = _damage(atk, (art?.mult ?? 1.0) * swordMult, e.def_, elem, crit, critDmg);
     if (e.shield > 0) {
       final absorbed = math.min(e.shield, dmg);
       e.shield -= absorbed;
       dmg -= absorbed;
+      if (e.shield <= 0) emit('shieldBroken');
     }
     e.hp -= dmg;
-    if (art != null && art.rootChance > 0 && s.rng.chance(art.rootChance)) e.rootTime = 3.0;
-    emit('hit', {'byPlayer': true, 'amount': dmg, 'crit': crit, 'art': art?.id, 'elem': elem, 'root': e.rootTime == 3.0});
-    if (e.boss && !e.phase2 && e.hp > 0 && e.hp < e.hpMax * 0.5) {
-      e.phase2 = true;
-      e.shield = 0.15 * e.hpMax;
-      e.spd *= 1.3;
-      emit('phase2');
-    }
-    if (e.hp <= 0) _kill(e);
   }
 
-  double get crit_ => crit;
+  String? _applyArtStatus(Enemy e, ArtDef a) {
+    switch (a.effect) {
+      case 'root':
+        e.st['root'] = a.duration;
+        return 'root';
+      case 'stun':
+        if (e.boss || e.def.rank == 'miniboss') {
+          if ((e.st['stunImmune'] ?? 0) > 0) return null;
+          e.st['stun'] = 0.5; // bosses: 0.5 s, then 5 s immunity
+          e.st['stunImmune'] = 5.5;
+        } else {
+          e.st['stun'] = a.duration;
+        }
+        if ((e.v['chan'] ?? 0) > 0) {
+          e.v['chan'] = 0; // Frost Qilin's Absolute Zero is interrupted by a Stun
+          emit('interrupt', {'skill': 'Absolute Zero'});
+        }
+        return 'stun';
+      case 'freeze':
+        e.st['freeze'] = a.duration;
+        return 'freeze';
+      case 'burn':
+        e.st['burn'] = a.duration;
+        e.v['burnN'] = math.min(3, (e.v['burnN'] ?? 0) + 1); // A6 Burn stacks up to 3
+        return 'burn';
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ the enemy's turn
+  double _enemyHit(Enemy e, double mult) {
+    final atkNow = e.atk * (enraged ? 1.5 : 1);
+    var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
+    if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
+    return d;
+  }
+
+  void _takeDamage(double d) {
+    if (cr.shield > 0) {
+      final a = math.min(cr.shield, d);
+      cr.shield -= a;
+      d -= a;
+    }
+    s.hp -= d;
+    cr.lastFightDmg += d;
+  }
 
   void _enemyAct(Enemy e) {
-    final dodgeChance = e.boss ? dodge * 0.5 : dodge;
-    if (e.rootTime <= 0 && s.rng.chance(dodgeChance)) {
+    final mech = e.def.mech;
+    final dodgeChance = e.boss ? dodge * 0.5 : dodge; // A3: bosses ignore 50% of your Dodge
+    if (!_paused(cr.pst) && s.rng.chance(dodgeChance)) {
       emit('hit', {'byPlayer': false, 'amount': 0.0, 'dodged': true});
       return;
     }
-    final dmg = _damage(e.atk, 1.0, def, 1.0, false, 1.0);
-    s.hp -= dmg;
+    var dmg = _enemyHit(e, 1.0);
+    // Fallen Elder's Skeleton Disciples strike alongside him
+    final sumN = (e.v['sum'] ?? 0) > 0 ? ((e.v['sum']! / (e.v['sumHp1'] ?? 1)).ceil()) : 0;
+    if (sumN > 0) dmg += sumN * (e.v['sumDmg'] ?? 0);
+    _takeDamage(dmg);
     e.hits++;
+    String? status;
     var poisoned = false;
-    if (e.boss && e.hits % 3 == 0 && poison.length < bossPoisonMaxStacks) {
-      poison.add(bossPoisonSeconds);
-      poisoned = true;
+    if (mech != null) {
+      if (mech.openingArmorBreak && e.hits == 1) {
+        cr.pst['armorBreak'] = 4;
+        status = 'armorBreak';
+      }
+      if (mech.poisonEveryHits > 0 && e.hits % mech.poisonEveryHits == 0 && poison.length < mech.dotMaxStacks) {
+        cr.poisonPct = mech.dotPct;
+        poison.add(mech.dotSeconds);
+        poisoned = true;
+      }
+      if (mech.p2BurnOnHit && e.phase2 && cr.burn.length < mech.dotMaxStacks) {
+        cr.burnPct = mech.dotPct;
+        cr.burn.add(mech.dotSeconds);
+        status = 'burn';
+      }
+      if (mech.chillFreezeAt > 0) {
+        cr.chill++;
+        if (cr.chill >= mech.chillFreezeAt) {
+          cr.chill = 0;
+          cr.pst['freeze'] = 1.5;
+          status = 'freeze';
+        }
+      }
+      if (mech.p2LifeDrain && e.phase2 && (e.v['sum'] ?? 0) > 0) e.hp = math.min(e.hpMax, e.hp + 0.5 * dmg);
     }
-    emit('hit', {'byPlayer': false, 'amount': dmg, 'poison': poisoned});
+    emit('hit', {'byPlayer': false, 'amount': dmg, 'poison': poisoned, 'status': status});
   }
 
-  void _kill(Enemy e) {
+  // ------------------------------------------------------------------ bosses
+  void _bossTick(Enemy e, BossMech m, double dt) {
+    if (m.specialEvery > 0) {
+      e.v['spec'] = (e.v['spec'] ?? 0) + dt;
+      if (e.v['spec']! >= m.specialEvery && !_paused(e.st)) {
+        e.v['spec'] = 0;
+        _takeDamage(_enemyHit(e, m.specialMult));
+        switch (m.specialStatus) {
+          case 'slow':
+            cr.pst['slow'] = 3;
+          case 'stun':
+            cr.pst['stun'] = 1;
+          case 'bleed':
+            if (cr.bleed.length < 5) cr.bleed.add(5);
+            cr.bleedDps = 0.04 * e.atk; // A6 Bleed: 4% of the attacker's ATK per second
+        }
+        emit('bossSkill', {'name': m.specialName, 'status': m.specialStatus});
+      }
+    }
+    if (m.summon != null && m.summonEvery > 0) {
+      e.v['sumT'] = (e.v['sumT'] ?? 0) + dt;
+      if (e.v['sumT']! >= m.summonEvery) {
+        e.v['sumT'] = 0;
+        // summons are lesser copies: half the HP and a quarter of the damage of a zone Skeleton Disciple (derived)
+        final sk = monsterStats(monsters[m.summon]!, cr.power, hpF: 0.5);
+        e.v['sumHp1'] = sk.hp;
+        e.v['sum'] = sk.hp * m.summonCount;
+        e.v['sumDmg'] = sk.atk * sk.atk / (sk.atk + _playerDefNow) * 0.25;
+        emit('bossSkill', {'name': 'Summon', 'count': m.summonCount});
+      }
+    }
+    if (m.auraEvery > 0) {
+      e.v['aura'] = (e.v['aura'] ?? 0) + dt;
+      if (e.v['aura']! >= m.auraEvery) {
+        e.v['aura'] = 0;
+        if (poison.length < m.dotMaxStacks) {
+          cr.poisonPct = m.dotPct;
+          poison.add(m.dotSeconds);
+        }
+      }
+    }
+    if ((e.v['sub'] ?? 0) > 0) {
+      e.v['sub'] = e.v['sub']! - dt;
+      if (e.v['sub']! <= 0) {
+        cr.pst['freeze'] = 1.5; // emerges with Freeze
+        emit('bossSkill', {'name': 'Emerge', 'status': 'freeze'});
+      }
+    }
+    if (m.channelSeconds > 0 && e.phase2) {
+      if ((e.v['chan'] ?? 0) > 0) {
+        e.v['chan'] = e.v['chan']! - dt;
+        if (e.v['chan']! <= 0) {
+          _takeDamage(_enemyHit(e, m.channelMult));
+          emit('bossSkill', {'name': 'Absolute Zero'});
+        }
+      } else {
+        e.v['chanT'] = (e.v['chanT'] ?? 0) + dt;
+        if (e.v['chanT']! >= m.channelEvery) {
+          e.v['chanT'] = 0;
+          e.v['chan'] = m.channelSeconds;
+          emit('bossChannel', {'name': 'Absolute Zero', 'seconds': m.channelSeconds});
+        }
+      }
+    }
+  }
+
+  void _bossHpTriggers(Enemy e, BossMech m) {
+    if (e.boss && !e.phase2 && e.hp > 0 && e.hp < e.hpMax * 0.5) {
+      e.phase2 = true;
+      if (m.p2ShieldPct > 0) e.shield += m.p2ShieldPct * e.hpMax;
+      e.spd *= m.p2SpdMult;
+      if (m.p2Enrage && !enraged) _enrage(e);
+      if (m.p2Adds != null) {
+        final g = monsterStats(monsters[m.p2Adds]!, cr.power);
+        e.v['adds'] = g.hp * m.p2AddsCount;
+      }
+      if (m.p2StormPct > 0) {
+        cr.stormPct = m.p2StormPct;
+        cr.pst['storm'] = m.p2StormSeconds;
+      }
+      if (m.p2Submerge) e.v['sub'] = 3;
+      if (m.channelSeconds > 0) {
+        e.v['chan'] = m.channelSeconds;
+        emit('bossChannel', {'name': 'Absolute Zero', 'seconds': m.channelSeconds});
+      }
+      emit('phase2', {'boss': e.def.id});
+    }
+    if (m.burstAt > 0 && e.v['burst'] == null && e.hp > 0 && e.hp < e.hpMax * m.burstAt) {
+      e.v['burst'] = 1;
+      cr.poisonPct = m.dotPct;
+      for (var i = 0; i < m.burstStacks; i++) {
+        poison.add(m.dotSeconds);
+      }
+      emit('bossSkill', {'name': 'Burst', 'status': 'poison'});
+    }
+  }
+
+  // ------------------------------------------------------------------ outcomes on maps
+  void _onMapWin(Enemy e) {
+    final m = curMap;
     enemy = null;
     respawnTimer = respawnDelay;
-    poison.clear();
+    _clearFightStatus();
     s.kills++;
     s.consecutiveLosses = 0;
+    cr.fightsHere++;
+    cr.winsHere++;
+    cr.lastFightTime = fightTime;
     final eff = offline ? offlineCombatEfficiency : 1.0;
     final zi = math.min(s.zone, 2);
-    var stones = map1.stonesPerKill * map1.zones[zi].stones * (e.boss ? 20 : 1) * eff;
+    final tier = e.boss ? m.bossTier : m.zones[zi].tier;
+    final stones = tierStones[tier] * m.zones[zi].stones * (e.boss ? bossStonesMult : 1) * eff * gearStonesMult;
     s.stones += stones;
     final loot = <Map<String, dynamic>>[];
     void got(String id, int n, [Rarity r = Rarity.mortal]) => loot.add({'id': id, 'n': n, 'r': r.index});
-    if (s.rng.chance(dropBeastCore * eff)) {
-      addItem('beast_core_t1');
-      got('beast_core_t1', 1);
+    void give(String id, [int n = 1]) {
+      addItem(id, count: n);
+      got(id, n);
     }
+
+    if (s.rng.chance(dropBeastCore * eff)) give(beastCoreByTier[m.tier]);
     if (s.rng.chance(dropMaterial * eff)) {
-      final mats = map1.materials.keys.toList();
-      final id = mats[s.rng.weighted(map1.materials.values.toList())];
-      addItem(id);
-      got(id, 1);
+      final mats = m.materials.keys.toList();
+      give(mats[s.rng.weighted(m.materials.values.toList())]);
     }
-    if (s.rng.chance((e.boss ? 0.6 : dropGear) * eff)) {
-      final r = Rarity.values[s.rng.weighted(e.boss ? bossRarityWeights : dropRarityWeights)];
-      String id;
-      if (s.rng.chance(1 / 6) || e.boss && s.rng.chance(0.4)) {
-        id = s.rng.chance(0.5) ? 'iron_jian' : 'bamboo_saber';
-      } else {
-        id = s.rng.pick(['hemp_robe', 'leather_bracers', 'cloth_boots']);
-      }
-      if (addGear(id, r) != null) got(id, 1, r);
+    m.rareMaterials.forEach((id, p) {
+      if (s.rng.chance(p * eff)) give(id);
+    });
+    if (s.rng.chance(dropRefining * eff)) give('refining_stone');
+    if (m.manualFragmentChance > 0 && s.rng.chance(m.manualFragmentChance * eff)) give('manual_fragment');
+    if (s.rng.chance((e.boss ? bossGearChance : dropGear) * eff)) {
+      final g = _dropGear(m, e.boss ? 3 : zi, e.boss);
+      if (g != null) got(g.defId, 1, g.rarity);
     }
     emit('kill', {'enemy': e, 'stones': stones, 'loot': loot});
 
     if (e.boss) {
-      // signature drops with bad-luck protection (A10)
-      map1.bossSig.forEach((id, p) {
-        final n = (s.pity[id] ?? 0) + 1;
-        if (s.rng.chance(p) || n >= (2 / p).round()) {
-          addItem(id);
-          got(id, 1);
-          s.pity[id] = 0;
-        } else {
-          s.pity[id] = n;
-        }
-      });
-      if (!s.bossCleared) {
-        s.bossCleared = true;
-        s.stones += 100;
-        s.jade += 50;
-        addGear('iron_jian', Rarity.spirit);
-        if (!s.knownArts.contains('vine_bind')) {
-          s.knownArts.add('vine_bind');
-          if (s.artSlots[0] == null) s.artSlots[0] = 'vine_bind';
-        }
-        if (!s.unlockedGrounds.contains(map1.unlockGround)) {
-          s.unlockedGrounds.add(map1.unlockGround);
-          s.meditateGround = map1.unlockGround;
-        }
-        notice('firstClear', 'Bamboo Viper King defeated! · Vine Bind learned · Bamboo Grove Hermitage unlocked');
-      } else {
-        notice('boss', 'Bamboo Viper King defeated');
-      }
-      emit('bossDefeated');
-      s.bossRespawn = bossRespawnSeconds;
-      s.zone = 2;
+      _onBossWin(m, e, loot);
       return;
     }
     final z = s.zone;
-    if (s.zoneWins[z] < winsToClear) {
-      s.zoneWins[z]++;
-      if (s.zoneWins[z] == winsToClear) {
+    final wins = s.zoneWins;
+    if (wins[z] < winsToClear) {
+      wins[z]++;
+      if (wins[z] == winsToClear) {
+        emit('zoneCleared', {'map': m.id, 'zone': z});
         if (z < 2) {
-          notice('zone', '${map1.zones[z].name} cleared · onward to ${map1.zones[z + 1].name}');
-          s.zone = z + 1;
+          notice('zone', '${m.zones[z].name} cleared · onward to ${m.zones[z + 1].name}');
+          if (!s.farmMode) _moveZone(z + 1);
         } else {
-          notice('bossUnlocked', 'Viper Hollow cleared · the Bamboo Viper King awakens');
+          emit('bossUnlocked', {'map': m.id, 'boss': m.boss});
+          notice('bossUnlocked', '${m.zones[2].name} cleared · ${monsters[m.boss]!.name} awakens');
         }
       }
+    } else if (!s.farmMode && z < 2 && cr.fightsHere >= winsToClear && cr.winsHere >= autoAdvanceWinRate * cr.fightsHere) {
+      // A9 Auto-Advance from a cleared zone (after a fallback or a trip back): 20 fights at >= 90%
+      if (zoneOpen(s.mapIdx, z + 1)) _moveZone(z + 1);
     }
   }
 
+  void _moveZone(int z) {
+    s.zone = z;
+    cr.fightsHere = 0;
+    cr.winsHere = 0;
+  }
+
+  /// A gear drop: rarity per weights (bosses ×3 Earth+, map 8 Heaven ×2), slot, tier, item level.
+  Item? _dropGear(MapDef m, int zoneOrBoss, bool boss) {
+    final w = List<double>.of(boss ? bossRarityWeights : dropRarityWeights);
+    w[3] *= m.heavenWeight;
+    var r = s.rng.weighted(w);
+    final up = gearTotals.dropRarity;
+    if (up > 0 && r < 3 && s.rng.chance(up)) r++; // Pendant +Drop rarity: one step up
+    final rarity = Rarity.values[r];
+    final tier = math.min(maxGearTier, boss ? m.bossTier : m.zones[zoneOrBoss].tier);
+    final ilvl = boss ? 4 : zoneOrBoss + 1;
+    final src = boss ? '${m.name} · Boss' : '${m.name} · Zone ${zoneOrBoss + 1}';
+    String id;
+    if (boss && m.twinSword != null && s.rng.chance(twinShare)) {
+      id = m.twinSword!;
+    } else if (s.rng.chance(swordShare)) {
+      id = (s.rng.chance(0.5) ? jianByTier : saberByTier)[tier - 1];
+    } else {
+      id = armorByTier[s.rng.pick(armorByTier.keys.toList())]![tier - 1];
+    }
+    return addGear(id, rarity, ilvl: ilvl, src: src, drop: true);
+  }
+
+  bool _pityRoll(String key, double p, int pityAt) {
+    final n = (s.pity[key] ?? 0) + 1;
+    if (s.rng.chance(p) || n >= pityAt) {
+      s.pity[key] = 0;
+      return true;
+    }
+    s.pity[key] = n;
+    return false;
+  }
+
+  void _onBossWin(MapDef m, Enemy e, List<Map<String, dynamic>> loot) {
+    void give(String id, [int n = 1, Rarity r = Rarity.mortal]) {
+      addItem(id, count: n);
+      loot.add({'id': id, 'n': n, 'r': r.index});
+    }
+
+    // signature drops with bad-luck protection: guaranteed by kill ≈ 2 ÷ rate (A10)
+    m.bossSig.forEach((id, p) {
+      if (_pityRoll(id, p, (2 / p).round())) give(id);
+    });
+    if (m.legendary != null && _pityRoll('leg:${m.legendary}', legendaryChance, legendaryPity)) {
+      final g = addGear(m.legendary!, Rarity.immortal, ilvl: 4, src: '${m.name} · Boss');
+      if (g != null) loot.add({'id': g.defId, 'n': 1, 'r': g.rarity.index});
+      emit('legendary', {'id': m.legendary});
+    }
+    if (s.realm >= 3 && s.rng.chance(bossDaoChance)) give('dao_pattern_stone');
+    if (s.rng.chance(bossFragmentChance)) give('manual_fragment');
+    final first = !s.firstClears.contains(m.id);
+    if (!first && m.bossManuals.isNotEmpty && s.rng.chance(bossManualChance)) {
+      final id = s.rng.pick(m.bossManuals);
+      learnTechnique(id);
+      emit('manual', {'id': id});
+    }
+    s.bossKills[m.id] = (s.bossKills[m.id] ?? 0) + 1;
+    final newlyCleared = !s.bossesCleared.contains(m.id);
+    if (newlyCleared) s.bossesCleared.add(m.id);
+    Map<String, dynamic>? reward;
+    if (first) reward = _grantFirstClear(m);
+    if (newlyCleared) {
+      // unlocks the next map and the map's Cultivation Ground (also after a Rebirth re-clear)
+      unlockGroundForMap(m.n);
+      if (m.n < maps.length) emit('mapUnlocked', {'map': maps[m.n].id});
+    }
+    final boss = monsters[m.boss]!.name;
+    notice(first ? 'firstClear' : 'boss', first ? '$boss defeated!' : '$boss defeated');
+    emit('bossDefeated', {'map': m.id, 'first': first, 'reward': reward, 'loot': loot, 'ground': m.unlockGround,
+        'next': m.n < maps.length ? maps[m.n].id : null});
+    s.bossRespawn = bossRespawnSeconds;
+    s.zone = 2;
+  }
+
+  /// One-time first-clear reward (03-Combat-Maps Part B), kept through Rebirth.
+  Map<String, dynamic> _grantFirstClear(MapDef m) {
+    final f = m.firstClear;
+    s.firstClears.add(m.id);
+    s.jade += f.jade;
+    s.stones += f.stones;
+    f.items.forEach((id, n) => addItem(id, count: n));
+    String? gear;
+    if (f.gear != null) {
+      gear = addGear(f.gear!, f.gearRarity, ilvl: 4, src: '${m.name} · First clear')?.defId;
+    }
+    final learned = <String>[];
+    var fragments = 0;
+    for (final id in f.manuals) {
+      if (f.fragmentsIfKnown > 0 && (s.knownArts.contains(id) || s.knownMethods.contains(id))) {
+        addItem('manual_fragment', count: f.fragmentsIfKnown);
+        fragments += f.fragmentsIfKnown;
+      } else if (learnTechnique(id)) {
+        learned.add(id);
+      }
+    }
+    final r = {'map': m.id, 'jade': f.jade, 'stones': f.stones, 'items': f.items, 'gear': gear, 'manuals': learned, 'fragments': fragments};
+    emit('firstClear', r);
+    return r;
+  }
+
   void _lose(String why) {
+    final m = curMap;
     enemy = null;
-    poison.clear();
+    _clearFightStatus();
     s.hp = math.max(s.hp, 0);
-    s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
+    s.injuries.add(Injury(InjuryType.internalInjury, injurySeconds)); // A8: one Internal Injury stack
     s.consecutiveLosses++;
+    cr.fightsHere++;
     if (s.zone == 3) {
+      // a lost boss fight sends you back to Zone 3; the boss is tried again from full HP (10 s cooldown)
       s.zone = 2;
+      cr.bossCd = bossAttemptCooldown;
+      emit('bossLost', {'map': m.id});
       notice('defeat', '$why · Internal Injury');
     } else if (s.zoneWins[s.zone] < winsToClear) {
-      // A death or lost fight restarts the zone from its first fight (03-Combat-Maps A8).
+      // A8 (decided 2026-10-21): a death or lost fight resets the zone to 0/20
       final lost = s.zoneWins[s.zone];
       s.zoneWins[s.zone] = 0;
-      emit('zoneReset', {'zone': s.zone, 'lost': lost, 'name': map1.zones[s.zone].name});
-      notice('defeat', '$why · ${map1.zones[s.zone].name} back to 0/$winsToClear');
+      emit('zoneReset', {'map': m.id, 'zone': s.zone, 'lost': lost, 'name': m.zones[s.zone].name});
+      notice('defeat', '$why · ${m.zones[s.zone].name} back to 0/$winsToClear');
     } else {
       notice('defeat', '$why · Internal Injury');
     }
-    if (s.consecutiveLosses >= 3 && s.zone > 0) {
-      s.zone--;
+    if (!s.farmMode && s.consecutiveLosses >= fallbackLosses) {
+      // A8: after 3 consecutive losses, back to the previous zone (or zone 1 of the previous map)
+      if (s.zone > 0) {
+        _moveZone(s.zone - 1);
+      } else if (s.mapIdx > 0) {
+        s.mapIdx--;
+        _moveZone(0);
+      }
       s.consecutiveLosses = 0;
-      notice('fallback', 'Your cultivation is insufficient · back to ${map1.zones[s.zone].name}');
+      emit('fallback', {'map': curMap.id, 'zone': s.zone});
+      notice('fallback', 'Your cultivation is insufficient · back to ${curMap.zones[s.zone].name}');
     }
     _retreat();
   }
 
   void _retreat() {
     enemy = null;
-    poison.clear();
+    _clearFightStatus();
     _retreats++;
     if (s.zone == 3) s.zone = 2;
     s.activity = Activity.train;

@@ -98,6 +98,7 @@ flutter:
     - assets/m1/ui/items/materials/seed_pouch.webp
     - assets/m1/ui/items/materials/thunder_essence.webp
     - assets/m1/ui/items/materials/wood_ironwood.webp
+    - assets/m1/ui/items/materials/wood_phoenix_parasol.webp
     - assets/m1/ui/items/materials/wood_spirit.webp
     - assets/m1/ui/items/pills/bath_medicinal.webp
     - assets/m1/ui/items/pills/bath_purple_cloud.webp

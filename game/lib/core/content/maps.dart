@@ -1,82 +1,312 @@
-// Monsters, archetypes and map 1 (03-Combat-Maps, content/03-Combat-Maps).
+// Combat maps 1-8 (M1), their zones, bosses, drops and first-clear rewards, the three regions of the
+// world map, and the reference cultivator that sets monster stats.
+// Sources: content/00-Registry §3/§3b, content/03-Combat-Maps (A7-A12, Part B), content/05-Equipment
+// (twin and legendary swords), content/06-Techniques (boss manuals), content/15-Cultivation-Grounds.
 part of '../data.dart';
-
-class Archetype {
-  final double hp, atk, def, spd;
-  const Archetype(this.hp, this.atk, this.def, this.spd);
-}
-
-const archetypes = <String, Archetype>{
-  'Swift': Archetype(0.8, 0.9, 0.8, 1.3),
-  'Brute': Archetype(1.3, 1.2, 1.0, 0.8),
-  'Swarm': Archetype(1.1, 1.0, 0.9, 1.0),
-  'Caster': Archetype(0.9, 1.3, 0.8, 0.95),
-  'Tank': Archetype(1.7, 0.8, 1.6, 0.75),
-  'Boss': Archetype(8, 1.1, 1.2, 1.1),
-};
-
-class MonsterDef {
-  final String id, name, sprite, archetype;
-  final Elem element;
-  final double height; // on-stage height (px at 390-wide stage)
-  final bool standIn; // art not generated yet
-  const MonsterDef(this.id, this.name, this.sprite, this.archetype, this.element, this.height, {this.standIn = false});
-}
-
-const monsters = <String, MonsterDef>{
-  'bamboo_snake': MonsterDef('bamboo_snake', 'Green Bamboo Snake', 'mon_bamboo_snake', 'Swift', Elem.wood, 95),
-  'wild_boar': MonsterDef('wild_boar', 'Wild Boar', 'mon_wild_boar', 'Brute', Elem.earth, 120),
-  'bamboo_rats': MonsterDef('bamboo_rats', 'Bamboo Rat Swarm', 'mon_bamboo_rats', 'Swarm', Elem.wood, 90),
-  'mist_fox': MonsterDef('mist_fox', 'Mist Fox', 'mon_mist_fox', 'Swift', Elem.water, 95),
-  'venom_viper': MonsterDef('venom_viper', 'Venom Viper', 'mon_bamboo_snake', 'Caster', Elem.wood, 100, standIn: true),
-  'shell_tortoise': MonsterDef('shell_tortoise', 'Stone-Shell Tortoise', 'mon_standin_tank', 'Tank', Elem.earth, 110, standIn: true),
-  'viper_king': MonsterDef('viper_king', 'Bamboo Viper King', 'mon_viper_king', 'Boss', Elem.wood, 190),
-};
 
 class ZoneDef {
   final String name, glyph;
   final List<String> roster;
-  final double mult; // stat multiplier over the map's T1 base
-  final double stones; // stones multiplier
-  const ZoneDef(this.name, this.glyph, this.roster, this.mult, this.stones);
+  /// Intended power point as a global level index g = realm × 9 + (level − 1) (MO 1 = 0, GC 9 = 44).
+  /// Fractions sit between levels; values past 44 extrapolate beyond the M1 ceiling (map 8).
+  final double power;
+  final int tier; // stones and gear tier of this zone (gear capped at T3 in M1)
+  /// Stones multiplier of the zone (A12: zones 2 and 3 pay ×1.25 and ×1.5).
+  final double stones;
+  const ZoneDef(this.name, this.glyph, this.roster, this.power, this.tier, this.stones);
+}
+
+class FirstClear {
+  final int jade;
+  final double stones;
+  final Map<String, int> items;
+  final String? gear; // item def id
+  final Rarity gearRarity;
+  final List<String> manuals; // technique ids learned
+  final int fragmentsIfKnown; // map 6: Flying Sword if not owned, otherwise 5 Manual Fragments
+  const FirstClear({this.jade = 0, this.stones = 0, this.items = const {}, this.gear, this.gearRarity = Rarity.mortal,
+      this.manuals = const [], this.fragmentsIfKnown = 0});
 }
 
 class MapDef {
-  final String id, name, bg;
+  final String id, name;
+  final int n; // 1-based map number
+  final int region; // 1-based region
   final Elem element;
-  final double baseHp, baseAtk, baseDef, baseSpd;
-  final double stonesPerKill;
+  final int tier; // map tier: Beast Core tier and the base gear tier
+  final int minRealm, minLevel, maxRealm, maxLevel; // realm range (maxRealm 5 = NS, beyond the M1 ceiling)
   final List<ZoneDef> zones;
   final String boss;
-  final Map<String, double> materials; // material item -> weight
-  final Map<String, double> bossSig; // signature drop -> chance
+  final double bossPower; // intended power point of the boss (same scale as ZoneDef.power)
+  final int bossTier;
+  final Map<String, double> materials; // 15% per kill, weighted
+  final Map<String, double> rareMaterials; // own chance per kill (Spirit Pearl 1%)
+  final double manualFragmentChance; // A12: 0.5% from map 5 on
+  final Map<String, double> bossSig; // signature drop -> chance per boss kill
+  final String? twinSword; // the boss's own Twin Swords (15% of its gear drops)
+  final String? legendary; // legendary sword (0.3%, pity 400)
+  final List<String> bossManuals; // any of these: 3% per repeat kill (06-Techniques Sources)
+  final FirstClear firstClear;
   final String unlockGround;
-  const MapDef({required this.id, required this.name, required this.bg, required this.element, required this.baseHp,
-      required this.baseAtk, required this.baseDef, required this.baseSpd, required this.stonesPerKill, required this.zones,
-      required this.boss, required this.materials, required this.bossSig, required this.unlockGround});
+  final double heavenWeight; // map 8: Heaven rarity ×2 weight
+  const MapDef({required this.id, required this.name, required this.n, required this.region, required this.element,
+      required this.tier, required this.minRealm, required this.minLevel, required this.maxRealm, required this.maxLevel,
+      required this.zones, required this.boss, required this.bossPower, required this.bossTier, required this.materials,
+      this.rareMaterials = const {}, this.manualFragmentChance = 0, required this.bossSig, this.twinSword, this.legendary,
+      this.bossManuals = const [], required this.firstClear, required this.unlockGround, this.heavenWeight = 1});
+
+  /// Asset ids: `assets/m1/bg/battle/<bg>_{far,mid,near}.webp`, `bg/maps/stage/<stage>.webp`, `bg/maps/islands/<island>.webp`.
+  String get bg => 'map${n.toString().padLeft(2, '0')}';
+  String get stage => 'stage_map${n.toString().padLeft(2, '0')}';
+  String get island => 'island_map${n.toString().padLeft(2, '0')}';
+  /// Base stones per kill (zone 1) of the map's tier; kept for the M0 readouts.
+  double get stonesPerKill => tierStones[zones[0].tier];
+  String get rangeText => '${realmAbbr(minRealm)} $minLevel – ${realmAbbr(maxRealm)} $maxLevel';
 }
 
-// Tuned so a player at the intended realm clears a zone fight in ~3-5 s (03-Combat-Maps A11):
-// zone 1 ~MO 5, zone 2 ~QC 1, zone 3 ~QC 5, boss ~QC 8 with a Copper Skin body.
-const map1 = MapDef(
-  id: 'map01', name: 'Misty Bamboo Grove', bg: 'bg_map01', element: Elem.wood,
-  baseHp: 40, baseAtk: 4.5, baseDef: 4, baseSpd: 100, stonesPerKill: 0.5,
-  zones: [
-    ZoneDef('Bamboo Edge', '一', ['bamboo_snake', 'wild_boar'], 1.0, 1.0),
-    ZoneDef('Deep Thicket', '二', ['bamboo_rats', 'mist_fox'], 2.2, 1.25),
-    ZoneDef('Viper Hollow', '三', ['venom_viper', 'shell_tortoise'], 4.0, 1.5),
-  ],
-  boss: 'viper_king',
-  materials: {'spirit_grass': 1, 'spirit_wood': 1, 'copper_ore': 1.2},
-  bossSig: {'viper_fang': 0.6, 'viper_blood': 0.3},
-  unlockGround: 'bamboo_hermitage',
-);
-
-const winsToClear = 20;
-/// Viper King poison (every 3rd hit): milder than the generic A6 Poison so the boss stays ~60-70% at QC 8-9.
+/// Spirit Stones per normal kill by tier (A12; index = tier).
+const tierStones = <double>[0, 0.5, 5, 40, 280];
+const bossStonesMult = 20.0;
+const winsToClear = 20; // A9: 20 wins clears a zone; clearing zone 3 opens the boss
+const bossRespawnSeconds = 600.0; // A10
+const bossEnrageSeconds = 60.0, bossTimeoutSeconds = 120.0; // A7
+const bossAttemptCooldown = 10.0; // A8: unlimited boss attempts with a 10 s cooldown
+const fallbackLosses = 3; // A8: 3 consecutive losses in a zone -> back one zone
+const autoAdvanceWinRate = 0.9; // A9: 20 fights at >= 90% win rate -> next zone
+const respawnDelay = 1.0; // A7
+const combatTick = 0.1; // A1
+const gaugeFull = 1000.0; // A1
+/// Power Check (A8): simulated boss win rate. Green from 60% (the tuned rate at the intended realm), red below 30%.
+const powerGreen = 0.60, powerRed = 0.30;
+/// M0 constant kept for the app: the Viper King poison (now in its BossMech).
 const bossPoisonPct = 0.006, bossPoisonMaxStacks = 3, bossPoisonSeconds = 6.0;
-const bossRespawnSeconds = 600.0;
-const bossEnrageSeconds = 60.0, bossTimeoutSeconds = 120.0;
-const respawnDelay = 1.0;
-const combatTick = 0.1;
-const gaugeFull = 1000.0;
+
+String realmAbbr(int r) => const ['MO', 'QC', 'QS', 'FE', 'GC', 'NS', 'SF', 'VB', 'MA', 'GA'][r];
+
+/// Global level index of a realm/level (the scale of ZoneDef.power).
+double powerIndex(int realm, int level) => realm * 9.0 + level - 1;
+
+const _z = ['一', '二', '三'];
+
+const maps = <MapDef>[
+  MapDef(
+    id: 'map01', name: 'Misty Bamboo Grove', n: 1, region: 1, element: Elem.wood, tier: 1,
+    minRealm: 0, minLevel: 5, maxRealm: 1, maxLevel: 9,
+    zones: [
+      ZoneDef('Bamboo Edge', '一', ['bamboo_snake', 'wild_boar'], 4, 1, 1.0),
+      ZoneDef('Deep Thicket', '二', ['bamboo_rats', 'mist_fox'], 8.33, 1, 1.25),
+      ZoneDef('Viper Hollow', '三', ['venom_viper', 'shell_tortoise'], 12.67, 1, 1.5),
+    ],
+    boss: 'viper_king', bossPower: 15.05, bossTier: 1,
+    materials: {'spirit_grass': 1, 'spirit_wood': 1, 'copper_ore': 1.2},
+    bossSig: {'viper_fang': 0.6, 'viper_blood': 0.3}, twinSword: 'viper_twin_fangs',
+    bossManuals: ['vine_bind', 'verdant_spring'],
+    firstClear: FirstClear(jade: 50, stones: 100, gear: 'iron_jian', gearRarity: Rarity.spirit, manuals: ['vine_bind']),
+    unlockGround: 'bamboo_hermitage',
+  ),
+  MapDef(
+    id: 'map02', name: 'Bandit Pass', n: 2, region: 1, element: Elem.metal, tier: 1,
+    minRealm: 1, minLevel: 7, maxRealm: 3, maxLevel: 3,
+    zones: [
+      ZoneDef('Toll Road', '一', ['bandit_thug', 'rogue_archer'], 15, 1, 1.0),
+      ZoneDef('Hidden Camp', '二', ['bandit_swordsman', 'hedge_cultivator'], 19.67, 1, 1.25),
+      ZoneDef("Chief's Fort", '三', ['bandit_guard', 'bandit_rabble'], 24.33, 2, 1.5),
+    ],
+    boss: 'chief_zhao', bossPower: 26.9, bossTier: 2,
+    materials: {'spirit_grass': 1, 'spirit_rice': 1, 'copper_ore': 1.2},
+    bossSig: {'bandit_treasure_map': 0.4}, twinSword: 'bandit_twin_hooks',
+    bossManuals: ['flying_sword'],
+    firstClear: FirstClear(jade: 50, stones: 300, items: {'qi_gathering_pill': 3}, manuals: ['flying_sword']),
+    unlockGround: 'pass_fort_drill_yard',
+  ),
+  MapDef(
+    id: 'map03', name: 'Moonlit Lake', n: 3, region: 2, element: Elem.water, tier: 2,
+    minRealm: 3, minLevel: 1, maxRealm: 3, maxLevel: 5,
+    zones: [
+      ZoneDef('Reed Shore', '一', ['lake_frog', 'silver_heron'], 27, 2, 1.0),
+      ZoneDef('Moon Pier', '二', ['water_wraith', 'shell_crab'], 28.33, 2, 1.25),
+      ZoneDef('Serpent Depths', '三', ['fang_eel', 'drowned_cultivator'], 29.67, 2, 1.5),
+    ],
+    boss: 'lake_serpent', bossPower: 30.4, bossTier: 2,
+    materials: {'spirit_grass': 1, 'iron_ore': 1.2}, rareMaterials: {'spirit_pearl': 0.01},
+    bossSig: {'serpent_scale': 0.5}, twinSword: 'serpent_twin_blades',
+    bossManuals: ['water_mirror_shield', 'azure_cloud'],
+    firstClear: FirstClear(jade: 80, manuals: ['water_mirror_shield']),
+    unlockGround: 'moonlit_lake_pavilion',
+  ),
+  MapDef(
+    id: 'map04', name: 'Ember Hills', n: 4, region: 2, element: Elem.fire, tier: 2,
+    minRealm: 3, minLevel: 4, maxRealm: 3, maxLevel: 9,
+    zones: [
+      ZoneDef('Ashen Slopes', '一', ['ember_wolf', 'charcoal_golem'], 30, 2, 1.0),
+      ZoneDef('Lava Vents', '二', ['fire_imps', 'flame_shaman'], 31.67, 2, 1.25),
+      ZoneDef('Ape Ridge', '三', ['red_ape', 'magma_toad'], 33.33, 2, 1.5),
+    ],
+    boss: 'flame_ape', bossPower: 34.25, bossTier: 2,
+    materials: {'fire_lotus': 1, 'iron_ore': 1.2, 'ironwood': 1},
+    bossSig: {'flame_ape_blood': 0.3},
+    bossManuals: ['flame_palm', 'nine_suns'],
+    firstClear: FirstClear(jade: 80, manuals: ['flame_palm']),
+    unlockGround: 'ember_hot_springs',
+  ),
+  MapDef(
+    id: 'map05', name: 'Old Sect Ruins', n: 5, region: 2, element: Elem.earth, tier: 2,
+    minRealm: 3, minLevel: 8, maxRealm: 4, maxLevel: 3,
+    zones: [
+      ZoneDef('Broken Gate', '一', ['stone_guardian', 'ruin_crow'], 34, 2, 1.0),
+      ZoneDef('Library Ash', '二', ['ink_spirit', 'skeleton_disciple'], 35.33, 2, 1.25),
+      ZoneDef('Elder Hall', '三', ['puppet_sentinel', 'grave_cultivator'], 36.67, 3, 1.5),
+    ],
+    boss: 'fallen_elder', bossPower: 37.4, bossTier: 3,
+    materials: {'purple_cloud_grass': 1, 'spirit_crystal': 1}, manualFragmentChance: 0.005,
+    bossSig: {'elders_manual_fragment': 0.25},
+    bossManuals: ['golden_bell_guard', 'mountain_fist', 'golden_bell'],
+    firstClear: FirstClear(jade: 100, manuals: ['azure_cloud']),
+    unlockGround: 'ruined_meditation_hall',
+  ),
+  MapDef(
+    id: 'map06', name: 'Thunder Peak', n: 6, region: 3, element: Elem.metal, tier: 3,
+    minRealm: 4, minLevel: 2, maxRealm: 4, maxLevel: 6,
+    zones: [
+      ZoneDef('Storm Steps', '一', ['thunder_goat', 'static_wisp'], 37, 3, 1.0),
+      ZoneDef('Cloud Nest', '二', ['hawk_fledglings', 'storm_mantis'], 38.33, 3, 1.25),
+      ZoneDef('Lightning Crown', '三', ['iron_thunderbird', 'bronze_sentinel'], 39.67, 3, 1.5),
+    ],
+    boss: 'thunder_hawk', bossPower: 40.4, bossTier: 3,
+    materials: {'thunder_crystal': 1, 'spirit_crystal': 1}, manualFragmentChance: 0.005,
+    bossSig: {'thunder_hawk_blood': 0.3}, legendary: 'thunder_hawks_talon',
+    bossManuals: ['lightning_spear', 'thunder_sovereign'],
+    firstClear: FirstClear(jade: 120, manuals: ['flying_sword'], fragmentsIfKnown: 5),
+    unlockGround: 'thunderstruck_summit',
+  ),
+  MapDef(
+    id: 'map07', name: 'Poison Marsh', n: 7, region: 3, element: Elem.wood, tier: 3,
+    minRealm: 4, minLevel: 5, maxRealm: 4, maxLevel: 9,
+    zones: [
+      ZoneDef('Rotting Banks', '一', ['swamp_leeches', 'bog_lizard'], 40, 3, 1.0),
+      ZoneDef('Miasma Fen', '二', ['spore_shaman', 'mud_golem'], 41.33, 3, 1.25),
+      ZoneDef('Toad Throne', '三', ['venom_frog', 'marsh_troll'], 42.67, 3, 1.5),
+    ],
+    boss: 'thousand_year_toad', bossPower: 43.4, bossTier: 3,
+    materials: {'purple_cloud_grass': 1, 'phoenix_parasol_wood': 1}, manualFragmentChance: 0.005,
+    bossSig: {'toad_venom_sac': 0.4}, twinSword: 'toad_venom_twins',
+    bossManuals: ['poison_mist'],
+    firstClear: FirstClear(jade: 120, items: {'refining_stone': 10}, manuals: ['poison_mist']),
+    unlockGround: 'venom_steeped_pools',
+  ),
+  MapDef(
+    id: 'map08', name: 'Frozen Abyss', n: 8, region: 3, element: Elem.water, tier: 3,
+    minRealm: 4, minLevel: 8, maxRealm: 5, maxLevel: 2,
+    zones: [
+      ZoneDef('Ice Shelf', '一', ['frost_wolf', 'ice_golem'], 43, 3, 1.0),
+      ZoneDef('Blizzard Rift', '二', ['snow_wraith', 'icicle_bats'], 44, 3, 1.25),
+      ZoneDef("Qilin's Rest", '三', ['glacier_bear', 'frost_witch'], 45, 4, 1.5),
+    ],
+    boss: 'frost_qilin', bossPower: 45.55, bossTier: 4,
+    materials: {'snow_lotus': 1, 'ice_jade': 1}, manualFragmentChance: 0.005,
+    bossSig: {'qilin_blood': 0.25, 'frost_qilin_horn': 0.2}, legendary: 'frost_qilin_horn_blade',
+    bossManuals: ['frost_needle'],
+    firstClear: FirstClear(jade: 150, gear: 'talisman_t3', gearRarity: Rarity.earth, manuals: ['frost_needle']),
+    unlockGround: 'glacial_cave_of_stillness', heavenWeight: 2,
+  ),
+];
+
+/// M0 compatibility: the first map.
+MapDef get map1 => maps[0];
+
+int mapIndexById(String id) => maps.indexWhere((m) => m.id == id);
+
+class RegionDef {
+  final int n;
+  final String name, seal, band;
+  final int minRealm; // A region unlocks at its first realm or its first map's range, whichever comes first
+  final List<int> mapIdx; // indexes into [maps]
+  final String? dungeon;
+  final String art; // assets/m1/bg/maps/<art>.webp
+  const RegionDef(this.n, this.name, this.seal, this.band, this.minRealm, this.mapIdx, this.dungeon, this.art);
+}
+
+const regions = <RegionDef>[
+  RegionDef(1, 'Mortal Valley', '开脉', 'MO–QS', 0, [0, 1], null, 'region1_mortal_valley'),
+  RegionDef(2, 'Azure Lake Province', '筑基', 'FE', 3, [2, 3, 4], 'd1', 'region2_azure_lake'),
+  RegionDef(3, 'Thunder Spine Mountains', '金丹', 'GC', 4, [5, 6, 7], null, 'region3_thunder_spine'),
+];
+
+// ------------------------------------------------------------------ the reference cultivator
+// Monster stats follow a reference player at the zone's power point (03-Economy "Combat difficulty":
+// tuned so a player at the intended realm/level clears zone 1 at ~95% and the boss at ~60%).
+// The reference has no gear, no arts and the body that trails the Qi realm by about one step
+// (content/02-Body: Copper Skin done during FE, Iron Bone during GC).
+
+/// Reference ATK: the player's base ATK formula (10 × 1.12 per level × the realm multiplier).
+double refAtkAt(int g) {
+  final gi = g.clamp(0, 44);
+  final r = gi ~/ 9, l = gi % 9 + 1;
+  final a = playerBaseAtk * math.pow(1.12, r * 8 + l - 1) * realms[r].atkMult;
+  return g > 44 ? a * math.pow(1.12, g - 44) : a;
+}
+
+double _lerpLog(double g, int a, int b, double Function(int) f) {
+  final fa = f(a), fb = f(b);
+  final t = (g - a) / (b - a);
+  return math.exp(math.log(fa) + (math.log(fb) - math.log(fa)) * t);
+}
+
+double refAtk(double g) => g == g.floorToDouble() ? refAtkAt(g.toInt()) : _lerpLog(g, g.floor(), g.floor() + 1, refAtkAt);
+
+/// Reference Max HP: Mortal Body to MO 9, Copper Skin start at QC 1, Copper 9 at FE 5, Iron 9 at GC 9
+/// (log-linear between the anchors), then ×1.15 per step past the ceiling.
+double refHp(double g) {
+  final anchors = <(double, double)>[
+    (0, mortalBodyHp), (8, mortalBodyHp), (9, hpStartMax(0)), (31, hpCap(0, 9)), (44, hpCap(1, 9)),
+  ];
+  if (g >= 44) return hpCap(1, 9) * math.pow(1.15, g - 44);
+  for (var i = 0; i < anchors.length - 1; i++) {
+    final (a, fa) = anchors[i];
+    final (b, fb) = anchors[i + 1];
+    if (g <= b) return math.exp(math.log(fa) + (math.log(fb) - math.log(fa)) * ((g - a) / (b - a)).clamp(0.0, 1.0));
+  }
+  return hpCap(1, 9);
+}
+
+/// Reference body (stage, layer) for DEF: Copper 1 at QC 1 -> Copper 9 at FE 5 -> Iron 9 at GC 9.
+(int, int) refBody(double g) {
+  if (g < 9) return (-1, 1);
+  if (g < 31) return (0, (1 + (g - 9) * 8 / 22).floor().clamp(1, 9));
+  return (1, (1 + (g - 31) * 8 / 13).floor().clamp(1, 9));
+}
+
+double refDef(double g) {
+  final (st, layer) = refBody(g);
+  if (st < 0) return baseDef;
+  var d = baseDef * math.pow(1.06, layer - 1);
+  for (var i = 0; i < st; i++) {
+    d *= bodyStages[i].defMult;
+  }
+  return d;
+}
+
+/// Monster stat tuning against the reference (calibrated in test/core/world_test.dart):
+/// HP = 3.3 reference hits (TTK ~4-5 s at SPD 100, A11: 3-8 s), DEF = 25% of the reference ATK
+/// (mitigation 0.8), each enemy hit takes 1.5% of the reference Max HP (~6-7% per fight, about
+/// 10 fights per Battle step from 100% to the 30% retreat point).
+const monHpK = 3.3, monDefK = 0.25, monDmgK = 0.015;
+
+class MonStats {
+  final double hp, atk, def, spd;
+  const MonStats(this.hp, this.atk, this.def, this.spd);
+}
+
+/// Stats of [m] at power point [g] (zone or boss), with optional HP/damage factors (dungeons).
+MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1}) {
+  final a = archetypes[m.statArchetype]!;
+  final atkRef = refAtk(g);
+  final hp = monHpK * atkRef * a.hp * hpF;
+  final def = monDefK * atkRef * a.def;
+  final d = monDmgK * refHp(g) * a.atk * dmgF * (m.mech?.atkScale ?? 1);
+  final dp = refDef(g);
+  final atk = (d + math.sqrt(d * d + 4 * d * dp)) / 2; // A2: dmg = ATK²/(ATK + DEF) solved for ATK
+  return MonStats(hp, atk, def, playerBaseSpd * a.spd);
+}
+
+String zoneGlyph(int z) => z >= 3 ? '首' : _z[z];

@@ -1,0 +1,104 @@
+// The Hub top bar (F01/F02, 14-UI-Tutorial §1.2): the profile scroll plate (portrait window, brush +
+// English name, realm, the realm seal hanging off its corner; no progress bar), the Spirit Stone and
+// Jade bars, and the Menu fan. Exact board geometry: plate at (2, 3) 214 x 72, bars at (222, 8) and
+// (222, 40) 108 x 26, Menu at (332, 0) 56 x 70.
+
+import 'package:flutter/widgets.dart';
+import 'art.dart';
+import 'buttons.dart';
+import 'seals.dart';
+import 'text.dart';
+import 'tokens.dart';
+
+class ProfilePlate extends StatelessWidget {
+  final String portrait; // Art.char('hero_m_portrait'): the untrimmed stand, 150 x 225 in a 50 x 50 window
+  final String nameHanzi, name, realm, realmSeal;
+  final VoidCallback? onTap;
+  final String semantics;
+  const ProfilePlate({super.key, required this.portrait, required this.nameHanzi, required this.name, required this.realm,
+      required this.realmSeal, this.onTap, this.semantics = ''});
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        sink: 0,
+        semantics: semantics,
+        child: SizedBox(
+          width: 214,
+          height: 72,
+          child: Stack(clipBehavior: Clip.none, children: [
+            Positioned(left: 15, top: 11, width: 50, height: 50, child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: DecoratedBox(
+                decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
+                child: Stack(clipBehavior: Clip.hardEdge, children: [
+                  Positioned(left: -50, top: -20, width: 150, height: 225, child: KitImage(portrait, width: 150, height: 225, legacy: 'hero_m_portrait')),
+                ]),
+              ),
+            )),
+            Positioned.fill(child: KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72)),
+            Positioned(left: 76, top: 17, height: 21, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              BrushText(nameHanzi, size: 17),
+              const SizedBox(width: 6),
+              St(name, size: 11),
+            ])),
+            Positioned(left: 77, top: 41, width: 126, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                child: St(realm, size: 13.5, color: K.goldEdge))),
+            Positioned(left: -1, top: 46, child: MiniSeal(realmSeal)),
+          ]),
+        ),
+      );
+}
+
+/// `bar_currency` with the coin hanging off its left end and the value right-aligned (Jade adds `btn_plus`).
+class CurrencyBar extends StatelessWidget {
+  final String coin; // Art.ui('hub/cur_stone') / Art.ui('hub/cur_jade')
+  final String value;
+  final VoidCallback? onPlus;
+  final String plusLabel;
+  const CurrencyBar({super.key, required this.coin, required this.value, this.onPlus, this.plusLabel = ''});
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 108,
+        height: 26,
+        child: Stack(clipBehavior: Clip.none, children: [
+          Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
+          Positioned(left: -13, top: -3, child: KitImage(coin, width: 32, height: 32)),
+          Positioned(right: 26, top: 6, child: St(value, size: 14)),
+          if (onPlus != null) Positioned(right: -6, top: 0, child: RoundButton(RoundKind.plus, size: 26, onTap: onPlus, semantics: plusLabel)),
+        ]),
+      );
+}
+
+/// The Menu fan (56 x 56) with its label at y 50.
+class MenuButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onTap;
+  const MenuButton({super.key, required this.label, this.onTap});
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        semantics: label,
+        child: SizedBox(width: 56, height: 70, child: Stack(clipBehavior: Clip.none, children: [
+          KitImage(Art.ui('hub/menu'), width: 56, height: 56, dropShadow: const Offset(0, 2)),
+          Positioned(left: -20, right: -20, top: 50, child: St(label, size: 12, align: TextAlign.center)),
+        ])),
+      );
+}
+
+/// Data for the shared top bar.
+class TopBarData {
+  final String portrait, nameHanzi, name, realm, realmSeal, stones, jade;
+  const TopBarData({required this.portrait, required this.nameHanzi, required this.name, required this.realm, required this.realmSeal,
+      required this.stones, required this.jade});
+}
+
+/// The whole Hub top bar, positioned for a 390-wide Stack. Returns a list of Positioned children.
+List<Widget> hubTopBar(TopBarData d, {VoidCallback? onProfile, VoidCallback? onJade, VoidCallback? onMenu,
+    required String menuLabel, required String buyJadeLabel, required String profileLabel}) => [
+      Positioned(left: 2, top: 3, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
+          realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel)),
+      Positioned(left: 222, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones)),
+      Positioned(left: 222, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, onPlus: onJade, plusLabel: buyJadeLabel)),
+      Positioned(left: 332, top: 0, child: MenuButton(label: menuLabel, onTap: onMenu)),
+    ];

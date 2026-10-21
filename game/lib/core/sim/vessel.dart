@@ -4,8 +4,10 @@ part of '../sim.dart';
 extension SimVessel on Sim {
   void setActivity(Activity a) {
     if (a == Activity.battle && !battleUnlocked) return;
+    if (trib != null) return; // mid-tribulation: the fight finishes first
     s.activity = a;
     s.routineReturnToBattle = false;
+    s.refillPlan = 0; // a manual choice ends Postpone & refill
     if (a == Activity.battle) {
       respawnTimer = 0.6;
       enemy = null;

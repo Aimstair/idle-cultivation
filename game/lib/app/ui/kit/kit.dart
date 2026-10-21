@@ -1,0 +1,20 @@
+// The shared UI kit, ported from design/screens/_base.css and the Hub / Train boards.
+// Import this one file: `import '../kit/kit.dart';`
+
+export 'activity.dart';
+export 'art.dart';
+export 'bars.dart';
+export 'buttons.dart';
+export 'chips.dart';
+export 'header.dart';
+export 'hub_bar.dart';
+export 'motion.dart';
+export 'panels.dart';
+export 'plaque.dart';
+export 'rail.dart';
+export 'seals.dart';
+export 'slots.dart';
+export 'tabs.dart';
+export 'tap.dart';
+export 'text.dart';
+export 'tokens.dart';

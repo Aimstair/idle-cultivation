@@ -1,0 +1,132 @@
+// Buttons: `.btn` (primary jade, red, gold, dark, off) as 9-slice plaques that sink 4 px when pressed,
+// the round kit buttons (`btn_back`, `btn_close`, `btn_info`, `btn_plus`), `.rbtn` glyph buttons and
+// `.med` medallions (dark / jade on / gold / locked).
+
+import 'package:flutter/widgets.dart';
+import 'art.dart';
+import 'text.dart';
+import 'tokens.dart';
+
+enum BtnTone { primary, red, gold, dark, off }
+
+Frame _frame(BtnTone t) => switch (t) {
+      BtnTone.primary => Frame.btn,
+      BtnTone.red => Frame.btnRed,
+      BtnTone.gold => Frame.btnGold,
+      BtnTone.dark => Frame.btnDark,
+      BtnTone.off => Frame.btnOff,
+    };
+
+/// Press feedback used by every kit button: the face moves down (UI-STYLE-SPEC "pressed = move down").
+class Pressable extends StatefulWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  final double sink;
+  final String? semantics;
+  const Pressable({super.key, required this.child, this.onTap, this.sink = 2, this.semantics});
+  @override
+  State<Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<Pressable> {
+  bool _down = false;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: widget.semantics,
+        enabled: widget.onTap != null,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: widget.onTap == null ? null : (_) => setState(() => _down = true),
+          onTapCancel: () => setState(() => _down = false),
+          onTapUp: (_) => setState(() => _down = false),
+          onTap: widget.onTap,
+          child: Transform.translate(offset: Offset(0, _down ? widget.sink : 0), child: widget.child),
+        ),
+      );
+}
+
+/// `.btn` text button (min height 48). The label is `.st` text; [child] replaces it for icon + label rows.
+class KitButton extends StatelessWidget {
+  final String? label;
+  final Widget? child;
+  final BtnTone tone;
+  final VoidCallback? onTap;
+  final double? width;
+  final double height;
+  final double fontSize;
+  final String? semantics;
+  const KitButton({super.key, this.label, this.child, this.tone = BtnTone.primary, this.onTap, this.width, this.height = 48,
+      this.fontSize = 16, this.semantics});
+  @override
+  Widget build(BuildContext context) {
+    final t = onTap == null ? BtnTone.off : tone;
+    return Pressable(
+      onTap: onTap,
+      sink: 4,
+      semantics: semantics ?? label,
+      child: FrameBox(_frame(t), width: width, height: height,
+          child: Center(child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white))),
+    );
+  }
+}
+
+enum RoundKind { back, close, info, plus }
+
+/// The round kit buttons (44 x 44 back / close; 26 px plus on the Jade bar).
+class RoundButton extends StatelessWidget {
+  final RoundKind kind;
+  final VoidCallback? onTap;
+  final double size;
+  final String semantics;
+  const RoundButton(this.kind, {super.key, this.onTap, this.size = 44, required this.semantics});
+  @override
+  Widget build(BuildContext context) {
+    final path = switch (kind) {
+      RoundKind.back => Art.ui('kit/controls/btn_back'),
+      RoundKind.close => Art.ui('kit/controls/btn_close'),
+      RoundKind.info => Art.ui('kit/controls/btn_info'),
+      RoundKind.plus => Art.ui('hub/btn_plus'),
+    };
+    return Pressable(onTap: onTap, semantics: semantics, child: KitImage(path, width: size, height: size));
+  }
+}
+
+enum MedTone { dark, jade, gold }
+
+/// `.rbtn` / `.med`: a round rosewood medallion with an inner gold ring; jade when on, gold for
+/// highlights, desaturated when locked. [child] is the glyph or icon.
+class Medallion extends StatelessWidget {
+  final double size;
+  final MedTone tone;
+  final bool locked;
+  final Widget? child;
+  const Medallion({super.key, this.size = 48, this.tone = MedTone.dark, this.locked = false, this.child});
+  @override
+  Widget build(BuildContext context) {
+    final grad = switch (tone) { MedTone.dark => KGrad.medDark, MedTone.jade => KGrad.medJade, MedTone.gold => KGrad.medGold };
+    Widget w = Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: grad,
+        border: Border.all(color: K.rose, width: 2.5),
+        boxShadow: [
+          const BoxShadow(color: K.shadow, offset: Offset(0, 3)),
+          if (tone == MedTone.jade) const BoxShadow(color: Color(0xE63FC79A), blurRadius: 14),
+          if (tone == MedTone.gold) const BoxShadow(color: Color(0xE6FFD45A), blurRadius: 14),
+        ],
+      ),
+      child: Stack(alignment: Alignment.center, children: [
+        // inset 0 0 0 2px rgba(255,231,160,.8)
+        Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle,
+            border: Border.all(color: tone == MedTone.dark ? const Color(0xCCFFE7A0) : const Color(0xE6FFF6D6), width: 2)))),
+        ?child,
+      ]),
+    );
+    if (locked) w = ColorFiltered(colorFilter: grayBright(.7, .75), child: w);
+    return w;
+  }
+}

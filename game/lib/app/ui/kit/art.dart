@@ -1,0 +1,226 @@
+// Image helper and 9-slice frames.
+//
+// Paths: every image comes from the M1 WebP set made by `py tool/build_assets.py --m1` (list in
+// tool/assets_m1.txt, pubspec entries from tool/pubspec_m1.yaml):
+//   Art.ui('hub/menu')                   -> assets/m1/ui/hub/menu.webp     (2.0x/3.0x variants only;
+//                                           Flutter picks the variant for the device pixel ratio)
+//   Art.bg('grounds/ground04_...')       -> assets/m1/bg/grounds/....webp  (one 2x file, BoxFit.cover)
+//   Art.char('hero_m_meditate')          -> assets/m1/chars/hero_m_meditate.webp (trimmed to alpha)
+//   Art.vfx('arts/vfx_vine_bind_ground') -> assets/m1/vfx/arts/....webp
+// While screens migrate, `KitImage` falls back to the M0 PNG in assets/img/ (by basename, or the
+// `legacy` name given) when an M1 file is missing, so a half-built asset folder never shows a hole.
+// Images are always M1 now; `--dart-define=M1_ASSETS=true` only switches the audio (OGG in
+// assets/m1/audio/ instead of the M0 WAVs, see app/audio.dart).
+
+import 'dart:ui' as ui;
+import 'package:flutter/widgets.dart';
+import 'tokens.dart';
+
+abstract final class Art {
+  static const root = 'assets/m1';
+  static String ui(String p) => '$root/ui/$p.webp';
+  static String bg(String p) => '$root/bg/$p.webp';
+  static String char(String id) => '$root/chars/$id.webp';
+  static String vfx(String p) => '$root/vfx/$p.webp';
+  /// The M0 PNG of the same art (`assets/img/<name>.png`).
+  static String legacy(String name) => 'assets/img/$name.png';
+  static String _base(String path) => path.split('/').last.split('.').first;
+}
+
+/// `<img>` of the boards: an M1 asset at a fixed box, with an optional CSS-like drop shadow
+/// (`filter: drop-shadow(0 2px 0 rgba(20,8,4,.4))`) and colour filter.
+class KitImage extends StatelessWidget {
+  final String path;
+  final double? width, height;
+  final BoxFit fit;
+  final String? legacy;
+  final double opacity;
+  final Offset? dropShadow;
+  final Color dropColor;
+  final ColorFilter? filter;
+  final Alignment alignment;
+  final String? semanticLabel;
+  const KitImage(this.path, {super.key, this.width, this.height, this.fit = BoxFit.fill, this.legacy, this.opacity = 1,
+      this.dropShadow, this.dropColor = K.shadow40, this.filter, this.alignment = Alignment.center, this.semanticLabel});
+
+  Widget _img(BuildContext context, {Color? tint}) => Image.asset(
+        path,
+        width: width,
+        height: height,
+        fit: fit,
+        alignment: alignment,
+        filterQuality: FilterQuality.medium,
+        color: tint,
+        colorBlendMode: tint == null ? null : BlendMode.srcIn,
+        gaplessPlayback: true,
+        excludeFromSemantics: semanticLabel == null,
+        semanticLabel: semanticLabel,
+        errorBuilder: (c, e, s) => Image.asset(legacy == null ? Art.legacy(Art._base(path)) : Art.legacy(legacy!),
+            width: width, height: height, fit: fit, alignment: alignment, color: tint,
+            colorBlendMode: tint == null ? null : BlendMode.srcIn, filterQuality: FilterQuality.medium,
+            errorBuilder: (c, e, s) => SizedBox(width: width, height: height)),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    Widget w = _img(context);
+    if (filter != null) w = ColorFiltered(colorFilter: filter!, child: w);
+    if (dropShadow != null) {
+      w = Stack(clipBehavior: Clip.none, children: [
+        Transform.translate(offset: dropShadow!, child: _img(context, tint: dropColor)),
+        w,
+      ]);
+    }
+    if (opacity < 1) w = Opacity(opacity: opacity, child: w);
+    return w;
+  }
+}
+
+/// CSS `filter: grayscale(g) brightness(b)` (the locked rail icon: grayscale(.85) brightness(.75)).
+ColorFilter grayBright(double g, double b) {
+  final s = 1 - g;
+  // grayscale matrix (CSS filter spec) then brightness
+  final m = <double>[
+    (.2126 + .7874 * s), (.7152 - .7152 * s), (.0722 - .0722 * s), 0, 0,
+    (.2126 - .2126 * s), (.7152 + .2848 * s), (.0722 - .0722 * s), 0, 0,
+    (.2126 - .2126 * s), (.7152 - .7152 * s), (.0722 + .9278 * s), 0, 0,
+    0, 0, 0, 1, 0,
+  ];
+  for (var r = 0; r < 3; r++) {
+    for (var c = 0; c < 3; c++) {
+      m[r * 5 + c] *= b;
+    }
+  }
+  return ColorFilter.matrix(m);
+}
+
+/// CSS `filter: saturate(s)`.
+ColorFilter saturate(double s) => ColorFilter.matrix(<double>[
+      .213 + .787 * s, .715 - .715 * s, .072 - .072 * s, 0, 0,
+      .213 - .213 * s, .715 + .285 * s, .072 - .072 * s, 0, 0,
+      .213 - .213 * s, .715 - .715 * s, .072 + .928 * s, 0, 0,
+      0, 0, 0, 1, 0,
+    ]);
+
+/// A CSS `border-image` 9-slice frame: [slice] is in the SVG's viewBox units (the `<!-- 9slice -->`
+/// comment), [border] is the on-screen corner size (the CSS `border-width`). Corners keep their
+/// look, edges and the centre stretch (`fill stretch`). The child sits inside the border.
+class NineSlice extends StatefulWidget {
+  final String asset;
+  final EdgeInsets slice, border;
+  final Widget? child;
+  final EdgeInsets padding;
+  final double? width, height;
+  const NineSlice({super.key, required this.asset, required this.slice, required this.border, this.child,
+      this.padding = EdgeInsets.zero, this.width, this.height});
+
+  @override
+  State<NineSlice> createState() => _NineSliceState();
+}
+
+class _NineSliceState extends State<NineSlice> {
+  ImageStream? _stream;
+  ImageInfo? _info;
+  late final _listener = ImageStreamListener((info, _) => setState(() => _info = info), onError: (e, s) {});
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(NineSlice old) {
+    super.didUpdateWidget(old);
+    if (old.asset != widget.asset) _resolve();
+  }
+
+  void _resolve() {
+    final s = AssetImage(widget.asset).resolve(createLocalImageConfiguration(context));
+    if (s.key == _stream?.key) return;
+    _stream?.removeListener(_listener);
+    _stream = s..addListener(_listener);
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        painter: _NinePainter(_info?.image, _info?.scale ?? 1, widget.slice, widget.border),
+        child: SizedBox(width: widget.width, height: widget.height,
+            child: Padding(padding: widget.border + widget.padding, child: widget.child)),
+      );
+}
+
+class _NinePainter extends CustomPainter {
+  final ui.Image? img;
+  final double scale;
+  final EdgeInsets slice, border;
+  _NinePainter(this.img, this.scale, this.slice, this.border);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final im = img;
+    if (im == null) return;
+    final w = im.width.toDouble(), h = im.height.toDouble();
+    // source cuts in image pixels (viewBox units x variant scale)
+    final sx = [0.0, slice.left * scale, w - slice.right * scale, w];
+    final sy = [0.0, slice.top * scale, h - slice.bottom * scale, h];
+    final dx = [0.0, border.left, size.width - border.right, size.width];
+    final dy = [0.0, border.top, size.height - border.bottom, size.height];
+    final p = Paint()..filterQuality = FilterQuality.medium..isAntiAlias = true;
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        final src = Rect.fromLTRB(sx[c], sy[r], sx[c + 1], sy[r + 1]);
+        final dst = Rect.fromLTRB(dx[c], dy[r], dx[c + 1], dy[r + 1]);
+        if (src.width <= 0 || src.height <= 0 || dst.width <= 0 || dst.height <= 0) continue;
+        canvas.drawImageRect(im, src, dst, p);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_NinePainter o) => o.img != img || o.scale != scale || o.slice != slice || o.border != border;
+}
+
+/// The `_base.css` frame classes as presets: `.win`, `.card`, `.card.sel`, `.parch`, `.btn*`, `.tab`,
+/// `.tab.on`, `.field`, `.toast`, `.banner`, `.ribbon`, the slider track.
+enum Frame {
+  win('kit/controls/panel_window', EdgeInsets.all(36), EdgeInsets.all(22)),
+  card('kit/controls/panel_card', EdgeInsets.all(16), EdgeInsets.all(12)),
+  cardSel('kit/controls/panel_card_selected', EdgeInsets.all(16), EdgeInsets.all(12)),
+  parch('kit/controls/panel_parchment', EdgeInsets.all(28), EdgeInsets.all(18)),
+  btn('kit/controls/btn_primary', EdgeInsets.all(18), EdgeInsets.symmetric(vertical: 14, horizontal: 16)),
+  btnRed('kit/controls/btn_danger', EdgeInsets.all(18), EdgeInsets.symmetric(vertical: 14, horizontal: 16)),
+  btnGold('kit/controls/btn_gold', EdgeInsets.all(18), EdgeInsets.symmetric(vertical: 14, horizontal: 16)),
+  btnDark('kit/controls/btn_secondary', EdgeInsets.all(18), EdgeInsets.symmetric(vertical: 14, horizontal: 16)),
+  btnOff('kit/controls/btn_disabled', EdgeInsets.all(18), EdgeInsets.symmetric(vertical: 14, horizontal: 16)),
+  tab('kit/controls/tab_inactive', EdgeInsets.fromLTRB(14, 14, 14, 0), EdgeInsets.fromLTRB(12, 11, 12, 0)),
+  tabOn('kit/controls/tab_active', EdgeInsets.fromLTRB(14, 14, 14, 0), EdgeInsets.fromLTRB(12, 11, 12, 0)),
+  field('kit/controls/field_input', EdgeInsets.all(12), EdgeInsets.all(10)),
+  toast('kit/rewards/toast_frame', EdgeInsets.all(24), EdgeInsets.all(18)),
+  banner('kit/controls/header_banner', EdgeInsets.symmetric(horizontal: 40), EdgeInsets.symmetric(horizontal: 30)),
+  ribbon('kit/rewards/ribbon_reward', EdgeInsets.symmetric(horizontal: 50), EdgeInsets.symmetric(horizontal: 38)),
+  sliderTrack('kit/controls/slider_track', EdgeInsets.all(8), EdgeInsets.all(8));
+
+  final String asset;
+  final EdgeInsets slice, border;
+  const Frame(this.asset, this.slice, this.border);
+  String get path => Art.ui(asset);
+}
+
+/// A kit frame around [child]: `FrameBox(Frame.card, child: ...)` is a `<div class="card">`.
+class FrameBox extends StatelessWidget {
+  final Frame frame;
+  final Widget? child;
+  final EdgeInsets padding;
+  final double? width, height;
+  const FrameBox(this.frame, {super.key, this.child, this.padding = EdgeInsets.zero, this.width, this.height});
+  @override
+  Widget build(BuildContext context) => NineSlice(asset: frame.path, slice: frame.slice, border: frame.border,
+      padding: padding, width: width, height: height, child: child);
+}

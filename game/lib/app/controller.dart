@@ -109,7 +109,11 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     st.zoneWins = [20, 14, 0];
     st.zone = 1;
     switch (which) {
+      case 'hub':
+        _boardSample(st);
+        st.activity = Activity.meditate;
       case 'train':
+        _boardSample(st);
         st.activity = Activity.train;
       case 'battle':
         st.activity = Activity.battle;
@@ -146,6 +150,36 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         st.activity = Activity.meditate;
         st.injuries.add(Injury(InjuryType.qiDeviation, 184));
     }
+  }
+
+  /// The boards' sample save (SCREENS-BRIEF §2) as far as the state allows, for F01/F02: Lin Yue,
+  /// Golden Core 4, Iron Bone 6, 48.2K stones, 320 Jade, Qi 296K / 462K, HP 14.2K / 16.8K, meditating at
+  /// Moonlit Lake Pavilion with the Water method (x1.32), training at Ember Hot Springs (x1.25) on
+  /// Waterfall Endurance with a Medicinal Bath running. What the core cannot produce yet comes from
+  /// ui/vm/board_fixture.dart.
+  void _boardSample(GameState st) {
+    st
+      ..realm = 4
+      ..level = 4
+      ..qiMax = 462e3
+      ..qi = 296e3
+      ..bodyStage = 1
+      ..bodyLayer = 6
+      ..stones = 48200
+      ..jade = 320
+      ..knownMethods = ['basic_breathing', 'azure_cloud']
+      ..equippedMethod = 'azure_cloud'
+      ..unlockedGrounds = [...st.unlockedGrounds, 'bamboo_hermitage', 'moonlit_lake_pavilion', 'ember_hot_springs']
+      ..meditateGround = 'moonlit_lake_pavilion'
+      ..trainGround = 'ember_hot_springs'
+      ..exercise = 'waterfall_endurance'
+      ..mastery = {'stone_lifting': 23, 'waterfall_endurance': 31, 'iron_sand_palm': 12}
+      ..bath = 'medicinal_bath'
+      ..bathLeft = 18 * 60;
+    sim.addItem('thunder_hawk_blood', count: 2);
+    sim.addGear('cloth_boots', Rarity.spirit); // unequipped upgrade: the "!" on Gear
+    st.hpMax = (16.8e3 - sim.gearStat(ItemKind.robe, 'hp')) / sim.masteryMult('hp');
+    st.hp = 14.2e3;
   }
 
   bool demoMode = false;

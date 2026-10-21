@@ -47,13 +47,30 @@ class Item {
   final String defId;
   final Rarity rarity;
   int count;
+  /// Main and secondary stats (gear), or the 1-3 rolled stats (accessories). Pills: 'grade'.
   final Map<String, double> stats;
-  Item(this.uid, this.defId, {this.rarity = Rarity.mortal, this.count = 1, Map<String, double>? stats}) : stats = stats ?? {};
+  /// Gear affixes (05-Equipment "Affixes"), e.g. {'atkPct': 0.03, 'elemPct.fire': 0.05}.
+  final Map<String, double> affixes;
+  int ilvl; // item level within its tier: zone 1 -> 1 ... boss/dungeon -> 4
+  int enh; // enhancement +0..+15
+  int fails; // consecutive enhancement failures (pity)
+  int refSpent; // Refining Stones spent enhancing (salvage refunds 50%)
+  bool locked, isNew;
+  String src; // where it dropped ("Thunder Peak · Zone 2")
+  Item(this.uid, this.defId, {this.rarity = Rarity.mortal, this.count = 1, Map<String, double>? stats, Map<String, double>? affixes,
+      this.ilvl = 1, this.enh = 0, this.fails = 0, this.refSpent = 0, this.locked = false, this.isNew = false, this.src = ''})
+      : stats = stats ?? {}, affixes = affixes ?? {};
   ItemDef get def => items[defId]!;
   bool get isGear => gearSlots.contains(def.kind);
-  Map<String, dynamic> toJson() => {'u': uid, 'd': defId, 'r': rarity.index, 'c': count, 's': stats};
+  Map<String, dynamic> toJson() => {
+        'u': uid, 'd': defId, 'r': rarity.index, 'c': count, 's': stats,
+        if (affixes.isNotEmpty) 'a': affixes, if (ilvl != 1) 'l': ilvl, if (enh != 0) 'e': enh, if (fails != 0) 'f': fails,
+        if (refSpent != 0) 'rs': refSpent, if (locked) 'lk': true, if (isNew) 'n': true, if (src.isNotEmpty) 'src': src,
+      };
+  static Map<String, double> _dm(Object? m) => (m as Map? ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
   factory Item.fromJson(Map<String, dynamic> j) => Item(j['u'], j['d'],
-      rarity: Rarity.values[j['r']], count: j['c'], stats: (j['s'] as Map).map((k, v) => MapEntry(k as String, (v as num).toDouble())));
+      rarity: Rarity.values[j['r']], count: j['c'], stats: _dm(j['s']), affixes: _dm(j['a']), ilvl: j['l'] ?? 1, enh: j['e'] ?? 0,
+      fails: j['f'] ?? 0, refSpent: j['rs'] ?? 0, locked: j['lk'] ?? false, isNew: j['n'] ?? false, src: j['src'] ?? '');
 }
 
 /// A live enemy in the current fight (not saved: a reload starts a fresh fight).
@@ -64,6 +81,11 @@ class Enemy {
   int hits = 0;
   bool phase2 = false;
   double shield = 0, rootTime = 0;
+  /// Status timers on the enemy (stun, freeze, root, burn, poison, stunImmune...) and boss counters
+  /// (special, summon, channel, adds...), used by sim/combat.dart.
+  final Map<String, double> st = {};
+  final Map<String, double> v = {};
+  bool elite = false;
   Enemy(this.def, this.boss, this.hpMax, this.atk, this.def_, this.spd) : hp = hpMax;
 }
 
@@ -99,13 +121,64 @@ class GameState {
 
   List<Injury> injuries = [];
 
-  // map 1
+  // M1 progression (sim/breakthrough, tribulation, body, grounds, progression). Life keys unless
+  // listed in SaveCodec.eternalKeys.
+  List<String?> chancePills = [null, null]; // F03: breakthrough-chance pill slots (up to 2 per attempt)
+  String? tribPending; // tribulation id: the roll succeeded, "Breakthrough pending" until it is cleared
+  double tribCooldown = 0; // seconds until a lost tribulation may be retried
+  int refillPlan = 0; // Postpone & refill: 1 = Train to full, 2 = Meditate to full, 0 = off
+  String exercise = 'stone_lifting';
+  String? bath; // active bath id (one at a time)
+  double bathLeft = 0; // real-time seconds left on it
+  String equippedMethod = 'basic_breathing';
+  // eternal (kept through Rebirth)
+  List<String> knownMethods = ['basic_breathing'];
+  Map<String, int> mastery = {}; // exercise id -> mastery level (0-99)
+  Map<String, double> masteryXp = {}; // XP into the current level
+  bool autoBtOwned = false, autoBtOn = true; // Auto-Breakthrough (Jade shop, 05-Monetization)
+  List<String> titles = [];
+  List<String> tribCleared = []; // tribulations cleared at least once (first-clear rewards)
+  List<String> unlocksSeen = []; // unlock ids already announced (F69 cards)
+
+  // world: combat maps 1-8 (content/maps.dart, sim/zones.dart, sim/combat.dart)
+  int mapIdx = 0; // current combat map (index into maps)
   int zone = 0; // 0..2, or 3 = boss
-  List<int> zoneWins = [0, 0, 0];
-  bool bossCleared = false;
-  double bossRespawn = 0;
+  Map<String, List<int>> mapWins = {}; // map id -> wins per zone (20 clears a zone)
+  List<String> bossesCleared = []; // map ids whose boss has fallen this life (unlocks the next map)
+  Map<String, double> bossTimers = {}; // map id -> seconds until the boss respawns
+  Map<String, int> bossKills = {}; // map id -> boss kills this life
+  List<String> firstClears = []; // eternal: first-clear rewards claimed (one-time, not repeated after Rebirth)
+  bool farmMode = false; // A9: Farm stays in the chosen zone; off = Auto-Advance
   int consecutiveLosses = 0;
-  Map<String, int> pity = {};
+  Map<String, int> pity = {}; // signature/legendary drop counters (bad-luck protection)
+  double healPillPct = 0.40; // F11: Healing Pill auto-use below this HP share (every map)
+  // gear (content/items.dart, affixes.dart, sim/gear.dart)
+  int bagBuys = 0; // Jade bag expansions (+10 each)
+  int manualSalvages = 0; // "Hoarder's Regret": 200 manual salvages unlock auto-salvage
+  Map<String, dynamic> autoSalvage = {'on': false, 'maxRarity': 1, 'belowTier': true, 'keepAffix': <String>[], 'keepBetter': true};
+  // techniques (content/arts.dart)
+  Map<String, int> techLevels = {}; // technique id -> Comprehension level (1-10)
+  Map<String, int> comprehension = {}; // technique id -> unspent Comprehension
+  List<int> artModes = [0, 0, 0]; // per slot: 0 Auto, 1 Hold for Boss, 2 Off
+  // dungeons and shops (content/dungeons.dart, shop.dart)
+  Map<String, List<int>> dungeonStars = {}; // dungeon id -> best stars per tier (0 = not cleared)
+  Map<String, dynamic> daily = {}; // eternal: {'day': n, counters...} reset at the daily reset
+  List<Item> pavStock = []; // Sword Pavilion: always-in-stock (3) then rotating (3) items
+  List<bool> pavSold = [];
+  int pavPeriod = -1, pavTier = 0;
+
+  String get curMapId => maps[mapIdx.clamp(0, maps.length - 1)].id;
+  List<int> winsOf(String mapId) => mapWins.putIfAbsent(mapId, () => [0, 0, 0]);
+  /// The current map's zone wins (M0 name).
+  List<int> get zoneWins => winsOf(curMapId);
+  set zoneWins(List<int> w) => mapWins[curMapId] = List<int>.from(w);
+  bool get bossCleared => bossesCleared.contains(curMapId);
+  set bossCleared(bool v) {
+    bossesCleared.remove(curMapId);
+    if (v) bossesCleared.add(curMapId);
+  }
+  double get bossRespawn => bossTimers[curMapId] ?? 0;
+  set bossRespawn(double v) => bossTimers[curMapId] = v;
 
   // economy & inventory
   double stones = 0;
@@ -134,11 +207,18 @@ class GameState {
         'retreat': retreatPct, 'resume': resumePct, 'qiFloor': qiFloor,
         'medGround': meditateGround, 'trainGround': trainGround, 'grounds': unlockedGrounds,
         'injuries': injuries.map((e) => e.toJson()).toList(),
-        'zone': zone, 'zoneWins': zoneWins, 'bossCleared': bossCleared, 'bossRespawn': bossRespawn,
-        'losses': consecutiveLosses, 'pity': pity,
+        'map': mapIdx, 'zone': zone, 'mapWins': mapWins, 'bosses': bossesCleared, 'bossTimers': bossTimers, 'bossKills': bossKills,
+        'firstClears': firstClears, 'farm': farmMode, 'losses': consecutiveLosses, 'pity': pity, 'healPill': healPillPct,
+        'bagBuys': bagBuys, 'salvaged': manualSalvages, 'autoSalvage': autoSalvage, 'techLv': techLevels, 'compre': comprehension,
+        'artModes': artModes, 'dunStars': dungeonStars, 'daily': daily, 'pavStock': pavStock.map((e) => e.toJson()).toList(),
+        'pavSold': pavSold, 'pavPeriod': pavPeriod, 'pavTier': pavTier,
         'stones': stones, 'jade': jade, 'nextUid': nextUid, 'bag': bag.map((e) => e.toJson()).toList(),
         'equipped': equipped, 'knownArts': knownArts, 'artSlots': artSlots, 'artCd': artCd, 'gifted': giftedFoundationPill,
         'kills': kills, 'playSeconds': playSeconds, 'lastSaveMs': lastSaveMs, 'rng': rng.s,
+        'chancePills': chancePills, 'tribPending': tribPending, 'tribCd': tribCooldown, 'refill': refillPlan,
+        'exercise': exercise, 'bath': bath, 'bathLeft': bathLeft, 'method': equippedMethod, 'methods': knownMethods,
+        'mastery': mastery, 'masteryXp': masteryXp, 'autoBtOwned': autoBtOwned, 'autoBtOn': autoBtOn,
+        'titles': titles, 'tribCleared': tribCleared, 'unlocksSeen': unlocksSeen,
       };
 
   static GameState fromJson(Map<String, dynamic> j) {
@@ -165,12 +245,35 @@ class GameState {
     s.trainGround = j['trainGround'] ?? 'village_courtyard';
     s.unlockedGrounds = List<String>.from(j['grounds'] ?? s.unlockedGrounds);
     s.injuries = (j['injuries'] as List? ?? []).map((e) => Injury.fromJson(Map<String, dynamic>.from(e))).toList();
+    s.mapIdx = ((j['map'] ?? 0) as int).clamp(0, maps.length - 1);
     s.zone = j['zone'] ?? 0;
-    s.zoneWins = List<int>.from(j['zoneWins'] ?? [0, 0, 0]);
-    s.bossCleared = j['bossCleared'] ?? false;
-    s.bossRespawn = d('bossRespawn', 0);
+    s.mapWins = (j['mapWins'] as Map? ?? {}).map((k, v) => MapEntry(k as String, List<int>.from(v as List)));
+    s.bossesCleared = List<String>.from(j['bosses'] ?? []);
+    s.bossTimers = (j['bossTimers'] as Map? ?? {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
+    if (j.containsKey('zoneWins')) {
+      // M0 (v1) saves: one map, flat keys
+      s.mapWins['map01'] = List<int>.from(j['zoneWins']);
+      if (j['bossCleared'] == true) s.bossesCleared.add('map01');
+      s.bossTimers['map01'] = d('bossRespawn', 0);
+    }
+    s.bossKills = Map<String, int>.from(j['bossKills'] ?? {});
+    s.firstClears = List<String>.from(j['firstClears'] ?? (j['bossCleared'] == true ? ['map01'] : []));
+    s.farmMode = j['farm'] ?? false;
     s.consecutiveLosses = j['losses'] ?? 0;
     s.pity = Map<String, int>.from(j['pity'] ?? {});
+    s.healPillPct = d('healPill', 0.40);
+    s.bagBuys = j['bagBuys'] ?? 0;
+    s.manualSalvages = j['salvaged'] ?? 0;
+    if (j['autoSalvage'] is Map) s.autoSalvage = {...s.autoSalvage, ...Map<String, dynamic>.from(j['autoSalvage'])};
+    s.techLevels = Map<String, int>.from(j['techLv'] ?? {});
+    s.comprehension = Map<String, int>.from(j['compre'] ?? {});
+    s.artModes = List<int>.from(j['artModes'] ?? [0, 0, 0]);
+    s.dungeonStars = (j['dunStars'] as Map? ?? {}).map((k, v) => MapEntry(k as String, List<int>.from(v as List)));
+    s.daily = Map<String, dynamic>.from(j['daily'] ?? {});
+    s.pavStock = (j['pavStock'] as List? ?? []).map((e) => Item.fromJson(Map<String, dynamic>.from(e))).toList();
+    s.pavSold = List<bool>.from(j['pavSold'] ?? []);
+    s.pavPeriod = j['pavPeriod'] ?? -1;
+    s.pavTier = j['pavTier'] ?? 0;
     s.stones = d('stones', 0);
     s.jade = j['jade'] ?? 0;
     s.nextUid = j['nextUid'] ?? 1;
@@ -184,6 +287,22 @@ class GameState {
     s.playSeconds = d('playSeconds', 0);
     s.lastSaveMs = j['lastSaveMs'] ?? 0;
     s.rng = Rng(j['rng'] ?? 20261019);
+    s.chancePills = List<String?>.from(j['chancePills'] ?? [null, null]);
+    s.tribPending = j['tribPending'];
+    s.tribCooldown = d('tribCd', 0);
+    s.refillPlan = j['refill'] ?? 0;
+    s.exercise = j['exercise'] ?? 'stone_lifting';
+    s.bath = j['bath'];
+    s.bathLeft = d('bathLeft', 0);
+    s.equippedMethod = j['method'] ?? 'basic_breathing';
+    s.knownMethods = List<String>.from(j['methods'] ?? s.knownMethods);
+    s.mastery = Map<String, int>.from(j['mastery'] ?? {});
+    s.masteryXp = (j['masteryXp'] as Map? ?? {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
+    s.autoBtOwned = j['autoBtOwned'] ?? false;
+    s.autoBtOn = j['autoBtOn'] ?? true;
+    s.titles = List<String>.from(j['titles'] ?? []);
+    s.tribCleared = List<String>.from(j['tribCleared'] ?? []);
+    s.unlocksSeen = List<String>.from(j['unlocksSeen'] ?? []);
     return s;
   }
 }

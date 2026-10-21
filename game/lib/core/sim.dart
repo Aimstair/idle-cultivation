@@ -14,6 +14,11 @@ part 'sim/gear.dart';
 part 'sim/zones.dart';
 part 'sim/combat.dart';
 part 'offline/offline.dart';
+part 'sim/tribulation.dart';
+part 'sim/grounds.dart';
+part 'sim/progression.dart';
+part 'sim/dungeon.dart';
+part 'sim/pavilion.dart';
 
 class SimEvent {
   final String type;
@@ -35,7 +40,9 @@ class OfflineSummary {
 }
 
 /// Vessel v2 has no `growing` state: a breakthrough is either affordable (ready) or short.
-enum BtStatus { locked, ready, short, needPill, nextMilestone }
+/// [tribulation]: the roll succeeded and the realm is pending until the tribulation is cleared (F21).
+/// [nextMilestone]: the M1 ceiling (GC 9 / Silver Marrow 9); `qiBlockedReason` / `bodyBlockedReason` say why.
+enum BtStatus { locked, ready, short, needPill, nextMilestone, tribulation }
 
 class Sim {
   final GameState s;
@@ -47,6 +54,14 @@ class Sim {
   double fightTime = 0, playerGauge = 0;
   bool enraged = false;
   List<double> poison = [];
+  /// The tribulation fight in progress (F22), if any. Not saved: a reload never resumes a fight.
+  TribulationFight? trib;
+  /// EXT sources the sim does not model yet (Talisman, achievements...): a pacing/debug hook, not saved.
+  double extraQiMult = 1.0, extraTemperMult = 1.0;
+  /// Combat runtime (statuses, boss timers, dungeon run, estimates): sim/combat.dart. Not saved.
+  final CombatRt cr = CombatRt();
+  /// Wall clock (ms since epoch) for daily resets, dungeon entries and the Pavilion's 6 h stock; tests inject one.
+  int Function() clock = wallClockMs;
   // offline counters
   int _retreats = 0, _healed = 0;
   final Map<Activity, double> _actTime = {};
@@ -75,12 +90,12 @@ class Sim {
   double gearStat(ItemKind k, String stat) => equippedItem(k)?.stats[stat] ?? 0;
 
   double groundMult(String kind) {
-    final id = kind == 'meditate' ? s.meditateGround : s.trainGround;
-    return groundById(id).mult;
+    // the selected ground if usable, else the best usable one; x1.10 on an element match (sim/grounds.dart)
+    return groundEffMult(activeGround(kind));
   }
 
   double get qiRateNow {
-    final r = qiRate(s.realm, s.level) * groundMult('meditate');
+    final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult;
     return r * math.pow(0.8, stacks(InjuryType.qiDeviation));
   }
 
@@ -88,15 +103,15 @@ class Sim {
 
   double get temperNow {
     final base = bodyUnlocked ? temperRate(s.bodyStage, s.bodyLayer) : mortalTemper;
-    final r = base * groundMult('train');
+    final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult; // exercise, bath, stages (sim/body.dart)
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
-  double get hpMaxEff => s.hpMax + gearStat(ItemKind.robe, 'hp');
+  double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')); // robe HP, +HP % (sim/gear.dart)
 
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
-    return (base + gearStat(ItemKind.bracers, 'atk')) * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
+    return gearAtk(base) * masteryMult('atk') * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
   }
 
   double get def {
@@ -107,15 +122,16 @@ class Sim {
         d *= bodyStages[i].defMult;
       }
     }
-    d += gearStat(ItemKind.robe, 'def');
-    return d * (1 - 0.05 * stacks(InjuryType.internalInjury)).clamp(0.2, 1.0);
+    d = gearDef(d); // robe DEF, +DEF % (sim/gear.dart)
+    return d * masteryMult('def') * (1 - 0.05 * stacks(InjuryType.internalInjury)).clamp(0.2, 1.0);
   }
 
-  double get spd => playerBaseSpd + gearStat(ItemKind.boots, 'spd');
-  double get crit => playerBaseCrit + gearStat(ItemKind.bracers, 'crit');
-  double get critDmg => playerCritDmg + gearStat(ItemKind.sword, 'critDmg');
-  double get dodge => gearStat(ItemKind.boots, 'dodge');
-  double get swordMult => equippedItem(ItemKind.sword)?.stats['dmg'] ?? 1.0;
+  // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
+  double get spd => gearSpd(playerBaseSpd);
+  double get crit => gearCrit(playerBaseCrit);
+  double get critDmg => gearCritDmg(playerCritDmg);
+  double get dodge => gearDodge();
+  double get swordMult => gearSwordMult();
 
   bool get battleUnlocked => s.realm > 0 || s.level >= 5;
 
@@ -145,6 +161,14 @@ class Sim {
     for (final k in s.artCd.keys.toList()) {
       s.artCd[k] = math.max(0, s.artCd[k]! - dt);
     }
+    _progressionTick(dt); // bath timer, tribulation cooldown (sim/progression.dart)
+    if (trib != null) {
+      // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms).
+      _vesselQi(qiRateNow * baseRegen, false, dt);
+      _vesselHp(temperNow * baseRegen, false, dt);
+      _tribulationStep(dt);
+      return;
+    }
 
     switch (s.activity) {
       case Activity.meditate:
@@ -162,9 +186,9 @@ class Sim {
       case Activity.battle:
         _vesselQi(qiRateNow * baseRegen, false, dt);
         _vesselHp(temperNow * baseRegen, false, dt);
-        if (s.bossCleared && s.bossRespawn > 0) s.bossRespawn = math.max(0, s.bossRespawn - dt);
-        _combat(dt);
+        _combat(dt); // includes the boss respawn timer and dungeon runs (sim/combat.dart)
     }
+    _afterActivity(dt); // mastery XP, Postpone & refill, Auto-Breakthrough (sim/progression.dart)
     _checkGift();
   }
 

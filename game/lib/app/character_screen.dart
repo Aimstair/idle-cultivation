@@ -99,7 +99,7 @@ class CharacterScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(16), border: Border.all(color: kRose, width: 2.5), boxShadow: const [BoxShadow(color: kGoldDeep, spreadRadius: 2)]),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            St('Bag ${sim.bagUsed}/$bagSize', size: 15, color: kGoldLight),
+            St('Bag ${sim.bagUsed}/${sim.bagCapacity}', size: 15, color: kGoldLight),
             const Spacer(),
             img('cur_stone', w: 18, h: 18), const SizedBox(width: 3), St(fmt(s.stones), size: 13),
           ]),

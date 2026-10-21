@@ -1,18 +1,91 @@
-// Combat arts and their slots (content/06-Techniques, 00-Registry).
+// Techniques: the combat arts tagged M1, art slots, Comprehension and the methods' combat stat bias
+// (content/06-Techniques, content/00-Registry §1, 03-Combat-Maps A5).
+// Icons: assets/m1/ui/items/techniques/<icon>; VFX: art/vfx/recipes/<id>.json.
 part of '../data.dart';
 
 class ArtDef {
   final String id, name, icon;
   final Elem element;
-  final double mult, qiCost, cooldown;
-  final double rootChance;
-  const ArtDef(this.id, this.name, this.icon, this.element, this.mult, this.qiCost, this.cooldown, {this.rootChance = 0});
+  final int tier;
+  final double mult; // × ATK per hit (0 = no damage)
+  final int hits;
+  final double qiCost, cooldown; // share of Max Qi; seconds
+  /// root | stun | freeze | burn | poison | heal | shield | defBuff (null = damage only)
+  final String? effect;
+  final double chance, duration, value; // effect chance, seconds, strength (heal/shield share, DEF buff, poison ATK/s)
+  final String source, desc;
+  final bool m2; // shown on the board as locked, not obtainable in M1
+  const ArtDef(this.id, this.name, this.element, this.tier, this.mult, this.qiCost, this.cooldown,
+      {this.hits = 1, this.effect, this.chance = 1, this.duration = 0, this.value = 0, required this.source, required this.desc, this.m2 = false})
+      : icon = 'items/techniques/art_$id';
+  /// M0 field kept for the app.
+  double get rootChance => effect == 'root' ? chance : 0;
+  bool get support => effect == 'heal' || effect == 'shield' || effect == 'defBuff';
 }
 
 const arts = <String, ArtDef>{
-  'vine_bind': ArtDef('vine_bind', 'Vine Bind', 'art_vine_bind', Elem.wood, 1.0, 0.03, 6, rootChance: 0.25),
-  'flying_sword': ArtDef('flying_sword', 'Flying Sword', 'art_flying_sword', Elem.metal, 1.5, 0.03, 4),
+  // Metal
+  'flying_sword': ArtDef('flying_sword', 'Flying Sword', Elem.metal, 1, 1.5, 0.03, 4,
+      source: 'Bandit Chief Zhao', desc: '150% ATK, single target. +30% with a Flying Sword equipped.'),
+  'golden_bell_guard': ArtDef('golden_bell_guard', 'Golden Bell Guard', Elem.metal, 2, 0, 0.04, 14, effect: 'defBuff', duration: 6, value: 0.40,
+      source: 'Fallen Elder', desc: '+40% DEF for 6 s'),
+  'lightning_spear': ArtDef('lightning_spear', 'Lightning Spear', Elem.metal, 3, 2.2, 0.04, 6, effect: 'stun', chance: 0.20, duration: 1,
+      source: 'Thunder Hawk', desc: '220% ATK, 20% chance to Stun 1 s'),
+  // Wood
+  'vine_bind': ArtDef('vine_bind', 'Vine Bind', Elem.wood, 1, 1.0, 0.03, 6, effect: 'root', chance: 0.25, duration: 3,
+      source: 'Bamboo Viper King', desc: '100% ATK, 25% chance to Root'),
+  'verdant_heal': ArtDef('verdant_heal', 'Verdant Heal', Elem.wood, 2, 0, 0.04, 12, effect: 'heal', value: 0.20,
+      source: 'Manual Fragments (Maps 1–3)', desc: 'Heal 20% max HP'),
+  'poison_mist': ArtDef('poison_mist', 'Poison Mist', Elem.wood, 3, 0, 0.04, 10, effect: 'poison', duration: 6, value: 0.04,
+      source: 'Thousand-Year Toad', desc: 'Poison all enemies: 4% ATK/s for 6 s'),
+  // Water
+  'water_mirror_shield': ArtDef('water_mirror_shield', 'Water Mirror Shield', Elem.water, 2, 0, 0.03, 10, effect: 'shield', duration: 8, value: 0.20,
+      source: 'Lake Serpent', desc: 'Shield 20% max HP'),
+  'frost_needle': ArtDef('frost_needle', 'Frost Needle', Elem.water, 3, 1.8, 0.04, 7, effect: 'freeze', chance: 0.30, duration: 1.5,
+      source: 'Frost Qilin', desc: '180% ATK, 30% chance to Freeze 1.5 s'),
+  // Fire
+  'flame_palm': ArtDef('flame_palm', 'Flame Palm', Elem.fire, 2, 1.2, 0.03, 5, effect: 'burn', duration: 4, value: 0.03,
+      source: 'Flame Ape', desc: '120% ATK + Burn'),
+  // Earth
+  'mountain_fist': ArtDef('mountain_fist', 'Mountain Fist', Elem.earth, 2, 2.0, 0.04, 7, effect: 'stun', chance: 0.15, duration: 1,
+      source: 'Fallen Elder', desc: '200% ATK, 15% chance to Stun 1 s'),
+  // Shown locked on F33 (M2 sources)
+  'thousand_blades': ArtDef('thousand_blades', 'Thousand Blades', Elem.metal, 3, 0.8, 0.05, 8, hits: 3,
+      source: 'Sword Saints D2', desc: '80% ATK × 3, all enemies', m2: true),
+  'tidal_wave': ArtDef('tidal_wave', 'Tidal Wave', Elem.water, 4, 2.0, 0.06, 10,
+      source: 'Kraken Matriarch', desc: '200% ATK to all, pushes back enemy action bars 20%', m2: true),
 };
 
-/// Combat-art slots open at: slot 1 from the start, slot 2 at FE 1, slot 3 at SF 1 (00-Registry).
+/// Combat stat bias of the cultivation methods (06-Techniques "Stat bias"; the methods themselves are
+/// in content/methods.dart). Keys: hpPct, spdPct, defPct, atkPct, critPct.
+const methodStatBias = <String, Map<String, double>>{
+  'verdant_spring': {'hpPct': 0.05},
+  'azure_cloud': {'spdPct': 0.05},
+  'golden_bell': {'defPct': 0.15},
+  'nine_suns': {'atkPct': 0.10},
+  'thunder_sovereign': {'critPct': 0.04},
+};
+
+/// Totals named on board F33 ("7 of 26 learned").
+const artsInGame = 26, methodsInGame = 15;
+
+/// Combat-art slots open at: slot 1 with combat (MO 5), slot 2 at FE 1, slot 3 at SF 1 (00-Registry).
 const artSlotRealm = [0, 3, 6];
+/// Art slot modes (A5): Auto / Hold for Boss / Off.
+const artModeAuto = 0, artModeBoss = 1, artModeOff = 2;
+
+// ---- Comprehension (06-Techniques "Comprehension"): levels 1-10
+const comprehensionCost = [10, 10, 20, 20, 30, 30, 40, 50, 60]; // to reach levels 2..10
+const comprehensionStones = [50.0, 100, 200, 400, 700, 1100, 1600, 2300, 3200]; // T1, ×7 per tier
+const duplicateComprehension = 10;
+const artLevelStep = 0.08; // arts: +8% damage or effect strength per level
+const methodLevelStep = 0.10; // methods: +10% of the base Qi bonus and stat bias per level
+const artLv5Cooldown = 0.85; // level 5: −15% cooldown
+const fragmentsPerManual = 10;
+/// School bonus (06-Techniques "Element Schools"): method + all equipped arts of one element.
+const schoolBonus = 0.10;
+const generateBonus = 0.10; // A4: the method's element generates the art's
+
+bool isTechnique(String id) => arts.containsKey(id) || cultivationMethods.containsKey(id);
+String techniqueName(String id) => arts[id]?.name ?? cultivationMethods[id]?.name ?? id;
+int techniqueTier(String id) => arts[id]?.tier ?? cultivationMethods[id]?.tier ?? 1;

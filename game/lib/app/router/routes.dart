@@ -1,15 +1,15 @@
-// go_router (M1-PLAN §2.7): one route per full-screen board. The play screen switches Hub / Train /
-// Battle by the current activity, as the activity tiles do; Gear (F30) is its own route.
+// go_router (M1-PLAN §2.7): one route per full-screen board. The play screen switches Hub (F01) / Train
+// (F02) / Battle by the current activity, as the activity tiles do; Gear (F30) is its own route.
 // Every route sits inside the 390 x 844 phone frame with the overlay host on top.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/model.dart';
 import '../battle_screen.dart';
-import '../body_screen.dart';
 import '../character_screen.dart';
 import '../controller.dart';
-import '../hub_screen.dart';
+import '../ui/screens/f01_hub.dart';
+import '../ui/screens/f02_train.dart';
 import 'overlay_host.dart';
 
 GoRouter buildRouter(GameController g) => GoRouter(
@@ -56,7 +56,7 @@ class PlayScreen extends StatelessWidget {
           final s = g.state;
           final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle);
           final train = s.activity == Activity.train && !battle;
-          return battle ? BattleScreen(g) : train ? BodyScreen(g) : HubScreen(g);
+          return battle ? BattleScreen(g) : train ? F02Train(g) : F01Hub(g);
         },
       );
 }

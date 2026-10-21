@@ -39,6 +39,7 @@ ui art/ui/items/materials/herb_fire_lotus.svg
 ui art/ui/items/materials/herb_purple_cloud_grass.svg
 ui art/ui/items/materials/herb_snow_lotus.svg
 ui art/ui/items/materials/wood_spirit.svg
+ui art/ui/items/materials/wood_phoenix_parasol.svg
 ui art/ui/items/materials/beast_core.svg
 ui art/ui/items/materials/refining_stone.svg
 ui art/ui/items/materials/manual_fragment.svg

@@ -6,6 +6,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+import 'package:flame/cache.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,8 @@ class BattleStage extends FlameGame {
   BattleStage(this.g);
 
   final List<_Parallax> _layers = [];
+  final _chars = Images(prefix: 'assets/m1/chars/');
+  final _bgs = Images(prefix: 'assets/m1/bg/battle/');
   late _Hero hero;
   _Enemy? enemy;
   StreamSubscription<SimEvent>? _sub;
@@ -34,7 +37,7 @@ class BattleStage extends FlameGame {
   Future<void> onLoad() async {
     images.prefix = 'assets/img/';
     for (final (name, speed) in [('far', 0.2), ('mid', 0.5), ('near', 1.0)]) {
-      final l = _Parallax(Sprite(await images.load('${map1.bg}_$name.png')), speed, this);
+      final l = _Parallax(Sprite(await _bgs.load('${g.sim.curMap.bg}_$name.webp')), speed, this);
       _layers.add(l);
       add(l);
     }
@@ -44,8 +47,8 @@ class BattleStage extends FlameGame {
     for (final n in ['vfx_vine_bind_ground', 'vfx_vine_bind_impact', 'vfx_flying_sword_proj', 'vfx_flying_sword_impact', 'fx_slash']) {
       await images.load('$n.png');
     }
-    for (final m in monsters.values) {
-      await images.load('${m.sprite}.png');
+    for (final id in {for (final z in g.sim.curMap.zones) ...z.roster, g.sim.curMap.boss}) {
+      await _chars.load('${monsters[id]!.sprite}.webp');
     }
     _sub = g.battleEvents.stream.listen(_on);
     final e = g.sim.enemy;
@@ -66,8 +69,16 @@ class BattleStage extends FlameGame {
   }
 
   void _spawn(Enemy e, {bool instant = false}) {
+    final key = '${e.def.sprite}.webp';
+    if (!_chars.containsKey(key)) {
+      // M1 sprites (assets/m1/chars/<manifest id>.webp) of other maps load on first sight
+      _chars.load(key).then((_) {
+        if (g.sim.enemy == e) _spawn(e, instant: instant);
+      });
+      return;
+    }
     enemy?.removeFromParent();
-    final img = images.fromCache('${e.def.sprite}.png');
+    final img = _chars.fromCache(key);
     final h = e.def.height;
     final w = h * img.width / img.height;
     final x = math.min(388 - w, enemyCx - w / 2);

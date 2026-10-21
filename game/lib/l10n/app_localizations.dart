@@ -128,6 +128,432 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Defeated · {zone} back to 0/{wins}'**
   String zoneReset(String zone, int wins);
+
+  /// Menu fan label, top right (F01/F02)
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menu;
+
+  /// Accessibility label of the + on the Jade bar
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Jade'**
+  String get buyJade;
+
+  /// Profile plate accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {realm}. Open the character overview'**
+  String profileOpen(String name, String realm);
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get railMap;
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Alchemy'**
+  String get railAlchemy;
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get railGear;
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Pets'**
+  String get railPets;
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Mail'**
+  String get railMail;
+
+  /// Left rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Starter'**
+  String get railStarter;
+
+  /// Right rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get railQuests;
+
+  /// Right rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get railShop;
+
+  /// Right rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get railEvent;
+
+  /// Right rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Rebirth'**
+  String get railRebirth;
+
+  /// Right rail (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks'**
+  String get railRanks;
+
+  /// Ribbon tag on the Starter rail icon
+  ///
+  /// In en, this message translates to:
+  /// **'Best Value!'**
+  String get tagBestValue;
+
+  /// Tag on the Shop rail icon when the Daily Chest is ready
+  ///
+  /// In en, this message translates to:
+  /// **'FREE'**
+  String get tagFree;
+
+  /// Short realm and level, e.g. NS 1, MO 5 (lock labels)
+  ///
+  /// In en, this message translates to:
+  /// **'{realm} {level}'**
+  String realmShort(String realm, String level);
+
+  /// Accessibility label of a locked rail icon or tile
+  ///
+  /// In en, this message translates to:
+  /// **'{system}, locked until {when}'**
+  String lockedUntil(String system, String when);
+
+  /// Body of the placeholder sheet for a system not built yet
+  ///
+  /// In en, this message translates to:
+  /// **'This opens in a coming update.'**
+  String get comingSoonBody;
+
+  /// Goal bubble ribbon (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Next Goal'**
+  String get nextGoal;
+
+  /// Goal bubble button (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Go!'**
+  String get goalGo;
+
+  /// Main-quest step; keep the line break after 'the' (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat the\n{boss}'**
+  String goalDefeatBoss(String boss);
+
+  /// Main-quest step: win 20 fights in a zone
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {zone}\nin {map}'**
+  String goalClearZone(String zone, String map);
+
+  /// Main-quest step before Battle unlocks
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {target}\nto start battling'**
+  String goalReachBattle(String target);
+
+  /// Main-quest step: reach the next realm
+  ///
+  /// In en, this message translates to:
+  /// **'Reach\n{realm}'**
+  String goalReachRealm(String realm);
+
+  /// Goal reward count
+  ///
+  /// In en, this message translates to:
+  /// **'×{n}'**
+  String goalReward(String n);
+
+  /// Goal bubble accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Next goal: {goal}, {progress}. Go'**
+  String goalLabel(String goal, String progress);
+
+  /// Hub location ribbon rate (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'+{rate} Qi/s'**
+  String qiPerSecond(String rate);
+
+  /// Second line under a pool gauge: / max
+  ///
+  /// In en, this message translates to:
+  /// **'/ {max}'**
+  String poolOfMax(String max);
+
+  /// Hub Qi gauge accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Qi {current} of {max} max'**
+  String qiGaugeLabel(String current, String max);
+
+  /// Train HP gauge accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'HP {current} of {max} max'**
+  String hpGaugeLabel(String current, String max);
+
+  /// Hub location ribbon accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation Site: {ground}, {rate} Qi per second, {mult}. Opens the map with the Meditate filter'**
+  String meditateGroundLabel(String ground, String rate, String mult);
+
+  /// Brush glyph on the Breakthrough plaque (F01)
+  ///
+  /// In en, this message translates to:
+  /// **'突破'**
+  String get breakthroughGlyph;
+
+  /// Breakthrough plaque accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Breakthrough to {target}'**
+  String breakthroughLabel(String target);
+
+  /// Routine button label
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get auto;
+
+  /// Routine button label while the default routine is off
+  ///
+  /// In en, this message translates to:
+  /// **'Auto off'**
+  String get autoOff;
+
+  /// Routine button accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Routine: {state}'**
+  String autoLabel(String state);
+
+  /// Routine state for the accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'running'**
+  String get routineOn;
+
+  /// Routine state for the accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get routineOff;
+
+  /// Hub hero accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Your cultivator. Tap to gather Qi'**
+  String get heroTapLabel;
+
+  /// Activity tile
+  ///
+  /// In en, this message translates to:
+  /// **'Battle'**
+  String get tileBattle;
+
+  /// Activity tile
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivate'**
+  String get tileCultivate;
+
+  /// Activity tile
+  ///
+  /// In en, this message translates to:
+  /// **'Train'**
+  String get tileTrain;
+
+  /// Battle tile chip: map and zone, e.g. Peak Z2
+  ///
+  /// In en, this message translates to:
+  /// **'{map} Z{zone}'**
+  String zoneChip(String map, String zone);
+
+  /// Battle tile chip while fighting the boss
+  ///
+  /// In en, this message translates to:
+  /// **'{map} Boss'**
+  String bossChip(String map);
+
+  /// Battle tile accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Battle: {where}'**
+  String tileBattleLabel(String where);
+
+  /// Cultivate tile accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivate: {ground} {mult}'**
+  String tileCultivateLabel(String ground, String mult);
+
+  /// Train tile accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Train: {ground} {mult}'**
+  String tileTrainLabel(String ground, String mult);
+
+  /// Brush glyph on the Temper Through plaque (F02)
+  ///
+  /// In en, this message translates to:
+  /// **'炼体'**
+  String get temperGlyph;
+
+  /// Temper plaque accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Temper Through to {target}'**
+  String temperLabel(String target);
+
+  /// Body layer label beside the pips (F02)
+  ///
+  /// In en, this message translates to:
+  /// **'Layer {n} / 9'**
+  String layerOfNine(String n);
+
+  /// Layer pips accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Layer {n} of 9'**
+  String layerOfNineLabel(String n);
+
+  /// Tempering rate chip (F02)
+  ///
+  /// In en, this message translates to:
+  /// **'+{rate}/s'**
+  String temperRate(String rate);
+
+  /// Tempering chip accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Tempering per second, {rate}. Tap for the sources breakdown'**
+  String temperRateLabel(String rate);
+
+  /// Body ladder accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}, tempered'**
+  String stageTempered(String stage);
+
+  /// Body ladder accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}, current stage'**
+  String stageCurrent(String stage);
+
+  /// Body ladder accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}, next stage, locked'**
+  String stageNextLocked(String stage);
+
+  /// Body stage before Copper Skin (02-Body)
+  ///
+  /// In en, this message translates to:
+  /// **'Mortal Body'**
+  String get mortalBody;
+
+  /// Exercise mastery level chip (F02)
+  ///
+  /// In en, this message translates to:
+  /// **'M{level}'**
+  String masteryChip(String level);
+
+  /// Exercise medallion accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, mastery {level}'**
+  String exerciseLabel(String name, String level);
+
+  /// Active exercise accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, active, mastery {level}'**
+  String exerciseActiveLabel(String name, String level);
+
+  /// Appended when the Training Ground focuses this exercise
+  ///
+  /// In en, this message translates to:
+  /// **'focus exercise here: +50% mastery XP'**
+  String get exerciseFocusSuffix;
+
+  /// Locked exercise accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, unlocks at {stage}'**
+  String exerciseLocked(String name, String stage);
+
+  /// Bath medallion chip while active (F02)
+  ///
+  /// In en, this message translates to:
+  /// **'×{mult} · {min}m'**
+  String bathActiveChip(String mult, String min);
+
+  /// Bath accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name} active: ×{mult} Tempering, {min} minutes left'**
+  String bathActiveLabel(String name, String mult, String min);
+
+  /// Owned count chip
+  ///
+  /// In en, this message translates to:
+  /// **'×{n}'**
+  String ownedChip(String n);
+
+  /// Consumable medallion accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n} owned'**
+  String ownedLabel(String name, String n);
+
+  /// Shown instead of consuming a beast blood the gate still needs
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is needed for your next stage breakthrough. Keep it for the gate.'**
+  String bloodGateWarning(String name);
+
+  /// Train location ribbon accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Training Ground: {ground}, {mult} Tempering. Opens the map with the Train filter'**
+  String trainGroundLabel(String ground, String mult);
+
+  /// Train hero accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Your cultivator. Tap to train faster'**
+  String get trainHeroTapLabel;
+
+  /// Injury chip accessibility label (14-UI-Tutorial §1.9)
+  ///
+  /// In en, this message translates to:
+  /// **'Injuries ×{n}. Tap for every stack and its timer'**
+  String injuriesLabel(String n);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

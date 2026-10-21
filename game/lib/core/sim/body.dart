@@ -1,4 +1,5 @@
-// Body breakthroughs: layer costs and stage materials (content/02-Body).
+// Body track (content/02-Body, boards F02/F05): layer costs from current HP (chained), stage gates
+// with materials (no roll), exercises + mastery, baths, beast-blood bursts and Internal Injury.
 part of '../sim.dart';
 
 extension SimBody on Sim {
@@ -12,14 +13,31 @@ extension SimBody on Sim {
   BtStatus get bodyStatus {
     if (!bodyUnlocked) return BtStatus.locked;
     if (s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length) return BtStatus.nextMilestone;
-    if (s.bodyLayer >= 9) {
-      final mats = bodyStages[s.bodyStage].materials;
-      if (mats.entries.any((e) => count(e.key) < e.value)) return BtStatus.needPill;
-    }
+    if (s.bodyLayer >= 9 && bodyGateMissing.isNotEmpty) return BtStatus.needPill;
     return s.hp >= bodyCost - 1e-6 ? BtStatus.ready : BtStatus.short;
   }
 
-  String attemptBody() {
+  /// Why the body plaque is blocked at the M1 ceiling (Silver Marrow 9 -> Jade Flesh), else null.
+  String? get bodyBlockedReason => bodyUnlocked && s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length ? beyondCeilingText : null;
+
+  /// The stage a layer-9 breakthrough leads into (null below layer 9 or at the ceiling).
+  BodyStageDef? get nextBodyStage => bodyUnlocked && s.bodyLayer >= 9 && s.bodyStage + 1 < bodyStages.length ? bodyStages[s.bodyStage + 1] : null;
+
+  /// Materials of the stage gate (F05 Step 2): {item: needed}. Empty below layer 9.
+  Map<String, int> get bodyGateMaterials => nextBodyStage == null ? const {} : bodyStages[s.bodyStage].materials;
+
+  /// The gate materials still missing: {item: how many more}.
+  Map<String, int> get bodyGateMissing {
+    final out = <String, int>{};
+    bodyGateMaterials.forEach((k, v) {
+      final have = count(k);
+      if (have < v) out[k] = v - have;
+    });
+    return out;
+  }
+
+  /// Returns 'level', 'stage', 'failPool' (HP to 1, +1 Internal Injury, materials kept) or 'blocked'.
+  String attemptBody({bool auto = false}) {
     final st = bodyStatus;
     if (st == BtStatus.locked || st == BtStatus.needPill || st == BtStatus.nextMilestone) return 'blocked';
     final cost = bodyCost;
@@ -27,22 +45,139 @@ extension SimBody on Sim {
       final had = s.hp;
       s.hp = 1;
       s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
-      emit('btFail', {'kind': 'body', 'had': had, 'need': cost});
+      emit('btFail', {'kind': 'body', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.internalInjury)});
       notice('injury', 'Internal Injury · not enough HP');
       return 'failPool';
     }
     if (s.bodyLayer < 9) {
       s.hp -= cost;
       s.bodyLayer++;
-      emit('bodyUp', {'stage': s.bodyStage, 'layer': s.bodyLayer});
+      emit('bodyUp', {'stage': s.bodyStage, 'layer': s.bodyLayer, 'cost': cost, 'auto': auto});
       return 'level';
     }
-    bodyStages[s.bodyStage].materials.forEach((k, v) => removeItem(k, v));
+    bodyGateMaterials.forEach((k, v) => removeItem(k, v));
+    final hpMax0 = hpMaxEff;
     s.hp = math.max(1, s.hp - cost);
     s.bodyStage++;
     s.bodyLayer = 1;
     s.hpMax = math.max(s.hpMax, hpStartMax(s.bodyStage)); // Max never shrinks
-    emit('bodyStageUp', {'stage': s.bodyStage});
+    emit('bodyStageUp', {'stage': s.bodyStage, 'defMult': bodyStages[s.bodyStage - 1].defMult, 'hpMaxFrom': hpMax0, 'hpMaxTo': hpMaxEff});
     return 'stage';
+  }
+
+  // ------------------------------------------------------------------ Tempering multipliers
+  /// Exercise rate x bath (only while Training) x completed-stage bonuses (02-Body "Tempering multipliers").
+  double get temperBonusMult {
+    var m = exerciseDef.rate;
+    final b = activeBath;
+    if (b != null && s.activity == Activity.train) m *= b.temperMult;
+    for (var i = 0; i < completedBodyStages && i < bodyStages.length; i++) {
+      m *= 1 + bodyStages[i].temperBonus;
+    }
+    return m;
+  }
+
+  // ------------------------------------------------------------------ exercises + mastery
+  ExerciseDef get exerciseDef => exercises[s.exercise] ?? exercises['stone_lifting']!;
+
+  bool exerciseUnlocked(String id) {
+    final e = exercises[id];
+    return e != null && s.bodyStage >= e.unlockStage;
+  }
+
+  List<ExerciseDef> get availableExercises => [for (final e in exercises.values) if (exerciseUnlocked(e.id)) e];
+
+  /// Switching is free and instant (02-Body).
+  bool setExercise(String id) {
+    if (!exerciseUnlocked(id)) return false;
+    s.exercise = id;
+    return true;
+  }
+
+  int masteryLevel(String id) => s.mastery[id] ?? 0;
+
+  /// Progress into the current mastery level, 0..1.
+  double masteryProgress(String id) =>
+      masteryLevel(id) >= masteryMaxLevel ? 1 : ((s.masteryXp[id] ?? 0) / masteryXpToNext(masteryLevel(id))).clamp(0.0, 1.0);
+
+  /// The mastery bonus of the exercise feeding [stat] (def | hp | atk): 1 + 1% per level.
+  double masteryMult(String stat) {
+    var m = 1.0;
+    for (final e in exercises.values) {
+      if (e.stat == stat) m += e.perLevel * masteryLevel(e.id);
+    }
+    return m;
+  }
+
+  /// Mastery XP per second while Training: 1 XP/s, +50% on the ground's focus exercise, x2 in a
+  /// Purple Cloud Bath.
+  double get masteryXpRate {
+    var r = masteryXpPerSecond;
+    if (activeGround('train').focus == s.exercise) r *= 1 + groundFocusXpBonus;
+    final b = activeBath;
+    if (b != null) r *= b.masteryMult;
+    return r;
+  }
+
+  void _gainMastery(double dt) {
+    final id = s.exercise;
+    var lvl = masteryLevel(id);
+    if (lvl >= masteryMaxLevel) return;
+    var xp = (s.masteryXp[id] ?? 0) + masteryXpRate * dt;
+    while (lvl < masteryMaxLevel && xp >= masteryXpToNext(lvl)) {
+      xp -= masteryXpToNext(lvl);
+      lvl++;
+      emit('masteryUp', {'exercise': id, 'level': lvl});
+    }
+    s.mastery[id] = lvl;
+    s.masteryXp[id] = lvl >= masteryMaxLevel ? 0 : xp;
+  }
+
+  // ------------------------------------------------------------------ baths
+  BathDef? get activeBath => s.bath != null && s.bathLeft > 0 ? baths[s.bath] : null;
+
+  bool bathUnlocked(String id) {
+    final b = baths[id];
+    return b != null && s.bodyStage >= b.unlockStage;
+  }
+
+  /// Starts a bath (one at a time; a new one replaces the old). Its timer runs in real time, but it
+  /// only boosts Tempering while Training. [free]: granted (e.g. the rewarded ad), no item spent.
+  bool useBath(String id, {bool free = false}) {
+    if (!bathUnlocked(id)) return false;
+    if (!free && count(id) == 0) return false;
+    if (!free) removeItem(id, 1);
+    s.bath = id;
+    s.bathLeft = baths[id]!.seconds;
+    emit('bathStarted', {'id': id, 'seconds': s.bathLeft});
+    return true;
+  }
+
+  // ------------------------------------------------------------------ beast blood bursts
+  /// Instant Tempering from consuming [id]: Tempering/s x 20 min x (blood tier / stage tier), max 60 min.
+  double bloodBurstAmount(String id) {
+    final tier = bloodTiers[id];
+    if (tier == null || !bodyUnlocked) return 0;
+    final minutes = math.min(bloodBurstCapMinutes, bloodBurstMinutes * tier / bodyStageTier(s.bodyStage));
+    return temperNow * minutes * 60;
+  }
+
+  /// Consumes one blood during any activity: refills HP first, the rest grows Max HP at 25%.
+  /// Returns the Tempering gained (0 if none owned). The UI warns when the blood is a gate material.
+  double consumeBlood(String id) {
+    if (count(id) == 0) return 0;
+    final amount = bloodBurstAmount(id);
+    if (amount <= 0) return 0;
+    removeItem(id, 1);
+    _addHp(amount, true);
+    emit('bloodBurst', {'id': id, 'amount': amount});
+    return amount;
+  }
+
+  /// True when consuming one [id] would leave less than the current stage's gate needs (F02 warning).
+  bool bloodNeededForGate(String id) {
+    if (!bodyUnlocked || s.bodyStage + 1 >= bodyStages.length) return false;
+    final need = bodyStages[s.bodyStage].materials[id] ?? 0;
+    return need > 0 && count(id) - 1 < need;
   }
 }

@@ -124,7 +124,7 @@ Future<void> showBag(BuildContext context, GameController g) => _panel(context, 
               _line('Sword', '×${sim.swordMult.toStringAsFixed(2)}'),
             ])),
         const SizedBox(height: 10),
-        Row(children: [St('Bag ${sim.bagUsed}/$bagSize', size: 13, color: kGoldLight), const Spacer(), St('${fmt(s.stones)} stones', size: 12, color: kMuted)]),
+        Row(children: [St('Bag ${sim.bagUsed}/${sim.bagCapacity}', size: 13, color: kGoldLight), const Spacer(), St('${fmt(s.stones)} stones', size: 12, color: kMuted)]),
         const SizedBox(height: 8),
         Wrap(spacing: 10, runSpacing: 10, children: [
           for (final it in s.bag)
@@ -152,7 +152,7 @@ Future<void> showItem(BuildContext context, GameController g, Item it) => _panel
               Navigator.of(c).pop();
             }, color: const Color(0xFF1F8F6E))),
             const SizedBox(width: 10),
-            Expanded(child: _button('Salvage +${fmt(salvageStones[it.rarity.index])}', () {
+            Expanded(child: _button('Salvage +${fmt(g.sim.salvageValue(it).stones)}', () {
               g.act((sm) => sm.salvage(it.uid), sfx: 'loot_common');
               Navigator.of(c).pop();
             }, color: kRoseMid)),
@@ -292,7 +292,6 @@ Future<void> showBreakthrough(BuildContext context, GameController g) => showDia
           const SizedBox(height: 10),
           if (!full) _note(Icons.warning_amber_rounded, kBad, 'Not enough Qi: this attempt fails. Qi drains to 0 and you take Qi Deviation (Qi rate ×0.8 for 5 min). Level and Max Qi are safe. Keep meditating: Max Qi has no cap.'),
           if (chance != null) _note(Icons.warning_amber_rounded, kBad, 'If the roll fails: lose half the Qi spent, gain +1 Insight (+5% next time). No injury.'),
-          if (next != null && s.realm + 1 == m0MaxRealm) _note(Icons.auto_awesome, const Color(0xFF6E5DC0), 'Foundation is the last realm in this prototype. Golden Core and its tribulation arrive in M1.'),
           const SizedBox(height: 8),
           GestureDetector(
             onTap: can ? () {
