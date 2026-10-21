@@ -81,10 +81,10 @@ Three branches. A perk needs its prerequisite. Karma costs are per rank.
 | Perk | Effect per rank | Max | Cost | Prerequisite |
 |---|---|---|---|---|
 | Lingering Qi | +5% Qi rate | 5 | 1 | — |
-| Old Habits | Auto level-up (levels 1–8, Qi and body layers). It **only attempts when the current pool covers the level's cost** (so it can chain several levels in a row), and never triggers a failure or injury. It never auto-attempts realm/stage gates | 1 | 3 | — |
+| Steady Palm | +25% tap gain (each tap on the cultivator gives 1 s of rate → 1.25 s, up to 2 s at rank 4; Qi and Tempering) | 4 | 2 | — |
 | Still Waters | Refill is faster: +15% Qi rate and Tempering while the pool is **below** max (growth is unaffected) | 3 | 2 | Lingering Qi 1 |
 | Dao Heart | +5% Qi breakthrough chance | 3 | 4 | Lingering Qi 3 |
-| Reincarnated Prodigy | Start new lives at Qi Sea 9 (skips the opening realms), with **full pools** | 1 | 5 | Old Habits |
+| Reincarnated Prodigy | Start new lives at Qi Sea 9 (skips the opening realms), with **full pools** | 1 | 5 | Lingering Qi 2 |
 | Tribulation Scar | −10% tribulation damage | 2 | 6 | Dao Heart 1 |
 | Born at the Foundation | Start new lives at FE 1 (replaces Prodigy), with **full pools** | 1 | 12 | Reincarnated Prodigy |
 | Heaven's Favor | +10% to future rebirth gains | 3 | 8 | Born at the Foundation |
@@ -114,30 +114,35 @@ Three branches. A perk needs its prerequisite. Karma costs are per rank.
 | Bigger Queue | Life-skill job queue grows to 5 | 1 | 4 | Merchant's Memory 1 |
 | Prepared Mind | Your loadout switches automatically when the activity changes (Battle / Meditate / Train) | 1 | 6 | Disciplined Routine 1 |
 
-**Totals:** Dao 82 Karma · Body 63 · Fortune 78 · **all perks ~223 Karma**. That's a long-term (several-month) goal. A typical player earns about 2–4 Karma per rebirth early on and 5–8 later.
+*Old Habits (auto level-up) was removed on 2026-10-21: auto-breakthrough for levels 1–8 is now the **Auto-Breakthrough** convenience item in the Jade shop ([05-Monetization](../05-Monetization.md)). Steady Palm took its place as the free entry perk.*
 
-### Karma timeline (typical player, 40/30/30 split, stacked Karma)
-| Life | Rebirth at | Qi multiplier during this life | Approx. length | Karma earned | Total Karma | Calendar |
-|---|---|---|---|---|---|---|
-| 1 | Golden Core peak | ×1.0 | ~5 days | 2 | 2 | ~Day 5 |
-| 2 | Nascent Soul peak | ×1.5 | ~14 days | 5 | 7 | ~Day 19 |
-| 3 | Nascent Soul peak | ×3.0 | ~7 days | 5 | **12** | **~Day 26** |
-| 4 | Soul Formation | ×4.5 | ~7 days | 9 | 21 | ~Day 33 |
+**Totals:** Dao 84 Karma · Body 61 · Fortune 77 · **all perks ~222 Karma**. That's a long-term (several-month) goal. A typical player earns about 2–4 Karma per rebirth early on and 5–8 later.
 
-- *Days from Balancing.xlsx (Rebirth sheet). The table above counts Qi Karma only.* Body Karma typically adds +3 in early lives and +6–10 later, so **10 Karma arrives around week 3 (2 lives)**.
-- **(Qi only:) 10 Karma arrives around week 4 (3 lives).** Map Memory (10) is realistically a week 5–7 purchase once early cheap perks are bought.
-- Deep lives pay a lot: a Void Breaking rebirth gives 14 and a Mahayana rebirth gives 20, so the full tree (~213) is a roughly 3–4 month goal.
-- These are optimistic. The Qi multiplier doesn't speed up body training, material farming, or tribulations, so real lives run somewhat longer.
+### Life plan and Karma timeline (the recommended route, retuned 2026-10-21)
+The route that reaches Void Breaking fastest (Balancing.xlsx, Rebirth sheet; maths in [03-Economy → Resulting milestones](../03-Economy.md)). **Typical** = 40/30/30 split, no tapping; **fastest** = a dedicated free player (1.83× the typical pace). Karma = Qi Karma + Body Karma (typical body).
+
+| Life | Rebirth at | Qi × during this life | Length · typical | Length · fastest | Body at rebirth (typical) | Karma earned | Total Karma | Ends · typical | Ends · fastest |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Golden Core peak** (GC 9) | ×1.00 | ~4 days | ~2 days | Silver Marrow 2 | 2 + 3 = 5 | 5 | ~Day 4 | ~Day 2 |
+| 2 | **Nascent Soul 5** (middle) | ×1.50 | ~10 days | ~5 days | Silver Marrow 8 | 5 + 3 = 8 | **13** | ~Day 14 | ~Day 7.5 |
+| 3 | **Nascent Soul peak** (NS 9) | ×2.78 | ~9 days | ~5 days | Jade Flesh 1 | 5 + 6 = 11 | 24 | ~Day 23 | ~Day 13 |
+| 4 | No rebirth: push through SF (day ~32 · ~17) into **Void Breaking** (day **~53** · **~29**) | ×4.28 | — | — | Jade Flesh 9 at VB | (a VB rebirth later: 14 + 6–10) | | VB peak ≈ Mahayana's arrival (day ~71 · ~39) | |
+
+- **10 Karma arrives at the second rebirth** (day ~14 typical, ~7.5 fastest), so Map Memory (10) is a week-2–3 purchase once the cheap perks are bought.
+- Deep lives pay a lot: a Void Breaking rebirth gives 14 and a Mahayana rebirth gives 20, so the full tree (~222) is a roughly 3–4 month goal.
+- Life lengths include a ×1.25 overhead for materials, failed rolls and tribulations. The Qi multiplier doesn't speed up material farming, so a player who rebirths with few pills ready runs a little longer.
+- Variations are cheap: an extra rebirth at SF 5 costs ~1–2 days; skipping one of the two NS rebirths costs ~4–7 days; never rebirthing puts VB at day ~129 (typical).
 
 **Respec:** free once. After that, 200 Jade or a Rebirth Token (event reward). This is the only Jade touchpoint, and it never buys Karma.
 
 ## Recommended Strategy (what the advice tag nudges)
 | Phase | Recommendation |
 |---|---|
-| Life 1 | Push to **Golden Core Peak** (~23 h of meditation, around day 5 with a 40/30/30 split). Rebirth there or early in Nascent Soul. Buy Old Habits plus Lingering Qi (Disciplined Routine if idling a lot) |
-| Lives 2–3 | Go at least one realm deeper each life. Rebirth at **Nascent Soul Late/Peak** (+1.3–1.5× Qi). Take Reincarnated Prodigy and Iron Will |
-| Lives 4–6 | Aim for **Soul Formation** (+2.6–3.5× Qi), and push the body to Silver Marrow or Jade Flesh for the Body multiplier. Rebirth when level-ups take more than ~6 h. Get Second Training Slot and Map Memory |
-| Lives 7+ | Each life aims for a new deepest realm. Deep rebirths (VB+) dwarf early ones, so spamming shallow rebirths is inefficient by design |
+| Life 1 | Push to **Golden Core Peak** (~16 h of meditation: day ~4 typical, ~2 fastest). Rebirth there (+0.5×). Buy Lingering Qi, and Steady Palm if you tap (Disciplined Routine if idling a lot) |
+| Life 2 | Reach Nascent Soul (day ~8 · ~4) and rebirth at **NS 5** (+1.28×, the next level takes ~7 h). Train the body into Silver Marrow. Take Lingering Qi 2 → Reincarnated Prodigy, and Iron Will |
+| Life 3 | Rebirth at **Nascent Soul Peak** (+1.5×, ×4.28 in total). Body to Silver Marrow peak / Jade Flesh 1 for the Body multiplier. Map Memory once you have 10 Karma |
+| Life 4 | **Don't rebirth:** push through Soul Formation into **Void Breaking**, the top of v1.0 (day ~53 typical, ~29 fastest). Body to Jade Flesh. An SF rebirth only costs a day or two if you want the Karma |
+| Lives 5+ (M3) | Rebirth deep (VB+ gives +5.7–7.5×) and aim for a new deepest realm each life. Deep rebirths dwarf early ones, so spamming shallow rebirths is inefficient by design |
 | Endgame | Once Great Ascension and Diamond Vajra Body are in reach, do one last strong life and **Ascend**. Dao Marks scale with √(Qi × Body multiplier), so the final rebirths still pay off |
 | Rule of thumb | Rebirth when **gain ≥ 25% of your current total multiplier** and the next level takes more than 4 h |
 

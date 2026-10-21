@@ -15,7 +15,7 @@ Qi and HP are both **pools**: a current amount and a max. The same rules apply t
 | 3 | **No cap; each level has a cost.** Max never stops growing at a level. Each level/layer has a fixed **cost** (cost table in [03-Economy](03-Economy.md)); the player can break through whenever **current ≥ cost**. | 9 levels per realm | 9 layers per stage |
 | 4 | **Breaking through spends the level's cost** from the **current** pool only; Max stays. Gates (new realm/stage) cost more and still need their pill or materials (and, for Qi from QS → FE, the success roll). | Spends Qi | Spends HP |
 | 5 | **Not enough means failure.** If the current pool is below the cost, the attempt fails: the pool is **drained** and the cultivator is **injured** (§1b). The UI warns first, but lets the player try. | Qi Deviation | Internal Injury |
-| 6 | **Tap to cultivate.** While Meditating or Training, each tap on the cultivator adds **0.5 s of the current rate** (max one tap per 0.1 s). Tap gains follow rules 1–2. Online only. | Qi (Hub) | Tempering (Train) |
+| 6 | **Tap to cultivate.** While Meditating or Training, each tap on the cultivator adds **one second of the current rate** (one interval of gain: at "+96 Qi/s", a tap gives +96 Qi), max one tap per 0.1 s. Karma perk *Steady Palm* raises it (+25% per rank). Tap gains follow rules 1–2. Online only. | Qi (Hub) | Tempering (Train) |
 
 **Why it matters:** the pools are **shared with combat** (§3). Taking damage costs HP, and combat arts cost Qi. **In battle, the pools only get slow base regen and never grow.** Every hour spent fighting is an hour not growing, so the player chooses when to fight, when to meditate, when to train, and when to use potions.
 
@@ -38,7 +38,7 @@ The cultivator does **one activity at a time**:
 
 - **Life skills, Spirit Fields, and Alchemy run in parallel** on worker slots, whatever the activity.
 - **Offline:** the current activity (or Routine) continues while you're away.
-- **Routine (unlocks FE 1):** a simple loop of up to 3 steps that the game follows automatically, online and offline. Example: *Battle until HP < 30% → Train until HP full → Meditate for 1 h → repeat*. More steps and conditions come from Karma perks. This is the main tool for idle play.
+- **Routine (unlocks FE 1):** a simple loop of up to 3 steps that the game follows automatically, online and offline. Example: *Battle until HP < 30% → Train until HP full → Meditate for 1 h → repeat*. More steps and conditions come from Karma perks. This is the main tool for idle play. There is **no "until the next breakthrough is affordable" condition** (decided 2026-10-21): affordability stays hidden everywhere.
 - **Default Routine (before FE):** Battle → Train when HP is low → back to Battle at the resume point. The tutorial teaches switching to Meditate by hand.
 - **Where you do it matters (Cultivation Grounds):**
   - **Battle** happens on **Combat Maps**.
@@ -48,7 +48,7 @@ The cultivator does **one activity at a time**:
   - Sites can't be upgraded (for now).
   - Starting grounds: Humble Hut and Village Courtyard (×1.0). The best reach about ×3.5–4.5.
   - Grounds are **places on the Region map** (like dungeons), next to the map that unlocks them. Map filters (Battle / Meditate / Train) highlight the best spot. Full list in [content/15-Cultivation-Grounds](content/15-Cultivation-Grounds.md).
-- **Tap to cultivate (active play):** while Meditating (Hub) or Training (Train screen), each **tap on the cultivator** adds an instant **0.5 s of the current rate** (Qi on the Hub, Tempering on Train), at most **one tap per 0.1 s** (10 taps/s). No hold, no cooldown. Tap gains fill the pool first, then raise Max at 25% when full; a small "+N" floats from the cultivator. **Online only:** offline time runs at the plain rate. This replaces the old Focus / Push hold boosts. Accessibility: the *Hold to auto-tap* setting (5 taps/s) covers players who can't tap fast ([content/14-UI-Tutorial](content/14-UI-Tutorial.md)).
+- **Tap to cultivate (active play):** while Meditating (Hub) or Training (Train screen), each **tap on the cultivator** adds an instant **one interval of gain: exactly what the cultivator gains per second at the current rate** (the Hub shows "+96 Qi/s", so a tap gives +96 Qi; on Train, one second of Tempering), at most **one tap per 0.1 s** (10 taps/s), so tapping flat out gives about ×11 the rate while tapping. No hold, no cooldown. The Karma perk *Steady Palm* adds +25% tap gain per rank (4 ranks, [content/12-Rebirth](content/12-Rebirth.md)). Tap gains fill the pool first, then raise Max at 25% when full; a small "+N" floats from the cultivator. **Online only:** offline time runs at the plain rate. This replaces the old Focus / Push hold boosts. Accessibility: the *Hold to auto-tap* setting (5 taps/s) covers players who can't tap fast ([content/14-UI-Tutorial](content/14-UI-Tutorial.md)).
 - **Milestone:** M0 (three activities), M1 (Routines).
 
 ## 1. Cultivation (Qi)
@@ -127,7 +127,7 @@ The cultivator does **one activity at a time**:
   - **Body multiplier:** a permanent Tempering multiplier, based on the deepest **body stage** reached.
   - **Karma comes from both tracks:** Qi realms and body stages each add stacking Karma.
   - **Both multipliers and Karma stack by realm/stage:** every realm or stage passed through adds its full reward, so going deeper is always worth more (formulas in [03-Economy](03-Economy.md#rebirth)).
-  - **Karma (M2):** each rebirth also gives Karma points for a **Past-Life perk tree** (for example, auto level-up, start at Qi Sea 9, Bonded Weapon, +1 worker slot, extra offline hours). Full tree in [content/12-Rebirth](content/12-Rebirth.md).
+  - **Karma (M2):** each rebirth also gives Karma points for a **Past-Life perk tree** (for example, stronger taps, start at Qi Sea 9, Bonded Weapon, +1 worker slot, extra offline hours). Auto level-up is no longer a perk: it's the **Auto-Breakthrough** convenience item in the Jade shop ([05-Monetization](05-Monetization.md)). Full tree in [content/12-Rebirth](content/12-Rebirth.md).
 - **What resets vs what's kept:**
 
   | Resets (new life) | Kept (soul and possessions) |
@@ -275,7 +275,7 @@ All life skills share one framework: **Skill level (1–99) · Recipes/nodes unl
 - **Vessel Model offline:** the sim runs the current activity or Routine (§0b).
   - **Meditate / Train:** refill, then grow (no cap). Tapping is online only, so offline time runs at the plain rate.
   - **Battle:** fight until the retreat point. With a Routine, it cycles through its steps. Growth only happens during the Meditate and Train steps, once the pool is full.
-  - **Breakthroughs never happen automatically offline.** The return screen doesn't say whether a breakthrough is affordable (costs are only shown after tapping the plaque).
+  - **Breakthroughs never happen automatically offline**, except levels 1–8 for owners of the Jade-shop **Auto-Breakthrough** toggle (only when current covers the cost; never gates or tribulations; [05-Monetization](05-Monetization.md)). The return screen doesn't say whether a breakthrough is affordable (costs are only shown after tapping the plaque).
 - **Return screen** (board F61): "Welcome back from seclusion" with the time away and Routine, the incense-stick timeline of how the time burned, Max Qi / Max HP grown, spoils (no "ready to break through" line, since affordability is hidden), and **Collect** or **Collect ×2 (ad)**.
 - **Milestone:** M0.
 

@@ -62,6 +62,9 @@ Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money neve
 | Karma perk respec | 200 | First respec free |
 | Field / job speed-up (−30 min) | 10 | — |
 | Bag +10 slots | 100 → 200 → 300 (each step) | 3 purchases |
+| **Auto-Breakthrough** (permanent toggle) | 300 | One-time; kept through every rebirth (and Ascension) |
+
+**Auto-Breakthrough** (added 2026-10-21; replaces the old Karma perk *Old Habits*): a permanent on/off toggle (Settings, default on once bought). While on, the game automatically attempts **levels 1–8 only** (Qi levels and body layers), online and offline, and **only when current Qi/HP already covers the cost**, so it can chain several levels but never fails and never causes an injury. It **never** attempts a realm or stage gate and never starts a tribulation. It's **convenience, not power**: it never makes a breakthrough cheaper or more likely, and a player who taps Break Through by hand progresses exactly as fast. Priced like the other permanent conveniences (Bag slots 100–300 per step): 300 Jade (a little under the $4.99 pack), and free players can earn it.
 
 ### Cosmetics (Jade or earned)
 Your **realm aura is always free**; robes change with each realm and the chosen **dye stays**. Jade cosmetics are kept in every life.
@@ -81,7 +84,7 @@ Your **realm aura is always free**; robes change with each realm and the chosen 
 Character creation (board F63) lets the player pick any one dye for free; that dye stays owned. All other dyes follow the table.
 
 ### What Jade buys
-Cosmetics, extra dungeon entries (max 2 per day), field and job speed-ups, shop refresh, and extra bag space.
+Cosmetics, extra dungeon entries (max 2 per day), field and job speed-ups, shop refresh, extra bag space, and the **Auto-Breakthrough** toggle (automatic level 1–8 breakthroughs when the pool already covers the cost; never gates, never cheaper or more likely).
 **Never:** Qi, Tempering, levels, breakthrough success, Karma, rebirth multipliers, or exclusive power gear.
 
 ### Rebirth & Body

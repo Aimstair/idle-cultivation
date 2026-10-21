@@ -17,7 +17,7 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 - During any other activity, Qi still **base-regenerates at 10% of the normal rate**, but base regen never grows Max Qi.
 - Where you meditate matters. Each **Meditation Site** multiplies the Qi rate: ×1.00 at the Humble Hut, up to ×3.60, and ×4.50 at Summit of Heaven. New sites unlock from combat-map boss clears ([15-Cultivation-Grounds](15-Cultivation-Grounds.md)).
 - Qi refills the pool first. Max Qi grows only while the pool is full, with **no cap**: Max Qi keeps growing at every level.
-- **Tap to cultivate:** while Meditating, each tap on the cultivator adds 0.5 s of the current Qi rate (max one tap per 0.1 s; online only).
+- **Tap to cultivate:** while Meditating, each tap on the cultivator adds one second of the current Qi rate (at "+96 Qi/s", a tap gives +96 Qi), max one tap per 0.1 s; online only. The Karma perk *Steady Palm* adds +25% per rank.
 
 **Breaking through:**
 - Each level has a fixed **cost** in Qi ([03-Economy](../03-Economy.md)), paid from **current** Qi; Max Qi stays. You may break through whenever current Qi ≥ cost, so a large pool can **chain** several breakthroughs in a row. The game doesn't show whether the pool is enough: the cost is revealed only after tapping the Break Through plaque.
@@ -29,23 +29,23 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 - After entering a new realm, Max Qi jumps to the new realm's base, and current Qi is whatever was left after the gate cost. The **consolidation refill** that follows is a refill period before growth resumes.
 
 ## Realm Overview
-| # | Realm | Qi rate × (REALM_RATE) | ATK × | Base BT chance | Reach (typical) | Milestone |
-|---|---|---|---|---|---|---|
-| 1 | Meridian Opening | 0.6 | 1 | — | Start | M0 |
-| 2 | Qi Condensation | 1 | 1.35 | — (no roll) | First session, ~6 min of meditation | M0 |
-| 3 | Qi Sea | 2 | 1.85 | — (no roll) | First session, ~17 min of meditation | M0 |
-| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~46 min of meditation (~2 h of play) | M0 |
-| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~4.5 h of meditation) | M1 |
-| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~5 | M2 |
-| 7 | Soul Formation | 625 | 39 | 50% | Day ~21 | M2 |
-| 8 | Void Breaking | 3,125 | 98 | 45% | Day ~40 | M2 |
-| 9 | Mahayana | 15,625 | 244 | 40% | Day ~65 | M3 |
-| 10 | Great Ascension | 78,125 | 610 | 35% | Day ~110 | M3 |
-| → | **Ascension** (Immortal Plane) | new Plane ladder | — | 30% | Day ~180 | M3+ |
+| # | Realm | Qi rate × (REALM_RATE) | ATK × | Base BT chance | Reach (typical) | Reach (fastest) | Milestone |
+|---|---|---|---|---|---|---|---|
+| 1 | Meridian Opening | 0.6 | 1 | — | Start | Start | M0 |
+| 2 | Qi Condensation | 1 | 1.35 | — (no roll) | First session, ~4 min of meditation | First session | M0 |
+| 3 | Qi Sea | 2 | 1.85 | — (no roll) | First session, ~12 min of meditation | First session | M0 |
+| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~32 min of meditation (~1–2 h of play) | Day 1 | M0 |
+| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~4.3 h of meditation) | Day 1 (~0.6) | M1 |
+| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~8 (life 2) | Day ~4 | M2 |
+| 7 | Soul Formation | 625 | 39 | 50% | Day ~32 (life 4) | Day ~17 | M2 |
+| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~53** (life 4) | **Day ~29** | M2 (top of v1.0) |
+| 9 | Mahayana | 15,625 | 244 | 40% | Day ~71 | Day ~39 | M3 |
+| 10 | Great Ascension | 78,125 | 610 | 35% | Day ~110 (target) | Day ~60 (target) | M3 |
+| → | **Ascension** (Immortal Plane) | new Plane ladder | — | 30% | Day ~180 (target) | Day ~100 (target) | M3+ |
 
 - "Base BT chance" is the chance of breaking **into** that realm.
 - ATK multipliers are cumulative. Each opening-realm breakthrough gives ×1.35; from FE onward, each major breakthrough gives ×2.5.
-- "Reach" assumes a first life with a 40/30/30 Meditate/Train/Battle split (see [00-Registry](00-Registry.md)). Rebirths shorten it.
+- "Reach" counts the **recommended rebirth route** (rebirth at GC peak → NS 5 → NS peak, then push to VB; [12-Rebirth](12-Rebirth.md)). **Typical** = 40/30/30 Meditate/Train/Battle split, ~12 effective h/day, no tapping; **fastest** = a dedicated free player (more check-ins, 45% Meditate, free Qi Surge ads, a little tapping), about 1.83× the typical pace. Maths in [03-Economy → Resulting milestones](../03-Economy.md) (retuned 2026-10-21). MA–Ascension (M3) days are targets: MA and GA keep their old cost curve until they're built.
 - **Max Qi** is the Qi pool, so it isn't listed as a multiplier. It has no cap; the cost of each level comes from the cost scale `cap(R, L)` in [03-Economy](../03-Economy.md).
 - **Max HP** comes only from Body Cultivation ([02-Body](02-Body.md)).
 - Max Qi is also the combat Qi pool: combat arts spend it.
@@ -82,7 +82,7 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
   - L5: Combat & Maps, Equipment, Sword Pavilion.
 - **Gate out:** the gate cost in Qi only (tutorial gate). No pill, no roll, no tribulation.
 - **Visual:** a mortal in plain clothes. Faint white threads trace the meridians while meditating.
-- **Pacing:** about 30–50 s per level. The realm takes ~6 min of meditation. All times are **meditation time**. Battle adds none and drains the pool (see [03-Economy](../03-Economy.md)).
+- **Pacing:** about 20–30 s per level. The realm takes ~4 min of meditation. All times are **meditation time** (first life). Battle adds none and drains the pool (see [03-Economy](../03-Economy.md)).
 
 ### 2. Qi Condensation (凝气)
 *"The threads thicken into droplets. Qi begins to gather instead of slipping away."*
@@ -91,45 +91,47 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
   - L5: Alchemy (first big recipe: the Foundation Pill).
 - **Gate out:** the gate cost in Qi only (tutorial gate).
 - **Visual:** grey disciple robe. White wisps swirl around the body.
-- **Pacing:** ~1 min per level, ~11 min total.
+- **Pacing:** ~30–50 s per level, ~8 min total.
 
 ### 3. Qi Sea (气海)
 *"Droplets become a lake within your dantian. For the first time, it is deep enough to drown in."*
 - **Unlocks:** the **Pendant** accessory slot and the Sword Pavilion's **rotating stock**. The rest of the realm is spent preparing the Foundation Pill (Mining, Map 2 Bandit Pass, Alchemy).
 - **Gate out:** Foundation Pill (Alchemy 5). No tribulation.
 - **Visual:** a soft blue swirl at the dantian while meditating.
-- **Pacing:** 2–4 min per level, ~29 min total.
+- **Pacing:** 1–2 min per level, ~20 min total.
 
 ### 4. Foundation Establishment (筑基)
 *"Your Qi condenses into a liquid sea. Your dao foundation is laid."*
 - **Unlocks:** Routines, Forging, Woodcutting, 2nd worker slot, Dungeon 1 (Spirit Vein Cave), Daily Quests, combat art slot 2.
 - **Gate out:** Golden Core Pill (Alchemy 20) → **Tribulation I**.
 - **Visual:** pale blue aura, outer-disciple robe, a sword appears on the back.
-- **Pacing:** levels take 27–36 min each (level 1 includes the consolidation refill), and the peak ~1.9 h. Realm total ~6 h of meditation.
+- **Pacing:** levels take 12–23 min each (level 1 is the consolidation refill), and the peak ~1.3 h. Realm total ~4 h of meditation.
 
 ### 5. Golden Core (金丹)
 *"The Qi sea compresses into a golden core that hums within your dantian."*
 - **Unlocks:** Rebirth, Heavenly Tribulations, Trial Tower, Fishing, Cooking, Spirit Fields + Farming, Dungeon 2, Achievements.
 - **Gate out:** Nascent Pill (Alchemy 35) → **Tribulation II**.
 - **Visual:** a golden orb glows at the dantian. Inner-disciple robe, and the aura turns gold.
-- **Pacing:** ~2 h per level, ~24 h of meditation total.
+- **Pacing:** ~1–1.8 h per level and ~6 h for the peak, ~17 h of meditation total (first life). Most players rebirth at the Golden Core peak (day ~4 typical, ~2 fastest).
 
 ### 6. Nascent Soul (元婴)
 *"A tiny infant of light opens its eyes inside your core: your soul made flesh."*
 - **Unlocks:** Pets, 3rd worker slot, Dungeon 3.
 - **Gate out:** Soul Nurturing Pill (Alchemy 50) + Soul Lotus ×3 → **Tribulation III**.
 - **Visual:** a translucent miniature of the character floats above the head while meditating. Elder robe.
-- **Pacing:** 5–7 h per level, ~68 h of meditation total (first life).
+- **Pacing:** 6–12 h per level and ~39 h for the peak in a first life (~118 h total). It's first reached in life 2 at ×1.5 (4–8 h per level), and life 3 at ×2.8 runs it at 2–4 h per level.
 
 ### 7. Soul Formation (化神)
 *"Your soul expands beyond your body. You sense everything within a hundred li."*
 - **Unlocks:** Sect, combat art slot 3, Dungeon 4.
 - **Gate out:** Void Pill (Alchemy 60) → **Tribulation IV**.
 - **Visual:** a soul-sense ripple ring pulses around the character. Eyes glow.
+- **Pacing:** first reached in life 4 (×4.28 Qi on the recommended route): 4–8 h per level, ~28 h for the peak. Day ~32 typical, ~17 fastest.
 
 ### 8. Void Breaking (破虚)
 *"You strike, and space itself cracks. The void is no longer a wall but a door."*
 - **Unlocks:** Reforge tier 2, 2nd cultivation-method slot, Dungeon 5.
+- **Pacing:** the top of the v1.0 launch content. Reached around day ~53 (typical) / ~29 (fastest); at ×4.28, 4–7 h per level and ~23 h for the peak, so a life-4 player finishes it around the time Mahayana ships (day ~71 / ~39).
 - **Gate out:** Mahayana Pill (Alchemy 70) → **Tribulation V**.
 - **Visual:** cracks of starry void flicker around the silhouette.
 

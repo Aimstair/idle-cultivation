@@ -11,7 +11,7 @@ System overview: [02-Systems §2b](../02-Systems.md). Formulas: [03-Economy → 
   3. **Layer breakthrough (1→8):** each layer has a fixed **cost** (`0.8 × cap(S,L)`, [03-Economy](../03-Economy.md)), paid from **current** HP; Max HP stays. You may break through whenever current HP ≥ cost, so a large pool can **chain** several layers in a row. There's no roll: with enough HP, it always succeeds.
   4. **Stage breakthrough (layer 9 → next stage):** needs **current HP ≥ the stage gate cost** (`cap(S,9)`, ×1.6 a normal layer's scale; a full pool is no longer required) **plus the breakthrough materials**. There's no random roll.
   5. **Not enough HP** for either kind of breakthrough: the attempt **fails**, HP drops to **1**, and the cultivator gets an **Internal Injury** stack (×0.8 Tempering rate, −5% DEF, 5 min per stack, stacks are unlimited). Materials are kept. The Train screen doesn't show whether HP is enough; the cost appears only in the breakthrough modal ("HP 40K · cost 52K"), which warns "Not enough HP — this attempt will fail" and asks for confirmation.
-  6. **Tap to train:** while Training, each tap on the cultivator adds 0.5 s of the current Tempering rate (max one tap per 0.1 s; online only). Tap gains follow steps 1–2.
+  6. **Tap to train:** while Training, each tap on the cultivator adds one second of the current Tempering rate (one interval of gain), max one tap per 0.1 s; online only. The Karma perk *Steady Palm* adds +25% per rank. Tap gains follow steps 1–2.
 - Completing a stage applies its DEF multiplier and bonuses. Max HP jumps to the next stage's base; current HP is whatever was left after the gate cost, so a **consolidation refill** follows before the body grows again.
 - **Combat interaction:** damage taken in Battle comes out of this pool. During Battle, HP only base-regenerates (10% rate), which slows the drain but rarely outpaces it. After fighting, you **Train** to refill HP at the full rate before the body can grow again. A Routine like *Battle until HP < 30% → Train until HP full → Train 1 h more → repeat* automates this. To push a body breakthrough, stay on Train until current HP covers the cost (a full pool is no longer needed, but the cost is only shown in the breakthrough modal).
 
@@ -19,20 +19,20 @@ System overview: [02-Systems §2b](../02-Systems.md). Formulas: [03-Economy → 
 | # | Stage | BODY_BASE (Tempering work) | Stage time* | Done at (cumulative)* | On completion | Breakthrough materials | Milestone |
 |---|---|---|---|---|---|---|---|
 | 0 | Mortal Body | — | — | — | Starting state | — | M1 |
-| 1 | Copper Skin | 400 | ~1.5 h | ~1.6 h | DEF ×1.4 | Copper Ore ×20, Viper Blood ×3 | M1 |
-| 2 | Iron Bone | 12,500 | ~8 h | ~9.5 h | DEF ×1.4 | Iron Ore ×40, Flame Ape Blood ×3 | M1 |
-| 3 | Silver Marrow | 300,000 | ~28 h | ~38 h | DEF ×1.4, Tempering +10% (faster HP regen) | Spirit Crystal ×20, Thunder Hawk Blood ×3, Marrow Pill ×1 | M1 |
-| 4 | Jade Flesh | 4,700,000 | ~70 h | ~108 h | DEF ×1.4, +10% Physical ATK, Tempering +10% | Ice Jade ×10, Qilin Blood ×1, Wyrm Blood ×2 | M2 |
-| 5 | Golden Body | ~80,000,000 | ~150 h | ~260 h | DEF ×1.4, +15% element resist, Tempering +10% | Starsilver ×30, Roc Blood ×3, Salamander Heart ×2 | M2 |
-| 6 | Diamond Vajra Body | ~1.5B | ~300 h | ~560 h | DEF ×1.6, +20% tribulation resist, Tempering +10% | Void Stone ×40, Leviathan Blood ×3, Thunder Essence ×10 | M3 |
-| 7 | Immortal Body | ~30B | ~600 h | ~1,160 h | DEF ×1.8, all stats +10%, Tempering +20% | Dragon-Vein Jade ×50, Dragon Blood ×3, Phoenix Blood ×3, Kirin Blood ×1 | M3 |
+| 1 | Copper Skin | 400 | ~1.2 h | ~1.2 h | DEF ×1.4 | Copper Ore ×20, Viper Blood ×3 | M1 |
+| 2 | Iron Bone | 12,500 | ~6.6 h | ~7.7 h | DEF ×1.4 | Iron Ore ×40, Flame Ape Blood ×3 | M1 |
+| 3 | Silver Marrow | 1,400,000 | ~110 h | ~118 h | DEF ×1.4, Tempering +10% (faster HP regen) | Spirit Crystal ×20, Thunder Hawk Blood ×3, Marrow Pill ×1 | M1 |
+| 4 | Jade Flesh | 45,000,000 | ~550 h | ~670 h | DEF ×1.4, +10% Physical ATK, Tempering +10% | Ice Jade ×10, Qilin Blood ×1, Wyrm Blood ×2 | M2 |
+| 5 | Golden Body | 400,000,000 | ~820 h | ~1,490 h | DEF ×1.4, +15% element resist, Tempering +10% | Starsilver ×30, Roc Blood ×3, Salamander Heart ×2 | M2 |
+| 6 | Diamond Vajra Body | 4.4B | ~1,500 h | ~3,000 h | DEF ×1.6, +20% tribulation resist, Tempering +10% | Void Stone ×40, Leviathan Blood ×3, Thunder Essence ×10 | M3 |
+| 7 | Immortal Body | 29B | ~1,700 h | ~4,700 h | DEF ×1.8, all stats +10%, Tempering +20% | Dragon-Vein Jade ×50, Dragon Blood ×3, Phoenix Blood ×3, Kirin Blood ×1 | M3 |
 
-*Hours of **Train** activity, first life, typical bonuses, excluding material farming and the refill after battles. With the 40/30/30 Meditate/Train/Battle split (~3.6 h of training per day), these come to roughly: Copper Skin done in the first session (day ~0.4), Iron Bone by day ~2.5 (fast start), Silver Marrow by day ~11, Jade Flesh by day ~30, Golden Body by day ~72, Diamond Vajra Body by day ~155. Stages 5–7 BODY_BASE values were tuned in [Balancing.xlsx](../Balancing.xlsx).
+*Hours of **Train** activity in a **first life** (Body multiplier ×1), typical bonuses, excluding material farming and the refill after battles. Retuned 2026-10-21 with the Qi pacing ([03-Economy → Body Cultivation Pacing](../03-Economy.md)). The body resets every life, and each life trains faster with the Body multiplier, so on the recommended rebirth route (typical, ~3.6 h of training per day): Copper Skin done in the first session, Iron Bone by day ~2, Silver Marrow 2 at the first rebirth (day ~4) and done around the NS-peak rebirth (day ~23), **Jade Flesh 9 at Void Breaking (day ~53)**, Golden Body well under way when Mahayana arrives (day ~71). The fastest player's body trails a bit more (Jade Flesh 6 at VB, day ~29).
 
 **Body and the realm ladder:**
 - Body Cultivation unlocks at Qi Condensation 1 (about 6 min in).
-- **Ascension** from Great Ascension needs **Diamond Vajra Body or higher** ([16-Planes-Ascension](16-Planes-Ascension.md)). The day ~155 Diamond target sits just before the day ~180 first-Ascension target.
-- Immortal Body (~1,160 h of training) is mostly reached with rebirth Body multipliers.
+- **Ascension** from Great Ascension needs **Diamond Vajra Body or higher** ([16-Planes-Ascension](16-Planes-Ascension.md)). Diamond Vajra Body (M3) is paced for the Mahayana–Great Ascension stretch, before the day ~180 first-Ascension target.
+- Immortal Body (~4,700 h of first-life training) is only reached with rebirth Body multipliers.
 
 - **Max HP** is the pool, with no cap. The cost of each layer comes from the cost scale `cap = 0.76 × work` (Vessel Model, [03-Economy](../03-Economy.md)). Each stage starts Max HP at the next stage's base, which is the big HP jump players feel on a stage breakthrough. (The old fixed "HP ×1.6 per stage" is replaced by the cost ladder. Tune the stage bases so the jump still feels about that size.)
 - **DEF:** ×1.06 per layer, plus the stage multiplier above.

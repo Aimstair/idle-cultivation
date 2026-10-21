@@ -146,8 +146,19 @@
 | # | Question | Decision |
 |---|---|---|
 | 83 | Does each level cap Max Qi / Max HP? | ~~Yes, Max stops at the level's cap~~ **Superseded 2026-10-21: no cap.** Max keeps growing at 25% efficiency while the pool is full. Each level/layer has a fixed **cost** paid from **current** (levels `0.8 × cap(R,L)`, gates `cap(R,9)`; [03-Economy](03-Economy.md)); current ≥ cost allows a breakthrough, so several can be **chained**. Spending lowers current only. Not enough = failure + injury (unchanged). Balancing.xlsx must be re-checked |
-| 84 | Active boost while Meditating / Training? | ~~Focus / Push hold (+50% for 30 s, cooldown)~~ **Tap the cultivator:** each tap = 0.5 s of the current rate, max one tap per 0.1 s, no cooldown, online only. Accessibility: *Hold to auto-tap* at 5 taps/s |
+| 84 | Active boost while Meditating / Training? | ~~Focus / Push hold (+50% for 30 s, cooldown)~~ **Tap the cultivator:** each tap = ~~0.5 s~~ **one second of the current rate** (one interval of gain; updated 2026-10-21, see #86), max one tap per 0.1 s, no cooldown, online only. Accessibility: *Hold to auto-tap* at 5 taps/s |
 | 85 | Show whether the pool covers the next breakthrough? | **No indicator anywhere** (user change, 2026-10-21): Hub shows only the Qi gauge (current / max, no HP pillar, no cost tick); Train shows the HP gauge (current / max, no cost tick, no cap line); plaques show only the destination ("→ Golden Core 5"), no glow. The cost appears only in the modals after tapping the plaque |
+
+## Pacing & taps (decided 2026-10-21, user)
+| # | Question | Decision |
+|---|---|---|
+| 86 | How much does one tap give? | **One interval of gain = one second of the current rate** (the rate reads "+96 Qi/s", so a tap gives +96 Qi; on Train, one second of Tempering). Max one tap per 0.1 s → ×11 the rate while tapping flat out. New Karma perk **Steady Palm** (Dao, +25% tap gain per rank, 4 ranks, 2 Karma each, no prerequisite). *Hold to auto-tap* (5 taps/s) stays |
+| 87 | HP readout on the Hub? | **No.** Qi gauge only (unchanged) |
+| 88 | Routine condition "until the next breakthrough is affordable"? | **No.** Affordability stays hidden everywhere |
+| 89 | Auto level-up: Karma perk or shop item? | ~~Karma perk *Old Habits*~~ **Jade Shop "Auto-Breakthrough", 300 Jade, one-time, permanent toggle (kept through rebirth).** Auto-attempts levels 1–8 (Qi levels, body layers) only when current covers the cost; never gates, never tribulations; never cheaper or more likely (convenience, not power). Reincarnated Prodigy's prerequisite moves from Old Habits to Lingering Qi 2. *Assumed (confirm):* it also runs during offline time, since that's what a buyer expects |
+| 90 | Pacing target for v1.0? | v1.0 tops out at **Void Breaking**; the next realms ship ~1 month after launch. The **fastest** realistic player (daily, good split, recommended rebirth route, free ad boosts, a little tapping, no purchases) reaches VB in **~29 days**; the **typical** player (40/30/30, no tapping) in **~53 days**. BASE retuned: NS 13M → 20M, SF 130M → 550M, VB 1.6B → 4.0B; body stages Silver Marrow → Immortal Body retuned too. Maths in 03-Economy, model in Balancing.xlsx |
+| 91 | Tap quests? | Daily **"Tap your cultivator 500 times"** (Spirit Stones ×S) and a new weekly **"Tap your cultivator 10,000 times"** (Spirit Stones ×5S, Qi Gathering Pill ×2, Jade ×10) |
+| 92 | Hub profile block? | The name-plate progress bar stays removed. Portrait, name and realm become **one scroll-shaped plate** (`art/ui/hub/plate_profile.svg`) |
 
 ## Already resolved (will be removed from the docs)
 - Prestige layer (Rebirth is in) · body breakthrough failure (HP check, no roll) · a second Training slot (Karma perk) · healer pets (allowed) · Master Smith bonus · Qi overflow (#7) · Planes 5–10 length (shorter, with deep systems) · post-breakthrough retreat loop (Consolidating).

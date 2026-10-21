@@ -33,20 +33,24 @@ Later Planes (Immortal, God, Chaos, ...) are in [16-Planes-Ascension](16-Planes-
 | GA 5 | Dungeon 8, Ascension preview | M3 |
 
 ## 2. Realm Gates
-| From → To | Gate pill (Alchemy lvl) | Tribulation | Target calendar day* |
-|---|---|---|---|
-| MO → QC | — (full Qi only, no roll) | — | First session (~10 min) |
-| QC → QS | — (full Qi only, no roll) | — | First session (~25 min) |
-| QS → FE | Foundation Pill (5) | — | Day 1 (~1 h of meditation) |
-| FE → GC | Golden Core Pill (20) | I: Three-Strike Lightning | Day 1 |
-| GC → NS | Nascent Pill (35) | II: Six-Strike Lightning | Day ~5 |
-| NS → SF | Soul Nurturing Pill (50) + Soul Lotus ×3 | III: Nine-Strike Lightning | Day ~21 |
-| SF → VB | Void Pill (60) | IV: Heart Demon Trial | Day ~40 |
-| VB → MA | Mahayana Pill (70) | V: Purple Divine Thunder | Day ~65 |
-| MA → GA | Great Ascension Pill (85) | VI: Nine Heavens Thunder | Day ~110 |
-| GA peak → **Ascension** (Immortal Plane) | Ascension Pill (95) | Final: Heavenly Dao Judgement | Day ~180 (M3+) |
+| From → To | Gate pill (Alchemy lvl) | Tribulation | Target calendar day* · typical | · fastest |
+|---|---|---|---|---|
+| MO → QC | — (gate cost in Qi only, no roll) | — | First session (~4 min of meditation) | First session |
+| QC → QS | — (gate cost in Qi only, no roll) | — | First session (~12 min) | First session |
+| QS → FE | Foundation Pill (5) | — | Day 1 (~32 min of meditation) | Day 1 |
+| FE → GC | Golden Core Pill (20) | I: Three-Strike Lightning | Day 1 (~1.1) | Day 1 (~0.6) |
+| GC → NS | Nascent Pill (35) | II: Six-Strike Lightning | Day ~8 (life 2) | Day ~4 |
+| NS → SF | Soul Nurturing Pill (50) + Soul Lotus ×3 | III: Nine-Strike Lightning | Day ~32 (life 4) | Day ~17 |
+| SF → VB | Void Pill (60) | IV: Heart Demon Trial | **Day ~53** (life 4) | **Day ~29** |
+| VB → MA | Mahayana Pill (70) | V: Purple Divine Thunder | Day ~71 (M3) | Day ~39 |
+| MA → GA | Great Ascension Pill (85) | VI: Nine Heavens Thunder | Day ~110 (M3 target) | Day ~60 (target) |
+| GA peak → **Ascension** (Immortal Plane) | Ascension Pill (95) | Final: Heavenly Dao Judgement | Day ~180 (M3+ target) | Day ~100 (target) |
 
-*Typical player, first life, with a 40/30/30 Meditate/Train/Battle split. Days up to SF come from the pacing model in [03-Economy](../03-Economy.md). Later days are targets to tune. Rebirths shorten them.
+*Retuned 2026-10-21 (user: the v1.0 content tops out at **Void Breaking**, and the fastest players should get there in about a month). Days count the **recommended rebirth route** ([12-Rebirth](12-Rebirth.md): rebirth at GC peak → NS 5 → NS peak, then push through SF into VB).
+- **Typical** = 40/30/30 Meditate/Train/Battle, ~12 effective h/day, no tapping, no ad boosts: 4.8 h of meditation a day.
+- **Fastest** = a dedicated free player: ~14 effective h/day at 45% Meditate (6.3 h), free Qi Surge ads (+2 h), ~5 min of tapping (+0.5 h): 8.8 h a day, so 1.83× the typical pace.
+- Both pay a ×1.25 gate overhead (materials, failed rolls, tribulation prep). Day = Qi hours on the route × 1.25 ÷ (4.8 or 8.8). The route needs 205 h of first-life-equivalent Qi time to reach VB: 205 × 1.25 ÷ 8.8 ≈ **29 days** (fastest), ÷ 4.8 ≈ **53 days** (typical).
+- Full maths in [03-Economy → Resulting milestones](../03-Economy.md); model in Balancing.xlsx (Rebirth sheet). MA → Ascension are M3 targets (old cost curve kept, retune when built).
 Removed from the old ladder: Body Integration Pill, Tribulation Pill, and the Fire & Wind Calamity (moved to the Immortal Plane).
 
 ## 3. Maps (26) & Bosses

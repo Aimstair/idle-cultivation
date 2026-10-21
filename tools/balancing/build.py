@@ -1,16 +1,23 @@
+"""Builds Balancing.xlsx (formulas only; values recalculate on open).
+
+    py tools/balancing/build.py Balancing.xlsx
+
+Model: Vessel Model v2 (no cap, costs paid from current, break as soon as current >= cost),
+plus the recommended rebirth route, for two player profiles (typical / fastest).
+tools/balancing/tune.py mirrors these formulas in Python (and reads the inputs back from the
+workbook) so the key numbers can be checked without Excel or pycel.
+"""
 import sys
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.styles import Font, PatternFill, Alignment, Side
 from openpyxl.comments import Comment
-from openpyxl.formatting.rule import CellIsRule, FormulaRule
-OUT=sys.argv[1]
-G,P,EFF,SP,CF,PK=1.15,1.10,0.25,0.8,0.76,1.6
+from openpyxl.formatting.rule import FormulaRule
+OUT=sys.argv[1] if len(sys.argv)>1 else "Balancing.xlsx"
 F_="Arial"
 BLUE=Font(name=F_,color="0000FF"); BLACK=Font(name=F_); GREEN=Font(name=F_,color="008000")
 BOLD=Font(name=F_,bold=True); TITLE=Font(name=F_,bold=True,size=14); HDR=Font(name=F_,bold=True,color="FFFFFF")
 HFILL=PatternFill("solid",fgColor="4B3B7A"); YEL=PatternFill("solid",fgColor="FFFF00"); SEC=PatternFill("solid",fgColor="E8E2F4")
 OKF=PatternFill("solid",fgColor="C6EFCE"); BADF=PatternFill("solid",fgColor="FFC7CE")
-thin=Side(style="thin",color="BBBBBB")
 def hdr(ws,row,labels,col=1):
     for i,l in enumerate(labels):
         c=ws.cell(row=row,column=col+i,value=l); c.font=HDR; c.fill=HFILL; c.alignment=Alignment(wrap_text=True,vertical="center")
@@ -23,62 +30,55 @@ def put(ws,ref,val,font=BLACK,fmt=None,fill=None,note=None):
 def widths(ws,w):
     for k,v in w.items(): ws.column_dimensions[k].width=v
 
-# ---------- data ----------
-realms=[("Meridian Opening","MO","T1",15,0.6,0,0,0),("Qi Condensation","QC","T1",50,1,0.02,0,0),("Qi Sea","QS","T1",250,2,0.06,0,0),
-("Foundation Establishment","FE","T2",12000,5,0.2,0,0),("Golden Core","GC","T3",4e5,25,1,0.5,2),("Nascent Soul","NS","T4",None,125,5,1,3),
-("Soul Formation","SF","T5",None,625,21,2,4),("Void Breaking","VB","T6",None,3125,40,4,5),("Mahayana","MA","T7",None,15625,65,8,6),("Great Ascension","GA","T8–T9",None,78125,110,16,7)]
+# ---------- data (retuned 2026-10-21: fastest player reaches VB in ~30 days) ----------
+# name, abbrev, tier, BASE, REALM_RATE, target reach day typical, target reach day fastest, REALM_GAIN, Qi Karma add, retuned?
+realms=[("Meridian Opening","MO","T1",15,0.6,0,0,0,0,False),
+("Qi Condensation","QC","T1",50,1,0.02,0.01,0,0,False),
+("Qi Sea","QS","T1",250,2,0.05,0.03,0,0,False),
+("Foundation Establishment","FE","T2",12000,5,0.15,0.08,0,0,False),
+("Golden Core","GC","T3",4e5,25,1.1,0.6,0.5,2,False),
+("Nascent Soul","NS","T4",2.0e7,125,8,4.3,1,3,True),
+("Soul Formation","SF","T5",5.5e8,625,32,17,2,4,True),
+("Void Breaking","VB","T6",4.0e9,3125,53,29,4,5,True),
+("Mahayana","MA","T7",2.7e10,15625,71,39,8,6,False),
+("Great Ascension","GA","T8–T9",4.6e11,78125,110,60,16,7,False)]
 ext_in=[(1,1,1,0,1),(1.1,1.05,1,0,1),(1.1,1.06,1,0.003,1),(1.25,1.17,1.2,0.01,1.1),(1.4,1.31,1.35,0.02,1.1),(1.65,1.40,1.5,0.04,1.1),
 (2.05,1.57,1.7,0.1,1.1),(2.3,1.70,2.0,0.2,1.1),(2.85,1.85,2.3,0.33,1.1),(3.6,2.0,2.6,0.6,1.1)]
 doc_ext=[1,1,1,1.5,2.5,4,None,None,None,None]
-EXT=[a*b*c*(1+3*d)*e for a,b,c,d,e in ext_in]
-def realm_h(rate_mult,ext,base,step_rate):
-    t=0;prev=None
-    for L in range(1,10):
-        rate=step_rate*P**(L-1)*ext
-        cap=CF*base*G**(L-1) if L<9 else PK*CF*base*G**7
-        if L==1: sm=cap/G; ref=sm
-        else: sm=prev; ref=SP*prev
-        t+=ref/rate+(cap-sm)/(EFF*rate); prev=cap
-    return t/3600
-# tune SF..GA to target reach days (meditation 4.8 h/day)
-mh=12*0.4; cum=0
-bases=[r[3] for r in realms]
-for i in range(5): cum+=realm_h(0,EXT[i],bases[i],realms[i][4])
-targets_next={5:21,6:40,7:65,8:110,9:180}
-for i in range(5,10):
-    need=targets_next[i]*mh-cum; b=need/realm_h(0,EXT[i],1.0,realms[i][4]); b=float(f"{b:.2g}"); bases[i]=b
-    cum+=realm_h(0,EXT[i],b,realms[i][4])
-# body
-stages=[("Copper Skin",400,1,0.4,0,0),("Iron Bone",12500,1.5,2.5,0.5,1),("Silver Marrow",3e5,2.5,11,1,2),("Jade Flesh",4.7e6,4,30,2,3),
-("Golden Body",None,6,72,4,4),("Diamond Vajra Body",None,9,155,8,5),("Immortal Body",None,13,250,16,6)]
-bbase=[s[1] for s in stages]; th=12*0.3; cum=0
-for i in range(4): cum+=realm_h(0,stages[i][2],bbase[i],4**i)
-for i in range(4,7):
-    need=stages[i][3]*th-cum; b=need/realm_h(0,stages[i][2],1.0,4**i); b=float(f"{b:.2g}"); bbase[i]=b; cum+=realm_h(0,stages[i][2],b,4**i)
+# stage, BODY_BASE, EXT_body, STAGE_GAIN, Body Karma add, era note, retuned?
+stages=[("Copper Skin",400,1,0,0,"done in FE (first session)",False),("Iron Bone",12500,1.5,0.5,1,"done in GC",False),
+("Silver Marrow",1.4e6,2.5,1,2,"done around NS peak",True),("Jade Flesh",4.5e7,4,2,3,"done around VB reach",True),
+("Golden Body",4.0e8,6,4,4,"mid/late around MA reach",True),("Diamond Vajra Body",4.4e9,9,8,5,"MA–GA (M3)",True),
+("Immortal Body",2.9e10,13,16,6,"GA+ (M3)",True)]
+# recommended rebirth route: (realm, level, kind)
+route=[("GC",9,"Rebirth"),("NS",5,"Rebirth"),("NS",9,"Rebirth"),("MA",1,"Final")]
 
 wb=Workbook()
 # ---------- Guide ----------
 ws=wb.active; ws.title="Guide"
-lines=[("Idle Cultivation: Balancing Model",TITLE),("",None),
-("What this is",BOLD),("A working model of the progression math from 03-Economy.md, 02-Systems.md (Vessel Model) and content/*.md. Change the inputs and every sheet recalculates.",BLACK),("",None),
-("Color legend",BOLD),("Blue text = input you can change · Black = formula · Green = pulled from another sheet · Yellow fill = key assumption",BLACK),("",None),
+lines=[("Idle Cultivation: Balancing Model (Vessel Model v2, retuned 2026-10-21)",TITLE),("",None),
+("What this is",BOLD),("A working model of the progression math from 03-Economy.md, 02-Systems.md §0 (Vessel Model v2) and content/*.md. Change the blue inputs and every sheet recalculates.",BLACK),("",None),
+("Color legend",BOLD),("Blue text = input you can change · Black = formula · Green = pulled from another sheet · Yellow fill = value retuned 2026-10-21",BLACK),("",None),
+("Pacing goal (decided 2026-10-21)",BOLD),
+("The v1.0 content tops out at Void Breaking. The FASTEST realistic player (plays daily, good split, follows the recommended rebirth route, uses free ad boosts, taps a little, buys nothing) reaches VB in about 30 days. The TYPICAL player (40/30/30 split, 12 effective h/day, no tapping, no ad boosts) follows the same route and lands around day 53.",BLACK),("",None),
 ("Sheets",BOLD),
-("Inputs: global constants, realm table (BASE, REALM_RATE, targets, rebirth gains, Karma), body-stage table.",BLACK),
-("EXT_Budget: builds each realm's Qi multiplier (EXT) from grounds × Talisman × method × achievements × element match, and compares it with the old doc assumption.",BLACK),
-("Qi_Pacing: level-by-level Vessel Model for all 10 Mortal realms (refill + growth time), cumulative meditation hours and calendar days.",BLACK),
-("Body_Pacing: the same for the 7 body stages, using Train time.",BLACK),
-("Rebirth: stacked Qi/Body gains, Karma, and a 6-life planner (edit the blue 'reached' cells) with Dao Marks if you ascend.",BLACK),
-("Grounds_Economy: Spirit Stone income per tier vs Cultivation Ground upkeep, with recommended upkeep.",BLACK),
-("Checks: model vs target days, suggested BASE values to hit targets, EXT sanity, upkeep, and Karma milestones.",BLACK),("",None),
+("Inputs: global constants, both player profiles, the realm table (BASE, REALM_RATE, target days, rebirth gains, Karma) and the body-stage table.",BLACK),
+("EXT_Budget: builds each realm's Qi multiplier (EXT) from grounds × Talisman × method × achievements × element match.",BLACK),
+("Qi_Pacing: level-by-level Vessel Model v2 for all 10 Mortal realms (refill + growth until current covers the cost), first-life hours.",BLACK),
+("Body_Pacing: the same for the 7 body stages (Train time).",BLACK),
+("Rebirth: stacked Qi/Body gains, Karma, the rebirth route (edit the blue rebirth points) and the first-reach day of every realm for both profiles.",BLACK),
+("Grounds_Economy: Spirit Stone income per tier vs Cultivation Ground upkeep.",BLACK),
+("Checks: route milestones vs targets, body stage vs the Qi realm, EXT sanity, other checks.",BLACK),("",None),
 ("How to tune",BOLD),
-("1. Look at Checks. Any 'Retune' row has a 'Suggested BASE' that would hit its target.",BLACK),
-("2. Copy the suggestion into Inputs (blue cell), and the sheet recalculates. Later realms shift too, so tune top to bottom.",BLACK),
-("3. If a realm feels too fast because of multipliers, adjust EXT_Budget inputs (for example, achievement share) instead of BASE.",BLACK),("",None),
+("1. Look at Checks §1. Days are on the rebirth route, not a single life.",BLACK),
+("2. A realm's BASE moves the reach day of the NEXT realm. Tune top to bottom.",BLACK),
+("3. The fastest/typical gap comes only from the profiles on Inputs (play hours, split, ad boosts, tapping). Overheads apply to both.",BLACK),("",None),
 ("Model simplifications",BOLD),
-("· Times are pure Meditate (Qi) or Train (Body) time, converted to calendar days with the activity split on Inputs. Battle drain and pills aren't modelled.",BLACK),
-("· Breakthrough materials, success rolls, and tribulations add time on top (expect +20–40%).",BLACK),
-("· Rebirth life lengths are approximated as first-life hours ÷ the Qi multiplier for that life.",BLACK),
-("· SF–GA BASE values and Golden Body+ BODY_BASE values were tuned by this model to hit the registry targets; they are new numbers, not from the docs.",BLACK)]
+("· The player breaks through as soon as current Qi covers the cost (Vessel Model v2, no cap). Waiting longer and chaining gives about the same total.",BLACK),
+("· Qi hours are multiplied by the gate overhead (Inputs B20: materials, success rolls, tribulation prep; docs: +20–40%).",BLACK),
+("· Within a life, Qi rate = first-life rate × the life's rebirth multiplier. Karma perks (Lingering Qi, Prodigy start) are ignored, so the route is slightly pessimistic.",BLACK),
+("· Body resets every life; each life's body progress = Train hours × Body multiplier, read off Body_Pacing.",BLACK),
+("· MA and GA keep their old BASE (M3 content); their target days are targets, not route results.",BLACK)]
 for i,(t,f) in enumerate(lines,1):
     c=ws.cell(row=i,column=1,value=t)
     if f: c.font=f
@@ -89,48 +89,62 @@ widths(ws,{"A":120})
 wi=wb.create_sheet("Inputs")
 put(wi,"A1","Inputs",TITLE)
 put(wi,"A3","Global constants",BOLD,fill=SEC); put(wi,"B3","Value",BOLD,fill=SEC); put(wi,"C3","Note / source",BOLD,fill=SEC)
-glob=[("Cost growth per level (G)",1.15,"0.00","03-Economy: work × 1.15 per level"),
-("Rate growth per level (P)",1.10,"0.00","03-Economy: rate × 1.10 per level"),
-("Expansion efficiency",0.25,"0%","Vessel Model: 4 points → +1 max while full"),
-("Level spend (% of cap)",0.8,"0%","Breakthrough spends 80% of cap (gates 100%)"),
-("Cap factor (cap = factor × work)",0.76,"0.00","03-Economy cap(R,L) = 0.76 × work"),
-("Peak cap multiplier (level 9)",1.6,"0.0","cap(R,9) = 1.6 × cap(R,8)"),
-("Effective hours per day",12,"0","Online + offline within the 8 h cap, 3–6 check-ins"),
-("Meditate share",0.4,"0%","Activity split assumption (03-Economy)"),
-("Train share",0.3,"0%","Activity split assumption"),
-("Battle share","=1-B11-B12","0%","Remainder"),
-("Base regen (% of full rate)",0.1,"0%","Always on; refills only, never grows max"),
-("Offline combat efficiency",0.8,"0%","Decision #8"),
-("Body stage rate step",4,"0","Tempering rate × 4 per body stage"),
-("Achievement Qi bonus at 100%",3.0,"0%","Decision #62: +300% total"),
-("Stone income growth per tier (T5+)",7,"0","03-Economy: ×7 per tier from SF"),
-("Target upkeep share of income",0.12,"0%","15-Cultivation-Grounds: about 10–15%")]
+glob=[("Cost growth per level (G)",1.15,"0.00","03-Economy: work × 1.15 per level"),                        #4
+("Rate growth per level (P)",1.10,"0.00","03-Economy: rate × 1.10 per level"),                              #5
+("Expansion efficiency",0.25,"0%","Vessel Model: 4 points → +1 Max while full (no cap)"),                    #6
+("Level cost (share of cap scale)",0.8,"0%","cost(R,L) = 0.8 × cap(R,L); gate cost = cap(R,9)"),            #7
+("Cap scale factor (cap = factor × work)",0.76,"0.00","03-Economy cap(R,L) = 0.76 × work"),                  #8
+("Peak cap multiplier (level 9)",1.6,"0.0","cap(R,9) = 1.6 × cap(R,8)"),                                    #9
+("Typical: effective hours per day",12,"0","Online + offline within the 8 h cap, 3–6 check-ins"),           #10
+("Typical: Meditate share",0.4,"0%","Activity split assumption (03-Economy)"),                               #11
+("Typical: Train share",0.3,"0%","Activity split assumption"),                                              #12
+("Typical: Battle share","=1-B11-B12","0%","Remainder"),                                                    #13
+("Base regen (% of full rate)",0.1,"0%","Always on; refills only, never grows Max"),                         #14
+("Offline combat efficiency",0.8,"0%","Decision #8"),                                                        #15
+("Body stage rate step",4,"0","Tempering rate × 4 per body stage"),                                         #16
+("Achievement Qi bonus at 100%",3.0,"0%","Decision #62: +300% total"),                                      #17
+("Stone income growth per tier (T5+)",7,"0","03-Economy: ×7 per tier from SF"),                             #18
+("Target upkeep share of income",0.12,"0%","15-Cultivation-Grounds: about 10–15%"),                         #19
+("Gate overhead on Qi time (both profiles)",1.25,"0.00","Materials, success rolls, tribulation prep: docs say +20–40%"),  #20
+("Fastest: effective hours per day",14,"0","Checks in every few hours while awake, collects right before and after sleep"), #21
+("Fastest: Meditate share",0.45,"0%","Battles only as much as gear/materials need"),                         #22
+("Fastest: Train share",0.30,"0%","Keeps the body about one step behind Qi"),                               #23
+("Fastest: Qi Surge hours on Meditate per day",2,"0.0","Ad boost ×2 Qi for 2 h, 3 per day; about 2 of the 6 h land on Meditate"), #24
+("Fastest: tapping minutes per day",5,"0","A reasonable amount of active tapping"),                         #25
+("Fastest: taps per second while tapping",6,"0","Max is 10 per second"),                                    #26
+("Tap gain (seconds of rate per tap)",1,"0.0","Decided 2026-10-21: one tap = one second of the current rate"), #27
+("Fastest: Steady Palm ranks",0,"0","Karma perk, +25% tap gain per rank (max 4); 0 = conservative"),         #28
+("Typical: Qi-equivalent Meditate hours per day","=B10*B11","0.00","No tapping, no ad boosts"),            #29
+("Fastest: Qi-equivalent Meditate hours per day","=B21*B22+B24+B25*60*B26*B27*(1+0.25*B28)/3600","0.00","Meditate + Qi Surge bonus + taps"), #30
+("Typical: Train hours per day","=B10*B12","0.00",""),                                                     #31
+("Fastest: Train hours per day","=B21*B23","0.00","")]                                                     #32
 for i,(l,v,fmt,n) in enumerate(glob):
-    r=4+i; put(wi,f"A{r}",l); c=put(wi,f"B{r}",v,BLUE if not str(v).startswith("=") else BLACK,fmt); put(wi,f"C{r}",n)
-for r in (10,11,12): wi[f"B{r}"].fill=YEL
-# realm table
-put(wi,"A21","Mortal Plane realms",BOLD,fill=SEC)
-hdr(wi,22,["Idx","Realm","Abbrev","Tier","BASE (L1 work)","REALM_RATE","Target reach day","REALM_GAIN","Qi Karma add","EXT override (blank = use EXT_Budget)"])
-for i,(name,ab,tier,base,rr,tday,gain,karma) in enumerate(realms):
-    r=23+i
+    r=4+i; put(wi,f"A{r}",l); put(wi,f"B{r}",v,BLUE if not str(v).startswith("=") else BLACK,fmt); put(wi,f"C{r}",n)
+for r in (10,11,12,20,21,22,24): wi[f"B{r}"].fill=YEL
+RT0=36  # first realm row
+put(wi,"A34","Mortal Plane realms",BOLD,fill=SEC)
+hdr(wi,35,["Idx","Realm","Abbrev","Tier","BASE (L1 work)","REALM_RATE","Target reach day · typical","Target reach day · fastest","REALM_GAIN","Qi Karma add","EXT override (blank = use EXT_Budget)"])
+for i,(name,ab,tier,base,rr,tdt,tdf,gain,karma,ret) in enumerate(realms):
+    r=RT0+i
     put(wi,f"A{r}",i+1); put(wi,f"B{r}",name); put(wi,f"C{r}",ab); put(wi,f"D{r}",tier)
-    note=None if realms[i][3] is not None else "Tuned by this model to hit the target days (new value, not in the docs yet)."
-    put(wi,f"E{r}",bases[i],BLUE,"#,##0" if bases[i]<1e7 else "0.00E+00",YEL if note else None,note)
-    put(wi,f"F{r}",rr,BLUE,"#,##0.0"); put(wi,f"G{r}",tday,BLUE,"0.00"); put(wi,f"H{r}",gain,BLUE,"0.0"); put(wi,f"I{r}",karma,BLUE,"0")
-    put(wi,f"J{r}",None,BLUE,"0.00")
-put(wi,"B33","Ascension (GA complete)"); put(wi,"C33","ASC"); put(wi,"G33",180,BLUE,"0")
-put(wi,"A34","Target days: content/00-Registry.md (first life, 40/30/30 split). REALM_GAIN and Karma: 03-Economy / content/12-Rebirth.")
-# body table
-put(wi,"A36","Body stages",BOLD,fill=SEC)
-hdr(wi,37,["Idx","Stage","BODY_BASE (L1 work)","EXT_body","Target completion day","STAGE_GAIN","Body Karma add"])
-for i,(name,bb,ex,tday,gain,k) in enumerate(stages):
-    r=38+i; note=None if stages[i][1] is not None else "Tuned by this model to hit the target day (new value)."
+    put(wi,f"E{r}",base,BLUE,"#,##0" if base<1e7 else "0.00E+00",YEL if ret else None,"Retuned 2026-10-21 (fastest player reaches VB in ~30 days)." if ret else None)
+    put(wi,f"F{r}",rr,BLUE,"#,##0.0"); put(wi,f"G{r}",tdt,BLUE,"0.00"); put(wi,f"H{r}",tdf,BLUE,"0.00"); put(wi,f"I{r}",gain,BLUE,"0.0"); put(wi,f"J{r}",karma,BLUE,"0")
+    put(wi,f"K{r}",None,BLUE,"0.00")
+put(wi,"B46","Ascension (GA complete)"); put(wi,"C46","ASC"); put(wi,"G46",180,BLUE,"0"); put(wi,"H46",98,BLUE,"0")
+put(wi,"A47","Target days: content/00-Registry.md §2 (rebirth route, both profiles). MA, GA and Ascension are M3 targets (old BASE kept). REALM_GAIN and Karma: 03-Economy / content/12-Rebirth.")
+BT0=50
+put(wi,"A48","Body stages",BOLD,fill=SEC)
+hdr(wi,49,["Idx","Stage","BODY_BASE (L1 work)","EXT_body","STAGE_GAIN","Body Karma add","Intended timing (body trails Qi by about one step)"])
+for i,(name,bb,ex,gain,k,era,ret) in enumerate(stages):
+    r=BT0+i
     put(wi,f"A{r}",i+1); put(wi,f"B{r}",name)
-    put(wi,f"C{r}",bbase[i],BLUE,"#,##0" if bbase[i]<1e7 else "0.00E+00",YEL if note else None,note)
-    put(wi,f"D{r}",ex,BLUE,"0.0"); put(wi,f"E{r}",tday,BLUE,"0"); put(wi,f"F{r}",gain,BLUE,"0.0"); put(wi,f"G{r}",k,BLUE,"0")
-put(wi,"A45","Targets: content/02-Body.md. EXT_body = baths, Ring, Training Ground, mastery (assumed).")
-widths(wi,{"A":34,"B":26,"C":16,"D":10,"E":16,"F":12,"G":16,"H":12,"I":12,"J":22})
+    put(wi,f"C{r}",bb,BLUE,"#,##0" if bb<1e7 else "0.00E+00",YEL if ret else None,"Retuned 2026-10-21 to the rebirth route." if ret else None)
+    put(wi,f"D{r}",ex,BLUE,"0.0"); put(wi,f"E{r}",gain,BLUE,"0.0"); put(wi,f"F{r}",k,BLUE,"0"); put(wi,f"G{r}",era)
+put(wi,"A58","EXT_body = baths, Ring, Training Ground, mastery (assumed). Targets: content/02-Body.md.")
+widths(wi,{"A":44,"B":26,"C":16,"D":10,"E":16,"F":12,"G":18,"H":18,"I":12,"J":12,"K":22})
 wi.freeze_panes="A4"
+BASE_RNG=f"Inputs!$E${RT0}:$E${RT0+9}"; RR_RNG=f"Inputs!$F${RT0}:$F${RT0+9}"
+BB_RNG=f"Inputs!$C${BT0}:$C${BT0+6}"; EXB_RNG=f"Inputs!$D${BT0}:$D${BT0+6}"
 
 # ---------- EXT_Budget ----------
 we=wb.create_sheet("EXT_Budget")
@@ -138,84 +152,122 @@ put(we,"A1","EXT budget: what actually multiplies Qi rate in each realm",TITLE)
 hdr(we,3,["Realm","Best Meditation ground ×","Typical Talisman Qi ×","Cultivation method ×","Achievements earned (share of total)","Element match ×","Achievement ×","Computed EXT","Old doc EXT","Computed ÷ doc","EXT used in pacing"])
 for i,(a,b,c,d,e) in enumerate(ext_in):
     r=4+i
-    put(we,f"A{r}",f"=Inputs!C{23+i}",GREEN)
+    put(we,f"A{r}",f"=Inputs!C{RT0+i}",GREEN)
     put(we,f"B{r}",a,BLUE,"0.00"); put(we,f"C{r}",b,BLUE,"0.00"); put(we,f"D{r}",c,BLUE,"0.00"); put(we,f"E{r}",d,BLUE,"0.0%"); put(we,f"F{r}",e,BLUE,"0.00")
     put(we,f"G{r}",f"=1+E{r}*Inputs!$B$17",fmt="0.00")
     put(we,f"H{r}",f"=B{r}*C{r}*D{r}*G{r}*F{r}",fmt="0.00")
     put(we,f"I{r}",doc_ext[i],BLUE,"0.00")
     put(we,f"J{r}",f'=IF(I{r}="","",H{r}/I{r})',fmt="0.00")
-    put(we,f"K{r}",f'=IF(Inputs!J{23+i}="",H{r},Inputs!J{23+i})',fmt="0.00")
+    put(we,f"K{r}",f'=IF(Inputs!K{RT0+i}="",H{r},Inputs!K{RT0+i})',fmt="0.00")
 put(we,"A15","Sources: grounds from content/15-Cultivation-Grounds (best site usable mid-realm); Talisman = typical rarity for the realm from 02-Systems §4 accessory ranges; method = 06-Techniques progression (assumed); achievements = assumed share of the +300% total earned by that realm; element match +10% from FE.")
 we["A15"].alignment=Alignment(wrap_text=True); we.merge_cells("A15:K16"); we.row_dimensions[15].height=30
 widths(we,{"A":10,"B":14,"C":14,"D":14,"E":16,"F":12,"G":13,"H":13,"I":11,"J":12,"K":14}); we.freeze_panes="B4"
 
-# ---------- pacing sheet builder ----------
-def pacing(name,title,count,labelref,baseref,raterow_formula,extref,share_cell,keyfmt):
+# ---------- pacing sheet builder (Vessel Model v2) ----------
+def pacing(name,title,count,baseref,rate_formula,keyfmt,dayref,daylabel):
     ws=wb.create_sheet(name); put(ws,"A1",title,TITLE)
-    hdr(ws,3,["Key","Idx","Level","Rate /s","Work","Cap (max at level end)","Start max","Refill amount","Refill h","Growth h","Level h","Cumulative h","Day (end of level)","Day (level reached)"])
+    put(ws,"A2","Break as soon as current ≥ cost. Max has no cap: it grows only while the pool is full (25%). After a gate, Max = max(Max, cap(next,1)/1.15).")
+    hdr(ws,3,["Key","Idx","Level","Rate /s","Work","Cost (paid from current)","Max at start","Current at start","Refill h","Growth h","Level h","Cum h at level start","Cum h at level end",daylabel,"Max at break","Current after spend"])
     r=4
     for idx in range(1,count+1):
         for L in range(1,10):
+            first=(r==4)
             put(ws,f"A{r}",keyfmt(idx,L),GREEN)
             put(ws,f"B{r}",idx); put(ws,f"C{r}",L)
-            put(ws,f"D{r}",raterow_formula(idx,r),fmt="#,##0.00")
+            put(ws,f"D{r}",rate_formula(r),fmt="#,##0.00")
             put(ws,f"E{r}",f"=INDEX({baseref},B{r})*Inputs!$B$4^(C{r}-1)",fmt="0.00E+00")
-            put(ws,f"F{r}",f"=IF(C{r}<9,Inputs!$B$8*E{r},Inputs!$B$9*Inputs!$B$8*INDEX({baseref},B{r})*Inputs!$B$4^7)",fmt="0.00E+00")
-            put(ws,f"G{r}",f"=IF(C{r}=1,F{r}/Inputs!$B$4,F{r-1})" if r>4 else f"=F{r}/Inputs!$B$4",fmt="0.00E+00")
-            put(ws,f"H{r}",f"=IF(C{r}=1,G{r},Inputs!$B$7*F{r-1})" if r>4 else f"=G{r}",fmt="0.00E+00")
-            put(ws,f"I{r}",f"=H{r}/D{r}/3600",fmt="0.000")
-            put(ws,f"J{r}",f"=(F{r}-G{r})/(Inputs!$B$6*D{r})/3600",fmt="0.000")
+            put(ws,f"F{r}",f"=IF(C{r}<9,Inputs!$B$7*Inputs!$B$8*E{r},Inputs!$B$9*Inputs!$B$8*INDEX({baseref},B{r})*Inputs!$B$4^7)",fmt="0.00E+00")
+            newbase=f"Inputs!$B$8*INDEX({baseref},B{r})/Inputs!$B$4"
+            put(ws,f"G{r}",f"={newbase}" if first else f"=IF(C{r}=1,MAX(O{r-1},{newbase}),O{r-1})",fmt="0.00E+00")
+            put(ws,f"H{r}",f"=G{r}" if first else f"=P{r-1}",fmt="0.00E+00")
+            put(ws,f"I{r}",f"=MAX(0,MIN(G{r},F{r})-H{r})/D{r}/3600",fmt="0.000")
+            put(ws,f"J{r}",f"=MAX(0,F{r}-G{r})/(Inputs!$B$6*D{r})/3600",fmt="0.000")
             put(ws,f"K{r}",f"=I{r}+J{r}",fmt="0.000")
-            put(ws,f"L{r}",f"=L{r-1}+K{r}" if r>4 else f"=K{r}",fmt="#,##0.00")
-            put(ws,f"M{r}",f"=L{r}/(Inputs!$B$10*{share_cell})",fmt="0.0")
-            put(ws,f"N{r}",f"=(L{r}-K{r})/(Inputs!$B$10*{share_cell})",fmt="0.00")
+            put(ws,f"L{r}",0 if first else f"=M{r-1}",fmt="#,##0.00")
+            put(ws,f"M{r}",f"=L{r}+K{r}",fmt="#,##0.00")
+            put(ws,f"N{r}",f"=L{r}*{dayref}",fmt="0.00")
+            put(ws,f"O{r}",f"=MAX(G{r},F{r})",fmt="0.00E+00")
+            put(ws,f"P{r}",f"=MAX(H{r},F{r})-F{r}",fmt="0.00E+00")
             r+=1
-    widths(ws,{"A":22,"B":6,"C":7,"D":14,"E":12,"F":14,"G":12,"H":13,"I":10,"J":10,"K":10,"L":13,"M":12,"N":13}); ws.freeze_panes="D4"
+    widths(ws,{"A":22,"B":6,"C":7,"D":14,"E":12,"F":14,"G":12,"H":13,"I":10,"J":10,"K":10,"L":13,"M":13,"N":14,"O":13,"P":13}); ws.freeze_panes="D4"
     return r-1
-qlast=pacing("Qi_Pacing","Qi pacing (Vessel Model, Meditate time)",10,None,"Inputs!$E$23:$E$32",
-    lambda idx,r: f"=INDEX(Inputs!$F$23:$F$32,B{r})*Inputs!$B$5^(C{r}-1)*INDEX(EXT_Budget!$K$4:$K$13,B{r})",None,"Inputs!$B$11",
-    lambda idx,L: f'=Inputs!$C${22+idx}&" {L}"')
-blast=pacing("Body_Pacing","Body pacing (Vessel Model, Train time)",7,None,"Inputs!$C$38:$C$44",
-    lambda idx,r: f"=Inputs!$B$16^(B{r}-1)*Inputs!$B$5^(C{r}-1)*INDEX(Inputs!$D$38:$D$44,B{r})",None,"Inputs!$B$12",
-    lambda idx,L: f'=Inputs!$B${37+idx}&" {L}"')
+qlast=pacing("Qi_Pacing","Qi pacing (Vessel Model v2, Meditate time, first life)",10,BASE_RNG,
+    lambda r: f"=INDEX({RR_RNG},B{r})*Inputs!$B$5^(C{r}-1)*INDEX(EXT_Budget!$K$4:$K$13,B{r})",
+    lambda idx,L: f'=Inputs!$C${RT0-1+idx}&" {L}"',"Inputs!$B$20/Inputs!$B$29","First-life day (typical, no rebirth)")
+blast=pacing("Body_Pacing","Body pacing (Vessel Model v2, Train time, first life)",7,BB_RNG,
+    lambda r: f"=Inputs!$B$16^(B{r}-1)*Inputs!$B$5^(C{r}-1)*INDEX({EXB_RNG},B{r})",
+    lambda idx,L: f'=Inputs!$B${BT0-1+idx}&" {L}"',"1/Inputs!$B$31","First-life day (typical)")
+QKEY=f"Qi_Pacing!$A$4:$A${qlast}"; QCUM=f"Qi_Pacing!$L$4:$L${qlast}"
+BKEY=f"Body_Pacing!$A$4:$A${blast}"; BCUM=f"Body_Pacing!$L$4:$L${blast}"
+BIDX=f"Body_Pacing!$B$4:$B${blast}"; BLAY=f"Body_Pacing!$C$4:$C${blast}"
 
 # ---------- Rebirth ----------
-wr=wb.create_sheet("Rebirth"); put(wr,"A1","Rebirth: stacked gains, Karma, life planner",TITLE)
+wr=wb.create_sheet("Rebirth"); put(wr,"A1","Rebirth: stacked gains, Karma, the route and first-reach days",TITLE)
 put(wr,"A3","Qi realm gains (stacked)",BOLD,fill=SEC)
 hdr(wr,4,["Realm","REALM_GAIN","Cumulative before","Gain at level 1","Gain at peak","Qi Karma (stacked)"])
 for i in range(10):
     r=5+i
-    put(wr,f"A{r}",f"=Inputs!C{23+i}",GREEN); put(wr,f"B{r}",f"=Inputs!H{23+i}",GREEN,"0.00")
+    put(wr,f"A{r}",f"=Inputs!C{RT0+i}",GREEN); put(wr,f"B{r}",f"=Inputs!I{RT0+i}",GREEN,"0.00")
     put(wr,f"C{r}",f"=C{r-1}+B{r-1}" if i else 0,fmt="0.00")
     put(wr,f"D{r}",f"=IF(B{r}=0,0,C{r}+B{r}*(0.5+0.5*1/9))",fmt="0.00"); put(wr,f"E{r}",f"=C{r}+B{r}",fmt="0.00")
-    put(wr,f"F{r}",f"=F{r-1}+Inputs!I{23+i}" if i else f"=Inputs!I23",fmt="0")
+    put(wr,f"F{r}",f"=F{r-1}+Inputs!J{RT0+i}" if i else f"=Inputs!J{RT0}",fmt="0")
 put(wr,"A17","Body stage gains (stacked)",BOLD,fill=SEC)
 hdr(wr,18,["Stage","STAGE_GAIN","Cumulative before","Gain at layer 1","Gain at peak","Body Karma (stacked)"])
 for i in range(7):
     r=19+i
-    put(wr,f"A{r}",f"=Inputs!B{38+i}",GREEN); put(wr,f"B{r}",f"=Inputs!F{38+i}",GREEN,"0.00")
+    put(wr,f"A{r}",f"=Inputs!B{BT0+i}",GREEN); put(wr,f"B{r}",f"=Inputs!E{BT0+i}",GREEN,"0.00")
     put(wr,f"C{r}",f"=C{r-1}+B{r-1}" if i else 0,fmt="0.00")
     put(wr,f"D{r}",f"=IF(B{r}=0,0,C{r}+B{r}*(0.5+0.5*1/9))",fmt="0.00"); put(wr,f"E{r}",f"=C{r}+B{r}",fmt="0.00")
-    put(wr,f"F{r}",f"=F{r-1}+Inputs!G{38+i}" if i else f"=Inputs!G38",fmt="0")
-put(wr,"A28","Life planner (edit the blue cells: where each life rebirths)",BOLD,fill=SEC)
-hdr(wr,29,["Life","Qi realm reached","Level","Body stage reached","Layer","Qi × during life","Body × during life","Meditation h to reach (life 1 basis)","Life length (days)","Cumulative day","Qi gain","Body gain","Qi Karma","Body Karma","Karma this rebirth","Karma total","Qi × after","Body × after","Dao Marks if ascending now"])
-plan=[("GC",9,"Silver Marrow",3),("NS",9,"Jade Flesh",1),("NS",9,"Jade Flesh",5),("SF",5,"Jade Flesh",9),("VB",5,"Golden Body",3),("MA",5,"Golden Body",9)]
-for i,(rq,lq,st,ly) in enumerate(plan):
-    r=30+i
-    put(wr,f"A{r}",i+1); put(wr,f"B{r}",rq,BLUE); put(wr,f"C{r}",lq,BLUE); put(wr,f"D{r}",st,BLUE); put(wr,f"E{r}",ly,BLUE)
-    put(wr,f"F{r}",f"=F{r-1}+K{r-1}" if i else 1,fmt="0.00"); put(wr,f"G{r}",f"=G{r-1}+L{r-1}" if i else 1,fmt="0.00")
-    put(wr,f"H{r}",f'=INDEX(Qi_Pacing!$L$4:$L${qlast},MATCH(B{r}&" "&C{r},Qi_Pacing!$A$4:$A${qlast},0))',fmt="#,##0.0")
-    put(wr,f"I{r}",f"=H{r}/F{r}/(Inputs!$B$10*Inputs!$B$11)",fmt="0.0")
-    put(wr,f"J{r}",f"=J{r-1}+I{r}" if i else f"=I{r}",fmt="0.0")
-    put(wr,f"K{r}",f"=INDEX($C$5:$C$14,MATCH(B{r},$A$5:$A$14,0))+INDEX($B$5:$B$14,MATCH(B{r},$A$5:$A$14,0))*(0.5+0.5*C{r}/9)",fmt="0.00")
-    put(wr,f"L{r}",f"=INDEX($C$19:$C$25,MATCH(D{r},$A$19:$A$25,0))+INDEX($B$19:$B$25,MATCH(D{r},$A$19:$A$25,0))*(0.5+0.5*E{r}/9)",fmt="0.00")
-    put(wr,f"M{r}",f"=INDEX($F$5:$F$14,MATCH(B{r},$A$5:$A$14,0))",fmt="0")
-    put(wr,f"N{r}",f"=INDEX($F$19:$F$25,MATCH(D{r},$A$19:$A$25,0))",fmt="0")
-    put(wr,f"O{r}",f"=M{r}+N{r}",fmt="0"); put(wr,f"P{r}",f"=P{r-1}+O{r}" if i else f"=O{r}",fmt="0")
-    put(wr,f"Q{r}",f"=F{r}+K{r}",fmt="0.00"); put(wr,f"R{r}",f"=G{r}+L{r}",fmt="0.00")
-    put(wr,f"S{r}",f"=FLOOR(10*SQRT(Q{r}*R{r}),1)",fmt="0")
-put(wr,"A37","Life length = first-life meditation hours to reach that point ÷ the Qi multiplier during the life (approximation; body and gates not included).")
-widths(wr,{"A":14,"B":14,"C":12,"D":18,"E":12,"F":12,"G":12,"H":16,"I":12,"J":12,"K":10,"L":10,"M":10,"N":10,"O":12,"P":12,"Q":10,"R":10,"S":14})
+    put(wr,f"F{r}",f"=F{r-1}+Inputs!F{BT0+i}" if i else f"=Inputs!F{BT0}",fmt="0")
+put(wr,"A28","Recommended route (content/12-Rebirth). Edit the blue cells: lives 1–3 rebirth at that point (start of the level); life 4 is the final push.",BOLD,fill=SEC)
+hdr(wr,29,["Life","Realm","Level","Kind","Realm idx","Qi × during life","Qi h to the point (life-1 basis)","Life Qi h","Cum Qi h at end",
+"Typical: life days","Typical: end day","Fastest: life days","Fastest: end day",
+"Typical: Body × during life","Typical: body at end","Typical: body gain","Fastest: Body × during life","Fastest: body at end","Fastest: body gain",
+"Qi gain at rebirth","Karma (typical body)","Karma total (typical)"])
+L0=30
+OH="Inputs!$B$20"; TYP="Inputs!$B$29"; FST="Inputs!$B$30"; TTR="Inputs!$B$31"; FTR="Inputs!$B$32"
+def bodyat(eq): return f'INDEX({BKEY},MATCH({eq},{BCUM},1))'
+def bgain(eq): return (f"INDEX($C$19:$C$25,INDEX({BIDX},MATCH({eq},{BCUM},1)))+INDEX($B$19:$B$25,INDEX({BIDX},MATCH({eq},{BCUM},1)))"
+                       f"*(0.5+0.5*INDEX({BLAY},MATCH({eq},{BCUM},1))/9)")
+for i,(rq,lq,kind) in enumerate(route):
+    r=L0+i; p=r-1
+    put(wr,f"A{r}",i+1); put(wr,f"B{r}",rq,BLUE); put(wr,f"C{r}",lq,BLUE); put(wr,f"D{r}",kind)
+    put(wr,f"E{r}",f"=MATCH(B{r},Inputs!$C${RT0}:$C${RT0+9},0)")
+    put(wr,f"F{r}",f"=F{p}+T{p}" if i else 1,fmt="0.00")
+    put(wr,f"G{r}",f'=INDEX({QCUM},MATCH(B{r}&" "&C{r},{QKEY},0))',fmt="#,##0.0")
+    put(wr,f"H{r}",f"=G{r}/F{r}",fmt="#,##0.0")
+    put(wr,f"I{r}",f"=I{p}+H{r}" if i else f"=H{r}",fmt="#,##0.0")
+    put(wr,f"J{r}",f"=H{r}*{OH}/{TYP}",fmt="0.0"); put(wr,f"K{r}",f"=I{r}*{OH}/{TYP}",fmt="0.0")
+    put(wr,f"L{r}",f"=H{r}*{OH}/{FST}",fmt="0.0"); put(wr,f"M{r}",f"=I{r}*{OH}/{FST}",fmt="0.0")
+    put(wr,f"N{r}",f"=N{p}+P{p}" if i else 1,fmt="0.00")
+    put(wr,f"O{r}","="+bodyat(f"J{r}*{TTR}*N{r}"))
+    put(wr,f"P{r}",f'=IF(D{r}="Rebirth",'+bgain(f"J{r}*{TTR}*N{r}")+",0)",fmt="0.00")
+    put(wr,f"Q{r}",f"=Q{p}+S{p}" if i else 1,fmt="0.00")
+    put(wr,f"R{r}","="+bodyat(f"L{r}*{FTR}*Q{r}"))
+    put(wr,f"S{r}",f'=IF(D{r}="Rebirth",'+bgain(f"L{r}*{FTR}*Q{r}")+",0)",fmt="0.00")
+    put(wr,f"T{r}",f'=IF(D{r}="Rebirth",INDEX($C$5:$C$14,E{r})+INDEX($B$5:$B$14,E{r})*(0.5+0.5*C{r}/9),0)',fmt="0.00")
+    put(wr,f"U{r}",f'=IF(D{r}="Rebirth",INDEX($F$5:$F$14,E{r})+INDEX($F$19:$F$25,INDEX({BIDX},MATCH(J{r}*{TTR}*N{r},{BCUM},1))),0)',fmt="0")
+    put(wr,f"V{r}",f"=V{p}+U{r}" if i else f"=U{r}",fmt="0")
+LL=L0+len(route)-1
+put(wr,f"A{LL+1}","Life length = Qi hours to the rebirth point ÷ the life's Qi multiplier × the gate overhead ÷ the profile's Qi-equivalent Meditate hours per day. Body: Train hours × Body multiplier, read off Body_Pacing.")
+M0=L0+len(route)+4
+put(wr,f"A{M0-1}","First reach of each realm on the route",BOLD,fill=SEC)
+hdr(wr,M0,["Realm","Idx","Life reached in","Qi × in that life","Qi h before that life","Qi h into the life","Typical day","Fastest day","Target typical","Target fastest","Status","Typical: body then","Fastest: body then"])
+for k,i in enumerate(range(1,10)):  # QC..GA
+    r=M0+1+k
+    put(wr,f"A{r}",f"=Inputs!C{RT0+i}",GREEN); put(wr,f"B{r}",i+1)
+    put(wr,f"C{r}",f'=COUNTIFS($E${L0}:$E${LL},"<"&B{r},$D${L0}:$D${LL},"Rebirth")+1')
+    put(wr,f"D{r}",f"=INDEX($F${L0}:$F${LL},C{r})",fmt="0.00")
+    put(wr,f"E{r}",f"=IF(C{r}=1,0,INDEX($I${L0}:$I${LL},C{r}-1))",fmt="#,##0.0")
+    put(wr,f"F{r}",f'=INDEX({QCUM},MATCH(A{r}&" 1",{QKEY},0))/D{r}',fmt="#,##0.0")
+    put(wr,f"G{r}",f"=(E{r}+F{r})*{OH}/{TYP}",fmt="0.00"); put(wr,f"H{r}",f"=(E{r}+F{r})*{OH}/{FST}",fmt="0.00")
+    put(wr,f"I{r}",f"=Inputs!G{RT0+i}",GREEN,"0.00"); put(wr,f"J{r}",f"=Inputs!H{RT0+i}",GREEN,"0.00")
+    if i>=8: put(wr,f"K{r}","info (M3 target, old BASE)")
+    else: put(wr,f"K{r}",f'=IF(I{r}<0.5,"(first session)",IF(AND(ABS(G{r}/I{r}-1)<=0.15,ABS(H{r}/J{r}-1)<=0.15),"OK","Retune"))')
+    put(wr,f"L{r}","="+bodyat(f"F{r}*{OH}/{TYP}*{TTR}*INDEX($N${L0}:$N${LL},C{r})"))
+    put(wr,f"M{r}","="+bodyat(f"F{r}*{OH}/{FST}*{FTR}*INDEX($Q${L0}:$Q${LL},C{r})"))
+MLAST=M0+9
+widths(wr,{"A":14,"B":10,"C":12,"D":12,"E":12,"F":12,"G":16,"H":12,"I":12,"J":12,"K":14,"L":14,"M":14,"N":14,"O":16,"P":12,"Q":14,"R":16,"S":12,"T":12,"U":14,"V":14})
 wr.freeze_panes="A5"
 
 # ---------- Grounds_Economy ----------
@@ -269,31 +321,29 @@ widths(wg,{"A":8,"B":28,"C":12,"D":11,"E":11,"F":7,"G":15,"H":16,"I":12,"J":18,"
 
 # ---------- Checks ----------
 wc=wb.create_sheet("Checks"); put(wc,"A1","Checks",TITLE)
-put(wc,"A3","1. Qi realm pacing vs registry targets (first life)",BOLD,fill=SEC)
-hdr(wc,4,["Realm","Target reach day","Model reach day","Model ÷ target − 1","Status","Target realm length (days)","Model realm length (days)","Suggested BASE to hit target"])
-for i in range(10):
-    r=5+i
-    put(wc,f"A{r}",f"=Inputs!C{23+i}",GREEN)
-    put(wc,f"B{r}",f"=Inputs!G{23+i}",GREEN,"0.00")
-    put(wc,f"C{r}",f'=INDEX(Qi_Pacing!$N$4:$N${qlast},MATCH(A{r}&" 1",Qi_Pacing!$A$4:$A${qlast},0))',fmt="0.00")
-    put(wc,f"D{r}",f'=IF(B{r}<0.5,"",C{r}/B{r}-1)',fmt="0%")
-    put(wc,f"E{r}",f'=IF(B{r}<0.5,"(tutorial)",IF(ABS(D{r})<=0.2,"OK","Retune"))')
-    put(wc,f"F{r}",f"=B{r+1}-B{r}",fmt="0.00")
-    put(wc,f"G{r}",f"=C{r+1}-C{r}",fmt="0.00")
-    put(wc,f"H{r}",f'=IF(G{r}<=0,"",Inputs!E{23+i}*F{r}/G{r})',fmt="0.00E+00")
-put(wc,"A15","=Inputs!C33",GREEN); put(wc,"B15","=Inputs!G33",GREEN,"0")
-put(wc,"C15",f'=INDEX(Qi_Pacing!$M$4:$M${qlast},MATCH("GA 9",Qi_Pacing!$A$4:$A${qlast},0))',fmt="0.00")
-put(wc,"D15","=C15/B15-1",fmt="0%"); put(wc,"E15",'=IF(ABS(D15)<=0.2,"OK","Retune")')
-put(wc,"A16","Suggested BASE scales a realm's length to its target (realm time is proportional to BASE). Apply top-down: changing one realm shifts every later reach day.")
-put(wc,"A18","2. Body stage pacing vs targets (content/02-Body)",BOLD,fill=SEC)
-hdr(wc,19,["Stage","Target completion day","Model completion day","Model ÷ target − 1","Status","Suggested BODY_BASE"])
-for i in range(7):
-    r=20+i
-    put(wc,f"A{r}",f"=Inputs!B{38+i}",GREEN); put(wc,f"B{r}",f"=Inputs!E{38+i}",GREEN,"0")
-    put(wc,f"C{r}",f'=INDEX(Body_Pacing!$M$4:$M${blast},MATCH(A{r}&" 9",Body_Pacing!$A$4:$A${blast},0))',fmt="0.0")
-    put(wc,f"D{r}",f"=C{r}/B{r}-1",fmt="0%"); put(wc,f"E{r}",f'=IF(ABS(D{r})<=0.2,"OK","Retune")')
-    prevB="0" if i==0 else f"B{r-1}"; prevC="0" if i==0 else f"C{r-1}"
-    put(wc,f"F{r}",f"=IFERROR(Inputs!C{38+i}*(B{r}-{prevB})/(C{r}-{prevC}),\"\")",fmt="0.00E+00")
+put(wc,"A3","1. Realm reach days on the rebirth route vs targets (content/00-Registry §2)",BOLD,fill=SEC)
+hdr(wc,4,["Realm","Life","Typical day","Target typical","Fastest day","Target fastest","Status"])
+for k in range(9):
+    r=5+k; s=M0+1+k
+    put(wc,f"A{r}",f"=Rebirth!A{s}",GREEN); put(wc,f"B{r}",f"=Rebirth!C{s}",GREEN,"0")
+    put(wc,f"C{r}",f"=Rebirth!G{s}",GREEN,"0.00"); put(wc,f"D{r}",f"=Rebirth!I{s}",GREEN,"0.00")
+    put(wc,f"E{r}",f"=Rebirth!H{s}",GREEN,"0.00"); put(wc,f"F{r}",f"=Rebirth!J{s}",GREEN,"0.00")
+    put(wc,f"G{r}",f"=Rebirth!K{s}",GREEN)
+put(wc,"A14","Goal: Void Breaking at ~30 days for the fastest player (27–33 OK) and 45–60 days for the typical one.",BOLD)
+vbrow=M0+1+6
+put(wc,"A15","Fastest VB day"); put(wc,"B15",f"=Rebirth!H{vbrow}",fmt="0.0"); put(wc,"C15",'=IF(AND(B15>=27,B15<=33),"OK","Retune")')
+put(wc,"A16","Typical VB day"); put(wc,"B16",f"=Rebirth!G{vbrow}",fmt="0.0"); put(wc,"C16",'=IF(AND(B16>=45,B16<=60),"OK","Retune")')
+put(wc,"A17","Typical ÷ fastest (profile ratio)"); put(wc,"B17","=Inputs!B30/Inputs!B29",fmt="0.00"); put(wc,"C17","info")
+put(wc,"A19","2. Body vs the Qi realm (body trails Qi by about one step)",BOLD,fill=SEC)
+hdr(wc,20,["Moment","Typical body","Fastest body","Intended"])
+body_rows=[("End of life 1 (GC peak)",f"=Rebirth!O{L0}",f"=Rebirth!R{L0}","Iron Bone done, Silver Marrow early"),
+("End of life 2",f"=Rebirth!O{L0+1}",f"=Rebirth!R{L0+1}","Silver Marrow mid/late"),
+("End of life 3 (NS peak)",f"=Rebirth!O{L0+2}",f"=Rebirth!R{L0+2}","Silver Marrow done"),
+("Reach SF",f"=Rebirth!L{M0+1+5}",f"=Rebirth!M{M0+1+5}","Jade Flesh early"),
+("Reach VB",f"=Rebirth!L{vbrow}",f"=Rebirth!M{vbrow}","Jade Flesh late / done"),
+("Reach MA",f"=Rebirth!L{vbrow+1}",f"=Rebirth!M{vbrow+1}","Golden Body under way")]
+for k,(m,a,b,c) in enumerate(body_rows):
+    r=21+k; put(wc,f"A{r}",m); put(wc,f"B{r}",a,GREEN); put(wc,f"C{r}",b,GREEN); put(wc,f"D{r}",c)
 put(wc,"A28","3. EXT sanity (computed multipliers vs old doc assumption, MO–NS)",BOLD,fill=SEC)
 hdr(wc,29,["Realm","Old doc EXT","Computed EXT","Ratio","Status"])
 for i in range(6):
@@ -302,19 +352,18 @@ for i in range(6):
     put(wc,f"D{r}",f"=C{r}/B{r}",fmt="0.00"); put(wc,f"E{r}",f'=IF(AND(D{r}>=0.8,D{r}<=1.25),"OK","Check")')
 put(wc,"A37","4. Other checks",BOLD,fill=SEC)
 hdr(wc,38,["Check","Value","Target","Status"])
-other=[("Meditation hours to reach FE",f'=INDEX(Qi_Pacing!$L$4:$L${qlast},MATCH("QS 9",Qi_Pacing!$A$4:$A${qlast},0))',"≤ 1.0 h",'=IF(B39<=1,"OK","Retune")',"0.00"),
-("Grounds with upkeep outside 10–15% of income",f'=COUNTIF(Grounds_Economy!$K$16:$K${glast},"Retune")',"0",'=IF(B40=0,"OK","Retune")',"0"),
-("Karma total after life 2 (Rebirth planner)","=Rebirth!P31","≥ 10",'=IF(B41>=10,"OK","Check")',"0"),
-("Dao Marks if ascending after life 6","=Rebirth!S35","info","info","0"),
-("Achievement Qi × at full completion","=1+Inputs!B17","info (decision #62)","info","0.00")]
+other=[("Meditation hours to reach FE (first session)",f'=INDEX({QCUM},MATCH("FE 1",{QKEY},0))',"≤ 1.0 h",'=IF(B39<=1,"OK","Retune")',"0.00"),
+("Meditation hours to reach GC (day 1)",f'=INDEX({QCUM},MATCH("GC 1",{QKEY},0))',"≤ 6 h",'=IF(B40<=6,"OK","Retune")',"0.00"),
+("Grounds with upkeep outside 10–15% of income",f'=COUNTIF(Grounds_Economy!$K$16:$K${glast},"Retune")',"0",'=IF(B41=0,"OK","Retune")',"0"),
+("Karma total after life 2 (typical)",f"=Rebirth!V{L0+1}","≥ 10",'=IF(B42>=10,"OK","Check")',"0"),
+("Achievement Qi × at full completion","=1+Inputs!B17","info (decision #62)","info","0.00"),
+("First life only (no rebirth): typical day to reach VB",f'=INDEX({QCUM},MATCH("VB 1",{QKEY},0))*Inputs!B20/Inputs!B29',"info: why rebirth matters","info","0")]
 for i,(l,f,t,s,fmt) in enumerate(other):
     r=39+i; put(wc,f"A{r}",l); put(wc,f"B{r}",f,fmt=fmt); put(wc,f"C{r}",t); put(wc,f"D{r}",s)
-widths(wc,{"A":44,"B":16,"C":16,"D":16,"E":12,"F":18,"G":18,"H":22})
-# conditional formatting on status cells
-for ws_,rng in [(wc,"E5:E15"),(wc,"E20:E26"),(wc,"E30:E35"),(wc,"D39:D43"),(wg,f"K16:K{glast}")]:
+widths(wc,{"A":50,"B":18,"C":18,"D":30,"E":16,"F":16,"G":24})
+for ws_,rng in [(wc,"G5:G13"),(wc,"C15:C16"),(wc,"E30:E35"),(wc,"D39:D44"),(wg,f"K16:K{glast}"),(wr,f"K{M0+1}:K{MLAST}")]:
     ws_.conditional_formatting.add(rng,FormulaRule(formula=[f'ISNUMBER(SEARCH("OK",{rng.split(":")[0]}))'],fill=OKF))
     ws_.conditional_formatting.add(rng,FormulaRule(formula=[f'OR(ISNUMBER(SEARCH("Retune",{rng.split(":")[0]})),ISNUMBER(SEARCH("Check",{rng.split(":")[0]})))'],fill=BADF))
-# fonts default Arial for untouched cells
 for s in wb.worksheets:
     for row in s.iter_rows():
         for c in row:

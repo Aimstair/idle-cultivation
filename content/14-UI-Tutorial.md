@@ -2,9 +2,10 @@
 
 > **Updated 2026-10-21 · Vessel Model v2** (spec: `design/screens/VESSEL-V2.md`). **This overrides boards F01, F02, F03–F05, F08, F61, F64 and F67 until they are redrawn.**
 > - No cap on Max Qi / Max HP: each level/layer has a **cost** paid from current; breakthroughs can be **chained**.
-> - **Tap the cultivator** (0.5 s of the rate per tap, max 10 taps/s) replaces the Focus / Push holds. Accessibility: *Hold to auto-tap* (5 taps/s).
+> - **Tap the cultivator** (each tap = one second of the current rate, e.g. +96 Qi at "+96 Qi/s"; max 10 taps/s; updated 2026-10-21, was 0.5 s) replaces the Focus / Push holds. Karma perk *Steady Palm* raises tap gain. Accessibility: *Hold to auto-tap* (5 taps/s).
 > - **No affordability indicator anywhere:** Hub shows only the Qi gauge (current / max, no HP pillar, no cost tick); Train shows the HP gauge (current / max, no cost tick, no cap line); plaques show only the destination ("→ Golden Core 5"), no glow. The cost appears only in the modals after tapping the plaque ("Qi 296K · cost 185K").
-> - Tutorial: "**Tap** to open your meridians". Removed: the name-plate progress bar, the "Breakthrough ready" / "Body stage ready" notifications, the offline "Ready to break through" ribbon, the Routine "pool at cap" condition.
+> - Tutorial: "**Tap** to open your meridians". Removed: the name-plate progress bar, the "Breakthrough ready" / "Body stage ready" notifications, the offline "Ready to break through" ribbon, the Routine "pool at cap" condition (and there is no "until the next breakthrough is affordable" condition either).
+> - **2026-10-21 (later):** tap = 1 s of rate; no HP readout on the Hub; the profile block (portrait, name, realm) becomes one **scroll-shaped plate** (`art/ui/hub/plate_profile.svg`, being drawn); the daily tap quest is 500 taps plus a weekly 10,000; the Jade Shop sells **Auto-Breakthrough** (replaces the Karma perk Old Habits). Board F24 still shows *Old Habits* as an owned perk until redrawn.
 
 > **Updated 2026-10-21 to match the final-look boards.**
 > - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
@@ -132,6 +133,7 @@ The look is a premium mobile RPG menu set in Chinese martial-sect materials, not
 ### 1.2 Hub top bar (Hub and Train)
 | Element | Behaviour |
 |---|---|
+| **Profile plate** (decided 2026-10-21): the portrait frame and name plate below become **one scroll-shaped graphic** (`art/ui/hub/plate_profile.svg`, being drawn), holding the portrait, name and realm. No progress bar | Tap → Character overview (F31) |
 | **Portrait frame** (top-left) with the **realm seal** (金丹) hanging off its corner | Tap → Character overview (F31) |
 | **Name plate**: brush name + English name ("林月 Lin Yue"), realm and level ("Golden Core 4"). The board's thin progress bar with % is **removed** (Vessel Model v2: there is no cap, and the game doesn't show how close the pool is to the next cost) | — |
 | **Currencies**: Spirit Stones bar (48.2K), Jade bar (320) with a green **+** | Tap + (or Jade) → Shop, Jade tab (F51) |
@@ -189,7 +191,7 @@ The character screens share a bottom row of six round medallions: **Overview · 
 - **State label:** **Refilling…** (current < max), **Growing…** (full, Max rising), **Injured**. There is no "ready" state: whether the pool covers the next cost is the player's guess (the cost appears only after tapping the plaque).
 - **Rate readout:** on the location ribbon (Hub: "+96 Qi/s ×1.32") or a rate chip (Train: "+9.7/s ×3.75 ›", tap for the sources breakdown). Outside the matching activity it shows the base rate.
 - **No spend marker** (Vessel Model v2): the gauges never show the next cost.
-- **Tap to cultivate:** while Meditating (Hub) or Training (Train), each tap on the hero adds 0.5 s of the current rate (max one tap per 0.1 s) and floats a small "+N". First-use hint: "Tap your cultivator to gather Qi faster" (Hub) / "Tap to train faster" (Train).
+- **Tap to cultivate:** while Meditating (Hub) or Training (Train), each tap on the hero adds **one second of the current rate** (the number on the rate readout: at "+96 Qi/s" each tap gives +96 Qi), max one tap per 0.1 s, and floats a small "+N". The Karma perk *Steady Palm* adds +25% per rank. First-use hint: "Tap your cultivator to gather Qi faster" (Hub) / "Tap to train faster" (Train).
 - **Battle** shows the fighter bars instead (§2.2). Screens that use the pools (Dungeons, Trial Tower, Tribulation, breakthroughs) show an HP / Qi panel with % and a warning ("64% · Meditate first").
 
 ### 1.9 Buffs and injuries
@@ -211,7 +213,7 @@ The Hub is the Meditate screen and the home of the game.
 | Hero meditating on a lotus over a stone dais, realm aura | Visual only. The aura and robe change with each major realm |
 | Qi gauge (current / max; no HP pillar) | §1.8 |
 | **Location ribbon**: element glyph medallion (水), site name, "+96 Qi/s", × multiplier | Tap → Region map with the Meditate filter (§2.8) |
-| **Tap the hero** (while Meditating) | Each tap adds 0.5 s of the Qi rate (max 10 taps/s), "+N" floats up. No hold, no cooldown |
+| **Tap the hero** (while Meditating) | Each tap adds one second of the Qi rate ("+96 Qi" at "+96 Qi/s"; max 10 taps/s), "+N" floats up. No hold, no cooldown |
 | **Break Through** plaque (red lacquer, gold 突破 glyph, "→ Golden Core 5") | Always shows only the destination: no "×N ready", no glow, no red state. Tap: if current Qi ≥ the level's cost, the cost is spent (Max stays) and the next level shows; tap again to chain while the pool lasts. If Qi is short, it opens **Not enough Qi** (F04, §3.1), which reveals the cost. At level 9 it becomes **Realm Breakthrough** (F03) |
 | **Auto** button and activity tiles | §1.5 |
 | Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** |
@@ -228,7 +230,7 @@ Train is its own activity screen, not a sub-tab. It has the Hub top bar and the 
 | **Body-stage ladder** (left): Copper Skin ✓ · Iron Bone (current) · Silver Marrow (locked) | Visual progress |
 | Hero training at the ground (Ember Hot Springs: a waterfall) | Visual. Tempered parts glow by stage |
 | HP gauge (current / max, no cap line, no cost tick) and state ("Refilling…") | §1.8 |
-| **Tap the hero** (while Training) | Each tap adds 0.5 s of the Tempering rate (max 10 taps/s). Hint "Tap to train faster". Replaces the board's **Push** button |
+| **Tap the hero** (while Training) | Each tap adds one second of the Tempering rate (max 10 taps/s). Hint "Tap to train faster". Replaces the board's **Push** button |
 | **Medallion row**: the exercises (Stone Lifting M23, Waterfall Endurance M31, Iron Sand Palm M12; the active one is raised, ★ = focus bonus here), **Medicinal Bath** ("×3 · 18m" while active), **Beast Blood** ("×2" owned) | Tap an exercise to make it active. Bath: use one (×3 Tempering, 30 min). Blood: instant Tempering burst (heals first, then grows) |
 | **Location ribbon** ("炼 Ember Hot Springs ×1.25") | Tap → Region map with the Train filter (§2.8) |
 | **Temper Through** plaque (炼体, "→ Iron Bone 7") | Shows only the destination (the board's "~4 min" wait is removed). Layer breakthrough: spends the layer's cost from current HP (Max stays); layers can be chained. At layer 9 it becomes **Stage Breakthrough** (F05, §3.2). If HP is short: the same warning as Qi ("HP 40K · cost 52K", "HP to 1 + Internal Injury"), with **Train to refill** / **Healing Pill** / **Try anyway** |
@@ -272,7 +274,7 @@ Train is its own activity screen, not a sub-tab. It has the Hub top bar and the 
 ### 2.5 Other Hub destinations
 | Screen | Elements |
 |---|---|
-| **Quests** (F54; Quests rail icon) | 任务 seal; header chip "Resets in 6h 12m". **Tabs:** **Daily** · **Weekly** · **Path** · **Honours** (achievements), with badges. **Daily Merit** track ("3 / 5 done", **Reroll · 1 free**): a **jade chest at 3/5** and a **gold chest at 5/5** ("+20 Jade · +1 Weekly pt"); a ready chest says "Open!". Quest rows: icon, name, progress bar, reward slots, then a round **›** (go there) or **✓** (claim); claimed rows grey out under a red stamp. **Weekly Chest** row ("4 / 7 · Next at 6 pts: Spirit Beast Egg (T3) · 1 pt per full day"). **Path** card on parchment (chapter, step, progress pips). **Claim all** (count badge). Rules in [11-Quests-Achievements](11-Quests-Achievements.md) |
+| **Quests** (F54; Quests rail icon) | 任务 seal; header chip "Resets in 6h 12m". **Tabs:** **Daily** · **Weekly** · **Path** · **Honours** (achievements), with badges. **Daily Merit** track ("3 / 5 done", **Reroll · 1 free**): a **jade chest at 3/5** and a **gold chest at 5/5** ("+20 Jade · +1 Weekly pt"); a ready chest says "Open!". Quest rows: icon, name, progress bar, reward slots, then a round **›** (go there) or **✓** (claim); claimed rows grey out under a red stamp. **Weekly** tab: the weekly quests ("Tap your cultivator 10,000 times") above the **Weekly Chest** row ("4 / 7 · Next at 6 pts: Spirit Beast Egg (T3) · 1 pt per full day"). **Path** card on parchment (chapter, step, progress pips). **Claim all** (count badge). Rules in [11-Quests-Achievements](11-Quests-Achievements.md) |
 | **Honours** (F55; the fourth Quests tab) | Header chip: "+31% Qi from achievements". Category chips: All (47/83) · Cultivation · Body · Rebirth · Combat · Gear · Skills · Collection · Social. Rows: medallion icon in a **ring whose tier shows the bonus size** (bronze ≤3%, silver 4–9%, gold 10–19%, jade ≥20%), name, goal, progress, bonus and its kind (PERMANENT / BREAKTHROUGH), **✓ Claim**; claimed rows show "+x% Qi active" under a stamp; locked ones show what they need ("Nascent Pill + Tribulation II"). Footer: "Achievement bonuses are permanent and survive Rebirth. All of them together reach +300% Qi." |
 | **Ranks** (F56; Ranks rail icon) | 天榜 seal. Scope chip (Global) and **tabs: Realm · Power · Trial Tower**. Season line ("Season 3 · ends in 12d 4h") and rewards. **Top-3 podium** with portraits, then rows #4 onward (name, title, realm chip, score), your row pinned at the bottom ("#1,284 · ▲36 today"). Footer: cloud-validated saves only; "Friends filter arrives with Sects". Rules in [13-Sect-Events](13-Sect-Events.md) |
 | **Mail** (F68; Mail rail icon) | 书信 seal; header chip "3 unread · 3 to claim". **Letter list:** sender icon, title, sender, **expiry timer**, attachment icons, red unread dot; claimed letters grey out with a stamp ("claimed 12 days ago"). The open letter is a **parchment**: title, sender and date, body, **Attachments**, "Expires in 6d 11h", "**Unclaimed letters vanish with their gifts.**", **Claim**, a signature seal, and the page count ("1 of 4"). **Claim all** (count badge) at the bottom |
@@ -288,7 +290,7 @@ Opened from the **Auto** button beside the activity tiles. 功课 seal; header c
 |---|---|
 | **Routine name** field (tap to rename) + "Steps 3 of 3 unlocked" | — |
 | **Start from a preset** chips | **Grind & Grow** (Battle until HP < retreat point → Train until HP full → Meditate 1 h), **Body Focus** (Battle → Train to full → Train 2 h), **Pure Cultivation** (Meditate until Qi full → Train until HP full, no Battle) |
-| **Step cards 1–3** (4–5 with the Karma perk *Disciplined Routine*; step 4 shows locked with its perk) | Each: the activity tile icon and name, a **location** chip (map & zone, Meditation Site or Training Ground with its × and ★ for your best; defaults to the best usable) and an **until** chip: *HP below X%* (= retreat point), *HP full* (= resume point), *Qi full*, or *for X min/h* (the board's *pool at cap* is removed: there is no cap). A reorder handle on the right |
+| **Step cards 1–3** (4–5 with the Karma perk *Disciplined Routine*; step 4 shows locked with its perk) | Each: the activity tile icon and name, a **location** chip (map & zone, Meditation Site or Training Ground with its × and ★ for your best; defaults to the best usable) and an **until** chip: *HP below X%* (= retreat point), *HP full* (= resume point), *Qi full*, or *for X min/h* (the board's *pool at cap* is removed: there is no cap; and there is deliberately **no** "until the next breakthrough is affordable" condition, since affordability is never shown). A reorder handle on the right |
 | **Repeat from step 1** toggle | Loop, default on. Chip: "Upkeep per loop · Free" (or the stones per loop) |
 | **Reads as** (parchment) | "Fight in Thunder Peak Z2 until HP < 30%, then train at Ember Hot Springs until HP is full, then meditate at Moonlit Lake Pavilion for 1 h. Repeat." |
 | Safety notes | "Routines never break through and never start a tribulation." "After a breakthrough, Battle waits until HP reaches your resume point (100%)." |
@@ -374,6 +376,7 @@ Non-blocking, stacked over the Hub's centre column, never over the bottom action
 Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", currencies. **Tabs:** **Featured** · **Jade** · **No Ads** · **Cosmetics** · **Jade Shop** (convenience) · **Events** (the strip scrolls sideways). A **Sect Shop** tab joins when the player is in a Sect (M3).
 - **Featured** (F50): the **Monthly Jade Card** as a wide ticket banner ("MOST POPULAR", 月卡, 100 / day for 30 days, total and the +10% Qi line), then a 2 × 2 grid: **Starter Pack** (ONE-TIME, "Best Value!"), **Immortal Cave** (PERMANENT), **Remove Ads**, **Daily Chest** (FREE TODAY, **Free · ad**).
 - **Jade** (F51): a Remove Ads strip, then the Jade packs with a **×2 FIRST BUY** ribbon on each ("First purchase of every pack ×2").
+- **Jade Shop** (convenience; no board yet): extra dungeon entries, speed-ups, Bag slots and **Auto-Breakthrough** (300 Jade, PERMANENT: "Breaks through levels 1–8 for you when your pool already covers the cost. Never gates. Never cheaper or more likely."). Once bought, its on/off toggle lives in Settings.
 - **Every tab:** the price is the button; the line "Jade buys cosmetics and convenience only. Money never buys Qi, realms or power."; **Restore Purchases** at the bottom; prices in the store's local currency (the boards show USD).
 - **Starter Pack offer** (F52): a modal over the Hub (礼包 seal, ONE-TIME OFFER): the contents as slots (Spirit robe, bracers, boots at your tier, 3 Qi Gathering Pills, 300 Jade), "Worth $9.99 · −90%", the price button, **Not now**. "**Shown at most once a day, never more.** Buy once, keep it through every rebirth."
 - Prices, contents and the Jade ladder: [05-Monetization](../05-Monetization.md). Don't repeat them here.
@@ -451,7 +454,7 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 
 - **Combat defaults** (retreat point, resume point, Qi floor, Healing Pill auto-use) live in **Combat settings** (F11), which apply to every map.
 - **Help, Support and Codes** live in the Menu (§1.4).
-- Not on the board yet, kept from the old spec until placed: haptics on/off, confirmation styles (rebirth confirm, salvage rarity confirm; the "not enough Qi/HP" warning can't be fully disabled for realm/stage gates), and "always use the best unlocked site/ground" (default on) vs "remember my choice". **Hold to auto-tap** (default off; see §9) also goes here.
+- Not on the board yet, kept from the old spec until placed: haptics on/off, confirmation styles (rebirth confirm, salvage rarity confirm; the "not enough Qi/HP" warning can't be fully disabled for realm/stage gates), and "always use the best unlocked site/ground" (default on) vs "remember my choice". **Hold to auto-tap** (default off; see §9) also goes here, and so does the **Auto-Breakthrough** toggle once it's bought in the Jade Shop (§4).
 
 ## 9. Accessibility
 | Area | Support |
@@ -475,7 +478,7 @@ Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 - **Tablet landscape:** not at launch.
 - **First failure:** taught at the first natural "not enough" moment, not scripted at 4:00.
 - **HP/Qi display:** the Qi gauge on the Hub (no HP pillar), the HP gauge on Train, fighter bars on Battle, a pools panel on screens that use them. No mini bars on other screens.
-- **Vessel Model v2 (2026-10-21):** no cap; costs paid from current; chaining; tap the hero (0.5 s of the rate, max 10/s) replaces Focus / Push; *Hold to auto-tap* (5/s) for accessibility; no affordability indicator anywhere (cost shown only after tapping the plaque).
+- **Vessel Model v2 (2026-10-21):** no cap; costs paid from current; chaining; tap the hero (1 s of the rate per tap, max 10/s; was 0.5 s) replaces Focus / Push; *Hold to auto-tap* (5/s) for accessibility; no affordability indicator anywhere (cost shown only after tapping the plaque).
 - **Retreat / resume defaults:** 30% / 100%. **Healing Pill auto-use default:** below 40% HP.
 - **Loadouts:** 3 one-tap tabs on Equipment.
 - **Rebirth confirm:** hold 2 s.

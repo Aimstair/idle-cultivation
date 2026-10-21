@@ -1,7 +1,9 @@
+"""Evaluates every formula in Balancing.xlsx with pycel and prints the checks.
+Needs `pip install pycel`. Without pycel, run tools/balancing/tune.py (Python mirror of the model)."""
 import sys
 from pycel import ExcelCompiler
 from openpyxl import load_workbook
-p=sys.argv[1]
+p=sys.argv[1] if len(sys.argv)>1 else "Balancing.xlsx"
 xl=ExcelCompiler(filename=p)
 wb=load_workbook(p)
 errs=[];n=0
@@ -17,22 +19,12 @@ for ws in wb.worksheets:
                     errs.append((ws.title,c.coordinate,repr(e)[:80],c.value))
 print("formulas",n,"errors",len(errs))
 for e in errs[:20]: print(e)
-def show(rng):
-    sh,r=rng.split("!")
-    print(rng, xl.evaluate(rng))
-for ref in ["Checks!C5","Checks!C8","Checks!C9","Checks!C10","Checks!C11","Checks!C12","Checks!C13","Checks!C14","Checks!C15"]:
-    show(ref)
-for r in range(5,15):
-    print([xl.evaluate(f"Checks!{c}{r}") for c in "ABCDEH"])
-print("body")
-for r in range(20,27):
-    print([xl.evaluate(f"Checks!{c}{r}") for c in "ABCDEF"])
-print("ext")
-for r in range(30,36):
-    print([xl.evaluate(f"Checks!{c}{r}") for c in "ABCDE"])
-print("other")
-for r in range(39,44):
-    print([xl.evaluate(f"Checks!{c}{r}") for c in "ABCD"])
-print("rebirth")
-for r in range(30,36):
-    print([round(x,2) if isinstance(x,float) else x for x in [xl.evaluate(f"Rebirth!{c}{r}") for c in "ABCDEFGHIJKLOPQRS"]])
+def rows(sheet,cols,r0,r1):
+    for r in range(r0,r1+1):
+        print([ (round(x,2) if isinstance(x,float) else x) for x in [xl.evaluate(f"{sheet}!{c}{r}") for c in cols]])
+print("route milestones (realm, life, typical day, target, fastest day, target, status)"); rows("Checks","ABCDEFG",5,13)
+print("VB goal"); rows("Checks","ABC",15,17)
+print("body vs Qi"); rows("Checks","ABCD",21,26)
+print("ext"); rows("Checks","ABCDE",30,35)
+print("other"); rows("Checks","ABCD",39,44)
+print("rebirth route"); rows("Rebirth","ABCFHJKLMOPRTUV",30,33)

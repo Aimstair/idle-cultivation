@@ -15,7 +15,7 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 | # | Quest | Requires | Reward |
 |---|---|---|---|
 | 1 | Break through 3 Qi levels | — | Spirit Stones ×S, Qi Gathering Pill ×1 |
-| 2 | Tap your cultivator 100 times while Meditating or Training | — | Spirit Stones ×S |
+| 2 | **Tap your cultivator 500 times** (while Meditating or Training) | — | Spirit Stones ×S |
 | 3 | Defeat 200 monsters | Combat | Spirit Stones ×S, Beast Core (T#) ×5 |
 | 4 | Defeat any map boss 3 times | Combat | Refining Stone ×3 |
 | 5 | Collect offline gains once | — | Jade ×5 |
@@ -38,7 +38,7 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 
 `S` = 500 × realm tier Spirit Stones (tune in balancing sheet).
 
-## 2. Weekly Chest (Milestone: M2)
+## 2. Weekly Chest & weekly quests (Milestone: M2)
 - Earn **1 point per day** when all 5 dailies are done (max 7).
 
 | Points | Reward |
@@ -47,6 +47,14 @@ Names follow [00-Registry](00-Registry.md). Rewards use registry currencies and 
 | 4 | Manual Fragment ×3, Jade ×30 |
 | 6 | Spirit Beast Egg (T#) ×1 **or** Dao Pattern Stone ×1 (from VB) |
 | 7 | Jade ×50, a random gear piece of **Earth** rarity or better at the current tier |
+
+**Weekly quests** (decided 2026-10-21): listed on the **Weekly** tab above the chest, they reset with it.
+
+| Quest | Requires | Reward |
+|---|---|---|
+| **Tap your cultivator 10,000 times** (while Meditating or Training; ~17 min of flat-out tapping over the week) | — | Spirit Stones ×5S, Qi Gathering Pill ×2, Jade ×10 |
+
+*At 1 s of rate per tap, the daily 500 taps add ~8 min of cultivation and the weekly 10,000 taps ~2.8 h, before the quest rewards. Tapping is online only; Hold to auto-tap counts.*
 
 ## 3. Main Quest Line: "Path of Cultivation" (Milestone: M1 for MO–GC steps, M2+ for later realms)
 A permanent guided chain, always shown on the Hub as **one** next objective (the **Next Goal** bubble with progress, reward and **Go!**, board F01) and on the Quests screen's **Path** tab. It doubles as the tutorial after the first 10 minutes. Rewards are generous early to smooth onboarding.

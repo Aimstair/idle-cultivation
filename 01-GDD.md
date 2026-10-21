@@ -32,7 +32,7 @@ Two cultivation tracks run in parallel: **Qi** (ATK, Max Qi, realms) and **Body*
 **The Vessel Model** ([02-Systems §0](02-Systems.md)): Qi and HP are pools.
 - Training refills them, and max grows while they're full, with **no cap** at any level.
 - Every level has a fixed **cost**, paid from the current pool (max stays). Once current ≥ cost you may break through, so a big pool can chain several level-ups; trying without enough fails with an injury. The game never says whether you have enough: the cost shows only when you tap Break Through.
-- While Meditating or Training, **tapping the cultivator** gathers faster (each tap = 0.5 s of the rate, up to 10 taps/s).
+- While Meditating or Training, **tapping the cultivator** gathers faster (each tap = one second of the rate, e.g. +96 Qi at "+96 Qi/s"; up to 10 taps/s).
 - Combat drains the **same** pools.
 - The cultivator does **one activity at a time**: **Battle** (loot), **Meditate** (Qi), or **Train** (Body). Nothing grows in battle. **Routines** automate the cycle for idle and offline play.
 - Moment to moment, the player decides: fight now or grow now? Push a hard zone or farm an easy one? Use a potion or wait?
@@ -55,11 +55,13 @@ When progress slows, the player can **reincarnate**: the soul keeps a permanent 
 
 ## Progression Feel
 **Fast start, steady later (decided).**
-- **First hour:** a level-up every 30–60 s, three realms (Meridian Opening → Qi Sea) in about 50 minutes, the first sword drop and the first Cultivation Ground. Foundation Establishment around the 1–2 h mark. Hooks the player.
+Days below are for a **typical** player (40/30/30 split, no tapping), with the **fastest** dedicated player in brackets; both follow the recommended rebirth route ([03-Economy](03-Economy.md), retuned 2026-10-21).
+- **First hour:** a level-up every 15–60 s, three realms (Meridian Opening → Qi Sea) in about 30 minutes of meditation, the first sword drop and the first Cultivation Ground. Foundation Establishment around the 1–2 h mark. Hooks the player.
 - **Day 1:** Golden Core and the first Heavenly Tribulation. Rebirth unlocks.
-- **Day ~5:** Nascent Soul. The first Rebirth is worthwhile (Golden Core peak or later). Spirit Fields are running.
-- **Week 3:** Soul Formation. Pets, dungeons, all life skills. The body is at Silver Marrow or Jade Flesh.
-- **Month 1+:** deeper realms and rebirth loops. Each new life replays the fast early game at a higher multiplier.
+- **Day ~4 (2):** the first Rebirth at Golden Core peak. **Day ~8 (4):** Nascent Soul. Spirit Fields are running.
+- **Days 8–23 (4–13):** two more lives in Nascent Soul (middle, then peak), each faster and stronger.
+- **Day ~32 (17):** Soul Formation. **Day ~53 (29):** Void Breaking, the top of the v1.0 launch content. The body is at Jade Flesh.
+- **Month 2+:** Mahayana (M3, ~day 71 (39)) and deeper rebirth loops. Each new life replays the fast early game at a higher multiplier.
 
 ## Reward Cadence (the "rush")
 The rush comes from **how often** something good happens, not from racing through realms.
