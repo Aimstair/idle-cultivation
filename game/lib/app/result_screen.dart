@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/data.dart';
 import '../core/model.dart';
+import '../core/sim.dart';
 import 'controller.dart';
 import 'sheets.dart';
 import 'ui.dart';

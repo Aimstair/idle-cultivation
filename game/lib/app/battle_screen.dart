@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../core/data.dart';
 import '../core/model.dart';
 import 'battle_stage.dart';
+import '../core/sim.dart';
 import 'controller.dart';
 import 'sheets.dart';
 import 'ui.dart';
