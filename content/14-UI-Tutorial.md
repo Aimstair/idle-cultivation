@@ -378,7 +378,7 @@ Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", c
 - **Featured** (F50): the **Monthly Jade Card** as a wide ticket banner ("MOST POPULAR", 月卡, 100 / day for 30 days, total and the +10% Qi line), then a 2 × 2 grid: **Starter Pack** (ONE-TIME, "Best Value!"), **Immortal Cave** (PERMANENT), **Remove Ads**, **Daily Chest** (FREE TODAY, **Free · ad**).
 - **Jade** (F51): a Remove Ads strip, then the Jade packs with a **×2 FIRST BUY** ribbon on each ("First purchase of every pack ×2").
 - **Jade Shop** (convenience; no board yet): extra dungeon entries, speed-ups, Bag slots and **Auto-Breakthrough** (300 Jade, PERMANENT: "Breaks through levels 1–8 for you when your pool already covers the cost. Never gates. Never cheaper or more likely."). Once bought, its on/off toggle lives in Settings.
-- **Every tab:** the price is the button; the line "Jade buys cosmetics and convenience only. Money never buys Qi, realms or power."; **Restore Purchases** at the bottom; prices in the store's local currency (the boards show USD).
+- **Every tab:** the price is the button; the line "Jade buys cosmetics and convenience only. Money never buys realms or permanent power."; **Restore Purchases** at the bottom; prices in the store's local currency (the boards show USD).
 - **Starter Pack offer** (F52): a modal over the Hub (礼包 seal, ONE-TIME OFFER): the contents as slots (Spirit robe, bracers, boots at your tier, 3 Qi Gathering Pills, 300 Jade), "Worth $9.99 · −90%", the price button, **Not now**. "**Shown at most once a day, never more.** Buy once, keep it through every rebirth."
 - Prices, contents and the Jade ladder: [05-Monetization](../05-Monetization.md). Don't repeat them here.
 

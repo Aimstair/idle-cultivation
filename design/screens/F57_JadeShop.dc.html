@@ -71,7 +71,7 @@ body{margin:0;background:#1E1A2A}
 button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
 /* ===== end base ===== */
 /* ---- F57 Shop · Jade Shop (convenience for Jade) ---- */
-.bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
+.bg{position:absolute;left:0;top:0;width:390px;height:1056px;object-fit:cover}
 .dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
 .hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
 .tabs{position:absolute;left:8px;top:78px;width:382px;height:42px;overflow:hidden}
@@ -104,8 +104,19 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .pips{display:inline-flex;gap:3px;align-items:center}
 .pips i{width:7px;height:7px;border-radius:50%;background:#1A0804;border:1.5px solid #8A5A1E;box-sizing:border-box}
 .pips i.on{background:linear-gradient(#FFE7A0,#E8A030);border-color:#FFF6C8}
+/* boost tiles (2 x 2): icon well + name + effect on top, uses chip + price button below; .sel frame + jade pill = running */
+.bst{position:absolute;width:177px;height:86px;padding:0}
+.bst .ico{position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.7),0 2px 0 rgba(20,8,4,.45)}
+.bst .ico img,.bst .ico svg{filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
+.bst .nm{position:absolute;left:36px;top:1px;font-size:12px}
+.bst .ds{position:absolute;left:36px;top:17px;font-size:9.5px;color:#E9D9C0;white-space:nowrap}
+.bst .lim{position:absolute;left:0;top:39px;height:15px;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:8px;background:rgba(26,8,4,.75);border:1.5px solid #8A5A1E;font:800 9px "Baloo 2",sans-serif;color:#F2D9A8;white-space:nowrap}
+.bst .btn{position:absolute;right:-2px;top:30px;width:66px;height:32px;min-height:32px;gap:3px;border-width:12px 14px}
+.bst .btn .st{font-size:14px}
+.bst .live{position:absolute;left:36px;top:15px;height:16px;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;padding:0 7px 0 5px;border-radius:8px;background:rgba(14,106,80,.55);border:1.5px solid #3FC79A;font:800 9.5px "Baloo 2",sans-serif;color:#C8FFE6;white-space:nowrap}
+.bst .live i{width:6px;height:6px;border-radius:50%;background:#9AFFD8;box-shadow:0 0 5px #9AFFD8;animation:pulse 1.6s ease-in-out infinite}
 /* instant tiles (three across) */
-.inst{position:absolute;top:620px;width:116px;height:104px;padding:0}
+.inst{position:absolute;top:830px;width:116px;height:104px;padding:0}
 .inst .ico{position:absolute;left:30px;top:-8px;width:32px;height:32px;display:grid;place-items:center;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))}
 .inst .nm{position:absolute;left:-6px;right:-6px;top:24px;text-align:center;font-size:11.5px}
 .inst .ds{position:absolute;left:-8px;right:-8px;top:39px;text-align:center;font-size:9px;color:#C9B49A;white-space:nowrap}
@@ -116,7 +127,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 @media (prefers-reduced-motion: reduce){.shine{display:none}}
 </style>
 </helmet>
-<div class="ic" style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1A2A">
+<div class="ic" style="width:390px;height:1056px;position:relative;overflow:hidden;background:#1E1A2A">
 
   <!-- painted place: Cloud Sea Peak, dimmed (same as the other Shop tabs) -->
   <img class="bg" src="@/art/bg/grounds/ground12_cloud_sea_peak.svg" alt="">
@@ -196,8 +207,39 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">20</span></a>
   </div>
 
+  <!-- ===== Boosts (the rewarded-ad boosts, for Jade; same timers and daily caps as the ad) ===== -->
+  <div class="sec" style="top:610px"><span class="lbl">Boosts</span><span class="hint">1 h each, stack to 6 h · 3 a day, shared with the ad</span><i aria-hidden="true"></i></div>
+  <div class="card sel bst" style="left:12px;top:628px" aria-label="Qi Surge, times two Qi for 1 hour, running with 42 minutes left, 30 Jade, 1 of 3 used today, stacks to 6 hours, cap shared with the ad">
+    <span class="ico"><img src="@/art/ui/hub/act_cultivate.svg" alt="" width="24" height="24"></span>
+    <span class="st nm">Qi Surge</span>
+    <span class="live"><i aria-hidden="true"></i>×2 Qi · 42 m left</span>
+    <span class="lim">1 / 3 today</span>
+    <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
+  </div>
+  <div class="card bst" style="left:201px;top:628px" aria-label="Tempering Surge, times two Tempering for 1 hour, 30 Jade, 0 of 3 used today, stacks to 6 hours, cap shared with the ad">
+    <span class="ico"><img src="@/art/ui/hub/act_train.svg" alt="" width="24" height="24"></span>
+    <span class="st nm">Tempering Surge</span>
+    <span class="ds">×2 Tempering</span>
+    <span class="lim">0 / 3 today</span>
+    <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
+  </div>
+  <div class="card bst" style="left:12px;top:720px" aria-label="Fortune Charm, times two Spirit Stones from battle for 1 hour, 30 Jade, 2 of 3 used today, cap shared with the ad">
+    <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v4" stroke="#C21E10" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="4" r="2.2" fill="#FF6A44" stroke="#2A1008" stroke-width="1"/><circle cx="12" cy="14.5" r="8" fill="#FFD45A" stroke="#2A1008" stroke-width="1.6"/><circle cx="12" cy="14.5" r="5.6" fill="none" stroke="#C98A1E" stroke-width="1"/><rect x="9.6" y="12.1" width="4.8" height="4.8" fill="#3A190C" stroke="#2A1008" stroke-width=".8"/></svg></span>
+    <span class="st nm">Fortune Charm</span>
+    <span class="ds">×2 battle Stones</span>
+    <span class="lim">2 / 3 today</span>
+    <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
+  </div>
+  <div class="card bst" style="left:201px;top:720px" aria-label="Artisan's Focus, times two life-skill speed for 1 hour, 30 Jade, 0 of 3 used today, cap shared with the ad">
+    <span class="ico"><img src="@/art/ui/screens/skill_forging.svg" alt="" width="24" height="24"></span>
+    <span class="st nm">Artisan's Focus</span>
+    <span class="ds">×2 life-skill speed</span>
+    <span class="lim">0 / 3 today</span>
+    <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
+  </div>
+
   <!-- ===== Instant ===== -->
-  <div class="sec" style="top:604px"><span class="lbl">Instant</span><span class="hint">no limit · pick the timer next</span><i aria-hidden="true"></i></div>
+  <div class="sec" style="top:814px"><span class="lbl">Instant</span><span class="hint">no limit · pick the timer next</span><i aria-hidden="true"></i></div>
   <div class="card inst" style="left:12px" aria-label="Speed-up, minus 30 minutes on any timer, 10 Jade">
     <span class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 19h5l-2.5-3z" fill="#FFE7A0"/></svg></span>
     <span class="st nm">Speed-up −30 min</span>
@@ -218,17 +260,17 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- the promise -->
-  <div style="position:absolute;left:24px;top:730px;width:342px;display:flex;align-items:center;gap:8px">
+  <div style="position:absolute;left:24px;top:942px;width:342px;display:flex;align-items:center;gap:8px">
     <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="26" height="26" style="flex:none">
-    <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys Qi, realms or power.</span>
+    <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys realms or permanent power.</span>
   </div>
 
   <!-- restore -->
-  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:766px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
-  <span style="position:absolute;left:0;right:0;top:822px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
+  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:978px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
+  <span style="position:absolute;left:0;right:0;top:1034px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1056}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

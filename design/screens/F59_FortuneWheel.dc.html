@@ -74,23 +74,23 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 .bg{position:absolute;left:0;top:0;width:390px;height:844px;object-fit:cover}
 .dim{position:absolute;inset:0;background:rgba(40,8,14,.7)}
 .hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(24,4,6,.92),rgba(24,4,6,.5) 55%,rgba(24,4,6,0))}
-.rays{position:absolute;left:-45px;top:20px;width:480px;height:480px;border-radius:50%;opacity:.5;background:conic-gradient(from 0deg,rgba(255,224,138,0) 0deg,rgba(255,224,138,.55) 8deg,rgba(255,224,138,0) 15deg,rgba(255,224,138,0) 30deg,rgba(255,224,138,.55) 38deg,rgba(255,224,138,0) 45deg,rgba(255,224,138,0) 60deg,rgba(255,224,138,.55) 68deg,rgba(255,224,138,0) 75deg,rgba(255,224,138,0) 90deg,rgba(255,224,138,.55) 98deg,rgba(255,224,138,0) 105deg,rgba(255,224,138,0) 120deg,rgba(255,224,138,.55) 128deg,rgba(255,224,138,0) 135deg,rgba(255,224,138,0) 150deg,rgba(255,224,138,.55) 158deg,rgba(255,224,138,0) 165deg,rgba(255,224,138,0) 180deg,rgba(255,224,138,.55) 188deg,rgba(255,224,138,0) 195deg,rgba(255,224,138,0) 210deg,rgba(255,224,138,.55) 218deg,rgba(255,224,138,0) 225deg,rgba(255,224,138,0) 240deg,rgba(255,224,138,.55) 248deg,rgba(255,224,138,0) 255deg,rgba(255,224,138,0) 270deg,rgba(255,224,138,.55) 278deg,rgba(255,224,138,0) 285deg,rgba(255,224,138,0) 300deg,rgba(255,224,138,.55) 308deg,rgba(255,224,138,0) 315deg,rgba(255,224,138,0) 330deg,rgba(255,224,138,.55) 338deg,rgba(255,224,138,0) 345deg,rgba(255,224,138,0) 360deg);-webkit-mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);animation:spin 60s linear infinite}
+.rays{position:absolute;left:-45px;top:14px;width:480px;height:480px;border-radius:50%;opacity:.5;background:conic-gradient(from 0deg,rgba(255,224,138,0) 0deg,rgba(255,224,138,.55) 8deg,rgba(255,224,138,0) 15deg,rgba(255,224,138,0) 30deg,rgba(255,224,138,.55) 38deg,rgba(255,224,138,0) 45deg,rgba(255,224,138,0) 60deg,rgba(255,224,138,.55) 68deg,rgba(255,224,138,0) 75deg,rgba(255,224,138,0) 90deg,rgba(255,224,138,.55) 98deg,rgba(255,224,138,0) 105deg,rgba(255,224,138,0) 120deg,rgba(255,224,138,.55) 128deg,rgba(255,224,138,0) 135deg,rgba(255,224,138,0) 150deg,rgba(255,224,138,.55) 158deg,rgba(255,224,138,0) 165deg,rgba(255,224,138,0) 180deg,rgba(255,224,138,.55) 188deg,rgba(255,224,138,0) 195deg,rgba(255,224,138,0) 210deg,rgba(255,224,138,.55) 218deg,rgba(255,224,138,0) 225deg,rgba(255,224,138,0) 240deg,rgba(255,224,138,.55) 248deg,rgba(255,224,138,0) 255deg,rgba(255,224,138,0) 270deg,rgba(255,224,138,.55) 278deg,rgba(255,224,138,0) 285deg,rgba(255,224,138,0) 300deg,rgba(255,224,138,.55) 308deg,rgba(255,224,138,0) 315deg,rgba(255,224,138,0) 330deg,rgba(255,224,138,.55) 338deg,rgba(255,224,138,0) 345deg,rgba(255,224,138,0) 360deg);-webkit-mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);mask:radial-gradient(circle,rgba(0,0,0,1) 30%,rgba(0,0,0,0) 70%);animation:spin 60s linear infinite}
 .lan{position:absolute;filter:drop-shadow(0 2px 0 rgba(20,8,4,.5)) drop-shadow(0 0 6px rgba(255,120,60,.55))}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .sway{transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite}
 /* prizes on the wheel */
-.pz{position:absolute;width:36px;height:36px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.55))}
-.amt{position:absolute;width:64px;text-align:center;font-size:10.5px}
-.odd{position:absolute;width:46px;height:17px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(26,8,4,.82);border:1.5px solid #E8B657;font:800 10px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
+.pz{position:absolute;width:34px;height:34px;filter:drop-shadow(0 2px 0 rgba(20,8,4,.55))}
+.amt{position:absolute;width:64px;height:10px;line-height:10px;text-align:center;font-size:10.5px}
+.odd{position:absolute;width:46px;height:17px;box-sizing:border-box;transform-origin:50% 50%;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(26,8,4,.82);border:1.5px solid #E8B657;font:800 10px "Baloo 2",sans-serif;color:#FFF3D6;white-space:nowrap}
 .odd.r{border-color:#FFF6C8;background:linear-gradient(#FF6A44,#C21E10 60%,#8A0E06);color:#FFFFFF}
 .stud{transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,100%{opacity:.5}50%{opacity:1}}
 .blink{animation:blink 1.6s ease-in-out infinite}
-.hub{position:absolute;left:161px;top:226px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 40%,#D69A2A 75%,#9A5E14);border:2.5px solid #2A1008;box-shadow:0 3px 0 rgba(20,8,4,.5),0 0 14px rgba(255,212,90,.5);display:grid;place-items:center}
+.hub{position:absolute;left:161px;top:220px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFF6C8,#FFD45A 40%,#D69A2A 75%,#9A5E14);border:2.5px solid #2A1008;box-shadow:0 3px 0 rgba(20,8,4,.5),0 0 14px rgba(255,212,90,.5);display:grid;place-items:center}
 .hub .in{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF6A44,#C21E10 55%,#5A0A04);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px #FFE7A0;display:grid;place-items:center}
-.pointer{position:absolute;left:173px;top:92px;width:44px;height:36px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))}
+.pointer{position:absolute;left:173px;top:86px;width:44px;height:36px;filter:drop-shadow(0 3px 0 rgba(20,8,4,.5))}
 /* two-line spin buttons */
-.spin2{position:absolute;top:430px;width:170px;height:56px;min-height:56px;flex-direction:column;gap:1px;padding:0}
+.spin2{position:absolute;top:422px;width:170px;height:56px;min-height:56px;flex-direction:column;gap:1px;padding:0}
 .spin2 .a{font-size:18px}.spin2 .b{font-size:10.5px;color:#FFE7A0;display:flex;align-items:center;gap:3px}
 /* milestone nodes */
 .node{position:absolute;top:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;background:radial-gradient(circle at 38% 28%,#6A3A1E,#3A190C 60%,#1A0804);border:2px solid #2A1008;box-shadow:inset 0 0 0 1.5px rgba(232,182,87,.75),0 2px 0 rgba(20,8,4,.45);font:800 11px "Baloo 2",sans-serif;color:#FFF3D6}
@@ -124,12 +124,12 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <div style="position:absolute;left:270px;top:40px;width:108px;height:26px"><img src="@/art/ui/hub/bar_currency.svg" alt="" width="108" height="26" style="position:absolute;inset:0"><img src="@/art/ui/hub/cur_jade.svg" alt="" width="32" height="32" style="position:absolute;left:-13px;top:-3px"><span class="st" style="position:absolute;right:26px;top:6px;font-size:14px">320</span><img src="@/art/ui/hub/btn_plus.svg" alt="Buy Jade" width="26" height="26" style="position:absolute;right:-6px;top:0"></div>
 
   <!-- two lanterns flanking the wheel -->
-  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:8px;top:120px" aria-hidden="true">
-  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:352px;top:120px;animation-delay:1.4s" aria-hidden="true">
-  <svg aria-hidden="true" width="390" height="30" viewBox="0 0 390 30" style="position:absolute;left:0;top:98px"><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#2A1008" stroke-width="3"/><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#D69A2A" stroke-width="1.2"/></svg>
+  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:8px;top:114px" aria-hidden="true">
+  <img class="lan sway" src="@/art/ui/screens/cur_lantern.svg" alt="" width="30" height="30" style="left:352px;top:114px;animation-delay:1.4s" aria-hidden="true">
+  <svg aria-hidden="true" width="390" height="30" viewBox="0 0 390 30" style="position:absolute;left:0;top:92px"><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#2A1008" stroke-width="3"/><path d="M0 2q23 10 23 24M390 2q-23 10-23 24" fill="none" stroke="#D69A2A" stroke-width="1.2"/></svg>
 
   <!-- ===== the wheel ===== -->
-  <div style="position:absolute;left:37px;top:102px;width:316px;height:316px" role="img" aria-label="Fortune Wheel, 8 prizes with their odds: Dawn of the Sect aura 0.5%, Lanterns ×100 20%, Spirit Stones 25%, Jade ×10 15%, Opening Firework trail 0.5%, Materials 25%, Lanterns ×300 8%, Jade ×50 6%">
+  <div style="position:absolute;left:37px;top:96px;width:316px;height:316px" role="img" aria-label="Fortune Wheel, 8 prizes with their odds: Dawn of the Sect aura 0.5%, Lanterns ×100 20%, Spirit Stones 25%, Jade ×10 15%, Opening Firework trail 0.5%, Materials 25%, Lanterns ×300 8%, Jade ×50 6%">
     <svg width="316" height="316" viewBox="-2 -2 316 316" aria-hidden="true" style="position:absolute;inset:0;filter:drop-shadow(0 6px 0 rgba(20,8,4,.5))">
       <defs>
         <radialGradient id="fw-red" gradientUnits="userSpaceOnUse" cx="156" cy="156" r="150"><stop offset="0" stop-color="#FF6A44"/><stop offset=".55" stop-color="#C21E10"/><stop offset="1" stop-color="#6A0C06"/></radialGradient>
@@ -167,38 +167,46 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
       </g>
     </svg>
   </div>
-  <!-- prizes (page coordinates; centre 195,260) -->
-  <img class="pz" src="@/art/ui/screens/aura_dawn.svg" alt="" aria-hidden="true" style="left:177px;top:146px">
-  <span class="st thin amt" aria-hidden="true" style="left:163px;top:193px;color:#FFF6C8">Aura</span>
-  <span class="odd r" aria-hidden="true" style="left:172px;top:126px">0.5%</span>
+  <!-- prizes: every icon, amount and odds pill sits on its segment's bisector (centre 195,254): amount r=55, icon r=87, pill r=120 rotated with the segment, flipped on the lower half so it stays readable; both side pills read downward -->
+  <!-- segment 0 · 0° -->
+  <img class="pz" src="@/art/ui/screens/aura_dawn.svg" alt="" aria-hidden="true" style="left:178px;top:150px">
+  <span class="st thin amt" aria-hidden="true" style="left:163px;top:194px;color:#FFF6C8">Aura</span>
+  <span class="odd r" aria-hidden="true" style="left:172px;top:125.5px;transform:rotate(0deg)">0.5%</span>
 
-  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:245px;top:174px">
-  <span class="st thin amt" aria-hidden="true" style="left:207px;top:211px">×100</span>
-  <span class="odd" aria-hidden="true" style="left:258px;top:160px">20%</span>
+  <!-- segment 1 · 45° -->
+  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:239.5px;top:175.5px">
+  <span class="st thin amt" aria-hidden="true" style="left:201.9px;top:210.1px">×100</span>
+  <span class="odd" aria-hidden="true" style="left:256.9px;top:160.6px;transform:rotate(45deg)">20%</span>
 
-  <img class="pz" src="@/art/ui/hub/cur_stone.svg" alt="" aria-hidden="true" style="left:274px;top:242px">
-  <span class="st thin amt" aria-hidden="true" style="left:225px;top:255px">×2.5K</span>
-  <span class="odd" aria-hidden="true" style="left:294px;top:252px">25%</span>
+  <!-- segment 2 · 90° -->
+  <img class="pz" src="@/art/ui/hub/cur_stone.svg" alt="" aria-hidden="true" style="left:265px;top:237px">
+  <span class="st thin amt" aria-hidden="true" style="left:218px;top:249px">×2.5K</span>
+  <span class="odd" aria-hidden="true" style="left:292px;top:245.5px;transform:rotate(90deg)">25%</span>
 
-  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:245px;top:311px">
-  <span class="st thin amt" aria-hidden="true" style="left:207px;top:299px">×10</span>
-  <span class="odd" aria-hidden="true" style="left:258px;top:343px">15%</span>
+  <!-- segment 3 · 135° -->
+  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:239.5px;top:298.5px">
+  <span class="st thin amt" aria-hidden="true" style="left:201.9px;top:287.9px">×10</span>
+  <span class="odd" aria-hidden="true" style="left:256.9px;top:330.4px;transform:rotate(-45deg)">15%</span>
 
-  <img class="pz" src="@/art/ui/screens/trail_firework.svg" alt="" aria-hidden="true" style="left:177px;top:339px">
-  <span class="st thin amt" aria-hidden="true" style="left:163px;top:317px;color:#FFF6C8">Trail</span>
-  <span class="odd r" aria-hidden="true" style="left:172px;top:378px">0.5%</span>
+  <!-- segment 4 · 180° -->
+  <img class="pz" src="@/art/ui/screens/trail_firework.svg" alt="" aria-hidden="true" style="left:178px;top:324px">
+  <span class="st thin amt" aria-hidden="true" style="left:163px;top:304px;color:#FFF6C8">Trail</span>
+  <span class="odd r" aria-hidden="true" style="left:172px;top:365.5px;transform:rotate(0deg)">0.5%</span>
 
-  <img class="pz" src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="" aria-hidden="true" style="left:109px;top:311px">
-  <span class="st thin amt" aria-hidden="true" style="left:119px;top:299px">×5</span>
-  <span class="odd" aria-hidden="true" style="left:86px;top:343px">25%</span>
+  <!-- segment 5 · 225° -->
+  <img class="pz" src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="" aria-hidden="true" style="left:116.5px;top:298.5px">
+  <span class="st thin amt" aria-hidden="true" style="left:124.1px;top:287.9px">×5</span>
+  <span class="odd" aria-hidden="true" style="left:87.1px;top:330.4px;transform:rotate(45deg)">25%</span>
 
-  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:81px;top:242px">
-  <span class="st thin amt" aria-hidden="true" style="left:101px;top:255px">×300</span>
-  <span class="odd" aria-hidden="true" style="left:50px;top:252px">8%</span>
+  <!-- segment 6 · 270° -->
+  <img class="pz" src="@/art/ui/screens/cur_lantern.svg" alt="" aria-hidden="true" style="left:91px;top:237px">
+  <span class="st thin amt" aria-hidden="true" style="left:108px;top:249px">×300</span>
+  <span class="odd" aria-hidden="true" style="left:52px;top:245.5px;transform:rotate(90deg)">8%</span>
 
-  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:109px;top:174px">
-  <span class="st thin amt" aria-hidden="true" style="left:119px;top:211px">×50</span>
-  <span class="odd" aria-hidden="true" style="left:86px;top:160px">6%</span>
+  <!-- segment 7 · 315° -->
+  <img class="pz" src="@/art/ui/hub/cur_jade.svg" alt="" aria-hidden="true" style="left:116.5px;top:175.5px">
+  <span class="st thin amt" aria-hidden="true" style="left:124.1px;top:210.1px">×50</span>
+  <span class="odd" aria-hidden="true" style="left:87.1px;top:160.6px;transform:rotate(-45deg)">6%</span>
 
   <!-- hub + pointer -->
   <span class="hub" aria-hidden="true"><span class="in"><span class="brush" style="font-size:26px;color:#FFE7A0;text-shadow:0 2px 0 #2A1008;line-height:1">福</span></span></span>
@@ -207,10 +215,10 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   <!-- ===== spin ===== -->
   <a class="btn red spin2" href="#spin1" style="left:12px"><span class="st a">Spin ×1</span><span class="st thin b"><img src="@/art/ui/screens/token_wheel.svg" alt="" width="13" height="13">1 token</span></a>
   <a class="btn gold spin2" href="#spin10" style="left:208px"><span class="st a">Spin ×10</span><span class="st thin b">3 tokens + <img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="13" height="13">140 Jade</span></a>
-  <span class="st thin" style="position:absolute;left:0;right:0;top:493px;text-align:center;font-size:10.5px;color:#FFD9C8">Out of tokens: 20 Jade a spin · Jade spins today 12 / 30</span>
+  <span class="st thin" style="position:absolute;left:0;right:0;top:485px;text-align:center;font-size:10.5px;color:#FFD9C8">Out of tokens: 20 Jade a spin · Jade spins today 12 / 30</span>
 
   <!-- ===== milestone track ===== -->
-  <div class="card" style="position:absolute;left:12px;top:512px;width:366px;height:100px;padding:0" aria-label="Milestone track, spin 18 of 50">
+  <div class="card" style="position:absolute;left:12px;top:503px;width:366px;height:100px;padding:0" aria-label="Milestone track, spin 18 of 50">
     <span class="st" style="position:absolute;left:2px;top:1px;font-size:14px">Milestones</span>
     <span style="position:absolute;left:86px;top:4px;font-size:9.5px;color:#C9B49A;white-space:nowrap">every spin counts, free or Jade</span>
     <span class="chip st" style="position:absolute;right:0;top:0;font-size:10.5px;color:#FFE7A0;padding:3px 7px 2px">Spin 18 / 50</span>
@@ -228,28 +236,28 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
   </div>
 
   <!-- ===== odds + guarantee ===== -->
-  <a class="btn dark" href="#odds" style="position:absolute;left:12px;top:622px;width:118px;height:48px;min-height:48px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="12" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="18" r="1.2" fill="#FFE7A0"/></svg><span class="st" style="font-size:15px">Odds</span></a>
-  <div class="card" style="position:absolute;left:136px;top:622px;width:242px;height:48px;padding:0;display:flex;align-items:center;gap:6px" aria-label="Guaranteed by spin 50, at most 1,000 Jade">
+  <a class="btn dark" href="#odds" style="position:absolute;left:12px;top:611px;width:118px;height:48px;min-height:48px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="12" r="1.2" fill="#FFE7A0"/><circle cx="4" cy="18" r="1.2" fill="#FFE7A0"/></svg><span class="st" style="font-size:15px">Odds</span></a>
+  <div class="card" style="position:absolute;left:136px;top:611px;width:242px;height:48px;padding:0;display:flex;align-items:center;gap:6px" aria-label="Guaranteed by spin 50, at most 1,000 Jade">
     <span class="seal" style="width:26px;height:26px;font-size:10px;flex:none;transform:rotate(-8deg)">保<br>证</span>
     <span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span class="st thin" style="font-size:12px">Guaranteed by spin 50</span><span style="font-size:9.5px;color:#C9B49A;white-space:nowrap">max 1,000 Jade from zero tokens</span></span>
   </div>
 
   <!-- ===== every prize and its chance ===== -->
-  <div class="card" style="position:absolute;left:12px;top:678px;width:366px;height:106px;padding:0" aria-label="Every prize and its chance">
+  <div class="card" style="position:absolute;left:12px;top:667px;width:366px;height:122px;padding:0" aria-label="Every prize and its chance">
     <span class="st" style="position:absolute;left:2px;top:1px;font-size:13px">Every prize, every chance</span>
     <span style="position:absolute;right:0;top:4px;font-size:9.5px;color:#C9B49A">adds up to 100%</span>
     <div class="orow" style="left:2px;top:22px;width:162px"><span style="display:flex;align-items:center;min-width:0"><img src="@/art/ui/screens/aura_dawn.svg" alt="">Dawn of the Sect</span><span class="st thin" style="color:#FFE7A0">0.5%</span></div>
     <div class="orow" style="left:180px;top:22px;width:162px"><span style="display:flex;align-items:center;min-width:0"><img src="@/art/ui/screens/trail_firework.svg" alt="">Opening Firework</span><span class="st thin" style="color:#FFE7A0">0.5%</span></div>
-    <div class="orow" style="left:2px;top:41px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×100</span><span class="st thin">20%</span></div>
-    <div class="orow" style="left:180px;top:41px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×300</span><span class="st thin">8%</span></div>
-    <div class="orow" style="left:2px;top:60px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_stone.svg" alt="">Stones ×2.5K</span><span class="st thin">25%</span></div>
-    <div class="orow" style="left:180px;top:60px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="">Materials ×5</span><span class="st thin">25%</span></div>
-    <div class="orow" style="left:2px;top:79px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×10</span><span class="st thin">15%</span></div>
-    <div class="orow" style="left:180px;top:79px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×50</span><span class="st thin">6%</span></div>
+    <div class="orow" style="left:2px;top:40px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×100</span><span class="st thin">20%</span></div>
+    <div class="orow" style="left:180px;top:40px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/screens/cur_lantern.svg" alt="">Lanterns ×300</span><span class="st thin">8%</span></div>
+    <div class="orow" style="left:2px;top:58px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_stone.svg" alt="">Stones ×2.5K</span><span class="st thin">25%</span></div>
+    <div class="orow" style="left:180px;top:58px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/items/materials/ore_thunder_crystal.svg" alt="">Materials ×5</span><span class="st thin">25%</span></div>
+    <div class="orow" style="left:2px;top:76px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×10</span><span class="st thin">15%</span></div>
+    <div class="orow" style="left:180px;top:76px;width:162px"><span style="display:flex;align-items:center"><img src="@/art/ui/hub/cur_jade.svg" alt="">Jade ×50</span><span class="st thin">6%</span></div>
   </div>
 
   <!-- footer -->
-  <div style="position:absolute;left:24px;top:796px;width:342px;display:flex;align-items:center;gap:8px">
+  <div style="position:absolute;left:24px;top:799px;width:342px;display:flex;align-items:center;gap:8px">
     <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="26" height="26" style="flex:none">
     <span style="font-size:10.5px;line-height:1.25;color:#E9D9C0">Never power, Qi, realms or Karma. A chase item you already own lands as 1,000 Lanterns.</span>
   </div>

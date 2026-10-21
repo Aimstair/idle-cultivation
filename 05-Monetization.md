@@ -52,7 +52,7 @@ There are **no "watch an ad" daily quests**, keeping the "ads are always your ch
 | Remove Ads | "All ad rewards instantly. No ads, ever." | Also a full-width card at the top of the Jade tab |
 | Daily Chest | FREE TODAY · "Free · ad" button | The rewarded-ad daily chest (table above), surfaced in the Shop |
 
-Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money never buys Qi, realms or power."* plus **Restore Purchases**.
+Footer on every Shop tab: *"Jade buys cosmetics and convenience only. Money never buys realms or permanent power."* plus **Restore Purchases**.
 
 ### Jade prices (convenience)
 | Item | Jade | Limit |
