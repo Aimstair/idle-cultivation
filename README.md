@@ -17,6 +17,7 @@
 | 5 | [Monetization](05-Monetization.md) | Rewarded ads, IAP, guardrails, LiveOps |
 | 6 | [Tech](06-Tech.md) | Flutter + Flame + Supabase, architecture, saves, AI workflow |
 | 7 | [Roadmap](07-Roadmap.md) | Milestones M0 → M3, checklists, KPIs |
+| [M1-PLAN.md](M1-PLAN.md) | M1 Alpha technical plan: scope, architecture, backend, monetization, assets, sprints, account setup (draft 2026-10-21) |
 | 9 | [Master Sheets](09-Master-Sheets.md) | Prompt pack for the first approved art: hero, monsters + boss, 12 icons |
 | 10 | [Character Prompt Pack](10-Character-Prompt-Pack.md) | Every monster, boss and pet for v1.0 (195 rows) with copy-paste prompts in the official GPT style; checklist in `art/character_manifest.csv` |
 | 11 | [Audio Plan](11-Audio.md) | Music (8 loops + 10 stingers), 8 ambience beds, ~75 SFX: direction, prompts, tools and licences, mixing rules, file specs |
