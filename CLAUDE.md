@@ -24,7 +24,7 @@ Character prompt rules (already baked into `10-Character-Prompt-Pack.md` and `ar
 
 ## Drop-folder workflow (characters)
 - On this Windows PC run Python as **`py`** (`python`/`python3` are Microsoft Store stubs). Commands below are written with `py`.
-- `py tools/inbox.py next` builds `art/_review/next.html` (cards with Copy image / Copy prompt).
+- `py tools/inbox.py next` builds `art/_review/next.html` and `next2.html` (one page per ChatGPT account, 25 rows each, no overlap; `--pages N` for more). Cards have Copy image / Copy prompt.
 - The user saves picks into `art/_inbox/` (ideally named by row id, e.g. `m01_boar.png`) and says **"check inbox"** → run `py tools/inbox.py process`, then look at `art/_review/index.html` (each image staged in its battle scene with the hero) and approve/redo with the user: `approve ID ...` / `redo ID --note "why"`.
 - State lives in `art/character_manifest.csv` (status: todo / review / done / redo / code). 195 rows; `py tools/inbox.py status` gives live counts.
 - The review page stages each sprite tighter than the real Battle screen (hero centre x 110, enemy pushed right of x 200). Judge spacing on the Battle board, not there.

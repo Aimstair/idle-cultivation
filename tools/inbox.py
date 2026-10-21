@@ -153,13 +153,24 @@ def data_uri(path, cache={}):
     return cache[path]
 
 
-def cmd_next(n):
+def cmd_next(n, pages=2):
+    """One page per ChatGPT account: next.html, next2.html, ... with no overlap (n rows each)."""
     rows = load()
     by_id = {r["id"]: r for r in rows}
-    q = ordered_queue(rows)[:n]
-    NEXT_JSON.write_text(json.dumps([r["id"] for r in q]), encoding="utf-8")
+    full = ordered_queue(rows)[:n * pages]
+    NEXT_JSON.write_text(json.dumps([r["id"] for r in full]), encoding="utf-8")
     attach_root = REVIEW / "attach"
     shutil.rmtree(attach_root, ignore_errors=True)
+    for old in REVIEW.glob("next*.html"):
+        old.unlink()
+    for pg in range(pages):
+        q = full[pg * n:(pg + 1) * n]
+        if pg and not q:
+            break
+        _write_next_page(q, by_id, attach_root, pg + 1, pages)
+
+
+def _write_next_page(q, by_id, attach_root, pg, pages):
     images, cards = {}, []
     for i, r in enumerate(q, 1):
         files = attach_files(r, by_id)
@@ -177,7 +188,7 @@ def cmd_next(n):
 <b>{html.escape(r["name"])}</b><span class="tag">{html.escape(r["where"])} · {r["archetype"]} · {r["element"]} · {r["method"]}</span></div>
 {note}<div class="fn">Save as <code>{r["id"]}.png</code> into <code>art/_inbox/</code></div>
 <div class="att">{"".join(figs)}</div>
-<div class="fb">Copy not working? The same images are in <code>art/_review/attach/{r["id"]}/</code>: drag them from Finder.</div>
+<div class="fb">Copy not working? The same images are in <code>art/_review/attach/{r["id"]}/</code>: drag them from Explorer.</div>
 <textarea readonly id="p{i}">{html.escape(r["prompt"])}</textarea>
 <button onclick="cp('p{i}',this)">Copy prompt</button></section>''')
     img_js = json.dumps({k: uri for k, uri in images.values()})
@@ -192,19 +203,20 @@ b{{font-size:17px}} .tag{{color:#A79CC4}} .fn{{margin:6px 0}} code{{background:#
 .ci{{margin-top:4px;padding:4px 10px;font-size:12px;background:#4A3F7A}} .fb{{font-size:12px;color:#8E84A8;margin:2px 0 8px}}
 textarea{{width:100%;height:96px;background:#120E1C;color:#EDE6F7;border:1px solid #3A3350;border-radius:8px;padding:8px;font:12px ui-monospace,Menlo,monospace}}
 button{{margin-top:6px;background:#1F8F6E;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer}}</style></head>
-<body><h1>Next up · {len(q)} images</h1>
-<p class="sub">For each card: click <b>Copy image</b> and paste it into ChatGPT with ⌘V (repeat for each image), then <b>Copy prompt</b> and paste. Pick the best variation and save it as the file name shown into <code>art/_inbox/</code>. Then ask Claude to "check inbox" (or run <code>python3 tools/inbox.py process</code>).</p>
+<body><h1>Next up · account {pg} of {pages} · {len(q)} images</h1>
+<p class="sub">For each card: click <b>Copy image</b> and paste it into ChatGPT with Ctrl+V (repeat for each image), then <b>Copy prompt</b> and paste. Pick the best variation and save it as the file name shown into <code>art/_inbox/</code>. Then ask Claude to "check inbox" (or run <code>python3 tools/inbox.py process</code>).</p>
 {"".join(cards) or "<p>Nothing ready: approve the images in review first.</p>"}
 <script>const IMG={img_js};
 document.querySelectorAll('img[data-k]').forEach(i=>i.src=IMG[i.dataset.k]);
 function flash(b,t,o){{b.textContent=t;setTimeout(()=>b.textContent=o,1400)}}
 function ci(k,b){{try{{const item=new ClipboardItem({{'image/png':fetch(IMG[k]).then(r=>r.blob())}});
-navigator.clipboard.write([item]).then(()=>flash(b,'Copied: paste with ⌘V','Copy image'),()=>flash(b,'Blocked: use the Finder folder','Copy image'))}}
-catch(e){{flash(b,'Blocked: use the Finder folder','Copy image')}}}}
+navigator.clipboard.write([item]).then(()=>flash(b,'Copied: paste with Ctrl+V','Copy image'),()=>flash(b,'Blocked: use the Explorer folder','Copy image'))}}
+catch(e){{flash(b,'Blocked: use the Explorer folder','Copy image')}}}}
 function cp(id,b){{const t=document.getElementById(id);t.select();
 (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand('copy')).finally(()=>flash(b,'Copied','Copy prompt'))}}</script></body></html>'''
-    (REVIEW / "next.html").write_text(page, encoding="utf-8")
-    print(f"Next up: {len(q)} rows -> {REVIEW / 'next.html'}")
+    name = "next.html" if pg == 1 else f"next{pg}.html"
+    (REVIEW / name).write_text(page, encoding="utf-8")
+    print(f"Next up (account {pg}): {len(q)} rows -> {REVIEW / name}")
 
 
 # ---------------------------------------------------------------- cleaning
@@ -445,7 +457,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a legacy code page
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    n = sub.add_parser("next"); n.add_argument("--n", type=int, default=25)
+    n = sub.add_parser("next"); n.add_argument("--n", type=int, default=25); n.add_argument("--pages", type=int, default=2)
     sub.add_parser("process")
     a = sub.add_parser("approve"); a.add_argument("ids", nargs="*"); a.add_argument("--all", action="store_true")
     r = sub.add_parser("redo"); r.add_argument("ids", nargs="+"); r.add_argument("--note", default="")
@@ -453,7 +465,7 @@ def main():
     args = ap.parse_args()
     REVIEW.mkdir(parents=True, exist_ok=True)
     INBOX.mkdir(parents=True, exist_ok=True)
-    if args.cmd == "next": cmd_next(args.n)
+    if args.cmd == "next": cmd_next(args.n, args.pages)
     elif args.cmd == "process": cmd_process()
     elif args.cmd == "approve": cmd_approve(set(args.ids), args.all)
     elif args.cmd == "redo": cmd_redo(set(args.ids), args.note)
