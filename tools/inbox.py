@@ -64,12 +64,27 @@ def save(rows):
         w.writerows(rows)
 
 
+HERO_DIR = ART / "masters" / "hero_official"
+
+
+def is_hero(row):
+    return row["where"] == "Hero"
+
+
 def art_dir(row):
+    if is_hero(row):
+        return HERO_DIR
     return ART / ("pets" if row["where"] == "Pet" else "monsters")
 
 
 def clean_path(row):
+    if is_hero(row):  # hero rows: id "hero_m_train" -> m_train_cutout.png
+        return HERO_DIR / f"{row['id'][5:]}_cutout.png"
     return art_dir(row) / f"{row['id']}.png"
+
+
+def hero_original(row):
+    return HERO_DIR / f"{row['id'][5:]}_original.png"
 
 
 def scene_for(row):
@@ -92,11 +107,11 @@ def ordered_queue(rows):
 
     def ready(r):
         b = r["attach_base"]
-        return not b or b == "hero" or (b in by_id and by_id[b]["status"] == "done")
+        return not b or b == "hero" or b.startswith("@") or (b in by_id and by_id[b]["status"] == "done")
 
     q = [r for r in rows if r["status"] in ("todo", "redo") and ready(r)]
     order = {r["id"]: i for i, r in enumerate(rows)}
-    q.sort(key=lambda r: (r["status"] != "redo", r["milestone"], r["id"] not in is_base, order[r["id"]]))
+    q.sort(key=lambda r: (r["status"] != "redo", not is_hero(r), r["milestone"], r["id"] not in is_base, order[r["id"]]))
     return q
 
 
@@ -114,6 +129,9 @@ def root_id(row, by_id):
 def attach_files(row, by_id):
     """EDIT rows: only the approved base. NEW rows: style references (hero only for human enemies)."""
     b = row["attach_base"]
+    if is_hero(row):  # Sheet A+: only the named hero base ("@m_stand" = a master file, or another hero row)
+        f = HERO_DIR / f"{b[1:]}_original.png" if b.startswith("@") else hero_original(by_id[b])
+        return [f] if f.exists() else []
     if row["method"] == "EDIT" and b in by_id:
         files = [clean_path(by_id[b])]
     else:
@@ -295,6 +313,10 @@ def stage(row, sprite):
     stage_img = bg_image(scene_for(row)).convert("RGBA")
     ground = 406
     hh = fit(hero(), 170)
+    if is_hero(row):  # a hero pose stands in the hero's own spot
+        sp = fit(sprite, 170)
+        stage_img.alpha_composite(sp, (130 - sp.width // 2, ground - sp.height))
+        return stage_img.convert("RGB")
     stage_img.alpha_composite(hh, (110 - hh.width // 2, ground - hh.height))
     h = HEIGHT.get(row["archetype"], 100)
     sp = fit(sprite, h)
@@ -342,8 +364,11 @@ def cmd_process():
             print(f"  x {p.name}: {flags[-1]}")
             continue
         d = art_dir(row)
-        (d / "_originals").mkdir(parents=True, exist_ok=True)
-        shutil.copy(p, d / "_originals" / f"{rid}{p.suffix.lower()}")
+        if is_hero(row):
+            Image.open(p).convert("RGBA").save(hero_original(row))
+        else:
+            (d / "_originals").mkdir(parents=True, exist_ok=True)
+            shutil.copy(p, d / "_originals" / f"{rid}{p.suffix.lower()}")
         sprite.save(clean_path(row))
         stage(row, sprite).save(REVIEW / f"{rid}.jpg", quality=88)
         row["status"] = "review"
