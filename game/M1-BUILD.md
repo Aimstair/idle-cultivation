@@ -36,5 +36,6 @@ Never invent names, prices or numbers. If something is missing, take it from the
 ## Fidelity standard (the user, 2026-10-22: "make sure the screens are identical to the UI design we've agreed on the artifact")
 - A screen is done only when it is **identical** to its board at 390×844: same positions, sizes, colours, fonts, wording, icons, spacing and art. "Close" is not done.
 - Check with a side-by-side **and** an amplified pixel-difference image (Pillow `ImageChops.difference`) against `design/screens/FNN_*.png` (re-rendered from the current `.dc.html`; F10 is a live board — compare with the battle view under F11).
-- The `?board=` fixture must reproduce the board's sample data exactly (override live values in the fixture where the sim differs), so differences can only be layout, never data.
+- **Numbers are live** (user, 2026-10-22: "use live numbers"): screens show the values the game computes, even where the board's sample shows a different number (power, stones/kill, enhance level…). Do not override live values to copy the board. Everything else (layout, sizes, colours, fonts, wording, icons, art) must be identical; when comparing, a differing number in the same place and style is fine.
+- **Hub background** = the selected Cultivation Ground image (user, 2026-10-22: option B), not the board's painted dawn sky.
 - Allowed residue: font anti-aliasing / sub-pixel text rendering. Anything else is a bug to fix, or a rule conflict to report to the lead (never silently "improve" the board).
