@@ -47,6 +47,17 @@ Add this to the end of every prompt (same style rules as the monsters):
 
 **Robe dyes** are a colour shift done in code on the robe's blue areas, so keep the official robe's blue clean and saturated (don't ask for colour variants).
 
+### Sheet A+ · realm robes (added 2026-10-22)
+One robe per realm (05-Monetization): MO Mortal clothes (done), **QC** and **QS** new robes, FE the official fur robe (done), **GC** the Golden Core robe (stand done). 22 rows in `art/character_manifest.csv` (`where = Hero`, first in `next.html`), each an EDIT of the pose base with only the clothes changed: `hero_<m|f>_qc_<stand|meditate|battle|train>`, `hero_<m|f>_qs_<…>`, `hero_<m|f>_gc_<meditate|battle|train>`. Bases: stand → `stand`, meditate → `meditate`, battle → `battle_empty` (empty grip: the game draws the equipped sword), train → `train`. Saved as `<m|f>_<robe>_<pose>_original.png` + `_cutout.png`.
+
+| Robe | Prompt core | Approve when |
+|---|---|---|
+| QC (outer disciple) | Knee-length cross-collar robe in clear medium-blue cotton, narrow sleeves, plain white inner collar and thin white edge bands, loose white trousers, wide dark brown leather belt with a plain bronze buckle, white wrist wraps, brown cloth hair tie, brown cloth boots; no fur, embroidery, gold, medallion or tassels | A clear step up from the Mortal clothes, still simple; one even blue |
+| QS (inner disciple) | Ankle-length layered azure silk hanfu over a white inner robe, wider sleeves, white cloud-scroll trim bands, short white shoulder capelet, dark grey sash with a small silver buckle and tassel, small silver hair crown, dark fingerless gloves, white boots with azure bands; no fur, no gold | Richer than QC, plainer than the FE fur robe |
+| GC (Golden Core) | The A5 robe on each pose: white, royal-blue and gold layers, gold cloud embroidery, gold-edged fur collar and cuffs, golden core orb on a gold sunburst at the chest, ornate gold and silver crown | Matches `golden_core` |
+
+Ladder MO → QC → QS → FE → GC: the same cross-collar silhouette family, richer materials and ornament at each step, never a bigger silhouette. Every robe keeps **one dominant saturated blue** (Royal Blue, the default dye) and neutral trims (white, cream, brown, silver, grey, gold): the game recolours that blue for the 8 dyes. After approving a new robe image, run `py game/tool/build_assets.py` and check it on the dev dye sheet (`?demo=cosm:DYES&sx=m&pose=stand`): if its hair or a prop catches the dye, add an exclusion polygon in `game/tool/dye_mask.py`.
+
 ## Sheet B: Monsters & a Boss
 Three monsters from different elements and archetypes, plus the first boss. They prove the "cute but menacing" range.
 

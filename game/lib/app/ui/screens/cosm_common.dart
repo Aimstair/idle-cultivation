@@ -1,5 +1,5 @@
 // Parts shared by the M2 cosmetics boards (F35 Cosmetics, F58 Event, F59 Fortune Wheel): CSS colour
-// filters as matrices (the boards tint one robe icon per dye with hue-rotate / saturate / brightness),
+// filters as matrices (frames, locked items; robe dyes are a recolour of the hero, kit/hero_image.dart),
 // the dye and aura looks, the small `.pill` chips with a Lantern / token icon, and the event backdrop.
 
 import 'dart:math' as math;
@@ -66,18 +66,6 @@ ColorFilter cssFilter(List<Cm> steps) {
   }
   return ColorFilter.matrix(m);
 }
-
-/// F35: the robe icon (robe_t2) per dye, as the board tints it.
-List<Cm> dyeFilter(String id) => switch (id) {
-      'vermilion' => [cssHue(150), cssSat(1.1)],
-      'jade_green' => [cssHue(-70)],
-      'plum_blossom' => [cssHue(70)],
-      'ink_black' => [cssSat(.25), cssBright(.55)],
-      'sunset_gold' => [cssHue(190), cssSat(1.3)],
-      'moon_white' => [cssSat(0), cssBright(1.25)],
-      'thunder_violet' => [cssHue(45), cssSat(1.2)],
-      _ => [],
-    };
 
 /// The swatch dot beside "Wearing" (`radial-gradient(circle at 35% 30%, light, mid 55%, dark)`).
 Widget swatchDot(List<int> c, {double size = 16, bool ring = false}) => Container(

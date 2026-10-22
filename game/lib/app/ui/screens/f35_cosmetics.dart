@@ -4,9 +4,10 @@
 // scrolling on, the robe sets, sword trails and frames (no board: drawn with the same cards). Auras:
 // every aura. Cosmetic only (sim/cosmetics.dart): nothing here changes a stat.
 //
-// Art: only the default robe (Royal Blue) has hero art; other dyes recolour the robe icon as the board
-// does and the hero stays in the default robe until their masters exist. Robe sets, Starfall, Lotus
-// Bloom and Thunder Crown have no art yet (the cards use the board's colours).
+// Art: the hero wears the realm robe of the current realm (vm/hero_look.dart); a dye recolours that robe
+// in code (kit/hero_image.dart), on the "Your look" hero and on each dye card (the hero's chest in that
+// dye, where the board tints a robe icon). Robe sets, Starfall, Lotus Bloom and Thunder Crown have no
+// art yet (the cards use the board's colours).
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -18,6 +19,7 @@ import '../../controller.dart';
 import '../kit/kit.dart';
 import '../vm/cosmetics_vm.dart';
 import '../vm/gear_vm.dart';
+import '../vm/hero_look.dart';
 import 'character_common.dart';
 import 'cosm_common.dart';
 
@@ -124,8 +126,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
 
   /// "Your look": the hero on the backdrop's halo, the body preset, what is worn.
   Widget _lookWindow(L10n t) {
-    final s = g.state;
-    final hero = Art.char(s.female ? 'hero_f_portrait' : 'hero_m_portrait');
+    final hero = heroLook(sim, 'portrait').path; // realm robe + worn dye (vm/hero_look.dart)
     final aura = cosmeticById(sim.wornAura)!;
     final set = sim.wornRobeSet;
     final dye = cosmeticById(sim.wornDye)!;
@@ -180,7 +181,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
   }
 
   Widget _glowHero(String path, Color glow) => Stack(clipBehavior: Clip.none, children: [
-        Positioned.fill(child: ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6, tileMode: TileMode.decal), child: Image.asset(path, width: 150, height: 225, fit: BoxFit.fill,
+        Positioned.fill(child: ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6, tileMode: TileMode.decal), child: Image.asset(plainPath(path), width: 150, height: 225, fit: BoxFit.fill,
             color: glow, colorBlendMode: BlendMode.srcIn, errorBuilder: (c, e, s) => const SizedBox()))),
         KitImage(path, width: 150, height: 225, semanticLabel: L10n.of(context).cosHeroLabel(g.state.name, cosmeticById(sim.wornDye)!.name)),
       ]);
@@ -205,7 +206,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
           width: 42, height: 42,
           decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
           child: OverflowBox(maxWidth: 200, maxHeight: 200, alignment: Alignment.topLeft, child: Transform.translate(offset: const Offset(-37, -8),
-              child: KitImage(Art.char(female ? 'hero_f_portrait' : 'hero_m_portrait'), width: 120, height: 180))),
+              child: KitImage(heroLook(sim, 'portrait', female: female).path, width: 120, height: 180))),
         ))),
         const SizedBox(height: 3),
         St.thin(female ? t.cosFemale : t.cosMale, size: 10.5, color: on ? K.jade1 : K.white),
@@ -214,10 +215,17 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
   }
 
   // ---------------------------------------------------------------- cards
-  Widget _dyeCard(L10n t, CosmeticDef d) => _card(t, d, ColorFiltered(colorFilter: cssFilter([
-        ...dyeFilter(d.id),
-        if (!sim.owns(d.id) && d.source != CosmeticSource.jade) ...[cssGray(.7), cssBright(.6)],
-      ]), child: KitImage(Art.ui('items/armor/robe_t2'), width: 46, height: 46)));
+  /// A dye card shows the hero's own realm robe in that dye (kit/hero_image.dart): the portrait's chest.
+  Widget _dyeCard(L10n t, CosmeticDef d) {
+    final robe = HeroArt.sprite(g.state.female, g.state.realm, 'portrait');
+    Widget img = ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(width: 46, height: 46, child: OverflowBox(
+        maxWidth: 200, maxHeight: 200, alignment: Alignment.topLeft, child: Transform.translate(offset: const Offset(-24, -40),
+            child: KitImage(dyedPath(Art.char(robe), d.id), width: 94, height: 141)))));
+    // the dye's swatch in the corner, so the colour reads at a glance even where the robe shows little of it
+    img = Stack(clipBehavior: Clip.none, children: [img, Positioned(right: -3, bottom: -3, child: swatchDot(d.colors, size: 14))]);
+    if (!sim.owns(d.id) && d.source != CosmeticSource.jade) img = ColorFiltered(colorFilter: cssFilter([cssGray(.7), cssBright(.6)]), child: img);
+    return _card(t, d, img);
+  }
 
   /// `.dye.card`: 84 x 104, the icon, the name, and one pill (Equipped / Equip / price / how).
   Widget _card(L10n t, CosmeticDef d, Widget icon, {String? name}) {
@@ -405,7 +413,7 @@ Widget frameArt(GameController g, String id, double size) {
     Positioned(left: off, top: off, child: ClipRRect(borderRadius: BorderRadius.circular(size * .16), child: Container(width: inner, height: inner,
         decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), colors: [Color(0xFFC04A2A), Color(0xFF4A1008)])),
         child: OverflowBox(maxWidth: 400, maxHeight: 400, alignment: Alignment.topLeft, child: Transform.translate(offset: Offset(-inner, -inner * .4),
-            child: KitImage(Art.char(g.state.female ? 'hero_f_portrait' : 'hero_m_portrait'), width: inner * 3, height: inner * 4.5)))))),
+            child: KitImage(heroLook(g.sim, 'portrait').path, width: inner * 3, height: inner * 4.5)))))),
     Positioned.fill(child: f.isEmpty ? KitImage(Art.ui('hub/frame_portrait')) : ColorFiltered(colorFilter: cssFilter(f), child: KitImage(Art.ui('hub/frame_portrait')))),
   ]));
 }

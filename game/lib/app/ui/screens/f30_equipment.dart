@@ -67,9 +67,7 @@ class _F30EquipmentState extends State<F30Equipment> {
   }
 
   List<Widget> _body(BuildContext context, GearVm vm, L10n t) {
-    final s = g.state;
-    final hero = s.female ? 'hero_f_stand' : 'hero_m_stand';
-    final heroBox = heroRect(hero, const Rect.fromLTWH(105, 136, 180, 270));
+    final (look: hero, box: heroBox) = placeHero(g, 'stand', const Rect.fromLTWH(105, 136, 180, 270)); // realm robe + dye
     return [
       // power pill
       Positioned(right: 10, top: 20, child: Semantics(label: t.chPowerLabel(vm.power), child: KitPill(children: [
@@ -115,7 +113,7 @@ class _F30EquipmentState extends State<F30Equipment> {
       }))),
       // the hero
       Positioned.fromRect(rect: heroBox, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(
-          offset: Offset(0, Kf.bob(tm, 4)), child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x80FFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */)))),
+          offset: Offset(0, Kf.bob(tm, 4)), child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x80FFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */)))),
       // paper doll
       Positioned(left: 10, top: 128, child: _sword(vm, t)),
       Positioned(left: 10, top: 296, child: _armor(vm, t, ItemKind.bracers)),

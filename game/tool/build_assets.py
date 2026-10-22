@@ -9,6 +9,7 @@
 import csv, glob, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
+import dye_mask  # game/tool/dye_mask.py: the robe-dye masks of the hero sprites (needs numpy + scipy)
 
 GAME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(GAME)
@@ -56,13 +57,19 @@ def webp(job):
     kind, src, out, height = job
     im = Image.open(src)
     im = im.convert("RGBA")
-    if kind == "char":
-        im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
+    if kind in ("char", "dye"):
+        box = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+        if kind == "dye":  # the robe-dye mask, cut and scaled exactly like its sprite
+            im = dye_mask.dye_mask(im, src)
+        im = im.crop(box)
         if height:
             im = im.resize((round(height * im.width / im.height), height), Image.LANCZOS)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if kind == "dye":
+        im.convert("RGB").save(out, "WEBP", lossless=True, method=6)
+        return out
     if im.getchannel("A").getextrema()[0] == 255:
         im = im.convert("RGB")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, "WEBP", quality=QUALITY["char" if kind == "portrait" else kind], method=6)
     return out
 
@@ -70,6 +77,24 @@ def webp(job):
 def char_name(rel):
     stem = os.path.splitext(os.path.basename(rel))[0]
     return "hero_" + stem[:-len("_cutout")] if "/hero_official/" in rel else stem
+
+
+def portrait_name(name):
+    """Stand-type hero sprites get a portrait (the untrimmed stand for the round portrait windows):
+    hero_m_stand -> hero_m_portrait, hero_m_mortal_stand -> hero_m_mortal_portrait, hero_m_golden_core ->
+    hero_m_gc_portrait, hero_m_qc_stand -> hero_m_qc_portrait. None for other poses."""
+    m = re.fullmatch(r"hero_([mf])_(?:(\w+?)_)?stand", name)
+    if m:
+        return f"hero_{m[1]}_{m[2] + '_' if m[2] else ''}portrait"
+    m = re.fullmatch(r"hero_([mf])_golden_core", name)
+    return f"hero_{m[1]}_gc_portrait" if m else None
+
+
+def hero_pending(name, manifest):
+    """A hero sprite whose manifest row is not approved yet (todo / review / redo, e.g. a pose that came
+    out wrong) is left out of the game; the app falls back to the nearest robe that has the pose."""
+    row = manifest.get(name)
+    return row is not None and row.get("where") == "Hero" and row.get("status") != "done"
 
 
 def image_jobs(sets, manifest, force):
@@ -83,29 +108,67 @@ def image_jobs(sets, manifest, force):
         jobs.append(("bg", os.path.join(PNG, d, "2.0x", n + ".png"), os.path.join(M1, d, n + ".webp"), None))
     for rel, h in sets["char"].items():
         name = char_name(rel)
+        if hero_pending(name, manifest):
+            print(f"  i {name}: manifest row is '{manifest[name]['status']}', not shipped until approved")
+            continue
         if h is None:
             arch = manifest.get(name, {}).get("archetype")
             if arch not in HEIGHT:
                 print(f"  ! {name}: no height and no manifest archetype, kept at source size")
             h = HEIGHT.get(arch)
         jobs.append(("char", os.path.join(ROOT, rel), os.path.join(M1, "chars", name + ".webp"), h))
-        if re.search(r"/[mf]_stand_cutout\.png$", rel):
-            jobs.append(("portrait", os.path.join(ROOT, rel), os.path.join(M1, "chars", name.replace("_stand", "_portrait") + ".webp"), None))
+        hero = name.startswith("hero_") and "expressions" not in name
+        if hero:  # robe-dye mask beside the sprite (<sprite>_dye.webp, lib/app/ui/kit/hero_look.dart)
+            jobs.append(("dye", os.path.join(ROOT, rel), os.path.join(M1, "chars", name + "_dye.webp"), h))
+        pname = portrait_name(name) if hero else None
+        if pname:
+            for k, suffix in (("portrait", ""), ("dyeportrait", "_dye")):
+                jobs.append((k, os.path.join(ROOT, rel), os.path.join(M1, "chars", pname + suffix + ".webp"), None))
     todo = []
+    mask_src = os.path.join(GAME, "tool", "dye_mask.py")
     for j in jobs:
-        made["char" if j[0] == "portrait" else j[0]].append(j[2])
+        kind = j[0] if j[0] in made else "char"
+        made[kind].append(j[2])
         if not os.path.exists(j[1]):
             print(f"  ! missing source {os.path.relpath(j[1], ROOT)}")
-            made["char" if j[0] == "portrait" else j[0]].remove(j[2])
-        elif force or not os.path.exists(j[2]) or os.path.getmtime(j[2]) < os.path.getmtime(j[1]):
+            made[kind].remove(j[2])
+        elif force or not os.path.exists(j[2]) or os.path.getmtime(j[2]) < os.path.getmtime(j[1]) or \
+                (j[0] in ("dye", "dyeportrait") and os.path.getmtime(j[2]) < os.path.getmtime(mask_src)):
             todo.append(j)
     return todo, made
 
 
-def portrait(src, out):
+# The alpha boxes of the official stands (1024 x 1536): a stand cutout that was trimmed (the robes made by
+# the drop folder) is placed back into this box, so every robe's portrait has the same framing.
+STAND_BOX = {"m": (118, 13, 845, 1530), "f": (6, 18, 971, 1527)}
+
+
+def stand_canvas(src, layer=None):
+    """The stand [src] on the official 1024 x 1536 framing; [layer] (e.g. its dye mask, same size as the
+    source) is moved the same way."""
+    im = Image.open(src).convert("RGBA")
+    layer = im if layer is None else layer
+    if im.size == (1024, 1536):
+        return layer
+    sex = os.path.basename(src)[0]
+    x0, y0, x1, y1 = STAND_BOX.get(sex, STAND_BOX["m"])
+    box = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
+    layer = layer.crop(box)
+    h = y1 - y0
+    layer = layer.resize((round(h * layer.width / layer.height), h), Image.LANCZOS)
+    out = Image.new(layer.mode, (1024, 1536), 0)
+    out.paste(layer, (round((x0 + x1) / 2 - layer.width / 2), y0))
+    return out
+
+
+def portrait(job):
     # untrimmed stand for the portrait crop (the boards place a 150x225 image in a 58x56 window)
-    im = Image.open(src).convert("RGBA").resize((300, 450), Image.LANCZOS)
-    im.save(out, "WEBP", quality=QUALITY["char"], method=6)
+    kind, src, out = job[:3]
+    if kind == "dyeportrait":  # the mask is found on the source cutout, then framed like the portrait
+        mask = dye_mask.dye_mask(Image.open(src).convert("RGBA"), src)
+        stand_canvas(src, mask).resize((300, 450), Image.LANCZOS).convert("RGB").save(out, "WEBP", lossless=True, method=6)
+        return
+    stand_canvas(src).resize((300, 450), Image.LANCZOS).save(out, "WEBP", quality=QUALITY["char"], method=6)
 
 
 def hanzi():
@@ -135,7 +198,7 @@ def subset_font():
 
 def check_coverage(sets, manifest, made):
     names = {os.path.splitext(os.path.basename(p))[0] for p in made["char"]}
-    missing = [i for i, r in manifest.items() if r["milestone"] == "M1" and i not in names]
+    missing = [i for i, r in manifest.items() if r["milestone"] == "M1" and i not in names and not hero_pending(i, manifest)]
     if missing:
         print(f"  ! M1 manifest rows without a sprite: {' '.join(missing)}")
     listed = set(sets["ui"]) | set(sets["bg"]) | set(sets["char"])
@@ -201,11 +264,10 @@ def build_m1():
     t1 = time.time()
     manifest = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "art", "character_manifest.csv"), encoding="utf-8"))}
     todo, made = image_jobs(sets, manifest, force)
-    portraits = [j for j in todo if j[0] == "portrait"]
+    portraits = [j for j in todo if j[0] in ("portrait", "dyeportrait")]
     with ProcessPoolExecutor() as ex:
-        list(ex.map(webp, [j for j in todo if j[0] != "portrait"], chunksize=8))
-    for j in portraits:
-        portrait(j[1], j[2])
+        list(ex.map(webp, [j for j in todo if j not in portraits], chunksize=4))
+        list(ex.map(portrait, portraits))
     print(f"  {len(todo)} WebP written, {sum(len(v) for v in made.values()) - len(todo)} up to date ({time.time() - t1:.0f} s)")
     made["audio"] = []
     os.makedirs(os.path.join(M1, "audio"), exist_ok=True)

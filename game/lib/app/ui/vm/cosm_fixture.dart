@@ -39,6 +39,23 @@ abstract final class CosmFixture {
       ..['ev.shop.stones'] = 2
       ..['wheel.jade'] = 12;
     switch (board) {
+      // the robe-dye check sheet (screens/dev_dyes.dart): `?demo=cosm:DYES&sx=m|f&pose=stand|meditate|battle|train|portrait`
+      case 'DYES':
+        g.initialRoute = '/dev/dyes';
+      // the hero's look on a live screen: `?demo=cosm:LOOK&realm=0-9&female=1&dye=<id>&to=hub|train|battle|gear|cosmetics|...`
+      case 'LOOK':
+        final q = Uri.base.queryParameters;
+        st.realm = int.tryParse(q['realm'] ?? '') ?? st.realm;
+        st.female = q['female'] == '1';
+        final dye = q['dye'];
+        if (dye != null) {
+          st.cosm.owned.add(dye);
+          sim.equipCosmetic(dye);
+        }
+        st.dye = q['cdye'] ?? st.dye; // the F63 swatch (moon_white, vermilion, jade, ink_black, sunset_gold, violet, plum)
+        final to = q['to'] ?? 'hub';
+        st.activity = switch (to) { 'battle' => Activity.battle, 'train' => Activity.train, _ => Activity.meditate };
+        g.initialRoute = switch (to) { 'hub' || 'battle' || 'train' => '/', 'gear' => '/gear', _ => '/$to' };
       case 'F35':
         g.initialRoute = '/cosmetics';
       case 'F58':

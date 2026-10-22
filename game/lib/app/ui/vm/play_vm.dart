@@ -14,6 +14,7 @@ import 'modal_vm.dart' show realmAt;
 import 'onboarding.dart';
 import 'quests_vm.dart' show QuestsVm;
 import 'cosmetics_vm.dart' show fmtLeft;
+import 'hero_look.dart';
 
 class GoalVm {
   final String text, count;
@@ -55,7 +56,8 @@ class PlayVm {
   Sim get sim => g.sim;
 
   // ------------------------------------------------------------------ top bar
-  String get portrait => Art.char(s.female ? 'hero_f_portrait' : 'hero_m_portrait');
+  /// The round portrait: the realm robe's stand in the worn dye (vm/hero_look.dart).
+  String get portrait => heroLook(sim, 'portrait').path;
   /// The brush name picked at creation (F63, saved); the sample hero Lin Yue is 林月.
   String get nameHanzi => s.nameHanzi.isNotEmpty ? s.nameHanzi : (s.name == 'Lin Yue' ? '林月' : '');
   String get name => s.name;

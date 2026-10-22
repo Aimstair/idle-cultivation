@@ -21,6 +21,8 @@ import '../../core/data.dart';
 import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../controller.dart';
+import '../ui/kit/hero_image.dart';
+import '../ui/vm/hero_look.dart';
 import 'vfx/recipe_player.dart';
 
 const stageGround = 406.0, enemyCx = 302.0;
@@ -77,12 +79,14 @@ class BattleGame extends FlameGame {
   void Function(Map<String, dynamic> d)? onBossDefeated;
 
   final _chars = Images(prefix: 'assets/m1/chars/');
+  final _ui = Images(prefix: 'assets/m1/ui/');
   final _bgs = Images(prefix: 'assets/m1/bg/battle/');
   final vfx = VfxLibrary();
   late final VfxPlayer player;
   final List<_Parallax> _layers = [];
   String _bg = '';
   late final HeroSprite hero;
+  HeroLook? _heroLook;
   EnemySprite? enemy;
   StreamSubscription<SimEvent>? _sub;
   double scroll = 0, scrollTarget = 0;
@@ -128,8 +132,10 @@ class BattleGame extends FlameGame {
   Future<void> onLoad() async {
     await _loadBg();
     add(_Shadow(const Offset(34, stageGround - 6), 104, -10));
-    final heroImg = await _chars.load('${g.state.female ? 'hero_f_battle' : 'hero_m_battle'}.webp');
-    hero = HeroSprite(heroImg, g.state.female);
+    final look = heroLook(sim, 'battle');
+    hero = HeroSprite(await HeroDye.image(look.plain, look.dye), _heroBox(look));
+    _heroLook = look;
+    await _loadSword();
     add(hero);
     await vfx.load([for (final a in arts.values) if (!a.m2) a.id]);
     player = VfxPlayer(vfx, anchor, (px) {
@@ -160,6 +166,7 @@ class BattleGame extends FlameGame {
   void _resync() {
     if (!isLoaded) return;
     _loadBg();
+    _loadHero().then((_) => _loadSword());
     player.clear();
     children.whereType<_Float>().toList().forEach((c) => c.removeFromParent());
     final e = sim.enemy;
@@ -169,6 +176,52 @@ class BattleGame extends FlameGame {
       enemyBox = null;
     } else if (enemy?.e != e) {
       _spawn(e, instant: true);
+    }
+  }
+
+  /// The board's 118 x 170 cutout box of the official battle sprite (trimmed to alpha); another robe's
+  /// battle sprite stands on the same feet line (vm/hero_look.dart heroFit).
+  Rect _heroBox(HeroLook look) {
+    final female = g.state.female;
+    final ref = boardSprite(female, 'battle');
+    final box = female ? const Rect.fromLTWH(26.8, 242.2, 117.2, 163.4) : const Rect.fromLTWH(26, 240.1, 118, 163.9);
+    return heroFit(look.sprite, ref, box);
+  }
+
+  /// The realm robe and dye change between visits (breakthrough, F35, F63): reload the hero sprite.
+  Future<void> _loadHero() async {
+    final look = heroLook(sim, 'battle');
+    if (look == _heroLook) return;
+    _heroLook = look;
+    final img = await HeroDye.image(look.plain, look.dye);
+    if (_heroLook != look) return;
+    hero
+      ..img = img
+      ..box = _heroBox(look);
+    await _loadSword();
+  }
+
+  String? _swordIcon;
+
+  /// An empty-grip battle sprite (every robe but the official one) holds the equipped sword's item art.
+  Future<void> _loadSword() async {
+    final look = _heroLook;
+    if (look == null || !holdsCodeSword(look.sprite)) {
+      hero.sword = null;
+      _swordIcon = null;
+      return;
+    }
+    final uid = g.state.equipped[ItemKind.sword.name];
+    final it = uid == null ? null : sim.itemByUid(uid);
+    final icon = it?.def.icon ?? 'items/swords/jian_t1_iron';
+    hero.grip = swordGrip(g.state.female);
+    if (icon == _swordIcon && hero.sword != null) return;
+    _swordIcon = icon;
+    final i = icon.lastIndexOf('/');
+    try {
+      hero.sword = await _ui.load('${icon.substring(0, i)}/2.0x/${icon.substring(i + 1)}.webp');
+    } catch (_) {
+      hero.sword = null;
     }
   }
 
@@ -474,15 +527,17 @@ ColorFilter _saturate(double s) => ColorFilter.matrix(<double>[
     ]);
 
 class HeroSprite extends PositionComponent {
-  final ui.Image img;
-  final Rect box;
+  ui.Image img;
+  /// Where the sprite stands: its feet on the box's bottom, centred, the box's height (any width).
+  Rect box;
+  /// The equipped sword's item art held in an empty-grip sprite (vm/hero_look.dart holdsCodeSword).
+  ui.Image? sword;
+  ({double x, double y, double angle}) grip = (x: .223, y: .402, angle: 12.0);
   double t = 0, lungeT = 1, hurtT = 1, castT = 1;
   double dx = 0;
   HeroMode mode = HeroMode.idle;
-  // the M1 sprite is trimmed to alpha: the board's 118 x 170 cutout box becomes this rect
-  HeroSprite(this.img, bool female)
-      : box = female ? const Rect.fromLTWH(26.8, 242.2, 117.2, 163.4) : const Rect.fromLTWH(26, 240.1, 118, 163.9),
-        super(priority: 4);
+  // the M1 sprite is trimmed to alpha: the board's 118 x 170 cutout box becomes [box] (BattleGame._heroBox)
+  HeroSprite(this.img, this.box) : super(priority: 4);
   void lunge() => lungeT = 0;
   void hurt() => hurtT = 0;
   void cast() => castT = 0;
@@ -523,7 +578,8 @@ class HeroSprite extends PositionComponent {
     c.translate(box.center.dx + x, box.bottom + y);
     c.rotate(rot);
     c.scale(1, sy);
-    final dst = Rect.fromLTWH(-box.width / 2, -box.height, box.width, box.height);
+    final w = box.height * img.width / img.height; // the sprite's own aspect (the box may be wider)
+    final dst = Rect.fromLTWH(-w / 2, -box.height, w, box.height);
     if (castT < .7) {
       // castA: drop-shadow(0 0 14px #FFE7A0) brightness(1.3)
       final a = math.sin(castT / .7 * math.pi);
@@ -540,6 +596,17 @@ class HeroSprite extends PositionComponent {
     }
     final filter = hurtT < .3 ? _hitFlash : mode == HeroMode.train ? _saturate(.8) : null;
     _drawSprite(c, img, dst, filter: filter);
+    final sw = sword;
+    if (sw != null) {
+      // the item icon is drawn diagonally (hilt bottom-left, ~(.24, .74)): turn its blade to the grip's
+      // angle and put the hilt in the fist; about 0.7 of the sprite's width from fist to tip
+      final s = dst.width * .8;
+      c.save();
+      c.translate(dst.left + grip.x * dst.width, dst.top + grip.y * dst.height);
+      c.rotate((grip.angle + 45) * math.pi / 180);
+      _drawSprite(c, sw, Rect.fromLTWH(-.24 * s, -.74 * s, s, s), filter: filter);
+      c.restore();
+    }
     c.restore();
   }
 }

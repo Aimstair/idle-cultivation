@@ -9,6 +9,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../kit/art.dart';
+import 'hero_look.dart';
 
 /// The alpha boxes of the hero masters (art/masters/hero_official/*_cutout.png, alpha > 20), as
 /// fractions of the 1024 x 1536 master; the M1 sprites are trimmed to these boxes.
@@ -30,6 +31,14 @@ Rect spriteRect(String sprite, Rect board) {
 
 String heroSprite(GameState s, String pose) => Art.char('hero_${s.female ? 'f' : 'm'}_$pose');
 String heroId(GameState s, String pose) => 'hero_${s.female ? 'f' : 'm'}_$pose';
+
+/// The hero as worn now (realm robe in [pose], robe dye; vm/hero_look.dart) where the board drew the
+/// official sprite [refPose] in its untrimmed box [board]. Draw it with BoxFit.contain, bottom centre.
+({HeroLook look, Rect box}) modalHero(Sim sim, String pose, Rect board, {String? refPose}) {
+  final look = heroLook(sim, pose);
+  final ref = heroId(sim.s, refPose ?? pose);
+  return (look: look, box: heroFit(look.sprite, ref, spriteRect(ref, board)));
+}
 
 /// "1,450" (integers with thousands separators, as the F21 table writes DEF).
 String fmtInt(double v) {

@@ -72,8 +72,7 @@ class F22TribulationFight extends StatelessWidget {
     }
     final restDmg = [for (var i = landed; i < n; i++) sim.tribStrikeDamage(def, i, ward: ward)].fold(0.0, (a, b) => a + b);
     final into = realmAt(def.intoRealm), from = realmAt(def.intoRealm - 1);
-    final hero = heroId(s, 'battle');
-    final heroBox = spriteRect(hero, const Rect.fromLTWH(118, 380, 154, 231));
+    final (look: hero, box: heroBox) = modalHero(sim, 'battle', const Rect.fromLTWH(118, 380, 154, 231)); // realm robe + dye
     final shake = landing && k < .5 ? _shake(k / .5) : Offset.zero;
 
     if (result == 'won' && since > 2.6) {
@@ -129,8 +128,9 @@ class F22TribulationFight extends StatelessWidget {
         // the cultivator braces
         const Positioned(left: 118, top: 596, child: IgnorePointer(child: RadialGlow(width: 154, height: 18, colors: [Color(0xBF0A0414), Color(0x000A0414)]))),
         Positioned.fromRect(rect: heroBox.shift(shake), child: IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
-          Positioned.fill(child: ImageFilteredGlow(path: Art.char(hero), color: const Color(0xCCECE4FF), sigma: 8, width: heroBox.width, height: heroBox.height)),
-          KitImage(Art.char(hero), width: heroBox.width, height: heroBox.height, filter: _brightness(1.15), semanticLabel: t.f22HeroLabel(s.name, '$shown')),
+          Positioned.fill(child: ImageFilteredGlow(path: hero.path, color: const Color(0xCCECE4FF), sigma: 8, width: heroBox.width, height: heroBox.height,
+              fit: BoxFit.contain, alignment: Alignment.bottomCenter)),
+          KitImage(hero.path, width: heroBox.width, height: heroBox.height, filter: _brightness(1.15), fit: BoxFit.contain, alignment: Alignment.bottomCenter, semanticLabel: t.f22HeroLabel(s.name, '$shown')),
         ]))),
         if (landing && lastDmg > 0)
           Positioned(left: 0, right: 0, top: 296 + _dmgDy(k), child: IgnorePointer(child: Opacity(opacity: _dmgOp(k), child: Transform.scale(scale: _dmgScale(k),

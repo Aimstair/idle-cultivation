@@ -12,6 +12,7 @@ export 'glyphs.dart';
 export 'gear_parts.dart';
 export 'glyph.dart';
 export 'header.dart';
+export 'hero_image.dart';
 export 'hub_bar.dart';
 export 'map.dart';
 export 'motion.dart';

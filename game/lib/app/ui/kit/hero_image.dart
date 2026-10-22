@@ -1,0 +1,185 @@
+// Robe dyes as a colour shift in code (05-Monetization "Cosmetics": a dye is the colour of whatever
+// robe the hero wears; decided 2026-10-22: no per-dye art).
+//
+// Every realm robe is painted with one dominant blue (the default dye, Royal Blue) and neutral trims.
+// `py tool/build_assets.py` writes a grey mask beside each hero sprite (`<sprite>_dye.webp`, made by
+// tool/dye_mask.py: the robe's blue, without the eyes, the blue-black hair and its sheen, gems or the
+// painted jian blade). Here the masked pixels move to the dye's hue / saturation / value (HSV), blended
+// by the mask, so skin, hair, white fur, gold and silver trims stay as painted. The work is done once
+// per sprite and dye on the CPU (a few ms) and cached as a ui.Image.
+//
+// Paths: a dyed sprite is `Art.char(id)` + `#dye=<dye id>` (see dyedPath). KitImage and the battle
+// stage resolve such a path through [DyedHeroImage]; a plain path is a plain asset.
+
+import 'dart:async';
+import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+/// A dye's look as a move in HSV from the robe's blue: [hue] (degrees) replaces the blue's hue, keeping
+/// [keep] of the painted hue variation; saturation x [sat]; value x [val] + [lift].
+class DyeTone {
+  final double hue, keep, sat, val, lift;
+  const DyeTone(this.hue, {this.keep = .5, this.sat = 1, this.val = 1, this.lift = 0});
+}
+
+/// The 8 dyes of 05-Monetization (cosmetic ids in core/content/cosmetics.dart). Royal Blue is the art.
+const dyeTones = <String, DyeTone>{
+  'vermilion': DyeTone(4, sat: 1, val: .92),
+  'jade_green': DyeTone(160, sat: .85, val: .82),
+  'plum_blossom': DyeTone(328, sat: .72, val: .92),
+  'ink_black': DyeTone(235, keep: .3, sat: .18, val: .34, lift: .04),
+  'sunset_gold': DyeTone(41, keep: .4, sat: .98, val: .52, lift: .45),
+  'moon_white': DyeTone(220, keep: .3, sat: .10, val: .40, lift: .56),
+  'thunder_violet': DyeTone(266, sat: .9, val: .95),
+};
+
+/// The painted blue's hue (tool/dye_mask.py PROFILES): the Mortal clothes are a faded slate blue.
+double _sourceHue(bool mortal) => mortal ? 224 : 228;
+
+/// The Mortal cotton is faded (S ~.3): coloured dyes get a little more saturation so they read.
+double _satBoost(bool mortal, DyeTone t) => mortal && t.sat > .5 ? 1.5 : 1;
+
+const _dyeTag = '#dye=';
+
+/// `assets/m1/chars/hero_m_stand.webp` + dye -> the path KitImage resolves through [DyedHeroImage].
+/// Royal Blue (the painted robe), null and unknown dyes keep the plain path.
+String dyedPath(String asset, String? dye) => dye == null || !dyeTones.containsKey(dye) ? asset : '$asset$_dyeTag$dye';
+
+/// The plain asset of a (maybe dyed) path: silhouettes and glows only need the shape.
+String plainPath(String path) {
+  final i = path.indexOf(_dyeTag);
+  return i < 0 ? path : path.substring(0, i);
+}
+
+String? dyeOfPath(String path) {
+  final i = path.indexOf(_dyeTag);
+  return i < 0 ? null : path.substring(i + _dyeTag.length);
+}
+
+/// The ImageProvider of a kit path (plain asset, or a dyed hero sprite).
+ImageProvider kitProvider(String path) {
+  final dye = dyeOfPath(path);
+  return dye == null ? AssetImage(path) : DyedHeroImage(plainPath(path), dye);
+}
+
+/// `hero_m_stand.webp` -> `hero_m_stand_dye.webp`.
+String dyeMaskPath(String asset) => asset.replaceFirst(RegExp(r'\.webp$'), '_dye.webp');
+
+abstract final class HeroDye {
+  static final _cache = <String, Future<ui.Image>>{};
+  static AssetBundle bundle = rootBundle;
+
+  /// The sprite [asset] in [dye] (a cached ui.Image). A missing mask or an unknown dye gives the plain
+  /// sprite.
+  static Future<ui.Image> image(String asset, String? dye) =>
+      _cache.putIfAbsent('$asset|$dye', () => _make(asset, dye == null ? null : dyeTones[dye]));
+
+  static Future<ui.Image> _decode(String asset) async {
+    final data = await bundle.load(asset);
+    final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+    return (await codec.getNextFrame()).image;
+  }
+
+  static Future<ui.Image> _make(String asset, DyeTone? tone) async {
+    final base = await _decode(asset);
+    if (tone == null) return base;
+    ui.Image mask;
+    try {
+      mask = await _decode(dyeMaskPath(asset));
+    } catch (_) {
+      return base; // no mask yet (run tool/build_assets.py): the painted robe
+    }
+    final px = (await base.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!.buffer.asUint8List();
+    final mk = (await mask.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!.buffer.asUint8List();
+    final out = premultiply(recolor(px, base.width, base.height, mk, mask.width, mask.height, tone, mortal: asset.contains('_mortal_')));
+    final done = Completer<ui.Image>(); // decodeImageFromPixels takes premultiplied RGBA (CanvasKit and Skia)
+    ui.decodeImageFromPixels(out, base.width, base.height, ui.PixelFormat.rgba8888, done.complete);
+    return done.future;
+  }
+
+  /// Straight -> premultiplied alpha, in place.
+  static Uint8List premultiply(Uint8List px) {
+    for (var i = 0; i < px.length; i += 4) {
+      final a = px[i + 3];
+      if (a == 255) continue;
+      px[i] = (px[i] * a + 127) ~/ 255;
+      px[i + 1] = (px[i + 1] * a + 127) ~/ 255;
+      px[i + 2] = (px[i + 2] * a + 127) ~/ 255;
+    }
+    return px;
+  }
+
+  /// Recolours the masked pixels of a straight-alpha RGBA buffer (a new buffer; pure, for tests).
+  static Uint8List recolor(Uint8List px, int w, int h, Uint8List mask, int mw, int mh, DyeTone t, {bool mortal = false}) {
+    final out = Uint8List.fromList(px);
+    final hc = _sourceHue(mortal), boost = _satBoost(mortal, t);
+    final sameSize = mw == w && mh == h;
+    for (var y = 0; y < h; y++) {
+      final my = sameSize ? y : (y * mh ~/ h).clamp(0, mh - 1);
+      for (var x = 0; x < w; x++) {
+        final i = (y * w + x) * 4;
+        if (px[i + 3] == 0) continue;
+        final mx = sameSize ? x : (x * mw ~/ w).clamp(0, mw - 1);
+        final m = mask[(my * mw + mx) * 4] / 255;
+        if (m < .004) continue;
+        final r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+        // RGB -> HSV
+        final mxc = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        final mnc = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        final d = mxc - mnc;
+        double hue = 0;
+        if (d > 1e-6) {
+          if (mxc == r) {
+            hue = 60 * (((g - b) / d) % 6);
+          } else if (mxc == g) {
+            hue = 60 * ((b - r) / d + 2);
+          } else {
+            hue = 60 * ((r - g) / d + 4);
+          }
+        }
+        final s = mxc > 0 ? d / mxc : 0.0;
+        final dh = (hue - hc + 540) % 360 - 180;
+        final h2 = (t.hue + dh * t.keep) % 360;
+        final s2 = (s * t.sat * boost).clamp(0.0, 1.0);
+        final v2 = (mxc * t.val + t.lift).clamp(0.0, 1.0);
+        // HSV -> RGB
+        final hh = h2 / 60, k = hh.floor() % 6, f = hh - hh.floor();
+        final p = v2 * (1 - s2), q = v2 * (1 - f * s2), tt = v2 * (1 - (1 - f) * s2);
+        final (r2, g2, b2) = switch (k) {
+          0 => (v2, tt, p),
+          1 => (q, v2, p),
+          2 => (p, v2, tt),
+          3 => (p, q, v2),
+          4 => (tt, p, v2),
+          _ => (v2, p, q),
+        };
+        out[i] = (px[i] + (r2 * 255 - px[i]) * m).round().clamp(0, 255);
+        out[i + 1] = (px[i + 1] + (g2 * 255 - px[i + 1]) * m).round().clamp(0, 255);
+        out[i + 2] = (px[i + 2] + (b2 * 255 - px[i + 2]) * m).round().clamp(0, 255);
+      }
+    }
+    return out;
+  }
+}
+
+/// A hero sprite in a robe dye (see the file comment).
+@immutable
+class DyedHeroImage extends ImageProvider<DyedHeroImage> {
+  final String asset, dye;
+  const DyedHeroImage(this.asset, this.dye);
+
+  @override
+  Future<DyedHeroImage> obtainKey(ImageConfiguration configuration) => SynchronousFuture(this);
+
+  @override
+  ImageStreamCompleter loadImage(DyedHeroImage key, ImageDecoderCallback decode) => OneFrameImageStreamCompleter(
+      HeroDye.image(asset, dye).then((img) => ImageInfo(image: img.clone(), debugLabel: '$asset#$dye')));
+
+  @override
+  bool operator ==(Object other) => other is DyedHeroImage && other.asset == asset && other.dye == dye;
+
+  @override
+  int get hashCode => Object.hash(asset, dye);
+}

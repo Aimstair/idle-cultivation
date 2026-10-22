@@ -181,6 +181,21 @@ char art/masters/hero_official/[mf]_meditate_cutout.png 640
 char art/masters/hero_official/[mf]_mortal_meditate_cutout.png 640
 char art/masters/hero_official/[mf]_train_cutout.png 640
 char art/masters/hero_official/[mf]_mortal_train_cutout.png 640
+# realm robes (one per realm, 2026-10-22): MO mortal_*, QC qc_*, QS qs_*, FE the plain names, GC golden_core +
+# gc_*. QC/QS/GC poses are placeholders until the drop folder makes them ("! no match" until then); a hero
+# sprite whose manifest row is not `done` is skipped. Each hero sprite also gets <sprite>_dye.webp (robe-dye
+# mask) and each stand a portrait (hero_<m|f>_<robe>_portrait).
+char art/masters/hero_official/[mf]_qc_stand_cutout.png 520
+char art/masters/hero_official/[mf]_qc_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_qc_battle_cutout.png 340
+char art/masters/hero_official/[mf]_qc_train_cutout.png 640
+char art/masters/hero_official/[mf]_qs_stand_cutout.png 520
+char art/masters/hero_official/[mf]_qs_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_qs_battle_cutout.png 340
+char art/masters/hero_official/[mf]_qs_train_cutout.png 640
+char art/masters/hero_official/[mf]_gc_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_gc_battle_cutout.png 340
+char art/masters/hero_official/[mf]_gc_train_cutout.png 640
 char art/monsters/B[1-4].png
 char art/monsters/m0[1-8]_*.png
 char art/monsters/d1_*.png

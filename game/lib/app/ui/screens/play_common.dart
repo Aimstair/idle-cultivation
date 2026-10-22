@@ -12,6 +12,7 @@ import '../../services/prefs.dart';
 import '../modals/f71_toasts.dart';
 import '../sheets.dart';
 import '../kit/kit.dart';
+import '../vm/hero_look.dart';
 import '../vm/play_vm.dart';
 
 /// The boards place the hero by the untrimmed cutout's box; the M1 sprites are trimmed to alpha.
@@ -33,15 +34,29 @@ Rect heroRect(String sprite, Rect boardBox) {
       boardBox.top + f.bottom * h);
 }
 
-/// A soft coloured glow around a cutout (CSS `filter: drop-shadow(0 0 Rpx color)`).
-Widget glowImage(String path, Rect r, Color glow, double radius, {ColorFilter? filter}) => Stack(clipBehavior: Clip.none, children: [
+/// A soft coloured glow around a cutout (CSS `filter: drop-shadow(0 0 Rpx color)`). [path] may be a dyed
+/// hero sprite (kit/hero_image.dart); a hero placed by `heroFit` passes BoxFit.contain at the bottom centre.
+Widget glowImage(String path, Rect r, Color glow, double radius, {ColorFilter? filter, BoxFit fit = BoxFit.fill,
+        Alignment alignment = Alignment.center}) =>
+    Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: ImageFiltered(
         imageFilter: ui.ImageFilter.blur(sigmaX: radius / 2, sigmaY: radius / 2, tileMode: TileMode.decal),
-        child: Image.asset(path, width: r.width, height: r.height, fit: BoxFit.fill, color: glow, colorBlendMode: BlendMode.srcIn,
-            errorBuilder: (c, e, s) => const SizedBox()),
+        child: Image.asset(plainPath(path), width: r.width, height: r.height, fit: fit, alignment: alignment, color: glow,
+            colorBlendMode: BlendMode.srcIn, errorBuilder: (c, e, s) => const SizedBox()),
       )),
-      KitImage(path, width: r.width, height: r.height, filter: filter),
+      KitImage(path, width: r.width, height: r.height, filter: filter, fit: fit, alignment: alignment),
     ]);
+
+/// The hero (a [HeroLook]) where the board drew the official sprite [ref] in [refBox] (the board's
+/// untrimmed box): the realm robe's sprite on the same feet line, in the worn dye, with its glow.
+({HeroLook look, Rect box}) placeHero(GameController g, String pose, Rect refBox, {String? refPose}) {
+  final look = heroLook(g.sim, pose);
+  final ref = boardSprite(g.state.female, refPose ?? pose);
+  return (look: look, box: heroFit(look.sprite, ref, heroRect(ref, refBox)));
+}
+
+Widget heroGlow(HeroLook look, Rect r, Color glow, double radius, {ColorFilter? filter}) =>
+    glowImage(look.path, r, glow, radius, filter: filter, fit: BoxFit.contain, alignment: Alignment.bottomCenter);
 
 void soon(BuildContext context, GameController g, String title) {
   g.audio.sfx('ui_tap');

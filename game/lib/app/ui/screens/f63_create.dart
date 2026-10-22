@@ -2,9 +2,9 @@
 // the Hub (route /create). Male / Female in the plain Mortal robe (official art), 7 robe dyes, the
 // name with its brush name (random-name button), Begin. The sim waits (time scale 0) until Begin.
 //
-// Dye art: only the default robe (Moon White & Blue) exists in art/masters/hero_official; the other six
-// swatches are selectable and saved (GameState.dye, in the save), and the preview keeps the default robe until their
-// recoloured masters are made. The board's back arrow leads to the opening cutscene (F62 frame 3); Begin
+// Dyes: the seven swatches are selectable and saved (GameState.dye, in the save); the preview and the
+// two presets recolour the Mortal clothes in the picked dye in code (kit/hero_image.dart, creationDyes
+// maps the swatch to its cosmetic dye; Moon White & Blue is the painted robe). The board's back arrow leads to the opening cutscene (F62 frame 3); Begin
 // goes on to its title card (frame 4).
 
 import 'dart:math' as math;
@@ -23,7 +23,7 @@ class RobeDye {
   final String id;
   final Color light, dark;
   final double split;
-  /// True when the recoloured hero art exists (only the default robe so far).
+  /// True for the painted robe (Moon White & Blue = Royal Blue); the others are recoloured in code.
   final bool hasArt;
   const RobeDye(this.id, this.light, this.dark, this.split, {this.hasArt = false});
 }
@@ -128,7 +128,8 @@ class _F63CreateState extends State<F63Create> {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     final bn = brushOf(name.text);
-    final hero = female ? 'hero_f_mortal_stand' : 'hero_m_mortal_stand';
+    final cosDye = creationDyes[dye];
+    final hero = dyedPath(Art.char(female ? 'hero_f_mortal_stand' : 'hero_m_mortal_stand'), cosDye);
     final heroW = female ? 416 * 777 / 1448 : 195.0;
     final hut = groundById('humble_hut');
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
@@ -159,7 +160,7 @@ class _F63CreateState extends State<F63Create> {
       }))),
       Positioned(left: 123, top: 514, child: IgnorePointer(child: Container(width: 144, height: 24,
           decoration: const BoxDecoration(color: Color(0x731A0804), borderRadius: BorderRadius.all(Radius.elliptical(72, 12)))))),
-      Positioned(left: 195 - heroW / 2, top: 114, width: heroW, height: 416, child: IgnorePointer(child: _glow(Art.char(hero), heroW, 416))),
+      Positioned(left: 195 - heroW / 2, top: 114, width: heroW, height: 416, child: IgnorePointer(child: _glow(hero, heroW, 416))),
       Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(clipBehavior: Clip.none, children: [
             for (final (i, m) in const [(120.0, 470.0, 0.0), (260.0, 480.0, 1.4), (200.0, 500.0, 2.8), (300.0, 440.0, 3.9)].indexed)
               Builder(key: ValueKey(i), builder: (_) {
@@ -174,9 +175,9 @@ class _F63CreateState extends State<F63Create> {
       // presets: male / female
       Positioned(left: 0, width: 390, top: 106, child: Text(t.crChoose.toUpperCase(), textAlign: TextAlign.center,
           style: lbl().copyWith(letterSpacing: 2))),
-      Positioned(left: 10, top: 150, child: _Preset(label: t.crMale, sprite: 'hero_m_mortal_stand', on: !female,
+      Positioned(left: 10, top: 150, child: _Preset(label: t.crMale, sprite: dyedPath(Art.char('hero_m_mortal_stand'), cosDye), on: !female,
           crop: const Rect.fromLTWH(-36, -23, 118, 251), semantics: female ? t.crMale : t.crSelected(t.crMale), onTap: () => _pick(false))),
-      Positioned(left: 296, top: 150, child: _Preset(label: t.crFemale, sprite: 'hero_f_mortal_stand', on: female,
+      Positioned(left: 296, top: 150, child: _Preset(label: t.crFemale, sprite: dyedPath(Art.char('hero_f_mortal_stand'), cosDye), on: female,
           crop: const Rect.fromLTWH(-42, -22, 120, 223), semantics: female ? t.crSelected(t.crFemale) : t.crFemale, onTap: () => _pick(true))),
 
       // robe dyes
@@ -243,7 +244,7 @@ class _F63CreateState extends State<F63Create> {
   Widget _glow(String path, double w, double h) => Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: ImageFiltered(
           imageFilter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7, tileMode: TileMode.decal),
-          child: Image.asset(path, width: w, height: h, fit: BoxFit.fill, color: const Color(0x80FFE2AA), colorBlendMode: BlendMode.srcIn,
+          child: Image.asset(plainPath(path), width: w, height: h, fit: BoxFit.fill, color: const Color(0x80FFE2AA), colorBlendMode: BlendMode.srcIn,
               errorBuilder: (c, e, s) => const SizedBox()),
         )),
         KitImage(path, width: w, height: h),
@@ -257,7 +258,9 @@ const _dice = GlyphDef(strokes: ['M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-10a4 4
 
 /// `.pres`: the 76 px portrait ring with the label under it; jade ring + check when chosen.
 class _Preset extends StatelessWidget {
-  final String label, sprite, semantics;
+  final String label, semantics;
+  /// The Art.char path (maybe dyed).
+  final String sprite;
   final bool on;
   final Rect crop;
   final VoidCallback onTap;
@@ -279,7 +282,7 @@ class _Preset extends StatelessWidget {
       child: ClipOval(child: DecoratedBox(
         decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
         child: Stack(clipBehavior: Clip.hardEdge, children: [
-          Positioned(left: crop.left, top: crop.top, width: crop.width, height: crop.height, child: KitImage(Art.char(sprite), width: crop.width, height: crop.height)),
+          Positioned(left: crop.left, top: crop.top, width: crop.width, height: crop.height, child: KitImage(sprite, width: crop.width, height: crop.height)),
           Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle,
               border: Border.all(color: on ? K.jade1 : const Color(0xE6E8B657), width: 2.5)))),
         ]),

@@ -42,6 +42,8 @@ import '../ui/screens/f65_memory.dart';
 import '../ui/screens/f54_quests.dart';
 import '../ui/screens/f56_leaderboards.dart';
 import '../ui/screens/f68_mail.dart';
+import '../env.dart';
+import '../ui/screens/dev_dyes.dart';
 import '../ui/screens/f37_pets.dart';
 import '../ui/screens/f38_pet_detail.dart';
 import '../ui/screens/f44_fields.dart';
@@ -119,6 +121,8 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/wheel', pageBuilder: (c, s) => NoTransitionPage(child: F59Wheel(g, odds: s.uri.queryParameters['odds'] == '1'))),
           ],
         ),
+        // dev: the robe-dye check sheet, full window (screens/dev_dyes.dart)
+        if (Env.current.debugTools) GoRoute(path: '/dev/dyes', pageBuilder: (c, s) => const NoTransitionPage(child: DevDyes())),
       ],
     );
 }

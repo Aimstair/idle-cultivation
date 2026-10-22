@@ -21,10 +21,9 @@ class F02Train extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     final vm = PlayVm(g, t);
-    final s = g.state;
     final ground = vm.trainGround;
-    final hero = s.female ? 'hero_f_stand' : 'hero_m_stand';
-    final heroBox = heroRect(hero, const Rect.fromLTWH(90, 178, 210, 315));
+    // the training pose in the realm robe and worn dye (vm/hero_look.dart), where the board stands the hero
+    final (look: hero, box: heroBox) = placeHero(g, 'train', const Rect.fromLTWH(90, 178, 210, 315), refPose: 'stand');
     final cur = vm.stage(vm.bodyStage);
 
     return SizedBox(
@@ -60,7 +59,7 @@ class F02Train extends StatelessWidget {
           label: t.trainHeroTapLabel,
           child: HeroTap(
             g,
-            child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x99968CDC), 12, filter: saturate(.92)) /* worn aura (vm/cosmetics_vm.dart) */,
+            child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x99968CDC), 12, filter: saturate(.92)) /* worn aura (vm/cosmetics_vm.dart) */,
           ),
         )),
         // meridian chart over the body: tempered layers glow

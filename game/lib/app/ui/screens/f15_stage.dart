@@ -12,6 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
 import 'f13_region.dart' show BeatSeal;
@@ -287,7 +288,7 @@ class _F15StageState extends State<F15Stage> {
       out.add(Positioned(left: c.dx + 10, top: c.dy - 30, child: const IgnorePointer(child: MiniBeatSeal())));
     }
     if (mineIsHere) {
-      out.add(Positioned(left: c.dx - 20, top: c.dy - 84, child: IgnorePointer(child: PlayerPin(portrait: Art.char(g.state.female ? 'hero_f_portrait' : 'hero_m_portrait')))));
+      out.add(Positioned(left: c.dx - 20, top: c.dy - 84, child: IgnorePointer(child: PlayerPin(portrait: heroLook(g.sim, 'portrait').path))));
     }
     out.add(Positioned(left: c.dx - 120, top: c.dy + (current ? 34 : 30), width: 240, child: IgnorePointer(child: Column(children: [
       RegionBanner(width: current ? 136 : 170, child: St(zone.name, size: 12, color: open ? K.white : K.muted)),

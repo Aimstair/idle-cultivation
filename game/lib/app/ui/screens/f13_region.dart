@@ -13,6 +13,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
 import 'play_common.dart';
@@ -331,7 +332,7 @@ class _F13RegionState extends State<F13Region> {
       _sub(t, p, open),
     ]))));
     if (here) {
-      out.add(Positioned(left: at.dx - 20, top: at.dy - 128, child: IgnorePointer(child: PlayerPin(portrait: Art.char(g.state.female ? 'hero_f_portrait' : 'hero_m_portrait')))));
+      out.add(Positioned(left: at.dx - 20, top: at.dy - 128, child: IgnorePointer(child: PlayerPin(portrait: heroLook(g.sim, 'portrait').path))));
     }
     return out;
   }

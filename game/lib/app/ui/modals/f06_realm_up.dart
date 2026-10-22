@@ -67,8 +67,8 @@ class F06RealmUp extends StatelessWidget {
       poolMax = s.qiMax;
     }
     final essence = (d['essence'] as num?)?.toInt() ?? 0, jade = (d['jade'] as num?)?.toInt() ?? 0;
-    final hero = body ? heroId(s, 'stand') : heroId(s, 'golden_core');
-    final heroBox = spriteRect(hero, const Rect.fromLTWH(77, 112, 236, 354));
+    // the new realm's robe (vm/hero_look.dart) where the board shows the Golden Core robe
+    final (look: hero, box: heroBox) = modalHero(g.sim, 'stand', const Rect.fromLTWH(77, 112, 236, 354), refPose: body ? 'stand' : 'golden_core');
 
     return SizedBox(
       width: 390,
@@ -94,7 +94,7 @@ class F06RealmUp extends StatelessWidget {
             ])))),
         // the cultivator
         Positioned.fromRect(rect: heroBox, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(
-            offset: Offset(0, Kf.bob(tm, 4)), child: _glowSprite(Art.char(hero), heroBox.size))))),
+            offset: Offset(0, Kf.bob(tm, 4)), child: _glowSprite(hero.path, heroBox.size))))),
         Positioned(left: 169, top: 232, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 2.6),
             child: const RadialGlow(width: 52, height: 52, colors: [Color(0xF2FFFADC), Color(0x00FFD678)]))))),
         // motes
@@ -277,10 +277,10 @@ class F06RealmUp extends StatelessWidget {
   Widget _glowSprite(String path, Size size) => Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: ImageFiltered(
           imageFilter: ui.ImageFilter.blur(sigmaX: 9, sigmaY: 9, tileMode: TileMode.decal),
-          child: Image.asset(path, width: size.width, height: size.height, fit: BoxFit.fill, color: const Color(0xBFFFECBE), colorBlendMode: BlendMode.srcIn,
-              errorBuilder: (c, e, s) => const SizedBox()),
+          child: Image.asset(plainPath(path), width: size.width, height: size.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter,
+              color: const Color(0xBFFFECBE), colorBlendMode: BlendMode.srcIn, errorBuilder: (c, e, s) => const SizedBox()),
         )),
-        KitImage(path, width: size.width, height: size.height),
+        KitImage(path, width: size.width, height: size.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter),
       ]);
 }
 

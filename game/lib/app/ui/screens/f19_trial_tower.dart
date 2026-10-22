@@ -12,7 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
-import '../vm/modal_vm.dart' show fmtInt, heroId, spriteRect;
+import '../vm/modal_vm.dart' show fmtInt, modalHero;
 import '../vm/battle_vm.dart' show elemDisc;
 import 'life_common.dart';
 import 'play_common.dart';
@@ -226,8 +226,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
   Widget _stage(L10n t, int next, List<String> foes, double hpPct, double qiPct) {
     final m = monsters[foes.first]!;
     final boss = m.isBoss;
-    final hero = heroId(g.state, 'battle');
-    final hb = spriteRect(hero, const Rect.fromLTWH(34, 42, 106, 159));
+    final (look: hero, box: hb) = modalHero(g.sim, 'battle', const Rect.fromLTWH(34, 42, 106, 159)); // realm robe + dye
     // the board's two foes (104 x 94 and 94 x 85, mirrored to face the hero); a third stands behind
     final boxes = boss
         ? const [Rect.fromLTWH(196, 40, 170, 156)]
@@ -253,7 +252,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
       // shadows on the hall floor
       for (final r in const [Rect.fromLTWH(36, 190, 104, 16), Rect.fromLTWH(214, 192, 88, 16), Rect.fromLTWH(286, 196, 84, 16)])
         Positioned.fromRect(rect: r, child: const RadialGlow(width: 1, height: 1, colors: [Color(0x99140820), Color(0x00140820)])),
-      Positioned.fromRect(rect: hb, child: IgnorePointer(child: glowImage(Art.char(hero), Rect.fromLTWH(0, 0, hb.width, hb.height),
+      Positioned.fromRect(rect: hb, child: IgnorePointer(child: heroGlow(hero, Rect.fromLTWH(0, 0, hb.width, hb.height),
           const Color(0x59FFECBE), 10))),
       for (final (i, r) in boxes.indexed)
         Positioned.fromRect(rect: r, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(

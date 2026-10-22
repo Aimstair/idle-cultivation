@@ -111,7 +111,8 @@ def ordered_queue(rows):
 
     q = [r for r in rows if r["status"] in ("todo", "redo") and ready(r)]
     order = {r["id"]: i for i, r in enumerate(rows)}
-    q.sort(key=lambda r: (r["status"] != "redo", not is_hero(r), r["milestone"], r["id"] not in is_base, order[r["id"]]))
+    # hero rows (Sheet A+, realm robes) always come first, then redos, then by milestone with bases first
+    q.sort(key=lambda r: (not is_hero(r), r["status"] != "redo", r["milestone"], r["id"] not in is_base, order[r["id"]]))
     return q
 
 

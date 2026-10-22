@@ -20,10 +20,9 @@ class F01Hub extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     final vm = PlayVm(g, t);
-    final s = g.state;
     final ground = vm.meditateGround;
-    final hero = s.female ? 'hero_f_meditate' : 'hero_m_meditate';
-    final heroBox = heroRect(hero, const Rect.fromLTWH(70, 208, 250, 344));
+    // the realm robe in the worn dye (vm/hero_look.dart), on the board's feet line
+    final (look: hero, box: heroBox) = placeHero(g, 'meditate', const Rect.fromLTWH(70, 208, 250, 344));
 
     return SizedBox(
       width: 390,
@@ -58,7 +57,7 @@ class F01Hub extends StatelessWidget {
                 label: t.heroTapLabel,
                 child: HeroTap(
                   g,
-                  child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x8CFFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */,
+                  child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x8CFFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */,
                 ),
               ),
             ))),

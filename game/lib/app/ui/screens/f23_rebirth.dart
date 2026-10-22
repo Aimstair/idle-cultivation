@@ -18,6 +18,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
 import '../vm/life_fixture.dart';
+import '../vm/hero_look.dart';
 import 'life_common.dart';
 import 'play_common.dart';
 
@@ -106,7 +107,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
             _seeded = true;
             if (fx?.holdAt != null) _hold.value = fx!.holdAt! / 2;
           }
-          if (_jack != null) return _JackpotView(jp: _jp, j: _jack!, onSkip: _jack!.skippable ? () => _jp.value = 1 : null, t: t, female: g.state.female);
+          if (_jack != null) return _JackpotView(jp: _jp, j: _jack!, onSkip: _jack!.skippable ? () => _jp.value = 1 : null, t: t, female: g.state.female, hero: heroLook(g.sim, 'meditate'));
           final pv = sim.rebirthPreview;
           final s = g.state;
           final body = sim.bodyUnlocked ? '${bodyStages[s.bodyStage.clamp(0, bodyStages.length - 1)].name} ${s.bodyLayer}' : t.lfMortalBody;
@@ -134,7 +135,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
               ]), style: baloo(12, color: K.cream, height: 1.2)),
             ]))),
             // the wheel
-            Positioned(left: 85, top: 64, width: 220, height: 220, child: IgnorePointer(child: _Wheel(female: s.female))),
+            Positioned(left: 85, top: 64, width: 220, height: 220, child: IgnorePointer(child: _Wheel(female: s.female, hero: heroLook(g.sim, 'meditate')))),
             Positioned(left: 0, right: 0, top: 290, child: Center(child: _advice(t, pv))),
             // you will gain
             Positioned(left: 14, top: 318, width: 362, height: 112, child: Semantics(label: t.lfYouWillGain, child: KitWindow(child: Stack(
@@ -357,13 +358,15 @@ const _pur = LinG([(0, K.karma1), (.5, K.karma2), (1, K.karma3)], x2: 1, y2: 1);
 
 class _Wheel extends StatelessWidget {
   final bool female;
-  const _Wheel({required this.female});
+  final HeroLook hero; // the realm robe in the worn dye (vm/hero_look.dart)
+  const _Wheel({required this.female, required this.hero});
   static final _knobs = [(120.0, 24.0), (120.0, 216.0), (37.0, 72.0), (203.0, 72.0), (37.0, 168.0), (203.0, 168.0)];
   @override
   Widget build(BuildContext context) => Looping(builder: (c, tm) {
         Widget layer(List<Shape> sh, double angle) => Positioned.fill(child: Transform.rotate(angle: angle,
             child: ShapeArt(sh, viewBox: const Size(240, 240), width: 220, height: 220)));
-        final hero = female ? 'hero_f_meditate' : 'hero_m_meditate';
+        final ref = boardSprite(female, 'meditate');
+        final hb = heroFit(hero.sprite, ref, const Rect.fromLTWH(0, 0, 96, 132));
         return Stack(clipBehavior: Clip.none, children: [
           ShapeArt([Shape(circlePath(120, 120, 112), fill: _hub)], viewBox: const Size(240, 240), width: 220, height: 220),
           layer([Shape(circlePath(120, 120, 108), stroke: _pur, width: 10, opacity: .9)], Kf.spin(tm, 60)),
@@ -381,8 +384,8 @@ class _Wheel extends StatelessWidget {
               const [6, 12, 22, 12], K.karma1.withValues(alpha: .9), 220 / 240)))),
           ShapeArt([Shape(circlePath(120, 120, 50), fill: const Color(0xFF1A1030), stroke: K.rose, width: 2, opacity: .55)],
               viewBox: const Size(240, 240), width: 220, height: 220),
-          Positioned(left: 62, top: 52 + Kf.bob(tm, 4), child: Opacity(opacity: .95,
-              child: glowImage(Art.char(hero), const Rect.fromLTWH(0, 0, 96, 132), const Color(0xBFEAD8FF), 14))),
+          Positioned(left: 62 + hb.left, top: 52 + hb.top + Kf.bob(tm, 4), child: Opacity(opacity: .95,
+              child: heroGlow(hero, hb, const Color(0xBFEAD8FF), 14))),
           Positioned(left: 0, right: 0, top: 0, child: Text('轮回', textAlign: TextAlign.center,
               style: brush(17, color: K.goldEdge).copyWith(letterSpacing: 6, shadows: KOutline.glyph))),
           const MoteLayer([Mote.violet(90, 140, 0), Mote(120, 136, 1.1), Mote.violet(138, 150, 2.2), Mote(76, 158, 3.3), Mote.violet(106, 164, 4.1)],
@@ -423,7 +426,8 @@ class _JackpotView extends StatelessWidget {
   final VoidCallback? onSkip;
   final L10n t;
   final bool female;
-  const _JackpotView({required this.jp, required this.j, required this.onSkip, required this.t, required this.female});
+  final HeroLook hero;
+  const _JackpotView({required this.jp, required this.j, required this.onSkip, required this.t, required this.female, required this.hero});
 
   static double _seg(double v, double a, double b) => ((v - a) / (b - a)).clamp(0.0, 1.0);
 
@@ -441,7 +445,7 @@ class _JackpotView extends StatelessWidget {
           final count = Curves.easeOut.transform(_seg(s, 2.8, 4.2));
           final newborn = _seg(s, 4.4, 5.0);
           final words = _seg(s, 4.8, 5.3) * (1 - _seg(s, 5.9, 6.2));
-          final hero = female ? 'hero_f_meditate' : 'hero_m_meditate';
+          final hb = heroFit(hero.sprite, boardSprite(female, 'meditate'), const Rect.fromLTWH(120, 316, 150, 206));
           const orbX = 195.0;
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             const Positioned.fill(child: ColoredBox(color: Color(0xFF0C0618))),
@@ -450,8 +454,8 @@ class _JackpotView extends StatelessWidget {
             Positioned(left: 45, top: 270, child: Opacity(opacity: (.4 + .6 * flare) * (1 - dissolve),
                 child: Transform.scale(scale: 1 + .5 * flare, child: const RadialGlow(width: 300, height: 300,
                     colors: [Color(0xE6FFE7A0), Color(0x59C9B8FF), Color(0x00C9B8FF)], stops: [0, .5, 1])))),
-            Positioned(left: 120, top: 316, child: Opacity(opacity: 1 - dissolve,
-                child: KitImage(Art.char(hero), width: 150, height: 206))),
+            Positioned.fromRect(rect: hb, child: Opacity(opacity: 1 - dissolve,
+                child: KitImage(hero.path, width: hb.width, height: hb.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter))),
             // 2 · motes rising from the dissolving body
             if (dissolve > 0 && s < 3.4)
               for (var i = 0; i < 14; i++)

@@ -51,8 +51,8 @@ class _F21State extends State<F21Tribulation> {
     }
     final d = p.def;
     final into = realmAt(d.intoRealm), from = realmAt(d.intoRealm - 1);
-    final hero = heroId(s, 'golden_core');
-    final heroBox = spriteRect(hero, const Rect.fromLTWH(140, 236, 110, 165));
+    // the current realm robe and dye (vm/hero_look.dart) where the board stands the Golden Core robe
+    final (look: hero, box: heroBox) = modalHero(sim, 'stand', const Rect.fromLTWH(140, 236, 110, 165), refPose: 'golden_core');
     final cool = p.cooldown > 0;
     final healN = p.healingPills;
     final first = !s.tribCleared.contains(d.id);
@@ -94,7 +94,8 @@ class _F21State extends State<F21Tribulation> {
           return Opacity(opacity: b.opacity, child: Transform.scale(scale: b.scale,
               child: const RadialGlow(width: 150, height: 150, colors: [Color(0x73FFE7A0), Color(0x00FFE7A0)])));
         }))),
-        Positioned.fromRect(rect: heroBox, child: KitImage(Art.char(hero), width: heroBox.width, height: heroBox.height, semanticLabel: t.tribHeroLabel(s.name))),
+        Positioned.fromRect(rect: heroBox, child: KitImage(hero.path, width: heroBox.width, height: heroBox.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter,
+            semanticLabel: t.tribHeroLabel(s.name))),
         const Positioned(left: 140, top: 392, child: IgnorePointer(child: RadialGlow(width: 110, height: 14, colors: [Color(0xB30A0414), Color(0x000A0414)]))),
         Positioned(left: 262, top: 300, child: _chip(t.tribRealmBody(realmShortLevel(s.realm, s.level), bodyLevel(t, s.bodyStage, s.bodyLayer)), K.goldEdge, K.goldRim,
             const EdgeInsets.fromLTRB(7, 3, 7, 3))),
@@ -339,12 +340,15 @@ class ImageFilteredGlow extends StatelessWidget {
   final String path;
   final Color color;
   final double sigma, width, height;
-  const ImageFilteredGlow({super.key, required this.path, required this.color, required this.sigma, required this.width, required this.height});
+  final BoxFit fit;
+  final Alignment alignment;
+  const ImageFilteredGlow({super.key, required this.path, required this.color, required this.sigma, required this.width, required this.height,
+      this.fit = BoxFit.fill, this.alignment = Alignment.center});
   @override
   Widget build(BuildContext context) => ImageFiltered(
         imageFilter: blurFilter(sigma),
-        child: Image.asset(path, width: width, height: height, fit: BoxFit.fill, color: color, colorBlendMode: BlendMode.srcIn,
-            errorBuilder: (c, e, s) => const SizedBox()),
+        child: Image.asset(plainPath(path), width: width, height: height, fit: fit, alignment: alignment, color: color,
+            colorBlendMode: BlendMode.srcIn, errorBuilder: (c, e, s) => const SizedBox()),
       );
 }
 

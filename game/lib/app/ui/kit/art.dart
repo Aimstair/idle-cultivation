@@ -11,6 +11,7 @@
 
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
+import 'hero_image.dart';
 import 'tokens.dart';
 
 abstract final class Art {
@@ -36,8 +37,10 @@ class KitImage extends StatelessWidget {
   const KitImage(this.path, {super.key, this.width, this.height, this.fit = BoxFit.fill, this.opacity = 1,
       this.dropShadow, this.dropColor = K.shadow40, this.filter, this.alignment = Alignment.center, this.semanticLabel});
 
-  Widget _img(BuildContext context, {Color? tint}) => Image.asset(
-        path,
+  // a dyed hero sprite (`...webp#dye=vermilion`, hero_image.dart) is recoloured in code; its shadow and
+  // tint only need the plain shape
+  Widget _img(BuildContext context, {Color? tint}) => Image(
+        image: tint == null ? kitProvider(path) : AssetImage(plainPath(path)),
         width: width,
         height: height,
         fit: fit,

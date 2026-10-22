@@ -9,6 +9,7 @@ import '../../../core/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 
 class F12World extends StatefulWidget {
@@ -144,7 +145,7 @@ class _F12WorldState extends State<F12World> {
         semantics: label,
         child: _Medallion(w, size: size, locked: !unlocked, cleared: cleared && !here),
       )),
-      if (here) Positioned(left: x + (-20), top: y + (-86), child: PlayerPin(portrait: Art.char(g.state.female ? 'hero_f_portrait' : 'hero_m_portrait'))),
+      if (here) Positioned(left: x + (-20), top: y + (-86), child: PlayerPin(portrait: heroLook(g.sim, 'portrait').path)),
     ];
   }
 
