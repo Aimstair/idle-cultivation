@@ -78,8 +78,8 @@ class FurnaceDef {
 /// M1 furnaces; the Earth-Fire Furnace (Alchemy 55, Starsilver) and the Heavenly Cauldron are v1.0+.
 const furnaces = <FurnaceDef>[
   FurnaceDef('clay', 'Clay Furnace', 1, 0, {}, 0, 0, 1.0, 1),
-  FurnaceDef('bronze', 'Bronze Furnace', 15, 5000, {'copper_ore': 50, 'iron_ore': 20}, 0.05, 0.02, 0.9, 1),
-  FurnaceDef('spirit', 'Spirit Furnace', 35, 300000, {'spirit_crystal': 30, 'thunder_crystal': 10}, 0.08, 0.04, 0.8, 2),
+  FurnaceDef('bronze', 'Bronze Furnace', 15, 10000, {'copper_ore': 50, 'iron_ore': 20}, 0.05, 0.02, 0.9, 1),
+  FurnaceDef('spirit', 'Spirit Furnace', 35, 750000, {'spirit_crystal': 30, 'thunder_crystal': 10}, 0.08, 0.04, 0.8, 2),
 ];
 
 /// Fuel (optional): 3 wood a craft; +2% success and +1% quality shift per wood tier, up to the recipe's tier.
@@ -103,8 +103,12 @@ const forgeGreatBoss = [MapEntry('viper_fang', 2), MapEntry('flame_ape_blood', 1
 const forgeLevel = [1, 15, 30];
 const forgeSeconds = <double>[30.0, 60, 120];
 const forgeXp = <double>[20.0, 60, 180];
-/// Spirit Stones per craft: 100 at T1, ×7 per tier (board F45: a T2 Jian costs 700).
-const forgeStonesT1 = 100.0;
+/// Spirit Stones per craft: 300 at T1 (a Spirit sword's Pavilion price before 2026-10-22: forging
+/// guarantees at least Spirit), ×7 per tier. Board F45's sample "a T2 Jian costs 700" predates the retune.
+const forgeStonesT1 = 300.0;
+/// Spirit Stones to forge a pickaxe (a permanent tool, kept through Rebirth): 1,500 at T1, ×7 per tier
+/// (Iron 10.5K, Spirit Crystal 73.5K, Ice Jade 514.5K).
+const toolStonesT1 = 1500.0;
 /// Quantities at T1 scale ×1.5 per tier, rounded up (board F45: T2 Jian = 15 ore, 6 wood, 5 cores).
 const forgeQtyGrowth = 1.5;
 
@@ -147,7 +151,9 @@ const forgeSmithLevel = 99, forgeSmithAffixChance = 0.10;
 const forgeXpEnhance = 10.0, forgeXpReforge = 50.0, forgeXpSalvage = 2.0;
 
 /// Reforge I (05-Equipment "Reforging"): 1 Dao Pattern Stone + the +5 enhance stone cost at the tier.
-const reforgeDao = 1, reforgeEnhanceIndex = 4;
+/// Reforge I: 1 Dao Pattern Stone + Spirit Stones = half the item's last enhancement strike at its tier,
+/// at least the +5 strike (index 4), so reforging grows with the item's level (05-Equipment "Reforging").
+const reforgeDao = 1, reforgeEnhanceIndex = 4, reforgeLastStrikeShare = 0.5;
 
 /// A Forge recipe: gear (swords Jian/Saber/Greatsword, armour, accessories) or a pickaxe.
 class ForgeRecipe {
@@ -198,7 +204,7 @@ final List<ForgeRecipe> forgeRecipes = () {
     }
   }
   for (final p in pickaxes.skip(1)) {
-    out.add(ForgeRecipe(p.id, 'tool', p.itemTier, p.materials, forgeStonesT1 * math.pow(7, math.min(p.itemTier, 3) - 1), m2: p.m2));
+    out.add(ForgeRecipe(p.id, 'tool', p.itemTier, p.materials, toolStonesT1 * math.pow(7, p.itemTier - 1), m2: p.m2));
   }
   return out;
 }();

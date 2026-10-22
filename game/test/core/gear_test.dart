@@ -126,15 +126,15 @@ void main() {
     final jian = sim.addItem('iron_jian', rarity: Rarity.spirit, stats: {'dmg': 1.339})!;
     jian.enh = 6;
     var q = sim.enhanceQuote(jian.uid);
-    // board F43: +6 -> +7 costs 300 stones and 5 Refining Stones at 80% success
-    expect(q.stones, 300);
+    // board F43: +6 -> +7 at 80% success with 5 Refining Stones; 3,200 stones at T1 (retuned 2026-10-22)
+    expect(q.stones, 3200);
     expect(q.refining, 5);
     expect(q.chance, closeTo(0.8, 1e-9));
     expect(q.cap, 10);
     expect(sim.effStats(jian)['dmg'], closeTo(1 + 0.339 * 1.12, 1e-9));
     final t3 = sim.addItem('robe_t3', rarity: Rarity.earth, stats: {'hp': 600, 'def': 37.5})!;
     q = sim.enhanceQuote(t3.uid);
-    expect(q.stones, 25 * 49);
+    expect(q.stones, 60 * 49);
     expect(q.refining, 3);
     t3.enh = 5;
     expect(sim.effStats(t3)['hp'], closeTo(600 * 1.20, 1e-9));
@@ -148,7 +148,7 @@ void main() {
       final r = sim.enhance(jian.uid);
       if (r == 'fail') {
         fails++;
-        expect(sim.s.stones, closeTo(stones - 150, 1e-6), reason: 'half the stones come back');
+        expect(sim.s.stones, closeTo(stones - 1600, 1e-6), reason: 'half the stones come back');
         expect(jian.fails, fails);
         expect(sim.enhanceQuote(jian.uid).chance, closeTo(math.min(1, 0.8 + 0.1 * fails), 1e-9));
       }
@@ -167,7 +167,7 @@ void main() {
     final sim = gcHero();
     final a = sim.addItem('iron_jian', rarity: Rarity.spirit, stats: {'dmg': 1.3})!..enh = 6;
     final b = sim.addItem('thunder_crystal_jian', rarity: Rarity.spirit, stats: {'dmg': 1.4})!;
-    expect(sim.transferCost(a.uid, b.uid), closeTo(0.2 * (25 + 40 + 60 + 90 + 130 + 200) * 49, 1e-6));
+    expect(sim.transferCost(a.uid, b.uid), closeTo(0.2 * (60 + 100 + 160 + 260 + 420 + 1600) * 49, 1e-6));
     sim.s.stones = 1e6;
     expect(sim.transferEnhance(a.uid, b.uid), true);
     expect(b.enh, 6);

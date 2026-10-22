@@ -11,9 +11,10 @@ Sim at(int realm, int level) => Sim(GameState()
   ..clock = () => 1760000000000;
 
 void main() {
-  test('F45: Spirit Steel Jian = T2 · Forging 15 · 1 min · +60 XP · 15 ore, 6 wood, 5 cores, 700 stones; odds at Forging 28', () {
+  test('F45: Spirit Steel Jian = T2 · Forging 15 · 1 min · +60 XP · 15 ore, 6 wood, 5 cores, 2,100 stones; odds at Forging 28', () {
     final r = forgeRecipe('spirit_steel_jian')!;
-    expect([r.tier, r.level, r.seconds, r.xp, r.stones], [2, 15, 60, 60, 700]);
+    // 300 stones at T1, ×7 per tier (retuned 2026-10-22; the board's sample said 700)
+    expect([r.tier, r.level, r.seconds, r.xp, r.stones], [2, 15, 60, 60, 2100]);
     expect(r.inputs, {'iron_ore': 15, 'ironwood': 6, 'beast_core_t2': 5});
     final sim = at(4, 4);
     sim.s.skillLv['forging'] = 28;
@@ -39,12 +40,14 @@ void main() {
     expect(made.length, 2);
     expect(made.first.src, 'Forged');
     expect(made.first.stats['dmg'], isNotNull);
-    expect(sim.s.stones, 10000 - 200);
+    expect(sim.s.stones, 10000 - 600);
     expect(sim.count('copper_ore'), 10);
     expect(sim.skillXpInto('forging') + (sim.skillLevel('forging') - 1) * 1000, greaterThan(0));
     // the Iron Pickaxe needs Forging 15
     expect(sim.jobBlockReason(Job('forging', 'iron_pickaxe')), 'Needs Forging 15');
     sim.s.skillLv['forging'] = 15;
+    expect(forgeRecipe('iron_pickaxe')!.stones, 10500, reason: 'tools: 1,500 at T1, ×7 per tier');
+    sim.s.stones = 20000;
     sim.addItem('iron_ore', count: 20);
     sim.addItem('ironwood', count: 10);
     expect(sim.startForging(0, 'iron_pickaxe'), true);
@@ -57,14 +60,14 @@ void main() {
   test('missing materials stop the job; nothing is taken', () {
     final sim = at(3, 1);
     sim.s.stones = 50;
-    expect(sim.forgeMissing(forgeRecipe('iron_jian')!), {'copper_ore': 10.0, 'spirit_wood': 4.0, 'beast_core_t1': 3.0, 'stones': 50.0});
+    expect(sim.forgeMissing(forgeRecipe('iron_jian')!), {'copper_ore': 10.0, 'spirit_wood': 4.0, 'beast_core_t1': 3.0, 'stones': 250.0});
     sim.startForging(0, 'iron_jian');
     sim.advance(1);
     expect(sim.s.workers[0].idle, true);
     expect(sim.s.stones, 50);
   });
 
-  test('F43/F46: an enhance strike gives 10 × tier XP; Reforge I costs 1 Dao Pattern Stone + the +5 enhance cost (T3: 6,370)', () {
+  test('F43/F46: an enhance strike gives 10 × tier XP; Reforge I costs 1 Dao Pattern Stone + the +5 strike or half the last one (T3: 20,580)', () {
     final sim = at(4, 1);
     sim.s.stones = 100000;
     sim.addItem('refining_stone', count: 20);
@@ -74,7 +77,10 @@ void main() {
     final robe = sim.addGear('robe_t3', Rarity.earth)!;
     final key = robe.affixes.keys.first;
     final q = sim.reforgeQuote(robe.uid, key);
-    expect(q.stones, 6370);
+    expect(q.stones, 420 * 49);
+    robe.enh = 10;
+    expect(sim.reforgeQuote(robe.uid, key).stones, 0.5 * 25600 * 49, reason: 'half the +10 strike');
+    robe.enh = 0;
     expect(q.xp, 150);
     expect(q.blocked, 'Needs a Dao Pattern Stone');
     sim.addItem('dao_pattern_stone', count: 2);

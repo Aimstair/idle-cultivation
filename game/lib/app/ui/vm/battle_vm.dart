@@ -254,7 +254,7 @@ class BattleVm {
       final off = i < s.artModes.length && s.artModes[i] == artModeOff;
       final veil = cd > 0 ? (cd / full).clamp(0.0, 1.0) : (noQi || off) ? 1.0 : 0.0;
       final ready = cd <= 0 && !noQi && !off;
-      final costTxt = '${(cost * 100).toStringAsFixed(cost * 100 % 1 == 0 ? 0 : 1)}%';
+      final costTxt = fmtNum(cost * s.qiMax); // absolute Qi: art costs are small fractions of Max Qi
       out.add(SkillVm(
         name: a.name,
         icon: Art.ui(a.icon),

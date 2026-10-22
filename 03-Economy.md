@@ -90,7 +90,7 @@ Two tracks feed stats, so neither can be skipped:
 
 - A major **Qi** breakthrough multiplies ATK by **×2.5** from Foundation Establishment on. The three short opening-realm gates (MO→QC, QC→QS, QS→FE) give **×1.35** each ([content/01-Realms](content/01-Realms.md)).
 - A **Body** stage breakthrough multiplies DEF by **×1.4** (exceptions: Diamond Vajra Body ×1.6, Immortal Body ×1.8, per [content/02-Body](content/02-Body.md)). Max HP jumps to the new stage's base.
-- **Combat arts cost a % of Max Qi** (3–10%), and monster damage is tuned as a % of the intended Max HP, so the shared pools scale naturally.
+- **Combat arts cost a % of Max Qi** (0.015–0.05% per cast since 2026-10-22, [content/06-Techniques](content/06-Techniques.md)), and monster damage is tuned as a % of the intended Max HP, so the shared pools scale naturally.
 - **Exercise mastery** (levels 1–99): +1% of its stat per level, so a maxed exercise gives about +99%, permanently (kept through rebirth).
 - Gear adds about 40–60% on top of base at the intended map tier. This makes gear matter without overriding realms.
 
@@ -249,14 +249,30 @@ so Golden Core gives 2, Nascent Soul 2+3 = **5**, Soul Formation **9**, Void Bre
 ## Spirit Stone Flow (per hour, intended)
 | Realm | Income (combat + salvage) | Main sinks |
 |---|---|---|
-| MO–QS | ~200 | Starter gear, worker slot |
-| Foundation Est. | ~2,000 | Enhance +1…+5, Mining nodes |
-| Golden Core | ~15,000 | Enhance +6…+10, alchemy furnace upgrades |
-| Nascent Soul | ~100,000 | Enhance +11…+15, reforging, field plots |
+| MO–QS | ~200 | Starter gear, Pavilion Mortal swords |
+| Foundation Est. | ~2,000 | Enhance +1…+5, Bronze Furnace, Iron Pickaxe, forging |
+| Golden Core | ~15,000 (measured far higher, below) | Enhance +6…+10 (×2 per level), reforging, Spirit Furnace, field plots, Pavilion Earth swords |
+| Nascent Soul | ~100,000 | Enhance +11…+15, pet evolution, soil |
 
-Target: the player can afford **roughly 1 meaningful stone purchase per check-in**.
+Target: the player can afford **roughly 1 meaningful stone purchase per check-in**, through the whole life.
 From SF onward, extrapolate at about **×7 per tier**. Per-kill values are in [content/03-Combat-Maps](content/03-Combat-Maps.md), tuned so about 360 kills/h reproduces this table.
-**Known pressure point:** fully enhancing six T2 items to +5 costs about 14.5k stones, against about 12k earned during FE. Enhancement Transfer ([content/05-Equipment](content/05-Equipment.md)) softens this. Verify it in the balancing spreadsheet.
+
+**Measured (pacing bot, 2026-10-22, seeds 1–6, default combat settings):** income is much higher than the table once Golden Core farms Qilin's Rest (a T4 zone, 420 stones/kill) and boss respawns: **~50K a day in FE, ~1–3M a day in GC, ~4–11M per life** (most of it offline). Income was kept (user decision); the **recurring sinks were made to scale instead**, so stones keep mattering past day 3:
+
+| Sink | Rule (2026-10-22) | Was | Source |
+|---|---|---|---|
+| Enhancement | T1 strike 60 · 100 · 160 · 260 · 420, then **×2 per level** from +6 (1,600 … 25,600 at +10), ×1.8 from +11; ×7 per tier. A T3 piece costs ~2.5M from +0 to +10 before failures (+10 strike 1.25M) | 25 … 950 at +10 (T3 piece ~140K) | [05-Equipment](content/05-Equipment.md) |
+| Enhancement Transfer | 20% of the original stone cost (follows the table) | same rule | 05-Equipment |
+| Reforge I | 1 Dao Pattern Stone + half the item's last enhancement strike, at least the +5 strike (T3: 20.6K → 627K at +10) | the +5 cost (T3 6,370) | 05-Equipment |
+| Sword Pavilion | Mortal 100 · Spirit 600 · Earth 3,000 at T1, ×7 per tier (T3 Earth 147K) | 50 · 300 · 1,500 | 05-Equipment |
+| Forging a piece | 300 × 7^(tier − 1) (T3 14,700) | 100 × 7^(tier − 1) | [08-Life-Skills](content/08-Life-Skills.md) |
+| Pickaxes | 1,500 × 7^(tier − 1) (Iron 10.5K · Spirit Crystal 73.5K) | the forge price | 08-Life-Skills |
+| Furnaces | Bronze 10,000 · Spirit 750,000 | 5,000 · 300,000 | [07-Alchemy](content/07-Alchemy.md) |
+| Field plots | Plot 3 150,000 · plot 4 600,000 (5+ unchanged) | 60,000 · 250,000 | [10-Spirit-Fields](content/10-Spirit-Fields.md) |
+| Comprehension | 100 … 6,400 per level at T1, ×7 per tier | 50 … 3,200 | [06-Techniques](content/06-Techniques.md) |
+| Pet evolution | the +5 strike at the pet's tier (420 × 7^(tier − 1)) | 130 × 7^(tier − 1) | [09-Pets](content/09-Pets.md) |
+
+Result in the bot (it enhances all 7 equipped slots cheapest-first, reforges its weakest affix with Dao Pattern Stones, keeps ~30% in reserve and saves for the next furnace, and spends down before a rebirth, which keeps 10%): **life 1 spends 93–99% of its income** and life 2, stopped right at its GC 9, 44–93% (before, seed 3: 27% and ~0%; the four enhanced pieces were done by day 3 and stones piled up to 3.6M at the first rebirth and ~4.9M at life 2's GC 9). Balances still reach 1.5–4M late in Golden Core, but as savings for the next +9/+10 strike, and at the first rebirth most pieces are still below the +10 cap (seed 3: 6 of 7), so the next life has things to buy. Jade prices are unchanged.
 
 ## Offline Gains
 ```

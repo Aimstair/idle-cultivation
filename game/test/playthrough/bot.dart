@@ -13,7 +13,11 @@
 //     or boss that drops what the next gate needs (the F42 "ingredient source" hint), runs D1;
 //   * keeps a Mining worker on the ore it needs and an Alchemy worker on the gate pills (healing pills
 //     and XP crafts from the surplus otherwise), builds the next furnace;
-//   * equips the best gear, salvages the rest, enhances the sword and armour, buys a better Pavilion sword;
+//   * equips the best gear, salvages the rest, spends Spirit Stones about once per check-in: the cheapest
+//     enhancement strike among the 7 equipped slots, Reforge I on its weakest affix (Dao Pattern Stones),
+//     Comprehension levels, a better Pavilion sword, the next furnace (saved for), keeping ~30% in reserve
+//     and spending down before a rebirth (which keeps 10%);
+//   * leaves a hopeless Tribulation I pending (under 50% even at full HP) and grows the body first;
 //   * rebirths at Golden Core 9 and plays the next life the same way.
 // Everything it does goes through the public Sim API. It records milestone days and every wait that
 // looks like a blocker, for the report printed by full_playthrough_test.dart.
@@ -60,6 +64,9 @@ class PlayBot {
   /// Spirit Stone ledger per life: source -> amount (+ income, - spend).
   final List<Map<String, double>> stoneLog = [{}];
   void _st(String k, double v) => stoneLog.last[k] = (stoneLog.last[k] ?? 0) + v;
+  /// Spirit Stones at each rebirth: [before the last spend, after it (10% is kept), equipped pieces still
+  /// below the enhancement cap].
+  final List<List<double>> stonesAtRebirth = [];
   /// Kills per life.
   final List<int> killLog = [0];
   int checkIns = 0;
@@ -258,8 +265,9 @@ class PlayBot {
       if (r == 'failRoll') break; // refill and retry at the next check
     }
     n = 0;
-    // a sane player doesn't spend HP on a body layer while a tribulation waits for full HP
-    while (n++ < 30 && s.tribPending == null && sim.bodyStatus == BtStatus.ready) {
+    // a sane player doesn't spend HP on a body layer while a tribulation waits for full HP (unless the
+    // tribulation is deferred until the body grows, see [_tribDeferred])
+    while (n++ < 30 && (s.tribPending == null || _tribDeferred) && sim.bodyStatus == BtStatus.ready) {
       final r = sim.attemptBody();
       if (r == 'stage') note('body stage up');
       if (r != 'level' && r != 'stage') break;
@@ -299,6 +307,10 @@ class PlayBot {
 
   void _rebirthIfDone() {
     if (life < maxLives && s.realm == 4 && s.level == 9 && sim.rebirthBlocked == null && s.tribPending == null) {
+      final st0 = s.stones;
+      _gear(lastCall: true); // the stones a rebirth would take: spend them first
+      final below = [for (final k in gearSlots) if ((sim.equippedItem(k)?.enh ?? 99) < enhanceCap(s.realm)) k].length;
+      stonesAtRebirth.add([st0, s.stones, below.toDouble()]);
       final p = sim.rebirthPreview;
       note('REBIRTH: Qi x${p.qiNow.toStringAsFixed(2)} -> x${p.qiNew.toStringAsFixed(2)}, Body x${p.bodyNow.toStringAsFixed(2)} -> '
           'x${p.bodyNew.toStringAsFixed(2)} (body $bodyLabel), stones kept ${p.stonesKept.round()}');
@@ -319,16 +331,26 @@ class PlayBot {
       final pill = sim.nextRealm?.gatePill;
       return 'Qi gate: no ${items[pill]?.name} (${_missingFor(pill!).keys.join(', ')})';
     }
-    if (s.tribPending != null) return 'Tribulation pending';
+    if (s.tribPending != null && !_tribDeferred) return 'Tribulation pending';
     if (sim.bodyStatus == BtStatus.needPill) return 'Body gate: ${sim.bodyGateMissing}';
     return null;
   }
 
   // ------------------------------------------------------------------ tribulation (F21)
+  /// The tribulation is hopeless even at full HP (under 50%) while the body can still grow: the player
+  /// leaves it pending and goes on with the normal loop (Routine, farming the body gate, body layers)
+  /// until the body has caught up. A bot that only postponed, refilled and retried never grew the body
+  /// or farmed its gate (a deadlock seen at FE 9 with a Copper Skin 9 body in life 2).
+  bool get _tribDeferred {
+    if (s.tribPending == null || sim.trib != null) return false;
+    final p = sim.tribulationPreview();
+    return p != null && p.survivalAtFull < 0.5 && sim.bodyStatus != BtStatus.nextMilestone;
+  }
+
   void _tribulation() {
     if (s.tribPending == null || sim.trib != null) return;
     final p = sim.tribulationPreview()!;
-    if (p.cooldown > 0) return;
+    if (p.cooldown > 0 || _tribDeferred) return;
     final waited = waits['Tribulation pending'] ?? 0;
     final fight = p.survival >= 0.80 || (p.hpFull && (p.survival >= 0.5 || waited > 6));
     if (!fight) {
@@ -369,7 +391,8 @@ class PlayBot {
   }
 
   // ------------------------------------------------------------------ gear
-  void _gear() {
+  /// [lastCall]: right before a rebirth (which keeps only 10% of the stones), spend without a reserve.
+  void _gear({bool lastCall = false}) {
     // the method that cultivates fastest at the chosen ground (F33), then "Prioritise Qi" on F30
     var bestM = s.equippedMethod;
     var bestR = sim.qiRateNow;
@@ -400,28 +423,71 @@ class PlayBot {
       sim.salvageMany(junk);
       _st('salvage (bot)', s.stones - st0);
     }
-    // enhance: sword first, then robe, bracers, boots; keep half the stones for the furnace and the Pavilion
+    // Spirit Stones (03-Economy: about one meaningful purchase per check-in): the next furnace is saved for
+    // once only its price is missing; then the cheapest enhancement strike among the 7 equipped slots,
+    // Reforge I on the weakest affix, Comprehension levels; 30% of the rest stays for the Pavilion.
+    final nf = sim.nextFurnace;
+    final furnaceSave =
+        nf != null && sim.skillLevel('alchemy') >= nf.level && nf.materials.entries.every((e) => sim.count(e.key) >= e.value) ? nf.stones : 0.0;
+    final floor = lastCall ? 0.0 : math.max(furnaceSave, s.stones * 0.3);
     if (enhanceCap(s.realm) > 0) {
-      final budget = s.stones * 0.5;
-      final floor = s.stones - budget;
-      for (final k in [ItemKind.sword, ItemKind.robe, ItemKind.bracers, ItemKind.boots]) {
+      var guard = 0;
+      while (guard++ < 200) {
+        Item? pick;
+        EnhanceQuote? pq;
+        for (final k in gearSlots) {
+          final it = sim.equippedItem(k);
+          if (it == null) continue;
+          final q = sim.enhanceQuote(it.uid);
+          if (q.blocked != null || sim.count('refining_stone') < q.refining) continue;
+          if (pq == null || q.stones < pq.stones) {
+            pick = it;
+            pq = q;
+          }
+        }
+        if (pick == null || s.stones - pq!.stones < floor) break;
+        final st0 = s.stones;
+        final r = sim.enhance(pick.uid);
+        _st('enhance', s.stones - st0);
+        if (r == 'short' || r == 'blocked') break;
+      }
+    }
+    // Reforge I (FE, 1 Dao Pattern Stone): reroll the value of the equipped piece's weakest affix/stat
+    var reforges = 0;
+    while (sim.reforgeUnlocked && sim.count('dao_pattern_stone') >= reforgeDao && reforges++ < 3) {
+      (Item, String)? worst;
+      var worstQ = 2.0;
+      for (final k in gearSlots) {
         final it = sim.equippedItem(k);
         if (it == null) continue;
-        var guard = 0;
-        while (guard++ < 30) {
-          final q = sim.enhanceQuote(it.uid);
-          if (q.blocked != null || s.stones - q.stones < floor || sim.count('refining_stone') < q.refining) break;
-          final st0 = s.stones;
-          final r = sim.enhance(it.uid);
-          _st('enhance', s.stones - st0);
-          if (r == 'short') break;
+        final m = it.def.isAccessory ? it.stats : it.affixes;
+        for (final e in m.entries) {
+          final rg = sim.reforgeRange(it, e.key.split('.').first);
+          final q = rg[1] > rg[0] ? (e.value - rg[0]) / (rg[1] - rg[0]) : 1.0;
+          if (q < worstQ) {
+            worstQ = q;
+            worst = (it, e.key);
+          }
         }
       }
+      if (worst == null || worstQ > 0.6) break;
+      final q = sim.reforgeQuote(worst.$1.uid, worst.$2);
+      if (q.blocked != null || s.stones - q.stones < floor) break;
+      final st0 = s.stones;
+      sim.reforge(worst.$1.uid, worst.$2);
+      _st('reforge', s.stones - st0);
+    }
+    // Comprehension levels (duplicate manuals) for the equipped arts and the method
+    for (final id in [...s.artSlots.whereType<String>(), s.equippedMethod]) {
+      final c = sim.levelUpCost(id);
+      if (c == null || (s.comprehension[id] ?? 0) < c.$1 || s.stones - c.$2 < floor) continue;
+      final st0 = s.stones;
+      if (sim.levelUpTechnique(id)) _st('comprehension', s.stones - st0);
     }
     // Pavilion: a sword that beats the equipped one for at most 40% of the stones
     if (sim.pavilionUnlocked && !sim.bagFull) {
       for (final o in sim.pavilionStock) {
-        if (o.sold || o.price > s.stones * 0.4) continue;
+        if (o.sold || o.price > s.stones * 0.4 || s.stones - o.price < furnaceSave) continue;
         if (sim.equipDelta(o.item)['power']! > 0.03 * sim.combatPower) {
           final st0 = s.stones;
           final ok = sim.buyPavilion(o.index);
@@ -434,7 +500,7 @@ class PlayBot {
         }
       }
     }
-    if (sim.furnaceUpgradeBlock() == null && sim.nextFurnace != null && sim.nextFurnace!.stones <= s.stones * 0.6) {
+    if (sim.furnaceUpgradeBlock() == null && sim.nextFurnace != null) {
       final st0 = s.stones;
       sim.upgradeFurnace();
       _st('furnace', s.stones - st0);
@@ -640,7 +706,7 @@ class PlayBot {
   }
 
   void _where() {
-    if (!sim.battleUnlocked || sim.inDungeon || s.tribPending != null) return;
+    if (!sim.battleUnlocked || sim.inDungeon || (s.tribPending != null && !_tribDeferred)) return;
     final nd = needs;
     // 1) a boss drop or map material the next gate needs, from a map already open
     for (final id in nd.keys) {
@@ -697,7 +763,7 @@ class PlayBot {
 
   // ------------------------------------------------------------------ Routine (F60)
   void _routine(bool leaving) {
-    if (s.tribPending != null || sim.trib != null) return;
+    if ((s.tribPending != null && !_tribDeferred) || sim.trib != null) return;
     if (sim.routinesUnlocked) {
       // The typical profile trains ~30% of the time (03-Economy). Grind & Grow alone never grows Max HP
       // (its Train step ends at full), so the player switches to Body Focus while Train is under 30%.

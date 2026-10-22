@@ -161,11 +161,18 @@ extension SimForge on Sim {
     return [rg[0] + (rg[1] - rg[0]) * floor, rg[1]];
   }
 
+  /// Spirit Stones of one Reforge I on [it]: half its last enhancement strike, at least the +5 strike, at
+  /// its tier (a T3 piece: +0..+6 20.6K-39K, +10 627K).
+  double reforgeStones(Item it) {
+    final last = it.enh > 0 ? reforgeLastStrikeShare * enhanceStones[math.min(it.enh, enhanceStones.length) - 1] : 0.0;
+    return math.max(enhanceStones[reforgeEnhanceIndex], last) * math.pow(tierCostGrowth, math.max(1, it.def.tier) - 1).toDouble();
+  }
+
   ReforgeQuote reforgeQuote(int uid, String key) {
     final it = itemByUid(uid);
     if (it == null || !it.isGear) return ReforgeQuote(key, 0, const [0, 0], 0, 0, 0, 'Not gear');
     final t = math.max(1, it.def.tier);
-    final stones = enhanceStones[reforgeEnhanceIndex] * math.pow(tierCostGrowth, t - 1);
+    final stones = reforgeStones(it);
     final xp = forgeXpReforge * t;
     final has = it.def.isAccessory ? it.stats.containsKey(key) : it.affixes.containsKey(key);
     String? blocked;

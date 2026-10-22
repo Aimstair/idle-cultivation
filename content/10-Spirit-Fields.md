@@ -12,8 +12,8 @@ Spirit Fields are the **Farming** skill. The player plants herb seeds in plots t
 | Plot | Requirement | Cost (Spirit Stones) |
 |---|---|---|
 | 1–2 | GC 1 (free) | — |
-| 3 | Farming 5 | 60,000 |
-| 4 | Farming 15 | 250,000 |
+| 3 | Farming 5 | 150,000 |
+| 4 | Farming 15 | 600,000 |
 | 5 | Farming 25 | 2,000,000 |
 | 6 | Farming 40 | 6,000,000 |
 | 7 | Farming 55 | 20,000,000 |
@@ -79,7 +79,7 @@ Plots are laid out in a 3×3 grid. Adjacency matters for cross-pollination (belo
 ---
 
 ## Decisions
-- Spirit Fields and Farming unlock at **GC 1** (was NS 1). Plot 3–4 prices were lowered to fit Golden Core income.
+- Spirit Fields and Farming unlock at **GC 1** (was NS 1). Plot 3–4 prices were lowered to fit Golden Core income, then raised again on 2026-10-22 (60K → 150K, 250K → 600K) once the pacing bot showed Golden Core income near 1–3M stones a day ([03-Economy](../03-Economy.md) Spirit Stone Flow).
 - Plot prices are a **fixed table**, tuned in the balancing spreadsheet.
 - **Event-only herbs and seeds** come with events (post-launch).
 - Pill Residue from failed alchemy works as fertilizer.

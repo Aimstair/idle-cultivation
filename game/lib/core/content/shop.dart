@@ -5,8 +5,9 @@ part of '../data.dart';
 // ---- Sword Pavilion (unlocks MO 5; rotating stock from QS 1)
 const pavilionRealm = 0, pavilionLevel = 5;
 const pavilionRotatingRealm = 2; // Qi Sea 1
-/// T1 prices in Spirit Stones by rarity (Mortal 50 · Spirit 300 · Earth 1,500), ×7^(tier − 1).
-const pavilionPrice = {Rarity.mortal: 50.0, Rarity.spirit: 300.0, Rarity.earth: 1500.0};
+/// T1 prices in Spirit Stones by rarity (Mortal 100 · Spirit 600 · Earth 3,000; doubled 2026-10-22 with
+/// the stone-sink retune), ×7^(tier − 1): at T3 an Earth sword is 147K, about one Golden Core check-in.
+const pavilionPrice = {Rarity.mortal: 100.0, Rarity.spirit: 600.0, Rarity.earth: 3000.0};
 const pavilionRotatingSlots = 3;
 const pavilionEarthShare = 0.2; // rotating slots: Spirit 80% or Earth 20%
 const pavilionPeriodSeconds = 6 * 3600; // stock turns every 6 h

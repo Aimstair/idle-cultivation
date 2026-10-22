@@ -114,12 +114,12 @@ void main() {
     expect(sim.events.where((e) => e.type == 'jobDone').single.d['why'], 'ingredients');
   });
 
-  test('furnace upgrades: Bronze at Alchemy 15 for 5,000 stones + ores', () {
+  test('furnace upgrades: Bronze at Alchemy 15 for 10,000 stones + ores', () {
     final sim = at(3, 1);
     expect(sim.furnaceUpgradeBlock(), 'Needs Alchemy 15');
     sim.s.skillLv['alchemy'] = 15;
     expect(sim.furnaceUpgradeBlock(), 'Not enough Spirit Stones');
-    sim.s.stones = 6000;
+    sim.s.stones = 11000;
     sim.addItem('copper_ore', count: 50);
     sim.addItem('iron_ore', count: 20);
     expect(sim.upgradeFurnace(), true);

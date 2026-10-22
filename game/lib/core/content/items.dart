@@ -217,7 +217,11 @@ const offlineCombatEfficiency = 0.8;
 const offlineCapSeconds = 8 * 3600.0;
 
 // ---- enhancement (05-Equipment "Enhancement"; +1..+10 in M1, +11..+15 at NS in M2)
-const enhanceStones = [25.0, 40, 60, 90, 130, 200, 300, 450, 650, 950, 1400, 2000, 2900, 4250, 6000];
+/// Spirit Stones per strike at T1 (×7 per tier). Steep on purpose (retuned 2026-10-22, user: stones must keep
+/// mattering past day 3): ×1.6 per level to +5 (the FE band), then ×2 per level from +6 (the Golden Core
+/// band opens with GC's ×10+ income), ×1.8 from +11. A T3 piece costs ~2.5M stones from +0 to +10 before
+/// failures (+10 alone 1.25M, one or two Golden Core check-ins), so seven slots outlast two lives.
+const enhanceStones = [60.0, 100, 160, 260, 420, 1600, 3200, 6400, 12800, 25600, 46000, 83000, 150000, 270000, 485000];
 const enhanceRefining = [1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 26];
 const enhanceSuccess = [1.0, 1, 1, 1, 1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25];
 /// Armour main-stat bonus (cumulative) at +1..+15.

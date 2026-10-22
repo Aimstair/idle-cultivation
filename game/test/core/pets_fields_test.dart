@@ -112,14 +112,14 @@ void main() {
       expect(reqs.map((r) => r.kind), ['level', 'item', 'stones']);
       expect(reqs[1].item, 'beast_core_t2');
       expect(reqs[1].need, 20);
-      expect(reqs[2].need, 130); // enhanceStones[+5] at T1
+      expect(reqs[2].need, 420); // enhanceStones[+5] at T1
       expect(sim.evolvePet('p02'), false);
       sim.addItem('beast_core_t2', count: 36);
       sim.s.stones = 48200;
       expect(sim.evolvePet('p02'), true);
       expect(p.stage, 2);
       expect(sim.count('beast_core_t2'), 16);
-      expect(sim.s.stones, 48200 - 130);
+      expect(sim.s.stones, 48200 - 420);
       expect(sim.petEvolveReqs(p).last.item, 'moon_pearl'); // Stage 3: the signature material ×5
     });
 
@@ -241,7 +241,7 @@ void main() {
       expect(sim.buyPlotBlock(2), 'Needs Farming 5');
       sim.s.skillLv['farming'] = 5;
       expect(sim.buyPlot(2), true);
-      expect(sim.s.stones, 1e6 - 60000);
+      expect(sim.s.stones, 1e6 - 150000);
       sim.plant(0, 'spirit_rice');
       final left = sim.s.fields.plots[0].left;
       expect(sim.tend(0), true);

@@ -11,7 +11,7 @@ class PlotDef {
 }
 
 const fieldPlots = <PlotDef>[
-  PlotDef(0, 0), PlotDef(0, 0), PlotDef(5, 60000), PlotDef(15, 250000), PlotDef(25, 2e6),
+  PlotDef(0, 0), PlotDef(0, 0), PlotDef(5, 150000), PlotDef(15, 600000), PlotDef(25, 2e6), // plots 3-4 raised 2026-10-22
   PlotDef(40, 6e6), PlotDef(55, 20e6), PlotDef(70, 60e6), PlotDef(85, 200e6),
 ];
 const fieldGridSize = 3;

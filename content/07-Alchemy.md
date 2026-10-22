@@ -35,8 +35,8 @@ Each successful craft rolls a quality grade:
 | Furnace | Alchemy lvl | Cost | Success | Quality shift | Craft time | Batch |
 |---|---|---|---|---|---|---|
 | Clay Furnace | 1 | Starter | +0% | — | ×1.0 | 1 |
-| Bronze Furnace | 15 | 5,000 Spirit Stones, Copper Ore ×50, Iron Ore ×20 | +5% | +2% | ×0.9 | 1 |
-| Spirit Furnace | 35 | 300,000 SS, Spirit Crystal ×30, Thunder Crystal ×10 | +8% | +4% | ×0.8 | 2 |
+| Bronze Furnace | 15 | 10,000 Spirit Stones, Copper Ore ×50, Iron Ore ×20 | +5% | +2% | ×0.9 | 1 |
+| Spirit Furnace | 35 | 750,000 SS, Spirit Crystal ×30, Thunder Crystal ×10 | +8% | +4% | ×0.8 | 2 |
 | Earth-Fire Furnace | 55 | 20M SS, Starsilver ×50, Salamander Heart ×1 | +10% | +6% | ×0.7 | 3 |
 | Heavenly Cauldron | 80 | 2B SS, Dragon-Vein Jade ×50, Phoenix Blood ×1 | +12% | +8% | ×0.6 | 5 |
 

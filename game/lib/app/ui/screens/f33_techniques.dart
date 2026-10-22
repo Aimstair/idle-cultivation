@@ -187,7 +187,7 @@ class _F33TechniquesState extends State<F33Techniques> {
       sink: 0,
       semantics: !open ? t.chArtSlotLocked('${i + 1}', unlock.at)
           : a == null ? t.chArtSlotEmpty('${i + 1}')
-          : t.chArtSlotLabel('${i + 1}', a.name, elemNames[a.element]!, '${sim.techLevel(a.id)}', fmtPct(sim.artCost(a)), sim.artCooldown(a).toStringAsFixed(1)),
+          : t.chArtSlotLabel('${i + 1}', a.name, elemNames[a.element]!, '${sim.techLevel(a.id)}', fmtNum(sim.artCost(a) * g.state.qiMax), sim.artCooldown(a).toStringAsFixed(1)),
       onTap: () {
         if (!open) {
           toast(g, t.chArtSlotLocked('${i + 1}', unlock.at));
@@ -233,7 +233,7 @@ class _F33TechniquesState extends State<F33Techniques> {
               Positioned(left: 0, right: 0, top: -8, child: Center(child: _chip(t.chLevelShort('${sim.techLevel(a.id)}'),
                   const [K.goldEdge, Color(0xFFD6A443)], K.rose, K.rose))),
               Positioned(left: -6, bottom: -2, child: _chip(t.chSecondsShort(_secs(sim.artCooldown(a))), const [K.rose1, K.rose], K.goldEdge, K.goldRim)),
-              Positioned(right: -6, bottom: -2, child: _chip(fmtPct(sim.artCost(a)), const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose)),
+              Positioned(right: -6, bottom: -2, child: _chip(fmtNum(sim.artCost(a) * g.state.qiMax), const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose)),
             ],
           ])),
           const SizedBox(height: 6),
@@ -448,7 +448,7 @@ class _F33TechniquesState extends State<F33Techniques> {
       ]),
       a.desc,
       [
-        Tag(text: t.chQiCostChip(fmtPct(cost), fmtNum(cost * g.state.qiMax)), border: K.qi2, color: K.qi1,
+        Tag(text: t.chQiCostChip(artPct(cost), fmtNum(cost * g.state.qiMax)), border: K.qi2, color: K.qi1,
             icon: KitImage(Art.ui('kit/rarity/stat_qi'), width: 12, height: 12)),
         Tag(text: t.chCooldownChip(_secs(sim.artCooldown(a)))),
       ],
@@ -480,4 +480,10 @@ class _F33TechniquesState extends State<F33Techniques> {
       _levelRow(id, t),
     ));
   }
+}
+
+/// Art costs are tiny shares of Max Qi (0.015%…0.05%): show up to 3 decimals.
+String artPct(double f) {
+  final p = f * 100;
+  return '${p >= 1 ? p.toStringAsFixed(0) : p.toStringAsFixed(3).replaceFirst(RegExp(r'0+$'), '')}%';
 }

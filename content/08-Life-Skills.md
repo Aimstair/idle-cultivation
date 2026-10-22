@@ -38,7 +38,7 @@ Covers **Mining, Woodcutting, Fishing** (gathering) and **Cooking, Forging** (pr
 Jobs run at **100% efficiency** offline, within the offline cap (8 h, or 12 h with IAP). The simulation is the same as online, done in bulk.
 
 ### Tools
-Gathering speed tools, forged by Forging (see the Forging section). Each tier: **−8% action time** (cumulative over the tier ladder, not stacking between tools).
+Gathering speed tools, forged by Forging (see the Forging section). Each tier: **−8% action time** (cumulative over the tier ladder, not stacking between tools). A tool also costs **1,500 Spirit Stones × 7^(tier − 1)** (Iron 10,500 · Spirit Crystal 73,500 · Ice Jade 514,500; 2026-10-22 stone-sink retune); tools are kept through Rebirth.
 
 | Tool tier | Forging lvl | Pickaxe / Axe / Rod recipe |
 |---|---|---|
@@ -160,7 +160,7 @@ Tools never gate a node. They only speed it up.
 Forging covers **crafting gear and tools**, **enhancing**, **reforging**, and **salvage**. The enhance, reforge, and salvage rules (costs, odds) live in [05-Equipment](05-Equipment.md). Forging only defines the XP they give and the level they require.
 
 ### Gear recipes (per tier)
-Item level = tier. Every recipe also costs Spirit Stones (scaling by tier).
+Item level = tier. Every recipe also costs **300 Spirit Stones × 7^(tier − 1)** (T2 2,100 · T3 14,700; 2026-10-22, was 100 at T1): forging guarantees at least Spirit rarity, so a craft costs what a Spirit sword used to cost at the Sword Pavilion, plus the materials.
 
 | Tier | Forging lvl | Ore | Wood | Other |
 |---|---|---|---|---|

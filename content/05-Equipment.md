@@ -85,7 +85,7 @@ Always **Immortal** rarity, at the tier of their source. Each source has a **pit
 - **Unlock:** MO 5. Pays in **Spirit Stones only**.
 - **Stock:** Mortal Jian, Saber, and Greatsword of your current tier, always available. Plus **3 rotating slots**: Spirit (80%) or Earth (20%) Jian or Saber of your current tier, with random affixes shown before buying.
 - **Refresh:** every 6 h, or with Jade (20 Jade, max 3 per day).
-- **Prices (T1, ×7^(tier − 1)):** Mortal 50 · Spirit 300 · Earth 1,500 Spirit Stones. Worked example at T3 (×49): Mortal 2,450 · Spirit 14,700 · Earth 73,500.
+- **Prices (T1, ×7^(tier − 1)):** Mortal 100 · Spirit 600 · Earth 3,000 Spirit Stones (doubled 2026-10-22 with the stone-sink retune). Worked example at T3 (×49): Mortal 4,900 · Spirit 29,400 · Earth 147,000.
 - **Shop screen (board F53):** the equipped sword is the baseline line at the top; every card shows its Damage × and the delta against it (+0.04 / −0.11), the type trait, affixes, **Compare** and the price as the button. A card you can't afford greys out and says how far short you are and where to farm ("25.3K short · Thunder Peak Z2 ›"). The refresh button shows uses left ("2/3 today").
 - **Milestone:** M1.
 
@@ -186,23 +186,25 @@ Rule: sets from different tiers can mix (2 + 2 + 2). Only the highest bonus of e
 ## Enhancement (+1 … +15)
 Done at the Forge. Spirit Stone cost below is for a **T1 item**. Multiply by **7^(tier − 1)** for higher tiers. Refining Stone cost is multiplied by the item tier.
 
+**Retuned 2026-10-22 (user: Spirit Stones must keep mattering past day 3):** the stone cost rises steeply with the level, ×1.6 per level to +5 (the FE band), **×2 per level from +6** (the Golden Core band, which opens with GC's much larger income), ×1.8 from +11. A T3 piece costs about **2.5M stones** from +0 to +10 before failures (+9 627K, +10 1.25M: one or two Golden Core check-ins each), so seven slots take more than two lives of income (the pacing bot earns ~4–11M per life). The old column was 25 · 40 · 60 · 90 · 130 · 200 · 300 · 450 · 650 · 950 · 1,400 · 2,000 · 2,900 · 4,250 · 6,000.
+
 | Lvl | Spirit Stones (T1) | Refining Stones (× tier) | Success | Main stat bonus (cumulative) | Realm cap |
 |---|---|---|---|---|---|
-| +1 | 25 | 1 | 100% | +4% | FE |
-| +2 | 40 | 1 | 100% | +8% | FE |
-| +3 | 60 | 2 | 100% | +12% | FE |
-| +4 | 90 | 2 | 100% | +16% | FE |
-| +5 | 130 | 3 | 100% | +20% | FE |
-| +6 | 200 | 4 | 90% | +26% | GC |
-| +7 | 300 | 5 | 80% | +32% | GC |
-| +8 | 450 | 6 | 70% | +38% | GC |
-| +9 | 650 | 8 | 60% | +44% | GC |
-| +10 | 950 | 10 | 50% | +50% | GC |
-| +11 | 1,400 | 12 | 45% | +58% | NS |
-| +12 | 2,000 | 15 | 40% | +66% | NS |
-| +13 | 2,900 | 18 | 35% | +74% | NS |
-| +14 | 4,250 | 22 | 30% | +82% | NS |
-| +15 | 6,000 | 26 | 25% | +90% + sword/robe glow (cosmetic) | NS |
+| +1 | 60 | 1 | 100% | +4% | FE |
+| +2 | 100 | 1 | 100% | +8% | FE |
+| +3 | 160 | 2 | 100% | +12% | FE |
+| +4 | 260 | 2 | 100% | +16% | FE |
+| +5 | 420 | 3 | 100% | +20% | FE |
+| +6 | 1,600 | 4 | 90% | +26% | GC |
+| +7 | 3,200 | 5 | 80% | +32% | GC |
+| +8 | 6,400 | 6 | 70% | +38% | GC |
+| +9 | 12,800 | 8 | 60% | +44% | GC |
+| +10 | 25,600 | 10 | 50% | +50% | GC |
+| +11 | 46,000 | 12 | 45% | +58% | NS |
+| +12 | 83,000 | 15 | 40% | +66% | NS |
+| +13 | 150,000 | 18 | 35% | +74% | NS |
+| +14 | 270,000 | 22 | 30% | +82% | NS |
+| +15 | 485,000 | 26 | 25% | +90% + sword/robe glow (cosmetic) | NS |
 
 - **Swords and accessories:** the "main stat bonus" column applies to armor only. On a **Sword**, each level adds +2% to the × Damage bonus (+30% at +15: ×1.40 → ×1.52). On an **accessory**, each level adds +2% to every stat's bonus. Costs and success rates are the same.
 
@@ -215,7 +217,7 @@ Done at the Forge. Spirit Stone cost below is for a **T1 item**. Multiply by **7
 ## Reforging
 | Tier | Unlock | Action | Cost |
 |---|---|---|---|
-| Reforge I | FE (with Forging) | Reroll the **value** of one affix/accessory stat within its range, or reroll its **type** (random new one from the slot's pool) | 1 Dao Pattern Stone + Spirit Stones (= +5 enhance cost at that tier) |
+| Reforge I | FE (with Forging) | Reroll the **value** of one affix/accessory stat within its range, or reroll its **type** (random new one from the slot's pool) | 1 Dao Pattern Stone + Spirit Stones = **half the item's last enhancement strike, at least the +5 strike**, at its tier (T3: 20.6K up to +6, 627K at +10; 2026-10-22, grows with the item's level) |
 | Reforge II | VB 1 | **Lock** up to 2 affixes and reroll the rest, **or** pick one affix to replace from 3 offered options | 3 Dao Pattern Stones (+2 per locked affix) + Spirit Stones |
 
 - Dao Pattern Stones: ~5% chance from any boss kill (from FE onward), and a main drop of D5.

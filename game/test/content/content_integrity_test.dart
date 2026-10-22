@@ -148,7 +148,7 @@ void main() {
       expect(items.containsKey(id), true, reason: id);
     }
     for (final a in arts.values) {
-      expect(a.qiCost, inInclusiveRange(0.03, 0.10), reason: 'A5: 3-10% of Max Qi');
+      expect(a.qiCost, inInclusiveRange(0.00015, 0.0005), reason: 'A5: 0.015-0.05% of Max Qi (retuned 2026-10-22)');
       expect(a.cooldown, inInclusiveRange(4, 15), reason: 'A5: 4-15 s');
     }
     for (final id in methodStatBias.keys) {

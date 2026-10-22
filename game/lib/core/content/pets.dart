@@ -150,7 +150,7 @@ const petStatusSeconds = {'burn': 4.0, 'poison': 6.0, 'slow': 3.0, 'freeze': 1.5
 const petEvolveCores = [20, 40]; // Beast Core (tier + 1) ×20, then (tier + 2) ×40
 const petSigCount = 5;
 const petMaxCoreTier = 9;
-/// Stage 1 -> 2 Spirit Stones = the +5 enhance cost at the pet's tier (05-Equipment: 130 × 7^(tier-1)).
+/// Stage 1 -> 2 Spirit Stones = the +5 enhance cost at the pet's tier (05-Equipment: 420 × 7^(tier-1) since 2026-10-22).
 double petEvolveStones(int tier) => enhanceStones[4] * math.pow(tierCostGrowth, tier - 1).toDouble();
 
 // ---------------------------------------------------------------- food (08-Life-Skills "Pet food", 07-Alchemy "Pet Pills")

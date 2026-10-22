@@ -16,7 +16,7 @@ void main() {
     final stock = sim.pavilionStock;
     expect(stock.length, 3, reason: 'rotating stock opens at Qi Sea 1');
     expect([for (final o in stock) o.item.def.swordType], ['jian', 'saber', 'great']);
-    expect(stock.every((o) => o.always && o.item.rarity == Rarity.mortal && o.price == 50), true);
+    expect(stock.every((o) => o.always && o.item.rarity == Rarity.mortal && o.price == 100), true);
     sim.s.realm = 2;
     final s2 = sim.pavilionStock;
     expect(s2.length, 6);
@@ -25,15 +25,15 @@ void main() {
       expect(o.item.rarity == Rarity.spirit || o.item.rarity == Rarity.earth, true);
       expect(['jian', 'saber'], contains(o.item.def.swordType));
       expect(o.item.affixes.length, greaterThanOrEqualTo(1), reason: 'affixes rolled before buying');
-      expect(o.price, o.item.rarity == Rarity.spirit ? 300 : 1500);
+      expect(o.price, o.item.rarity == Rarity.spirit ? 600 : 3000);
     }
-    // board F53 prices at T3 (×49): Mortal 2,450 · Spirit 14,700 · Earth 73,500
+    // prices at T3 (×49; doubled 2026-10-22): Mortal 4,900 · Spirit 29,400 · Earth 147,000
     sim.s.realm = 4;
     final s3 = sim.pavilionStock;
     expect(s3.first.item.defId, 'thunder_crystal_jian');
-    expect(s3.first.price, 2450);
+    expect(s3.first.price, 4900);
     for (final o in s3.skip(3)) {
-      expect(o.price, o.item.rarity == Rarity.spirit ? 14700 : 73500);
+      expect(o.price, o.item.rarity == Rarity.spirit ? 29400 : 147000);
     }
   });
 
@@ -71,6 +71,6 @@ void main() {
     expect(sim.s.bag.last.src, 'Sword Pavilion');
     expect(sim.buyPavilion(0), true);
     expect(sim.pavilionStock[0].sold, false);
-    expect(sim.s.stones, closeTo(10000 - o.price - 50, 1e-6));
+    expect(sim.s.stones, closeTo(10000 - o.price - 100, 1e-6));
   });
 }

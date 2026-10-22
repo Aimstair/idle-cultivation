@@ -58,7 +58,7 @@ Milestones: pets 1–15 M2 · 16–20 M3.
 ## Evolution
 | Step | Requirements |
 |---|---|
-| Stage 1 → 2 | Pet level 30 · Beast Core (pet tier + 1) ×20 · Spirit Stones (= +5 enhance cost at the pet's tier) |
+| Stage 1 → 2 | Pet level 30 · Beast Core (pet tier + 1) ×20 · Spirit Stones (= +5 enhance cost at the pet's tier: 420 × 7^(tier − 1) since 2026-10-22) |
 | Stage 2 → 3 | Pet level 60 · Beast Core (pet tier + 2) ×40 · signature material ×5 (below) |
 
 | Pet | Stage 3 signature material |
