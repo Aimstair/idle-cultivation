@@ -22,13 +22,13 @@ extension SimEconomy on Sim {
   bool get monthlyActive => clock() < s.monthlyUntilMs;
 
   /// Qi rate × from the economy and rebirth: rebirth Qi × · Monthly Card +10% · Qi Surge ×2 · Qi pills.
-  double get econQiMult => s.rebirthQiMult * (monthlyActive ? 1 + monthlyCardQi : 1) * buffMult('qi');
+  double get econQiMult => s.rebirthQiMult * (monthlyActive ? 1 + monthlyCardQi : 1) * buffMult('qi') * perkQiMult; // Lingering Qi, Still Waters (sim/karma.dart)
 
   /// Tempering × from rebirth (the Body multiplier).
-  double get econTemperMult => s.rebirthBodyMult;
+  double get econTemperMult => s.rebirthBodyMult * boostTemperMult * perkTemperMult; // Tempering Surge ×2 (sim/cosmetics.dart)
 
   /// Offline cap: 8 h, 12 h with the Immortal Cave.
-  double get offlineCapNow => s.immortalCave ? caveOfflineCapSeconds : offlineCapSeconds;
+  double get offlineCapNow => (s.immortalCave ? caveOfflineCapSeconds : offlineCapSeconds) + perkOfflineCap; // Long Meditation
 
   int get today => dayIndex(clock());
 

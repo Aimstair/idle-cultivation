@@ -116,7 +116,7 @@ extension SimBody on Sim {
     if (activeGround('train').focus == s.exercise) r *= 1 + groundFocusXpBonus;
     final b = activeBath;
     if (b != null) r *= b.masteryMult;
-    return r;
+    return r * perkMasteryXpMult; // Muscle Memory+ (sim/karma.dart)
   }
 
   void _gainMastery(double dt) {
@@ -166,7 +166,7 @@ extension SimBody on Sim {
   /// Returns the Tempering gained (0 if none owned). The UI warns when the blood is a gate material.
   double consumeBlood(String id) {
     if (count(id) == 0) return 0;
-    final amount = bloodBurstAmount(id);
+    final amount = bloodBurstAmount(id) * perkBloodMult; // Bloodline Awakening (sim/karma.dart)
     if (amount <= 0) return 0;
     removeItem(id, 1);
     _addHp(amount, true);

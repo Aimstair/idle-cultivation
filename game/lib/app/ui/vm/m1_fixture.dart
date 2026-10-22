@@ -94,6 +94,7 @@ class M1Fixture {
     }
     st.mapWins['map06'] = [20, 16, 0];
     st.mapIdx = 5;
+    st.towerFloor = 12; // F14: "Trial Tower · Floor 12"
     st.zone = 1;
     st.hpMax = 19.1e3;
     st.hp = st.hpMax * .71;

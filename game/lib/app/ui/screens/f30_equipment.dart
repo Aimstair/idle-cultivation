@@ -11,6 +11,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../modals/f32_item_compare.dart';
 import '../vm/gear_vm.dart';
@@ -114,7 +115,7 @@ class _F30EquipmentState extends State<F30Equipment> {
       }))),
       // the hero
       Positioned.fromRect(rect: heroBox, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(
-          offset: Offset(0, Kf.bob(tm, 4)), child: glowImage(Art.char(hero), heroBox, const Color(0x80FFECBE), 14))))),
+          offset: Offset(0, Kf.bob(tm, 4)), child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x80FFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */)))),
       // paper doll
       Positioned(left: 10, top: 128, child: _sword(vm, t)),
       Positioned(left: 10, top: 296, child: _armor(vm, t, ItemKind.bracers)),

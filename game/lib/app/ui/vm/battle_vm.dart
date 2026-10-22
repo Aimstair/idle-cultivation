@@ -314,7 +314,7 @@ class BattleVm {
 
   // ------------------------------------------------------------------ combat settings (F11)
   String get healPillCount => '${sim.count('healing_pill') + sim.count('greater_healing_pill')}';
-  bool get petsUnlocked => false; // STUB(core): pets are M2 (NS 1)
+  bool get petsUnlocked => sim.petsUnlocked; // NS 1 (sim/pets.dart)
   String get settingsMapName => map.name;
 
   /// "Retreat in ~14 min · 7.2 kills/min at these settings"

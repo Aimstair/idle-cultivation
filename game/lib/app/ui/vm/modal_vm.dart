@@ -180,14 +180,8 @@ List<({String icon, String name, String? sub, String? badge, bool isNew})> newPa
   return out.take(4).toList();
 }
 
-/// Memory Fragment lines (01-GDD "Memory Fragments": I Qi Condensation ... ; working lines I-V).
-const memoryLines = <int, String>{
-  1: 'Once, I stood above all under heaven.',
-  2: 'A sword of light. My hand still remembers its weight.',
-  3: 'They knelt as I passed. I never learned their names.',
-  4: 'Someone stood at my left for a hundred years. I trusted them with my back.',
-  5: 'A soul does not forget the one who betrayed it.',
-};
+/// Memory Fragment lines by realm (content/memories.dart, 01-GDD "Memory Fragments": working lines I-V).
+final memoryLines = <int, String>{for (final m in memories) if (m.line != null) m.n: m.line!};
 
 /// Effect of [n] stacks of an injury ("Qi rate ×0.64 · ATK −10%").
 ({String rate, String stat}) injuryEffect(InjuryType t, int n) {

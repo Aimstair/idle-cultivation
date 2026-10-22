@@ -87,6 +87,7 @@ flutter:
     - assets/m1/ui/items/armor/robe_t1.webp
     - assets/m1/ui/items/armor/robe_t2.webp
     - assets/m1/ui/items/armor/robe_t3.webp
+    - assets/m1/ui/items/armor/robe_t5.webp
     - assets/m1/ui/items/armor/talisman_t1.webp
     - assets/m1/ui/items/armor/talisman_t2.webp
     - assets/m1/ui/items/armor/talisman_t3.webp
@@ -133,6 +134,11 @@ flutter:
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
     - assets/m1/ui/items/pills/pill_clear_mind.webp
     - assets/m1/ui/items/pills/pill_foundation.webp
+    - assets/m1/ui/items/pills/pill_beast_growth.webp
+    - assets/m1/ui/items/pills/pill_greater_beast_growth.webp
+    - assets/m1/ui/items/materials/herb_soul_lotus.webp
+    - assets/m1/ui/items/materials/herb_blood_ginseng.webp
+    - assets/m1/ui/items/materials/herb_star_orchid.webp
     - assets/m1/ui/items/pills/pill_golden_core.webp
     - assets/m1/ui/items/pills/pill_greater_healing.webp
     - assets/m1/ui/items/pills/pill_greater_qi_gathering.webp
@@ -321,6 +327,10 @@ flutter:
     - assets/m1/ui/screens/offer_remove_ads.webp
     - assets/m1/ui/screens/skill_cooking.webp
     - assets/m1/ui/screens/skill_forging.webp
+    - assets/m1/ui/screens/aura_dawn.webp
+    - assets/m1/ui/screens/cur_lantern.webp
+    - assets/m1/ui/screens/token_wheel.webp
+    - assets/m1/ui/screens/trail_firework.webp
     - assets/m1/vfx/arts/vfx_flame_palm_impact.webp
     - assets/m1/vfx/arts/vfx_flame_palm_strike.webp
     - assets/m1/vfx/arts/vfx_flying_sword_impact.webp

@@ -19,6 +19,13 @@ ui art/ui/hub/*.svg
 ui art/ui/screens/ex_*.svg
 ui art/ui/screens/offer_*.svg
 ui art/ui/screens/skill_*.svg
+# M2 cosmetics and the Mountain Gate event (F35, F58, F59): Lanterns, wheel token, the two chase items,
+# the Opening Ceremony robe set icon (robe T5)
+ui art/ui/screens/cur_lantern.svg
+ui art/ui/screens/token_wheel.svg
+ui art/ui/screens/aura_dawn.svg
+ui art/ui/screens/trail_firework.svg
+ui art/ui/items/armor/robe_t5.svg
 
 # --- Item icons: gear T1-T3 (Pendant included, QS 1) ---
 ui art/ui/items/armor/*_t[1-3].svg
@@ -121,6 +128,9 @@ bg art/bg/battle/dun01_*.svg
 bg art/bg/grounds/ground00[ab]_*.svg
 bg art/bg/grounds/ground0[1-8]_*.svg
 bg art/bg/grounds/ground1[2367]_*.svg
+# M2 Trial Tower hall (F19) and the Yin Spirit Altar behind the Past-Life Perks (F24)
+bg art/bg/battle/tower_*.svg
+bg art/bg/grounds/ground10_*.svg
 # --- World, regions 1-3, stage maps 1-8, their islands (region 3 also shows D2 and the Tower, locked) ---
 bg art/bg/maps/world_mortal_plane.svg
 bg art/bg/maps/region[1-3]_*.svg
@@ -148,6 +158,17 @@ ui art/ui/items/techniques/art_thousand_blades.svg
 ui art/ui/items/techniques/art_tidal_wave.svg
 bg art/bg/battle/dun02_*.svg
 bg art/bg/battle/dun03_mid.svg
+
+# M2 Pets and Spirit Fields (F37, F38, F44): the drawn pet sprites (stage 1; stages 2-3 and pets 5, 6, 9-20
+# are not drawn yet: the boards stand in map monsters, already listed), pet pills as the food icons, the
+# Farming 55+ herbs, and the Primal Spirit Spring behind the Pets screens
+char art/pets/p0[1-8]_s1.png 340
+ui art/ui/items/pills/pill_beast_growth.svg
+ui art/ui/items/pills/pill_greater_beast_growth.svg
+ui art/ui/items/materials/herb_soul_lotus.svg
+ui art/ui/items/materials/herb_blood_ginseng.svg
+ui art/ui/items/materials/herb_star_orchid.svg
+bg art/bg/grounds/ground14_*.svg
 
 # --- Characters: the 74 M1 manifest rows (hero M/F, maps 1-8, D1) + the base hero set ---
 char art/masters/hero_official/[mf]_stand_cutout.png 520

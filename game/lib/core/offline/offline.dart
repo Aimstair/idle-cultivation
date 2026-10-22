@@ -168,8 +168,10 @@ extension SimOffline on Sim {
     } else {
       _runAnalytic(secs, bands);
     }
+    if (seconds > secs) _realTimeTick(seconds - secs); // fields and the Incubator run on real time, past the cap
     offline = false;
     events.removeWhere((e) => e.type != 'notice');
+    _eventOnOffline(secs); // +10 Lanterns per offline hour (sim/cosmetics.dart)
     final gained = <String, int>{};
     final counts = <String, int>{};
     final gear = <Map<String, dynamic>>[];

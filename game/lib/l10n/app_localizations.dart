@@ -5763,6 +5763,852 @@ abstract class L10n {
   /// **'Claim ›'**
   String get toastClaim;
 
+  /// F54 header
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get qsTitle;
+
+  /// F54 header chip
+  ///
+  /// In en, this message translates to:
+  /// **'Resets in {t}'**
+  String qsResetsIn(String t);
+
+  /// F54 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get qsTabDaily;
+
+  /// F54 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get qsTabWeekly;
+
+  /// F54 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get qsTabPath;
+
+  /// F54 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Honours'**
+  String get qsTabHonours;
+
+  /// F54 merit track
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Merit'**
+  String get qsDailyMerit;
+
+  /// F54 merit track
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {of} done'**
+  String qsMeritDone(String n, String of);
+
+  /// F54 reroll button
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll · {n} free'**
+  String qsRerollFree(String n);
+
+  /// F54 reroll button after the free one
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll · ad'**
+  String get qsRerollAd;
+
+  /// F54 reroll button when none left
+  ///
+  /// In en, this message translates to:
+  /// **'No rerolls'**
+  String get qsRerollNone;
+
+  /// Toast after tapping Reroll
+  ///
+  /// In en, this message translates to:
+  /// **'Tap › on a quest to reroll it'**
+  String get qsRerollPick;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Reroll off'**
+  String get qsRerollCancel;
+
+  /// F54 chest ready
+  ///
+  /// In en, this message translates to:
+  /// **'Open!'**
+  String get qsOpen;
+
+  /// F54 gold chest line
+  ///
+  /// In en, this message translates to:
+  /// **'5/5 · +{jade} Jade · +1 pt'**
+  String qsMerit5(String jade);
+
+  /// F54 jade chest label while locked
+  ///
+  /// In en, this message translates to:
+  /// **'3/5'**
+  String get qsMerit3;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Open the 3-quest chest'**
+  String get qsOpenChest3;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Open the 5-quest chest'**
+  String get qsOpenChest5;
+
+  /// F54 weekly chest row
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Chest'**
+  String get qsWeeklyChest;
+
+  /// F54 weekly chest row
+  ///
+  /// In en, this message translates to:
+  /// **'Next at {pts} pts: {reward} · 1 pt per full day'**
+  String qsWeeklyNext(String pts, String reward);
+
+  /// F54 weekly chest row at 7/7
+  ///
+  /// In en, this message translates to:
+  /// **'All chests reached · 1 pt per full day'**
+  String get qsWeeklyAll;
+
+  /// F54 weekly chest row
+  ///
+  /// In en, this message translates to:
+  /// **'{pts}-pt chest ready · tap to open'**
+  String qsWeeklyReady(String pts);
+
+  /// Weekly chest tier row
+  ///
+  /// In en, this message translates to:
+  /// **'{pts} pts'**
+  String qsChestTier(String pts);
+
+  /// F54 path card label
+  ///
+  /// In en, this message translates to:
+  /// **'Path · Chapter {c} · {i}/{n}'**
+  String qsPathLabel(String c, String i, String n);
+
+  /// F54 path card when the chain in this build is complete
+  ///
+  /// In en, this message translates to:
+  /// **'Path · all chapters done'**
+  String get qsPathDone;
+
+  /// F54 path card title when complete
+  ///
+  /// In en, this message translates to:
+  /// **'The path beyond opens soon'**
+  String get qsPathDoneLine;
+
+  /// Path tab chapter header
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n} · {name}'**
+  String qsChapter(String n, String name);
+
+  /// Path tab
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter reward'**
+  String get qsChapterReward;
+
+  /// Path tab
+  ///
+  /// In en, this message translates to:
+  /// **'Each step: Jade ×{n}'**
+  String qsStepReward(String n);
+
+  /// F54 / F68 button
+  ///
+  /// In en, this message translates to:
+  /// **'Claim all'**
+  String get qsClaimAll;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Claim reward'**
+  String get qsClaim;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {where}'**
+  String qsGoTo(String where);
+
+  /// F54 before FE 1
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quests open at {at}'**
+  String qsLockedDaily(String at);
+
+  /// F55 before GC 1
+  ///
+  /// In en, this message translates to:
+  /// **'Honours open at {at}'**
+  String qsLockedHonours(String at);
+
+  /// F55 locked note
+  ///
+  /// In en, this message translates to:
+  /// **'What you achieve before then is kept.'**
+  String get qsLockedNote;
+
+  /// Stamp alt
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get qsClaimed;
+
+  /// Toast after a claim
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed: {what}'**
+  String qsGot(String what);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Break through {n} Qi levels'**
+  String qsDqQi3(String n);
+
+  /// Daily / weekly quest
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your cultivator {n} times'**
+  String qsDqTap(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat {n} monsters'**
+  String qsDqKill(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat any map boss {n} times'**
+  String qsDqBoss(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Collect offline gains once'**
+  String get qsDqOffline;
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Mine {n} ore'**
+  String qsDqMine(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Craft {n} pills'**
+  String qsDqPills(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Gain a body layer or {n} mastery'**
+  String qsDqBody(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Use a Medicinal Bath'**
+  String get qsDqBath;
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance gear {n} times'**
+  String qsDqEnhance(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage {n} items'**
+  String qsDqSalvage(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Cut {n} wood'**
+  String qsDqWood(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Run {n} dungeon entries'**
+  String qsDqDungeon(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Catch {n} fish'**
+  String qsDqFish(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Cook {n} meals'**
+  String qsDqCook(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Climb {n} Trial Tower floors'**
+  String qsDqTower(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Feed your pet {n} times'**
+  String qsDqPet(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest {n} Spirit Field plots'**
+  String qsDqField(String n);
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt a gate or Tribulation'**
+  String get qsDqAttempt;
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute to your Sect once'**
+  String get qsDqSect;
+
+  /// Daily quest
+  ///
+  /// In en, this message translates to:
+  /// **'Use {n} restoration pills'**
+  String qsDqRestore(String n);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {realm}'**
+  String qpReach(String realm);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat {n} monsters in {map}'**
+  String qpKillsOn(String n, String map);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Buy or equip a sword'**
+  String get qpEquipSword;
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Start {exercise}'**
+  String qpExercise(String exercise);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Mine {n} {ore}'**
+  String qpMine(String n, String ore);
+
+  /// Path step (F54 'Defeat the Thunder Hawk')
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat the {boss}'**
+  String qpBoss(String boss);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Craft your first {pill}'**
+  String qpCraftFirst(String pill);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Craft a {pill}'**
+  String qpCraft(String pill);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Forge an item'**
+  String get qpForge;
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {dungeon} once'**
+  String qpDungeon(String dungeon);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {stage}'**
+  String qpBody(String stage);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Survive Tribulation {n}'**
+  String qpTrib(String n);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {skill} {n}'**
+  String qpSkill(String skill, String n);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Trial Tower floor {n}'**
+  String qpTower(String n);
+
+  /// Path step
+  ///
+  /// In en, this message translates to:
+  /// **'View the Rebirth screen'**
+  String get qpViewRebirth;
+
+  /// F55 header
+  ///
+  /// In en, this message translates to:
+  /// **'FROM ACHIEVEMENTS'**
+  String get hnFromAch;
+
+  /// F55 header
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% Qi'**
+  String hnQiTotal(String pct);
+
+  /// F55 category chip
+  ///
+  /// In en, this message translates to:
+  /// **'All · {n}/{of}'**
+  String hnAll(String n, String of);
+
+  /// F55 category chip
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {n}/{of}'**
+  String hnCatCount(String name, String n, String of);
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivation'**
+  String get hnCatCultivation;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get hnCatBody;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Rebirth'**
+  String get hnCatRebirth;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get hnCatCombat;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get hnCatGear;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get hnCatSkills;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get hnCatCollection;
+
+  /// F55 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get hnCatSocial;
+
+  /// F55 row ready to claim
+  ///
+  /// In en, this message translates to:
+  /// **'Done!'**
+  String get hnDone;
+
+  /// F55 claimed row
+  ///
+  /// In en, this message translates to:
+  /// **'{bonus} active'**
+  String hnActive(String bonus);
+
+  /// F55 footer
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement bonuses are permanent and survive Rebirth. All of them together reach +300% Qi.'**
+  String get hnFooter;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Claim: {bonus}'**
+  String hnClaimLabel(String bonus);
+
+  /// F55 bonus kind
+  ///
+  /// In en, this message translates to:
+  /// **'PERMANENT'**
+  String get hnKindPermanent;
+
+  /// F55 bonus kind
+  ///
+  /// In en, this message translates to:
+  /// **'BREAKTHROUGH'**
+  String get hnKindBreakthrough;
+
+  /// F55 bonus kind
+  ///
+  /// In en, this message translates to:
+  /// **'ONE-TIME'**
+  String get hnKindOnce;
+
+  /// F55 bonus kind
+  ///
+  /// In en, this message translates to:
+  /// **'UNLOCK'**
+  String get hnKindUnlock;
+
+  /// Title picker
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get hnTitles;
+
+  /// Title picker row
+  ///
+  /// In en, this message translates to:
+  /// **'No title'**
+  String get hnTitleNone;
+
+  /// Title picker
+  ///
+  /// In en, this message translates to:
+  /// **'Worn'**
+  String get hnTitleOn;
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'New title: {title}'**
+  String hnTitleEarned(String title);
+
+  /// Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement: {name}'**
+  String hnAchDone(String name);
+
+  /// F56 header
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks'**
+  String get rkTitle;
+
+  /// F56 scope chip (no online ranks yet)
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get rkLocal;
+
+  /// F56 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Realm'**
+  String get rkTabRealm;
+
+  /// F56 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get rkTabPower;
+
+  /// F56 tab
+  ///
+  /// In en, this message translates to:
+  /// **'Trial Tower'**
+  String get rkTabTower;
+
+  /// F56 season strip, first part
+  ///
+  /// In en, this message translates to:
+  /// **'Offline sample'**
+  String get rkSampleLine;
+
+  /// F56 season strip, second part
+  ///
+  /// In en, this message translates to:
+  /// **'· online ranks soon'**
+  String get rkSampleWhen;
+
+  /// F56 season rewards
+  ///
+  /// In en, this message translates to:
+  /// **'Top 100: title frame + <j>Jade ×{a}</j> · Top 1,000: <j>Jade ×{b}</j>'**
+  String rkRewards(String a, String b);
+
+  /// F56 label on sample rows
+  ///
+  /// In en, this message translates to:
+  /// **'SAMPLE'**
+  String get rkSample;
+
+  /// F56 own row
+  ///
+  /// In en, this message translates to:
+  /// **'YOU'**
+  String get rkYou;
+
+  /// F56 own row
+  ///
+  /// In en, this message translates to:
+  /// **'▲{n} today'**
+  String rkToday(String n);
+
+  /// F56 own row without a title
+  ///
+  /// In en, this message translates to:
+  /// **'No title'**
+  String get rkNoTitle;
+
+  /// F56 footer
+  ///
+  /// In en, this message translates to:
+  /// **'Sample ranks: online ranks come from cloud-validated saves and arrive with cloud save. Friends filter arrives with Sects.'**
+  String get rkFooter;
+
+  /// F56 tower tab empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No Trial Tower ranks yet'**
+  String get rkTowerEmpty;
+
+  /// F56 tower tab empty state
+  ///
+  /// In en, this message translates to:
+  /// **'Your best floor is shown below; online tower ranks arrive with cloud save.'**
+  String get rkTowerEmptySub;
+
+  /// F56 tower score
+  ///
+  /// In en, this message translates to:
+  /// **'F{n}'**
+  String rkFloor(String n);
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: {name}, {score}'**
+  String rkRowLabel(String rank, String name, String score);
+
+  /// F68 header
+  ///
+  /// In en, this message translates to:
+  /// **'Mail'**
+  String get mlTitle;
+
+  /// F68 header chip
+  ///
+  /// In en, this message translates to:
+  /// **'{u} unread · {c} to claim'**
+  String mlStatus(String u, String c);
+
+  /// F68 letter
+  ///
+  /// In en, this message translates to:
+  /// **'From {who} · {when}'**
+  String mlFrom(String who, String when);
+
+  /// F68 letter
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments · {n}'**
+  String mlAttachments(String n);
+
+  /// F68 letter
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {t}'**
+  String mlExpiresIn(String t);
+
+  /// F68 letter
+  ///
+  /// In en, this message translates to:
+  /// **'Unclaimed letters vanish with their gifts.'**
+  String get mlVanish;
+
+  /// F68 button
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get mlClaim;
+
+  /// F68 list row
+  ///
+  /// In en, this message translates to:
+  /// **'claimed {t}'**
+  String mlClaimedAgo(String t);
+
+  /// F68 letter page count
+  ///
+  /// In en, this message translates to:
+  /// **'— {i} of {n} —'**
+  String mlPage(String i, String n);
+
+  /// F68 empty box
+  ///
+  /// In en, this message translates to:
+  /// **'No letters'**
+  String get mlEmpty;
+
+  /// F68 empty box
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts from the Elders, quest leftovers and event rewards arrive here.'**
+  String get mlEmptySub;
+
+  /// Relative time
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String mlDaysAgo(String n);
+
+  /// Relative time
+  ///
+  /// In en, this message translates to:
+  /// **'1 day ago'**
+  String get mlDayAgo;
+
+  /// Relative time
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String mlHoursAgo(String n);
+
+  /// Relative time
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get mlJustNow;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get mlUnread;
+
+  /// Accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'Open letter: {title}'**
+  String mlOpenLetter(String title);
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Stones'**
+  String get mlStones;
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Jade ×{n}'**
+  String mlJade(String n);
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Insight ×{n}'**
+  String mlInsight(String n);
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Tempering burst'**
+  String get mlTemper;
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Earth gear piece'**
+  String get mlEarthGear;
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit sword'**
+  String get mlSpiritSword;
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Earth Talisman'**
+  String get mlEarthTalisman;
+
+  /// Attachment name
+  ///
+  /// In en, this message translates to:
+  /// **'Karma ×{n}'**
+  String mlKarma(String n);
+
+  /// F23 warning chip
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 quest reward unclaimed} other{{n} quest rewards unclaimed}}'**
+  String qsRebirthUnclaimed(int n);
+
   /// Hub tap hint over the cultivator (F01)
   ///
   /// In en, this message translates to:
@@ -9320,6 +10166,2856 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Reach {at}\nto unlock {name}'**
   String goalUnlockAt(String at, String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Already stacked to 6 h'**
+  String get boostFull;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Cosmetics'**
+  String get cosTitle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robes'**
+  String get cosTabRobes;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Auras'**
+  String get cosTabAuras;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Pet skins'**
+  String get cosTabPets;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get cosMale;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get cosFemale;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{body}, selected'**
+  String cosBodySelected(String body);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Wearing'**
+  String get cosWearing;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{realm} aura'**
+  String cosAuraOf(String realm);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robes change with each realm; the dye stays.'**
+  String get cosRealmNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'云海峰 · Cloud Sea Peak'**
+  String get cosPlace;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} in the {dye} robe'**
+  String cosHeroLabel(String name, String dye);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robe dyes'**
+  String get cosDyes;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {m} owned · Jade dyes are yours for every life'**
+  String cosDyesOwned(int n, int m);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get cosEquip;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get cosEquipped;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Auras'**
+  String get cosAuras;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Your realm aura is always free'**
+  String get cosAurasNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get cosSeeAll;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Awakened {elem}'**
+  String cosAwakened(String elem);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robe sets'**
+  String get cosSets;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Over the realm robe · dyes don\'t apply'**
+  String get cosSetsNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Sword trails'**
+  String get cosTrails;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Your slash and Flying Sword'**
+  String get cosTrailsNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Frames'**
+  String get cosFrames;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait frame + name plate'**
+  String get cosFramesNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'NEVER RETURNS'**
+  String get cosNeverReturns;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is yours'**
+  String cosOwnedNow(String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Pet skins open with Pets at Nascent Soul 1'**
+  String get cosPetsLocked;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}; wearing'**
+  String cosSemWorn(String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}; owned'**
+  String cosSemOwned(String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}; {price} Jade'**
+  String cosSemPrice(String name, int price);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain Gate'**
+  String get evShort;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {days}'**
+  String evDayOf(int day, int days);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {left}'**
+  String evEnds(String left);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get evEndedShort;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'The event has ended'**
+  String get evEnded;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Ceremony'**
+  String get evExSetName;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robe set · M and F'**
+  String get evExSetDesc;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Founder\'s frame'**
+  String get evExFrameName;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait frame + name plate'**
+  String get evExFrameDesc;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn of the Sect'**
+  String get evExAuraName;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Aura · a sunrise around you'**
+  String get evExAuraDesc;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Firework'**
+  String get evExTrailName;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Sword trail · firework bursts'**
+  String get evExTrailDesc;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {desc}, never returns'**
+  String evExLabel(String name, String desc);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} · event shop'**
+  String evShopCost(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel · sure by spin 50'**
+  String get evWheelSure;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel · spin 50 or 100'**
+  String get evWheelSure2;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get evOwned;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Earn Lanterns'**
+  String get evEarnTitle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'about 300 a day'**
+  String get evEarnNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Today +{n}'**
+  String evToday(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Battle'**
+  String get evBattle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} · {wins} wins'**
+  String evBattleLine(int n, int wins);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Dailies'**
+  String get evDailies;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} · {done}/5 done'**
+  String evDailiesLine(int n, int done);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get evOffline;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} · {h} h'**
+  String evOfflineLine(int n, int h);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{have} / {cost} · robe set in about {days} days'**
+  String evSetIn(String have, String cost, int days);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{have} / {cost} · robe set ready'**
+  String evSetReady(String have, String cost);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Event shop'**
+  String get evShopTitle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'paid in Lanterns · also Shop → Events'**
+  String get evShopNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Robe\nset'**
+  String get evTileSet;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Founder\'s\nframe'**
+  String get evTileFrame;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel\ntoken'**
+  String get evTileToken;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Materials\nyour tier'**
+  String get evTileMats;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit\nStones'**
+  String get evTileStones;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String evMore(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'once'**
+  String get evOnce;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/{m} today'**
+  String evPerDay(int n, int m);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {cost} Lanterns, {lim}'**
+  String evTileLabel(String name, String cost, String lim);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Wheel: {tokens} free tokens, spin {spins} of {target}'**
+  String evWheelLabel(int tokens, int spins, int target);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens {tokens} · spin {spins} / {target} {to}'**
+  String evWheelLine(int tokens, int spins, int target, String to);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'to the aura'**
+  String get evToTheAura;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'to the other one'**
+  String get evToTheOther;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'<g>Ends in {left}.</g> Unused Lanterns turn into Spirit Stones; unused wheel tokens count as 150 Lanterns each.'**
+  String evEndRules(String left);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 days only: 20 Jade → 100 Lanterns, max 5 a day.'**
+  String get evTopUpRule;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{jade} Jade for {lanterns} Lanterns'**
+  String evTopUpLabel(int jade, int lanterns);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Top-ups open in the event\'s last 3 days'**
+  String get evTopUpLocked;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'All four exclusives are cosmetic. Never power, never sold again.'**
+  String get evFooter;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough Lanterns'**
+  String get evShortLanterns;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get evSoldOut;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Lanterns'**
+  String get evLanterns;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Stones'**
+  String get evStones;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Jade'**
+  String get evJade;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · {left} left'**
+  String shBoostLive(String what, String left);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **' / 30 m'**
+  String get shPer30m;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Jade instead of watching. Same daily caps as the ad, shared with it.'**
+  String get skNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'2× offline collection'**
+  String get skOffline;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+10% breakthrough chance'**
+  String get skBt;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+1 dungeon entry'**
+  String get skDungeon;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Qi Surge · 2× Qi for 2 h'**
+  String get skQiSurge;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'−30 min on a worker job'**
+  String get skSpeedup;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Daily chest'**
+  String get skChest;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {m} left today'**
+  String skLeft(int n, int m);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Offered {where}'**
+  String skWhere(String where);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'on the welcome-back screen'**
+  String get skWhereOffline;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'at a breakthrough'**
+  String get skWhereBt;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'on the Dungeons screen'**
+  String get skWhereDungeon;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Wheel'**
+  String get whTitle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain Gate event'**
+  String get whEventLine;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'TOKENS'**
+  String get whTokens;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Wheel, 8 prizes with their odds: {list}'**
+  String whWheelLabel(String list);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Aura'**
+  String get whAura;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Trail'**
+  String get whTrail;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Lanterns ×{n}'**
+  String whLanternsX(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Stones ×{n}'**
+  String whStonesX(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Materials ×{n}'**
+  String whMaterialsX(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Jade ×{n}'**
+  String whJadeX(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spin ×1'**
+  String get whSpin1;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spin ×10'**
+  String get whSpin10;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 token} other{{n} tokens}}'**
+  String whNTokens(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Jade'**
+  String whJadeCost(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'no tokens'**
+  String get whNoTokens;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Out of tokens: {per} Jade a spin · Jade spins today {used} / {cap}'**
+  String whJadeLine(int per, int used, int cap);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Free tokens only in your region'**
+  String get whRegionLine;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'No Jade spins in your region: free tokens only'**
+  String get whRegionNoJade;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'30 Jade spins today: back tomorrow'**
+  String get whCapped;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get whMilestones;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'every spin counts, free or Jade'**
+  String get whMilestonesNote;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spin {n} / {m}'**
+  String whSpinOf(int n, int m);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Lanterns'**
+  String whM10(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Jade'**
+  String whM25(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'+ {n} Stones'**
+  String whM25b(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Aura or trail'**
+  String get whM50;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'your choice'**
+  String get whM50b;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'The other one'**
+  String get whM100;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'≤ {n} Jade'**
+  String whM100b(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'claimed'**
+  String get whClaimed;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'at spin {n}'**
+  String whAtSpin(int n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spin 50 gives {name}; tap to switch'**
+  String whChoiceLabel(String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Spin 50 will give {name}'**
+  String whChoiceSet(String name);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Odds'**
+  String get whOdds;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Odds · every prize'**
+  String get whOddsTitle;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Guaranteed by spin 50'**
+  String get whGuarantee;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'max {n} Jade from zero tokens'**
+  String whGuaranteeLine(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Every prize, every chance'**
+  String get whEveryPrize;
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'adds up to {pct}'**
+  String whSum(String pct);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Never power, Qi, realms or Karma. A chase item you already own lands as {n} Lanterns.'**
+  String whFooter(String n);
+
+  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  ///
+  /// In en, this message translates to:
+  /// **'Every spin, free or Jade, counts toward the milestones: 10 → {m10} Lanterns, 25 → {m25} Jade + Spirit Stones, 50 → the chase item you pick, 100 → the other one. A chase item you already own lands as {dup} Lanterns. Jade only tops up once free tokens run out: {per} Jade a spin, at most {cap} a day, none in Belgium or the Netherlands. Prizes are never power gear, Qi, realms or Karma.'**
+  String whOddsRules(String m10, int m25, String dup, int per, int cap);
+
+  /// F24 title
+  ///
+  /// In en, this message translates to:
+  /// **'Past-Life Perks'**
+  String get kmTitle;
+
+  /// F24 header line
+  ///
+  /// In en, this message translates to:
+  /// **'Karma · earned {earned} · spent {spent} · Life {life}'**
+  String kmSub(String earned, String spent, String life);
+
+  /// F24 pill word after the number
+  ///
+  /// In en, this message translates to:
+  /// **'Karma'**
+  String get kmKarma;
+
+  /// F24 pill
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Karma available'**
+  String kmKarmaLabel(String n);
+
+  /// F24 branch tab
+  ///
+  /// In en, this message translates to:
+  /// **'Dao'**
+  String get kmDao;
+
+  /// F24 branch tab
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get kmBody;
+
+  /// F24 branch tab
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune'**
+  String get kmFortune;
+
+  /// F24 tabs semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Perk branches'**
+  String get kmBranches;
+
+  /// F24 tree semantics
+  ///
+  /// In en, this message translates to:
+  /// **'{branch} branch'**
+  String kmBranchLabel(String branch);
+
+  /// F24 tab chip
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ranks'**
+  String kmRanks(String n);
+
+  /// F24 tab chip
+  ///
+  /// In en, this message translates to:
+  /// **'1 rank'**
+  String get kmRank1;
+
+  /// F24 tree corner note
+  ///
+  /// In en, this message translates to:
+  /// **'{branch} · {n} perks\n{k} Karma in all'**
+  String kmBranchTotal(String branch, String n, String k);
+
+  /// F24 card rank
+  ///
+  /// In en, this message translates to:
+  /// **'Rank <w>{r}</w> / {m}'**
+  String kmRankOf(String r, String m);
+
+  /// F24 card prerequisite
+  ///
+  /// In en, this message translates to:
+  /// **'needs {name} {r}'**
+  String kmNeeds(String name, String r);
+
+  /// F24 card prerequisite (one-rank perk)
+  ///
+  /// In en, this message translates to:
+  /// **'needs {name}'**
+  String kmNeedsOne(String name);
+
+  /// F24 learn button
+  ///
+  /// In en, this message translates to:
+  /// **'Learn · {n}'**
+  String kmLearn(String n);
+
+  /// F24 button at max rank
+  ///
+  /// In en, this message translates to:
+  /// **'Learned'**
+  String get kmLearned;
+
+  /// F24 button, prerequisite missing
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get kmLocked;
+
+  /// F24 learn semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Learn {name} for {n} Karma'**
+  String kmLearnLabel(String name, String n);
+
+  /// F24 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough Karma · {n} needed'**
+  String kmNotEnough(String n);
+
+  /// F24 toast after learning
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · rank {r}'**
+  String kmLearnedToast(String name, String r);
+
+  /// F24 footer chip
+  ///
+  /// In en, this message translates to:
+  /// **'Respec · <j>free</j> once, then {jade} Jade'**
+  String kmRespecFree(String jade);
+
+  /// F24 footer chip after the free respec
+  ///
+  /// In en, this message translates to:
+  /// **'Respec · {jade} Jade'**
+  String kmRespecJade(String jade);
+
+  /// F24 footer chip with a token owned
+  ///
+  /// In en, this message translates to:
+  /// **'Respec · Rebirth Token'**
+  String get kmRespecToken;
+
+  /// F24 respec confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Tap again to respec'**
+  String get kmRespecConfirm;
+
+  /// F24 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Perks refunded · +{n} Karma'**
+  String kmRespecDone(String n);
+
+  /// F24 toast
+  ///
+  /// In en, this message translates to:
+  /// **'No perks to refund'**
+  String get kmRespecNone;
+
+  /// F24 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough Jade'**
+  String get kmRespecShort;
+
+  /// F24 footer chip
+  ///
+  /// In en, this message translates to:
+  /// **'Next rebirth +{n} Karma'**
+  String kmNextRebirth(String n);
+
+  /// F24 footer
+  ///
+  /// In en, this message translates to:
+  /// **'Karma never resets and Jade never buys it · Owned perks: {list}'**
+  String kmFooter(String list);
+
+  /// F24 footer, no perks
+  ///
+  /// In en, this message translates to:
+  /// **'Karma never resets and Jade never buys it'**
+  String get kmFooterNone;
+
+  /// F24 footer: perks of another branch
+  ///
+  /// In en, this message translates to:
+  /// **'{list} ({branch})'**
+  String kmOwnedGroup(String list, String branch);
+
+  /// F24 card note
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {r} opens <l>{name}</l>: {what}'**
+  String kmOpens(String r, String name, String what);
+
+  /// F24 card note, a perk that opens nothing
+  ///
+  /// In en, this message translates to:
+  /// **'{m} ranks · {k} Karma in all'**
+  String kmTotalNote(String m, String k);
+
+  /// F24 card note, one-rank perk that opens nothing
+  ///
+  /// In en, this message translates to:
+  /// **'One rank · {k} Karma'**
+  String kmTotalNote1(String k);
+
+  /// F24 node semantics
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, rank {r} of {m}, {cost} Karma per rank'**
+  String kmNodeLabel(String name, String r, String m, String cost);
+
+  /// F24 node semantics
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, locked, {need}, {cost} Karma'**
+  String kmNodeLocked(String name, String need, String cost);
+
+  /// F24 card semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Selected perk: {name}'**
+  String kmSelected(String name);
+
+  /// F24 perk effect: lingering_qi
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+5% Qi rate</j> per rank, in every activity and every life.'**
+  String get kmDLingeringQi;
+
+  /// F24 'opens' line: what lingering_qi does
+  ///
+  /// In en, this message translates to:
+  /// **'faster Qi'**
+  String get kmWLingeringQi;
+
+  /// F24 perk effect: steady_palm
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+25% tap gain</j> per rank: each tap on your cultivator gives 1.25 s of rate, up to <g>2 s at rank 4</g>. Works on Qi and Tempering.'**
+  String get kmDSteadyPalm;
+
+  /// F24 'opens' line: what steady_palm does
+  ///
+  /// In en, this message translates to:
+  /// **'stronger taps'**
+  String get kmWSteadyPalm;
+
+  /// F24 perk effect: still_waters
+  ///
+  /// In en, this message translates to:
+  /// **'Refill is faster: <j>+15% Qi rate and Tempering</j> per rank while the pool is <g>below max</g>. Growth is unaffected.'**
+  String get kmDStillWaters;
+
+  /// F24 'opens' line: what still_waters does
+  ///
+  /// In en, this message translates to:
+  /// **'faster refill'**
+  String get kmWStillWaters;
+
+  /// F24 perk effect: dao_heart
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+5% Qi breakthrough chance</j> per rank on every realm gate roll.'**
+  String get kmDDaoHeart;
+
+  /// F24 'opens' line: what dao_heart does
+  ///
+  /// In en, this message translates to:
+  /// **'+5% breakthrough chance'**
+  String get kmWDaoHeart;
+
+  /// F24 perk effect: reincarnated_prodigy
+  ///
+  /// In en, this message translates to:
+  /// **'Start new lives at <j>Qi Sea 9</j>, skipping the opening realms, with <g>full pools</g>.'**
+  String get kmDReincarnatedProdigy;
+
+  /// F24 'opens' line: what reincarnated_prodigy does
+  ///
+  /// In en, this message translates to:
+  /// **'start at Qi Sea 9'**
+  String get kmWReincarnatedProdigy;
+
+  /// F24 perk effect: tribulation_scar
+  ///
+  /// In en, this message translates to:
+  /// **'<j>−10% tribulation damage</j> per rank.'**
+  String get kmDTribulationScar;
+
+  /// F24 'opens' line: what tribulation_scar does
+  ///
+  /// In en, this message translates to:
+  /// **'softer tribulations'**
+  String get kmWTribulationScar;
+
+  /// F24 perk effect: born_at_foundation
+  ///
+  /// In en, this message translates to:
+  /// **'Start new lives at <j>Foundation Establishment 1</j> (replaces Reincarnated Prodigy), with <g>full pools</g>.'**
+  String get kmDBornAtFoundation;
+
+  /// F24 'opens' line: what born_at_foundation does
+  ///
+  /// In en, this message translates to:
+  /// **'start at Foundation'**
+  String get kmWBornAtFoundation;
+
+  /// F24 perk effect: heavens_favor
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+10% to future rebirth gains</j> per rank: the Qi and Body multipliers of every later rebirth.'**
+  String get kmDHeavensFavor;
+
+  /// F24 'opens' line: what heavens_favor does
+  ///
+  /// In en, this message translates to:
+  /// **'bigger rebirth gains'**
+  String get kmWHeavensFavor;
+
+  /// F24 perk effect: muscle_memory
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+5% mastery XP</j> per rank on every exercise.'**
+  String get kmDMuscleMemory;
+
+  /// F24 'opens' line: what muscle_memory does
+  ///
+  /// In en, this message translates to:
+  /// **'faster mastery'**
+  String get kmWMuscleMemory;
+
+  /// F24 perk effect: iron_will
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+5% Tempering</j> per rank.'**
+  String get kmDIronWill;
+
+  /// F24 'opens' line: what iron_will does
+  ///
+  /// In en, this message translates to:
+  /// **'faster Tempering'**
+  String get kmWIronWill;
+
+  /// F24 perk effect: battle_instinct
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+5% ATK and DEF</j> in combat per rank.'**
+  String get kmDBattleInstinct;
+
+  /// F24 'opens' line: what battle_instinct does
+  ///
+  /// In en, this message translates to:
+  /// **'stronger in combat'**
+  String get kmWBattleInstinct;
+
+  /// F24 perk effect: quick_recovery
+  ///
+  /// In en, this message translates to:
+  /// **'Each injury stack lasts <j>1 min less</j> per rank (5 → 4 → 3 min).'**
+  String get kmDQuickRecovery;
+
+  /// F24 'opens' line: what quick_recovery does
+  ///
+  /// In en, this message translates to:
+  /// **'shorter injuries'**
+  String get kmWQuickRecovery;
+
+  /// F24 perk effect: bloodline_awakening
+  ///
+  /// In en, this message translates to:
+  /// **'Beast Blood bursts <j>+50%</j>.'**
+  String get kmDBloodlineAwakening;
+
+  /// F24 'opens' line: what bloodline_awakening does
+  ///
+  /// In en, this message translates to:
+  /// **'stronger Beast Blood'**
+  String get kmWBloodlineAwakening;
+
+  /// F24 perk effect: second_training_slot
+  ///
+  /// In en, this message translates to:
+  /// **'Run <j>2 exercises at once</j> while you Train.'**
+  String get kmDSecondTrainingSlot;
+
+  /// F24 'opens' line: what second_training_slot does
+  ///
+  /// In en, this message translates to:
+  /// **'2 exercises at once'**
+  String get kmWSecondTrainingSlot;
+
+  /// F24 perk effect: reborn_body
+  ///
+  /// In en, this message translates to:
+  /// **'Start new lives with <j>Copper Skin complete</j>: Iron Bone layer 1, with the <g>HP pool full</g>.'**
+  String get kmDRebornBody;
+
+  /// F24 'opens' line: what reborn_body does
+  ///
+  /// In en, this message translates to:
+  /// **'start at Iron Bone'**
+  String get kmWRebornBody;
+
+  /// F24 perk effect: merchants_memory
+  ///
+  /// In en, this message translates to:
+  /// **'Keep <j>+5% more Spirit Stones</j> per rank on rebirth (10% → up to <g>35%</g>).'**
+  String get kmDMerchantsMemory;
+
+  /// F24 'opens' line: what merchants_memory does
+  ///
+  /// In en, this message translates to:
+  /// **'keep more stones'**
+  String get kmWMerchantsMemory;
+
+  /// F24 perk effect: disciplined_routine
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+1 Routine step</j> (3 → 4, then 5) and unlocks <g>timer / HP / Qi conditions</g> on every step, so your loop can say \"Train until HP full, Meditate for 1 h\".'**
+  String get kmDDisciplinedRoutine;
+
+  /// F24 'opens' line: what disciplined_routine does
+  ///
+  /// In en, this message translates to:
+  /// **'more Routine steps'**
+  String get kmWDisciplinedRoutine;
+
+  /// F24 perk effect: lucky_star
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+3% rare drop chance</j> per rank on map monsters.'**
+  String get kmDLuckyStar;
+
+  /// F24 'opens' line: what lucky_star does
+  ///
+  /// In en, this message translates to:
+  /// **'more rare drops'**
+  String get kmWLuckyStar;
+
+  /// F24 perk effect: map_memory
+  ///
+  /// In en, this message translates to:
+  /// **'Map unlocks and their <j>Meditation Sites and Training Grounds</j> persist through rebirth. Each ground still needs its <g>minimum realm</g>; upkeep still applies.'**
+  String get kmDMapMemory;
+
+  /// F24 'opens' line: what map_memory does
+  ///
+  /// In en, this message translates to:
+  /// **'maps stay open'**
+  String get kmWMapMemory;
+
+  /// F24 perk effect: long_meditation
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+2 h offline cap</j>: seclusion keeps paying for longer.'**
+  String get kmDLongMeditation;
+
+  /// F24 'opens' line: what long_meditation does
+  ///
+  /// In en, this message translates to:
+  /// **'+2 h offline'**
+  String get kmWLongMeditation;
+
+  /// F24 perk effect: dungeon_sweeper
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeon tiers cleared in past lives can be <j>swept immediately</j>.'**
+  String get kmDDungeonSweeper;
+
+  /// F24 'opens' line: what dungeon_sweeper does
+  ///
+  /// In en, this message translates to:
+  /// **'sweep past tiers'**
+  String get kmWDungeonSweeper;
+
+  /// F24 perk effect: bonded_weapon
+  ///
+  /// In en, this message translates to:
+  /// **'Your equipped weapon <j>ignores its realm requirement</j>.'**
+  String get kmDBondedWeapon;
+
+  /// F24 'opens' line: what bonded_weapon does
+  ///
+  /// In en, this message translates to:
+  /// **'weapons ignore realm'**
+  String get kmWBondedWeapon;
+
+  /// F24 perk effect: extra_hands
+  ///
+  /// In en, this message translates to:
+  /// **'<j>+1 worker slot</j> for your life skills.'**
+  String get kmDExtraHands;
+
+  /// F24 'opens' line: what extra_hands does
+  ///
+  /// In en, this message translates to:
+  /// **'+1 worker slot'**
+  String get kmWExtraHands;
+
+  /// F24 perk effect: bigger_queue
+  ///
+  /// In en, this message translates to:
+  /// **'The life-skill job queue grows to <j>5</j>.'**
+  String get kmDBiggerQueue;
+
+  /// F24 'opens' line: what bigger_queue does
+  ///
+  /// In en, this message translates to:
+  /// **'a 5-job queue'**
+  String get kmWBiggerQueue;
+
+  /// F24 perk effect: prepared_mind
+  ///
+  /// In en, this message translates to:
+  /// **'Your <j>loadout switches automatically</j> when the activity changes (Battle / Meditate / Train).'**
+  String get kmDPreparedMind;
+
+  /// F24 'opens' line: what prepared_mind does
+  ///
+  /// In en, this message translates to:
+  /// **'loadouts swap by activity'**
+  String get kmWPreparedMind;
+
+  /// F19 title
+  ///
+  /// In en, this message translates to:
+  /// **'Trial Tower'**
+  String get twTitle;
+
+  /// F19 reset pill
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get twReset;
+
+  /// F19 reset pill semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reset in {t}'**
+  String twResetLabel(String t);
+
+  /// F19 floor plaque
+  ///
+  /// In en, this message translates to:
+  /// **'FLOOR'**
+  String get twFloor;
+
+  /// F19 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Best this week'**
+  String get twBestWeek;
+
+  /// F19 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Checkpoint'**
+  String get twCheckpoint;
+
+  /// F19 chip
+  ///
+  /// In en, this message translates to:
+  /// **'Floor power {m} each'**
+  String twFloorPower(String m);
+
+  /// F19 next floor pill
+  ///
+  /// In en, this message translates to:
+  /// **'Next · '**
+  String get twNext;
+
+  /// F19
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n}'**
+  String twFloorN(String n);
+
+  /// F19 next floor chip
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {elem} · {n} foes'**
+  String twFoes(String type, String elem, String n);
+
+  /// F19 next floor chip
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {elem} · 1 foe'**
+  String twFoe1(String type, String elem);
+
+  /// F19 next floor chip on a boss floor
+  ///
+  /// In en, this message translates to:
+  /// **'Boss · {elem} · 1 foe'**
+  String twBossFoe(String elem);
+
+  /// F19 stage semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Next floor preview: Floor {n}, {name} times {k}'**
+  String twPreviewLabel(String n, String name, String k);
+
+  /// F19 power row
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended <g>{n}</g> power'**
+  String twRecommended(String n);
+
+  /// F19 power row (below recommended)
+  ///
+  /// In en, this message translates to:
+  /// **'Yours <r>{n}</r>'**
+  String twYoursLow(String n);
+
+  /// F19 power row (at or above)
+  ///
+  /// In en, this message translates to:
+  /// **'Yours <j>{n}</j>'**
+  String twYoursOk(String n);
+
+  /// F19 risk tag
+  ///
+  /// In en, this message translates to:
+  /// **'Safe'**
+  String get twSafe;
+
+  /// F19 risk tag
+  ///
+  /// In en, this message translates to:
+  /// **'Risky'**
+  String get twRisky;
+
+  /// F19 next boss floor chip
+  ///
+  /// In en, this message translates to:
+  /// **'{f} · {name}'**
+  String twBossChip(String f, String name);
+
+  /// F19
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly chest'**
+  String get twChest;
+
+  /// F19
+  ///
+  /// In en, this message translates to:
+  /// **'by highest floor · claim on reset'**
+  String get twChestSub;
+
+  /// F19 semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly chest by highest floor this week'**
+  String get twChestLabel;
+
+  /// F19 chest reward
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Jade'**
+  String twJade(String n);
+
+  /// F19 chest reward: Manual Fragments
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Frag.'**
+  String twFrag(String n);
+
+  /// F19 chest reward: Spirit Beast Egg
+  ///
+  /// In en, this message translates to:
+  /// **'Egg'**
+  String get twEgg;
+
+  /// F19 chest stamp
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get twClaimed;
+
+  /// F19 leaderboard row
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard · {realm} bracket'**
+  String twBoard(String realm);
+
+  /// F19 leaderboard row
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10 of 100 win the Tower Lord frame · ties by fastest clear'**
+  String get twBoardSub;
+
+  /// F19 leaderboard semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard: the {realm} bracket'**
+  String twBoardLabel(String realm);
+
+  /// F19 coming-soon title
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboards'**
+  String get twLeaderboards;
+
+  /// F19 pools semantics
+  ///
+  /// In en, this message translates to:
+  /// **'You climb with your current pools'**
+  String get twPoolsLabel;
+
+  /// F19 pools warning
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate first'**
+  String get twMeditateFirst;
+
+  /// F19 pools warning
+  ///
+  /// In en, this message translates to:
+  /// **'Train first'**
+  String get twTrainFirst;
+
+  /// F19 button
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get twChallenge;
+
+  /// F19 button
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n} · one fight'**
+  String twChallengeSub(String n);
+
+  /// F19 button
+  ///
+  /// In en, this message translates to:
+  /// **'Climb'**
+  String get twClimb;
+
+  /// F19 button
+  ///
+  /// In en, this message translates to:
+  /// **'until a loss'**
+  String get twClimbSub;
+
+  /// F19 semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Climb: auto-fight floor by floor until the first loss'**
+  String get twClimbLabel;
+
+  /// F19 footer
+  ///
+  /// In en, this message translates to:
+  /// **'Every 10th floor restores 30% HP and Qi · a loss gives Internal Injury (5 min) · first clear of floor {f}: 30 Jade + Refining Stone ×5'**
+  String twFooter(String f);
+
+  /// F19 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n} cleared'**
+  String twCleared(String n);
+
+  /// F19 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Floors {a}–{b} cleared'**
+  String twClimbed(String a, String b);
+
+  /// F19 toast
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n} beat you · Internal Injury'**
+  String twLost(String n);
+
+  /// F19 toast part
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} Spirit Stones'**
+  String twStones(String n);
+
+  /// F65 title
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Fragments'**
+  String get mfTitle;
+
+  /// F65
+  ///
+  /// In en, this message translates to:
+  /// **'Past Life journal · one memory per realm'**
+  String get mfSub;
+
+  /// F65 header chip
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {m}'**
+  String mfCount(String n, String m);
+
+  /// F65 progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered'**
+  String get mfRemembered;
+
+  /// F65 progress line
+  ///
+  /// In en, this message translates to:
+  /// **'Next: reach <w>{realm}</w>'**
+  String mfNext(String realm);
+
+  /// F65 progress line when all are open
+  ///
+  /// In en, this message translates to:
+  /// **'Every memory remembered'**
+  String get mfAll;
+
+  /// F65 row title
+  ///
+  /// In en, this message translates to:
+  /// **'Fragment {n}'**
+  String mfFragment(String n);
+
+  /// F65 open card label
+  ///
+  /// In en, this message translates to:
+  /// **'Fragment {n} · {realm} · newest'**
+  String mfNewest(String n, String realm);
+
+  /// F65 open card label (not the newest)
+  ///
+  /// In en, this message translates to:
+  /// **'Fragment {n} · {realm}'**
+  String mfOpenLabel(String n, String realm);
+
+  /// F65 open card
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered at the {realm} breakthrough'**
+  String mfRememberedAt(String realm);
+
+  /// F65 button
+  ///
+  /// In en, this message translates to:
+  /// **'Replay memory'**
+  String get mfReplay;
+
+  /// F65 open card
+  ///
+  /// In en, this message translates to:
+  /// **'The Path quest <b>Chapter {n}</b> follows this memory.'**
+  String mfPath(String n);
+
+  /// F65 locked row
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {realm} to remember'**
+  String mfLocked(String realm);
+
+  /// F65 semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Fragment {n}, locked: reach {realm}'**
+  String mfLockedLabel(String n, String realm);
+
+  /// F65 footer
+  ///
+  /// In en, this message translates to:
+  /// **'The last memory waits beyond Ascension'**
+  String get mfLast;
+
+  /// F65 line of a fragment whose text is not written yet
+  ///
+  /// In en, this message translates to:
+  /// **'The memory is still blurred.'**
+  String get mfUnwritten;
+
+  /// F62 skip chip
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get inSkip;
+
+  /// F62 frame 1
+  ///
+  /// In en, this message translates to:
+  /// **'\"Once, I stood above all under heaven…\"'**
+  String get inLine1;
+
+  /// F62 frame 2
+  ///
+  /// In en, this message translates to:
+  /// **'\"…until the one I trusted most struck from behind.\"'**
+  String get inLine2;
+
+  /// F62 frame 3
+  ///
+  /// In en, this message translates to:
+  /// **'\"This body… so weak.\"'**
+  String get inLine3a;
+
+  /// F62 frame 3
+  ///
+  /// In en, this message translates to:
+  /// **'\"But I remember everything.\"'**
+  String get inLine3b;
+
+  /// F62 frame 3
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get inTapContinue;
+
+  /// F62 frame 3 caption
+  ///
+  /// In en, this message translates to:
+  /// **'Morning · a village hut · Meridian Opening 1'**
+  String get inPlace;
+
+  /// F62 frame 1 placeholder chip (the past-life title is still open)
+  ///
+  /// In en, this message translates to:
+  /// **'[PAST-LIFE TITLE]'**
+  String get inPastTitle;
+
+  /// F62 frame 4 title
+  ///
+  /// In en, this message translates to:
+  /// **'Idle Cultivation'**
+  String get inGame;
+
+  /// F62 frame 4
+  ///
+  /// In en, this message translates to:
+  /// **'BECOME THE STRONGEST AGAIN'**
+  String get inTagline;
+
+  /// F62 frame 4
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open your meridians'**
+  String get inTapMeridians;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Pets'**
+  String get ptTitle;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Active · fights beside you'**
+  String get ptActiveChip;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Passive slots'**
+  String get ptPassiveSlots;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Slot {n}'**
+  String ptSlotN(String n);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {at}'**
+  String ptReach(String at);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get ptEmpty;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Roster'**
+  String get ptRoster;
+
+  /// F37 "7 of 20"
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String ptOfTotal(String total);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Incubator'**
+  String get ptIncubator;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Place egg'**
+  String get ptIncubatorPlace;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {n}'**
+  String ptLv(String n);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {stage} · {element}'**
+  String ptStageEl(String stage, String element);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Bond {n}'**
+  String ptBond(String n);
+
+  /// F37 role
+  ///
+  /// In en, this message translates to:
+  /// **'Healer'**
+  String get ptHealer;
+
+  /// F37 role
+  ///
+  /// In en, this message translates to:
+  /// **'Assist {mult} · Stage {stage}'**
+  String ptAssistStage(String mult, String stage);
+
+  /// assist cooldown
+  ///
+  /// In en, this message translates to:
+  /// **'every {s} s'**
+  String ptEvery(String s);
+
+  /// F37 role
+  ///
+  /// In en, this message translates to:
+  /// **'Heals <j>{pct} Max HP</j> ≈ <j>{perMin} HP/min</j> in battle.'**
+  String ptHeals(String pct, String perMin);
+
+  /// F38 assist
+  ///
+  /// In en, this message translates to:
+  /// **'Heals you <j>{pct} Max HP</j> ≈ <j>{perMin} HP/min</j> in battle'**
+  String ptHealsYou(String pct, String perMin);
+
+  /// F37 role
+  ///
+  /// In en, this message translates to:
+  /// **' Pushes back your retreat point.'**
+  String get ptPushesBack;
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'Taunts and shields you for <j>{pct} Max HP</j> (8 s).'**
+  String ptShieldLine(String pct);
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'Roots the enemy for 3 s.'**
+  String get ptRootLine;
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'Your ATK <j>+{pct}</j> for 5 s.'**
+  String ptRoarLine(String pct);
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'Poisons the enemy: 2% of its Max HP a second for 6 s.'**
+  String get ptPoisonLine;
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'The enemy <j>−{pct} DEF</j> for 6 s.'**
+  String ptDefDownLine(String pct);
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **'Deals <j>{pct}</j> of its assist power (<j>{power}</j>){status}.'**
+  String ptDmgLine(String pct, String power, String status);
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **' + Burn'**
+  String get ptPlusBurn;
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **' + Slow'**
+  String get ptPlusSlow;
+
+  /// assist
+  ///
+  /// In en, this message translates to:
+  /// **' + Freeze chance'**
+  String get ptPlusFreeze;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Capture pity · {boss}'**
+  String ptPity(String boss);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'×2 at {n}'**
+  String ptDoubleAt(String n);
+
+  /// F37 tag
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get ptTagActive;
+
+  /// F37 tag
+  ///
+  /// In en, this message translates to:
+  /// **'Passive'**
+  String get ptTagPassive;
+
+  /// F37 tag
+  ///
+  /// In en, this message translates to:
+  /// **'Evolve!'**
+  String get ptTagEvolve;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'No pets yet. Hatch an egg in the Incubator or capture one from a boss.'**
+  String get ptNoPets;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'No active pet. Open a pet and pick Active.'**
+  String get ptNoActive;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Every pet already has a slot.'**
+  String get ptNoRestingPets;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'No Spirit Beast Eggs yet: they drop in Beast Valley (D3).'**
+  String get ptNoEggs;
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Pets open at Nascent Soul 1'**
+  String get ptLockedToast;
+
+  /// F37 incubator
+  ///
+  /// In en, this message translates to:
+  /// **'A T{tier} egg hatches in <b>{time}</b>.'**
+  String ptIncubatorBody(String tier, String time);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Incubator: a tier {tier} Spirit Beast Egg hatches in {time}'**
+  String ptIncubatorLabel(String tier, String time);
+
+  /// speed-up
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad · −30 min'**
+  String get ptSpeedAd;
+
+  /// speed-up
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Jade · −30 min'**
+  String ptSpeedJade(String n);
+
+  /// speed-up
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left today'**
+  String ptAdsLeft(String n);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Active pet: {name}, level {level}. Open details'**
+  String ptActiveLabel(String name, String level);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Passive slot {n}: locked, unlocks at {at}'**
+  String ptSlotLockedLabel(String n, String at);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Passive slot {n}: empty, pick a pet'**
+  String ptSlotEmptyLabel(String n);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'Passive slot {slot}: {name}, level {level}, {line}'**
+  String ptPassiveLabel(String slot, String name, String level, String line);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, level {level}, {rarity}'**
+  String ptTileLabel(String name, String level, String rarity);
+
+  /// F37
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, undiscovered: {source}'**
+  String ptUndiscoveredLabel(String name, String source);
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Qi'**
+  String get ptStatQi;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get ptStatHp;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'ATK'**
+  String get ptStatAtk;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'DEF'**
+  String get ptStatDef;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'SPD'**
+  String get ptStatSpd;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Dodge'**
+  String get ptStatDodge;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Crit'**
+  String get ptStatCrit;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Crit Dmg'**
+  String get ptStatCritDmg;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Tempering'**
+  String get ptStatTemper;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Farming speed'**
+  String get ptStatFarming;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Mining speed'**
+  String get ptStatMining;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing speed'**
+  String get ptStatFishing;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Alchemy speed'**
+  String get ptStatAlchemy;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Max Qi'**
+  String get ptStatMaxQi;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'offline combat efficiency'**
+  String get ptStatOffline;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Stone gain'**
+  String get ptStatStones;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'all stats'**
+  String get ptStatAll;
+
+  /// stat
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Resist'**
+  String get ptStatLightning;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Pets'**
+  String get ptBackToPets;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have this pet yet.'**
+  String get ptNotOwned;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get ptLine;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {n} of 3'**
+  String ptStageOf(String n);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'{name} line'**
+  String ptLineOf(String name);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'T{tier} · {source}'**
+  String ptFrom(String tier, String source);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'from a Beast Valley egg'**
+  String get ptSrcEgg;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'captured from the {boss}'**
+  String ptSrcCapture(String boss);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'from the Dragon Palace'**
+  String get ptSrcD6;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Bond {n} / {max}'**
+  String ptBondOf(String n, String max);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% passive'**
+  String ptBondPassive(String pct);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {stage}: {name}, {state}'**
+  String ptStageLabel(String stage, String name, String state);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'current'**
+  String get ptCurrent;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get ptDone;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'locked'**
+  String get ptLocked;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get ptRoleActive;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Passive'**
+  String get ptRolePassive;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get ptRoleRest;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'No open passive slot'**
+  String get ptNoSlot;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'{a} / {b} XP'**
+  String ptXpOf(String a, String b);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to Lv {level}'**
+  String ptXpToLv(String xp, String level);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage cap Lv {level}'**
+  String ptStageCap(String level);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage cap'**
+  String get ptAtCap;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Evolve to keep growing'**
+  String get ptEvolveToGrow;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Assist · {role}'**
+  String ptAssistRole(String role);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Passive'**
+  String get ptPassive;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {mult} · +{levels}% from levels'**
+  String ptPassiveFrom(String mult, String levels);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'works from any slot'**
+  String get ptAnySlot;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'slot it to use it'**
+  String get ptRestNote;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Feed'**
+  String get ptFeed;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'{food} ×{n} → <j>+{xp} XP</j> · reaches <b>Lv {level}</b>'**
+  String ptFeedLine(String food, String n, String xp, String level);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **' (cap)'**
+  String get ptCapMark;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Food above the pet\'s tier: +50% XP · cores give 25% of same-tier food'**
+  String get ptFoodRule;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'T{food} food on a T{pet} pet: +50% XP · cores give 25% of same-tier food'**
+  String ptFoodRuleBonus(String food, String pet);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'{food}, {n} owned, +{xp} XP'**
+  String ptFoodLabel(String food, String n, String xp);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get ptFewer;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get ptMore;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Evolve → {name}'**
+  String ptEvolveTo(String name);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage {n}'**
+  String ptStageN(String n);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Pet level {n}'**
+  String ptReqLevel(String n);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Stones {n}'**
+  String ptReqStones(String n);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Stage 3 later: {name} ×{n}'**
+  String ptStage3Later(String name, String n);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Evolve'**
+  String get ptEvolveBtn;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Evolve · Lv {level}'**
+  String ptEvolveLocked(String level);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Meet every requirement on the Evolve card first'**
+  String get ptEvolveNeeds;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Final stage'**
+  String get ptMaxStage;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Feed {n} {food}'**
+  String ptFeedLabel(String n, String food);
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get ptMax;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'Feed as much as it takes to reach the next level'**
+  String get ptMaxLabel;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'At the stage cap: evolve to keep growing'**
+  String get ptAtCapToast;
+
+  /// F38
+  ///
+  /// In en, this message translates to:
+  /// **'No {food} left'**
+  String ptNoFood(String food);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Fields'**
+  String get fdTitle;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Residue'**
+  String get fdResidue;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'seeds'**
+  String get fdSeeds;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Farming {n}'**
+  String fdFarming(String n);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest!'**
+  String get fdHarvestTag;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plant'**
+  String get fdPlant;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get fdEmpty;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get fdLocked;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Harvesting plot {plot} beside the {beside}: <b>{chance}</b> chance of a <b>{target} seed</b> ({soil} soil).'**
+  String fdCross(
+    String plot,
+    String beside,
+    String chance,
+    String target,
+    String soil,
+  );
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **' {soil} soil at Farming {level} makes it {chance}.'**
+  String fdCrossNext(String soil, String level, String chance);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Grow different herbs side by side: a harvest can drop a seed of the next herb up.'**
+  String get fdCrossIdle;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get fdStore;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'crops never wither'**
+  String get fdNeverWither;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Seed pouch · tap a seed, then a plot'**
+  String get fdPouch;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'seed'**
+  String get fdSeedTag;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Every harvest returns a seed, 20% chance of two.'**
+  String get fdSeedReturn;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plant all'**
+  String get fdPlantAll;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Tend all'**
+  String get fdTendAll;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest'**
+  String get fdHarvest;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilize'**
+  String get fdFertilize;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plant all empty plots with the selected seed'**
+  String get fdPlantAllLabel;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Tend all growing plots: minus 10% grow time'**
+  String get fdTendAllLabel;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest {n} ready plots'**
+  String fdHarvestLabel(String n);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilize: bury Pill Residue in a plot, plus 15% yield'**
+  String get fdFertilizeLabel;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'No seeds in the pouch'**
+  String get fdNoSeeds;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'No empty plot for that seed'**
+  String get fdNoEmpty;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is ripe yet'**
+  String get fdNothingRipe;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Every growing plot is already tended'**
+  String get fdNothingToTend;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'No Pill Residue: failed alchemy brews leave some'**
+  String get fdNoResidue;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'No growing plot without Residue'**
+  String get fdNothingToFertilize;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plot {n}'**
+  String fdPlotN(String n);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Farming {level} · <b>{price}</b> Spirit Stones'**
+  String fdPlotBuyBody(String level, String price);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Buy · {price}'**
+  String fdBuyPlot(String price);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Ripe in <b>{time}</b> · {soil} soil'**
+  String fdPlotBody(String time, String soil);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Tend (water)'**
+  String get fdTend;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'−10% remaining grow time, once a cycle'**
+  String get fdTendNote;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Bury a Beast Core'**
+  String get fdBuryCore;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'{core}: +25% yield'**
+  String fdCoreNote(String core);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a Beast Core of T{tier} or higher'**
+  String fdCoreNeed(String tier);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Bury Pill Residue'**
+  String get fdBuryResidue;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'+15% yield, −10% grow time'**
+  String get fdResidueNote;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad · −30 min'**
+  String get fdSpeedAd;
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'{soil} soil'**
+  String fdSoilUp(String soil);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'{stones} Spirit Stones + materials'**
+  String fdSoilCost(String stones);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Farming {level}'**
+  String fdSeedLocked(String level);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'{herb} seed, {n}'**
+  String fdSeedLabel(String herb, String n);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'{herb} seed, needs Farming {level}'**
+  String fdSeedLockedLabel(String herb, String level);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plot {n}: {herb}, ready to harvest'**
+  String fdPlotReadyLabel(String n, String herb);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plot {n}: {herb}, {time} left'**
+  String fdPlotGrowingLabel(String n, String herb, String time);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plot {n}: empty, plant a seed'**
+  String fdPlotEmptyLabel(String n);
+
+  /// F44
+  ///
+  /// In en, this message translates to:
+  /// **'Plot {n}: locked, needs Farming {level} and {price} Spirit Stones'**
+  String fdPlotLockedLabel(String n, String level, String price);
+
+  /// F42 missing
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Fields · Farming {level}'**
+  String lfSourceFields(String level);
+
+  /// F23 Karma split (Qi Karma + Body Karma)
+  ///
+  /// In en, this message translates to:
+  /// **'{qi} Qi · {body} Body'**
+  String lfKarmaSplit(String qi, String body);
+
+  /// F11 healer line
+  ///
+  /// In en, this message translates to:
+  /// **'Healer pet: {name}'**
+  String bvHealerPet(String name);
+
+  /// F11 healer line
+  ///
+  /// In en, this message translates to:
+  /// **'Pet heals ~{perMin} HP/min in battle and pushes your retreat back.'**
+  String bvHealerHeals(String perMin);
+
+  /// F11 healer line
+  ///
+  /// In en, this message translates to:
+  /// **'Put a healer (Jade Rabbit, Star Whale Calf) in the active slot: it heals in battle and pushes your retreat back.'**
+  String get bvHealerNoneYet;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

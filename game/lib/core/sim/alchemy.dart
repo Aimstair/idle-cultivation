@@ -143,6 +143,8 @@ extension SimAlchemy on Sim {
         if (_isBossDrop(e.key)) addItem(e.key, count: e.value * j.batch);
       }
       _gainSkillXp('alchemy', r.xp * j.batch * alchemyFailXp);
+      // Pill Residue, the Spirit Field fertilizer: 1 per failed pill, ×2 for gate pills (07-Alchemy)
+      addItem('pill_residue', count: j.batch * (r.kind == 'gate' ? 2 : 1));
       emit('brewFailed', {'slot': slot, 'id': r.id});
       return;
     }
@@ -167,6 +169,8 @@ extension SimAlchemy on Sim {
   /// Where an ingredient comes from (F42 "Need 1 Frost Qilin Horn: defeat the Frost Qilin · Frozen
   /// Abyss, Region 3 (GC 8)"): the first boss, map or Mining node that yields it.
   String? ingredientSource(String id) {
+    final herb = herbDef(id);
+    if (herb != null && herb.id == id && fieldsUnlocked) return 'Spirit Fields · Farming ${herb.level}';
     for (final m in maps) {
       if (m.bossSig.containsKey(id)) {
         return 'defeat the ${monsters[m.boss]!.name} · ${m.name}, Region ${m.region} (${realmAbbr(m.minRealm)} ${m.minLevel})';

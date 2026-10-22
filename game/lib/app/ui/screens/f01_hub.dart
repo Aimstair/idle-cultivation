@@ -7,6 +7,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../modals/breakthrough_flow.dart';
+import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
@@ -57,7 +58,7 @@ class F01Hub extends StatelessWidget {
                 label: t.heroTapLabel,
                 child: HeroTap(
                   g,
-                  child: glowImage(Art.char(hero), heroBox, const Color(0x8CFFECBE), 14),
+                  child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x8CFFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */,
                 ),
               ),
             ))),
@@ -94,7 +95,7 @@ class F01Hub extends StatelessWidget {
         ...injuryChip(context, g),
 
         // next goal bubble
-        Positioned(left: 98, top: 84, child: _GoalBubble(vm.goal, t)),
+        Positioned(left: 98, top: 84, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps
 
         // side rails (14-UI-Tutorial §1.3): icons appear as their systems unlock (00-Registry §1), stacked
         // at the board's pitch; Pets shows locked until NS 1; the M2 systems (Mail, Event, Ranks) stand as
@@ -164,21 +165,24 @@ class F01Hub extends StatelessWidget {
       if (vm.gearRail) (RailIcon(icon: Art.ui('hub/gear'), label: t.railGear, badge: vm.gearBadge ? '!' : null,
           onTap: () => g.openOverlay('character')), 0),
       (vm.petsUnlocked
-          ? RailIcon(icon: Art.ui('hub/pets'), label: t.railPets, onTap: () => soon(context, g, t.railPets))
+          ? RailIcon(icon: Art.ui('hub/pets'), label: t.railPets, onTap: () => g.router?.push('/pets')) // F37
           : RailIcon(icon: Art.ui('hub/pets'), label: vm.petsAt, locked: true, semantics: t.lockedUntil(t.railPets, vm.petsAt),
               onTap: () => g.audio.sfx('ui_error')), 0),
-      (RailIcon(icon: Art.ui('hub/mail'), label: t.railMail, badge: vm.mailBadge, onTap: () => soon(context, g, t.railMail)), 0),
+      (RailIcon(icon: Art.ui('hub/mail'), label: t.railMail, badge: vm.mailBadge, onTap: () => _open('/mail')), 0),
       // the Starter gift box sits 14 px lower for its "Best Value!" tag
       if (vm.starterOffer) (RailIcon(icon: Art.ui('hub/starter'), label: t.railStarter, bestValueTag: t.tagBestValue,
           motion: RailMotion.wobble, onTap: () => openStarterOffer(g)), 14),
     ];
     // right rail: 84 px pitch so a status tag never touches the label above
     final right = <Widget>[
-      if (vm.questsRail) RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge, onTap: () => soon(context, g, t.railQuests)),
+      if (vm.questsRail) RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge, onTap: () => _open('/quests')),
       RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null, onTap: () => openShop(g)),
-      RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway, onTap: () => soon(context, g, t.railEvent)),
+      RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway, onTap: () {
+        g.audio.sfx('ui_tap');
+        g.router?.push('/event');
+      }),
       if (vm.rebirthRail) RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth')),
-      RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => soon(context, g, t.railRanks)),
+      RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => _open('/ranks')),
     ];
     final out = <Widget>[];
     var y = 90.0;
@@ -191,6 +195,12 @@ class F01Hub extends StatelessWidget {
       out.add(Positioned(left: 320, top: 90 + 84.0 * i, child: right[i]));
     }
     return out;
+  }
+
+  /// Opens a rail's screen (Quests F54, Mail F68, Ranks F56).
+  void _open(String route) {
+    g.audio.sfx('ui_tap');
+    g.router?.push(route);
   }
 
   /// F01: a level breakthrough spends the cost when current Qi covers it (tap again to chain); a short

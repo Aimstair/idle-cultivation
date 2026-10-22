@@ -14,6 +14,7 @@ import '../modals/f32_item_compare.dart';
 import '../vm/gear_vm.dart';
 import '../vm/play_vm.dart';
 import 'character_common.dart';
+import '../modals/titles_sheet.dart';
 
 class F31Overview extends StatelessWidget {
   final GameController g;
@@ -87,16 +88,17 @@ class F31Overview extends StatelessWidget {
       // title row
       Positioned(left: 10, right: 10, top: 148, height: 44, child: Pressable(
         sink: 0,
-        semantics: t.chTitleRowLabel(vm.fx?.title ?? t.chNoTitle),
-        onTap: () => toast(g, t.chTitlesLater, sfx: 'ui_tap'),
+        semantics: t.chTitleRowLabel(vm.fx?.title ?? sim.equippedTitleName ?? t.chNoTitle),
+        onTap: () => showTitles(context, g), // the title picker (modals/titles_sheet.dart; titles: sim/honours.dart)
         child: FrameBox(Frame.field, padding: const EdgeInsets.symmetric(horizontal: 4), child: Row(children: [
           const PaperSeal('称号', size: 24),
           const SizedBox(width: 8),
           Text(t.chTitleCaps.toUpperCase(), style: lbl(color: K.ink2, size: 9.5)),
           const SizedBox(width: 8),
-          Expanded(child: Text(vm.fx?.title ?? (s.titles.isEmpty ? t.chNoTitle : s.titles.last), maxLines: 1, overflow: TextOverflow.ellipsis,
+          Expanded(child: Text(vm.fx?.title ?? sim.equippedTitleName ?? t.chNoTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: baloo(14, color: K.ink))),
-          if (vm.fx?.titleBonus != null) Text(vm.fx!.titleBonus!, style: baloo(11, color: K.jade3)),
+          if ((vm.fx?.titleBonus ?? sim.equippedTitle?.bonus ?? '').isNotEmpty)
+            Text(vm.fx?.titleBonus ?? sim.equippedTitle!.bonus, style: baloo(11, color: K.jade3)),
           const SizedBox(width: 8),
           const Glyph(Glyphs.chevronDown, size: 14, color: K.ink2),
         ])),

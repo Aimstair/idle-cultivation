@@ -1,10 +1,10 @@
 // Rebirth (content/12-Rebirth, 02-Systems §2c, 03-Economy "Rebirth"; board F23): available from
 // Golden Core, two stacking multipliers (Qi rate from the realm, Tempering from the body stage),
 // the preview the board shows, and the reset that keeps the save codec's eternal keys and 10% of the
-// Spirit Stones. M1 gives the multipliers only (Karma and the perk tree are v1.0).
+// Spirit Stones (+ Merchant's Memory), and the Karma of the life (perk tree: sim/karma.dart).
 part of '../sim.dart';
 
-/// Kept share of Spirit Stones (10%; Merchant's Memory adds +5% per rank in v1.0).
+/// Kept share of Spirit Stones (10%; Merchant's Memory adds +5% per rank: SimKarma.keptStonesShare).
 const rebirthKeptStones = 0.10;
 /// Advice tag thresholds (12-Rebirth): too early under 15% of the current multiplier; great with a gain
 /// of 25%+ and a next level that takes over 4 h.
@@ -59,8 +59,9 @@ double rebirthBodyGainAt(int stage, int layer) {
 }
 
 extension SimRebirth on Sim {
-  double get rebirthQiGain => rebirthQiGainAt(s.realm, s.level);
-  double get rebirthBodyGain => rebirthBodyGainAt(s.bodyStage, s.bodyLayer);
+  // Heaven's Favor: +10% to rebirth gains per rank (sim/karma.dart)
+  double get rebirthQiGain => rebirthQiGainAt(s.realm, s.level) * perkRebirthGainMult;
+  double get rebirthBodyGain => rebirthBodyGainAt(s.bodyStage, s.bodyLayer) * perkRebirthGainMult;
 
   /// The Rebirth rail icon shows from the first Golden Core (deepest realm ever).
   bool get rebirthUnlocked => s.bestLadder >= ladderPos(rebirthRealm, 1);
@@ -113,9 +114,9 @@ extension SimRebirth on Sim {
       backTo: '${realms[s.realm].name} ${s.level}',
       teaseRealm: tease,
       teaseGain: tease == null ? 0 : rebirthQiGainAt(s.realm + 1, 1),
-      keptShare: rebirthKeptStones,
-      stonesKept: s.stones * rebirthKeptStones,
-      stonesLost: s.stones * (1 - rebirthKeptStones),
+      keptShare: keptStonesShare,
+      stonesKept: s.stones * keptStonesShare,
+      stonesLost: s.stones * (1 - keptStonesShare),
       warnings: warnings,
     );
   }
@@ -127,7 +128,8 @@ extension SimRebirth on Sim {
     if (rebirthBlocked != null) return false;
     final qiG = rebirthQiGain, bodyG = rebirthBodyGain;
     final from = {'realm': s.realm, 'level': s.level, 'stage': s.bodyStage, 'layer': s.bodyLayer};
-    final stones = s.stones * rebirthKeptStones;
+    final stones = s.stones * keptStonesShare; // 10% + Merchant's Memory (sim/karma.dart)
+    final karma = rebirthKarma;
     final rng = s.rng.s, saved = s.lastSaveMs;
     final flat = s.toJson();
     final fresh = GameState().toJson();
@@ -138,10 +140,19 @@ extension SimRebirth on Sim {
     fresh['rbQi'] = s.rebirthQiMult + qiG;
     fresh['rbBody'] = s.rebirthBodyMult + bodyG;
     fresh['rebirths'] = s.rebirths + 1;
+    // Map Memory keeps map unlocks and their grounds; Dungeon Sweeper keeps past tiers sweepable (12-Rebirth)
+    if (hasPerk('map_memory')) {
+      fresh['bosses'] = flat['bosses'];
+      fresh['grounds'] = flat['grounds'];
+    }
+    if (hasPerk('dungeon_sweeper')) fresh['dunStars'] = flat['dunStars'];
     s.loadJson(jsonRoundTrip(fresh));
     s.stones = stones;
     s.rng = Rng(rng);
     s.lastSaveMs = saved;
+    s.km.karma += karma.qi + karma.body; // Karma: Qi Karma + Body Karma, stacked (03-Economy "Karma")
+    s.km.earned += karma.qi + karma.body;
+    _applyLifeStartPerks(); // Reincarnated Prodigy / Born at the Foundation / Reborn Body (sim/karma.dart)
     s.qi = s.qiMax; // new lives start with the starting pools full (12-Rebirth "Unlock")
     s.hp = hpMaxEff;
     s.lifeStartMs = clock();
@@ -155,7 +166,7 @@ extension SimRebirth on Sim {
     cr.est.clear();
     invalidateGear();
     emit('rebirth', {'life': s.rebirths + 1, 'qiMult': s.rebirthQiMult, 'bodyMult': s.rebirthBodyMult, 'qiGain': qiG,
-        'bodyGain': bodyG, 'stonesKept': stones, ...from});
+        'bodyGain': bodyG, 'stonesKept': stones, 'karma': karma.qi + karma.body, ...from});
     return true;
   }
 }

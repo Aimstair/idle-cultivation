@@ -101,6 +101,7 @@ extension SimBreakthrough on Sim {
     if (stages > 0) parts.add(ChancePart('body', 'Body · ${bodyStages[stages - 1].name}', bodyStageBtBonus * stages));
     final affix = btChanceAffix;
     if (affix > 0) parts.add(ChancePart('affix', 'Accessory affix', affix));
+    if (perkBtChance > 0) parts.add(ChancePart('perk', 'Dao Heart', perkBtChance)); // Karma perk (sim/karma.dart)
     if (ad) parts.add(const ChancePart('ad', 'Watch an ad', adBtBonus));
     return parts;
   }

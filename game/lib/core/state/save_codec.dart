@@ -36,7 +36,18 @@ class SaveCodec {
     'routine', 'removeAds', 'cave', 'starter', 'monthlyUntil', 'monthlyDay', 'installDay', 'firstBuy', 'grantedTx', 'jadeLog',
     // identity and onboarding (F63 brush name and robe dye, player id, F64 tutorial progress, tips seen):
     // carried by cloud saves and kept through Rebirth (no second tutorial)
-    'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips'};
+    'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips',
+    // M2 pets (roster, slots, incubator, capture pity) and Spirit Fields (plots and crops) are kept
+    // (12-Rebirth "Your soul keeps: techniques, pets, fields"; 09-Pets: pity kept through Rebirth)
+    'pets', 'fields', 'frng',
+    // M2 cosmetics (Jade cosmetics are kept in every life) and the running event (a calendar event)
+    'cosm', 'ev',
+    // M2 Karma and perks, the Trial Tower's weekly record (12-Rebirth: Karma and perks are kept; the
+    // floor of this life, 'twF', is left behind)
+    'km', 'tw',
+    // M2 quests, achievements, titles and mail: dailies follow the clock, the Path, achievements, titles and
+    // letters are kept in every life (11-Quests §3-5, 12-Rebirth "achievements, titles")
+    'qst'};
 
   /// Fields that existed in older versions and are gone now.
   static const _dropped = {'v', 'focusTime', 'focusCd', 'lastSaveMs'};

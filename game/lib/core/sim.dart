@@ -27,6 +27,15 @@ part 'sim/forge.dart';
 part 'sim/routines.dart';
 part 'sim/rebirth.dart';
 part 'sim/economy.dart';
+part 'sim/pets.dart';
+part 'sim/fields.dart';
+part 'sim/cosmetics.dart';
+part 'sim/karma.dart';
+part 'sim/tower.dart';
+part 'sim/quests.dart';
+part 'sim/honours.dart';
+part 'sim/mail.dart';
+part 'sim/ranks.dart';
 
 class SimEvent {
   final String type;
@@ -66,6 +75,7 @@ class Sim {
   Sim(this.s);
 
   void emit(String type, [Map<String, dynamic> d = const {}]) {
+    _questEvent(type, d); // quests and achievements count offline play too (sim/quests.dart)
     if (offline && type != 'notice') return;
     events.add(SimEvent(type, d));
   }
@@ -92,7 +102,7 @@ class Sim {
   }
 
   double get qiRateNow {
-    final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult * econQiMult; // rebirth, Monthly Card, Qi Surge, Qi pills (sim/economy.dart)
+    final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult * econQiMult * petMult('qi') * honourQiMult; // pets (sim/pets.dart), rebirth, Monthly Card, Qi Surge, Qi pills (sim/economy.dart)
     return r * math.pow(0.8, stacks(InjuryType.qiDeviation));
   }
 
@@ -100,15 +110,15 @@ class Sim {
 
   double get temperNow {
     final base = bodyUnlocked ? temperRate(s.bodyStage, s.bodyLayer) : mortalTemper;
-    final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult * econTemperMult; // exercise, bath, stages (sim/body.dart), rebirth
+    final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult * econTemperMult * petMult('temper') * honourTemperMult; // pets, exercise, bath, stages (sim/body.dart), rebirth
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
-  double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')); // robe HP, +HP % (sim/gear.dart)
+  double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')) * petMult('hp') * honourHpMult; // pet passives, robe HP, +HP % (sim/gear.dart)
 
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
-    return gearAtk(base) * masteryMult('atk') * buffMult('atk') * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
+    return gearAtk(base) * masteryMult('atk') * buffMult('atk') * perkCombatMult * petMult('atk') * honourAtkMult * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
   }
 
   double get def {
@@ -119,15 +129,15 @@ class Sim {
         d *= bodyStages[i].defMult;
       }
     }
-    d = gearDef(d) * buffMult('def'); // robe DEF, +DEF % (sim/gear.dart), Iron Skin Pill
+    d = gearDef(d) * buffMult('def') * perkCombatMult * petMult('def') * honourDefMult; // pets, Battle Instinct (sim/karma.dart), robe DEF, +DEF % (sim/gear.dart), Iron Skin Pill
     return d * masteryMult('def') * (1 - 0.05 * stacks(InjuryType.internalInjury)).clamp(0.2, 1.0);
   }
 
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
-  double get spd => gearSpd(playerBaseSpd) * buffMult('spd');
-  double get crit => gearCrit(playerBaseCrit);
-  double get critDmg => gearCritDmg(playerCritDmg);
-  double get dodge => gearDodge();
+  double get spd => gearSpd(playerBaseSpd) * buffMult('spd') * petMult('spd');
+  double get crit => gearCrit(playerBaseCrit + petBonus('crit'));
+  double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg'));
+  double get dodge => math.min(0.60, gearDodge() + petBonus('dodge')); // A3 cap 60%
   double get swordMult => gearSwordMult();
 
   bool get battleUnlocked => s.realm > 0 || s.level >= 5;
@@ -145,6 +155,7 @@ class Sim {
 
   void step(double dt) {
     s.playSeconds += dt;
+    _questTick(dt); // quest timers, kills, daily/weekly resets, Path and achievement checks (sim/quests.dart)
     _actTime[s.activity] = (_actTime[s.activity] ?? 0) + dt;
     for (final inj in s.injuries) {
       inj.remaining -= dt;

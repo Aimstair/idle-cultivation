@@ -19,6 +19,7 @@ const lifeSkills = <LifeSkillDef>[
   LifeSkillDef('woodcutting', 'Woodcutting', '伐木', 'woodcutting', 'F40', title: 'Forest Sage', m2: true),
   LifeSkillDef('fishing', 'Fishing', '垂钓', 'fishing', 'F40', title: 'Dragon Gate Angler', m2: true),
   LifeSkillDef('cooking', 'Cooking', '烹饪', 'cooking', 'F40', title: 'Imperial Chef', m2: true),
+  LifeSkillDef('farming', 'Farming', '灵田', 'spirit_fields', 'F44', title: 'Herb King'), // Spirit Fields: no worker slot
 ];
 
 LifeSkillDef lifeSkill(String id) => lifeSkills.firstWhere((k) => k.id == id);
@@ -39,7 +40,7 @@ class WorkerSlotDef {
 const workerSlotDefs = <WorkerSlotDef>[
   WorkerSlotDef(0, 1),
   WorkerSlotDef(3, 1), // FE 1
-  WorkerSlotDef(5, 1, m2: true), // NS 1
+  WorkerSlotDef(5, 1), // NS 1 (M2, built)
   WorkerSlotDef(8, 1, m2: true), // MA 1
 ];
 const workerQueueMax = 3; // boards F41/F42/F45: "Queue 2/3" (08-Life-Skills: a Karma perk raises it to 5)

@@ -56,6 +56,19 @@ class BattleGame extends FlameGame {
   static final _games = Expando<BattleGame>();
   static BattleGame of(GameController g) => _games[g] ??= BattleGame._(g);
 
+  /// The worn aura's glow around the hero, null for the realm aura; the worn sword trail's slash
+  /// colour (05-Monetization cosmetics; sim/cosmetics.dart).
+  Color? get auraColor {
+    final a = g.sim.wornAura;
+    final c = a == defaultAura ? null : cosmeticById(a)?.colors;
+    return c == null || c.length < 2 ? null : Color(c[1]);
+  }
+
+  Color get trailColor {
+    final c = cosmeticById(g.sim.wornTrail)?.colors;
+    return c == null || c.isEmpty ? const Color(0xFFFFE7A0) : Color(c.last);
+  }
+
   final text = StageText();
   int sessionKills = 0;
   /// The current enemy's on-stage box (for the enemy nameplate), null between fights.
@@ -518,6 +531,13 @@ class HeroSprite extends PositionComponent {
       _drawSprite(c, img, dst, filter: const ColorFilter.mode(Color(0xFFFFE7A0), BlendMode.srcIn), opacity: a);
       c.restore();
     }
+    final aura = (findGame() as BattleGame?)?.auraColor;
+    if (aura != null) {
+      // the worn aura: a soft glow in its colour, breathing (4 s)
+      c.saveLayer(dst.inflate(24), Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8));
+      _drawSprite(c, img, dst, filter: ColorFilter.mode(aura, BlendMode.srcIn), opacity: .55 + .3 * (1 - math.cos(t * math.pi * 2 / 4)) / 2);
+      c.restore();
+    }
     final filter = hurtT < .3 ? _hitFlash : mode == HeroMode.train ? _saturate(.8) : null;
     _drawSprite(c, img, dst, filter: filter);
     c.restore();
@@ -733,7 +753,7 @@ class _Slash extends PositionComponent {
     c.translate(at.dx, at.dy);
     c.rotate(rot);
     c.scale(s);
-    _drawSprite(c, img, const Rect.fromLTWH(-85, -42, 170, 85), filter: const ColorFilter.mode(Color(0xFFFFE7A0), BlendMode.modulate), opacity: a);
+    _drawSprite(c, img, const Rect.fromLTWH(-85, -42, 170, 85), filter: ColorFilter.mode(g?.trailColor ?? const Color(0xFFFFE7A0), BlendMode.modulate), opacity: a); // the worn sword trail
     c.restore();
   }
 }

@@ -2,8 +2,8 @@
 // shares (the Cloud Sea Peak backdrop, the header with currencies, the sideways tab strip, the promise
 // line, Restore Purchases and the billing line). Tabs: Featured (F50), Jade (F51,
 // f51_jade_packs.dart), No Ads (no board: the Remove Ads offer and the ad rewards it speeds up), Jade
-// Shop (F57, f57_jade_shop.dart). Cosmetics and Events are M2: their tabs stay in the strip and open
-// the "coming" sheet.
+// Shop (F57, f57_jade_shop.dart). Cosmetics opens F35 (/cosmetics, where cosmetics are bought) and
+// Events the running event with its event shop (F58, /event); no shop-tab boards exist for them.
 
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
@@ -35,7 +35,8 @@ class _F50ShopState extends State<F50Shop> {
 
   void _select(ShopTab t, L10n l) {
     if (t == ShopTab.cosmetics || t == ShopTab.events) {
-      soon(context, g, t == ShopTab.cosmetics ? l.shTabCosmetics : l.shTabEvents);
+      g.audio.sfx('ui_tap');
+      g.router?.push(t == ShopTab.cosmetics ? '/cosmetics' : '/event');
       return;
     }
     g.audio.sfx('ui_tap');

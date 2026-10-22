@@ -11,7 +11,6 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
-import '../vm/life_fixture.dart';
 import 'life_common.dart';
 import 'play_common.dart';
 
@@ -187,21 +186,21 @@ class F40Workers extends StatelessWidget {
   // ------------------------------------------------------------------ skill rows
   Widget _skillRow(BuildContext context, L10n t, String id) {
     final sim = g.sim;
-    final fx = LifeFixture.of(g);
     final core = lifeSkills.where((k) => k.id == id).firstOrNull;
     final name = core?.name ?? t.lfFarming;
     final lvl = sim.skillLevel(id);
     final into = sim.skillXpInto(id), next = sim.skillXpToNext(id);
     final slots = sim.slotsOf(id);
     final farming = id == 'farming';
-    final fields = farming ? fx?.fieldsReady : null;
+    final fields = farming && sim.fieldsUnlocked ? sim.fieldsReadyCount : null; // Spirit Fields (sim/fields.dart): no worker slot
     final whoText = slots.isNotEmpty ? t.lfWorkerN('${slots.first + 1}') : fields != null ? t.lfFieldsReady('$fields') : t.lfIdle;
     final who = slots.isNotEmpty
         ? mini(whoText, kind: MiniKind.gold)
         : fields != null
             ? mini(whoText, kind: MiniKind.jade, size: 9.5, padding: const EdgeInsets.fromLTRB(5, 1, 5, 0))
             : mini(whoText, color: K.dim);
-    final route = switch (id) { 'mining' => LifeRoutes.mining, 'alchemy' => LifeRoutes.alchemy, 'forging' => LifeRoutes.forge, _ => null };
+    final route = switch (id) { 'mining' => LifeRoutes.mining, 'alchemy' => LifeRoutes.alchemy, 'forging' => LifeRoutes.forge,
+      'farming' => sim.fieldsUnlocked ? LifeRoutes.fields : null, _ => null };
     return Pressable(
       sink: 0,
       onTap: () {

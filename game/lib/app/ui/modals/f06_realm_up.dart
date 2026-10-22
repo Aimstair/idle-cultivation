@@ -161,7 +161,11 @@ class F06RealmUp extends StatelessWidget {
         if (fragment != null)
           Positioned(left: 22, top: 716, child: Pressable(
             sink: 0,
-            onTap: () => g.audio.sfx('ui_tap'), // STUB: opens the Past Life journal (F65) when its board lands
+            onTap: () {
+              closeModal(g, e);
+              g.audio.sfx('ui_tap');
+              g.router?.push('/memory?f=$fragment'); // the Past Life journal (F65) at this fragment
+            },
             semantics: t.ruMemoryLabel(romans[fragment]),
             child: KitParchment(width: 346, height: 58, padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
               Transform.translate(offset: const Offset(-8, 0), child: KitImage(Art.ui('kit/rewards/quest_story'), width: 40, height: 40)),

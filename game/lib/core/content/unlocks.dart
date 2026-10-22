@@ -11,10 +11,12 @@ class UnlockDef {
   /// an Unlock card"). Unlocks that land together share one card: the first card row is the banner.
   final bool card;
   final String? board; // the board where it lives
-  const UnlockDef(this.id, this.name, this.realm, this.level, this.milestone, {this.card = false, this.board});
+  /// An M2 system already built into this build (shown, carded and playable).
+  final bool live;
+  const UnlockDef(this.id, this.name, this.realm, this.level, this.milestone, {this.card = false, this.board, this.live = false});
 
   /// Shipped in this build (M1 = the v1.0.0 test release ships M0 + M1).
-  bool get shipped => milestone == 'M0' || milestone == 'M1';
+  bool get shipped => milestone == 'M0' || milestone == 'M1' || live;
   String get at => '${Balance.realmIds[realm]} $level';
 }
 
@@ -45,20 +47,20 @@ const unlocks = <UnlockDef>[
   UnlockDef('woodcutting', 'Woodcutting', 3, 1, 'M2', card: true),
   UnlockDef('worker_slot_2', '2nd worker slot', 3, 1, 'M1', board: 'F40'),
   UnlockDef('dungeon_1', 'Dungeon 1 · Spirit Vein Cave', 3, 1, 'M1', card: true, board: 'F17'),
-  UnlockDef('daily_quests', 'Daily Quests', 3, 1, 'M2', card: true, board: 'F54'),
+  UnlockDef('daily_quests', 'Daily Quests', 3, 1, 'M2', card: true, board: 'F54', live: true),
   UnlockDef('art_slot_2', 'Combat art slot 2', 3, 1, 'M1', board: 'F33'),
   // GC 1
   UnlockDef('rebirth', 'Rebirth', 4, 1, 'M1', card: true, board: 'F23'),
   UnlockDef('tribulations', 'Heavenly Tribulations', 4, 1, 'M1', card: true, board: 'F21'),
-  UnlockDef('trial_tower', 'Trial Tower', 4, 1, 'M2', card: true, board: 'F19'),
+  UnlockDef('trial_tower', 'Trial Tower', 4, 1, 'M2', card: true, board: 'F19', live: true),
   UnlockDef('fishing', 'Fishing', 4, 1, 'M2', card: true),
   UnlockDef('cooking', 'Cooking', 4, 1, 'M2', card: true),
-  UnlockDef('spirit_fields', 'Spirit Fields + Farming', 4, 1, 'M2', card: true, board: 'F44'),
+  UnlockDef('spirit_fields', 'Spirit Fields + Farming', 4, 1, 'M2', card: true, board: 'F44', live: true),
   UnlockDef('dungeon_2', 'Dungeon 2 · Ancient Tomb of Sword Saints', 4, 1, 'M2', card: true, board: 'F17'),
-  UnlockDef('achievements', 'Achievements', 4, 1, 'M2', card: true, board: 'F55'),
+  UnlockDef('achievements', 'Achievements', 4, 1, 'M2', card: true, board: 'F55', live: true),
   // NS 1
-  UnlockDef('pets', 'Pets', 5, 1, 'M2', card: true, board: 'F37'),
-  UnlockDef('worker_slot_3', '3rd worker slot', 5, 1, 'M2', board: 'F40'),
+  UnlockDef('pets', 'Pets', 5, 1, 'M2', card: true, board: 'F37', live: true),
+  UnlockDef('worker_slot_3', '3rd worker slot', 5, 1, 'M2', board: 'F40', live: true),
   UnlockDef('dungeon_3', 'Dungeon 3 · Beast Valley', 5, 1, 'M2', card: true, board: 'F17'),
   // SF 1
   UnlockDef('sect', 'Sect', 6, 1, 'M3', card: true),

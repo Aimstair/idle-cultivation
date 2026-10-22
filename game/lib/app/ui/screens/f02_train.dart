@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../sheets.dart';
 import '../modals/breakthrough_flow.dart';
+import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
@@ -59,7 +60,7 @@ class F02Train extends StatelessWidget {
           label: t.trainHeroTapLabel,
           child: HeroTap(
             g,
-            child: glowImage(Art.char(hero), heroBox, const Color(0x99968CDC), 12, filter: saturate(.92)),
+            child: glowImage(Art.char(hero), heroBox, heroAuraColor(g.sim) ?? const Color(0x99968CDC), 12, filter: saturate(.92)) /* worn aura (vm/cosmetics_vm.dart) */,
           ),
         )),
         // meridian chart over the body: tempered layers glow

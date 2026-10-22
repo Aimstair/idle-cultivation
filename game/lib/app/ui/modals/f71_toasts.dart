@@ -13,6 +13,7 @@ import '../../controller.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
 import '../vm/modal_vm.dart';
+import '../vm/quests_vm.dart' show questToastLine, questToastClaim;
 import 'modal_queue.dart';
 
 /// The lane over the activity screens (F01 Hub, F02 Train): all four toast types at their board places.
@@ -31,7 +32,9 @@ class F71ToastLane extends StatelessWidget {
       for (final x in g.liveToasts) LaneRow('notice', x.text, icon: x.kind),
     ];
     final shown = rows.length > 3 ? rows.sublist(rows.length - 3) : rows;
-    final quest = q.quest;
+    // the quest toast shows for 8 s (fixtures without a time stay up)
+    final qAt = q.quest?['at'] as int?;
+    final quest = qAt != null && DateTime.now().millisecondsSinceEpoch - qAt > 8000 ? null : q.quest;
     return Stack(clipBehavior: Clip.none, children: [
       if (banner != null) Positioned(left: 38, top: 292, child: IgnorePointer(child: _Slide(at: banner.at, child: _banner(t, banner)))),
       if (tip != null) Positioned(left: 76, top: 176, child: _Pop(at: tip.at, child: _tip(t, tip))),
@@ -183,17 +186,21 @@ class F71ToastLane extends StatelessWidget {
         _ => 'kit/rewards/tag_new',
       };
 
+  /// "Defeat 200 monsters · +2.5K" (fixtures give the text and reward; live toasts name the quest by kind and id).
+  String _questLine(L10n t, Map<String, dynamic> q) =>
+      q['text'] != null ? '${q['text']} · <g>${q['reward']}</g>' : questToastLine(g, t, q);
+
   Widget _quest(L10n t, Map<String, dynamic> q) => Container(
         decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x73000000), blurRadius: 14, offset: Offset(0, 6))]),
         child: FrameBox(Frame.toast, width: 270, height: 60, child: Stack(clipBehavior: Clip.none, children: [
           Positioned(left: -10, top: -10, child: KitImage(Art.ui('kit/rewards/quest_daily'), width: 44, height: 44, dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
           Positioned(left: 38, top: -6, child: St(t.toastQuestDone, size: 13, color: K.jade1)),
-          Positioned(left: 38, top: 11, child: RichLine('${q['text']} · <g>${q['reward']}</g>', maxLines: 1,
+          Positioned(left: 38, top: 11, width: 170, child: RichLine(_questLine(t, q), maxLines: 1,
               style: nunito(10, color: K.muted, weight: FontWeight.w800, height: 1.25))),
           Positioned(right: -8, top: 0, child: Pressable(
             onTap: () {
-              g.modals.quest = null; // STUB: claims through the quest system (F54) when it lands
-              g.act((_) {}, sfx: 'ui_tap');
+              g.modals.quest = null;
+              questToastClaim(g, t, q); // claims through the quest system (ui/vm/quests_vm.dart)
             },
             semantics: t.toastClaim,
             child: Container(

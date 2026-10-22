@@ -6,6 +6,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data.dart';
+import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
@@ -20,6 +21,8 @@ const charPaths = {
   CharTab.equipment: '/character/equipment',
   CharTab.techniques: '/character/techniques',
   CharTab.bag: '/character/bag',
+  CharTab.pets: '/pets',
+  CharTab.cosmetics: '/cosmetics',
 };
 
 /// Back from a Character / Pavilion screen: pop if pushed, else back to the activity screen.
@@ -87,9 +90,10 @@ class CharacterPage extends StatelessWidget {
 }
 
 Widget characterNav(BuildContext context, GameController g, L10n t, CharTab active) {
-  final petsLocked = ladderPos(g.state.realm, g.state.level) < ladderPos(unlockById('pets').realm, unlockById('pets').level);
+  final petsLocked = !g.sim.petsUnlocked; // NS 1, by the deepest realm reached (sim/pets.dart)
   void go(CharTab c) {
     if (c == active) return;
+    if (c == CharTab.pets && petsLocked) return g.audio.sfx('ui_error');
     final p = charPaths[c];
     if (p != null) {
       g.audio.sfx('ui_tap');

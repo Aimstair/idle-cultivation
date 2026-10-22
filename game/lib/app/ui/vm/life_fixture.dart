@@ -10,6 +10,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
 import 'gear_fixture.dart';
+import 'pets_fixture.dart';
 
 class LifeFixture {
   final String board;
@@ -93,6 +94,7 @@ class LifeFixture {
     g.timeScale = live ? 1 : 0;
     // the Character fixture's gear (Iron Jian +6, Earth Robe +5 ...) and bag
     gearBoardDemo(g, 'equipment');
+    PetsFixture.sampleFields(sim); // F40 "Fields · 1 ready" (live), F44
     st.activity = Activity.meditate;
     st.equippedMethod = 'azure_cloud'; // the Water method of the boards' sample save (Moonlit Lake ×1.32)
     void setCount(String id, int n) {

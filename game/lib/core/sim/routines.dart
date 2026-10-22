@@ -64,7 +64,7 @@ extension SimRoutines on Sim {
 
   /// Saves the edited Routine (F60). Steps are clipped to 3; unknown conditions are refused.
   bool saveRoutine(RoutineDef r) {
-    if (r.steps.isEmpty || r.steps.length > routineMaxSteps) return false;
+    if (r.steps.isEmpty || r.steps.length > routineStepsMax) return false; // Disciplined Routine (sim/karma.dart)
     for (final st in r.steps) {
       if (!routineConditions.contains(st.until) || st.act < 0 || st.act >= Activity.values.length) return false;
     }

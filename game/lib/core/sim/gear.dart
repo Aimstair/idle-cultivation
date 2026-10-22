@@ -333,7 +333,7 @@ extension SimGear on Sim {
   double get gearMaxQiPct => gearTotals.maxQiPct;
   double get gearHealPct => gearTotals.healPct;
   /// Injury length after "−Injury duration %" (accessories; floor at 20%).
-  double get injurySeconds => injuryStackSeconds * math.max(0.2, 1 - gearTotals.injuryPct);
+  double get injurySeconds => injuryStackSeconds * math.max(0.2, 1 - gearTotals.injuryPct) - perkInjuryCut; // Quick Recovery (sim/karma.dart)
 
   /// Combat power (F30/F31): 4 × √(DPS × Max HP), a summary number for the boards.
   double get combatPower {
@@ -346,7 +346,7 @@ extension SimGear on Sim {
   String? equipBlockReason(Item it) {
     final d = it.def;
     if (!d.isGear) return 'Not gear';
-    if (s.realm < d.reqRealm) return 'Requires ${realms[d.reqRealm].name}';
+    if (s.realm < d.reqRealm && !(d.kind == ItemKind.sword && bondedWeapon)) return 'Requires ${realms[d.reqRealm].name}';
     if (d.kind == ItemKind.pendant && s.realm < pendantRealm) return 'Pendant slot opens at Qi Sea 1';
     return null;
   }

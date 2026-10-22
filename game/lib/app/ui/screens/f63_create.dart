@@ -4,8 +4,8 @@
 //
 // Dye art: only the default robe (Moon White & Blue) exists in art/masters/hero_official; the other six
 // swatches are selectable and saved (GameState.dye, in the save), and the preview keeps the default robe until their
-// recoloured masters are made. The board's back arrow leads to the opening cutscene (F62, M2), so it is
-// not drawn in M1.
+// recoloured masters are made. The board's back arrow leads to the opening cutscene (F62 frame 3); Begin
+// goes on to its title card (frame 4).
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -121,7 +121,7 @@ class _F63CreateState extends State<F63Create> {
     g.audio.unlock();
     g.audio.stinger('stg_unlock');
     g.save();
-    g.router?.go('/');
+    g.router?.go('/intro?frame=4'); // the title card (F62 frame 4), then the Hub and the tutorial
   }
 
   @override
@@ -142,7 +142,11 @@ class _F63CreateState extends State<F63Create> {
       const Positioned(left: 0, right: 0, bottom: 0, height: 380, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
           begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xC71A0804), Color(0xEB1A0804)], stops: [0, .35, 1]))))),
 
-      // header
+      // header (the back arrow returns to the opening cutscene, F62 frame 3)
+      Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, semantics: t.lfBack, onTap: () {
+        g.audio.sfx('ui_tap');
+        g.router?.go('/intro?frame=3');
+      })),
       const Positioned(left: 60, top: 11, child: Seal('启程', size: 42, fontSize: 16.5)),
       Positioned(left: 112, top: 14, child: St(t.crTitle, size: 21)),
       Positioned(left: 113, top: 40, child: Text(t.crSub, style: nunito(11.5, color: K.muted, height: 1))),

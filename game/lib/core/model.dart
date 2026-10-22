@@ -3,6 +3,14 @@
 import 'data.dart';
 import 'state/systems_state.dart';
 export 'state/systems_state.dart';
+import 'state/pets_fields_state.dart';
+export 'state/pets_fields_state.dart';
+import 'state/cosmetics_state.dart';
+export 'state/cosmetics_state.dart';
+import 'state/karma_state.dart';
+export 'state/karma_state.dart';
+import 'state/quests_state.dart';
+export 'state/quests_state.dart';
 
 /// Small seeded RNG (xorshift32) whose state is saved, so loot rolls are reproducible.
 class Rng {
@@ -241,6 +249,20 @@ class GameState {
   double lifePlay0 = 0; // playSeconds at the start of this life
   /// Not saved: the last reforge rolls per item uid (F46 "Last rolls").
   final Map<int, List<double>> reforgeLog = {};
+  // M2 Pets and Spirit Fields (state/pets_fields_state.dart, sim/pets.dart, sim/fields.dart): eternal
+  PetsState pets = PetsState();
+  FieldsState fields = FieldsState();
+  Rng frng = Rng(777001); // field and pet rolls, separate from combat so offline growth replays exactly
+  // M2 cosmetics and the running event (state/cosmetics_state.dart, sim/cosmetics.dart): eternal
+  CosmeticsState cosm = CosmeticsState();
+  EventState ev = EventState();
+  // M2 Karma + perks, the Trial Tower and the Memory Fragments journal (state/karma_state.dart,
+  // sim/karma.dart, sim/tower.dart): 'km' and 'tw' eternal, 'twF' (this life's floor this week) life
+  KarmaState km = KarmaState();
+  TowerState tw = TowerState();
+  int towerFloor = 0;
+  // M2 quests, achievements, titles and mail (state/quests_state.dart, sim/quests.dart, honours.dart, mail.dart): eternal
+  QuestState qst = QuestState();
 
   int get realmIndexForAtk => realm * 8 + (level - 1);
 
@@ -274,6 +296,10 @@ class GameState {
         'rtT': routineT, 'rtLoop0': routineLoop0, 'rtLast': routineLast, 'buffs': buffs, 'buffPow': buffPow,
         'lifeStart': lifeStartMs, 'lifePlay0': lifePlay0,
         'hz': nameHanzi, 'dye': dye, 'pid': playerId, 'tut': tutorialStep, 'tutSkip': tutorialSkipped, 'tips': tipsSeen,
+        'pets': pets.toJson(), 'fields': fields.toJson(), 'frng': frng.s,
+        'cosm': cosm.toJson(), 'ev': ev.toJson(),
+        'km': km.toJson(), 'tw': tw.toJson(), 'twF': towerFloor,
+        'qst': qst.toJson(),
       };
 
   static GameState fromJson(Map<String, dynamic> j) => GameState()..loadJson(j);
@@ -405,5 +431,14 @@ class GameState {
     s.tipsSeen = List<String>.from(j['tips'] ?? []);
     s.legacyOnboarding = !j.containsKey('tut');
     s.reforgeLog.clear();
+    s.pets = j['pets'] is Map ? PetsState.fromJson(Map<String, dynamic>.from(j['pets'] as Map)) : PetsState();
+    s.fields = j['fields'] is Map ? FieldsState.fromJson(Map<String, dynamic>.from(j['fields'] as Map)) : FieldsState();
+    s.frng = Rng(j['frng'] ?? 777001);
+    s.cosm = j['cosm'] is Map ? CosmeticsState.fromJson(Map<String, dynamic>.from(j['cosm'] as Map)) : CosmeticsState();
+    s.ev = j['ev'] is Map ? EventState.fromJson(Map<String, dynamic>.from(j['ev'] as Map)) : EventState();
+    s.km = j['km'] is Map ? KarmaState.fromJson(Map<String, dynamic>.from(j['km'] as Map)) : KarmaState();
+    s.tw = j['tw'] is Map ? TowerState.fromJson(Map<String, dynamic>.from(j['tw'] as Map)) : TowerState();
+    s.towerFloor = (j['twF'] as num?)?.toInt() ?? 0;
+    s.qst = j['qst'] is Map ? QuestState.fromJson(Map<String, dynamic>.from(j['qst'] as Map)) : QuestState();
   }
 }

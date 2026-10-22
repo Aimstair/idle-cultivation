@@ -149,6 +149,8 @@ extension SimCombat on Sim {
     if (mech != null) _bossTick(e, mech, dt);
     if (s.hp <= 0) return FightResult.lost;
     _autoPill();
+    _petTick(e, dt); // the active pet's assist and statuses (sim/pets.dart)
+    if (e.hp <= 0) return FightResult.won;
 
     // A1 gauges: Stun/Freeze pause, Slow halves, Root −25%
     if (!_paused(cr.pst)) playerGauge += spd * ((cr.pst['slow'] ?? 0) > 0 ? 0.5 : 1);
@@ -293,12 +295,13 @@ extension SimCombat on Sim {
     final element = art?.element ?? methodElement;
     var mult = (art == null ? 1.0 : art.mult * artPower(art)) * damageMult;
     var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
-    if (art != null && generates(methodElement, art.element)) mult *= 1 + generateBonus;
+    if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
+    mult *= petAtkMult; // War Roar (sim/pets.dart)
     if (schoolActive) mult *= 1 + schoolBonus;
     final frozen = (e.st['freeze'] ?? 0) > 0;
     if (frozen) mult *= 1.2 * (t.legendary == 'frost_qilin_horn_blade' ? 1.2 : 1); // A6 Freeze: next hit +20%
     final isCrit = s.rng.chance(crit);
-    final defNow = e.def_ * (e.phase2 ? (mech?.p2DefMult ?? 1) : 1);
+    final defNow = e.def_ * (e.phase2 ? (mech?.p2DefMult ?? 1) : 1) * petDefMult(e); // Void Dust
     final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0));
     var dmg = _damage(atk, mult, defNow, elem, isCrit, critDmg, pierce: pierce);
     if (t.swordType == 'twin' && s.rng.chance(0.25)) dmg *= 1.5; // Twin Swords: extra hit for 50%
@@ -534,11 +537,12 @@ extension SimCombat on Sim {
     cr.fightsHere++;
     cr.winsHere++;
     cr.lastFightTime = fightTime;
-    final eff = offline ? offlineCombatEfficiency : 1.0;
+    final eff = offline ? offlineCombatEfficiency * petMult('offline') : 1.0; // Void Moth +offline efficiency
     final zi = math.min(s.zone, 2);
     final tier = e.boss ? m.bossTier : m.zones[zi].tier;
-    final stones = tierStones[tier] * m.zones[zi].stones * (e.boss ? bossStonesMult : 1) * eff * gearStonesMult;
+    final stones = tierStones[tier] * m.zones[zi].stones * (e.boss ? bossStonesMult : 1) * eff * gearStonesMult * boostStonesMult; // Fortune Charm ×2
     s.stones += stones;
+    _eventOnWin(e.boss); // event Lanterns (sim/cosmetics.dart)
     final loot = <Map<String, dynamic>>[];
     void got(String id, int n, [Rarity r = Rarity.mortal]) => loot.add({'id': id, 'n': n, 'r': r.index});
     void give(String id, [int n = 1]) {
@@ -552,7 +556,7 @@ extension SimCombat on Sim {
       give(mats[s.rng.weighted(m.materials.values.toList())]);
     }
     m.rareMaterials.forEach((id, p) {
-      if (s.rng.chance(p * eff)) give(id);
+      if (s.rng.chance(p * eff * perkRareMult)) give(id); // Lucky Star (sim/karma.dart)
     });
     if (s.rng.chance(dropRefining * eff)) give('refining_stone');
     if (m.manualFragmentChance > 0 && s.rng.chance(m.manualFragmentChance * eff)) give('manual_fragment');
@@ -648,6 +652,7 @@ extension SimCombat on Sim {
       emit('manual', {'id': id});
     }
     s.bossKills[m.id] = (s.bossKills[m.id] ?? 0) + 1;
+    _petCapture(m.boss, loot); // pet capture with pity (sim/pets.dart)
     final newlyCleared = !s.bossesCleared.contains(m.id);
     if (newlyCleared) s.bossesCleared.add(m.id);
     Map<String, dynamic>? reward;

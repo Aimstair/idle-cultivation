@@ -22,7 +22,7 @@ extension SimVessel on Sim {
     if (s.lastTapAt >= 0 && s.playSeconds - s.lastTapAt < tapMinInterval - 1e-9) return 0;
     s.lastTapAt = s.playSeconds;
     final meditate = s.activity == Activity.meditate;
-    final amount = (meditate ? qiRateNow : temperNow) * tapSeconds;
+    final amount = (meditate ? qiRateNow : temperNow) * tapSeconds * perkTapMult; // Steady Palm (sim/karma.dart)
     if (meditate) {
       _addQi(amount, true);
     } else {

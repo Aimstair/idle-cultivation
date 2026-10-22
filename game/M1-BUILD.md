@@ -39,3 +39,7 @@ Never invent names, prices or numbers. If something is missing, take it from the
 - Never "redesign" a board: if a rule conflicts with it, report it to the lead.
 - **Numbers are live** (user, 2026-10-22: "use live numbers"): screens show the values the game computes, even where the board's sample shows a different number (power, stones/kill, enhance level…). Do not override live values to copy the board.
 - **Hub background** = the selected Cultivation Ground image (user, 2026-10-22: option B), not the board's painted dawn sky.
+
+## Tool tips (learned 2026-10-22)
+- Run `flutter test --no-pub` (a stray `pub get` can hang and hold Flutter's startup lock for every agent).
+- Web builds: add `--no-web-resources-cdn` (CanvasKit from the CDN fails here and the page renders blank).

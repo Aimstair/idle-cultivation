@@ -336,7 +336,8 @@ class GearVm {
       if (sim.methodDef.qiBonus > 0) SourceChip(t.chSrcMethod(fmtPct(sim.methodDef.qiBonus))),
       if ((sim.gearTotals.qiMult - 1).abs() > 1e-9) SourceChip('${_gearSrc(ItemKind.talisman)} ${fmtMult(sim.gearTotals.qiMult)}'),
       if (sim.schoolActive) SourceChip(t.chSrcSchool(fmtPct(schoolBonus)), ChipTone.jade),
-      if (fx?.title != null) SourceChip(t.chSrcTitle('1%')),
+      if (fx?.title != null) SourceChip(t.chSrcTitle('1%'))
+      else if ((sim.equippedTitle?.fx['qi'] ?? 0) > 0) SourceChip(t.chSrcTitle(fmtPct(sim.equippedTitle!.fx['qi']!))), // sim/honours.dart
       if (sim.stacks(InjuryType.qiDeviation) > 0) SourceChip(t.chSrcInjury(fmtMult(math.pow(0.8, sim.stacks(InjuryType.qiDeviation)).toDouble())), ChipTone.red),
       SourceChip(t.chSrcRebirth(fmtMult(1)), ChipTone.violet), // STUB(core): rebirth multipliers
     ];

@@ -14,6 +14,8 @@ import '../kit/kit.dart';
 /// The life-skill routes (M1-PLAN §2.7).
 abstract final class LifeRoutes {
   static const workers = '/life/workers', mining = '/life/mining', alchemy = '/life/alchemy', forge = '/life/forge';
+  static const fields = '/life/fields', pets = '/pets';
+  static String pet(String id) => '/pets/$id';
   static const rebirth = '/rebirth', routine = '/routine';
   static String forgeTab(String tab) => '$forge?tab=$tab';
 }

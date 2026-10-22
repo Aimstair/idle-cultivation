@@ -11,6 +11,7 @@ import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../../l10n/app_localizations.dart';
 import '../controller.dart';
+import 'vm/pets_fixture.dart';
 import 'kit/kit.dart';
 
 Future<void> _panel(BuildContext context, GameController g, String title, Widget Function(BuildContext) body, {double width = 340}) =>
@@ -160,6 +161,17 @@ Future<void> showDebug(BuildContext context, GameController g) => _panel(context
         const SizedBox(height: 6),
         row([_button('MO 5', () => jump(0, 5), color: K.rose1), _button('QC 5', () => jump(1, 5), color: K.rose1),
           _button('QS 9', () => jump(2, 9), color: K.rose1), _button('FE 1', () => jump(3, 1), color: K.rose1)]),
+        row([
+          _button('NS 1 preview · pets', () => g.act((sm) => PetsFixture.debugPreview(sm)), color: green),
+          _button('Open Pets', () {
+            Navigator.of(c).pop();
+            g.router?.push('/pets');
+          }, color: green),
+          _button('Fields', () {
+            Navigator.of(c).pop();
+            g.router?.push('/life/fields');
+          }, color: green),
+        ]),
         row([
           _button('Away 1 h', () {
             Navigator.of(c).pop();

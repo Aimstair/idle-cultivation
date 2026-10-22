@@ -52,13 +52,14 @@ class F66Menu extends StatelessWidget {
       _Entry(t.muSettings, t.muSettingsSub, const [Color(0xFF6E86B8), Color(0xFF2E3E6A)], art: _cogArt, onTap: () => _go('/settings')),
       _Entry(t.muHelp, t.muHelpSub, const [Color(0xFFD8B88A), Color(0xFF6A4A26)], art: _helpArt, onTap: () => coming(t.muHelp)),
       _Entry(t.muSupport, t.muSupportSub, const [K.jade2, Color(0xFF0E4A3A)], art: _supportArt, onTap: () => coming(t.muSupport)),
-      _Entry(t.muJournal, t.muJournalSub, const [Color(0xFFC9A96A), Color(0xFF5A3A1E)], art: _journalArt, onTap: () => coming(t.muJournal)),
-      _Entry(t.muCosmetics, t.muCosmeticsSub, const [Color(0xFF9A88E0), Color(0xFF3A2A7A)], art: _robeArt, onTap: () => coming(t.muCosmetics)),
+      _Entry(t.muJournal, t.muJournalSub, const [Color(0xFFC9A96A), Color(0xFF5A3A1E)], art: _journalArt,
+          badge: g.sim.memoriesNew > 0 ? '${g.sim.memoriesNew}' : null, onTap: () => _go('/memory')), // F65, badge = new fragments
+      _Entry(t.muCosmetics, t.muCosmeticsSub, const [Color(0xFF9A88E0), Color(0xFF3A2A7A)], art: _robeArt, onTap: () => _go('/cosmetics')),
       _Entry(t.muCodes, t.muCodesSub, const [Color(0xFF4AA890), Color(0xFF0E4A3A)], art: _codesArt, onTap: () => coming(t.muCodes)),
       _Entry(t.muPavilion, pavOpen ? t.muPavilionSub(_hm(pavLeft)) : t.muOpensAt(unlockById('sword_pavilion').at),
           const [Color(0xFF8A4A26), K.rose2], image: 'items/swords/jian_t1_iron', onTap: pavOpen ? () => _go('/pavilion') : () => g.audio.sfx('ui_error')),
       _Entry(t.muSect, t.muSectSub, const [Color(0xFFC8503A), Color(0xFF5A1A10)], art: _sectArt, locked: true, onTap: () => g.audio.sfx('ui_error')),
-      _Entry(t.muEvents, t.muEventsSub, const [Color(0xFFF07A4A), Color(0xFF7A1E0E)], art: _lanternArt, onTap: () => coming(t.muEvents)),
+      _Entry(t.muEvents, t.muEventsSub, const [Color(0xFFF07A4A), Color(0xFF7A1E0E)], art: _lanternArt, onTap: () => _go('/event')),
     ];
 
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
@@ -200,8 +201,9 @@ class _Entry {
   final SvgArt? art;
   final String? image;
   final bool locked;
+  final String? badge; // `.mbdg` (right 12, top 0)
   final VoidCallback onTap;
-  const _Entry(this.label, this.sub, this.disc, {this.art, this.image, this.locked = false, required this.onTap});
+  const _Entry(this.label, this.sub, this.disc, {this.art, this.image, this.locked = false, this.badge, required this.onTap});
 }
 
 /// `.mi`: 98 x 96, the disc (56 px at 21, 6), the illustration (64 px at 17, 0), label and sub line.
@@ -242,6 +244,7 @@ class _EntryTile extends StatelessWidget {
         Positioned(left: 21, top: 6, child: disc),
         Positioned(left: e.image != null ? 19 : 17, top: e.image != null ? 2 : 0, child: art),
         if (e.locked) Positioned(left: 58, top: 36, child: KitImage(Art.ui('kit/map/lock_badge'), width: 26, height: 26, dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
+        if (e.badge != null) Positioned(right: 12, top: 0, child: KitBadge(e.badge!)),
         Positioned(left: -4, right: -4, top: 66, child: St(e.label, size: 12.5, align: TextAlign.center)),
         Positioned(left: -12, right: -12, top: 82, child: Text(e.sub, maxLines: 1, softWrap: false, overflow: TextOverflow.visible, textAlign: TextAlign.center,
             style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.1))),

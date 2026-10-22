@@ -12,6 +12,8 @@ import '../kit/tokens.dart';
 import 'board_fixture.dart';
 import 'modal_vm.dart' show realmAt;
 import 'onboarding.dart';
+import 'quests_vm.dart' show QuestsVm;
+import 'cosmetics_vm.dart' show fmtLeft;
 
 class GoalVm {
   final String text, count;
@@ -66,11 +68,13 @@ class PlayVm {
   /// STUB(core): Alchemy ready count (finished brews / idle furnace), Mail unread, Quests claimable,
   /// Daily Chest ready (FREE on Shop), the running event's countdown, the Starter offer still open.
   String? get alchemyBadge => fx?.alchemyBadge;
-  String? get mailBadge => fx?.mailBadge;
-  String? get questsBadge => fx?.questsBadge;
+  /// Mail: unread letters (sim/mail.dart). Quests: everything claimable, achievements included (sim/quests.dart).
+  String? get mailBadge => fx?.mailBadge ?? (sim.mailUnread > 0 ? '${sim.mailUnread}' : null);
+  String? get questsBadge => fx?.questsBadge ?? (sim.unclaimedRewards > 0 ? '${sim.unclaimedRewards}' : null);
   /// FREE on Shop: the Daily Chest can be opened now (F50).
   bool get shopFree => fx?.shopFree ?? sim.adBlockReason('daily_chest') == null;
-  String? get eventChip => fx?.eventChip;
+  /// The running event's countdown (F58; sim/cosmetics.dart).
+  String? get eventChip => fx?.eventChip ?? (sim.eventActive ? fmtLeft(sim.eventMsLeft) : null);
   /// The Starter rail icon stays until the pack is bought (F52); no offers in the first 10 minutes of
   /// play (05-Monetization guardrails).
   bool get starterOffer => !s.starterBought && (g.demoMode || s.playSeconds >= adMinPlaySeconds);
@@ -100,15 +104,14 @@ class PlayVm {
     return ladderPos(s.realm, s.level) >= ladderPos(u.realm, u.level);
   }
 
-  bool get petsUnlocked => reached('pets');
+  bool get petsUnlocked => sim.petsUnlocked; // by the deepest realm reached (pets are kept through Rebirth; sim/pets.dart)
   String get petsAt => unlockById('pets').at; // "NS 1"
 
   // ------------------------------------------------------------------ next goal
-  /// The Next Goal bubble (14-UI-Tutorial §1.2). M1 has no quest system, so the goal is derived from the
-  /// live state: open the meridians (MO 1), reach Battle (MO 5), then each combat map in order (maps 1-8:
-  /// defeat its boss, progress = zones cleared of 3), with the realm the next map starts at, or the next
-  /// unlock (00-Registry §1) if that comes first, whenever the next map is still above you. No reward
-  /// without quests.
+  /// The Next Goal bubble (14-UI-Tutorial §1.2): "Open your meridians" at MO 1 (F64), then the current step
+  /// of the Path of Cultivation (11-Quests §3) with its progress, ×25 Jade and Go! target. Once the chain in
+  /// this build is done, the goal falls back to the derived chain: each combat map in order (defeat its
+  /// boss, progress = zones cleared of 3), or the next unlock (00-Registry §1), without a reward.
   GoalVm get goal {
     void battle() => g.setActivity(Activity.battle);
     void meditate() => g.setActivity(Activity.meditate);
@@ -117,6 +120,14 @@ class PlayVm {
     }
     final cur = ladderPos(s.realm, s.level);
     if (cur == 0) return GoalVm(t.goalOpenMeridians, 0, '0/1', null, meditate);
+    // the Path of Cultivation (11-Quests §3): the main-quest step, its progress, ×25 Jade and Go! (sim/quests.dart)
+    final step = sim.pathCurrent;
+    if (step != null) {
+      final qv = QuestsVm(g, t);
+      final (v, tg) = sim.pathProgress(step.$2);
+      return GoalVm(qv.twoLines(qv.stepText(step.$2)), tg <= 0 ? 0 : (v / tg).clamp(0.0, 1.0), '${v.floor()}/${tg.round()}', pathStepJade,
+          qv.stepGo(step.$2));
+    }
     if (!sim.battleUnlocked) {
       return GoalVm(t.goalReachBattle('${realms[0].name} 5'), s.level / 5, '${s.level}/5', null, meditate);
     }

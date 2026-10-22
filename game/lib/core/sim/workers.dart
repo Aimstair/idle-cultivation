@@ -86,6 +86,7 @@ extension SimWorkers on Sim {
   void _logOut(String skill, String key, double n) {
     final m = rt3.lifeOut.putIfAbsent(skill, () => {});
     m[key] = (m[key] ?? 0) + n;
+    _questOut(skill, key, n); // quests: ore mined, pills brewed, items forged (sim/quests.dart)
   }
 
   // ------------------------------------------------------------------ slots
@@ -95,7 +96,7 @@ extension SimWorkers on Sim {
     for (final d in workerSlotDefs) {
       if (!d.m2 && s.bestLadder >= ladderPos(d.realm, d.level)) n++;
     }
-    return n + (s.immortalCave ? 1 : 0);
+    return n + (s.immortalCave ? 1 : 0) + perkWorkerSlots; // Extra Hands (sim/karma.dart)
   }
 
   List<WorkerSlot> get _slots {
@@ -173,7 +174,7 @@ extension SimWorkers on Sim {
   bool queueJob(int slot, Job j) {
     if (slot < 0 || slot >= workerSlots || jobBlockReason(j) != null) return false;
     final w = _slots[slot];
-    if (w.queue.length >= workerQueueMax) return false;
+    if (w.queue.length >= jobQueueMax) return false; // Bigger Queue (sim/karma.dart)
     w.queue.add(j);
     emit('jobQueued', {'slot': slot, 'skill': j.skill, 'id': j.id, 'n': w.queue.length});
     return true;
@@ -235,7 +236,7 @@ extension SimWorkers on Sim {
 
   /// Seconds per action/craft now (tools, furnace, perks, the Pendant's × Life-skill speed).
   double jobActionSeconds(Job j) {
-    final speed = math.max(0.01, gearLifeMult);
+    final speed = math.max(0.01, gearLifeMult * petMult(j.skill)); // pet passives: +Mining / Alchemy / Fishing speed
     switch (j.skill) {
       case 'mining':
         return miningActionSeconds(miningNode(j.id)) / speed;
@@ -299,7 +300,7 @@ extension SimWorkers on Sim {
     if (dt <= 0 || s.workers.isEmpty) return;
     final n = math.min(workerSlots, s.workers.length);
     for (var i = 0; i < n; i++) {
-      if (!s.workers[i].idle) _workerAdvance(i, dt * workerOfflineEfficiency);
+      if (!s.workers[i].idle) _workerAdvance(i, dt * workerOfflineEfficiency * boostLifeMult); // Artisan's Focus ×2 (sim/cosmetics.dart)
     }
   }
 
@@ -386,6 +387,8 @@ extension SimSystemsTick on Sim {
   void _systemsTick(double dt) {
     _buffTick(dt);
     _workersTick(dt);
+    _realTimeTick(dt); // Spirit Fields and the Incubator (sim/fields.dart, sim/pets.dart)
+    _eventTick(); // event login token and end-of-event conversion (sim/cosmetics.dart)
     final p = ladderPos(s.realm, s.level);
     if (p > s.bestLadder) s.bestLadder = p;
   }

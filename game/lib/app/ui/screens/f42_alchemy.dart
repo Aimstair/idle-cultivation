@@ -405,13 +405,17 @@ class _F42AlchemyState extends State<F42Alchemy> {
       if (node != null) where = t.lfSourceNode(node.name, '${node.level}');
       if (alchemyRecipes.containsKey(id)) where = t.lfSourceRecipe('${alchemyRecipes[id]!.level}');
     }
+    // herbs grow in the Spirit Fields once they open (GC 1)
+    final herb = herbDef(id);
+    final fieldsSrc = herb != null && herb.id == id && g.sim.fieldsUnlocked;
+    if (fieldsSrc) where = t.lfSourceFields('${herb.level}');
     return Pressable(
       sink: 0,
       semantics: t.lfMissingLabel('$n', itemName(id), where),
       onTap: () {
         g.audio.sfx('ui_tap');
-        final path = map == null ? LifeRoutes.mining : '/map/stage/${map.n}';
-        if (hasRoute(context, map == null ? LifeRoutes.mining : '/map/stage/:m')) GoRouter.of(context).push(path);
+        final path = fieldsSrc ? LifeRoutes.fields : map == null ? LifeRoutes.mining : '/map/stage/${map.n}';
+        if (hasRoute(context, fieldsSrc ? LifeRoutes.fields : map == null ? LifeRoutes.mining : '/map/stage/:m')) GoRouter.of(context).push(path);
       },
       child: Container(
         padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),

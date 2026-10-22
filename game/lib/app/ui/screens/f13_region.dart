@@ -75,7 +75,7 @@ class _F13RegionState extends State<F13Region> {
   bool _placeOpen(Place p) => switch (p.kind) {
         PlaceKind.map => sim.mapUnlocked(p.map),
         PlaceKind.dungeon => p.dungeon == 'd1' ? sim.dungeonUnlocked('d1') : vm.m2Shown(),
-        PlaceKind.tower => vm.m2Shown(),
+        PlaceKind.tower => sim.towerUnlocked || vm.m2Shown(), // Trial Tower (GC 1, sim/tower.dart)
       };
 
   /// The path from a place to the next one is lit once the next place is open.
@@ -97,7 +97,12 @@ class _F13RegionState extends State<F13Region> {
           soon(context, g, p.dungeon == 'd1' ? d1.name : M2Place.tombName);
         }
       case PlaceKind.tower:
-        soon(context, g, M2Place.towerName);
+        if (sim.towerUnlocked) {
+          g.audio.sfx('ui_tap');
+          context.push('/tower'); // F19
+        } else {
+          g.act((sm) => sm.notice('info', sm.towerBlocked ?? ''), sfx: 'ui_error');
+        }
     }
   }
 
@@ -351,7 +356,7 @@ class _F13RegionState extends State<F13Region> {
       case PlaceKind.dungeon:
         return p.dungeon == 'd1' ? t.mpDungeonLabel(d1.name, '${sim.dungeonEntriesLeft('d1')}', '$dungeonFreeEntries') : t.mpComingSoonLabel(M2Place.tombName);
       case PlaceKind.tower:
-        return t.mpComingSoonLabel(M2Place.towerName);
+        return '${M2Place.towerName}, ${t.mpTowerFloor('${sim.towerFloorNow}')}';
     }
   }
 
@@ -375,7 +380,7 @@ class _F13RegionState extends State<F13Region> {
         return MapSub(children: [KitImage(Art.ui('kit/map/node_dungeon'), width: 14, height: 14), St.thin(txt, size: 10.5, color: K.muted)]);
       case PlaceKind.tower:
         return MapSub(children: [KitImage(Art.ui('kit/map/node_tower'), width: 14, height: 14),
-          St.thin(vm.m2Shown() ? t.mpTowerFloor('12') : t.mpComingSoon, size: 10.5, color: K.muted)]);
+          St.thin(t.mpTowerFloor('${sim.towerFloorNow}'), size: 10.5, color: K.muted)]);
     }
   }
 

@@ -23,6 +23,9 @@ import '../ui/screens/f53_sword_pavilion.dart';
 import '../services/prefs.dart';
 import '../ui/screens/f50_shop.dart';
 import '../ui/screens/f63_create.dart';
+import '../ui/screens/f35_cosmetics.dart';
+import '../ui/screens/f58_event.dart';
+import '../ui/screens/f59_wheel.dart';
 import '../ui/screens/f67_settings.dart';
 import '../ui/vm/onboarding.dart';
 import '../ui/screens/f23_rebirth.dart';
@@ -31,6 +34,17 @@ import '../ui/screens/f41_mining.dart';
 import '../ui/screens/f42_alchemy.dart';
 import '../ui/screens/f43_forge.dart';
 import '../ui/screens/f60_routine.dart';
+import '../../core/data.dart' show PerkBranch;
+import '../ui/screens/f19_trial_tower.dart';
+import '../ui/screens/f24_karma.dart';
+import '../ui/screens/f62_intro.dart';
+import '../ui/screens/f65_memory.dart';
+import '../ui/screens/f54_quests.dart';
+import '../ui/screens/f56_leaderboards.dart';
+import '../ui/screens/f68_mail.dart';
+import '../ui/screens/f37_pets.dart';
+import '../ui/screens/f38_pet_detail.dart';
+import '../ui/screens/f44_fields.dart';
 import 'overlay_host.dart';
 
 GoRouter buildRouter(GameController g) {
@@ -72,6 +86,25 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/life/forge', pageBuilder: (c, s) => NoTransitionPage(child: F43Forge(g, key: ValueKey(s.uri.toString()),
                 tab: s.uri.queryParameters['tab'] ?? 'enhance'))),
             GoRoute(path: '/rebirth', pageBuilder: (c, s) => NoTransitionPage(child: F23Rebirth(g))),
+            // M2 Pets (F37, F38 /pets/:id) and Spirit Fields (F44)
+            GoRoute(path: '/pets', pageBuilder: (c, s) => NoTransitionPage(child: F37Pets(g))),
+            GoRoute(path: '/pets/:id', pageBuilder: (c, s) => NoTransitionPage(child: F38PetDetail(g, key: ValueKey(s.uri.toString()),
+                id: s.pathParameters['id'] ?? ''))),
+            GoRoute(path: '/life/fields', pageBuilder: (c, s) => NoTransitionPage(child: F44Fields(g))),
+            // M2: Past-Life Perks (?branch=dao|body|fortune&sel=<perk>), Trial Tower, Memory Fragments (?f=N), opening (?frame=1-4, ?replay=1)
+            GoRoute(path: '/karma', pageBuilder: (c, s) => NoTransitionPage(child: F24Karma(g, key: ValueKey(s.uri.toString()),
+                branch: PerkBranch.values.where((b) => b.name == s.uri.queryParameters['branch']).firstOrNull, select: s.uri.queryParameters['sel']))),
+            GoRoute(path: '/tower', pageBuilder: (c, s) => NoTransitionPage(child: F19TrialTower(g))),
+            GoRoute(path: '/memory', pageBuilder: (c, s) => NoTransitionPage(child: F65Memory(g, key: ValueKey(s.uri.toString()),
+                open: int.tryParse(s.uri.queryParameters['f'] ?? '')))),
+            GoRoute(path: '/intro', pageBuilder: (c, s) => NoTransitionPage(child: F62Intro(g, key: ValueKey(s.uri.toString()),
+                frame: int.tryParse(s.uri.queryParameters['frame'] ?? '') ?? 1, replay: s.uri.queryParameters['replay'] == '1'))),
+            // M2 quests (F54 Daily / Weekly / Path, F55 Honours = /achievements), ranks (F56), mail (F68)
+            GoRoute(path: '/quests', pageBuilder: (c, s) => NoTransitionPage(child: F54Quests(g, key: ValueKey(s.uri.toString()),
+                tab: QuestTab.values.firstWhere((x) => x.name == s.uri.queryParameters['tab'], orElse: () => QuestTab.daily)))),
+            GoRoute(path: '/achievements', pageBuilder: (c, s) => NoTransitionPage(child: F54Quests(g, tab: QuestTab.honours))),
+            GoRoute(path: '/ranks', pageBuilder: (c, s) => NoTransitionPage(child: F56Leaderboards(g))),
+            GoRoute(path: '/mail', pageBuilder: (c, s) => NoTransitionPage(child: F68Mail(g))),
             GoRoute(path: '/routine', pageBuilder: (c, s) => NoTransitionPage(child: F60Routine(g))),
             // Shell (F50-F67): shop tabs, settings, character creation on a fresh save
             GoRoute(path: '/shop', redirect: (c, s) => '/shop/featured'),
@@ -79,6 +112,11 @@ GoRouter buildRouter(GameController g) {
                 tab: const {'jade': ShopTab.jade, 'noads': ShopTab.noAds, 'jadeshop': ShopTab.jadeShop}[s.pathParameters['tab']] ?? ShopTab.featured))),
             GoRoute(path: '/settings', pageBuilder: (c, s) => NoTransitionPage(child: F67Settings(g))),
             GoRoute(path: '/create', pageBuilder: (c, s) => NoTransitionPage(child: F63Create(g))),
+            // M2 cosmetics and the event (F35, F58, F59); /cosmetics?tab=auras, /wheel?odds=1 opens the Odds sheet
+            GoRoute(path: '/cosmetics', pageBuilder: (c, s) => NoTransitionPage(child: F35Cosmetics(g, key: ValueKey(s.uri.toString()),
+                tab: s.uri.queryParameters['tab'] == 'auras' ? 1 : 0))),
+            GoRoute(path: '/event', pageBuilder: (c, s) => NoTransitionPage(child: F58Event(g))),
+            GoRoute(path: '/wheel', pageBuilder: (c, s) => NoTransitionPage(child: F59Wheel(g, odds: s.uri.queryParameters['odds'] == '1'))),
           ],
         ),
       ],

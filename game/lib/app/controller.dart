@@ -16,12 +16,16 @@ import 'env.dart';
 import 'services/prefs.dart';
 import 'services/save_store.dart';
 import 'ui/vm/shell_fixture.dart';
+import 'ui/vm/cosm_fixture.dart';
+import 'ui/vm/quests_fixture.dart';
 import 'ui/vm/gear_fixture.dart';
 import 'ui/vm/m1_fixture.dart';
 import 'ui/vm/life_fixture.dart';
+import 'ui/vm/pets_fixture.dart';
 import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
 import 'ui/vm/onboarding.dart';
+import 'ui/vm/arc_fixture.dart';
 
 class Toast {
   final String kind, text;
@@ -71,8 +75,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       if (!ShellDirector.fixtureTutorial) state.tutorialSkipped = true;
       state.playerId = '7F3K-92QA';
     }
-    // a fresh install starts at character creation (F63)
-    if (demo == null && saves.isEmpty && storageError == null) initialRoute ??= '/create';
+    // a fresh install starts with the opening cutscene (F62), then character creation (F63)
+    if (demo == null && saves.isEmpty && storageError == null) initialRoute ??= '/intro';
     // newest first; a corrupt main file falls back to bak1, then bak2 (M1-PLAN §2.4)
     for (final raw in saves) {
       try {
@@ -134,11 +138,21 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // the shell boards (ui/vm/shell_fixture.dart)
     'F50': 'shell:F50', 'F51': 'shell:F51', 'F52': 'shell:F52', 'F57': 'shell:F57', 'F63': 'shell:F63', 'F64': 'shell:F64',
     'F66': 'shell:F66', 'F67': 'shell:F67', 'F64B': 'shell:F64B', 'F64C': 'shell:F64C', 'F64D': 'shell:F64D',
+    // M2 Pets and Spirit Fields (ui/vm/pets_fixture.dart)
+    ...PetsFixture.demos,
+    // M2 Trial Tower, Past-Life Perks, opening cutscene (F62A-D = frames 1-4), Memory Fragments (ui/vm/arc_fixture.dart)
+    ...ArcFixture.demos,
+    // M2 cosmetics and the Mountain Gate event (ui/vm/cosm_fixture.dart)
+    'F35': 'cosm:F35', 'F58': 'cosm:F58', 'F59': 'cosm:F59', 'F57L': 'cosm:F57L',
+    // M2 quests, honours, ranks and mail (ui/vm/quests_fixture.dart)
+    'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
   };
 
   void _demo(String which) {
     if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
     if (which.startsWith('life:')) return LifeFixture.apply(this, which);
+    if (which.startsWith('pets:')) return PetsFixture.apply(this, which);
+    if (which.startsWith('arc:')) return ArcFixture.apply(this, which);
     demoMode = true;
     final st = GameState()
       ..realm = 1
@@ -164,6 +178,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     st.zoneWins = [20, 14, 0];
     st.zone = 1;
     if (which.startsWith('m:')) return applyModalFixture(this, st, which.substring(2));
+    if (which.startsWith('q:')) {
+      _boardSample(st);
+      st.activity = Activity.meditate;
+      return QuestsFixture.apply(this, which.substring(2));
+    }
+    if (which.startsWith('cosm:')) {
+      _boardSample(st);
+      st.activity = Activity.meditate;
+      return CosmFixture.apply(this, which.substring(5));
+    }
     if (which.startsWith('shell:')) {
       _boardSample(st);
       st.activity = Activity.meditate;
@@ -305,7 +329,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Key actions save soon after (M1-PLAN §2.4: breakthroughs, purchases, rebirth, first clears).
   static const _saveAfter = {'levelUp', 'realmUp', 'bodyUp', 'bodyStageUp', 'btFail', 'tribulationWon', 'tribulationLost', 'rebirth',
-    'purchase', 'jadeSpent', 'bossDefeated', 'unlocked', 'dungeonEnd', 'forged', 'pavilionBuy', 'routineSaved'};
+    'purchase', 'jadeSpent', 'bossDefeated', 'unlocked', 'dungeonEnd', 'forged', 'pavilionBuy', 'routineSaved',
+    'questClaimed', 'mailClaimed', 'titleEquipped'};
 
   void _route() {
     final evs = List<SimEvent>.of(sim.events);
@@ -349,6 +374,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           battleEvents.add(e); // F10 opens the F16 storyboard on a first clear
         case 'retreat':
           battleEvents.add(e);
+        case 'questDone' || 'achievementDone':
+          modals.quest = {...e.d, 'kind': e.d['kind'] ?? 'achievement', 'at': DateTime.now().millisecondsSinceEpoch}; // F71 Quest complete
+          audio.sfx('ui_claim', vol: 0.6);
         case 'tapGained':
           tapFloats.add((at: DateTime.now(), amount: e.d['amount'] as double, kind: e.d['kind'] as String));
           if (tapFloats.length > 8) tapFloats.removeAt(0);
@@ -394,7 +422,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void collectOffline() {
+    final away = pendingOffline?.seconds ?? 0;
     pendingOffline = null;
+    sim.questOfflineCollected(away); // Daily quest "Collect offline gains once", Patient Cultivator (sim/quests.dart)
     audio.unlock();
     audio.stinger('stg_offline');
     _last = Duration.zero;
@@ -430,7 +460,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     toasts.clear();
     modals.clear();
     audio.setScene('hub');
-    router?.go('/create');
+    router?.go('/intro');
     notifyListeners();
   }
 

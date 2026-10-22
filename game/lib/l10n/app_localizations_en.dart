@@ -3712,6 +3712,573 @@ class L10nEn extends L10n {
   String get toastClaim => 'Claim ›';
 
   @override
+  String get qsTitle => 'Quests';
+
+  @override
+  String qsResetsIn(String t) {
+    return 'Resets in $t';
+  }
+
+  @override
+  String get qsTabDaily => 'Daily';
+
+  @override
+  String get qsTabWeekly => 'Weekly';
+
+  @override
+  String get qsTabPath => 'Path';
+
+  @override
+  String get qsTabHonours => 'Honours';
+
+  @override
+  String get qsDailyMerit => 'Daily Merit';
+
+  @override
+  String qsMeritDone(String n, String of) {
+    return '$n / $of done';
+  }
+
+  @override
+  String qsRerollFree(String n) {
+    return 'Reroll · $n free';
+  }
+
+  @override
+  String get qsRerollAd => 'Reroll · ad';
+
+  @override
+  String get qsRerollNone => 'No rerolls';
+
+  @override
+  String get qsRerollPick => 'Tap › on a quest to reroll it';
+
+  @override
+  String get qsRerollCancel => 'Reroll off';
+
+  @override
+  String get qsOpen => 'Open!';
+
+  @override
+  String qsMerit5(String jade) {
+    return '5/5 · +$jade Jade · +1 pt';
+  }
+
+  @override
+  String get qsMerit3 => '3/5';
+
+  @override
+  String get qsOpenChest3 => 'Open the 3-quest chest';
+
+  @override
+  String get qsOpenChest5 => 'Open the 5-quest chest';
+
+  @override
+  String get qsWeeklyChest => 'Weekly Chest';
+
+  @override
+  String qsWeeklyNext(String pts, String reward) {
+    return 'Next at $pts pts: $reward · 1 pt per full day';
+  }
+
+  @override
+  String get qsWeeklyAll => 'All chests reached · 1 pt per full day';
+
+  @override
+  String qsWeeklyReady(String pts) {
+    return '$pts-pt chest ready · tap to open';
+  }
+
+  @override
+  String qsChestTier(String pts) {
+    return '$pts pts';
+  }
+
+  @override
+  String qsPathLabel(String c, String i, String n) {
+    return 'Path · Chapter $c · $i/$n';
+  }
+
+  @override
+  String get qsPathDone => 'Path · all chapters done';
+
+  @override
+  String get qsPathDoneLine => 'The path beyond opens soon';
+
+  @override
+  String qsChapter(String n, String name) {
+    return 'Chapter $n · $name';
+  }
+
+  @override
+  String get qsChapterReward => 'Chapter reward';
+
+  @override
+  String qsStepReward(String n) {
+    return 'Each step: Jade ×$n';
+  }
+
+  @override
+  String get qsClaimAll => 'Claim all';
+
+  @override
+  String get qsClaim => 'Claim reward';
+
+  @override
+  String qsGoTo(String where) {
+    return 'Go to $where';
+  }
+
+  @override
+  String qsLockedDaily(String at) {
+    return 'Daily Quests open at $at';
+  }
+
+  @override
+  String qsLockedHonours(String at) {
+    return 'Honours open at $at';
+  }
+
+  @override
+  String get qsLockedNote => 'What you achieve before then is kept.';
+
+  @override
+  String get qsClaimed => 'Claimed';
+
+  @override
+  String qsGot(String what) {
+    return 'Claimed: $what';
+  }
+
+  @override
+  String qsDqQi3(String n) {
+    return 'Break through $n Qi levels';
+  }
+
+  @override
+  String qsDqTap(String n) {
+    return 'Tap your cultivator $n times';
+  }
+
+  @override
+  String qsDqKill(String n) {
+    return 'Defeat $n monsters';
+  }
+
+  @override
+  String qsDqBoss(String n) {
+    return 'Defeat any map boss $n times';
+  }
+
+  @override
+  String get qsDqOffline => 'Collect offline gains once';
+
+  @override
+  String qsDqMine(String n) {
+    return 'Mine $n ore';
+  }
+
+  @override
+  String qsDqPills(String n) {
+    return 'Craft $n pills';
+  }
+
+  @override
+  String qsDqBody(String n) {
+    return 'Gain a body layer or $n mastery';
+  }
+
+  @override
+  String get qsDqBath => 'Use a Medicinal Bath';
+
+  @override
+  String qsDqEnhance(String n) {
+    return 'Enhance gear $n times';
+  }
+
+  @override
+  String qsDqSalvage(String n) {
+    return 'Salvage $n items';
+  }
+
+  @override
+  String qsDqWood(String n) {
+    return 'Cut $n wood';
+  }
+
+  @override
+  String qsDqDungeon(String n) {
+    return 'Run $n dungeon entries';
+  }
+
+  @override
+  String qsDqFish(String n) {
+    return 'Catch $n fish';
+  }
+
+  @override
+  String qsDqCook(String n) {
+    return 'Cook $n meals';
+  }
+
+  @override
+  String qsDqTower(String n) {
+    return 'Climb $n Trial Tower floors';
+  }
+
+  @override
+  String qsDqPet(String n) {
+    return 'Feed your pet $n times';
+  }
+
+  @override
+  String qsDqField(String n) {
+    return 'Harvest $n Spirit Field plots';
+  }
+
+  @override
+  String get qsDqAttempt => 'Attempt a gate or Tribulation';
+
+  @override
+  String get qsDqSect => 'Contribute to your Sect once';
+
+  @override
+  String qsDqRestore(String n) {
+    return 'Use $n restoration pills';
+  }
+
+  @override
+  String qpReach(String realm) {
+    return 'Reach $realm';
+  }
+
+  @override
+  String qpKillsOn(String n, String map) {
+    return 'Defeat $n monsters in $map';
+  }
+
+  @override
+  String get qpEquipSword => 'Buy or equip a sword';
+
+  @override
+  String qpExercise(String exercise) {
+    return 'Start $exercise';
+  }
+
+  @override
+  String qpMine(String n, String ore) {
+    return 'Mine $n $ore';
+  }
+
+  @override
+  String qpBoss(String boss) {
+    return 'Defeat the $boss';
+  }
+
+  @override
+  String qpCraftFirst(String pill) {
+    return 'Craft your first $pill';
+  }
+
+  @override
+  String qpCraft(String pill) {
+    return 'Craft a $pill';
+  }
+
+  @override
+  String get qpForge => 'Forge an item';
+
+  @override
+  String qpDungeon(String dungeon) {
+    return 'Clear $dungeon once';
+  }
+
+  @override
+  String qpBody(String stage) {
+    return 'Complete $stage';
+  }
+
+  @override
+  String qpTrib(String n) {
+    return 'Survive Tribulation $n';
+  }
+
+  @override
+  String qpSkill(String skill, String n) {
+    return 'Reach $skill $n';
+  }
+
+  @override
+  String qpTower(String n) {
+    return 'Clear Trial Tower floor $n';
+  }
+
+  @override
+  String get qpViewRebirth => 'View the Rebirth screen';
+
+  @override
+  String get hnFromAch => 'FROM ACHIEVEMENTS';
+
+  @override
+  String hnQiTotal(String pct) {
+    return '+$pct% Qi';
+  }
+
+  @override
+  String hnAll(String n, String of) {
+    return 'All · $n/$of';
+  }
+
+  @override
+  String hnCatCount(String name, String n, String of) {
+    return '$name $n/$of';
+  }
+
+  @override
+  String get hnCatCultivation => 'Cultivation';
+
+  @override
+  String get hnCatBody => 'Body';
+
+  @override
+  String get hnCatRebirth => 'Rebirth';
+
+  @override
+  String get hnCatCombat => 'Combat';
+
+  @override
+  String get hnCatGear => 'Gear';
+
+  @override
+  String get hnCatSkills => 'Skills';
+
+  @override
+  String get hnCatCollection => 'Collection';
+
+  @override
+  String get hnCatSocial => 'Social';
+
+  @override
+  String get hnDone => 'Done!';
+
+  @override
+  String hnActive(String bonus) {
+    return '$bonus active';
+  }
+
+  @override
+  String get hnFooter =>
+      'Achievement bonuses are permanent and survive Rebirth. All of them together reach +300% Qi.';
+
+  @override
+  String hnClaimLabel(String bonus) {
+    return 'Claim: $bonus';
+  }
+
+  @override
+  String get hnKindPermanent => 'PERMANENT';
+
+  @override
+  String get hnKindBreakthrough => 'BREAKTHROUGH';
+
+  @override
+  String get hnKindOnce => 'ONE-TIME';
+
+  @override
+  String get hnKindUnlock => 'UNLOCK';
+
+  @override
+  String get hnTitles => 'Titles';
+
+  @override
+  String get hnTitleNone => 'No title';
+
+  @override
+  String get hnTitleOn => 'Worn';
+
+  @override
+  String hnTitleEarned(String title) {
+    return 'New title: $title';
+  }
+
+  @override
+  String hnAchDone(String name) {
+    return 'Achievement: $name';
+  }
+
+  @override
+  String get rkTitle => 'Ranks';
+
+  @override
+  String get rkLocal => 'Local';
+
+  @override
+  String get rkTabRealm => 'Realm';
+
+  @override
+  String get rkTabPower => 'Power';
+
+  @override
+  String get rkTabTower => 'Trial Tower';
+
+  @override
+  String get rkSampleLine => 'Offline sample';
+
+  @override
+  String get rkSampleWhen => '· online ranks soon';
+
+  @override
+  String rkRewards(String a, String b) {
+    return 'Top 100: title frame + <j>Jade ×$a</j> · Top 1,000: <j>Jade ×$b</j>';
+  }
+
+  @override
+  String get rkSample => 'SAMPLE';
+
+  @override
+  String get rkYou => 'YOU';
+
+  @override
+  String rkToday(String n) {
+    return '▲$n today';
+  }
+
+  @override
+  String get rkNoTitle => 'No title';
+
+  @override
+  String get rkFooter =>
+      'Sample ranks: online ranks come from cloud-validated saves and arrive with cloud save. Friends filter arrives with Sects.';
+
+  @override
+  String get rkTowerEmpty => 'No Trial Tower ranks yet';
+
+  @override
+  String get rkTowerEmptySub =>
+      'Your best floor is shown below; online tower ranks arrive with cloud save.';
+
+  @override
+  String rkFloor(String n) {
+    return 'F$n';
+  }
+
+  @override
+  String rkRowLabel(String rank, String name, String score) {
+    return 'Rank $rank: $name, $score';
+  }
+
+  @override
+  String get mlTitle => 'Mail';
+
+  @override
+  String mlStatus(String u, String c) {
+    return '$u unread · $c to claim';
+  }
+
+  @override
+  String mlFrom(String who, String when) {
+    return 'From $who · $when';
+  }
+
+  @override
+  String mlAttachments(String n) {
+    return 'Attachments · $n';
+  }
+
+  @override
+  String mlExpiresIn(String t) {
+    return 'Expires in $t';
+  }
+
+  @override
+  String get mlVanish => 'Unclaimed letters vanish with their gifts.';
+
+  @override
+  String get mlClaim => 'Claim';
+
+  @override
+  String mlClaimedAgo(String t) {
+    return 'claimed $t';
+  }
+
+  @override
+  String mlPage(String i, String n) {
+    return '— $i of $n —';
+  }
+
+  @override
+  String get mlEmpty => 'No letters';
+
+  @override
+  String get mlEmptySub =>
+      'Gifts from the Elders, quest leftovers and event rewards arrive here.';
+
+  @override
+  String mlDaysAgo(String n) {
+    return '$n days ago';
+  }
+
+  @override
+  String get mlDayAgo => '1 day ago';
+
+  @override
+  String mlHoursAgo(String n) {
+    return '$n h ago';
+  }
+
+  @override
+  String get mlJustNow => 'just now';
+
+  @override
+  String get mlUnread => 'Unread';
+
+  @override
+  String mlOpenLetter(String title) {
+    return 'Open letter: $title';
+  }
+
+  @override
+  String get mlStones => 'Spirit Stones';
+
+  @override
+  String mlJade(String n) {
+    return 'Jade ×$n';
+  }
+
+  @override
+  String mlInsight(String n) {
+    return 'Insight ×$n';
+  }
+
+  @override
+  String get mlTemper => 'Tempering burst';
+
+  @override
+  String get mlEarthGear => 'Earth gear piece';
+
+  @override
+  String get mlSpiritSword => 'Spirit sword';
+
+  @override
+  String get mlEarthTalisman => 'Earth Talisman';
+
+  @override
+  String mlKarma(String n) {
+    return 'Karma ×$n';
+  }
+
+  @override
+  String qsRebirthUnclaimed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n quest rewards unclaimed',
+      one: '1 quest reward unclaimed',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tapToGatherQi => 'Tap to gather Qi';
 
   @override
@@ -6109,4 +6676,1819 @@ class L10nEn extends L10n {
   String goalUnlockAt(String at, String name) {
     return 'Reach $at\nto unlock $name';
   }
+
+  @override
+  String get boostFull => 'Already stacked to 6 h';
+
+  @override
+  String get cosTitle => 'Cosmetics';
+
+  @override
+  String get cosTabRobes => 'Robes';
+
+  @override
+  String get cosTabAuras => 'Auras';
+
+  @override
+  String get cosTabPets => 'Pet skins';
+
+  @override
+  String get cosMale => 'Male';
+
+  @override
+  String get cosFemale => 'Female';
+
+  @override
+  String cosBodySelected(String body) {
+    return '$body, selected';
+  }
+
+  @override
+  String get cosWearing => 'Wearing';
+
+  @override
+  String cosAuraOf(String realm) {
+    return '$realm aura';
+  }
+
+  @override
+  String get cosRealmNote => 'Robes change with each realm; the dye stays.';
+
+  @override
+  String get cosPlace => '云海峰 · Cloud Sea Peak';
+
+  @override
+  String cosHeroLabel(String name, String dye) {
+    return '$name in the $dye robe';
+  }
+
+  @override
+  String get cosDyes => 'Robe dyes';
+
+  @override
+  String cosDyesOwned(int n, int m) {
+    return '$n of $m owned · Jade dyes are yours for every life';
+  }
+
+  @override
+  String get cosEquip => 'Equip';
+
+  @override
+  String get cosEquipped => 'Equipped';
+
+  @override
+  String get cosAuras => 'Auras';
+
+  @override
+  String get cosAurasNote => 'Your realm aura is always free';
+
+  @override
+  String get cosSeeAll => 'See all';
+
+  @override
+  String cosAwakened(String elem) {
+    return 'Awakened $elem';
+  }
+
+  @override
+  String get cosSets => 'Robe sets';
+
+  @override
+  String get cosSetsNote => 'Over the realm robe · dyes don\'t apply';
+
+  @override
+  String get cosTrails => 'Sword trails';
+
+  @override
+  String get cosTrailsNote => 'Your slash and Flying Sword';
+
+  @override
+  String get cosFrames => 'Frames';
+
+  @override
+  String get cosFramesNote => 'Portrait frame + name plate';
+
+  @override
+  String get cosNeverReturns => 'NEVER RETURNS';
+
+  @override
+  String cosOwnedNow(String name) {
+    return '$name is yours';
+  }
+
+  @override
+  String get cosPetsLocked => 'Pet skins open with Pets at Nascent Soul 1';
+
+  @override
+  String cosSemWorn(String name) {
+    return '$name; wearing';
+  }
+
+  @override
+  String cosSemOwned(String name) {
+    return '$name; owned';
+  }
+
+  @override
+  String cosSemPrice(String name, int price) {
+    return '$name; $price Jade';
+  }
+
+  @override
+  String get evShort => 'Mountain Gate';
+
+  @override
+  String evDayOf(int day, int days) {
+    return 'Day $day of $days';
+  }
+
+  @override
+  String evEnds(String left) {
+    return 'Ends $left';
+  }
+
+  @override
+  String get evEndedShort => 'Ended';
+
+  @override
+  String get evEnded => 'The event has ended';
+
+  @override
+  String get evExSetName => 'Opening Ceremony';
+
+  @override
+  String get evExSetDesc => 'Robe set · M and F';
+
+  @override
+  String get evExFrameName => 'Founder\'s frame';
+
+  @override
+  String get evExFrameDesc => 'Portrait frame + name plate';
+
+  @override
+  String get evExAuraName => 'Dawn of the Sect';
+
+  @override
+  String get evExAuraDesc => 'Aura · a sunrise around you';
+
+  @override
+  String get evExTrailName => 'Opening Firework';
+
+  @override
+  String get evExTrailDesc => 'Sword trail · firework bursts';
+
+  @override
+  String evExLabel(String name, String desc) {
+    return '$name, $desc, never returns';
+  }
+
+  @override
+  String evShopCost(String n) {
+    return '$n · event shop';
+  }
+
+  @override
+  String get evWheelSure => 'Wheel · sure by spin 50';
+
+  @override
+  String get evWheelSure2 => 'Wheel · spin 50 or 100';
+
+  @override
+  String get evOwned => 'Owned';
+
+  @override
+  String get evEarnTitle => 'Earn Lanterns';
+
+  @override
+  String get evEarnNote => 'about 300 a day';
+
+  @override
+  String evToday(int n) {
+    return 'Today +$n';
+  }
+
+  @override
+  String get evBattle => 'Battle';
+
+  @override
+  String evBattleLine(int n, int wins) {
+    return '+$n · $wins wins';
+  }
+
+  @override
+  String get evDailies => 'Dailies';
+
+  @override
+  String evDailiesLine(int n, int done) {
+    return '+$n · $done/5 done';
+  }
+
+  @override
+  String get evOffline => 'Offline';
+
+  @override
+  String evOfflineLine(int n, int h) {
+    return '+$n · $h h';
+  }
+
+  @override
+  String evSetIn(String have, String cost, int days) {
+    return '$have / $cost · robe set in about $days days';
+  }
+
+  @override
+  String evSetReady(String have, String cost) {
+    return '$have / $cost · robe set ready';
+  }
+
+  @override
+  String get evShopTitle => 'Event shop';
+
+  @override
+  String get evShopNote => 'paid in Lanterns · also Shop → Events';
+
+  @override
+  String get evTileSet => 'Robe\nset';
+
+  @override
+  String get evTileFrame => 'Founder\'s\nframe';
+
+  @override
+  String get evTileToken => 'Wheel\ntoken';
+
+  @override
+  String get evTileMats => 'Materials\nyour tier';
+
+  @override
+  String get evTileStones => 'Spirit\nStones';
+
+  @override
+  String evMore(String n) {
+    return '$n more';
+  }
+
+  @override
+  String get evOnce => 'once';
+
+  @override
+  String evPerDay(int n, int m) {
+    return '$n/$m today';
+  }
+
+  @override
+  String evTileLabel(String name, String cost, String lim) {
+    return '$name, $cost Lanterns, $lim';
+  }
+
+  @override
+  String evWheelLabel(int tokens, int spins, int target) {
+    return 'Fortune Wheel: $tokens free tokens, spin $spins of $target';
+  }
+
+  @override
+  String evWheelLine(int tokens, int spins, int target, String to) {
+    return 'Tokens $tokens · spin $spins / $target $to';
+  }
+
+  @override
+  String get evToTheAura => 'to the aura';
+
+  @override
+  String get evToTheOther => 'to the other one';
+
+  @override
+  String evEndRules(String left) {
+    return '<g>Ends in $left.</g> Unused Lanterns turn into Spirit Stones; unused wheel tokens count as 150 Lanterns each.';
+  }
+
+  @override
+  String get evTopUpRule =>
+      'Last 3 days only: 20 Jade → 100 Lanterns, max 5 a day.';
+
+  @override
+  String evTopUpLabel(int jade, int lanterns) {
+    return '$jade Jade for $lanterns Lanterns';
+  }
+
+  @override
+  String get evTopUpLocked => 'Top-ups open in the event\'s last 3 days';
+
+  @override
+  String get evFooter =>
+      'All four exclusives are cosmetic. Never power, never sold again.';
+
+  @override
+  String get evShortLanterns => 'Not enough Lanterns';
+
+  @override
+  String get evSoldOut => 'Sold out';
+
+  @override
+  String get evLanterns => 'Lanterns';
+
+  @override
+  String get evStones => 'Spirit Stones';
+
+  @override
+  String get evJade => 'Jade';
+
+  @override
+  String shBoostLive(String what, String left) {
+    return '$what · $left left';
+  }
+
+  @override
+  String get shPer30m => ' / 30 m';
+
+  @override
+  String get skNote =>
+      'Pay Jade instead of watching. Same daily caps as the ad, shared with it.';
+
+  @override
+  String get skOffline => '2× offline collection';
+
+  @override
+  String get skBt => '+10% breakthrough chance';
+
+  @override
+  String get skDungeon => '+1 dungeon entry';
+
+  @override
+  String get skQiSurge => 'Qi Surge · 2× Qi for 2 h';
+
+  @override
+  String get skSpeedup => '−30 min on a worker job';
+
+  @override
+  String get skChest => 'Daily chest';
+
+  @override
+  String skLeft(int n, int m) {
+    return '$n of $m left today';
+  }
+
+  @override
+  String skWhere(String where) {
+    return 'Offered $where';
+  }
+
+  @override
+  String get skWhereOffline => 'on the welcome-back screen';
+
+  @override
+  String get skWhereBt => 'at a breakthrough';
+
+  @override
+  String get skWhereDungeon => 'on the Dungeons screen';
+
+  @override
+  String get whTitle => 'Fortune Wheel';
+
+  @override
+  String get whEventLine => 'Mountain Gate event';
+
+  @override
+  String get whTokens => 'TOKENS';
+
+  @override
+  String whWheelLabel(String list) {
+    return 'Fortune Wheel, 8 prizes with their odds: $list';
+  }
+
+  @override
+  String get whAura => 'Aura';
+
+  @override
+  String get whTrail => 'Trail';
+
+  @override
+  String whLanternsX(int n) {
+    return 'Lanterns ×$n';
+  }
+
+  @override
+  String whStonesX(String n) {
+    return 'Stones ×$n';
+  }
+
+  @override
+  String whMaterialsX(int n) {
+    return 'Materials ×$n';
+  }
+
+  @override
+  String whJadeX(int n) {
+    return 'Jade ×$n';
+  }
+
+  @override
+  String get whSpin1 => 'Spin ×1';
+
+  @override
+  String get whSpin10 => 'Spin ×10';
+
+  @override
+  String whNTokens(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tokens',
+      one: '1 token',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whJadeCost(int n) {
+    return '$n Jade';
+  }
+
+  @override
+  String get whNoTokens => 'no tokens';
+
+  @override
+  String whJadeLine(int per, int used, int cap) {
+    return 'Out of tokens: $per Jade a spin · Jade spins today $used / $cap';
+  }
+
+  @override
+  String get whRegionLine => 'Free tokens only in your region';
+
+  @override
+  String get whRegionNoJade => 'No Jade spins in your region: free tokens only';
+
+  @override
+  String get whCapped => '30 Jade spins today: back tomorrow';
+
+  @override
+  String get whMilestones => 'Milestones';
+
+  @override
+  String get whMilestonesNote => 'every spin counts, free or Jade';
+
+  @override
+  String whSpinOf(int n, int m) {
+    return 'Spin $n / $m';
+  }
+
+  @override
+  String whM10(String n) {
+    return '$n Lanterns';
+  }
+
+  @override
+  String whM25(int n) {
+    return '$n Jade';
+  }
+
+  @override
+  String whM25b(String n) {
+    return '+ $n Stones';
+  }
+
+  @override
+  String get whM50 => 'Aura or trail';
+
+  @override
+  String get whM50b => 'your choice';
+
+  @override
+  String get whM100 => 'The other one';
+
+  @override
+  String whM100b(String n) {
+    return '≤ $n Jade';
+  }
+
+  @override
+  String get whClaimed => 'claimed';
+
+  @override
+  String whAtSpin(int n) {
+    return 'at spin $n';
+  }
+
+  @override
+  String whChoiceLabel(String name) {
+    return 'Spin 50 gives $name; tap to switch';
+  }
+
+  @override
+  String whChoiceSet(String name) {
+    return 'Spin 50 will give $name';
+  }
+
+  @override
+  String get whOdds => 'Odds';
+
+  @override
+  String get whOddsTitle => 'Odds · every prize';
+
+  @override
+  String get whGuarantee => 'Guaranteed by spin 50';
+
+  @override
+  String whGuaranteeLine(String n) {
+    return 'max $n Jade from zero tokens';
+  }
+
+  @override
+  String get whEveryPrize => 'Every prize, every chance';
+
+  @override
+  String whSum(String pct) {
+    return 'adds up to $pct';
+  }
+
+  @override
+  String whFooter(String n) {
+    return 'Never power, Qi, realms or Karma. A chase item you already own lands as $n Lanterns.';
+  }
+
+  @override
+  String whOddsRules(String m10, int m25, String dup, int per, int cap) {
+    return 'Every spin, free or Jade, counts toward the milestones: 10 → $m10 Lanterns, 25 → $m25 Jade + Spirit Stones, 50 → the chase item you pick, 100 → the other one. A chase item you already own lands as $dup Lanterns. Jade only tops up once free tokens run out: $per Jade a spin, at most $cap a day, none in Belgium or the Netherlands. Prizes are never power gear, Qi, realms or Karma.';
+  }
+
+  @override
+  String get kmTitle => 'Past-Life Perks';
+
+  @override
+  String kmSub(String earned, String spent, String life) {
+    return 'Karma · earned $earned · spent $spent · Life $life';
+  }
+
+  @override
+  String get kmKarma => 'Karma';
+
+  @override
+  String kmKarmaLabel(String n) {
+    return '$n Karma available';
+  }
+
+  @override
+  String get kmDao => 'Dao';
+
+  @override
+  String get kmBody => 'Body';
+
+  @override
+  String get kmFortune => 'Fortune';
+
+  @override
+  String get kmBranches => 'Perk branches';
+
+  @override
+  String kmBranchLabel(String branch) {
+    return '$branch branch';
+  }
+
+  @override
+  String kmRanks(String n) {
+    return '$n ranks';
+  }
+
+  @override
+  String get kmRank1 => '1 rank';
+
+  @override
+  String kmBranchTotal(String branch, String n, String k) {
+    return '$branch · $n perks\n$k Karma in all';
+  }
+
+  @override
+  String kmRankOf(String r, String m) {
+    return 'Rank <w>$r</w> / $m';
+  }
+
+  @override
+  String kmNeeds(String name, String r) {
+    return 'needs $name $r';
+  }
+
+  @override
+  String kmNeedsOne(String name) {
+    return 'needs $name';
+  }
+
+  @override
+  String kmLearn(String n) {
+    return 'Learn · $n';
+  }
+
+  @override
+  String get kmLearned => 'Learned';
+
+  @override
+  String get kmLocked => 'Locked';
+
+  @override
+  String kmLearnLabel(String name, String n) {
+    return 'Learn $name for $n Karma';
+  }
+
+  @override
+  String kmNotEnough(String n) {
+    return 'Not enough Karma · $n needed';
+  }
+
+  @override
+  String kmLearnedToast(String name, String r) {
+    return '$name · rank $r';
+  }
+
+  @override
+  String kmRespecFree(String jade) {
+    return 'Respec · <j>free</j> once, then $jade Jade';
+  }
+
+  @override
+  String kmRespecJade(String jade) {
+    return 'Respec · $jade Jade';
+  }
+
+  @override
+  String get kmRespecToken => 'Respec · Rebirth Token';
+
+  @override
+  String get kmRespecConfirm => 'Tap again to respec';
+
+  @override
+  String kmRespecDone(String n) {
+    return 'Perks refunded · +$n Karma';
+  }
+
+  @override
+  String get kmRespecNone => 'No perks to refund';
+
+  @override
+  String get kmRespecShort => 'Not enough Jade';
+
+  @override
+  String kmNextRebirth(String n) {
+    return 'Next rebirth +$n Karma';
+  }
+
+  @override
+  String kmFooter(String list) {
+    return 'Karma never resets and Jade never buys it · Owned perks: $list';
+  }
+
+  @override
+  String get kmFooterNone => 'Karma never resets and Jade never buys it';
+
+  @override
+  String kmOwnedGroup(String list, String branch) {
+    return '$list ($branch)';
+  }
+
+  @override
+  String kmOpens(String r, String name, String what) {
+    return 'Rank $r opens <l>$name</l>: $what';
+  }
+
+  @override
+  String kmTotalNote(String m, String k) {
+    return '$m ranks · $k Karma in all';
+  }
+
+  @override
+  String kmTotalNote1(String k) {
+    return 'One rank · $k Karma';
+  }
+
+  @override
+  String kmNodeLabel(String name, String r, String m, String cost) {
+    return '$name, rank $r of $m, $cost Karma per rank';
+  }
+
+  @override
+  String kmNodeLocked(String name, String need, String cost) {
+    return '$name, locked, $need, $cost Karma';
+  }
+
+  @override
+  String kmSelected(String name) {
+    return 'Selected perk: $name';
+  }
+
+  @override
+  String get kmDLingeringQi =>
+      '<j>+5% Qi rate</j> per rank, in every activity and every life.';
+
+  @override
+  String get kmWLingeringQi => 'faster Qi';
+
+  @override
+  String get kmDSteadyPalm =>
+      '<j>+25% tap gain</j> per rank: each tap on your cultivator gives 1.25 s of rate, up to <g>2 s at rank 4</g>. Works on Qi and Tempering.';
+
+  @override
+  String get kmWSteadyPalm => 'stronger taps';
+
+  @override
+  String get kmDStillWaters =>
+      'Refill is faster: <j>+15% Qi rate and Tempering</j> per rank while the pool is <g>below max</g>. Growth is unaffected.';
+
+  @override
+  String get kmWStillWaters => 'faster refill';
+
+  @override
+  String get kmDDaoHeart =>
+      '<j>+5% Qi breakthrough chance</j> per rank on every realm gate roll.';
+
+  @override
+  String get kmWDaoHeart => '+5% breakthrough chance';
+
+  @override
+  String get kmDReincarnatedProdigy =>
+      'Start new lives at <j>Qi Sea 9</j>, skipping the opening realms, with <g>full pools</g>.';
+
+  @override
+  String get kmWReincarnatedProdigy => 'start at Qi Sea 9';
+
+  @override
+  String get kmDTribulationScar => '<j>−10% tribulation damage</j> per rank.';
+
+  @override
+  String get kmWTribulationScar => 'softer tribulations';
+
+  @override
+  String get kmDBornAtFoundation =>
+      'Start new lives at <j>Foundation Establishment 1</j> (replaces Reincarnated Prodigy), with <g>full pools</g>.';
+
+  @override
+  String get kmWBornAtFoundation => 'start at Foundation';
+
+  @override
+  String get kmDHeavensFavor =>
+      '<j>+10% to future rebirth gains</j> per rank: the Qi and Body multipliers of every later rebirth.';
+
+  @override
+  String get kmWHeavensFavor => 'bigger rebirth gains';
+
+  @override
+  String get kmDMuscleMemory =>
+      '<j>+5% mastery XP</j> per rank on every exercise.';
+
+  @override
+  String get kmWMuscleMemory => 'faster mastery';
+
+  @override
+  String get kmDIronWill => '<j>+5% Tempering</j> per rank.';
+
+  @override
+  String get kmWIronWill => 'faster Tempering';
+
+  @override
+  String get kmDBattleInstinct => '<j>+5% ATK and DEF</j> in combat per rank.';
+
+  @override
+  String get kmWBattleInstinct => 'stronger in combat';
+
+  @override
+  String get kmDQuickRecovery =>
+      'Each injury stack lasts <j>1 min less</j> per rank (5 → 4 → 3 min).';
+
+  @override
+  String get kmWQuickRecovery => 'shorter injuries';
+
+  @override
+  String get kmDBloodlineAwakening => 'Beast Blood bursts <j>+50%</j>.';
+
+  @override
+  String get kmWBloodlineAwakening => 'stronger Beast Blood';
+
+  @override
+  String get kmDSecondTrainingSlot =>
+      'Run <j>2 exercises at once</j> while you Train.';
+
+  @override
+  String get kmWSecondTrainingSlot => '2 exercises at once';
+
+  @override
+  String get kmDRebornBody =>
+      'Start new lives with <j>Copper Skin complete</j>: Iron Bone layer 1, with the <g>HP pool full</g>.';
+
+  @override
+  String get kmWRebornBody => 'start at Iron Bone';
+
+  @override
+  String get kmDMerchantsMemory =>
+      'Keep <j>+5% more Spirit Stones</j> per rank on rebirth (10% → up to <g>35%</g>).';
+
+  @override
+  String get kmWMerchantsMemory => 'keep more stones';
+
+  @override
+  String get kmDDisciplinedRoutine =>
+      '<j>+1 Routine step</j> (3 → 4, then 5) and unlocks <g>timer / HP / Qi conditions</g> on every step, so your loop can say \"Train until HP full, Meditate for 1 h\".';
+
+  @override
+  String get kmWDisciplinedRoutine => 'more Routine steps';
+
+  @override
+  String get kmDLuckyStar =>
+      '<j>+3% rare drop chance</j> per rank on map monsters.';
+
+  @override
+  String get kmWLuckyStar => 'more rare drops';
+
+  @override
+  String get kmDMapMemory =>
+      'Map unlocks and their <j>Meditation Sites and Training Grounds</j> persist through rebirth. Each ground still needs its <g>minimum realm</g>; upkeep still applies.';
+
+  @override
+  String get kmWMapMemory => 'maps stay open';
+
+  @override
+  String get kmDLongMeditation =>
+      '<j>+2 h offline cap</j>: seclusion keeps paying for longer.';
+
+  @override
+  String get kmWLongMeditation => '+2 h offline';
+
+  @override
+  String get kmDDungeonSweeper =>
+      'Dungeon tiers cleared in past lives can be <j>swept immediately</j>.';
+
+  @override
+  String get kmWDungeonSweeper => 'sweep past tiers';
+
+  @override
+  String get kmDBondedWeapon =>
+      'Your equipped weapon <j>ignores its realm requirement</j>.';
+
+  @override
+  String get kmWBondedWeapon => 'weapons ignore realm';
+
+  @override
+  String get kmDExtraHands => '<j>+1 worker slot</j> for your life skills.';
+
+  @override
+  String get kmWExtraHands => '+1 worker slot';
+
+  @override
+  String get kmDBiggerQueue => 'The life-skill job queue grows to <j>5</j>.';
+
+  @override
+  String get kmWBiggerQueue => 'a 5-job queue';
+
+  @override
+  String get kmDPreparedMind =>
+      'Your <j>loadout switches automatically</j> when the activity changes (Battle / Meditate / Train).';
+
+  @override
+  String get kmWPreparedMind => 'loadouts swap by activity';
+
+  @override
+  String get twTitle => 'Trial Tower';
+
+  @override
+  String get twReset => 'Reset';
+
+  @override
+  String twResetLabel(String t) {
+    return 'Weekly reset in $t';
+  }
+
+  @override
+  String get twFloor => 'FLOOR';
+
+  @override
+  String get twBestWeek => 'Best this week';
+
+  @override
+  String get twCheckpoint => 'Checkpoint';
+
+  @override
+  String twFloorPower(String m) {
+    return 'Floor power $m each';
+  }
+
+  @override
+  String get twNext => 'Next · ';
+
+  @override
+  String twFloorN(String n) {
+    return 'Floor $n';
+  }
+
+  @override
+  String twFoes(String type, String elem, String n) {
+    return '$type · $elem · $n foes';
+  }
+
+  @override
+  String twFoe1(String type, String elem) {
+    return '$type · $elem · 1 foe';
+  }
+
+  @override
+  String twBossFoe(String elem) {
+    return 'Boss · $elem · 1 foe';
+  }
+
+  @override
+  String twPreviewLabel(String n, String name, String k) {
+    return 'Next floor preview: Floor $n, $name times $k';
+  }
+
+  @override
+  String twRecommended(String n) {
+    return 'Recommended <g>$n</g> power';
+  }
+
+  @override
+  String twYoursLow(String n) {
+    return 'Yours <r>$n</r>';
+  }
+
+  @override
+  String twYoursOk(String n) {
+    return 'Yours <j>$n</j>';
+  }
+
+  @override
+  String get twSafe => 'Safe';
+
+  @override
+  String get twRisky => 'Risky';
+
+  @override
+  String twBossChip(String f, String name) {
+    return '$f · $name';
+  }
+
+  @override
+  String get twChest => 'Weekly chest';
+
+  @override
+  String get twChestSub => 'by highest floor · claim on reset';
+
+  @override
+  String get twChestLabel => 'Weekly chest by highest floor this week';
+
+  @override
+  String twJade(String n) {
+    return '$n Jade';
+  }
+
+  @override
+  String twFrag(String n) {
+    return '$n Frag.';
+  }
+
+  @override
+  String get twEgg => 'Egg';
+
+  @override
+  String get twClaimed => 'Claimed';
+
+  @override
+  String twBoard(String realm) {
+    return 'Leaderboard · $realm bracket';
+  }
+
+  @override
+  String get twBoardSub =>
+      'Top 10 of 100 win the Tower Lord frame · ties by fastest clear';
+
+  @override
+  String twBoardLabel(String realm) {
+    return 'Leaderboard: the $realm bracket';
+  }
+
+  @override
+  String get twLeaderboards => 'Leaderboards';
+
+  @override
+  String get twPoolsLabel => 'You climb with your current pools';
+
+  @override
+  String get twMeditateFirst => 'Meditate first';
+
+  @override
+  String get twTrainFirst => 'Train first';
+
+  @override
+  String get twChallenge => 'Challenge';
+
+  @override
+  String twChallengeSub(String n) {
+    return 'Floor $n · one fight';
+  }
+
+  @override
+  String get twClimb => 'Climb';
+
+  @override
+  String get twClimbSub => 'until a loss';
+
+  @override
+  String get twClimbLabel =>
+      'Climb: auto-fight floor by floor until the first loss';
+
+  @override
+  String twFooter(String f) {
+    return 'Every 10th floor restores 30% HP and Qi · a loss gives Internal Injury (5 min) · first clear of floor $f: 30 Jade + Refining Stone ×5';
+  }
+
+  @override
+  String twCleared(String n) {
+    return 'Floor $n cleared';
+  }
+
+  @override
+  String twClimbed(String a, String b) {
+    return 'Floors $a–$b cleared';
+  }
+
+  @override
+  String twLost(String n) {
+    return 'Floor $n beat you · Internal Injury';
+  }
+
+  @override
+  String twStones(String n) {
+    return '+$n Spirit Stones';
+  }
+
+  @override
+  String get mfTitle => 'Memory Fragments';
+
+  @override
+  String get mfSub => 'Past Life journal · one memory per realm';
+
+  @override
+  String mfCount(String n, String m) {
+    return '$n / $m';
+  }
+
+  @override
+  String get mfRemembered => 'Remembered';
+
+  @override
+  String mfNext(String realm) {
+    return 'Next: reach <w>$realm</w>';
+  }
+
+  @override
+  String get mfAll => 'Every memory remembered';
+
+  @override
+  String mfFragment(String n) {
+    return 'Fragment $n';
+  }
+
+  @override
+  String mfNewest(String n, String realm) {
+    return 'Fragment $n · $realm · newest';
+  }
+
+  @override
+  String mfOpenLabel(String n, String realm) {
+    return 'Fragment $n · $realm';
+  }
+
+  @override
+  String mfRememberedAt(String realm) {
+    return 'Remembered at the $realm breakthrough';
+  }
+
+  @override
+  String get mfReplay => 'Replay memory';
+
+  @override
+  String mfPath(String n) {
+    return 'The Path quest <b>Chapter $n</b> follows this memory.';
+  }
+
+  @override
+  String mfLocked(String realm) {
+    return 'Reach $realm to remember';
+  }
+
+  @override
+  String mfLockedLabel(String n, String realm) {
+    return 'Fragment $n, locked: reach $realm';
+  }
+
+  @override
+  String get mfLast => 'The last memory waits beyond Ascension';
+
+  @override
+  String get mfUnwritten => 'The memory is still blurred.';
+
+  @override
+  String get inSkip => 'Skip';
+
+  @override
+  String get inLine1 => '\"Once, I stood above all under heaven…\"';
+
+  @override
+  String get inLine2 => '\"…until the one I trusted most struck from behind.\"';
+
+  @override
+  String get inLine3a => '\"This body… so weak.\"';
+
+  @override
+  String get inLine3b => '\"But I remember everything.\"';
+
+  @override
+  String get inTapContinue => 'Tap to continue';
+
+  @override
+  String get inPlace => 'Morning · a village hut · Meridian Opening 1';
+
+  @override
+  String get inPastTitle => '[PAST-LIFE TITLE]';
+
+  @override
+  String get inGame => 'Idle Cultivation';
+
+  @override
+  String get inTagline => 'BECOME THE STRONGEST AGAIN';
+
+  @override
+  String get inTapMeridians => 'Tap to open your meridians';
+
+  @override
+  String get ptTitle => 'Pets';
+
+  @override
+  String get ptActiveChip => 'Active · fights beside you';
+
+  @override
+  String get ptPassiveSlots => 'Passive slots';
+
+  @override
+  String ptSlotN(String n) {
+    return 'Slot $n';
+  }
+
+  @override
+  String ptReach(String at) {
+    return 'Reach $at';
+  }
+
+  @override
+  String get ptEmpty => 'Empty';
+
+  @override
+  String get ptRoster => 'Roster';
+
+  @override
+  String ptOfTotal(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String get ptIncubator => 'Incubator';
+
+  @override
+  String get ptIncubatorPlace => 'Place egg';
+
+  @override
+  String ptLv(String n) {
+    return 'Lv $n';
+  }
+
+  @override
+  String ptStageEl(String stage, String element) {
+    return 'Stage $stage · $element';
+  }
+
+  @override
+  String ptBond(String n) {
+    return 'Bond $n';
+  }
+
+  @override
+  String get ptHealer => 'Healer';
+
+  @override
+  String ptAssistStage(String mult, String stage) {
+    return 'Assist $mult · Stage $stage';
+  }
+
+  @override
+  String ptEvery(String s) {
+    return 'every $s s';
+  }
+
+  @override
+  String ptHeals(String pct, String perMin) {
+    return 'Heals <j>$pct Max HP</j> ≈ <j>$perMin HP/min</j> in battle.';
+  }
+
+  @override
+  String ptHealsYou(String pct, String perMin) {
+    return 'Heals you <j>$pct Max HP</j> ≈ <j>$perMin HP/min</j> in battle';
+  }
+
+  @override
+  String get ptPushesBack => ' Pushes back your retreat point.';
+
+  @override
+  String ptShieldLine(String pct) {
+    return 'Taunts and shields you for <j>$pct Max HP</j> (8 s).';
+  }
+
+  @override
+  String get ptRootLine => 'Roots the enemy for 3 s.';
+
+  @override
+  String ptRoarLine(String pct) {
+    return 'Your ATK <j>+$pct</j> for 5 s.';
+  }
+
+  @override
+  String get ptPoisonLine =>
+      'Poisons the enemy: 2% of its Max HP a second for 6 s.';
+
+  @override
+  String ptDefDownLine(String pct) {
+    return 'The enemy <j>−$pct DEF</j> for 6 s.';
+  }
+
+  @override
+  String ptDmgLine(String pct, String power, String status) {
+    return 'Deals <j>$pct</j> of its assist power (<j>$power</j>)$status.';
+  }
+
+  @override
+  String get ptPlusBurn => ' + Burn';
+
+  @override
+  String get ptPlusSlow => ' + Slow';
+
+  @override
+  String get ptPlusFreeze => ' + Freeze chance';
+
+  @override
+  String ptPity(String boss) {
+    return 'Capture pity · $boss';
+  }
+
+  @override
+  String ptDoubleAt(String n) {
+    return '×2 at $n';
+  }
+
+  @override
+  String get ptTagActive => 'Active';
+
+  @override
+  String get ptTagPassive => 'Passive';
+
+  @override
+  String get ptTagEvolve => 'Evolve!';
+
+  @override
+  String get ptNoPets =>
+      'No pets yet. Hatch an egg in the Incubator or capture one from a boss.';
+
+  @override
+  String get ptNoActive => 'No active pet. Open a pet and pick Active.';
+
+  @override
+  String get ptNoRestingPets => 'Every pet already has a slot.';
+
+  @override
+  String get ptNoEggs =>
+      'No Spirit Beast Eggs yet: they drop in Beast Valley (D3).';
+
+  @override
+  String get ptLockedToast => 'Pets open at Nascent Soul 1';
+
+  @override
+  String ptIncubatorBody(String tier, String time) {
+    return 'A T$tier egg hatches in <b>$time</b>.';
+  }
+
+  @override
+  String ptIncubatorLabel(String tier, String time) {
+    return 'Incubator: a tier $tier Spirit Beast Egg hatches in $time';
+  }
+
+  @override
+  String get ptSpeedAd => 'Watch an ad · −30 min';
+
+  @override
+  String ptSpeedJade(String n) {
+    return '$n Jade · −30 min';
+  }
+
+  @override
+  String ptAdsLeft(String n) {
+    return '$n left today';
+  }
+
+  @override
+  String ptActiveLabel(String name, String level) {
+    return 'Active pet: $name, level $level. Open details';
+  }
+
+  @override
+  String ptSlotLockedLabel(String n, String at) {
+    return 'Passive slot $n: locked, unlocks at $at';
+  }
+
+  @override
+  String ptSlotEmptyLabel(String n) {
+    return 'Passive slot $n: empty, pick a pet';
+  }
+
+  @override
+  String ptPassiveLabel(String slot, String name, String level, String line) {
+    return 'Passive slot $slot: $name, level $level, $line';
+  }
+
+  @override
+  String ptTileLabel(String name, String level, String rarity) {
+    return '$name, level $level, $rarity';
+  }
+
+  @override
+  String ptUndiscoveredLabel(String name, String source) {
+    return '$name, undiscovered: $source';
+  }
+
+  @override
+  String get ptStatQi => 'Qi';
+
+  @override
+  String get ptStatHp => 'HP';
+
+  @override
+  String get ptStatAtk => 'ATK';
+
+  @override
+  String get ptStatDef => 'DEF';
+
+  @override
+  String get ptStatSpd => 'SPD';
+
+  @override
+  String get ptStatDodge => 'Dodge';
+
+  @override
+  String get ptStatCrit => 'Crit';
+
+  @override
+  String get ptStatCritDmg => 'Crit Dmg';
+
+  @override
+  String get ptStatTemper => 'Tempering';
+
+  @override
+  String get ptStatFarming => 'Farming speed';
+
+  @override
+  String get ptStatMining => 'Mining speed';
+
+  @override
+  String get ptStatFishing => 'Fishing speed';
+
+  @override
+  String get ptStatAlchemy => 'Alchemy speed';
+
+  @override
+  String get ptStatMaxQi => 'Max Qi';
+
+  @override
+  String get ptStatOffline => 'offline combat efficiency';
+
+  @override
+  String get ptStatStones => 'Spirit Stone gain';
+
+  @override
+  String get ptStatAll => 'all stats';
+
+  @override
+  String get ptStatLightning => 'Lightning Resist';
+
+  @override
+  String get ptBackToPets => 'Back to Pets';
+
+  @override
+  String get ptNotOwned => 'You don\'t have this pet yet.';
+
+  @override
+  String get ptLine => 'Line';
+
+  @override
+  String ptStageOf(String n) {
+    return 'Stage $n of 3';
+  }
+
+  @override
+  String ptLineOf(String name) {
+    return '$name line';
+  }
+
+  @override
+  String ptFrom(String tier, String source) {
+    return 'T$tier · $source';
+  }
+
+  @override
+  String get ptSrcEgg => 'from a Beast Valley egg';
+
+  @override
+  String ptSrcCapture(String boss) {
+    return 'captured from the $boss';
+  }
+
+  @override
+  String get ptSrcD6 => 'from the Dragon Palace';
+
+  @override
+  String ptBondOf(String n, String max) {
+    return 'Bond $n / $max';
+  }
+
+  @override
+  String ptBondPassive(String pct) {
+    return '+$pct% passive';
+  }
+
+  @override
+  String ptStageLabel(String stage, String name, String state) {
+    return 'Stage $stage: $name, $state';
+  }
+
+  @override
+  String get ptCurrent => 'current';
+
+  @override
+  String get ptDone => 'done';
+
+  @override
+  String get ptLocked => 'locked';
+
+  @override
+  String get ptRoleActive => 'Active';
+
+  @override
+  String get ptRolePassive => 'Passive';
+
+  @override
+  String get ptRoleRest => 'Rest';
+
+  @override
+  String get ptNoSlot => 'No open passive slot';
+
+  @override
+  String ptXpOf(String a, String b) {
+    return '$a / $b XP';
+  }
+
+  @override
+  String ptXpToLv(String xp, String level) {
+    return '$xp XP to Lv $level';
+  }
+
+  @override
+  String ptStageCap(String level) {
+    return 'Stage cap Lv $level';
+  }
+
+  @override
+  String get ptAtCap => 'Stage cap';
+
+  @override
+  String get ptEvolveToGrow => 'Evolve to keep growing';
+
+  @override
+  String ptAssistRole(String role) {
+    return 'Assist · $role';
+  }
+
+  @override
+  String get ptPassive => 'Passive';
+
+  @override
+  String ptPassiveFrom(String mult, String levels) {
+    return 'Stage $mult · +$levels% from levels';
+  }
+
+  @override
+  String get ptAnySlot => 'works from any slot';
+
+  @override
+  String get ptRestNote => 'slot it to use it';
+
+  @override
+  String get ptFeed => 'Feed';
+
+  @override
+  String ptFeedLine(String food, String n, String xp, String level) {
+    return '$food ×$n → <j>+$xp XP</j> · reaches <b>Lv $level</b>';
+  }
+
+  @override
+  String get ptCapMark => ' (cap)';
+
+  @override
+  String get ptFoodRule =>
+      'Food above the pet\'s tier: +50% XP · cores give 25% of same-tier food';
+
+  @override
+  String ptFoodRuleBonus(String food, String pet) {
+    return 'T$food food on a T$pet pet: +50% XP · cores give 25% of same-tier food';
+  }
+
+  @override
+  String ptFoodLabel(String food, String n, String xp) {
+    return '$food, $n owned, +$xp XP';
+  }
+
+  @override
+  String get ptFewer => 'Fewer';
+
+  @override
+  String get ptMore => 'More';
+
+  @override
+  String ptEvolveTo(String name) {
+    return 'Evolve → $name';
+  }
+
+  @override
+  String ptStageN(String n) {
+    return 'Stage $n';
+  }
+
+  @override
+  String ptReqLevel(String n) {
+    return 'Pet level $n';
+  }
+
+  @override
+  String ptReqStones(String n) {
+    return 'Spirit Stones $n';
+  }
+
+  @override
+  String ptStage3Later(String name, String n) {
+    return 'Stage 3 later: $name ×$n';
+  }
+
+  @override
+  String get ptEvolveBtn => 'Evolve';
+
+  @override
+  String ptEvolveLocked(String level) {
+    return 'Evolve · Lv $level';
+  }
+
+  @override
+  String get ptEvolveNeeds => 'Meet every requirement on the Evolve card first';
+
+  @override
+  String get ptMaxStage => 'Final stage';
+
+  @override
+  String ptFeedLabel(String n, String food) {
+    return 'Feed $n $food';
+  }
+
+  @override
+  String get ptMax => 'Max';
+
+  @override
+  String get ptMaxLabel => 'Feed as much as it takes to reach the next level';
+
+  @override
+  String get ptAtCapToast => 'At the stage cap: evolve to keep growing';
+
+  @override
+  String ptNoFood(String food) {
+    return 'No $food left';
+  }
+
+  @override
+  String get fdTitle => 'Spirit Fields';
+
+  @override
+  String get fdResidue => 'Residue';
+
+  @override
+  String get fdSeeds => 'seeds';
+
+  @override
+  String fdFarming(String n) {
+    return 'Farming $n';
+  }
+
+  @override
+  String get fdHarvestTag => 'Harvest!';
+
+  @override
+  String get fdPlant => 'Plant';
+
+  @override
+  String get fdEmpty => 'Empty';
+
+  @override
+  String get fdLocked => 'Locked';
+
+  @override
+  String fdCross(
+    String plot,
+    String beside,
+    String chance,
+    String target,
+    String soil,
+  ) {
+    return 'Harvesting plot $plot beside the $beside: <b>$chance</b> chance of a <b>$target seed</b> ($soil soil).';
+  }
+
+  @override
+  String fdCrossNext(String soil, String level, String chance) {
+    return ' $soil soil at Farming $level makes it $chance.';
+  }
+
+  @override
+  String get fdCrossIdle =>
+      'Grow different herbs side by side: a harvest can drop a seed of the next herb up.';
+
+  @override
+  String get fdStore => 'Store';
+
+  @override
+  String get fdNeverWither => 'crops never wither';
+
+  @override
+  String get fdPouch => 'Seed pouch · tap a seed, then a plot';
+
+  @override
+  String get fdSeedTag => 'seed';
+
+  @override
+  String get fdSeedReturn => 'Every harvest returns a seed, 20% chance of two.';
+
+  @override
+  String get fdPlantAll => 'Plant all';
+
+  @override
+  String get fdTendAll => 'Tend all';
+
+  @override
+  String get fdHarvest => 'Harvest';
+
+  @override
+  String get fdFertilize => 'Fertilize';
+
+  @override
+  String get fdPlantAllLabel => 'Plant all empty plots with the selected seed';
+
+  @override
+  String get fdTendAllLabel => 'Tend all growing plots: minus 10% grow time';
+
+  @override
+  String fdHarvestLabel(String n) {
+    return 'Harvest $n ready plots';
+  }
+
+  @override
+  String get fdFertilizeLabel =>
+      'Fertilize: bury Pill Residue in a plot, plus 15% yield';
+
+  @override
+  String get fdNoSeeds => 'No seeds in the pouch';
+
+  @override
+  String get fdNoEmpty => 'No empty plot for that seed';
+
+  @override
+  String get fdNothingRipe => 'Nothing is ripe yet';
+
+  @override
+  String get fdNothingToTend => 'Every growing plot is already tended';
+
+  @override
+  String get fdNoResidue => 'No Pill Residue: failed alchemy brews leave some';
+
+  @override
+  String get fdNothingToFertilize => 'No growing plot without Residue';
+
+  @override
+  String fdPlotN(String n) {
+    return 'Plot $n';
+  }
+
+  @override
+  String fdPlotBuyBody(String level, String price) {
+    return 'Needs Farming $level · <b>$price</b> Spirit Stones';
+  }
+
+  @override
+  String fdBuyPlot(String price) {
+    return 'Buy · $price';
+  }
+
+  @override
+  String fdPlotBody(String time, String soil) {
+    return 'Ripe in <b>$time</b> · $soil soil';
+  }
+
+  @override
+  String get fdTend => 'Tend (water)';
+
+  @override
+  String get fdTendNote => '−10% remaining grow time, once a cycle';
+
+  @override
+  String get fdBuryCore => 'Bury a Beast Core';
+
+  @override
+  String fdCoreNote(String core) {
+    return '$core: +25% yield';
+  }
+
+  @override
+  String fdCoreNeed(String tier) {
+    return 'Needs a Beast Core of T$tier or higher';
+  }
+
+  @override
+  String get fdBuryResidue => 'Bury Pill Residue';
+
+  @override
+  String get fdResidueNote => '+15% yield, −10% grow time';
+
+  @override
+  String get fdSpeedAd => 'Watch an ad · −30 min';
+
+  @override
+  String fdSoilUp(String soil) {
+    return '$soil soil';
+  }
+
+  @override
+  String fdSoilCost(String stones) {
+    return '$stones Spirit Stones + materials';
+  }
+
+  @override
+  String fdSeedLocked(String level) {
+    return 'Needs Farming $level';
+  }
+
+  @override
+  String fdSeedLabel(String herb, String n) {
+    return '$herb seed, $n';
+  }
+
+  @override
+  String fdSeedLockedLabel(String herb, String level) {
+    return '$herb seed, needs Farming $level';
+  }
+
+  @override
+  String fdPlotReadyLabel(String n, String herb) {
+    return 'Plot $n: $herb, ready to harvest';
+  }
+
+  @override
+  String fdPlotGrowingLabel(String n, String herb, String time) {
+    return 'Plot $n: $herb, $time left';
+  }
+
+  @override
+  String fdPlotEmptyLabel(String n) {
+    return 'Plot $n: empty, plant a seed';
+  }
+
+  @override
+  String fdPlotLockedLabel(String n, String level, String price) {
+    return 'Plot $n: locked, needs Farming $level and $price Spirit Stones';
+  }
+
+  @override
+  String lfSourceFields(String level) {
+    return 'Spirit Fields · Farming $level';
+  }
+
+  @override
+  String lfKarmaSplit(String qi, String body) {
+    return '$qi Qi · $body Body';
+  }
+
+  @override
+  String bvHealerPet(String name) {
+    return 'Healer pet: $name';
+  }
+
+  @override
+  String bvHealerHeals(String perMin) {
+    return 'Pet heals ~$perMin HP/min in battle and pushes your retreat back.';
+  }
+
+  @override
+  String get bvHealerNoneYet =>
+      'Put a healer (Jade Rabbit, Star Whale Calf) in the active slot: it heals in battle and pushes your retreat back.';
 }

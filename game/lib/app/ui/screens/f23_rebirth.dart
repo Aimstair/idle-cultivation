@@ -52,6 +52,12 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
   Sim get sim => g.sim;
 
   @override
+  void initState() {
+    super.initState();
+    sim.questMark('viewRebirth'); // Path chapter 3: "View the Rebirth screen" (sim/quests.dart)
+  }
+
+  @override
   void dispose() {
     _hold.dispose();
     _jp.dispose();
@@ -105,7 +111,10 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
           final s = g.state;
           final body = sim.bodyUnlocked ? '${bodyStages[s.bodyStage.clamp(0, bodyStages.length - 1)].name} ${s.bodyLayer}' : t.lfMortalBody;
           final kept = fx?.keptShare ?? pv.keptShare;
-          final warnings = [...pv.warnings, ?fx?.warning];
+          // rewards still to claim (quests, Path, achievements: sim/quests.dart) warn before rebirth (14-UI-Tutorial F23)
+          final unclaimed = sim.unclaimedRewards;
+          final questWarn = fx?.warning ?? (unclaimed > 0 ? t.qsRebirthUnclaimed(unclaimed) : null);
+          final warnings = [...pv.warnings, ?questWarn];
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             const Positioned.fill(child: ColoredBox(color: K.page)),
             Positioned.fill(child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
@@ -134,7 +143,9 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
               Positioned(left: -6, right: -6, top: 16, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 _gain(t.lfQiRateX, K.qiText, fmtMult(pv.qiNew), fmtMult(pv.qiNow), '+${pv.qiGain.toStringAsFixed(2)}', pv.qiFrom),
                 _gain(t.lfBodyX, K.vioText, fmtMult(pv.bodyNew), fmtMult(pv.bodyNow), '+${pv.bodyGain.toStringAsFixed(2)}', pv.bodyFrom),
-                if (fx?.karma != null) _karma(t, fx!),
+                // Karma (M2, sim/karma.dart): Qi Karma + Body Karma of this life; tap -> the Past-Life Perks (F24)
+                Pressable(sink: 0, semantics: t.kmTitle, onTap: () => lifeOpen(context, g, '/karma'), child: _karma(t, sim.rebirthKarma.qi,
+                    sim.rebirthKarma.body, g.state.km.karma)),
               ])),
             ])))),
             // projection
@@ -187,8 +198,11 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
                 mini(warnings.first, kind: MiniKind.red, height: 24, size: 10.5, gap: 5, padding: const EdgeInsets.symmetric(horizontal: 9),
                     icon: const Glyph(CraftGlyphs.warn, size: 11, color: K.hpText)),
                 const SizedBox(width: 8),
-                if (fx?.warning != null)
-                  Pressable(sink: 0, semantics: t.lfClaim, onTap: () => soon(context, g, t.lfClaim),
+                if (questWarn != null && warnings.first == questWarn)
+                  Pressable(sink: 0, semantics: t.lfClaim, onTap: () {
+                    g.audio.sfx('ui_tap');
+                    g.router?.push(sim.questClaimableCount > 0 || !sim.achievementsUnlocked ? '/quests' : '/achievements');
+                  },
                       child: mini(t.lfClaim, kind: MiniKind.gold, height: 24, size: 10.5, padding: const EdgeInsets.symmetric(horizontal: 9))),
               ],
             ])),
@@ -232,18 +246,18 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
         Text(src, maxLines: 1, style: nunito(10, color: K.muted, height: 1.1)),
       ]));
 
-  Widget _karma(L10n t, LifeFixture fx) => SizedBox(width: 112, child: Column(children: [
+  Widget _karma(L10n t, int qi, int body, int balance) => SizedBox(width: 112, child: Column(children: [
         St.thin(t.lfKarma.toUpperCase(), size: 9.5, color: const Color(0xFFC9B8FF), spacing: 1),
         const SizedBox(height: 2),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           KitImage(Art.ui('items/techniques/res_karma'), width: 22, height: 22),
           const SizedBox(width: 4),
-          St('+${fx.karma}', size: 21, color: K.karma1),
+          St('+${qi + body}', size: 21, color: K.karma1),
         ]),
         const SizedBox(height: 2),
-        St.thin(fx.karmaSplit ?? '', size: 11, color: const Color(0xFFC9B8FF)),
+        St.thin(t.lfKarmaSplit('$qi', '$body'), size: 11, color: const Color(0xFFC9B8FF)),
         const SizedBox(height: 2),
-        Text(t.lfKarmaBalance('${fx.karmaBalance}'), maxLines: 1, style: nunito(10, color: K.muted, height: 1.1)),
+        Text(t.lfKarmaBalance('${balance + qi + body}'), maxLines: 1, style: nunito(10, color: K.muted, height: 1.1)),
       ]));
 
   Widget _projRow(String label, Color lc, double v, List<Color> fill, String d, Color dc) => Row(children: [

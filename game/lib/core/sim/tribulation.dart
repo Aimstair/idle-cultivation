@@ -68,7 +68,7 @@ extension SimTribulation on Sim {
   double tribStrikeDamage(TribulationDef d, int i, {bool ward = false, double? defense}) {
     final p = d.strikePower * (i == d.strikes - 1 ? d.lastStrikeMult : 1);
     final df = defense ?? def;
-    return p * (1 - _resist(ward)) * p / (p + df);
+    return p * (1 - _resist(ward)) * p / (p + df) * perkTribDamageMult; // Tribulation Scar (sim/karma.dart)
   }
 
   /// The recommended DEF: the intended body's DEF plus the robe it wears (TribulationDef.recDef), so
@@ -195,6 +195,7 @@ extension SimTribulation on Sim {
     s.tribPending = null;
     final d = f.def;
     final first = !s.tribCleared.contains(d.id);
+    _cosmeticsOnTribWin(d.id); // Thunder Violet, Ink-Wash Hermit, Thunder Crown (sim/cosmetics.dart)
     if (first) {
       s.tribCleared.add(d.id);
       addItem(thunderEssence, count: d.essence);
@@ -208,6 +209,7 @@ extension SimTribulation on Sim {
 
   void _loseTribulation(TribulationFight f) {
     trib = null;
+    _cosmeticsOnTribLoss(f.def.id);
     s.hp = 0;
     s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
     s.tribCooldown = tribRetrySeconds;

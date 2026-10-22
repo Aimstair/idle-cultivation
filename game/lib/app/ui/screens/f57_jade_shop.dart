@@ -1,8 +1,9 @@
 // F57 Shop · Jade Shop: a 1:1 port of design/screens/F57_JadeShop.dc.html (a 1056 px page that
 // scrolls) inside the shop shell (f50_shop.dart). M1 sells what the core prices
 // (`Sim.jadeShopPrice` / `jadeShopBuy`): Auto-Breakthrough, Bag +10 slots, extra dungeon entries, the
-// Sword Pavilion refresh and the worker speed-up. The board's M2 rows (Karma respec, Jade instead of
-// an ad, the four timed boosts, Finish now, Injury cure) keep their places with a "Coming" plaque.
+// Sword Pavilion refresh and the worker speed-up; M2 (sim/cosmetics.dart) makes Jade instead of an ad,
+// the four timed boosts, Finish now and the injury cure live. Karma respec keeps its "Coming" plaque
+// until Karma perks ship.
 
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
@@ -13,6 +14,8 @@ import '../kit/modal_parts.dart';
 import '../kit/svg_art.dart';
 import '../vm/shop_vm.dart';
 import 'f50_shop.dart';
+import '../vm/cosmetics_vm.dart';
+import 'cosm_sheets.dart';
 
 class F57JadeShop extends StatelessWidget {
   final GameController g;
@@ -127,21 +130,26 @@ class F57JadeShop extends StatelessWidget {
                 ? locked(unlockById('pavilion_rotating').at)
                 : jadeBtn(pavilionRefreshJade, sim.canRefreshPavilion ? () => ShopActions.jadeBuy(g, t, 'pavilion_refresh') : null)),
         _item(546, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc),
-            _Lim('${t.shToday(0, 3)} ', pips: (0, 3), after: ' · ${t.shSameCap}', dim: true), coming()),
+            _Lim('${t.shToday(sim.adSkipsToday, 3)} ', pips: (sim.adSkipsToday.clamp(0, 3), 3), after: ' · ${t.shSameCap}'),
+            jadeBtn(adSkipJade, () => showAdSkip(context, g))),
 
         // ===== Boosts (M2)
         Positioned(left: 14, top: 610, width: 362, child: shopSection(t.shSecBoosts, t.shHintBoosts)),
-        _boost(12, 628, KitImage(Art.ui('hub/act_cultivate'), width: 24, height: 24), t.shQiSurge, t.shQiSurgeDesc, coming(w: 66, h: 32)),
-        _boost(201, 628, KitImage(Art.ui('hub/act_train'), width: 24, height: 24), t.shTemperSurge, t.shTemperSurgeDesc, coming(w: 66, h: 32)),
-        _boost(12, 720, const SvgArtIcon(_charmArt, size: 24), t.shFortune, t.shFortuneDesc, coming(w: 66, h: 32)),
-        _boost(201, 720, KitImage(Art.ui('screens/skill_forging'), width: 24, height: 24), t.shArtisan, t.shArtisanDesc, coming(w: 66, h: 32)),
+        _boost(12, 628, 'qi_surge', KitImage(Art.ui('hub/act_cultivate'), width: 24, height: 24), t.shQiSurge, t.shQiSurgeDesc, jadeBtn),
+        _boost(201, 628, 'temper_surge', KitImage(Art.ui('hub/act_train'), width: 24, height: 24), t.shTemperSurge, t.shTemperSurgeDesc, jadeBtn),
+        _boost(12, 720, 'fortune_charm', const SvgArtIcon(_charmArt, size: 24), t.shFortune, t.shFortuneDesc, jadeBtn),
+        _boost(201, 720, 'artisan_focus', KitImage(Art.ui('screens/skill_forging'), width: 24, height: 24), t.shArtisan, t.shArtisanDesc, jadeBtn),
 
         // ===== Instant
         Positioned(left: 14, top: 814, width: 362, child: shopSection(t.shSecInstant, t.shHintInstant)),
         _inst(12, Glyph(_hourglass, size: 32, color: K.goldEdge), t.shSpeedTitle, t.shSpeedDesc,
             slot < 0 ? locked(t.shNoJob, w: 96, h: 36) : jadeBtn(speedupJade, () => ShopActions.jadeBuy(g, t, 'speedup', slot: slot), w: 96, h: 36, coin: 18, size: 14)),
-        _inst(137, const SvgArtIcon(_stopwatchArt, size: 32), t.shFinishTitle, t.shFinishDesc, coming(w: 96, h: 36)),
-        _inst(262, KitImage(Art.ui('kit/status/st_injury'), width: 34, height: 34), t.shCureTitle, t.shCureDesc, coming(w: 96, h: 36)),
+        _inst(137, const SvgArtIcon(_stopwatchArt, size: 32), t.shFinishTitle, t.shFinishDesc,
+            slot < 0 ? locked(t.shNoJob, w: 96, h: 36) : jadeBtn(sim.finishNowCost(slot) ?? finishNowJadePer30,
+                () => CosmActions.finishNow(g, t, slot), w: 96, h: 36, coin: 18, size: 14,
+                suffix: (sim.finishNowCost(slot) ?? 0) <= finishNowJadePer30 ? t.shPer30m : null)),
+        _inst(262, KitImage(Art.ui('kit/status/st_injury'), width: 34, height: 34), t.shCureTitle, t.shCureDesc,
+            jadeBtn(injuryCureJade, s.injuries.isEmpty ? null : () => CosmActions.cure(g, t), w: 96, h: 36, coin: 18, size: 14)),
 
         Positioned(left: 24, top: 948, width: 342, child: c.promise()),
         Positioned(left: 95, top: 984, child: c.restore(context)),
@@ -170,12 +178,36 @@ class F57JadeShop extends StatelessWidget {
       ]);
 
   /// `.bst`: a 177 x 86 boost tile.
-  Widget _boost(double left, double top, Widget icon, String name, String desc, Widget btn) => shopCard(left, top, 177, 86, [
-        Positioned(left: 0, top: 0, child: _Well(size: 32, radius: 9, child: icon)),
-        Positioned(left: 36, top: 1, child: St(name, size: 12)),
+  /// `.bst`: a 177 x 86 boost tile; running = the selected frame and the jade "×2 · 42 m left" pill
+  /// (05-Monetization: 30 Jade, 1 h, 3 a day shared with the ad, stacking to 6 h; sim/cosmetics.dart).
+  Widget _boost(double left, double top, String id, Widget icon, String name, String desc,
+      Widget Function(int price, VoidCallback? onTap, {double w, double h, double coin, double size, String? suffix, String? label}) btn) {
+    final sim = g.sim;
+    final leftS = sim.buffLeft(id);
+    final on = leftS > 0;
+    final used = sim.boostUsedToday(id);
+    return shopCard(left, top, 177, 86, sel: on, [
+      Positioned(left: 0, top: 0, child: _Well(size: 32, radius: 9, child: icon)),
+      Positioned(left: 36, top: 1, child: St(name, size: 12)),
+      if (on)
+        Positioned(left: 36, top: 15, child: Container(
+          height: 16,
+          padding: const EdgeInsets.fromLTRB(5, 0, 7, 0),
+          decoration: BoxDecoration(color: const Color(0x8C0E6A50), borderRadius: BorderRadius.circular(8), border: Border.all(color: K.jade2, width: 1.5)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 1.6), child: Container(width: 6, height: 6,
+                decoration: const BoxDecoration(shape: BoxShape.circle, color: K.jadeBar1, boxShadow: [BoxShadow(color: K.jadeBar1, blurRadius: 5)])))),
+            const SizedBox(width: 4),
+            Text(c.t.shBoostLive(desc, fmtLeft(leftS.round() * 1000)), maxLines: 1, style: baloo(9.5, color: K.jade1, height: 1)),
+          ]),
+        ))
+      else
         Positioned(left: 36, top: 17, child: Text(desc, maxLines: 1, style: nunito(9.5, color: K.muted, height: 1.15))),
-        Positioned(right: -2, top: 30, child: btn),
-      ]);
+      Positioned(left: 0, top: 39, child: _Lim(c.t.shToday(used, boostPerDay), height: 15)),
+      Positioned(right: -2, top: 30, child: btn(boostJade, sim.boostBlock(id) == 'capped' || sim.boostBlock(id) == 'full' ? null : () => CosmActions.boost(g, c.t, id),
+          w: 66, h: 32, coin: 18, size: 14, label: '$name ${c.t.shJadePrice(boostJade)}')),
+    ]);
+  }
 
   /// `.inst`: a 116 x 110 instant tile.
   Widget _inst(double left, Widget icon, String name, String desc, Widget btn) => shopCard(left, 830, 116, 110, [
@@ -213,16 +245,17 @@ class _Well extends StatelessWidget {
 /// `.lim`: the limit chip ("0 / 2 today ○○ · +2 by ad").
 class _Lim extends StatelessWidget {
   final String text;
-  final bool jade, dim;
+  final bool jade;
   final (int, int)? pips;
   final String? after;
-  const _Lim(this.text, {this.jade = false, this.dim = false, this.pips, this.after});
+  final double height;
+  const _Lim(this.text, {this.jade = false, this.pips, this.after, this.height = 14});
   @override
   Widget build(BuildContext context) {
-    final color = jade ? const Color(0xFFB8FFE0) : dim ? K.dim : K.tan;
+    final color = jade ? const Color(0xFFB8FFE0) : K.tan;
     TextStyle st() => baloo(9, color: color, height: 1);
     return Container(
-      height: 14,
+      height: height,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8),
           border: Border.all(color: jade ? K.jade2 : K.roseRim, width: 1.5)),
