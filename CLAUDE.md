@@ -84,7 +84,11 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
   - Transitions: screens crossfade and routes fade and rise.
   - Bars get a sheen, counters count up, and buttons press smoothly.
   - Rare item slots glint, and the F03, F05 and F70 modals have glows.
-- **Screen (Android):** edge to edge, with transparent status and nav bars (main.dart).
-  - The user asked for safe insets, so PhoneFrame's SafeArea keeps the game between the bars. The stage covers that area when that trims at most 3% off two edges; otherwise it letterboxes. On the A73 that leaves ~8 dp dark side bands.
+- **Screen (Android):** immersive full screen, which the user chose over safe insets because insets left side bands.
+  - The status and nav bars are hidden. They are hidden again on resume and 3 s after a swipe shows them (main.dart).
+  - PhoneFrame covers the screen when that trims at most 3% off two edges; otherwise it letterboxes.
+- **Toasts redesign (pending the user's pick):** concepts F71A seal stamp, F71B hanging tag and F71C ink whisper are on the canvas.
+  - Agreed rules: importance tiers; ambient gains get no toast; info goes to rail badges plus a log; one-line text of about 4 words.
+  - Resource gains show as icon + number only (user).
 - **Audio bug fixed:** audioplayers' default position updater queried the platform every frame for each playing player. SoundPool players never complete, so after a few minutes the main thread flooded and all sound stopped. Every player now sets `positionUpdater = null`.
 - **Device testing:** the phone (SM-A736B) has the dev flavour installed at versionCode ≥ 2004. Build with `--build-number` above that, and `adb install -r` the profile APK.
