@@ -306,7 +306,8 @@ double refTemper(double g) {
 /// F60/F61: hour-long Battle steps, Grind & Grow near the 40/30/30 split). At 1.5% of Max HP a fight
 /// took 6-7% of the pool, a Battle step lasted ~1 min and battle was ~2% of a Grind & Grow day, which
 /// starved stones, map materials and boss respawns. A body that trails the zone (less HP and Tempering
-/// than the reference) still gets short Battle steps and long refills.
+/// than the reference) still gets short Battle steps and long refills. (Since the x4 refill boost the
+/// Train step is 4x shorter, and every enemy also charges the boosted regen back: [regenCompPerSecond].)
 const monHpK = 3.3, monDefK = 0.25, monDmgK = 0.015, monFieldK = 0.75;
 
 class MonStats {
@@ -318,6 +319,23 @@ class MonStats {
 
 /// Hit scale of field monsters at [g]: [monFieldK] × reference Tempering over the boss-scale hit.
 double fieldHitScale(double g) => monFieldK * refTemper(g) / (monDmgK * refHp(g));
+
+/// Refill-boost compensation (2026-10-25, user: "raise enemy damage so battles stay as challenging as
+/// before the boost"). Base regen in Battle runs at [refillBoost] x while HP is below Max, so in a fight
+/// the hero heals ([refillBoost] - 1) x [baseRegen] x Tempering per second more than every enemy was
+/// tuned against. Each enemy deals that back, per second of Battle while HP is below Max (the fight
+/// and the respawn gap before it), as a flat add on its next landed hit (after DEF and the minimum
+/// damage): HP per second at power point [g], from the reference body's Tempering ([refBodyTemper]: the
+/// trailing body without EXT, the reference cultivator the bosses are calibrated with). For that
+/// cultivator win rates, damage per fight and Battle steps are what they were before the boost, while
+/// Train and Meditate keep the x4 refill after a retreat.
+double regenCompPerSecond(double g) => (refillBoost - 1) * baseRegen * refBodyTemper(g);
+
+/// Tempering rate of the reference body at [g] (no EXT_body): what the reference cultivator heals with.
+double refBodyTemper(double g) {
+  final (st, layer) = refBody(g);
+  return st < 0 ? mortalTemper : temperRate(st, layer);
+}
 
 /// Stats of [m] at power point [g] (zone or boss), with optional HP/damage factors (dungeons).
 /// [field]: a zone monster on a map (its hits scaled by [fieldHitScale]).

@@ -137,6 +137,7 @@ extension SimDungeon on Sim {
     }
     final e = enemy;
     if (e == null) {
+      if (s.hp < hpMaxEff) cr.gapOwed += dt; // owed to the next foe (refill-boost compensation)
       run.gap -= dt;
       if (run.gap > 0) return;
       final id = run.queue.removeAt(0);
@@ -155,6 +156,7 @@ extension SimDungeon on Sim {
     switch (_fightTick(e, dt)) {
       case FightResult.won:
         enemy = null;
+        cr.gapOwed += e.compOwed; // unpaid refill-boost compensation passes to the next foe
         s.kills++;
         emit('kill', {'enemy': e, 'stones': 0.0, 'loot': const <Map<String, dynamic>>[]});
         if (run.queue.isEmpty) {

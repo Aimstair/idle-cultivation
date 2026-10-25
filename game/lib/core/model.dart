@@ -98,6 +98,9 @@ class Enemy {
   bool elite = false;
   /// Multiplier on this enemy's hits after DEF (field monsters, content/maps.dart fieldHitScale).
   double hitScale = 1;
+  /// Refill-boost compensation (content/maps.dart regenCompPerSecond): HP per second of Battle that its
+  /// next landed hit adds, and the seconds owed so far (they accrue while the hero's HP is below Max).
+  double regenComp = 0, compOwed = 0;
   Enemy(this.def, this.boss, this.hpMax, this.atk, this.def_, this.spd) : hp = hpMax;
 }
 

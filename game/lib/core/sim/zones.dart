@@ -164,7 +164,8 @@ extension SimZones on Sim {
       }
       if (r == FightResult.won) wins++;
       time += c.fightTime;
-      dmg += math.max(0, hp0 - math.max(0, c.s.hp));
+      // + the refill-boost compensation it still owed, which the next enemy charges (sim/combat.dart)
+      dmg += math.max(0, hp0 - math.max(0, c.s.hp)) + (r == FightResult.won ? e.regenComp * e.compOwed : 0);
       c.enemy = null;
     }
     final winRate = wins / n;
@@ -180,9 +181,11 @@ extension SimZones on Sim {
     if (boss) drops += m.bossSig.values.fold(0.0, (a, b) => a + b);
     final band = (s.resumePct - s.retreatPct) * hpMaxEff;
     // net HP lost per fight cycle: the fight's damage (base regen during it included) minus the base
-    // regen of the 1 s respawn gap (boosted x4: HP is below Max in the band); in a zone you over-power it
-    // can reach 0 (A11: never retreats)
-    final net = dpf - temperNow * baseRegen * refillBoost * respawnDelay;
+    // regen of the 1 s respawn gap (boosted x4: HP is below Max in the band), less the refill-boost
+    // compensation the next enemy charges for that gap (content/maps.dart regenCompPerSecond); in a zone
+    // you over-power it can reach 0 (A11: never retreats)
+    final gapRegen = temperNow * baseRegen * refillBoost - regenCompPerSecond(boss ? m.bossPower : m.zones[zi].power);
+    final net = dpf - gapRegen * respawnDelay;
     final retreat = net <= poolEpsFine ? double.infinity : band / net * (ft + respawnDelay);
     final est = CombatEstimate(winRate, ft, dpf, kpm, kpm * 60 * spk, kpm * 60 * drops, retreat);
     if (cr.est.length > 64) cr.est.clear();

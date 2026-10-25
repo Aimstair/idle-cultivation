@@ -18,6 +18,8 @@ class CombatRt {
   double pillCd = 0;
   double bossCd = 0; // A8: 10 s between boss attempts after a loss
   double power = 0; // power point of the current enemy
+  /// Seconds of the respawn gap owed to the next enemy's refill-boost compensation (Enemy.compOwed).
+  double gapOwed = 0;
   int fightsHere = 0, winsHere = 0; // A9 auto-advance window (fights since arriving in the zone)
   DungeonRun? run;
   DungeonResult? lastRun;
@@ -44,7 +46,9 @@ extension SimCombat on Sim {
       def *= mod.def;
       spd *= mod.spd;
     }
-    final e = Enemy(m, m.isBoss, st.hp, atk, def, spd)..hitScale = st.hitScale;
+    final e = Enemy(m, m.isBoss, st.hp, atk, def, spd)
+      ..hitScale = st.hitScale
+      ..regenComp = regenCompPerSecond(power); // flat, not scaled by dungeon factors or modifiers
     final mech = m.mech;
     if (mech != null && mech.shieldStartPct > 0) e.shield = mech.shieldStartPct * e.hpMax;
     return e;
@@ -67,6 +71,8 @@ extension SimCombat on Sim {
     cr.lastFightDmg = 0;
     playerGauge = s.rng.range(0, 300);
     e.gauge = s.rng.range(0, 200);
+    e.compOwed = cr.gapOwed; // the boosted regen of the gap before this fight is owed too
+    cr.gapOwed = 0;
     emit('spawn', {'enemy': e});
   }
 
@@ -117,6 +123,7 @@ extension SimCombat on Sim {
     _bossTimerTick(dt);
     final e = enemy;
     if (e == null) {
+      if (s.hp < hpMaxEff) cr.gapOwed += dt;
       respawnTimer -= dt;
       if (respawnTimer <= 0) _spawn();
       return;
@@ -136,6 +143,7 @@ extension SimCombat on Sim {
   /// One combat tick of the current fight. Pure fight logic: no zone, loot or retreat handling.
   FightResult _fightTick(Enemy e, double dt) {
     fightTime += dt;
+    if (s.hp < hpMaxEff) e.compOwed += dt; // refill-boost compensation (content/maps.dart regenCompPerSecond)
     final mech = e.def.mech;
     if (e.boss && !enraged && fightTime >= bossEnrageSeconds) _enrage(e);
     if (e.boss && fightTime >= bossTimeoutSeconds) return FightResult.timeout;
@@ -393,7 +401,9 @@ extension SimCombat on Sim {
       emit('hit', {'byPlayer': false, 'amount': 0.0, 'dodged': true});
       return;
     }
-    var dmg = _enemyHit(e, 1.0);
+    // the refill-boost compensation owed since its last landed hit, flat (after DEF and the minimum)
+    var dmg = _enemyHit(e, 1.0) + e.regenComp * e.compOwed;
+    e.compOwed = 0;
     // Fallen Elder's Skeleton Disciples strike alongside him
     final sumN = (e.v['sum'] ?? 0) > 0 ? ((e.v['sum']! / (e.v['sumHp1'] ?? 1)).ceil()) : 0;
     if (sumN > 0) dmg += sumN * (e.v['sumDmg'] ?? 0);
@@ -530,6 +540,7 @@ extension SimCombat on Sim {
   void _onMapWin(Enemy e) {
     final m = curMap;
     enemy = null;
+    cr.gapOwed += e.compOwed; // compensation the fallen enemy never landed passes to the next one
     respawnTimer = respawnDelay;
     _clearFightStatus();
     s.kills++;
@@ -736,6 +747,7 @@ extension SimCombat on Sim {
 
   void _retreat() {
     enemy = null;
+    cr.gapOwed = 0;
     _clearFightStatus();
     _retreats++;
     if (s.zone == 3) s.zone = 2;

@@ -121,6 +121,8 @@ class _F10BattleState extends State<F10Battle> {
     final wt = g.view.warnT;
     final warn = wt == null ? 0.0 : still ? .8 : Kf.easeOut((wt / .15).clamp(0.0, 1.0)) * (.45 + .55 * (.5 - .5 * math.cos(2 * math.pi * wt / .45)));
     final intro = g.bossIntro;
+    // the readouts and the arts row step out while the boss entrance plays (its name plate sits over them)
+    final hud = intro == null ? 1.0 : 1 - math.min(intro.presence, (intro.t / .35).clamp(0.0, 1.0)).toDouble();
     return SizedBox(
       width: 390,
       height: 844,
@@ -156,10 +158,10 @@ class _F10BattleState extends State<F10Battle> {
           if (e != null && e.boss) Positioned(left: 62, right: 62, top: 136, child: _BossBar(vm, e)),
 
           // ===== readouts 2 x 2
-          Positioned(left: 40, right: 40, top: 418, child: _Readouts(vm)),
+          Positioned(left: 40, right: 40, top: 418, child: Opacity(opacity: hud, child: _Readouts(vm))),
 
           // ===== combat arts + boss
-          Positioned(left: 0, right: 0, top: 500, height: 96, child: _ArtsRow(vm, onBoss: () {
+          Positioned(left: 0, right: 0, top: 500, height: 96, child: Opacity(opacity: hud, child: _ArtsRow(vm, onBoss: () {
             if (g.bossIntro != null) return;
             if (vm.bossBtn == BossBtn.ready) {
               // the boss entrance first (war drums, ink band, name plate and seal), then the fight
@@ -168,7 +170,7 @@ class _F10BattleState extends State<F10Battle> {
             } else {
               g.audio.sfx('ui_error');
             }
-          })),
+          }))),
 
           // ===== loot feed
           Positioned(left: 0, right: 0, top: 600, height: 112, child: Container(

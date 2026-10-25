@@ -84,32 +84,42 @@ void main() {
     expect(bot.s.qiFloor, qiFloorDefault);
     expect(m.containsKey('L2 GC 9'), true, reason: bot.log.reversed.take(40).join('\n'));
     expect(bot.anomalies, isEmpty);
-    // pacing with the x4 refill boost (2026-10-25, user chose the faster game). Measured, seeds 1-6:
-    // GC 1 at 1.17-2.15 (1.18 / 2.15 / 1.19 / 1.17 / 2.11 / 2.08 for seeds 3, 1, 5, 2, 4, 6; it lands either
-    // late on day 1 or after the first night), the rebirth at 3.00-4.14 (3.14 / 4.00 / 4.00 / 3.00 / 4.00 /
-    // 4.14), life 2's GC 9 at 5.28-6.50 (5.28 / 5.50 / 6.50 / 5.29 / 6.28 / 6.23). Before the boost (art
-    // costs 2-4%, seeds 3, 1, 5): GC 1 2.00 / 3.07 / 2.28, rebirth 11.1 / 7.0 / 10.0, GC 9 14.3 / 12.2 / 14.3.
-    // The bot trails the workbook route (GC 0.7, rebirth 2.2, GC 9 3.7) by about 1.5x: check-in gaps and
-    // Battle's half of the day. Bounds: about half a day past the slowest seed.
-    expect(m['L1 GC 1']!, lessThan(2.75));
-    expect(m['L1 rebirth']!, inInclusiveRange(2.5, 5.0));
-    expect(m['L2 GC 9']!, lessThan(7.5));
+    // pacing with the x4 refill boost (2026-10-25, user chose the faster game) and the enemy damage that
+    // charges the boosted in-fight regen back (content/maps.dart regenCompPerSecond, same day: battles as
+    // hard as before the boost). Measured, seeds 1-12: GC 1 at 1.12-3.00 (2.00 / 1.29 / 1.29 / 2.29 / 2.28 /
+    // 2.07 / 1.22 / 1.29 / 2.00 / 3.00 / 1.12 / 2.14 for seeds 1-12; it lands late on day 1 or after the
+    // first or second night), the rebirth at 3.00-5.00 (3.28 / 3.17 / 3.00 / 4.00 / 5.00 / 4.21 / 4.00 /
+    // 3.09 / 4.28 / 5.00 / 3.22 / 4.21), life 2's GC 9 at 4.50-7.14 (5.50 / 4.50 / 5.14 / 5.14 / 6.50 / 6.23 /
+    // 5.50 / 5.50 / 7.14 / 6.50 / 5.50 / 6.29). With the boost and no compensation (seeds 1-12) GC 1 was at
+    // 1.12-3.00 (median 1.2), the rebirth 3.00-5.29, GC 9 4.50-8.07 (median 5.5): about the same except GC 1,
+    // which now lands after the first night in half of the seeds. The bot trails the workbook route (GC 0.7,
+    // rebirth 2.2, GC 9 3.7) by about 1.5x: check-in gaps and Battle's share of the day. Bounds: about half
+    // a day past the slowest seed.
+    expect(m['L1 GC 1']!, lessThan(3.5));
+    expect(m['L1 rebirth']!, inInclusiveRange(2.5, 5.5));
+    expect(m['L2 GC 9']!, lessThan(7.75));
     // no gate waits on something that never comes (a wait past a day is a blocker)
     for (final e in bot.waits.entries) {
       expect(e.value, lessThan(24), reason: e.key);
     }
     // Tribulation I happened in both lives and was cleared
     expect(bot.tribs.where((t) => t.won).length, 2);
-    // the split stays near the typical 40/30/30. With the x4 boost HP refills fast, so Train shrinks and
-    // Battle grows: life 1 measured (meditate / train / battle %, seeds 3, 1, 5, 2, 4, 6) 33/35/32,
-    // 39/10/50, 33/33/34, 42/11/47, 40/14/47, 33/30/37
+    // the split stays near the typical 40/30/30. With the x4 boost HP refills fast, so Train shrinks and the
+    // fixed-length steps (Battle until the retreat point, Meditate 60 min) take a bigger share. Battle steps
+    // are as long as before the boost (the enemies charge the boosted regen back), but Train is 4x shorter:
+    // life 1 measured (meditate / train / battle %, seeds 1-12) 39/17/44, 35/32/33, 41/9/50, 40/15/45,
+    // 38/21/41, 34/32/35, 36/21/43, 40/18/42, 34/31/35, 39/19/42, 37/37/26, 34/28/37 (Battle 26-50%, mean 39%;
+    // before the boost, seeds 1-6: 31 / 39 / 34 / 28 / 22 / 39%, Train 22-53%; with the boost and no
+    // compensation, seeds 1-12: Battle 32-50%, mean 40%)
     final a = bot.actTime.first;
     final tot = a.values.fold(0.0, (x, y) => x + y);
     expect((a[Activity.meditate] ?? 0) / tot, inInclusiveRange(0.25, 0.50));
     expect((a[Activity.battle] ?? 0) / tot, inInclusiveRange(0.25, 0.55));
-    // Spirit Stones keep mattering (user, 2026-10-22): a finished life spends most of its income (seeds 1-6:
-    // 93-99%, with the spend-down before the rebirth), life 2 stopped right at its GC 9 still spends a good
-    // part (44-93%), and at the first rebirth there is gear below the Golden Core cap (+10) to put stones into.
+    // Spirit Stones keep mattering (user, 2026-10-22): a finished life spends most of its income (seeds 1-12:
+    // 91-99%, with the spend-down before the rebirth), life 2 stopped right at its GC 9 still spends a good
+    // part (72-95%; the bot checks in the morning after a GC 9 reached overnight, so a night of income isn't
+    // counted as hoarded), and at the first rebirth there is gear below the Golden Core cap (+10) to put
+    // stones into.
     for (var i = 0; i < bot.stoneLog.length; i++) {
       final l = bot.stoneLog[i];
       final inc = l.values.where((v) => v > 0).fold(0.0, (a, b) => a + b), out = l.values.where((v) => v < 0).fold(0.0, (a, b) => a + b);

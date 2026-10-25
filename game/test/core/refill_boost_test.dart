@@ -1,10 +1,14 @@
 // Refill boost (2026-10-25, Balance.refillBoost, Inputs B60): every rate-driven refill (Meditate,
 // Train, base regen) runs x4 while the pool is below Max, then drops back to 1x at full; growth past
 // full stays at 25% of the plain rate, and taps / pills stay amount-based with no boost.
+// Enemies charge the extra in-fight regen back (content/maps.dart regenCompPerSecond, user 2026-10-25:
+// "raise enemy damage so battles stay as challenging as before the boost").
 import 'package:flutter_test/flutter_test.dart';
 import 'package:idle_cultivation/core/data.dart';
 import 'package:idle_cultivation/core/model.dart';
 import 'package:idle_cultivation/core/sim.dart';
+
+import 'world_helpers.dart';
 
 const _now = 1760000000000;
 
@@ -141,6 +145,70 @@ void main() {
         expect(a.s.hpMax, closeTo(c.s.hpMax + grow, grow * 1e-6), reason: 'closed form: boosted fill, then 1x growth');
         expect(a.s.qiMax, c.s.qiMax, reason: 'base regen never grows Max Qi');
       }
+    }
+  });
+
+  test('enemy damage carries the boosted part of base regen back: x(K-1) x 10% x the reference body Tempering', () {
+    for (final m in maps) {
+      for (final g in [for (final z in m.zones) z.power, m.bossPower]) {
+        final ref = Sim(refState(g));
+        // the reference cultivator (bosses are calibrated with it) heals exactly what the enemies charge back
+        expect(regenCompPerSecond(g), closeTo((refillBoost - 1) * baseRegen * ref.temperNow, ref.temperNow * 1e-9), reason: '${m.name} g $g');
+        final e = ref.makeEnemy(m.boss, g);
+        expect(e.regenComp, regenCompPerSecond(g));
+        expect(ref.makeEnemy(m.zones[0].roster.first, g, field: true).regenComp, regenCompPerSecond(g), reason: 'flat, every enemy');
+      }
+    }
+  });
+
+  test('a landed enemy hit adds the compensation owed for the seconds below Max HP since its last hit', () {
+    final s = refState(maps[0].zones[2].power)..mapWins['map01'] = [20, 20, 20];
+    final sim = Sim(s)..clock = () => _now;
+    sim.travel(0, zone: 2, farm: true);
+    s.hp = 0.6 * sim.hpMaxEff;
+    var t = 0.0;
+    double? owedBefore;
+    while (t < 120) {
+      final e = sim.enemy;
+      final owed = e?.compOwed;
+      sim.step(combatTick);
+      t += combatTick;
+      final hit = sim.events.where((x) => x.type == 'hit' && x.d['byPlayer'] == false && x.d['dodged'] != true).toList();
+      sim.events.clear();
+      if (e != null && hit.isNotEmpty && owed != null && owed > 1) {
+        owedBefore = owed;
+        expect(e.compOwed, 0, reason: 'paid with the hit');
+        expect(hit.first.d['amount'] as double, greaterThan(e.regenComp * owed), reason: 'the hit carries regenComp x owed seconds');
+        break;
+      }
+    }
+    expect(owedBefore, isNotNull, reason: 'an enemy landed a hit');
+    // at full HP the boost is off (1x regen), so nothing is owed
+    final full = Sim(refState(maps[0].zones[2].power))..clock = () => _now;
+    full.s.mapWins['map01'] = [20, 20, 20];
+    full.travel(0, zone: 2, farm: true);
+    while (full.enemy == null) {
+      full.step(combatTick);
+    }
+    full.s.hp = full.hpMaxEff;
+    final e = full.enemy!..gauge = 0;
+    e.compOwed = 0;
+    e.spd = 0; // no hits: HP stays full
+    for (var i = 0; i < 5; i++) {
+      full.s.hp = full.hpMaxEff;
+      full.step(combatTick);
+    }
+    expect(e.compOwed, 0);
+  });
+
+  test('bosses stay near their calibrated ~60% at the reference cultivator (before the compensation: 65-99%)', () {
+    // Measured 2026-10-25, 400 fights per boss: maps 1-8 65 / 64 / 50 / 49 / 63 / 57 / 57 / 68% (before the
+    // boost 60 / 62 / 52 / 52 / 61 / 55 / 56 / 65%; with the boost and no compensation 98 / 99 / 96 / 68 / 89 /
+    // 60 / 68 / 72%). 60 fights here: sampling noise about +-6%.
+    for (var i = 0; i < maps.length; i++) {
+      final sim = Sim(refState(maps[i].bossPower))..s.mapIdx = i;
+      final w = sim.combatEstimate(i, 3, fights: 60).winRate;
+      expect(w, inInclusiveRange(0.30, 0.82), reason: '${maps[i].name}: ${(w * 100).round()}%');
     }
   });
 }

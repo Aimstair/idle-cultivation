@@ -139,7 +139,12 @@ class PlayBot {
         'alch': sim.skillLevel('alchemy'), 'mine': sim.skillLevel('mining'), 'maps': s.bossesCleared.length,
         'qiMax': s.qiMax.round(), 'hpMax': sim.hpMaxEff.round(),
       });
-      if (done != null && done()) return;
+      if (done != null && done()) {
+        // reached during the night: the next morning's check-in sees it (and spends what the night
+        // brought, so the stone check doesn't count a whole night of income as hoarded)
+        _checkIn();
+        return;
+      }
     }
   }
 

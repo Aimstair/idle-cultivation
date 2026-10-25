@@ -20,7 +20,8 @@ damage   = raw × mitig × elementMod × critMult × variance(0.95–1.05)
 ```
 - Basic attack `skillMult` = 1.0. Combat arts list their own (for example, Flying Sword 1.5).
 - The `ATK/(ATK+DEF)` mitigation means equal ATK and DEF gives 50% damage. DEF never fully blocks damage.
-- **Map monster hit size (M1 tuning, 2026-10-22):** zone monsters keep their ATK (so DEF matters as above), but each hit is scaled to **0.75 × the reference Tempering rate** of that zone, so a Battle step lasts about 1–3× its Train refill at every zone. Bosses, their adds and dungeons are not scaled.
+- **Map monster hit size (M1 tuning, 2026-10-22):** zone monsters keep their ATK (so DEF matters as above), but each hit is scaled to **0.75 × the reference Tempering rate** of that zone, so a Battle step lasts about 1–3× its (unboosted) Train refill at every zone; with the ×4 refill boost Train is 4× shorter, so a Battle step is now 4.6–11.5× its Train step (1.8 min on map 1 to ~80 min on map 8). Bosses, their adds and dungeons are not scaled.
+- **Refill-boost compensation (decided 2026-10-25, user: "raise enemy damage so battles stay as challenging as before the boost"):** base regen in Battle runs ×4 while HP is below Max (the [refill boost](../03-Economy.md)), so in a fight the hero heals an extra **(4 − 1) × 10% = 0.3 × Tempering per second**. Every enemy (zone monsters, bosses, adds, dungeon and Trial Tower foes) deals that back: it owes **0.3 × the reference body's Tempering rate** (the trailing body of A12's reference cultivator, no EXT) for each second of Battle spent below Max HP (the fight and the 1 s respawn gap before it), and adds what it owes to its **next landed hit**, flat, after DEF and the minimum damage (a dodge keeps it owed; a kill passes it to the next enemy). For the reference cultivator this cancels the boost in combat exactly: damage per fight, Battle steps, retreats, deaths and boss win rates are what they were before the boost, while the Train/Meditate refill after a retreat keeps its ×4. A body above the reference (more EXT) still heals a little more than it is charged. Tribulation strikes are not compensated (a 6.5 s fight: under 0.3% of Max HP). Code: `regenCompPerSecond` in `content/maps.dart`, `Enemy.compOwed` in `sim/combat.dart`.
 - **Minimum damage:** 1.
 - **Physical vs Qi damage:** basic attacks and Iron Sand Palm bonuses are *physical*. Combat arts are *Qi* damage. Body-stage resists apply to physical, element resists to Qi. (Both use the same formula. The split only matters for which bonuses apply.)
 
@@ -31,7 +32,7 @@ damage   = raw × mitig × elementMod × critMult × variance(0.95–1.05)
 | Crit Dmg | 150% | none | |
 | Dodge % | 0% | 60% | Checked before damage. Bosses ignore 50% of your Dodge |
 | Armor Pierce | 0% | 80% | Ignores that share of DEF |
-| HP regen in battle | **Base regen** = 10% of your Train (Tempering) rate | — | Always on, in every activity, but slow. It never grows Max HP. The main in-battle healing is Healing Pills, healing arts, healer pets, lifesteal, and Dragon King's Tide (on-kill) |
+| HP regen in battle | **Base regen** = 10% of your Train (Tempering) rate, ×4 below Max (refill boost) | — | Always on, in every activity, but slow. It never grows Max HP. In fights the ×4's extra is charged back by the enemies (A2, refill-boost compensation), so it heals like the plain 10%. The main in-battle healing is Healing Pills, healing arts, healer pets, lifesteal, and Dragon King's Tide (on-kill) |
 
 ## A4. Wu Xing (Five Elements)
 **Overcoming cycle** (damage): Wood → Earth → Water → Fire → Metal → Wood
@@ -79,7 +80,7 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 
 ## A7. HP Between Fights (shared pool)
 - **Maps:** **no heal between fights.** HP carries over from fight to fight, and it's the **same HP** as your Body pool. 1 s respawn delay. Statuses clear between fights.
-- **Only base regen in battle** ([02-Systems §0b](../02-Systems.md)): 10% of the Train/Meditate rate, always on, never grows max. The real in-battle healing is Healing Pills (auto-used from the pouch at the set threshold), healing arts, **healer pets**, lifesteal, and on-kill effects. Full recovery happens in **Train** (HP) and **Meditate** (Qi).
+- **Only base regen in battle** ([02-Systems §0b](../02-Systems.md)): 10% of the Train/Meditate rate (×4 below Max, but enemies charge the extra back: A2), always on, never grows max. The real in-battle healing is Healing Pills (auto-used from the pouch at the set threshold), healing arts, **healer pets**, lifesteal, and on-kill effects. Full recovery happens in **Train** (HP) and **Meditate** (Qi).
 - **Easy zones last longer:** in a zone you over-power, base regen and pets can nearly cover the damage you take, so you get many more fights before the retreat point. Nothing grows during battle, though.
 - **Dungeons and Trial Tower:** you **enter with your current HP and Qi** and they stay depleted afterwards ([04-Dungeons](04-Dungeons.md)). Statuses also carry between waves.
 - **Bosses:** a 60 s soft timer, then **Enrage**. 120 s hard timer, then the fight counts as a loss.
@@ -118,12 +119,13 @@ The element of a status follows its source: Fire → Burn, Wood → Poison, Wate
 TTK          = enemyHP / playerDPS            (DPS from simulated average, incl. arts & crits)
 fightTime    = max(TTK, 2 s) + 1 s respawn
 dmgPerFight  = simulated average HP lost per fight, minus in-battle healing (pills, healer pet, lifesteal)
-               − baseRegen × fightTime          (baseRegen = 10% of temperRate; slightly extends uptime)
+               − baseRegen × fightTime          (baseRegen = 10% of temperRate; slightly extends uptime. The ×4 boost's
+                                                  extra is charged back by the enemy's hits, A2, so net it stays 10%)
 
 Routine cycle (e.g. Battle → Train → repeat):
   fightsPerCycle = (Resume% − Retreat%) × MaxHP / dmgPerFight      (dmgPerFight ≤ 0 → never retreats)
   battleTime     = fightsPerCycle × fightTime
-  recoverTime    = (Resume% − Retreat%) × MaxHP / temperRate      (time in the Train step)
+  recoverTime    = (Resume% − Retreat%) × MaxHP / (4 × temperRate)  (time in the Train step; ×4 refill boost)
   + any Meditate step's fixed duration, plus Qi refill if arts were used
   uptime         = battleTime / cycleTime
 
