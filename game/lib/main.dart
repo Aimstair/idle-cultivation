@@ -12,21 +12,19 @@ import 'l10n/app_localizations.dart';
 
 void main() => bootstrap(const Env(Flavor.dev));
 
+void _immersive() => SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
 void bootstrap(Env env) {
   Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // edge to edge: the status and nav bars stay, see-through over the dark frame; the game sits between them
-  // (PhoneFrame's SafeArea)
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Color(0x00000000),
-    statusBarIconBrightness: Brightness.light,
-    statusBarBrightness: Brightness.dark,
-    systemNavigationBarColor: Color(0x00000000),
-    systemNavigationBarIconBrightness: Brightness.light,
-    systemNavigationBarContrastEnforced: false,
-  ));
+  // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment);
+  // hidden again when the app comes back and a little after a swipe brought them out
+  _immersive();
+  AppLifecycleListener(onResume: _immersive); // the binding keeps it
+  SystemChrome.setSystemUIChangeCallback((barsShown) async {
+    if (barsShown) Future.delayed(const Duration(seconds: 3), _immersive);
+  });
   runApp(const ProviderScope(child: IdleCultivationApp()));
 }
 
