@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/model.dart';
 import '../controller.dart';
+import '../services/boot.dart';
+import '../ui/screens/f00_launch.dart';
 import '../ui/screens/f01_hub.dart';
 import '../ui/screens/f02_train.dart';
 import '../ui/screens/f10_battle.dart';
@@ -53,11 +55,17 @@ import 'overlay_host.dart';
 
 GoRouter buildRouter(GameController g) {
   ShellDirector.attach(g); // tutorial, tips, starter offer, daily login (ui/vm/onboarding.dart)
+  // every start opens on the launch (F00: splash -> loading -> ready), which then goes to the Hub or the
+  // opening cutscene; dev board states (?board=, ?demo=) open their screen at once (services/boot.dart)
+  final launch = Boot.showLaunch;
   return GoRouter(
+      initialLocation: launch ? Boot.route : null,
+      overridePlatformDefaultLocation: launch,
       routes: [
         ShellRoute(
           builder: (context, state, child) => PhoneFrame(g, child: OverlayHost(g, child: child)),
           routes: [
+            GoRoute(path: Boot.route, pageBuilder: (c, s) => NoTransitionPage(child: F00Launch(g))),
             GoRoute(path: '/', pageBuilder: (c, s) => FadeRisePage(child: PlayScreen(g))),
             // Character (F30-F34) and the Sword Pavilion (F53); /gear is the Hub's Gear rail (= Equipment)
             GoRoute(path: '/gear', pageBuilder: (c, s) => FadeRisePage(child: F30Equipment(g))),

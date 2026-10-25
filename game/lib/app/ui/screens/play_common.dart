@@ -2,6 +2,7 @@
 // the toast lane, the hero placement, and the sheets their controls open.
 
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -117,7 +118,7 @@ class _HeroTapState extends State<HeroTap> with SingleTickerProviderStateMixin {
     final s = widget.g.state;
     final hint = s.activity == Activity.train ? 'tap_train' : 'tap_qi'; // the first-use tap hint is done
     if (!s.tipsSeen.contains(hint)) s.tipsSeen.add(hint);
-    widget.g.act((sm) => sm.tap());
+    widget.g.act((sm) => sm.tap(), sfx: 'tap_qi'); // every tap drips, even one that gains nothing (merges with tapGained's)
     if (!mounted || reduceMotion(context)) return;
     _now = _last = _secs;
     if (widget.ripple != null) {
@@ -220,7 +221,11 @@ List<Widget> tiles(GameController g, PlayVm vm, TileKind active) {
   ).positioned();
 }
 
-/// The F71 toast lane (level-up banner, tip, loot / notice stack, quest complete): ui/modals/f71_toasts.dart.
-/// [top] moves the whole lane on screens whose centre column sits lower or higher than the Hub's.
-Widget toastLane(GameController g, {double top = 176}) =>
-    Positioned.fill(child: Transform.translate(offset: Offset(0, top - 176), child: F71ToastLane(g)));
+/// The F71A toast lane (seal strips, tips, resource gains): ui/modals/f71_toasts.dart. The Hub (and
+/// Train, [at]) put the strip under the top bar and fly gains to its counters; other screens pass the
+/// [top] of their content (under the header and tabs): the strip sits 48 px above it, gains rise under it.
+Widget toastLane(GameController g, {double? top, ToastPlaces? at}) {
+  final strip = top == null ? 92.0 : math.max(72.0, top - 48);
+  return Positioned.fill(child: F71ToastLane(g,
+      at: at ?? (top == null ? ToastPlaces.hub : ToastPlaces(stripTop: strip, origin: Offset(195, strip + 110)))));
+}

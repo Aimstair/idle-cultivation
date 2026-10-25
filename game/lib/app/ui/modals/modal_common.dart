@@ -25,10 +25,10 @@ Widget closeAt(double left, double top, VoidCallback onTap, String label) =>
 /// The round back arrow at (8, 10) (F21 header).
 Widget backAt(VoidCallback onTap, String label) => Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: onTap, semantics: label));
 
-/// Closes [e] (and plays the tap), then rebuilds.
+/// Closes [e] (the queue plays the close sound), then rebuilds.
 void closeModal(GameController g, ModalEntry e) {
   g.modals.close(e);
-  g.act((_) {}, sfx: 'ui_tap');
+  g.act((_) {});
 }
 
 /// Ink copy on parchment (`.ink`, Nunito 700).

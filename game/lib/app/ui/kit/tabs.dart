@@ -28,6 +28,7 @@ class KitTabs extends StatelessWidget {
           Pressable(
             onTap: onSelect == null ? null : () => onSelect!(i),
             sink: 0,
+            sound: 'ui_tab',
             semantics: tabs[i].label,
             child: Opacity(
               opacity: i == selected ? 1 : .78,

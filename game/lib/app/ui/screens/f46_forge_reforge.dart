@@ -192,7 +192,7 @@ class _F46ForgeReforgeState extends State<F46ForgeReforge> {
         labelColor: K.tanDim2,
         dim: true,
         semantics: t.lfLockLabel(realmAbbr(7)),
-        onTap: () => lifeToast(g, t.lfLockLabel(realmAbbr(7))),
+        onTap: () => lifeToast(g, t.lfLockToast(realmAbbr(7))),
         child: Glyph(CraftGlyphs.lock, size: 22, color: K.white),
       )),
     ];

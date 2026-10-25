@@ -1,11 +1,11 @@
 {
-    "name": "idle_cultivation",
-    "short_name": "idle_cultivation",
+    "name": "Idle Cultivation",
+    "short_name": "Idle Cultivation",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1A0804",
+    "theme_color": "#1A0804",
+    "description": "A xianxia idle RPG: meditate, train, fight and break through to become the strongest again.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

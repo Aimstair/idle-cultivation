@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'app/env.dart';
 import 'app/providers.dart';
 import 'app/router/routes.dart';
+import 'app/services/boot.dart';
 import 'l10n/app_localizations.dart';
 
 void main() => bootstrap(const Env(Flavor.dev));
@@ -42,8 +43,10 @@ class _IdleCultivationAppState extends ConsumerState<IdleCultivationApp> with Ti
   void initState() {
     super.initState();
     g.router = router;
-    g.init(this).then((_) {
-      if (g.initialRoute != null) router.go(g.initialRoute!);
+    // the save loads while the splash shows; the launch screen (F00) waits for it and then routes itself
+    Boot.init = g.init(this).then((_) {
+      final launching = router.routerDelegate.currentConfiguration.uri.path == Boot.route;
+      if (g.initialRoute != null && !launching) router.go(g.initialRoute!);
     });
   }
 

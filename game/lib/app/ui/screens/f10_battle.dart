@@ -132,7 +132,7 @@ class _F10BattleState extends State<F10Battle> {
             context.push('/map/stage/${vm.map.n}');
           })),
           Positioned(right: 10, top: 9, child: _SettingsButton(on: settings, label: t.bvSettingsLabel, onTap: () {
-            g.audio.sfx('ui_tap');
+            g.audio.sfx(settings ? 'ui_close' : 'ui_open');
             setState(() => settings = !settings);
           })),
 

@@ -102,7 +102,7 @@ class _F13RegionState extends State<F13Region> {
           g.audio.sfx('ui_tap');
           context.push('/tower'); // F19
         } else {
-          g.act((sm) => sm.notice('info', sm.towerBlocked ?? ''), sfx: 'ui_error');
+          g.act((sm) => sm.notice('info', sm.towerBlocked ?? '', {'tone': 'error'}), sfx: 'ui_error');
         }
     }
   }
@@ -473,7 +473,7 @@ class _F13RegionState extends State<F13Region> {
             ? (beaten ? t.mpBossDefeated : t.bvBossAwaits)
             : t.mpZoneLine('${f + 1}', m.zones[f].name, '${sim.winsOn(i)[f]}', '$winsToClear');
     return Stack(children: [
-      Positioned.fill(child: GestureDetector(onTap: () => setState(() => selMap = null), behavior: HitTestBehavior.translucent)),
+      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => selMap = null), 'ui_close'), behavior: HitTestBehavior.translucent)),
       MapSheet(top: 690, height: 174, child: Semantics(label: t.mpPreviewLabel(m.name), child: Stack(children: [
         Positioned(left: 16, top: 12, right: 140, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -561,7 +561,7 @@ class _F13RegionState extends State<F13Region> {
     Widget k(String s, [Color c = K.tanDim2]) => Text(s.toUpperCase(), maxLines: 1, style: baloo(9, color: c, spacing: .6, height: 1.1));
     final action = gd.meditate ? t.mpMeditateHere : t.mpTrainHere;
     return Stack(children: [
-      Positioned.fill(child: GestureDetector(onTap: () => setState(() => selGround = null), behavior: HitTestBehavior.translucent)),
+      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => selGround = null), 'ui_close'), behavior: HitTestBehavior.translucent)),
       MapSheet(top: 536, height: 320, child: Semantics(label: gd.name, child: Stack(children: [
         Positioned(left: 16, right: 16, top: 12, child: Row(children: [
           Container(

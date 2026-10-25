@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'sound.dart';
 import 'tokens.dart';
 
 enum SliderTone { hp, hp2, qi, pill }
@@ -33,7 +34,9 @@ class KitSlider extends StatelessWidget {
     if (onChanged == null) return;
     var v = ((dx - 8) / cw).clamp(0.0, 1.0);
     v = (v / step).round() * step;
-    onChanged!(v.clamp(min, max));
+    final next = v.clamp(min, max);
+    if ((next - value).abs() > 1e-9) KitSound.play?.call('ui_tick'); // a soft wood tick per step
+    onChanged!(next);
   }
 
   @override

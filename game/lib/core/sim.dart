@@ -80,7 +80,10 @@ class Sim {
     events.add(SimEvent(type, d));
   }
 
-  void notice(String kind, String text) => emit('notice', {'kind': kind, 'text': text});
+  /// A toast line (F71A): [text] is the short line (about 4 words, '' for gains only); [extra] may carry
+  /// 'detail' (the long form, kept in the app's log), 'gains' ({stones|jade|qi|insight|item id: n}),
+  /// 'label' (what a screen reader says) and 'zone'.
+  void notice(String kind, String text, [Map<String, dynamic>? extra]) => emit('notice', {'kind': kind, 'text': text, ...?extra});
 
   // ------------------------------------------------------------------ derived stats
   int stacks(InjuryType t) => s.injuries.where((i) => i.type == t).length;
@@ -188,7 +191,7 @@ class Sim {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
-          notice('resume', 'HP full · back to battle');
+          notice('resume', 'Back to battle');
         }
       case Activity.train:
         _vesselHp(temperNow, bodyUnlocked, dt);
@@ -197,7 +200,7 @@ class Sim {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
-          notice('resume', 'HP full · back to battle');
+          notice('resume', 'Back to battle');
         }
       case Activity.battle:
         _vesselQi(qiRateNow * baseRegen, false, dt);
@@ -237,7 +240,7 @@ class Sim {
     if (!s.giftedFoundationPill && s.realm == 2 && s.level == 9) {
       s.giftedFoundationPill = true;
       addItem('foundation_pill', count: 1);
-      notice('gift', 'Elder\'s gift: a Foundation Pill');
+      notice('gift', 'Elder\'s gift', {'gains': {'foundation_pill': 1}, 'detail': 'Elder\'s gift: a Foundation Pill'});
     }
   }
 }

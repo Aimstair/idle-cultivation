@@ -129,7 +129,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
                       : t.lfAutoSalvageLockedLabel('${g.state.manualSalvages}', '$autoSalvageUnlockCount'),
                   onTap: () {
                     if (!sim.autoSalvageUnlocked) {
-                      return lifeToast(g, t.lfAutoSalvageLockedLabel('${g.state.manualSalvages}', '$autoSalvageUnlockCount'));
+                      return lifeToast(g, t.lfAutoSalvageToast('${g.state.manualSalvages}', '$autoSalvageUnlockCount'));
                     }
                     g.act((sm) => sm.setAutoSalvage(on: sm.s.autoSalvage['on'] != true), sfx: 'ui_toggle');
                   },
@@ -238,7 +238,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
       sink: 0,
       semantics: it.locked ? t.lfSalvageLockedLabel(vm.name(it)) : t.lfSalvagePickLabel(vm.name(it), vm.rarityName(it.rarity), '${it.def.tier}'),
       onTap: () {
-        if (it.locked) return lifeToast(g, t.lfSalvageLockedLabel(vm.name(it)));
+        if (it.locked) return lifeToast(g, t.lfLockedToast);
         g.audio.sfx('ui_tap');
         setState(() {
           _armed = false;
@@ -284,7 +284,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
     if (p.items == 0) return lifeToast(g, t.lfPickToSalvage);
     if (_confirmEarth && p.hasEarthPlus && !_armed) {
       setState(() => _armed = true);
-      return lifeToast(g, t.lfConfirmEarthToast('${p.items}'), sfx: 'ui_tap');
+      return lifeToast(g, t.lfConfirmEarthToast, sfx: 'ui_tap');
     }
     var n = 0;
     final uids = List.of(_pick);
@@ -293,7 +293,8 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
       _pick.clear();
       _armed = false;
     });
-    lifeToast(g, t.lfSalvaged('$n', fmtInt(p.stones), '${p.refining}'), sfx: 'ui_confirm');
+    // the strip says how many; Spirit Stones and Refining Stones fly to the hero's counters (F71A)
+    lifeToast(g, t.lfSalvaged('$n'), sfx: 'ui_confirm', tone: 'progress', gains: {'stones': p.stones, 'refining_stone': p.refining});
   }
 }
 

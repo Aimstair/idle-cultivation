@@ -221,8 +221,9 @@ class SheetAction {
 
 /// A small kit panel (rosewood, gold rim) with a title, a line of copy and up to four actions; used by
 /// the plot and incubator taps (prices show only here, after the tap: no affordability hints).
-Future<void> actionSheet(BuildContext context, {required String title, String? body, required List<SheetAction> actions, String? close}) =>
-    showGeneralDialog(
+Future<void> actionSheet(BuildContext context, {required String title, String? body, required List<SheetAction> actions, String? close}) {
+  KitSound.play?.call('ui_open');
+  return showGeneralDialog(
       context: context,
       barrierDismissible: true,
       barrierLabel: close ?? 'Close',
@@ -264,6 +265,7 @@ Future<void> actionSheet(BuildContext context, {required String title, String? b
         ]),
       )),
     );
+}
 
 /// A column centred in its box that may overflow it evenly on both sides, like the boards' CSS flex
 /// centring (the F38 cards pack a little more than their inner height).

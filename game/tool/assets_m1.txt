@@ -200,13 +200,12 @@ char art/monsters/B[1-4].png
 char art/monsters/m0[1-8]_*.png
 char art/monsters/d1_*.png
 
-# --- Audio: all music, stingers and ambience; all SFX except the M2 life skills and pets ---
+# --- Audio: all music, stingers and ambience; all SFX except the unused life skills (fishing, cooking, woodcutting) ---
+# (pets and the Spirit Fields' harvest are in: the app has those screens, and every action sounds, 11-Audio §6)
 audio audio_ogg/music/*.ogg
 audio audio_ogg/stingers/*.ogg
 audio audio_ogg/ambience/*.ogg
 audio audio_ogg/sfx/*.ogg
 -audio audio_ogg/sfx/fish_*.ogg
 -audio audio_ogg/sfx/cook_*.ogg
--audio audio_ogg/sfx/harvest.ogg
 -audio audio_ogg/sfx/wood_chop.ogg
--audio audio_ogg/sfx/pet_*.ogg

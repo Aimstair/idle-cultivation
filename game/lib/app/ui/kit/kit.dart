@@ -23,6 +23,7 @@ export 'rail.dart';
 export 'seals.dart';
 export 'slider.dart';
 export 'slots.dart';
+export 'sound.dart';
 export 'tabs.dart';
 export 'tap.dart';
 export 'text.dart';

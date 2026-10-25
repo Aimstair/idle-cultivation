@@ -83,7 +83,7 @@ extension SimGear on Sim {
     if (bagFull) {
       _salvageGains(it);
       emit('autoSalvaged', {'id': defId, 'r': rarity.index, 'bagFull': true});
-      notice('bagFull', 'Bag full · ${displayName(it)} salvaged');
+      notice('bagFull', 'Bag full · salvaged', {'detail': 'Bag full · ${displayName(it)} salvaged'});
       return null;
     }
     s.bag.add(it);
@@ -556,7 +556,7 @@ extension SimGear on Sim {
     emit('salvage', {'uid': uid, 'id': it.defId});
     if (s.manualSalvages == autoSalvageUnlockCount) {
       emit('autoSalvageUnlocked');
-      notice('unlock', "Hoarder's Regret · Auto-salvage unlocked");
+      notice('unlock', 'Auto-salvage unlocked', {'detail': "Hoarder's Regret · Auto-salvage unlocked"});
     }
     return true;
   }
@@ -611,7 +611,7 @@ extension SimGear on Sim {
       if (s.injuries.isEmpty) return false;
       s.injuries.clear();
       removeItem(defId, 1);
-      notice('heal', 'Meridians mended · all injuries cleared');
+      notice('heal', 'Injuries healed', {'detail': 'Meridians mended · all injuries cleared'});
       return true;
     }
     if (d.hpPct > 0) {
@@ -644,7 +644,7 @@ extension SimGear on Sim {
       final v = 50 * tierStones[maps[1].bossTier];
       s.stones += v;
       emit('treasureMap', {'stones': v});
-      notice('loot', 'Treasure map · +${v.round()} Spirit Stones');
+      notice('loot', '', {'gains': {'stones': v}, 'detail': 'Treasure map · +${v.round()} Spirit Stones'});
       return true;
     }
     return usePill(defId);

@@ -102,7 +102,7 @@ class _F60RoutineState extends State<F60Routine> {
             Positioned(left: 12, top: 472, width: 366, height: 56, child: Pressable(
               sink: 0,
               semantics: t.lfStep4Label,
-              onTap: () => lifeToast(g, t.lfStep4Label),
+              onTap: () => lifeToast(g, t.lfStep4Toast),
               child: Opacity(opacity: .78, child: KitCard(child: Stack(clipBehavior: Clip.none, children: [
                 Positioned(left: -1, top: -1, child: Container(
                   width: 34,

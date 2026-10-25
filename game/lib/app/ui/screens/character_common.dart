@@ -49,9 +49,9 @@ bool hasRoute(BuildContext context, String path) {
   return walk(GoRouter.of(context).configuration.routes);
 }
 
-/// Shows a short toast through the sim's notice lane (F71 frame).
+/// Shows a short toast through the sim's notice lane (F71A strip; the error sound takes the muted seal).
 void toast(GameController g, String text, {String kind = 'info', String sfx = 'ui_error'}) =>
-    g.act((sm) => sm.notice(kind, text), sfx: sfx);
+    g.act((sm) => sm.notice(kind, text, {if (sfx == 'ui_error') 'tone': 'error'}), sfx: sfx);
 
 class CharacterPage extends StatelessWidget {
   final GameController g;

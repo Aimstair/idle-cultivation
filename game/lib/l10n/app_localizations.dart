@@ -93,6 +93,156 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
+  /// F00 launch wordmark (the game's name)
+  ///
+  /// In en, this message translates to:
+  /// **'Idle Cultivation'**
+  String get lcTitle;
+
+  /// F00 launch tagline under the wordmark (capitals)
+  ///
+  /// In en, this message translates to:
+  /// **'BECOME THE STRONGEST AGAIN'**
+  String get lcTagline;
+
+  /// F00 loading panel banner; keep the hanzi 聚气 (simplified: the brush font has no traditional forms)
+  ///
+  /// In en, this message translates to:
+  /// **'聚气 · Gathering qi'**
+  String get lcBanner;
+
+  /// F00 loading status: reading the save
+  ///
+  /// In en, this message translates to:
+  /// **'Recalling your path…'**
+  String get lcStatusSave;
+
+  /// F00 loading status: loading the backdrop and hero
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the meridians…'**
+  String get lcStatusScene;
+
+  /// F00 loading status: loading the first screen
+  ///
+  /// In en, this message translates to:
+  /// **'Circulating qi…'**
+  String get lcStatusScreen;
+
+  /// F00 loading status: fonts and sounds
+  ///
+  /// In en, this message translates to:
+  /// **'Tuning the guqin…'**
+  String get lcStatusSound;
+
+  /// F00 loading status: done
+  ///
+  /// In en, this message translates to:
+  /// **'Qi gathered'**
+  String get lcStatusDone;
+
+  /// F00 loading status after 12 s
+  ///
+  /// In en, this message translates to:
+  /// **'Still gathering… slow connection'**
+  String get lcStatusSlow;
+
+  /// F00 loading status when a required file failed to load
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the sect'**
+  String get lcStatusFailed;
+
+  /// F00 retry button
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get lcRetry;
+
+  /// F00 qi bar semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Loading, {pct} percent'**
+  String lcLoadingLabel(String pct);
+
+  /// F00 tip seal (one hanzi, simplified 诀 = 訣: secret, knack)
+  ///
+  /// In en, this message translates to:
+  /// **'诀'**
+  String get lcTipSeal;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Every tap is one second of meditation. Tap often, cultivate faster.'**
+  String get lcTip1;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Win 20 fights to clear a zone. Clearing Zone 3 calls out the boss.'**
+  String get lcTip2;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Losing a fight resets the zone to 0/20. Retreating keeps your progress.'**
+  String get lcTip3;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Away from the game, you keep cultivating for up to 8 hours.'**
+  String get lcTip4;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'A failed breakthrough roll gives Insight, and the next try is more likely to succeed.'**
+  String get lcTip5;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'A better Cultivation Ground multiplies your Qi. Choose one on the map.'**
+  String get lcTip6;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Training tempers the body: every new layer raises your HP.'**
+  String get lcTip7;
+
+  /// F00 loading tip
+  ///
+  /// In en, this message translates to:
+  /// **'Set a Routine and your cultivator fights, trains and rests without you.'**
+  String get lcTip8;
+
+  /// F00 enter button hanzi (enter meditation)
+  ///
+  /// In en, this message translates to:
+  /// **'入定'**
+  String get lcEnterGlyph;
+
+  /// F00 enter button
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to enter'**
+  String get lcEnter;
+
+  /// F00 enter button semantics
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to enter the game'**
+  String get lcEnterLabel;
+
+  /// F00 version line
+  ///
+  /// In en, this message translates to:
+  /// **'v{version}'**
+  String lcVersion(String version);
+
   /// Back
   ///
   /// In en, this message translates to:
@@ -384,7 +534,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Put a worker on a node first'**
+  /// **'Assign a worker first'**
   String get lfFocusNeedsJob;
 
   /// F41 action
@@ -576,13 +726,13 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'{node} ×200 added to the queue'**
+  /// **'{node} ×200 queued'**
   String lfQueuedToast(String node);
 
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'The queue is full ({max} jobs)'**
+  /// **'Queue full ({max})'**
   String lfQueueFull(String max);
 
   /// F41 perk
@@ -894,7 +1044,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'The {furnace} brews {n} at a time'**
+  /// **'{furnace}: {n} per brew'**
   String lfBatchMax(String furnace, String n);
 
   /// F42 action
@@ -954,7 +1104,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Every worker is busy: free one on the Workers screen'**
+  /// **'All workers busy'**
   String get lfAllBusy;
 
   /// Toast
@@ -966,7 +1116,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'{name} added to the queue'**
+  /// **'{name} queued'**
   String lfQueuedToastShort(String name);
 
   /// F43 title
@@ -1164,7 +1314,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Not enough Spirit Stones or Refining Stones'**
+  /// **'Not enough stones'**
   String get lfStrikeShort;
 
   /// Toast
@@ -1176,7 +1326,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'The strike failed · still +{n}'**
+  /// **'Strike failed · +{n}'**
   String lfStrikeFail(String n);
 
   /// Toast
@@ -1392,7 +1542,7 @@ abstract class L10n {
   /// F46 card
   ///
   /// In en, this message translates to:
-  /// **'This piece has no affix to reforge'**
+  /// **'No affix to reforge'**
   String get lfNoAffixes;
 
   /// Accessibility
@@ -1698,14 +1848,14 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Earth or better in the pile: tap Salvage again to salvage {n} items'**
-  String lfConfirmEarthToast(String n);
+  /// **'Earth gear · tap again'**
+  String get lfConfirmEarthToast;
 
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Salvaged {n} · +{stones} Spirit Stones · +{ref} Refining Stones'**
-  String lfSalvaged(String n, String stones, String ref);
+  /// **'Salvaged {n}'**
+  String lfSalvaged(String n);
 
   /// F23 title
   ///
@@ -1956,8 +2106,8 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Life {n} begins · Qi rate {qi} · Body {body}'**
-  String lfLifeBeginsToast(String n, String qi, String body);
+  /// **'Life {n} begins'**
+  String lfLifeBeginsToast(String n);
 
   /// F23 animation
   ///
@@ -2226,7 +2376,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'A Routine needs at least one step'**
+  /// **'One step minimum'**
   String get lfOneStepMin;
 
   /// F60 step
@@ -3090,7 +3240,7 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Thank you! Purchase complete.'**
+  /// **'Purchase complete'**
   String get shThanks;
 
   /// Shell boards F50-F67
@@ -3102,25 +3252,25 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'The purchase could not be granted.'**
+  /// **'Purchase failed'**
   String get shFailed;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'You already own this.'**
+  /// **'Already owned'**
   String get shOwned;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Purchases checked · all up to date'**
+  /// **'Purchases restored'**
   String get shRestored;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'No more today · back after the daily reset'**
+  /// **'No more today'**
   String get shAdCapped;
 
   /// Shell boards F50-F67
@@ -3894,7 +4044,7 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Memory Fragment I · \"Once, I stood above all under heaven.\"'**
+  /// **'Memory Fragment I'**
   String get tuMemory1;
 
   /// Shell boards F50-F67
@@ -3924,37 +4074,37 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Workers keep going whatever you\'re doing.'**
+  /// **'Workers never stop'**
   String get tuTipWorkers;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'The Sword Pavilion sells basic swords for Spirit Stones.'**
+  /// **'Swords for Spirit Stones'**
   String get tuTipPavilion;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Bag nearly full, set up auto-salvage.'**
+  /// **'Bag nearly full'**
   String get tuTipBag;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'You\'ve been retreating a lot. Try an easier zone, a healer pet, or Healing Pills.'**
+  /// **'Try an easier zone'**
   String get tuTipLosses;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'HP not full, postpone the tribulation and refill.'**
+  /// **'Refill HP first'**
   String get tuTipTribHp;
 
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Accessories roll 1–3 random stats. Check each one.'**
+  /// **'Check your new accessory'**
   String get tuTipAccessory;
 
   /// Round close button (modals F03-F71)
@@ -5730,13 +5880,13 @@ abstract class L10n {
   /// Tip (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'A better Meditation Site is unlocked. Switch?'**
+  /// **'Better site unlocked'**
   String get tipBetterSite;
 
   /// Tip (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'A better Training Ground is unlocked. Switch?'**
+  /// **'Better ground unlocked'**
   String get tipBetterGround;
 
   /// Tip button (modals F03-F71)
@@ -5748,7 +5898,7 @@ abstract class L10n {
   /// Tip (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Your body is behind your realm, train before your tribulation.'**
+  /// **'Body lags · train first'**
   String get tipBodyWeak;
 
   /// Toast (modals F03-F71)
@@ -5760,8 +5910,56 @@ abstract class L10n {
   /// Toast button (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Claim ›'**
+  /// **'Claim'**
   String get toastClaim;
+
+  /// F71A progress strip: an unlock without a card
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlocked'**
+  String toastUnlocked(String name);
+
+  /// F71A progress strip: an achievement is complete (tap to claim)
+  ///
+  /// In en, this message translates to:
+  /// **'Honour earned'**
+  String get toastHonourDone;
+
+  /// F71A screen-reader label of the quest strip
+  ///
+  /// In en, this message translates to:
+  /// **'{quest} complete, tap to claim'**
+  String toastQuestLabel(String quest);
+
+  /// F42 furnace pill tap (toast, about 4 words)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · +{success}% success'**
+  String lfFurnaceToast(String name, String success);
+
+  /// F46 lock affixes tap (toast)
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at {realm} 1'**
+  String lfLockToast(String realm);
+
+  /// F47 auto-salvage locked tap (toast; Hoarder's Regret)
+  ///
+  /// In en, this message translates to:
+  /// **'Salvage {n}/{max} by hand'**
+  String lfAutoSalvageToast(String n, String max);
+
+  /// F47 locked item tap (toast)
+  ///
+  /// In en, this message translates to:
+  /// **'Locked · never salvaged'**
+  String get lfLockedToast;
+
+  /// F60 step 4 locked tap (toast; the Karma perk)
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Disciplined Routine'**
+  String get lfStep4Toast;
 
   /// F54 header
   ///
@@ -5832,7 +6030,7 @@ abstract class L10n {
   /// Toast after tapping Reroll
   ///
   /// In en, this message translates to:
-  /// **'Tap › on a quest to reroll it'**
+  /// **'Tap › to reroll'**
   String get qsRerollPick;
 
   /// Toast
@@ -7122,7 +7320,7 @@ abstract class L10n {
   /// Toast for screens not in this build
   ///
   /// In en, this message translates to:
-  /// **'{system} opens in a later update'**
+  /// **'{system}: coming soon'**
   String chComingLater(String system);
 
   /// F30 title
@@ -7200,7 +7398,7 @@ abstract class L10n {
   /// Toast when tapping a locked loadout
   ///
   /// In en, this message translates to:
-  /// **'Loadouts arrive in a later update'**
+  /// **'Loadouts: coming soon'**
   String get chLoadoutsLater;
 
   /// Label under the sword multiplier (F30)
@@ -7272,7 +7470,7 @@ abstract class L10n {
   /// Locked Pendant card
   ///
   /// In en, this message translates to:
-  /// **'The Pendant slot opens at {realm} 1'**
+  /// **'Pendant slot: {realm} 1'**
   String chPendantSlotOpens(String realm);
 
   /// Accessory stat count (F30)
@@ -7548,13 +7746,13 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'The strike failed · +{level} kept'**
+  /// **'Strike failed · +{level}'**
   String chEnhanceFail(String level);
 
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Not enough Spirit Stones or Refining Stones'**
+  /// **'Not enough stones'**
   String get chEnhanceShort;
 
   /// Button
@@ -7578,7 +7776,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Unequip it first to salvage it'**
+  /// **'Unequip it first'**
   String get chSalvageEquipped;
 
   /// Toast
@@ -7602,7 +7800,7 @@ abstract class L10n {
   /// Toast until the Forge screen exists
   ///
   /// In en, this message translates to:
-  /// **'Reforge at the Forge (opens at Foundation Establishment 1)'**
+  /// **'Reforge at the Forge'**
   String get chReforgeAtForge;
 
   /// F31 box label (shown uppercase)
@@ -7818,7 +8016,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'{per} Manual Fragments make a manual'**
+  /// **'Needs {per} Manual Fragments'**
   String chFragmentsNeed(String per);
 
   /// Toast
@@ -7902,7 +8100,7 @@ abstract class L10n {
   /// F33 locked slot accessibility label
   ///
   /// In en, this message translates to:
-  /// **'Slot {n}: locked, unlocks at {at}'**
+  /// **'Slot {n} opens at {at}'**
   String chArtSlotLocked(String n, String at);
 
   /// F33 locked slot name
@@ -8280,7 +8478,7 @@ abstract class L10n {
   /// Toast
   ///
   /// In en, this message translates to:
-  /// **'Nothing to restore right now'**
+  /// **'Nothing to restore'**
   String get chCannotUseNow;
 
   /// F34 slot purchase card
@@ -10344,7 +10542,7 @@ abstract class L10n {
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
   /// In en, this message translates to:
-  /// **'Pet skins open with Pets at Nascent Soul 1'**
+  /// **'Opens at Nascent Soul 1'**
   String get cosPetsLocked;
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
@@ -10392,7 +10590,7 @@ abstract class L10n {
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
   /// In en, this message translates to:
-  /// **'The event has ended'**
+  /// **'Event ended'**
   String get evEnded;
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
@@ -10650,7 +10848,7 @@ abstract class L10n {
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
   /// In en, this message translates to:
-  /// **'Top-ups open in the event\'s last 3 days'**
+  /// **'Top-ups: last 3 days'**
   String get evTopUpLocked;
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
@@ -11136,7 +11334,7 @@ abstract class L10n {
   /// F24 toast
   ///
   /// In en, this message translates to:
-  /// **'Not enough Karma · {n} needed'**
+  /// **'{n} more Karma needed'**
   String kmNotEnough(String n);
 
   /// F24 toast after learning
@@ -12186,7 +12384,7 @@ abstract class L10n {
   /// F37
   ///
   /// In en, this message translates to:
-  /// **'No Spirit Beast Eggs yet: they drop in Beast Valley (D3).'**
+  /// **'Eggs drop in Beast Valley'**
   String get ptNoEggs;
 
   /// F37
@@ -12636,7 +12834,7 @@ abstract class L10n {
   /// F38
   ///
   /// In en, this message translates to:
-  /// **'Meet every requirement on the Evolve card first'**
+  /// **'Requirements not met'**
   String get ptEvolveNeeds;
 
   /// F38
@@ -12666,7 +12864,7 @@ abstract class L10n {
   /// F38
   ///
   /// In en, this message translates to:
-  /// **'At the stage cap: evolve to keep growing'**
+  /// **'Stage cap · evolve'**
   String get ptAtCapToast;
 
   /// F38
@@ -12834,7 +13032,7 @@ abstract class L10n {
   /// F44
   ///
   /// In en, this message translates to:
-  /// **'No empty plot for that seed'**
+  /// **'No empty plot'**
   String get fdNoEmpty;
 
   /// F44
@@ -12846,19 +13044,19 @@ abstract class L10n {
   /// F44
   ///
   /// In en, this message translates to:
-  /// **'Every growing plot is already tended'**
+  /// **'All plots tended'**
   String get fdNothingToTend;
 
   /// F44
   ///
   /// In en, this message translates to:
-  /// **'No Pill Residue: failed alchemy brews leave some'**
+  /// **'No Pill Residue'**
   String get fdNoResidue;
 
   /// F44
   ///
   /// In en, this message translates to:
-  /// **'No growing plot without Residue'**
+  /// **'No plot to fertilize'**
   String get fdNothingToFertilize;
 
   /// F44

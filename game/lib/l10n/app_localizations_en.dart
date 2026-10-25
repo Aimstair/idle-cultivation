@@ -10,6 +10,93 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
+  String get lcTitle => 'Idle Cultivation';
+
+  @override
+  String get lcTagline => 'BECOME THE STRONGEST AGAIN';
+
+  @override
+  String get lcBanner => '聚气 · Gathering qi';
+
+  @override
+  String get lcStatusSave => 'Recalling your path…';
+
+  @override
+  String get lcStatusScene => 'Opening the meridians…';
+
+  @override
+  String get lcStatusScreen => 'Circulating qi…';
+
+  @override
+  String get lcStatusSound => 'Tuning the guqin…';
+
+  @override
+  String get lcStatusDone => 'Qi gathered';
+
+  @override
+  String get lcStatusSlow => 'Still gathering… slow connection';
+
+  @override
+  String get lcStatusFailed => 'Can\'t reach the sect';
+
+  @override
+  String get lcRetry => 'Retry';
+
+  @override
+  String lcLoadingLabel(String pct) {
+    return 'Loading, $pct percent';
+  }
+
+  @override
+  String get lcTipSeal => '诀';
+
+  @override
+  String get lcTip1 =>
+      'Every tap is one second of meditation. Tap often, cultivate faster.';
+
+  @override
+  String get lcTip2 =>
+      'Win 20 fights to clear a zone. Clearing Zone 3 calls out the boss.';
+
+  @override
+  String get lcTip3 =>
+      'Losing a fight resets the zone to 0/20. Retreating keeps your progress.';
+
+  @override
+  String get lcTip4 =>
+      'Away from the game, you keep cultivating for up to 8 hours.';
+
+  @override
+  String get lcTip5 =>
+      'A failed breakthrough roll gives Insight, and the next try is more likely to succeed.';
+
+  @override
+  String get lcTip6 =>
+      'A better Cultivation Ground multiplies your Qi. Choose one on the map.';
+
+  @override
+  String get lcTip7 =>
+      'Training tempers the body: every new layer raises your HP.';
+
+  @override
+  String get lcTip8 =>
+      'Set a Routine and your cultivator fights, trains and rests without you.';
+
+  @override
+  String get lcEnterGlyph => '入定';
+
+  @override
+  String get lcEnter => 'Tap to enter';
+
+  @override
+  String get lcEnterLabel => 'Tap to enter the game';
+
+  @override
+  String lcVersion(String version) {
+    return 'v$version';
+  }
+
+  @override
   String get lfBack => 'Back';
 
   @override
@@ -202,7 +289,7 @@ class L10nEn extends L10n {
   String get lfFocusRareLabel => 'Switch focus to rare yield';
 
   @override
-  String get lfFocusNeedsJob => 'Put a worker on a node first';
+  String get lfFocusNeedsJob => 'Assign a worker first';
 
   @override
   String get lfMiningNow => 'Mining…';
@@ -350,12 +437,12 @@ class L10nEn extends L10n {
 
   @override
   String lfQueuedToast(String node) {
-    return '$node ×200 added to the queue';
+    return '$node ×200 queued';
   }
 
   @override
   String lfQueueFull(String max) {
-    return 'The queue is full ($max jobs)';
+    return 'Queue full ($max)';
   }
 
   @override
@@ -586,7 +673,7 @@ class L10nEn extends L10n {
 
   @override
   String lfBatchMax(String furnace, String n) {
-    return 'The $furnace brews $n at a time';
+    return '$furnace: $n per brew';
   }
 
   @override
@@ -627,8 +714,7 @@ class L10nEn extends L10n {
   String get lfRepeatLabel => 'Repeat until the ingredients run out';
 
   @override
-  String get lfAllBusy =>
-      'Every worker is busy: free one on the Workers screen';
+  String get lfAllBusy => 'All workers busy';
 
   @override
   String lfAlreadyBrewing(String name) {
@@ -637,7 +723,7 @@ class L10nEn extends L10n {
 
   @override
   String lfQueuedToastShort(String name) {
-    return '$name added to the queue';
+    return '$name queued';
   }
 
   @override
@@ -778,7 +864,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get lfStrikeShort => 'Not enough Spirit Stones or Refining Stones';
+  String get lfStrikeShort => 'Not enough stones';
 
   @override
   String lfStrikeOk(String name) {
@@ -787,7 +873,7 @@ class L10nEn extends L10n {
 
   @override
   String lfStrikeFail(String n) {
-    return 'The strike failed · still +$n';
+    return 'Strike failed · +$n';
   }
 
   @override
@@ -939,7 +1025,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get lfNoAffixes => 'This piece has no affix to reforge';
+  String get lfNoAffixes => 'No affix to reforge';
 
   @override
   String lfRerollHeadLabel(String stat, String value, String range) {
@@ -1145,13 +1231,11 @@ class L10nEn extends L10n {
   }
 
   @override
-  String lfConfirmEarthToast(String n) {
-    return 'Earth or better in the pile: tap Salvage again to salvage $n items';
-  }
+  String get lfConfirmEarthToast => 'Earth gear · tap again';
 
   @override
-  String lfSalvaged(String n, String stones, String ref) {
-    return 'Salvaged $n · +$stones Spirit Stones · +$ref Refining Stones';
+  String lfSalvaged(String n) {
+    return 'Salvaged $n';
   }
 
   @override
@@ -1312,8 +1396,8 @@ class L10nEn extends L10n {
   }
 
   @override
-  String lfLifeBeginsToast(String n, String qi, String body) {
-    return 'Life $n begins · Qi rate $qi · Body $body';
+  String lfLifeBeginsToast(String n) {
+    return 'Life $n begins';
   }
 
   @override
@@ -1483,7 +1567,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get lfOneStepMin => 'A Routine needs at least one step';
+  String get lfOneStepMin => 'One step minimum';
 
   @override
   String get lfAddStep => 'Add a step';
@@ -1995,22 +2079,22 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get shThanks => 'Thank you! Purchase complete.';
+  String get shThanks => 'Purchase complete';
 
   @override
   String get shPending => 'Purchase pending…';
 
   @override
-  String get shFailed => 'The purchase could not be granted.';
+  String get shFailed => 'Purchase failed';
 
   @override
-  String get shOwned => 'You already own this.';
+  String get shOwned => 'Already owned';
 
   @override
-  String get shRestored => 'Purchases checked · all up to date';
+  String get shRestored => 'Purchases restored';
 
   @override
-  String get shAdCapped => 'No more today · back after the daily reset';
+  String get shAdCapped => 'No more today';
 
   @override
   String get shAdLater => 'Not available yet';
@@ -2434,8 +2518,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get tuMemory1 =>
-      'Memory Fragment I · \"Once, I stood above all under heaven.\"';
+  String get tuMemory1 => 'Memory Fragment I';
 
   @override
   String tuMonthlyLogin(int n) {
@@ -2452,25 +2535,22 @@ class L10nEn extends L10n {
   String get tuBag => 'Bag';
 
   @override
-  String get tuTipWorkers => 'Workers keep going whatever you\'re doing.';
+  String get tuTipWorkers => 'Workers never stop';
 
   @override
-  String get tuTipPavilion =>
-      'The Sword Pavilion sells basic swords for Spirit Stones.';
+  String get tuTipPavilion => 'Swords for Spirit Stones';
 
   @override
-  String get tuTipBag => 'Bag nearly full, set up auto-salvage.';
+  String get tuTipBag => 'Bag nearly full';
 
   @override
-  String get tuTipLosses =>
-      'You\'ve been retreating a lot. Try an easier zone, a healer pet, or Healing Pills.';
+  String get tuTipLosses => 'Try an easier zone';
 
   @override
-  String get tuTipTribHp => 'HP not full, postpone the tribulation and refill.';
+  String get tuTipTribHp => 'Refill HP first';
 
   @override
-  String get tuTipAccessory =>
-      'Accessories roll 1–3 random stats. Check each one.';
+  String get tuTipAccessory => 'Check your new accessory';
 
   @override
   String get mClose => 'Close';
@@ -3693,23 +3773,56 @@ class L10nEn extends L10n {
   String get toastAuto => 'Auto';
 
   @override
-  String get tipBetterSite => 'A better Meditation Site is unlocked. Switch?';
+  String get tipBetterSite => 'Better site unlocked';
 
   @override
-  String get tipBetterGround => 'A better Training Ground is unlocked. Switch?';
+  String get tipBetterGround => 'Better ground unlocked';
 
   @override
   String get tipSwitch => 'Switch';
 
   @override
-  String get tipBodyWeak =>
-      'Your body is behind your realm, train before your tribulation.';
+  String get tipBodyWeak => 'Body lags · train first';
 
   @override
   String get toastQuestDone => 'Quest complete';
 
   @override
-  String get toastClaim => 'Claim ›';
+  String get toastClaim => 'Claim';
+
+  @override
+  String toastUnlocked(String name) {
+    return '$name unlocked';
+  }
+
+  @override
+  String get toastHonourDone => 'Honour earned';
+
+  @override
+  String toastQuestLabel(String quest) {
+    return '$quest complete, tap to claim';
+  }
+
+  @override
+  String lfFurnaceToast(String name, String success) {
+    return '$name · +$success% success';
+  }
+
+  @override
+  String lfLockToast(String realm) {
+    return 'Opens at $realm 1';
+  }
+
+  @override
+  String lfAutoSalvageToast(String n, String max) {
+    return 'Salvage $n/$max by hand';
+  }
+
+  @override
+  String get lfLockedToast => 'Locked · never salvaged';
+
+  @override
+  String get lfStep4Toast => 'Needs Disciplined Routine';
 
   @override
   String get qsTitle => 'Quests';
@@ -3751,7 +3864,7 @@ class L10nEn extends L10n {
   String get qsRerollNone => 'No rerolls';
 
   @override
-  String get qsRerollPick => 'Tap › on a quest to reroll it';
+  String get qsRerollPick => 'Tap › to reroll';
 
   @override
   String get qsRerollCancel => 'Reroll off';
@@ -4619,7 +4732,7 @@ class L10nEn extends L10n {
 
   @override
   String chComingLater(String system) {
-    return '$system opens in a later update';
+    return '$system: coming soon';
   }
 
   @override
@@ -4665,7 +4778,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get chLoadoutsLater => 'Loadouts arrive in a later update';
+  String get chLoadoutsLater => 'Loadouts: coming soon';
 
   @override
   String get chDamageCaps => 'DAMAGE';
@@ -4716,7 +4829,7 @@ class L10nEn extends L10n {
 
   @override
   String chPendantSlotOpens(String realm) {
-    return 'The Pendant slot opens at $realm 1';
+    return 'Pendant slot: $realm 1';
   }
 
   @override
@@ -4906,11 +5019,11 @@ class L10nEn extends L10n {
 
   @override
   String chEnhanceFail(String level) {
-    return 'The strike failed · +$level kept';
+    return 'Strike failed · +$level';
   }
 
   @override
-  String get chEnhanceShort => 'Not enough Spirit Stones or Refining Stones';
+  String get chEnhanceShort => 'Not enough stones';
 
   @override
   String get chSalvage => 'Salvage';
@@ -4926,7 +5039,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get chSalvageEquipped => 'Unequip it first to salvage it';
+  String get chSalvageEquipped => 'Unequip it first';
 
   @override
   String get chSalvageLocked => 'Locked items are never salvaged';
@@ -4939,8 +5052,7 @@ class L10nEn extends L10n {
   String get chReforgeLabel => 'Reforge one stat (Reforge I)';
 
   @override
-  String get chReforgeAtForge =>
-      'Reforge at the Forge (opens at Foundation Establishment 1)';
+  String get chReforgeAtForge => 'Reforge at the Forge';
 
   @override
   String get chCombatPower => 'Combat Power';
@@ -5072,7 +5184,7 @@ class L10nEn extends L10n {
 
   @override
   String chFragmentsNeed(String per) {
-    return '$per Manual Fragments make a manual';
+    return 'Needs $per Manual Fragments';
   }
 
   @override
@@ -5138,7 +5250,7 @@ class L10nEn extends L10n {
 
   @override
   String chArtSlotLocked(String n, String at) {
-    return 'Slot $n: locked, unlocks at $at';
+    return 'Slot $n opens at $at';
   }
 
   @override
@@ -5389,7 +5501,7 @@ class L10nEn extends L10n {
   String get chUseItem => 'Use';
 
   @override
-  String get chCannotUseNow => 'Nothing to restore right now';
+  String get chCannotUseNow => 'Nothing to restore';
 
   @override
   String get chBagExpandTitle => 'Expand the bag';
@@ -6777,7 +6889,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get cosPetsLocked => 'Pet skins open with Pets at Nascent Soul 1';
+  String get cosPetsLocked => 'Opens at Nascent Soul 1';
 
   @override
   String cosSemWorn(String name) {
@@ -6811,7 +6923,7 @@ class L10nEn extends L10n {
   String get evEndedShort => 'Ended';
 
   @override
-  String get evEnded => 'The event has ended';
+  String get evEnded => 'Event ended';
 
   @override
   String get evExSetName => 'Opening Ceremony';
@@ -6971,7 +7083,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get evTopUpLocked => 'Top-ups open in the event\'s last 3 days';
+  String get evTopUpLocked => 'Top-ups: last 3 days';
 
   @override
   String get evFooter =>
@@ -7289,7 +7401,7 @@ class L10nEn extends L10n {
 
   @override
   String kmNotEnough(String n) {
-    return 'Not enough Karma · $n needed';
+    return '$n more Karma needed';
   }
 
   @override
@@ -7956,8 +8068,7 @@ class L10nEn extends L10n {
   String get ptNoRestingPets => 'Every pet already has a slot.';
 
   @override
-  String get ptNoEggs =>
-      'No Spirit Beast Eggs yet: they drop in Beast Valley (D3).';
+  String get ptNoEggs => 'Eggs drop in Beast Valley';
 
   @override
   String get ptLockedToast => 'Pets open at Nascent Soul 1';
@@ -8245,7 +8356,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get ptEvolveNeeds => 'Meet every requirement on the Evolve card first';
+  String get ptEvolveNeeds => 'Requirements not met';
 
   @override
   String get ptMaxStage => 'Final stage';
@@ -8262,7 +8373,7 @@ class L10nEn extends L10n {
   String get ptMaxLabel => 'Feed as much as it takes to reach the next level';
 
   @override
-  String get ptAtCapToast => 'At the stage cap: evolve to keep growing';
+  String get ptAtCapToast => 'Stage cap · evolve';
 
   @override
   String ptNoFood(String food) {
@@ -8361,19 +8472,19 @@ class L10nEn extends L10n {
   String get fdNoSeeds => 'No seeds in the pouch';
 
   @override
-  String get fdNoEmpty => 'No empty plot for that seed';
+  String get fdNoEmpty => 'No empty plot';
 
   @override
   String get fdNothingRipe => 'Nothing is ripe yet';
 
   @override
-  String get fdNothingToTend => 'Every growing plot is already tended';
+  String get fdNothingToTend => 'All plots tended';
 
   @override
-  String get fdNoResidue => 'No Pill Residue: failed alchemy brews leave some';
+  String get fdNoResidue => 'No Pill Residue';
 
   @override
-  String get fdNothingToFertilize => 'No growing plot without Residue';
+  String get fdNothingToFertilize => 'No plot to fertilize';
 
   @override
   String fdPlotN(String n) {

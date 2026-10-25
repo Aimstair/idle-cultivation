@@ -132,7 +132,7 @@ extension SimBreakthrough on Sim {
       s.qi = 0;
       s.injuries.add(Injury(InjuryType.qiDeviation, injuryStackSeconds));
       emit('btFail', {'kind': 'pool', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.qiDeviation)});
-      notice('injury', 'Qi Deviation · not enough Qi');
+      notice('injury', 'Qi Deviation', {'detail': 'Qi Deviation · not enough Qi'});
       return 'failPool';
     }
     final r0 = s.realm, l0 = s.level;
@@ -157,7 +157,7 @@ extension SimBreakthrough on Sim {
         s.insight++;
         emit('btFail', {'kind': 'roll', 'chance': chance, 'lost': lost, 'need': cost, 'insight': s.insight,
             'pillsSpent': pills, 'nextChance': gateChance});
-        notice('btFail', 'The Heavens refused · +1 Insight');
+        notice('btFail', 'Breakthrough failed', {'gains': {'insight': 1}, 'detail': 'The Heavens refused · +1 Insight'});
         return 'failRoll';
       }
     }
@@ -167,7 +167,7 @@ extension SimBreakthrough on Sim {
     if (next.tribulation != null) {
       s.tribPending = next.tribulation;
       emit('tribulationPending', {'id': next.tribulation, 'realm': next.index, 'chance': chance});
-      notice('tribulation', 'Breakthrough pending · ${tribulations[next.tribulation]!.name} gathers');
+      notice('tribulation', 'Tribulation gathers', {'detail': 'Breakthrough pending · ${tribulations[next.tribulation]!.name} gathers'});
       return 'tribulation';
     }
     _enterRealm(next.index);
@@ -196,7 +196,7 @@ extension SimBreakthrough on Sim {
       s.bodyStage = 0;
       s.bodyLayer = 1;
       s.hpMax = math.max(s.hpMax, hpStartMax(0));
-      notice('unlock', 'Body Cultivation · Copper Skin unlocked');
+      notice('unlock', 'Copper Skin unlocked', {'detail': 'Body Cultivation · Copper Skin unlocked'});
     }
     _checkUnlocks(from, l0);
   }

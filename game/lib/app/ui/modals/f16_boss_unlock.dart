@@ -74,7 +74,10 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        if (_fixed == null && _c.value * total < 3.0 && _skippable) _c.value = 3.0 / total;
+        if (_fixed == null && _c.value * total < 3.0 && _skippable) {
+          _c.value = 3.0 / total;
+          KitSound.play?.call('ui_page'); // the storyboard skips ahead
+        }
       },
       child: SizedBox(
         width: 390,

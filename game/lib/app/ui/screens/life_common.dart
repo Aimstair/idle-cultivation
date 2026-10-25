@@ -62,8 +62,10 @@ void lifeOpen(BuildContext context, GameController g, String path) {
   GoRouter.of(context).push(path);
 }
 
-/// A short toast through the sim's notice lane.
-void lifeToast(GameController g, String text, {String sfx = 'ui_error'}) => g.act((sm) => sm.notice('info', text), sfx: sfx);
+/// A short toast through the sim's notice lane (F71A strip): with the error sound it takes the muted seal,
+/// [tone] 'progress' the vermilion one; [gains] fly to their counters.
+void lifeToast(GameController g, String text, {String sfx = 'ui_error', String? tone, Map<String, num>? gains}) =>
+    g.act((sm) => sm.notice('info', text, {'tone': tone ?? (sfx == 'ui_error' ? 'error' : null), 'gains': ?gains}), sfx: sfx);
 
 /// "17 s" under a minute, else "5:12" (the action rings).
 String fmtClock(double s) {

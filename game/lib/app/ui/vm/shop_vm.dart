@@ -3,14 +3,13 @@
 // `grantPurchase` (deduplicated by transaction id), `grantAd` (daily caps), `jadeShopBuy`. Results show
 // as F71 lane rows over the screen.
 
-import '../../../core/data.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../services/ads.dart';
 import '../../services/store.dart';
-import '../kit/kit.dart';
 import '../modals/modal_queue.dart';
+import '../modals/toast_center.dart';
 
 abstract final class ShopActions {
   static String price(String productId) => Store.current.price(productId);
@@ -18,8 +17,11 @@ abstract final class ShopActions {
   static void _row(GameController g, String text, {String icon = 'gift'}) =>
       g.modals.addRow(LaneRow('notice', text, icon: icon));
 
+  /// Gains fly to their counters (F71A: icon and number only).
+  static void _gains(GameController g, Map<String, num> m) => g.modals.toasts.gainAll(gainsOf(m));
+
   static void _jadeRow(GameController g, L10n t, int n) {
-    if (n > 0) g.modals.addRow(LaneRow('item', t.shJadeGained(fmtNum(n.toDouble())), icon: Art.ui('hub/cur_jade'), frame: Art.ui('kit/rarity/rarity_mortal')));
+    if (n > 0) _gains(g, {'jade': n});
   }
 
   /// Buys a store product; returns true when it was granted.
@@ -34,7 +36,7 @@ abstract final class ShopActions {
     late GrantResult r;
     g.act((s) => r = s.grantPurchase(productId, o.txId, expiresMs: o.expiresMs), sfx: 'ui_claim');
     if (!r.ok) {
-      _row(g, r.why == 'owned' ? t.shOwned : t.shFailed);
+      _row(g, r.why == 'owned' ? t.shOwned : t.shFailed, icon: 'error');
     } else {
       _row(g, t.shThanks);
       _jadeRow(g, t, r.jade);
@@ -56,7 +58,7 @@ abstract final class ShopActions {
     final why = g.sim.adBlockReason(placement);
     if (why != null) {
       g.audio.sfx('ui_error');
-      _row(g, why == 'capped' ? t.shAdCapped : t.shAdLater);
+      _row(g, why == 'capped' ? t.shAdCapped : t.shAdLater, icon: 'error');
       g.act((_) {});
       return false;
     }
@@ -65,12 +67,7 @@ abstract final class ShopActions {
     late GrantResult r;
     g.act((s) => r = s.grantAd(placement), sfx: 'ui_claim');
     if (r.ok) {
-      if (r.stones > 0) g.modals.addRow(LaneRow('stones', t.shStonesGained(fmtNum(r.stones))));
-      for (final e in r.items.entries) {
-        final def = items[e.key];
-        g.modals.addRow(LaneRow('item', '+${e.value} ${def?.name ?? e.key}', icon: def == null ? null : Art.ui(def.icon),
-            frame: Art.ui('kit/rarity/rarity_mortal')));
-      }
+      _gains(g, {'stones': r.stones, ...r.items});
     }
     g.save();
     return r.ok;
@@ -81,7 +78,7 @@ abstract final class ShopActions {
     final price = g.sim.jadeShopPrice(id) ?? 0;
     if (g.state.jade < price) {
       g.audio.sfx('ui_error');
-      _row(g, t.shShortJade);
+      _row(g, t.shShortJade, icon: 'error');
       g.act((_) {});
       return false;
     }
@@ -89,7 +86,7 @@ abstract final class ShopActions {
     g.act((s) => ok = s.jadeShopBuy(id, dungeon: dungeon, slot: slot), sfx: 'ui_claim');
     if (!ok) {
       g.audio.sfx('ui_error');
-      _row(g, t.shCantBuy);
+      _row(g, t.shCantBuy, icon: 'error');
     }
     g.save();
     return ok;

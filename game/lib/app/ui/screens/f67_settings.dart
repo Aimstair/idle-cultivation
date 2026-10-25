@@ -34,11 +34,11 @@ class _F67SettingsState extends State<F67Settings> {
   AppPrefs get p => AppPrefs.i;
 
   void _set(void Function(AppPrefs p) f) {
-    g.audio.sfx('ui_tap');
+    g.audio.sfx('ui_toggle');
     _vol(f);
   }
 
-  /// Sliders: no click on every step of a drag.
+  /// Sliders: no click on every step of a drag (the slider ticks softly every 5% instead).
   void _vol(void Function(AppPrefs p) f) {
     p.update(f);
     applyAudioPrefs(g);
@@ -65,7 +65,7 @@ class _F67SettingsState extends State<F67Settings> {
           ], t.seNotifications, t.seMax2),
           (90, [
             _row(Glyph(_up, size: 15, color: K.goldEdge), t.seAutoBt, s.autoBtOwned
-                ? _toggle(s.autoBtOn, t.seAutoBt, () => g.act((sm) => sm.setAutoBreakthrough(!s.autoBtOn), sfx: 'ui_tap'))
+                ? _toggle(s.autoBtOn, t.seAutoBt, () => g.act((sm) => sm.setAutoBreakthrough(!s.autoBtOn), sfx: 'ui_toggle'))
                 : _value(t.seAutoBtGet(autoBreakthroughJade), () => g.router?.push('/shop/jadeshop')),
                 chip: s.autoBtOwned ? t.seOwned : null, h: 24),
             Padding(padding: const EdgeInsets.only(top: 0), child: Text(t.shAutoBtDesc2, style: nunito(10.5, color: K.tanDim2, height: 1.2))),
@@ -184,7 +184,7 @@ class _F67SettingsState extends State<F67Settings> {
       );
 
   Widget _link(String text, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
+        onTap: () => KitSound.tap(onTap, 'ui_tap'),
         child: Text(text, style: nunito(11.5, color: K.tanDim2, weight: FontWeight.w800).copyWith(
             decoration: TextDecoration.underline, decorationColor: const Color(0x80C9B49A))),
       );
@@ -206,7 +206,11 @@ class _Slider extends StatelessWidget {
   final ValueChanged<double> onChanged;
   const _Slider(this.value, this.fill, this.label, this.onChanged);
   static const _w = 150.0, _cw = 134.0;
-  void _set(double dx) => onChanged(((dx - 8) / _cw).clamp(0.0, 1.0));
+  void _set(double dx) {
+    final v = ((dx - 8) / _cw).clamp(0.0, 1.0);
+    if ((v * 20).round() != (value * 20).round()) KitSound.play?.call('ui_tick'); // a soft tick every 5%
+    onChanged(v);
+  }
   @override
   Widget build(BuildContext context) {
     final (grad, glow) = switch (fill) {

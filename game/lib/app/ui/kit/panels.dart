@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'buttons.dart';
+import 'sound.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -122,7 +123,8 @@ class ModalScroll extends StatelessWidget {
   const ModalScroll({super.key, required this.child, this.onClose, this.width = 350, this.padding = const EdgeInsets.all(4), this.closeLabel = 'Close'});
   @override
   Widget build(BuildContext context) => Stack(children: [
-        Positioned.fill(child: GestureDetector(onTap: onClose, child: const ColoredBox(color: K.modalDim))),
+        Positioned.fill(child: GestureDetector(onTap: onClose == null ? null : () => KitSound.tap(onClose!, 'ui_close'),
+            child: const ColoredBox(color: K.modalDim))),
         Center(
           child: Stack(clipBehavior: Clip.none, children: [
             KitWindow(width: width, padding: padding, child: child),

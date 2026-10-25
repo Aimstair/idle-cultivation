@@ -176,7 +176,7 @@ extension SimCosmetics on Sim {
     ev.tokens = 0;
     if (stones > 0) {
       s.stones += stones;
-      notice('event', '${eventDef.name} has ended · +${stones.round()} Spirit Stones');
+      notice('event', 'Event ended', {'gains': {'stones': stones}, 'detail': '${eventDef.name} has ended · +${stones.round()} Spirit Stones'});
     }
     emit('eventEnded', {'id': eventDef.id, 'lanterns': lanterns, 'stones': stones});
     return stones;

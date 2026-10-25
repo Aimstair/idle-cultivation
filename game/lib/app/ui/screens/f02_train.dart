@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../sheets.dart';
 import '../modals/breakthrough_flow.dart';
+import '../modals/f71_toasts.dart' show ToastPlaces;
 import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
@@ -143,7 +144,7 @@ class F02Train extends StatelessWidget {
 
         // ===== activity tiles (Train active)
         ...tiles(g, vm, TileKind.train),
-        toastLane(g),
+        toastLane(g, at: ToastPlaces.train),
       ]),
     );
   }

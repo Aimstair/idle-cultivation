@@ -491,7 +491,8 @@ class _F43ForgeEnhanceState extends State<F43ForgeEnhance> {
     final cands = [for (final b in g.state.bag) if (b.isGear && b.def.kind == it.def.kind && b.uid != it.uid && b.enh < it.enh) b]
       ..sort((a, b) => b.def.tier.compareTo(a.def.tier));
     return [
-      Positioned.fill(child: GestureDetector(onTap: () => setState(() => _transfer = false), child: const ColoredBox(color: Color(0x99100608)))),
+      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => _transfer = false), 'ui_close'),
+          child: const ColoredBox(color: Color(0x99100608)))),
       Positioned(left: 14, right: 14, top: 470, child: KitWindow(padding: const EdgeInsets.all(4), child: Column(mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [

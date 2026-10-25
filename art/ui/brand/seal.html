@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- The 修仙 launch seal (board F00 · Launch, design/canvas/F00_Launch.dc.html): the `.seal` of the shared base
+     CSS at 100 px, vermilion radial gradient #F04A30 -> #9E1208, a 2 px #FFE7A0 rim and glyphs in Ma Shan
+     Zheng, rotated -5deg with the rosewood outline and drop. Rendered to PNG by tools/export/brand.js:
+       ?mode=native  rotated, outlined, dropped, centred on a transparent square (the Android splash icon)
+       ?mode=face    the plain seal face filling the image (web/index.html rotates it and adds the glow) -->
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Ma Shan Zheng";src:url("../../../game/assets/fonts/MaShanZheng-Regular.ttf")}
+html,body{margin:0;background:transparent;overflow:hidden}
+#c{position:absolute;inset:0;display:grid;place-items:center}
+.seal{width:100px;height:100px;box-sizing:border-box;display:grid;place-items:center;border-radius:5px;
+  background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:2px solid #FFE7A0;color:#FFE7A0;
+  font-family:"Ma Shan Zheng",serif;font-size:42px;line-height:.95;text-align:center}
+.native .seal{transform:rotate(-5deg);box-shadow:0 0 0 2px #2A1008,0 6px 0 rgba(20,8,4,.45)}
+</style>
+</head>
+<body>
+<div id="c"><span class="seal">修<br>仙</span></div>
+<script>
+  const mode = new URLSearchParams(location.search).get('mode') || 'native';
+  document.body.className = mode;
+</script>
+</body>
+</html>

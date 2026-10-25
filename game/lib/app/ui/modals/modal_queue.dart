@@ -1,11 +1,13 @@
 // The overlay queue (M1-PLAN §2.7): modals are entries in a priority queue fed by SimEvents through
 // the controller, so cards never stack. Order: the player's own flow (F03/F04/F05/F07/F08 and the
 // tribulation F21/F22, newest on top) -> realm reached F06 -> unlock card F69 -> ground card F70 ->
-// tips (non-blocking, drawn in the F71 toast lane). The level-up banner and the loot rows of F71 are
-// a separate lane that never blocks.
+// tips (non-blocking, drawn in the F71 toast lane). The F71A seal strips and resource gains are a
+// separate lane that never blocks ([toasts], toast_center.dart).
 
 import '../../../core/data.dart';
 import '../../../core/sim.dart';
+import '../vm/modal_vm.dart' show realmAt, bodyStageAt;
+import 'toast_center.dart';
 
 abstract final class ModalPri {
   static const flow = 0, realm = 1, unlock = 2, ground = 3, tip = 4;
@@ -19,38 +21,21 @@ class ModalEntry {
   ModalEntry(this.board, Map<String, dynamic> d, this.priority, this.seq) : d = Map.of(d);
 }
 
-/// F71 level-up banner: chained breakthroughs merge into one ("Golden Core 4 → 6").
-class LevelBanner {
-  final bool body; // Temper Through (body layer) instead of a Qi level
-  final int track; // realm index (Qi) or body stage index (body)
-  final int from;
-  int to;
-  bool auto;
-  /// Board fixtures keep it on screen for the screenshot.
-  bool sticky = false;
-  DateTime at = DateTime.now();
-  LevelBanner(this.body, this.track, this.from, this.to, this.auto);
-}
-
-/// F71 loot / notice row ("+1,240 Spirit Stones", "Earth Bracers T3", "+3 Beast Core T3").
+/// An info line for the toast lane (the older F71 row API; gains go through [ToastCenter.gainAll]).
 class LaneRow {
-  final String kind; // stones | item | notice
+  final String kind; // notice
   final String text;
-  final String? icon, frame, count;
-  final bool isNew, sticky;
-  final DateTime at = DateTime.now();
-  LaneRow(this.kind, this.text, {this.icon, this.frame, this.count, this.isNew = false, this.sticky = false});
+  final String? icon;
+  LaneRow(this.kind, this.text, {this.icon});
 }
 
 class ModalQueue {
   final List<ModalEntry> _q = [];
   int _seq = 0;
-  LevelBanner? banner;
-  final List<LaneRow> rows = [];
-  /// The F71 quest-complete toast (no quest system in the core yet: fixtures only).
-  Map<String, dynamic>? quest;
+  /// The F71A toast lane: seal strips (progress, setback, info) and resource gains.
+  final toasts = ToastCenter();
 
-  static const tipSeconds = 8, bannerSeconds = 4, rowSeconds = 5;
+  static const tipSeconds = 8;
 
   List<ModalEntry> get entries => List.unmodifiable(_q);
 
@@ -83,11 +68,22 @@ class ModalQueue {
   ModalEntry open(String board, {Map<String, dynamic> d = const {}, int pri = ModalPri.flow}) {
     final e = ModalEntry(board, d, pri, _seq++);
     _q.add(e);
+    onChange?.call(board, true);
     return e;
   }
 
-  void close(ModalEntry e) => _q.remove(e);
-  void closeBoards(Set<String> boards) => _q.removeWhere((e) => boards.contains(e.board));
+  /// Told when an entry opens or closes (the controller plays the open / close sound, 11-Audio §6).
+  void Function(String board, bool opened)? onChange;
+
+  void close(ModalEntry e) {
+    if (_q.remove(e)) onChange?.call(e.board, false);
+  }
+
+  void closeBoards(Set<String> boards) {
+    final n = _q.length;
+    _q.removeWhere((e) => boards.contains(e.board));
+    if (_q.length < n) onChange?.call(boards.first, false);
+  }
   bool isOpen(String board) => _q.any((e) => e.board == board);
   ModalEntry? find(String board) {
     for (final e in _q.reversed) {
@@ -98,41 +94,21 @@ class ModalQueue {
 
   void clear() {
     _q.clear();
-    banner = null;
-    rows.clear();
-    quest = null;
+    toasts.clear();
   }
 
-  void addRow(LaneRow r) {
-    rows.add(r);
-    while (rows.length > 3) {
-      rows.removeAt(0);
-    }
-  }
+  /// An info strip (seal 示); [LaneRow.icon] 'unlock' stamps 開 as progress, 'error' the muted 缺.
+  void addRow(LaneRow r) => toasts.push(switch (r.icon) {
+        'unlock' => SealToast(ToastTier.progress, '開', r.text),
+        'error' => SealToast(ToastTier.setback, '缺', r.text),
+        _ => SealToast(ToastTier.info, '示', r.text),
+      });
 
-  /// Live lane rows (expired ones dropped).
-  List<LaneRow> get liveRows {
-    final now = DateTime.now();
-    rows.removeWhere((r) => !r.sticky && now.difference(r.at).inSeconds >= rowSeconds);
-    return rows;
-  }
-
-  LevelBanner? get liveBanner {
-    final b = banner;
-    if (b == null) return null;
-    if (!b.sticky && DateTime.now().difference(b.at).inMilliseconds > bannerSeconds * 1000) banner = null;
-    return banner;
-  }
-
+  /// Level up (seal 升): "Golden Core 6"; chained breakthroughs merge into one ("Golden Core 4 → 6").
   void _levelUp(bool body, int track, int level, bool auto) {
-    final b = liveBanner;
-    if (b != null && b.body == body && b.track == track && b.to == level - 1) {
-      b.to = level;
-      b.auto = b.auto && auto;
-      b.at = DateTime.now();
-    } else {
-      banner = LevelBanner(body, track, level - 1, level, auto);
-    }
+    final name = body ? bodyStageAt(track).name : realmAt(track).name;
+    toasts.push(SealToast(ToastTier.progress, '升', '$name $level', key: 'lv|$body|$track')..d['from'] = level - 1,
+        merge: (x) => x.text = '$name ${x.d['from']} → $level');
   }
 
   /// Called by GameController._route for every SimEvent (before its own audio / battle routing).
@@ -162,7 +138,8 @@ class ModalQueue {
           open('F69', d: d, pri: ModalPri.unlock);
         } else {
           for (final id in ids) {
-            addRow(LaneRow('notice', unlockById(id).name, icon: 'unlock'));
+            final name = unlockById(id).name;
+            toasts.push(SealToast(ToastTier.progress, '開', '$name unlocked', textOf: (t) => t.toastUnlocked(name)));
           }
         }
       case 'groundUnlocked':

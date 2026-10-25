@@ -92,7 +92,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
     final j = _jack;
     if (j == null || !mounted) return;
     final t = L10n.of(context);
-    g.act((sm) => sm.notice('levelUp', t.lfLifeBeginsToast('${j.life}', fmtMult(j.qiTo), fmtMult(j.bodyTo))));
+    g.act((sm) => sm.notice('levelUp', t.lfLifeBeginsToast('${j.life}'), {'detail': 'Qi rate ${fmtMult(j.qiTo)} · Body ${fmtMult(j.bodyTo)}'}));
     GoRouter.of(context).go('/');
   }
 
@@ -294,7 +294,10 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
       label: on ? t.lfHoldLabel : pv.blocked ?? '',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: on ? (_) => _hold.forward() : null,
+        onTapDown: on ? (_) {
+          g.audio.sfx('prg_bt_charge', minGapMs: 400); // qi gathers while the hold fills
+          _hold.forward();
+        } : null,
         onTapUp: on ? (_) => _release() : null,
         onTapCancel: on ? _release : null,
         onTap: on ? null : () => lifeToast(g, pv.blocked ?? ''),
@@ -434,7 +437,7 @@ class _JackpotView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onSkip,
+        onTap: onSkip == null ? null : () => KitSound.tap(onSkip!, 'ui_page'),
         child: AnimatedBuilder(animation: jp, builder: (c, _) {
           final s = jp.value * 6.2; // seconds
           final flare = _seg(s, 0, .6) * (1 - _seg(s, .8, 1.4));

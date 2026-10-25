@@ -18,6 +18,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../services/prefs.dart';
 import '../modals/modal_queue.dart';
+import '../modals/toast_center.dart';
 
 class TutorialStep {
   final int index; // 0..5
@@ -76,7 +77,10 @@ class ShellDirector with WidgetsBindingObserver {
     } finally {
       _busy = false;
     }
-    if (jade > 0) g.modals.addRow(LaneRow('notice', t.tuMonthlyLogin(jade), icon: 'gift'));
+    if (jade > 0) {
+      g.modals.toasts.addLog('gift', t.tuMonthlyLogin(jade));
+      g.modals.toasts.gainAll(gainsOf({'jade': jade})); // flies to the Jade counter (F71A)
+    }
   }
 
   void _tick() {
@@ -172,7 +176,7 @@ class ShellDirector with WidgetsBindingObserver {
 
   void _memory() {
     if (g.state.realm >= 1 && once('memory_1')) {
-      g.modals.addRow(LaneRow('notice', t.tuMemory1, icon: 'unlock'));
+      g.modals.toasts.push(SealToast(ToastTier.progress, '憶', t.tuMemory1));
       g.audio.stinger('stg_unlock');
     }
   }

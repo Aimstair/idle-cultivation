@@ -74,7 +74,7 @@ class _F15StageState extends State<F15Stage> {
           SingleChildScrollView(
             controller: _scroll,
             child: SizedBox(width: 390, height: 1688, child: Stack(clipBehavior: Clip.none, children: [
-              Positioned.fill(child: GestureDetector(onTap: () => setState(() => card = null),
+              Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => card = null), card == null ? null : 'ui_close'),
                   child: KitImage(Art.bg('maps/stage/${m.stage}'), width: 390, height: 1688))),
               Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: MapTrail(trail, gap: 16)))),
               ..._lair(t),

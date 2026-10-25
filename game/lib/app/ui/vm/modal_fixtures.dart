@@ -7,8 +7,9 @@ import '../../../core/data.dart';
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
-import '../kit/art.dart';
 import '../modals/modal_queue.dart';
+import '../modals/toast_center.dart';
+import 'quests_vm.dart' show pushQuestToast;
 
 /// Sets [st] (already the controller's state) up for modal board [board] and queues its modal.
 void applyModalFixture(GameController g, GameState st, String board) {
@@ -123,17 +124,38 @@ void applyModalFixture(GameController g, GameState st, String board) {
         ..unlockedGrounds = [...st.unlockedGrounds, 'bamboo_hermitage']
         ..meditateGround = 'humble_hut';
       q.open('F70', d: {'id': 'bamboo_hermitage', 'usable': true, 'from': 'humble_hut'}, pri: ModalPri.ground);
-    case 'F71':
+    // F71A (design/canvas/F71A_ToastSeal.dc.html), held still: 1 progress, B resources mid-flight,
+    // C setback with its reward chip, D a quest strip with Claim over a tip
+    case 'F71' || 'F71B' || 'F71C' || 'F71D':
       _gc4(st);
       st.level = 5;
-      st.qi = st.qiMax * .6;
-      q.banner = LevelBanner(false, 4, 4, 5, true)..sticky = true;
-      q.open('tip', d: {'kind': 'site', 'id': 'moonlit_lake_pavilion', 'sticky': true}, pri: ModalPri.tip);
-      q.addRow(LaneRow('stones', '+<b>1,240</b> Spirit Stones', sticky: true));
-      q.addRow(LaneRow('item', 'Earth Bracers T3', icon: Art.ui('items/armor/bracers_t3'), frame: Art.ui('kit/rarity/rarity_earth'), isNew: true, sticky: true));
-      q.addRow(LaneRow('item', '+3 <b>Beast Core</b> T3', icon: Art.ui('items/materials/beast_core'), frame: Art.ui('kit/rarity/rarity_spirit'), count: '3',
-          sticky: true));
-      q.quest = {'text': 'Defeat 200 monsters', 'reward': '+2.5K'};
+      st.qi = st.qiMax * .64;
+      final c = q.toasts;
+      void hold(Map<String, dynamic> d) {
+        c.notice(d);
+        for (final x in c.queue) {
+          x.sticky = true;
+        }
+      }
+      switch (board) {
+        case 'F71':
+          hold({'kind': 'zone', 'text': 'Zone cleared', 'zone': 3, 'label': 'Zone 3 cleared'});
+        case 'F71B':
+          c.gainAll(gainsOf({'jade': 5, 'stones': 1200, 'qi': 96}));
+          for (final (i, x) in c.gains.indexed) {
+            x
+              ..sticky = true
+              ..frozen = const [.36, .42, .5][i];
+          }
+        case 'F71C':
+          hold({'kind': 'btFail', 'text': 'Breakthrough failed', 'gains': {'insight': 1}});
+        default:
+          pushQuestToast(g, {'kind': 'daily', 'id': 'dq_kill'});
+          for (final x in c.queue) {
+            x.sticky = true;
+          }
+          q.open('tip', d: {'kind': 'site', 'id': 'moonlit_lake_pavilion', 'sticky': true}, pri: ModalPri.tip);
+      }
   }
 }
 

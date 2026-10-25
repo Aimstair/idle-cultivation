@@ -327,7 +327,7 @@ extension SimFields on Sim {
     if (planted.isEmpty || fields.ripeNoticed) return;
     if (planted.every((p) => p.ready)) {
       fields.ripeNoticed = true;
-      notice('fieldsReady', 'Your spirit fields are ripe');
+      notice('fieldsReady', 'Fields are ripe');
     }
   }
 

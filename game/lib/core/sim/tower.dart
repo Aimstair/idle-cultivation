@@ -71,7 +71,7 @@ extension SimTower on Sim {
       grantJade(chest.jade, 'Trial Tower weekly chest');
       items.forEach((id, n) => addItem(id, count: n));
       g = TowerChestGrant(t.week, chest.floor, chest.jade, items);
-      notice('towerChest', 'Weekly chest · floor ${chest.floor} · +${chest.jade} Jade');
+      notice('towerChest', '', {'gains': {'jade': chest.jade, ...items}, 'detail': 'Weekly chest · floor ${chest.floor} · +${chest.jade} Jade'});
     }
     t.checkpoint = towerCheckpointFor(t.weekBest);
     t.weekBest = t.checkpoint;

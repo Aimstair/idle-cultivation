@@ -98,8 +98,7 @@ class _F42AlchemyState extends State<F42Alchemy> {
             Positioned(right: 10, top: 12, child: Pressable(
               sink: 0,
               semantics: t.lfFurnaceLabel(f.name, '${(f.success * 100).round()}', '${(f.shift * 100).round()}', fmtMult(f.timeMult)),
-              onTap: () => lifeToast(g, t.lfFurnaceLabel(f.name, '${(f.success * 100).round()}', '${(f.shift * 100).round()}', fmtMult(f.timeMult)),
-                  sfx: 'ui_tap'),
+              onTap: () => lifeToast(g, t.lfFurnaceToast(f.name, '${(f.success * 100).round()}'), sfx: 'ui_tap'),
               child: pill([KitImage(Art.ui('items/drops/furnace_${f.id}'), width: 18, height: 18), pillText(f.name)], height: 22),
             )),
             if (nf != null)

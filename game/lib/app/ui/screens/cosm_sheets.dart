@@ -12,7 +12,9 @@ import '../../controller.dart';
 import '../kit/kit.dart';
 import '../vm/cosmetics_vm.dart';
 
-Future<void> showAdSkip(BuildContext context, GameController g) => showDialog(
+Future<void> showAdSkip(BuildContext context, GameController g) {
+  g.audio.sfx('ui_open');
+  return showDialog(
       context: context,
       barrierColor: K.modalDim,
       builder: (c) => Center(child: Material(type: MaterialType.transparency, child: ListenableBuilder(listenable: g, builder: (c, _) {
@@ -64,7 +66,7 @@ Future<void> showAdSkip(BuildContext context, GameController g) => showDialog(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               Expanded(child: St(t.shAdSkipTitle, size: 18, color: K.goldEdge)),
-              Pressable(onTap: () => Navigator.of(c).pop(), semantics: t.mClose, child: const PictIcon(Pict.close, size: 20, color: K.muted)),
+              Pressable(onTap: () => Navigator.of(c).pop(), sound: 'ui_close', semantics: t.mClose, child: const PictIcon(Pict.close, size: 20, color: K.muted)),
             ]),
             const SizedBox(height: 4),
             Text(t.skNote, style: nunito(10.5, color: K.muted, height: 1.25)),
@@ -73,3 +75,4 @@ Future<void> showAdSkip(BuildContext context, GameController g) => showDialog(
         );
       }))),
     );
+}

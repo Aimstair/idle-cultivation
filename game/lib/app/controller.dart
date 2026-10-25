@@ -15,6 +15,7 @@ import 'audio.dart';
 import 'env.dart';
 import 'services/prefs.dart';
 import 'services/save_store.dart';
+import 'ui/kit/sound.dart';
 import 'ui/vm/shell_fixture.dart';
 import 'ui/vm/cosm_fixture.dart';
 import 'ui/vm/quests_fixture.dart';
@@ -26,12 +27,8 @@ import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
 import 'ui/vm/onboarding.dart';
 import 'ui/vm/arc_fixture.dart';
-
-class Toast {
-  final String kind, text;
-  final DateTime at = DateTime.now();
-  Toast(this.kind, this.text);
-}
+import 'ui/vm/quests_vm.dart' show pushQuestToast;
+import 'audio_lengths.g.dart';
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
   late SaveStore store;
@@ -39,7 +36,6 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   late Sim sim = Sim(state);
   double timeScale = 1;
   OfflineSummary? pendingOffline;
-  final List<Toast> toasts = [];
   /// The overlay queue (modals F03-F08, F21/F22, F06, F69, F70, tips) and the F71 toast lane.
   final modals = ModalQueue();
   final battleEvents = StreamController<SimEvent>.broadcast();
@@ -59,6 +55,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
+    modals.toasts.sound = _toastSound;
+    _wireAudio();
     final q = Uri.base.queryParameters;
     final demo = Env.current.debugTools ? (q['demo'] ?? boardDemos[q['board']?.toUpperCase()]) : null;
     var saves = const <String>[];
@@ -103,21 +101,49 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Music and ambience for what is on screen (11-Audio §2/§4): the title on the intro, the map theme on
   /// the world/region/stage maps, battle / boss / dungeon music, or the hub (day or night by ground).
+  /// Menus, the shop, the bag and every other view keep the music of the current activity, so music
+  /// never stops; the tribulation cards (F21/F22) bring the storm.
   void syncAudioScene() {
     final path = router?.routeInformationProvider.value.uri.path ?? '/';
     final s = state;
     final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle) || sim.inDungeon;
+    final top = modals.modal?.board;
     final AudioScene scene;
-    if (path.startsWith('/intro') || path.startsWith('/create')) {
+    if (path.startsWith('/launch') || path.startsWith('/intro') || path.startsWith('/create')) {
       scene = AudioScene.of('title');
+    } else if (top == 'F21' || top == 'F22') {
+      scene = AudioScene.of('tribulation');
     } else if (path.startsWith('/map') || path.startsWith('/dungeons')) {
       scene = AudioScene.of('map');
+    } else if (path.startsWith('/tower')) {
+      scene = AudioScene.of('tower');
     } else if (battle) {
       scene = AudioScene.of('battle', map: s.mapIdx + 1, boss: s.zone == 3, dungeon: sim.inDungeon);
     } else {
       scene = AudioScene.of('hub', ground: s.activity == Activity.train ? s.trainGround : s.meditateGround);
     }
     audio.setScene(scene);
+  }
+
+  /// Every action sounds (11-Audio §6): the kit's buttons, tabs and sliders play through the mixer
+  /// (KitSound), queued modals sound as they open and close, and a route change turns a soft page.
+  void _wireAudio() {
+    KitSound.play = (id) => audio.sfx(id);
+    KitSound.count = () => audio.requests;
+    modals.onChange = (board, opened) {
+      audio.forModal(board, opened);
+      if (board == 'F21' || board == 'F22') syncAudioScene();
+    };
+  }
+
+  String? _routePath;
+
+  void _watchRoute() {
+    final path = router?.routeInformationProvider.value.uri.path;
+    if (path == null || path == _routePath) return;
+    if (_routePath != null) audio.forRoute();
+    _routePath = path;
+    syncAudioScene();
   }
 
   /// The offline return runs off the UI thread (`compute(runOfflineJob)`, M1-PLAN §2.5), so F61 never janks.
@@ -134,8 +160,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     sim = Sim(state);
     pendingOffline = OfflineSummary.fromJson(Map<String, dynamic>.from(res['summary'] as Map));
     for (final n in res['notices'] as List) {
-      final m = Map<String, dynamic>.from(n as Map);
-      _toast('${m['kind']}', '${m['text']}');
+      _toast(Map<String, dynamic>.from(n as Map));
     }
   }
 
@@ -143,12 +168,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   /// compared against the canvas (never saved over). Dev builds only.
   static const boardDemos = {
     'F01': 'hub', 'F02': 'train',
+    // F00 launch frames, frozen (services/boot.dart: F00A splash, F00 / F00B loading, F00C ready)
+    'F00': 'launch', 'F00A': 'launch', 'F00B': 'launch', 'F00C': 'launch',
     // F10-F18 battle, maps and dungeons (ui/vm/m1_fixture.dart; F16A-F16D = the four storyboard beats)
     'F10': 'm1:F10', 'F11': 'm1:F11', 'F12': 'm1:F12', 'F13': 'm1:F13', 'F14': 'm1:F14', 'F15': 'm1:F15', 'F16': 'm1:F16D',
     'F16A': 'm1:F16A', 'F16B': 'm1:F16B', 'F16C': 'm1:F16C', 'F16D': 'm1:F16D', 'F17': 'm1:F17', 'F18': 'm1:F18',
     // the modal boards (ui/vm/modal_fixtures.dart)
     'F03': 'm:F03', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
-    'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71',
+    'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71', 'F71B': 'm:F71B', 'F71C': 'm:F71C', 'F71D': 'm:F71D',
     'F30': 'equipment',
     // life skills, Rebirth, Routine, Offline return (ui/vm/life_fixture.dart)
     'F23': 'life:F23', 'F40': 'life:F40', 'F41': 'life:F41', 'F42': 'life:F42', 'F43': 'life:F43', 'F45': 'life:F45', 'F46': 'life:F46',
@@ -213,6 +240,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       return ShellFixture.apply(this, which.substring(6)); // ui/vm/shell_fixture.dart (F50-F67)
     }
     switch (which) {
+      case 'launch': // the F00 board's Lin Yue at Moonlit Lake (usable from Foundation Establishment)
+        _boardSample(st);
+        st
+          ..realm = 3
+          ..level = 3
+          ..activity = Activity.meditate;
       case 'hub':
         _boardSample(st);
         st.activity = Activity.meditate;
@@ -301,6 +334,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (pendingOffline != null) return; // paused under the welcome-back screen
     final before = state.activity;
     sim.advance(dt * timeScale);
+    _watchRoute();
     if (state.activity != before || frame % 20 == 0) syncAudioScene();
     _route();
     if (state.playSeconds - _lastSample >= 1) {
@@ -360,40 +394,33 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       if (_saveAfter.contains(e.type)) saveSoon();
       switch (e.type) {
         case 'notice':
-          _toast(e.d['kind'], e.d['text']);
+          _toast(e.d);
           audio.forNotice(e.d['kind']);
         case 'hit':
-          if (!fast) {
-            battleEvents.add(e);
-            audio.forHit(e.d);
-          }
+          if (!fast) battleEvents.add(e);
+          audio.forHit(e.d, fast: fast); // every hit sounds; fast combat only thins them (11-Audio §6)
         case 'kill':
           killTimes.add(state.playSeconds);
           _recordLoot(e.d['loot'] as List);
           if (!fast || (e.d['enemy'] as Enemy).boss) battleEvents.add(e);
           audio.forKill(e.d, fast: fast);
         case 'spawn':
-          battleEvents.add(e); // spawns stay silent (soft and sparse)
-        case 'levelUp':
-          audio.sfx('prg_level');
-        case 'realmUp':
-          audio.stinger('stg_realm');
-        case 'bodyUp':
-          audio.sfx('prg_level');
-        case 'bodyStageUp':
-          audio.stinger('stg_breakthrough');
-        case 'btFail':
-          audio.stinger('stg_fail');
+          battleEvents.add(e);
+          audio.forSpawn(e.d['enemy'] as Enemy, fast: fast);
+        case 'levelUp' || 'realmUp' || 'bodyUp' || 'bodyStageUp' || 'btFail':
+          audio.forEvent(e.type, e.d, fast: fast);
         case 'phase2':
           battleEvents.add(e);
-          audio.sfx('boss_phase2');
+          audio.forEvent(e.type, e.d, fast: fast);
         case 'bossDefeated':
-          audio.stinger('stg_boss_win');
+          audio.forEvent(e.type, e.d, fast: fast);
           battleEvents.add(e); // F10 opens the F16 storyboard on a first clear
         case 'retreat':
           battleEvents.add(e);
+          audio.forEvent(e.type, e.d, fast: fast);
         case 'questDone' || 'achievementDone':
-          modals.quest = {...e.d, 'kind': e.d['kind'] ?? 'achievement', 'at': DateTime.now().millisecondsSinceEpoch}; // F71 Quest complete
+          // F71A Quest complete (tap to claim); board demos stay as drawn
+          if (!demoMode) pushQuestToast(this, {...e.d, 'kind': e.d['kind'] ?? 'achievement'});
           audio.sfx('ui_claim', vol: 0.6);
         case 'tapGained':
           tapFloats.add((at: DateTime.now(), amount: e.d['amount'] as double, kind: e.d['kind'] as String));
@@ -401,26 +428,25 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.forTap();
         default:
           battleEvents.add(e);
+          audio.forEvent(e.type, e.d, fast: fast); // every other event has its sound too (audio.dart)
       }
     }
   }
 
   void _drainNotices() {
     for (final e in sim.events) {
-      if (e.type == 'notice') _toast(e.d['kind'], e.d['text']);
+      if (e.type == 'notice') _toast(e.d);
     }
     sim.events.clear();
   }
 
-  void _toast(String kind, String text) {
-    toasts.add(Toast(kind, text));
-    if (toasts.length > 4) toasts.removeAt(0);
-  }
+  /// A sim notice into the F71A lane (ui/modals/toast_center.dart): its tier, seal and gains.
+  void _toast(Map<String, dynamic> d) => modals.toasts.notice(d);
 
-  List<Toast> get liveToasts {
-    final now = DateTime.now();
-    toasts.removeWhere((t) => now.difference(t.at).inMilliseconds > 3800);
-    return toasts;
+  /// The toast lane's sounds: the seal landing and a gain reaching its counter. Ids the audio set does
+  /// not have yet stay silent.
+  void _toastSound(String id) {
+    if (audioLengths.containsKey(id)) audio.sfx(id, vol: .7, minGapMs: 140);
   }
 
   // ------------------------------------------------------------------ player actions
@@ -474,7 +500,6 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     final id = state.playerId;
     state = GameState()..playerId = id; // a fresh start: creation (F63) and the tutorial again, same player id
     sim = Sim(state);
-    toasts.clear();
     modals.clear();
     router?.go('/intro');
     syncAudioScene();

@@ -16,12 +16,15 @@ flutter pub get
 - **Web (dev):** `flutter run -d chrome`
 - **Windows desktop:** turn on Windows **Developer Mode** (Settings › System › For developers) once, because Flutter plugins need symlinks, then `flutter run -d windows`
 
+## Launch (F00)
+Every start opens on `/launch` (`lib/app/ui/screens/f00_launch.dart`, loading in `lib/app/services/boot.dart`): splash → loading (real progress) → ready (web always, phone only on the first launch after install) → Hub or `/intro`. `?board=`/`?demo=` states skip it. The native Android splash (seal on ink) comes from `flutter_native_splash.yaml`; to change the seal edit `art/ui/brand/seal.html`, then `node tools/export/brand.js` and `dart run flutter_native_splash:create` (in `game/`). The web's HTML splash is in `web/index.html`.
+
 ## Test
 `flutter test` runs the core tests (Vessel Model, breakthroughs, injuries, pacing, combat, zone rule, boss, save, offline).
 
 ## Handy while playing
 - **Menu** (top right on the hub) › Debug (dev builds) opens the debug panel: time ×1/×10/×100, fill pools, grant stones/pills/gear/arts, jump to a realm, simulate 1 h / 8 h away, mute, reset save.
-- Board states for screenshots (dev only, never saved): `?board=F01` (Hub), `F02` (Train), `F03` (gate), `F04` (not enough), `F06` (realm up), `F10` (Battle), `F16` (boss), `F30` (Gear), `F61` (offline). The old `?demo=hub|train|...` still works.
+- Board states for screenshots (dev only, never saved): `?board=F00` (launch · loading; `F00A` splash, `F00C` ready), `F01` (Hub), `F02` (Train), `F03` (gate), `F04` (not enough), `F06` (realm up), `F10` (Battle), `F16` (boss), `F30` (Gear), `F61` (offline). The old `?demo=hub|train|...` still works.
 
 ## Release (Play internal testing)
 1. Once: `powershell -ExecutionPolicy Bypass -File game\tool\make_upload_key.ps1` (creates the upload key and `android/key.properties`; back both up off the PC).

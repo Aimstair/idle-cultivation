@@ -42,6 +42,12 @@ SOFTEN = {
     "ui_levelup_small": (6000, 6, None, -2), "prg_train_start": (3000, 8, None, -2), "prg_injury": (1500, 10, None, -1),
     "prg_qi_full": (6000, 30, None, -2), "prg_bt_flash": (6000, 10, None, -3), "prg_fail_crack": (5000, 6, None, -2),
     "loot_common": (4500, 6, .3, -4), "loot_immortal": (7000, 15, 2.0, -2), "chest_open": (6000, 10, None, -1),
+    "prg_bt_charge": (4000, 30, None, -2), "prg_bt_release": (5000, 20, None, -2), "prg_rebirth_whoosh": (5000, 30, None, -2),
+    # crafting, pets, fields and world: heard far more often since every action sounds (2026-10-25)
+    "alc_success": (6000, 10, None, -2), "alc_fail": (3000, 10, None, -2), "alc_bubble": (3000, 30, 1.2, -3),
+    "forge_hammer": (3500, 6, .6, -3), "forge_success": (6000, 10, 1.4, -2), "forge_fail": (3000, 8, None, -2),
+    "mine_pick": (3500, 6, None, -3), "harvest": (5000, 8, None, -2), "pet_cute": (5000, 8, None, -3), "pet_evolve": (6000, 20, None, -2),
+    "map_gong": (4000, 25, 3.0, -4), "map_seal_slam": (4000, 15, 2.5, -3), "trib_thunder_small": (4000, 20, None, -3),
     # stingers that come often
     "stg_unlock": (6500, 30, 3.6, -3), "stg_offline": (6500, 30, None, -2), "stg_boss_win": (7000, 20, None, -2),
     "stg_rare_drop": (7000, 20, None, -2), "stg_breakthrough": (8000, 20, None, -1), "stg_fail": (5000, 30, None, -2),
@@ -118,12 +124,13 @@ def mono(parts, dur, rev=None, lp_hz=None):
     return x
 
 
-def save(name, x, cat):
-    keep_original(name)
+def save(name, x, cat, keep=True):
+    if keep:  # a re-voiced sound keeps the file it replaces; an added one has none
+        keep_original(name)
     x = hp(x, 40)
     x = loudness(x, TARGET[cat])
     write_wav(os.path.join(A, "sfx", name + ".wav"), x, normalise=False)
-    print(f"  * {name:20s} {len(x) / SR:4.2f}s (re-voiced)")
+    print(f"  * {name:20s} {len(x) / SR:4.2f}s ({'re-voiced' if keep else 'added'})")
 
 
 def soft_pluck(m, dur, bright=.35, tau=.6):
@@ -173,6 +180,59 @@ save("prg_level", mono([(soft_pluck(m, 1.0, bright=.45, tau=.8), j * .06, .5 + j
 # prg_meditate_start: a lower singing bowl, struck softly, shorter
 save("prg_meditate_start", mono([(fade_in(bowl(midi(55), 2.2, rng), 15), 0, 1)], 2.2, rev=(1.4, .15), lp_hz=3500), "prg")
 
+# ------------------------------------------------------------------ added: every action, softly
+# The user (2026-10-25): "there should be a sound effect on every action". These fill the gaps: plain hits
+# on both sides (three variants each, rotated in the game so hundreds of hits don't tire the ear), screen
+# and panel moves, unlocks, toasts, slider ticks. All low, round and short: wood, felt, breath, soft plucks.
+print("Added")
+
+
+def swish(dur, lo, hi, to, att=.03, decay=.04):
+    return noise_burst(dur, lo, hi, att=att, decay=decay, rng=rng, sweep=to)
+
+
+def knock(f, dur=.16, tau=.022):
+    """A felt-covered wood knock: woodblock partials, short and round, no click."""
+    t = T(dur)
+    x = np.sin(2 * np.pi * f * t) * np.exp(-t / tau) + .25 * np.sin(2 * np.pi * f * 2.31 * t) * np.exp(-t / (tau * .5))
+    return fade_in(x, 3)
+
+
+# hero plain hits: a short cloth swish, then a muted wood-and-leather tap (the lunge lands at ~0.1 s)
+for i, (sw, kf, th) in enumerate([((500, 1700), 430, 150), ((600, 1900), 390, 140), ((450, 1500), 470, 160)], 1):
+    save(f"hero_hit_{i}", mono([(swish(.13, sw[0], sw[1], (sw[0] * 1.6, sw[1] * 1.3)), 0, .55),
+                                (knock(kf, .2, .024), .085, .8), (thump(.22, th, th * .55, .05), .085, .5),
+                                (lp(noise_burst(.08, 250, 1400, att=.004, decay=.02, rng=rng), 1400), .085, .25)],
+                               .32, rev=(.5, .08), lp_hz=2800), "cmb", keep=False)
+# enemy hits on the hero: lower and duller, a felt drum thud with a breath of cloth (no swish on top)
+for i, (f0, kf) in enumerate([(135, 240), (120, 210), (150, 260)], 1):
+    save(f"enemy_hit_{i}", mono([(lp(swish(.09, 250, 900, (200, 700)), 900), 0, .3),
+                                 (thump(.3, f0, f0 * .45, .075), .05, 1), (knock(kf, .16, .02), .05, .6),
+                                 (lp(noise_burst(.1, 120, 800, att=.005, decay=.03, rng=rng), 800), .05, .3)],
+                                .36, rev=(.5, .06), lp_hz=1600), "cmb", keep=False)
+# ui_confirm: a soft knock under two rising plucks (D5, A5): "done"
+save("ui_confirm", mono([(knock(620, .14), 0, .5), (soft_pluck(74, .5, bright=.3), .01, .55), (soft_pluck(81, .55, bright=.3), .075, .5)],
+                        .65, rev=(.8, .12), lp_hz=4200), "ui", keep=False)
+# ui_page: a screen changes: one slow breath of paper and air
+save("ui_page", mono([(swish(.34, 350, 1500, (700, 2400), att=.12, decay=.08), 0, 1)], .36, lp_hz=2400), "ui", keep=False)
+# ui_appear: something appears (a panel, an icon, a tip): a rising breath and a far, small bell
+save("ui_appear", mono([(swish(.3, 300, 1100, (800, 2300), att=.1, decay=.07), 0, .8),
+                        (fade_in(bell(midi(88), .5, rng, bright=.2), 8), .12, .22)], .6, rev=(.9, .15), lp_hz=4000), "ui", keep=False)
+# ui_unlock: a new icon or feature: three soft plucks up the pentatonic (G5 C6 E6) and a faint bell
+save("ui_unlock", mono([(soft_pluck(m, .9, bright=.4, tau=.8), j * .07, .5 + j * .05) for j, m in enumerate([79, 84, 88])] +
+                       [(fade_in(bell(midi(91), .8, rng, bright=.2), 10), .2, .14)], 1.1, rev=(1.2, .18), lp_hz=5000), "ui", keep=False)
+# ui_tick: a slider step: the smallest wood tick
+save("ui_tick", mono([(knock(1100, .05, .006), 0, 1)], .06, lp_hz=3200), "ui", keep=False)
+# ui_stamp: a seal pressed on paper (toasts): a low felt thud, a paper press and a small wood knock
+save("ui_stamp", mono([(thump(.26, 125, 70, .05), 0, .9), (lp(noise_burst(.1, 200, 1300, att=.004, decay=.025, rng=rng), 1300), 0, .4),
+                       (knock(300, .12, .02), .005, .35)], .34, rev=(.5, .08), lp_hz=2000), "ui", keep=False)
+# gain_arrive: a resource lands on its counter: one small jade tink
+save("gain_arrive", mono([(fade_in(modal(midi(86), .35, [1, 2.4, 3.9], [1, .3, .1], [.12, .05, .03], beat=1, strike=0, rng=rng), 4), 0, .7),
+                          (soft_pluck(86, .35, bright=.25, tau=.4), 0, .3)], .4, rev=(.6, .1), lp_hz=4500), "ui", keep=False)
+
+ADDED = ["hero_hit_1", "hero_hit_2", "hero_hit_3", "enemy_hit_1", "enemy_hit_2", "enemy_hit_3", "ui_confirm", "ui_page", "ui_appear",
+         "ui_unlock", "ui_tick", "ui_stamp", "gain_arrive"]
+
 # ------------------------------------------------------------------ softened
 print("Softened")
 for name, args in SOFTEN.items():
@@ -182,17 +242,18 @@ for name, args in SOFTEN.items():
 REVOICED = ["tap_qi", "ui_tap", "ui_claim", "atk_light", "hit_crit", "enemy_death", "loot_spirit", "loot_earth", "loot_heaven",
             "prg_level", "prg_meditate_start"]
 rows = []
-for name in REVOICED + list(SOFTEN):
+for name in ADDED + REVOICED + list(SOFTEN):
     new = f"{folder(name)}/{name}.wav"
     old = f"_orig/{name}.wav" if os.path.exists(os.path.join(ORIG, name + ".wav")) else None
-    kind = "re-voiced" if name in REVOICED else "softened"
+    kind = "added" if name in ADDED else "re-voiced" if name in REVOICED else "softened"
     before = f'<audio controls preload="none" src="{old}"></audio>' if old else '<span class="none">new sound</span>'
     rows.append(f'<tr><td><code>{name}</code><small>{kind}</small></td><td>{before}</td><td><audio controls preload="none" src="{new}"></audio></td></tr>')
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Calm pass · before / after</title>
 <style>body{{font:14px system-ui;background:#1b120c;color:#eadbc4;margin:24px}}h1{{font-size:20px}}table{{border-collapse:collapse}}
 td{{padding:6px 14px;border-bottom:1px solid #3a2a1e;vertical-align:middle}}code{{color:#f0c674}}small{{display:block;color:#9c8670}}
 .none{{color:#9c8670}}audio{{height:32px}}</style></head><body>
-<h1>Calm pass · before / after</h1><p>Each sound as it was (left) and after the calm pass (right). Built by tools/audio/build_calm.py.</p>
+<h1>Calm pass · before / after</h1><p>Each sound as it was (left) and after the calm pass (right). Built by tools/audio/build_calm.py. The "added" rows are the
+sounds made for "every action, softly" (hero and enemy hits in three variants, screen and panel moves, unlocks, toasts, slider ticks).</p>
 <table><tr><th>Sound</th><th>Before</th><th>After</th></tr>{''.join(rows)}</table></body></html>"""
 open(os.path.join(A, "calm.html"), "w", encoding="utf-8").write(html)
 print("done · listen: audio/calm.html")

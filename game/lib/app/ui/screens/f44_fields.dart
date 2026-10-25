@@ -177,7 +177,7 @@ class _F44State extends State<F44Fields> {
 
   void _toastHarvest(L10n t, Map<String, int> got) {
     final parts = [for (final e in got.entries) '+${e.value} ${petMaterialName(e.key)}'];
-    g.act((sm) => sm.notice('harvest', parts.join(' · ')), sfx: 'ui_claim');
+    g.act((sm) => sm.notice('harvest', '', {'gains': got, 'detail': parts.join(' · ')}), sfx: 'ui_claim'); // icons fly (F71A)
   }
 
   // ------------------------------------------------------------------ plots

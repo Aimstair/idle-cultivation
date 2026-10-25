@@ -1,7 +1,11 @@
-// F71 Toasts: a 1:1 port of the toast layer of design/screens/F71_Toasts.dc.html. Non-blocking and
-// stacked over the Hub's centre column, never over the bottom actions: the level-up banner (chained
-// breakthroughs merge into one), the contextual tip with one action, the loot / notice stack (oldest
-// on top, fading) and the quest-complete toast.
+// F71A toasts, a port of design/canvas/F71A_ToastSeal.dc.html (the user's pick, 2026-10-25):
+//  1 · progress: one ink strip under the top bar, a cinnabar seal stamped on its left, one short line,
+//      one at a time (2.5 s), repeats merge ("×2");
+//  2 · resources: no text, icon + "+N" flying from the hero to its counter along a faint dotted trail;
+//      the counter glows when it lands; Qi rises into the Qi gauge;
+//  3 · setback: the same strip with the muted seal and an optional reward chip.
+// Tips use the same strip with one action pill. The model lives in toast_center.dart. Everything is
+// still under Reduce Motion (the strip and gains just appear and go).
 
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
@@ -11,248 +15,355 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
-import '../kit/modal_parts.dart';
-import '../vm/modal_vm.dart';
-import '../vm/quests_vm.dart' show questToastLine, questToastClaim;
 import 'modal_queue.dart';
+import 'toast_center.dart';
 
-/// The lane over the activity screens (F01 Hub, F02 Train): all four toast types at their board places.
+/// Where a screen's toasts go: the strip's top, and (Hub, Train) the counters gains fly to.
+class ToastPlaces {
+  final double stripTop;
+  /// The Hub top bar is on screen: Spirit Stones and Jade fly to its counters.
+  final bool counters;
+  /// The Qi gauge's cap (F01 Hub), where Qi rises.
+  final Offset? qiCap;
+  /// Where gains leave from (the hero's chest; under the strip on other screens).
+  final Offset origin;
+  const ToastPlaces({this.stripTop = 92, this.counters = false, this.qiCap, this.origin = const Offset(195, 325)});
+
+  /// F01 Hub: board positions (F71A frames 1-3).
+  static const hub = ToastPlaces(counters: true, qiCap: Offset(302, 289));
+  /// F02 Train: the same top bar, no Qi gauge.
+  static const train = ToastPlaces(counters: true, origin: Offset(195, 300));
+}
+
+/// The coin centres of the Hub top bar (CurrencyBar at x 222, coin at -13/-3, 32 px) and where a gain's
+/// icon lands (board: the `.gain` ends at x 224, y 10 / 42).
+const _coin = {'stones': Offset(225, 21), 'jade': Offset(225, 53)};
+const _land = {'stones': Offset(238, 24), 'jade': Offset(238, 56)};
+
+/// The toast layer over a screen: the seal strip, the tip strip and the resource gains.
 class F71ToastLane extends StatelessWidget {
   final GameController g;
-  const F71ToastLane(this.g, {super.key});
+  final ToastPlaces at;
+  const F71ToastLane(this.g, {super.key, this.at = ToastPlaces.hub});
 
   @override
   Widget build(BuildContext context) {
     final t = L10n.of(context);
-    final q = g.modals;
-    final banner = q.liveBanner;
-    final tip = q.modal == null ? q.tip : null;
-    final rows = <LaneRow>[
-      ...q.liveRows,
-      for (final x in g.liveToasts) LaneRow('notice', x.text, icon: x.kind),
-    ];
-    final shown = rows.length > 3 ? rows.sublist(rows.length - 3) : rows;
-    // the quest toast shows for 8 s (fixtures without a time stay up)
-    final qAt = q.quest?['at'] as int?;
-    final quest = qAt != null && DateTime.now().millisecondsSinceEpoch - qAt > 8000 ? null : q.quest;
+    final still = reduceMotion(context);
+    final c = g.modals.toasts;
+    final now = DateTime.now();
+    final cur = c.current;
+    final tip = g.modals.modal == null ? g.modals.tip : null;
+    final gains = c.liveGains(now);
     return Stack(clipBehavior: Clip.none, children: [
-      if (banner != null) Positioned(left: 38, top: 292, child: IgnorePointer(child: _Slide(at: banner.at, child: _banner(t, banner)))),
-      if (tip != null) Positioned(left: 76, top: 176, child: _Pop(at: tip.at, child: _tip(t, tip))),
-      if (shown.isNotEmpty)
-        Positioned(left: 100, top: 371, width: 188, child: IgnorePointer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          for (final (i, r) in shown.indexed) ...[
-            if (i > 0) const SizedBox(height: 5),
-            Opacity(opacity: const [.55, .78, .92][i + 3 - shown.length], child: _row(r)),
-          ],
-        ]))),
-      if (quest != null) Positioned(left: 60, top: 496, child: _quest(t, quest)),
+      if (gains.isNotEmpty) Positioned.fill(child: IgnorePointer(child: _GainLayer(c, gains, at, now, still))),
+      if (cur != null)
+        Positioned(left: 0, right: 0, top: at.stripTop, child: Align(alignment: Alignment.topCenter,
+            child: _Strip(cur, t, still, onTap: cur.onTap == null ? null : () {
+              c.dismiss(cur);
+              cur.onTap!(context);
+            }))),
+      if (tip != null)
+        Positioned(left: 0, right: 0, top: at.stripTop + (cur != null ? 58 : 0), child: Align(alignment: Alignment.topCenter,
+            child: _Strip(_tipToast(t, tip), t, still, onTap: () => _tipTap(t, tip)))),
     ]);
   }
 
-  Widget _banner(L10n t, LevelBanner b) {
-    final n = b.to - b.from;
-    final title = b.body ? '${bodyStageAt(b.track).name} ${b.from} → ${b.to}' : '${realmAt(b.track).name} ${b.from} → ${b.to}';
-    final detail = b.body
-        ? t.toastTemperDetail('×${math.pow(1.06, n).toStringAsFixed(2)}')
-        : t.toastBtDetail('×${math.pow(1.12, n).toStringAsFixed(2)}');
-    return SizedBox(width: 314, height: 62, child: Stack(clipBehavior: Clip.none, children: [
-      Positioned(left: 28, right: 0, top: 6, height: 52, child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose, K.rose3], stops: [0, .7, 1]),
-          borderRadius: BorderRadius.horizontal(left: Radius.circular(14), right: Radius.circular(26)),
-          boxShadow: [BoxShadow(color: K.rose, spreadRadius: 2.5), BoxShadow(color: Color(0x80000000), blurRadius: 16, offset: Offset(0, 6))],
-        ),
-        child: Stack(children: [
-          Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
-              borderRadius: const BorderRadius.horizontal(left: Radius.circular(12), right: Radius.circular(24)),
-              border: Border.all(color: const Color(0xFFD6A443), width: 2)))),
-          Positioned(left: 8, right: 8, top: 3, height: 14, child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12),
-              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x47FFF6C8), Color(0x00FFF6C8)])))),
-        ]),
-      )),
-      Positioned(left: -30, top: -28, child: Looping(builder: (c, tm) => Transform.rotate(angle: Kf.spin(tm, 20),
-          child: KitImage(Art.ui('kit/rewards/burst_levelup'), width: 120, height: 120)))),
-      Positioned(left: 6, top: 6, child: Seal(b.body ? bodyHanzi(b.track) : realmAt(b.track).hanzi, size: 52, fontSize: 20)),
-      Positioned(left: 70, top: 14, child: St(title, size: 16, color: K.goldEdge)),
-      Positioned(left: 70, top: 36, child: St.thin(b.auto ? '$detail · ${t.toastAuto}' : detail, size: 10.5, color: K.jade1)),
-      Positioned.fill(child: Looping(builder: (c, tm) => Stack(clipBehavior: Clip.none, children: [
-            for (final sp in const [(286.0, 8.0, 5.0, 0.0), (258.0, 48.0, 4.0, .7)])
-              Positioned(left: sp.$1, top: sp.$2, child: Builder(builder: (_) {
-                final k = Kf.twinkle(tm, 1.9, sp.$4);
-                return Opacity(opacity: k.opacity, child: Transform.scale(scale: k.scale, child: Container(width: sp.$3, height: sp.$3,
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: K.gold1, boxShadow: [BoxShadow(color: Color(0xE6FFE08A), blurRadius: 6, spreadRadius: 2)]))));
-              })),
-          ]))),
-    ]));
+  // ------------------------------------------------------------------ tips (info with one action)
+  SealToast _tipToast(L10n t, ModalEntry tip) {
+    final s = switch (tip.d['kind']) {
+      'note' => SealToast(ToastTier.info, '示', tip.d['text'] as String, action: tip.d['action'] as String),
+      'site' => SealToast(ToastTier.info, '地', groundById(tip.d['id'] as String).meditate ? t.tipBetterSite : t.tipBetterGround, action: t.tipSwitch),
+      _ => SealToast(ToastTier.info, '體', t.tipBodyWeak, action: t.tileTrain),
+    };
+    s.shown = tip.at;
+    s.sticky = true;
+    return s;
   }
 
-  Widget _tip(L10n t, ModalEntry tip) {
-    final kind = tip.d['kind'];
-    late String icon, text, action;
-    late VoidCallback onTap;
-    if (kind == 'note') {
-      // a contextual tip from the shell (ui/vm/onboarding.dart): icon, line, one action
-      icon = tip.d['icon'] as String;
-      text = tip.d['text'] as String;
-      action = tip.d['action'] as String;
-      onTap = () {
-        g.modals.close(tip);
+  void _tipTap(L10n t, ModalEntry tip) {
+    g.modals.close(tip);
+    switch (tip.d['kind']) {
+      case 'note':
         g.act((_) {}, sfx: 'ui_tap');
         (tip.d['onTap'] as VoidCallback?)?.call();
-      };
-    } else if (kind == 'site') {
-      final gr = groundById(tip.d['id'] as String);
-      icon = gr.meditate ? 'kit/map/node_ground_meditate' : 'kit/map/node_ground_train';
-      text = gr.meditate ? t.tipBetterSite : t.tipBetterGround;
-      action = t.tipSwitch;
-      onTap = () {
-        g.modals.close(tip);
-        g.act((sm) => sm.selectGround(gr.id), sfx: 'ui_tap');
-      };
-    } else {
-      icon = 'hub/act_train';
-      text = t.tipBodyWeak;
-      action = t.tileTrain;
-      onTap = () {
-        g.modals.close(tip);
+      case 'site':
+        g.act((sm) => sm.selectGround(tip.d['id'] as String), sfx: 'ui_tap');
+      default:
         g.setActivity(Activity.train);
-      };
     }
-    return SizedBox(width: 236, height: 52, child: Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: Container(decoration: BoxDecoration(
-        gradient: KGrad.roseV,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: K.goldRim, width: 2),
-        boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: Color(0x73000000), blurRadius: 14, offset: Offset(0, 6))],
-      ))),
-      // the tail pointing up-left at the Map rail icon
-      const Positioned(left: -13, top: -13, child: IgnorePointer(child: CustomPaint(size: Size.square(24), painter: _Tail()))),
-      Positioned(left: 4, top: 4, child: KitImage(Art.ui(icon), width: 40, height: 40, dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
-      Positioned(left: 50, top: 7, width: 108, child: Text(text, maxLines: 3, style: nunito(11, weight: FontWeight.w800, height: 1.25))),
-      Positioned(right: 5, top: 8.5, child: Pressable(
-        onTap: onTap,
-        sink: 3,
-        semantics: action,
-        child: NineSlice(asset: Frame.btn.path, slice: Frame.btn.slice, border: const EdgeInsets.symmetric(vertical: 10, horizontal: 12), width: 70, height: 36,
-            child: Center(child: St.thin(action, size: 12))),
-      )),
-    ]));
   }
+}
 
-  Widget _row(LaneRow r) {
-    Widget? lead;
-    if (r.kind == 'stones') {
-      lead = KitImage(Art.ui('hub/cur_stone'), width: 24, height: 24);
-    } else if (r.kind == 'item' && r.icon != null) {
-      lead = SizedBox(width: 24, height: 24, child: Stack(clipBehavior: Clip.none, children: [
-        Positioned.fill(child: KitImage(r.frame ?? Art.ui('kit/rarity/rarity_mortal'))),
-        Positioned(left: 4, top: 4, width: 16, height: 16, child: KitImage(r.icon!)),
-        if (r.count != null)
-          Positioned(right: -4, bottom: -4, child: Container(
-            padding: const EdgeInsets.fromLTRB(4, 1, 4, 0),
-            decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
-            child: Text(r.count!, style: baloo(9, color: K.cream, height: 13 / 9)),
-          )),
-      ]));
-    } else {
-      lead = KitImage(Art.ui(_noticeIcon(r.icon)), width: 24, height: 24);
+// ------------------------------------------------------------------ the seal strip
+
+/// `.stamp`: a dark ink pill (h 42, r 21, gold inner rim), the seal (50 px, -8deg) stamped over its left
+/// end, the line in outlined Baloo 15.5, an optional "×2" badge, reward chip or action pill.
+class _Strip extends StatelessWidget {
+  final SealToast s;
+  final L10n t;
+  final bool still;
+  final VoidCallback? onTap;
+  const _Strip(this.s, this.t, this.still, {this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final ms = s.shown == null ? 0 : DateTime.now().difference(s.shown!).inMilliseconds;
+    // @keyframes stripin: in from -14 px over the first 300 ms, out to -6 px over the last 400 ms
+    var op = 1.0, dy = 0.0;
+    if (!still) {
+      if (ms < 300) {
+        final e = Kf.easeOut(ms / 300);
+        op = e;
+        dy = -14 * (1 - e);
+      } else if (!s.sticky && ms > ToastCenter.showMs - 400) {
+        final k = ((ms - (ToastCenter.showMs - 400)) / 400).clamp(0.0, 1.0);
+        op = 1 - k;
+        dy = -6 * k;
+      }
     }
-    return Container(
-      height: 36,
-      padding: const EdgeInsets.fromLTRB(6, 0, 10, 0),
-      decoration: BoxDecoration(
-        gradient: KGrad.roseV,
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: K.goldRim, width: 1.5),
-        boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 3), spreadRadius: 1)],
+    // @keyframes stampin: the seal drops in from scale 1.7, overshoots to .94, settles at 1
+    var ss = 1.0, so = 1.0;
+    if (!still && ms < 520) {
+      if (ms < 100) {
+        so = 0;
+      } else if (ms < 380) {
+        final e = Kf.easeOut((ms - 100) / 280);
+        ss = 1.7 - .76 * e;
+        so = e;
+      } else {
+        ss = .94 + .06 * Kf.easeOut((ms - 380) / 140);
+      }
+    }
+    final line = s.line(t);
+    final action = s.actionLine(t);
+    final label = [s.label(t) ?? line, if (s.count > 1) '×${s.count}', if (s.chipText != null) s.chipText!, ?action].join(', ');
+    Widget pill = Container(
+      height: 42,
+      padding: EdgeInsets.fromLTRB(54, 0, action != null ? 6 : 16, 0),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xF23A190C), Color(0xF21A0804)]),
+        borderRadius: BorderRadius.all(Radius.circular(21)),
+        boxShadow: [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: Color(0x59000000), blurRadius: 18, offset: Offset(0, 8))],
       ),
-      child: Row(children: [
-        lead,
-        const SizedBox(width: 7),
-        Expanded(child: RichLine(r.text, style: nunito(11.5, weight: FontWeight.w800, height: 1.2), strong: K.goldEdge, maxLines: 1)),
-        if (r.isNew) ...[const SizedBox(width: 4), KitImage(Art.ui('kit/rewards/tag_new'), width: 36, height: 16)],
+      foregroundDecoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(21)),
+        border: Border.all(color: const Color(0xB3E8B657), width: 1.5),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        St(line, size: 15.5),
+        if (s.count > 1) ...[
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(9), border: Border.all(color: const Color(0xCCE8B657), width: 1.5)),
+            child: Text('×${s.count}', style: baloo(13, color: K.goldEdge)),
+          ),
+        ],
+        if (s.chipText != null) ...[
+          const SizedBox(width: 8),
+          if (s.chipIcon == 'insight') const CustomPaint(size: Size.square(20), painter: _InsightGlyph())
+          else if (s.chipIcon != null) KitImage(s.chipIcon!, width: 20, height: 20),
+          const SizedBox(width: 2),
+          St(s.chipText!, size: 14, color: const Color(0xFFE6DCFF)),
+        ],
+        if (action != null) ...[
+          const SizedBox(width: 10),
+          Container(
+            height: 30,
+            padding: const EdgeInsets.symmetric(horizontal: 11),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: K.jade2, width: 1.5),
+            ),
+            child: St.thin(action, size: 12.5, color: K.goldEdge),
+          ),
+        ],
       ]),
     );
+    Widget w = Stack(clipBehavior: Clip.none, children: [
+      pill,
+      Positioned(left: -6, top: -6, child: Opacity(opacity: so, child: Transform.scale(scale: ss, child: _StampSeal(s.seal, muted: s.muted)))),
+    ]);
+    w = Opacity(opacity: op.clamp(0.0, 1.0), child: Transform.translate(offset: Offset(0, dy), child: w));
+    w = Semantics(container: true, liveRegion: true, button: onTap != null, label: label, excludeSemantics: true, child: w);
+    return onTap == null ? IgnorePointer(child: w) : Pressable(onTap: onTap, sink: 2, child: w);
   }
+}
 
-  static String _noticeIcon(String? kind) => switch (kind) {
-        'injury' || 'defeat' => 'kit/status/st_injury',
-        'heal' => 'kit/status/st_regen',
-        'loot' || 'gift' => 'kit/rewards/chest_wood',
-        'unlock' || 'bossUnlocked' => 'kit/map/lock_badge',
-        'tribulation' || 'btFail' => 'kit/vfx/fx_lightning',
-        'zone' || 'fallback' || 'resume' => 'hub/act_battle',
-        'bagFull' => 'hub/gear',
-        _ => 'kit/rewards/tag_new',
-      };
-
-  /// "Defeat 200 monsters · +2.5K" (fixtures give the text and reward; live toasts name the quest by kind and id).
-  String _questLine(L10n t, Map<String, dynamic> q) =>
-      q['text'] != null ? '${q['text']} · <g>${q['reward']}</g>' : questToastLine(g, t, q);
-
-  Widget _quest(L10n t, Map<String, dynamic> q) => Container(
-        decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x73000000), blurRadius: 14, offset: Offset(0, 6))]),
-        child: FrameBox(Frame.toast, width: 270, height: 60, child: Stack(clipBehavior: Clip.none, children: [
-          Positioned(left: -10, top: -10, child: KitImage(Art.ui('kit/rewards/quest_daily'), width: 44, height: 44, dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
-          Positioned(left: 38, top: -6, child: St(t.toastQuestDone, size: 13, color: K.jade1)),
-          Positioned(left: 38, top: 11, width: 170, child: RichLine(_questLine(t, q), maxLines: 1,
-              style: nunito(10, color: K.muted, weight: FontWeight.w800, height: 1.25))),
-          Positioned(right: -8, top: 0, child: Pressable(
-            onTap: () {
-              g.modals.quest = null;
-              questToastClaim(g, t, q); // claims through the quest system (ui/vm/quests_vm.dart)
-            },
-            semantics: t.toastClaim,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(9, 4, 9, 3),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: K.jade2, width: 1.5),
-              ),
-              child: St.thin(t.toastClaim, size: 11, color: K.goldEdge),
-            ),
-          )),
-        ])),
+/// `.seal` at 50 px with one hanzi at 28 (rotate -8deg); `.seal.dim` for setbacks.
+class _StampSeal extends StatelessWidget {
+  final String hanzi;
+  final bool muted;
+  const _StampSeal(this.hanzi, {this.muted = false});
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+        angle: -8 * math.pi / 180,
+        child: Container(
+          width: 50,
+          height: 50,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            gradient: muted
+                ? const RadialGradient(center: Alignment(-.3, -.4), radius: 1.1, colors: [Color(0xFF9A6A5E), Color(0xFF5A2E26)])
+                : KGrad.seal,
+            borderRadius: BorderRadius.circular(5),
+            border: Border.all(color: K.goldEdge, width: 2),
+            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow, offset: Offset(0, 3))],
+          ),
+          child: Text(hanzi, textAlign: TextAlign.center, style: brush(28, color: muted ? const Color(0xFFF3DCCB) : K.goldEdge, height: .95)),
+        ),
       );
 }
 
-class _Tail extends CustomPainter {
-  const _Tail();
+/// The board's Insight glyph: a violet diamond with an open eye.
+class _InsightGlyph extends CustomPainter {
+  const _InsightGlyph();
   @override
   void paint(Canvas c, Size s) {
-    final outer = Path()..moveTo(2, 2)..lineTo(22, 7)..lineTo(7, 22)..close();
-    c.drawPath(outer, Paint()..color = K.goldRim..style = PaintingStyle.stroke..strokeWidth = 4..strokeJoin = StrokeJoin.round);
-    c.drawPath(outer, Paint()..color = K.rose2);
-    c.drawPath(Path()..moveTo(8, 8)..lineTo(22, 7)..lineTo(7, 22)..close(), Paint()..color = K.rose2);
+    c.scale(s.width / 20);
+    final d = Path()..moveTo(10, 1.5)..lineTo(18.5, 10)..lineTo(10, 18.5)..lineTo(1.5, 10)..close();
+    c.drawPath(d, Paint()..color = const Color(0xFF8C7BD9));
+    c.drawPath(d, Paint()..color = K.rose..style = PaintingStyle.stroke..strokeWidth = 1.6..strokeJoin = StrokeJoin.round);
+    c.drawPath(Path()..moveTo(4.6, 10)..quadraticBezierTo(10, 5.2, 15.4, 10)..quadraticBezierTo(10, 14.8, 4.6, 10)..close(),
+        Paint()..color = const Color(0xFFE6DCFF));
+    c.drawCircle(const Offset(10, 10), 2.3, Paint()..color = K.rose);
   }
 
   @override
-  bool shouldRepaint(_Tail o) => false;
+  bool shouldRepaint(_InsightGlyph o) => false;
 }
 
-/// @keyframes slidein: from 24 px above, fading in over the first 12% of 6 s, then still.
-class _Slide extends StatelessWidget {
-  final DateTime at;
-  final Widget child;
-  const _Slide({required this.at, required this.child});
+// ------------------------------------------------------------------ resource gains
+
+/// `.gain` flights: from the hero along a quadratic curve to the counter (`@keyframes flyA`: fade and
+/// grow from .6 over 15%, land at 70%, shrink to .8 and fade), a dotted trail under each, and the
+/// counter's glow (`.cnt-glow`) when it lands. Qi rises in place by the gauge (`@keyframes risegain`);
+/// gains with no counter on this screen rise in place over the hero.
+class _GainLayer extends StatelessWidget {
+  final ToastCenter c;
+  final List<GainFly> gains;
+  final ToastPlaces at;
+  final DateTime now;
+  final bool still;
+  const _GainLayer(this.c, this.gains, this.at, this.now, this.still);
+
   @override
   Widget build(BuildContext context) {
-    final k = (DateTime.now().difference(at).inMilliseconds / 720).clamp(0.0, 1.0);
-    final e = reduceMotion(context) ? 1.0 : Kf.easeOut(k);
-    return Opacity(opacity: e, child: Transform.translate(offset: Offset(0, -24 * (1 - e)), child: child));
+    final trails = <({Offset a, Offset ctl, Offset b, double op})>[];
+    final glows = <Widget>[];
+    final chips = <Widget>[];
+    var inPlace = 0;
+    for (final gn in gains) {
+      final ms = now.difference(gn.at).inMilliseconds;
+      if (gn.frozen == null && ms < 0) continue;
+      final k = gn.frozen ?? (ms / ToastCenter.flyMs).clamp(0.0, 1.0);
+      final fly = at.counters && _land.containsKey(gn.target);
+      final rise = !fly && gn.target == 'qi' && at.qiCap != null;
+      if (fly) {
+        final b = _land[gn.target]!;
+        final a = at.origin + Offset(gn.slot.isEven ? -13 : 11, gn.slot.isEven ? 5 : -5);
+        final ctl = Offset((a.dx + b.dx) / 2 + (gn.slot.isEven ? -50 : 45), a.dy + (b.dy - a.dy) * .55);
+        if (still) {
+          chips.add(_chip(gn, b, 1, 1));
+          continue;
+        }
+        final e = k < .7 ? _easeInOut(k / .7) : 1.0;
+        final p = _bez(a, ctl, b, e);
+        final op = k < .15 ? k / .15 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
+        final sc = k < .7 ? .6 + .4 * e : 1 - .2 * (k - .7) / .3;
+        trails.add((a: a, ctl: ctl, b: b, op: op * .7));
+        chips.add(_chip(gn, p, op, sc));
+        if (k >= .7) {
+          if (gn.frozen == null) c.arrive(gn);
+          final gk = (k - .7) / .3;
+          glows.add(_glow(_coin[gn.target]!, gk < .2 ? gk / .2 : 1 - (gk - .2) / .8));
+        } else if (gn.frozen != null) {
+          glows.add(_glow(_coin[gn.target]!, .7)); // the board's pulsing glow, held
+        }
+      } else {
+        // risegain: up from +8 px, held 20-70%, out to -10 px
+        final base = rise
+            ? at.qiCap! + const Offset(-52, -13)
+            : at.origin + Offset(((inPlace % 3) - 1) * 46.0, -40 - 30.0 * (inPlace ~/ 3));
+        if (!rise) inPlace++;
+        if (still) {
+          chips.add(_chip(gn, base, 1, 1, small: gn.target == 'qi'));
+          continue;
+        }
+        final dy = k < .2 ? 8 * (1 - k / .2) : k < .7 ? 0.0 : -10 * (k - .7) / .3;
+        final op = k < .2 ? k / .2 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
+        chips.add(_chip(gn, base + Offset(0, dy), op, 1, small: gn.target == 'qi'));
+        if (rise && k > .3 && k < 1) glows.add(_glow(at.qiCap!, math.sin(math.pi * (k - .3) / .7), color: const Color(0xF27FE6EE)));
+        if (k >= .7 && gn.frozen == null) c.arrive(gn);
+      }
+    }
+    return Stack(clipBehavior: Clip.none, children: [
+      if (trails.isNotEmpty) Positioned.fill(child: CustomPaint(painter: _TrailPainter(trails))),
+      ...glows,
+      ...chips,
+    ]);
   }
+
+  static Offset _bez(Offset a, Offset c, Offset b, double t) => a * ((1 - t) * (1 - t)) + c * (2 * (1 - t) * t) + b * (t * t);
+  static double _easeInOut(double x) => x < .5 ? 2 * x * x : 1 - math.pow(-2 * x + 2, 2) / 2;
+
+  /// The `.gain` chip (icon 28, or 24 for Qi, + "+N" in outlined Baloo 15) with its icon centred on [p].
+  Widget _chip(GainFly gn, Offset p, double op, double sc, {bool small = false}) {
+    final s = small ? 24.0 : 28.0;
+    return Positioned(left: p.dx - s / 2, top: p.dy - s / 2, child: Opacity(opacity: op.clamp(0.0, 1.0),
+        child: Transform.scale(scale: sc, alignment: Alignment.centerLeft, child: Semantics(label: gn.label, child: Row(mainAxisSize: MainAxisSize.min, children: [
+          KitImage(gn.icon, width: s, height: s, dropShadow: const Offset(0, 2), dropColor: K.shadow),
+          const SizedBox(width: 3),
+          St(gn.amount, size: 15, color: gn.color),
+        ])))));
+  }
+
+  /// `.cnt-glow`: a 58 px warm radial glow over the counter's coin, added (screen) so the coin shows through.
+  Widget _glow(Offset centre, double op, {Color color = const Color(0xB3FFE6A0)}) => Positioned(
+      left: centre.dx - 29, top: centre.dy - 29,
+      child: Opacity(opacity: op.clamp(0.0, 1.0), child: CustomPaint(size: const Size.square(58), painter: _ScreenGlow(color))));
 }
 
-/// @keyframes popin: from scale .6, fading in over the first 10% of 6 s.
-class _Pop extends StatelessWidget {
-  final DateTime at;
-  final Widget child;
-  const _Pop({required this.at, required this.child});
+/// The faint dotted trail: `stroke #FFE7A0, width 2, dasharray 2 7, round caps`.
+class _TrailPainter extends CustomPainter {
+  final List<({Offset a, Offset ctl, Offset b, double op})> trails;
+  _TrailPainter(this.trails);
   @override
-  Widget build(BuildContext context) {
-    final k = (DateTime.now().difference(at).inMilliseconds / 600).clamp(0.0, 1.0);
-    final e = reduceMotion(context) ? 1.0 : Kf.easeOut(k);
-    return Opacity(opacity: e, child: Transform.scale(scale: .6 + .4 * e, child: child));
+  void paint(Canvas canvas, Size size) {
+    for (final tr in trails) {
+      final p = Paint()
+        ..color = K.goldEdge.withValues(alpha: tr.op.clamp(0.0, 1.0))
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      final path = Path()..moveTo(tr.a.dx, tr.a.dy)..quadraticBezierTo(tr.ctl.dx, tr.ctl.dy, tr.b.dx, tr.b.dy);
+      for (final m in path.computeMetrics()) {
+        for (var d = 0.0; d < m.length; d += 9) {
+          final seg = m.extractPath(d, math.min(d + 2, m.length));
+          canvas.drawPath(seg, p);
+        }
+      }
+    }
   }
+
+  @override
+  bool shouldRepaint(_TrailPainter o) => true;
+}
+
+class _ScreenGlow extends CustomPainter {
+  final Color color;
+  const _ScreenGlow(this.color);
+  @override
+  void paint(Canvas c, Size s) {
+    final r = s.width / 2;
+    c.drawCircle(Offset(r, r), r, Paint()
+      ..blendMode = BlendMode.screen
+      ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)]).createShader(Offset.zero & s));
+  }
+
+  @override
+  bool shouldRepaint(_ScreenGlow o) => o.color != color;
 }

@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
 import 'modal_vm.dart' show fmtInt, realmAt;
+import '../modals/toast_center.dart';
 
 /// One reward slot: rarity frame, icon (under ui/), the count chip and a name for labels.
 class RewardSlot {
@@ -258,13 +259,20 @@ class QuestsVm {
   }
 
   // ------------------------------------------------------------------ toasts
-  /// A notice in the toast lane after a claim (with the claim sound).
+  /// After a claim (with the claim sound): the rewards fly from the hero to their counters (F71A, icon
+  /// and number only); the full list goes to the toast log.
   void claimed(QuestGrant gr) {
     if (gr.isEmpty) {
       g.act((_) {}, sfx: 'ui_claim');
       return;
     }
-    g.act((sm) => sm.notice('claim', t.qsGot(grantText(gr))), sfx: 'ui_claim');
+    g.act((sm) => sm.notice('claim', '', {'detail': t.qsGot(grantText(gr))}), sfx: 'ui_claim');
+    final c = g.modals.toasts;
+    c.gainAll([
+      for (final x in slots(gr.items, stoneIcon: 'hub/cur_stone'))
+        (icon: Art.ui(x.icon), amount: '+${x.count}', label: x.name,
+            target: x.icon == 'hub/cur_stone' ? 'stones' : x.icon == 'hub/cur_jade' ? 'jade' : null, color: K.cream),
+    ]);
   }
 }
 
@@ -308,4 +316,15 @@ void questToastClaim(GameController g, L10n t, Map<String, dynamic> q) {
     }
   });
   vm.claimed(r);
+}
+
+/// F71A Quest complete: a progress strip (seal 完; honours 榮) with a Claim pill; a tap claims it.
+void pushQuestToast(GameController g, Map<String, dynamic> q) {
+  final honour = !const {'daily', 'weekly', 'path'}.contains(q['kind']);
+  g.modals.toasts.push(SealToast(ToastTier.progress, honour ? '榮' : '完', '',
+      key: 'quest|${q['kind']}|${q['id']}',
+      textOf: (t) => honour ? t.toastHonourDone : t.toastQuestDone,
+      semanticsOf: (t) => t.toastQuestLabel(questToastLine(g, t, q).replaceAll(RegExp(r'</?\w>'), '')),
+      actionOf: (t) => t.toastClaim,
+      onTap: (c) => questToastClaim(g, L10n.of(c), q)));
 }

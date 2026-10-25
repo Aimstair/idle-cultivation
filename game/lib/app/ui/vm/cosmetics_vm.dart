@@ -11,6 +11,7 @@ import '../../controller.dart';
 import '../../services/region.dart';
 import '../kit/kit.dart';
 import '../modals/modal_queue.dart';
+import '../modals/toast_center.dart';
 
 abstract final class CosmActions {
   static String? get region => Region.current;
@@ -19,7 +20,7 @@ abstract final class CosmActions {
 
   static void _fail(GameController g, String text) {
     g.audio.sfx('ui_error');
-    row(g, text);
+    row(g, text, icon: 'error');
     g.act((_) {});
   }
 
@@ -111,7 +112,7 @@ abstract final class CosmActions {
       _fail(g, r.why == 'capped' ? t.shAdCapped : r.why == 'short' ? t.shShortJade : t.shAdLater);
       return;
     }
-    if (r.stones > 0) g.modals.addRow(LaneRow('stones', t.shStonesGained(fmtNum(r.stones))));
+    if (r.stones > 0) g.modals.toasts.gainAll(gainsOf({'stones': r.stones})); // flies to the counter (F71A)
     g.save();
   }
 

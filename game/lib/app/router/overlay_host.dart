@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import '../controller.dart';
+import '../services/boot.dart';
 import '../ui/modals/f03_breakthrough.dart';
 import '../ui/modals/f04_not_enough.dart';
 import '../ui/modals/f05_body_stage.dart';
@@ -30,13 +31,15 @@ class OverlayHost extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: g,
         builder: (context, _) {
-          final m = g.modals.modal;
+          // nothing opens over the launch (F00): queued modals and the offline return wait for the Hub
+          final launching = g.router?.routerDelegate.currentConfiguration.uri.path == Boot.route;
+          final m = launching ? null : g.modals.modal;
           return Stack(children: [
             Positioned.fill(child: child),
             // F64 tutorial layer (only on the activity screens, never under a modal)
             if (ShellDirector.current?.step case final st?) Positioned.fill(child: F64Tutorial(g, st)),
             if (m != null) Positioned.fill(child: _Appear(key: ValueKey(m.seq), child: modalFor(g, m))),
-            if (g.pendingOffline != null) Positioned.fill(child: F61Offline(g, g.pendingOffline!)),
+            if (g.pendingOffline != null && !launching) Positioned.fill(child: F61Offline(g, g.pendingOffline!)),
           ]);
         },
       );

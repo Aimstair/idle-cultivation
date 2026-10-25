@@ -346,7 +346,7 @@ extension SimPets on Sim {
     p.stage++;
     p.xp = 0;
     emit('petEvolved', {'id': id, 'stage': p.stage, 'name': petDef(id)!.name(p.stage)});
-    notice('petEvolved', '${petDef(id)!.name(p.stage - 1)} evolved into ${petDef(id)!.name(p.stage)}!');
+    notice('petEvolved', '${petDef(id)!.name(p.stage)} evolved', {'detail': '${petDef(id)!.name(p.stage - 1)} evolved into ${petDef(id)!.name(p.stage)}'});
     return true;
   }
 
@@ -370,7 +370,10 @@ extension SimPets on Sim {
       r = 'cores';
     }
     emit('petGained', {'id': id, 'how': r});
-    notice('pet', r == 'new' ? 'New pet: ${d.name(1)}!' : r == 'bond' ? '${d.name(1)} · Bond ${have!.bond}' : '${d.name(1)} · +$petDuplicateCores Beast Cores');
+    notice('pet', r == 'new' ? 'New pet: ${d.name(1)}' : r == 'bond' ? '${d.name(1)} · Bond ${have!.bond}' : '', {
+      if (r == 'cores' && items.containsKey('beast_core_t${d.tier}')) 'gains': {'beast_core_t${d.tier}': petDuplicateCores},
+      if (r == 'cores') 'detail': '${d.name(1)} · +$petDuplicateCores Beast Cores',
+    });
     return r;
   }
 

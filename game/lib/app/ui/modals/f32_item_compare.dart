@@ -34,7 +34,7 @@ class ItemCompareCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final it = item;
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: GestureDetector(onTap: onClose, child: const ColoredBox(color: Color(0xB8100608)))),
+      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(onClose, 'ui_close'), child: const ColoredBox(color: Color(0xB8100608)))),
       Positioned(left: 12, top: 96, width: 366, height: 606, child: Semantics(
         container: true,
         label: t.chCompareLabel(vm.name(it)),
@@ -249,7 +249,7 @@ class ItemCompareCard extends StatelessWidget {
           msg = t.chEnhanceShort;
           sfx = 'ui_error';
       }
-      sm.notice('forge', msg!);
+      sm.notice('forge', msg!, {if (r != 'success') 'tone': 'error'});
     });
     g.audio.sfx(sfx);
   }

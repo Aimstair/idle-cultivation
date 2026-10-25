@@ -1,46 +1,95 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    $FLUTTER_BASE_HREF is replaced by the value of `flutter build web --base-href` (default "/").
+    It has to start and end with a slash.
   -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Idle Cultivation: a xianxia idle RPG. Meditate, train, fight and break through to become the strongest again.">
+  <meta name="theme-color" content="#1A0804">
+  <meta name="color-scheme" content="dark">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="idle_cultivation">
+  <meta name="apple-mobile-web-app-title" content="Idle Cultivation">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>idle_cultivation</title>
+  <title>Idle Cultivation</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="splash/seal.png" as="image">
+
+  <!--
+    The launch splash (board F00 · Launch, frame 1) as plain HTML while flutter_bootstrap.js and the engine
+    download: the 修仙 seal on ink, the gold wordmark and a thin progress shimmer, never a white page. The
+    game's first frame (lib/app/ui/screens/f00_launch.dart) draws the same picture in the same place, then
+    this fades out ('flutter-first-frame'). Positions are the 390 x 844 stage scaled like the app's
+    PhoneFrame; the seal stays 100 px in the centre, as on Android.
+  -->
+  <style>
+    @font-face { font-family: "Baloo 2"; font-weight: 800; font-display: block;
+      src: url("assets/assets/fonts/Baloo2-ExtraBold.ttf") format("truetype"); }
+    html, body { margin: 0; height: 100%; background: #1A0804; overflow: hidden; }
+    #ic-splash { position: fixed; inset: 0; z-index: 10; background: #1A0804; transition: opacity .35s ease-out; }
+    #ic-splash.gone { opacity: 0; pointer-events: none; }
+    #ic-stage { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; overflow: hidden;
+      transform: translate(-50%, -50%) scale(var(--s, 1));
+      background: radial-gradient(ellipse at 50% 46%, #3A140A 0%, #1A0804 60%, #0E0402 100%); }
+    #ic-word { position: absolute; left: 0; top: 500px; width: 390px; text-align: center; white-space: nowrap;
+      font: 800 26px/1 "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif; color: #FFE7A0;
+      text-shadow: 1.6px 0 #2A1008, -1.6px 0 #2A1008, 0 1.6px #2A1008, 0 -1.6px #2A1008, 1.2px 1.2px #2A1008,
+        -1.2px 1.2px #2A1008, 1.2px -1.2px #2A1008, -1.2px -1.2px #2A1008, 0 3px 0 #2A1008;
+      animation: ic-shim 3.2s ease-in-out infinite; }
+    #ic-line { position: absolute; left: 135px; top: 566px; width: 120px; height: 3px; border-radius: 2px; overflow: hidden;
+      background: rgba(232, 182, 87, .25); }
+    #ic-line::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40px; width: 40px;
+      background: linear-gradient(90deg, rgba(255, 231, 160, 0), #FFE7A0, rgba(255, 231, 160, 0));
+      animation: ic-glint 1.6s linear infinite; }
+    #ic-seal { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; margin: -50px 0 0 -50px;
+      border-radius: 5px; transform: rotate(-5deg);
+      box-shadow: 0 0 0 2px #2A1008, 0 6px 0 rgba(20, 8, 4, .45), 0 0 34px rgba(255, 110, 70, .75); }
+    @keyframes ic-shim { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes ic-glint { to { transform: translateX(160px); } }
+    @media (prefers-reduced-motion: reduce) { #ic-word, #ic-line::after { animation: none; } #ic-splash { transition: none; } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="ic-splash" aria-hidden="true">
+    <div id="ic-stage">
+      <div id="ic-word">Idle Cultivation</div>
+      <div id="ic-line"></div>
+    </div>
+    <img id="ic-seal" src="splash/seal.png" alt="">
+  </div>
+  <script>
+    (function () {
+      // the app's PhoneFrame: cover when that trims at most 3% off two edges, else contain
+      var stage = document.getElementById('ic-stage');
+      function fit() {
+        var w = window.innerWidth, h = window.innerHeight;
+        var contain = Math.min(w / 390, h / 844), cover = Math.max(w / 390, h / 844);
+        stage.style.setProperty('--s', String(cover / contain <= 1.06 ? cover : contain));
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      // the game's first frame shows the same splash: fade this one out
+      window.addEventListener('flutter-first-frame', function () {
+        var s = document.getElementById('ic-splash');
+        if (!s) return;
+        s.classList.add('gone');
+        window.removeEventListener('resize', fit);
+        setTimeout(function () { s.remove(); }, 450);
+      }, { once: true });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

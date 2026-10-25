@@ -6,7 +6,7 @@ Mobile idle cultivation (xianxia / murim) RPG. Solo developer using AI for code 
 - **Coding has started (2026-10-19): the user said "you can start with the prototype".** M0 lives in `game/` (see `game/README.md`). Keep asking before *new* tooling outside the game and audio pipelines, and before starting a new milestone (M1).
 - The user wants top-tier game, UI/UX, visual and VFX design work. Check art in context (rendered at real size, on its real background, with the hero) before calling it done.
 - Keep docs consistent: names, tiers and unlocks come from `content/00-Registry.md`.
-- **The UI design on the canvas is the source of truth** (page "v1.0 screens · final look", boards F01–F71, sources in `design/screens/`). Docs follow the boards; when they disagree, the board wins. Update the docs whenever a board changes.
+- **The UI design on the canvas is the source of truth** (page "v1.0 screens · final look", boards F00–F71, sources in `design/screens/`). Docs follow the boards; when they disagree, the board wins. Update the docs whenever a board changes.
 
 ## Art pipeline (decided)
 | What | Who / how |
@@ -72,7 +72,7 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
   - Every player now mixes with the others and takes no audio focus. Before this, Android audio focus made each sound pause the music and the other sounds.
   - Music and ambience follow the scene with crossfades, and stingers duck the music smoothly.
   - Up to 4 SFX can play at once. When all 4 are busy, priority decides which sound is dropped.
-  - Combat sound is "soft and sparse". The rules are in 11-Audio §6.
+  - Every action makes a sound, softly (user, 2026-10-25; replaces "soft and sparse"): every hero and enemy hit (3 variants each), spawns, unlocks, appearances, every kit button/tab/slider, modals, routes. Kit defaults live in `ui/kit/sound.dart`; sim events map in `GameAudio.forEvent`. Rules in 11-Audio §6.
 - **Sounds:** `tools/audio/build_calm.py` re-voices or softens the loud and bright sounds. Run it after the other build scripts.
   - Compare before and after in `audio/calm.html`. The originals are kept in `audio/_orig/`.
   - In-game levels come from the `GameAudio.mix` table.
@@ -87,8 +87,8 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 - **Screen (Android):** immersive full screen, which the user chose over safe insets because insets left side bands.
   - The status and nav bars are hidden. They are hidden again on resume and 3 s after a swipe shows them (main.dart).
   - PhoneFrame covers the screen when that trims at most 3% off two edges; otherwise it letterboxes.
-- **Toasts redesign (pending the user's pick):** concepts F71A seal stamp, F71B hanging tag and F71C ink whisper are on the canvas.
-  - Agreed rules: importance tiers; ambient gains get no toast; info goes to rail badges plus a log; one-line text of about 4 words.
-  - Resource gains show as icon + number only (user).
+- **Toasts = F71A seal stamp** (built 2026-10-25): progress/setback/info as one ink strip with a seal and ~4 words (queue, ×2 merge); resource gains as icon + number flying to their counter; ambient gains get no toast; long texts go to `ToastCenter.log`. Code: `ui/modals/f71_toasts.dart`, `toast_center.dart`; rules in 14-UI-Tutorial §3.6.
+- **Launch (F00, built 2026-10-25):** native seal-on-ink splash (`flutter_native_splash.yaml`), the same HTML splash in `web/index.html`, then `/launch` (`f00_launch.dart`, `services/boot.dart`) loading only the first screen's files with real progress; "Tap to enter" on web always and on a phone's first launch.
+- **Removed (user):** the Hub rate line (+Qi/s ×mult), the Train Tempering chip, and the ×mult chips on the ground ribbon and activity tiles.
 - **Audio bug fixed:** audioplayers' default position updater queried the platform every frame for each playing player. SoundPool players never complete, so after a few minutes the main thread flooded and all sound stopped. Every player now sets `positionUpdater = null`.
 - **Device testing:** the phone (SM-A736B) has the dev flavour installed at versionCode ≥ 2004. Build with `--build-number` above that, and `adb install -r` the profile APK.

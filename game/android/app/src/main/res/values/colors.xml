@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch ink (F00 · Launch): behind the splash and the game, so no white ever shows. -->
+    <color name="launch_ink">#1A0804</color>
+</resources>

@@ -12,7 +12,7 @@ import '../../controller.dart';
 import '../kit/kit.dart';
 
 Future<void> showTitles(BuildContext context, GameController g) {
-  g.audio.sfx('ui_tap');
+  g.audio.sfx('ui_open');
   return showDialog(
     context: context,
     barrierColor: K.modalDim,
@@ -55,7 +55,7 @@ Future<void> showTitles(BuildContext context, GameController g) {
               const PaperSeal('称号', size: 30),
               const SizedBox(width: 10),
               Expanded(child: St(t.hnTitles, size: 18, color: K.goldEdge)),
-              Pressable(onTap: () => Navigator.of(c).pop(), semantics: t.mClose,
+              Pressable(onTap: () => Navigator.of(c).pop(), sound: 'ui_close', semantics: t.mClose,
                   child: KitImage(Art.ui('kit/controls/btn_close'), width: 34, height: 34)),
             ]),
             const SizedBox(height: 10),

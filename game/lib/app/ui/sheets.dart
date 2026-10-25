@@ -14,8 +14,9 @@ import '../controller.dart';
 import 'vm/pets_fixture.dart';
 import 'kit/kit.dart';
 
-Future<void> _panel(BuildContext context, GameController g, String title, Widget Function(BuildContext) body, {double width = 340}) =>
-    showDialog(
+Future<void> _panel(BuildContext context, GameController g, String title, Widget Function(BuildContext) body, {double width = 340}) {
+  g.audio.sfx('ui_open');
+  return showDialog(
       context: context,
       barrierColor: K.modalDim,
       builder: (c) => Center(
@@ -38,6 +39,7 @@ Future<void> _panel(BuildContext context, GameController g, String title, Widget
                   Expanded(child: St(title, size: 18, color: K.goldEdge)),
                   Pressable(
                     onTap: () => Navigator.of(c).pop(),
+                    sound: 'ui_close',
                     semantics: L10n.of(c).mClose,
                     child: KitImage(Art.ui('kit/controls/btn_close'), width: 34, height: 34),
                   ),
@@ -50,9 +52,10 @@ Future<void> _panel(BuildContext context, GameController g, String title, Widget
         ),
       ),
     );
+}
 
 Widget _button(String label, VoidCallback? onTap, {Color color = K.lac2}) => GestureDetector(
-      onTap: onTap,
+      onTap: onTap == null ? null : () => KitSound.tap(onTap, 'ui_tap'),
       child: Opacity(
         opacity: onTap == null ? 0.45 : 1,
         child: Container(

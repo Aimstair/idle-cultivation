@@ -214,7 +214,7 @@ extension SimTribulation on Sim {
     s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
     s.tribCooldown = tribRetrySeconds;
     emit('tribulationLost', {'id': f.def.id, 'strike': f.strike, 'cooldown': s.tribCooldown});
-    notice('defeat', '${f.def.name} struck you down · Internal Injury · retry in 10 min');
+    notice('defeat', 'Struck down', {'detail': '${f.def.name} struck you down · Internal Injury · retry in 10 min'});
   }
 
   /// "Postpone & refill" (F21): keeps the realm pending and runs the one-tap refill Routine:

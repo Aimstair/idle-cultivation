@@ -11,7 +11,7 @@
 > - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
 > - Removed: the always-visible top bar with square Mail/Menu icons, the Qi | Body sub-tabs, the "More" tab, bottom tabs, and the activity chip on every screen.
 > - New: the Hub top bar and round fan **Menu** (F01, F66), the full side-rail lists, **Train** as its own activity screen (F02), the Character sub-nav (F30–F38), secondary-screen chrome, a design-system summary, and a board index (§0.1).
-> - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; the four toast types; Memory Fragments I–IX from QC on; a failed roll spends the chance pills (decided 2026-10-21).
+> - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; toasts by importance tier (F71A seal stamp, icon + number gains, 2026-10-25); Memory Fragments I–IX from QC on; a failed roll spends the chance pills (decided 2026-10-21).
 
 Portrait, one-handed. The main actions sit in the bottom half of the screen. There is **no navigation bar**. The **Hub** has side rails of illustrated icons and a round **Menu** button. Every secondary screen has a round **back** button (§1).
 
@@ -24,6 +24,7 @@ Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens ·
 ### 0.1 Board index
 | Board | Screen | Section |
 |---|---|---|
+| F00 | Launch · splash, loading, ready | §2.0 |
 | F01 | Hub (Cultivate) · visual target | §1, §2.1 |
 | F02 | Train (Body) | §2.1b |
 | F03 | Realm Breakthrough (scroll) | §3.1 |
@@ -77,7 +78,7 @@ Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens ·
 | F68 | Mail | §2.5 |
 | F69 | Unlock card (Routines) | §3.5, §6 |
 | F70 | Ground unlocked | §3.5 |
-| F71 | Toasts | §3.6 |
+| F71A | Toasts (seal stamp; F71 is the older layout) | §3.6 |
 
 **Not drawn yet** (spec below stays the reference until a board exists): the Events screen, Sect (M3), Help, Support, Codes, the Ascension modal (M3+), the other skill-detail screens (Woodcutting, Fishing, Cooking: same layout as Mining F41), the Forge's Craft / Reforge / Salvage tabs, a Hub with active buffs or injuries, and the island preview for a dungeon or a ground.
 
@@ -203,6 +204,17 @@ Buttons are **icons, not words**, wherever the icon is unambiguous (back, close,
 ---
 
 ## 2. Screens
+
+### 2.0 Launch (Board F00)
+Every app start: **1 splash → 2 loading → 3 ready → Hub** (or the opening cutscene F62 on a first install). No ads or offers here. Built in `game/lib/app/ui/screens/f00_launch.dart` (route `/launch`), loading in `game/lib/app/services/boot.dart`.
+
+| Frame | What shows | Rules |
+|---|---|---|
+| **1 Splash** (0 – ~1 s) | The 修仙 seal on ink (#1A0804). The first game frame grows the rest around it in place: ink-wash mountains and a pagoda, warm mist, slow golden rays, the gold wordmark and the corner frame | Android draws the seal natively the instant the icon is tapped (flutter_native_splash; the seal is 100 dp in the centre on Android 12+ and older, dark mode the same). The web shows the same picture as plain HTML (`web/index.html`: seal, wordmark, a thin shimmer) while the engine downloads, and fades it out on the game's first frame. No white flash anywhere |
+| **2 Loading** (~1 – 3 s on a phone, longer on a first web visit) | Backdrop = the player's **current Meditation Site** (Humble Hut on a first install) with lanterns rising off the water, cranes crossing the moon, petals and mist. The seal flies up to the title; the hero (realm robe, worn dye) meditates inside turning qi rays and ripple rings. The window panel: banner **聚气 · Gathering qi**, the qi bar with sheen, a status line, the percentage, and a **诀** tip that changes every 7 s | The bar shows **real progress**: the save and settings (20%), then only the first screen's files: the launch art (ground, hero, rays, panel kit, 30%), the destination's ground, hero pose, portrait and Hub kit (35%), fonts, the first music track and bed and a few common sounds (15%). Everything else still loads when first needed. Shown at least 0.8 s. After 12 s: "Still gathering… slow connection". A required file that fails (web): "Can't reach the sect" + **Retry** |
+| **3 Ready** | The hero turns gold, the rays brighten, the name plate (brush name), the chip "Name · Realm · Ground" and a breathing gold **入定 Tap to enter**; the version below | Shown **on the web always** (the tap also unlocks sound) and on the **first launch after install**; returning phone players skip it and fade straight into the game. A first install has no name yet, so only the button shows. The tap (anywhere) fades into the Hub, or the cutscene F62 on a first install. The offline return (F61) opens over the Hub as before; nothing opens over the launch |
+
+Music: the title theme. Reduce Motion: rays, rings, petals, lanterns and cranes hold still and the frames cut at once. The board writes the traditional 聚氣 and 訣; the game uses the simplified 聚气 and 诀 because the brush font (Ma Shan Zheng) has no traditional forms.
 
 ### 2.1 Hub · Cultivate (Board F01)
 The Hub is the Meditate screen and the home of the game.
@@ -357,14 +369,21 @@ A window over the dimmed Hub, with the **jade treasure chest** bursting open abo
 | **Unlock** (F69) | Over the dimmed Hub: an icon in a light burst, the 解锁 seal, a red banner "**New: Routines**", "UNLOCKED AT FOUNDATION ESTABLISHMENT 1", one plain line on what it does, a small picture of how it works (the Grind & Grow preset), where to find it later ("Find it later on the ⟳ tile beside Battle · Cultivate · Train"), and **Also unlocked at FE 1** chips (Loadouts ×3, Forging, Dungeon 1, Art slot 2, Woodcutting, Daily Quests) | **Go there** (jade) · **Later**. Round × closes |
 | **Ground unlocked** (F70) | After a boss's first clear, over the stage map with the 击败 seal on the lair: "Unlocked!", the map, then a card for the new ground: element medallion, name, kind and element, **Meditate ×1.10**, **Min realm**, **Upkeep**, **Affinity** (+10% for a matching method). **Compared with your site** (rate now vs here, "+10%"). A method hint ("Your method, Basic Breathing, has no element. Learn a Wood method for +10% more here.") | **Use now** (opens the map with the Meditate filter on) · **Later** |
 
-### 3.6 Toasts (Board F71)
-Non-blocking, stacked over the Hub's centre column, never over the bottom actions.
-| Toast | Looks like | Action |
-|---|---|---|
-| **Level-up banner** | Realm seal + "Golden Core 4 → 5" + a detail line ("Breakthrough · ATK ×1.12"). Chained breakthroughs stack into one banner ("Golden Core 4 → 6") | — (auto-dismiss) |
-| **Loot stack** | Small rosewood rows: currency ("+1,240 Spirit Stones"), items with their rarity bar ("Earth Bracers T3"), materials with counts ("+3 Beast Core T3") | — (tap → Bag) |
-| **Contextual tip** | An icon, one line ("A better Meditation Site is unlocked. Switch?") | One jade button ("Switch") |
-| **Quest complete** | Quest icon, "Quest complete", the quest and its reward ("Defeat 200 monsters · +2.5K") | **Claim ›** |
+### 3.6 Toasts (Board F71A · Seal stamp, chosen 2026-10-25)
+Non-blocking and short. Every toast has an **importance tier**, and the tier decides how it looks:
+
+| Tier | What | Looks like | Time |
+|---|---|---|---|
+| **Progress** | Zone cleared, level up, realm and unlocks, boss awakens / defeated (first clear), quest complete, rare loot, a new pet | One **seal-stamp strip** under the top bar: a dark ink pill (h 42, gold inner rim) with a vermilion seal stamped on its left (one hanzi: 三 = zone 3, 升 = level up, 開 = unlock, 完 = quest, 勝 = boss). **One line of about 4 words** ("Zone cleared", "Golden Core 6"). A repeat merges into a "×2" badge; chained level ups merge into "Golden Core 4 → 6" | 2.5 s, one at a time (queued) |
+| **Setback** | Failed breakthrough, Qi Deviation / Internal Injury, defeat, fallback, bag full, "not enough" | The same strip with the **muted seal** (破, 傷, 敗, 退, 缺) and, when something was still gained, a small reward chip (icon + number: "Breakthrough failed ◆ +1") | 2.5 s |
+| **Info** | Tips, "Sorted by tier", "Fields are ripe", "Worker 2 idle" | The same strip; tips add one jade action pill ("Better site unlocked · **Switch**") | 2.5 s (tips 8 s) |
+| **Resource gain** | Spirit Stones, Jade, Qi, items from quests, shop, events, chests, salvage | **No text**: the icon + "+number" ("+5", "+1.2K") flies from the hero to its counter in the top bar along a faint dotted trail; the counter glows when it lands. Qi rises into the Qi gauge. Screens without the top bar show it rising in place | 1.4 s |
+| **Ambient** | Per-tap Qi, per-tick income, common battle loot, a repeat boss kill, back to battle after a rest | **No toast** (the tap float and the Battle loot feed already show them) | — |
+
+- The long sentences the old toasts carried ("Bamboo Edge cleared · onward to Viper Hollow") go to the toast log, not on screen. Screen readers hear a meaningful label ("Zone 3 cleared", "Daily quest complete, tap to claim").
+- Quest complete is tappable: the strip carries a **Claim** pill.
+- Sounds: the seal landing (`ui_stamp`) for progress and setbacks, a soft `gain_arrive` when a gain reaches its counter; info strips stay quiet (the action that raised them plays its own sound).
+- Reduce Motion: the strip and the gains just appear and go (no slide, stamp, flight or glow).
 
 ### 3.7 Other modals
 | Modal | Contents | Actions |
@@ -419,14 +438,14 @@ Opened from the **Shop** rail icon (or Jade +). 宝阁 seal, "Shop 珍宝阁", c
 ## 6. Contextual Unlock Tips
 Each system's first unlock shows an **Unlock card** (F69: banner, one line, how it works, **Go there** / **Later**, Also-unlocked chips), per the [00-Registry](00-Registry.md) schedule: Combat, Sword Pavilion, Body (Train), first Cultivation Ground (the Ground unlocked card, F70), Alchemy, Routines, Forging, Woodcutting, Dungeon, Daily Quests, Rebirth ("Not yet. Rebirth when progress slows"), Tribulation, Trial Tower, Fishing, Cooking, Achievements, Pets, Spirit Fields, Sect, Reforge tier 2, the 2nd method slot. Unlocks that land together share one card (the main one on the banner, the rest as chips).
 
-Later tips use the **contextual tip toast** (F71: one line + one action button):
-- "Your body is behind your realm, train before your tribulation."
-- "Bag nearly full, set up auto-salvage."
-- "You've been retreating a lot. Try an easier zone, a healer pet, or Healing Pills."
-- "You haven't Meditated today. Qi only grows while Meditating."
-- "A better Meditation Site / Training Ground is unlocked. Switch?" (when the current one isn't your best)
-- "HP not full, postpone the tribulation and refill."
-- First Talisman, Ring, or Pendant drop: "Accessories roll 1–3 random stats. Check each one."
+Later tips use the **tip strip** (F71A info tier: one line of about 4 words + one action pill):
+- "Body lags · train first" (**Train**)
+- "Bag nearly full" (**Bag**)
+- "Try an easier zone" (**Map**)
+- "You haven't Meditated today. Qi only grows while Meditating." (not built yet; keep it to about 4 words when it is)
+- "Better site unlocked" / "Better ground unlocked" (**Switch**, when the current one isn't your best)
+- "Refill HP first" (**Train**, a tribulation is pending)
+- First Talisman, Ring, or Pendant drop: "Check your new accessory" (**Gear**)
 
 ## 7. Notifications (local push unless noted)
 | Notification | Trigger | Default |

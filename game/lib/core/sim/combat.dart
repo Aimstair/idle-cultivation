@@ -577,11 +577,11 @@ extension SimCombat on Sim {
       if (wins[z] == winsToClear) {
         emit('zoneCleared', {'map': m.id, 'zone': z});
         if (z < 2) {
-          notice('zone', '${m.zones[z].name} cleared · onward to ${m.zones[z + 1].name}');
+          notice('zone', 'Zone cleared', {'zone': z + 1, 'label': 'Zone ${z + 1} cleared', 'detail': '${m.zones[z].name} cleared · onward to ${m.zones[z + 1].name}'});
           if (!s.farmMode) _moveZone(z + 1);
         } else {
           emit('bossUnlocked', {'map': m.id, 'boss': m.boss});
-          notice('bossUnlocked', '${m.zones[2].name} cleared · ${monsters[m.boss]!.name} awakens');
+          notice('bossUnlocked', 'The boss awakens', {'label': '${monsters[m.boss]!.name} awakens', 'detail': '${m.zones[2].name} cleared · ${monsters[m.boss]!.name} awakens'});
         }
       }
     } else if (!s.farmMode && z < 2 && cr.fightsHere >= winsToClear && cr.winsHere >= autoAdvanceWinRate * cr.fightsHere) {
@@ -663,7 +663,7 @@ extension SimCombat on Sim {
       if (m.n < maps.length) emit('mapUnlocked', {'map': maps[m.n].id});
     }
     final boss = monsters[m.boss]!.name;
-    notice(first ? 'firstClear' : 'boss', first ? '$boss defeated!' : '$boss defeated');
+    notice(first ? 'firstClear' : 'boss', 'Boss defeated', {'label': '$boss defeated', 'detail': '$boss defeated'});
     emit('bossDefeated', {'map': m.id, 'first': first, 'reward': reward, 'loot': loot, 'ground': m.unlockGround,
         'next': m.n < maps.length ? maps[m.n].id : null});
     s.bossRespawn = bossRespawnSeconds;
@@ -709,15 +709,15 @@ extension SimCombat on Sim {
       s.zone = 2;
       cr.bossCd = bossAttemptCooldown;
       emit('bossLost', {'map': m.id});
-      notice('defeat', '$why · Internal Injury');
+      notice('defeat', 'Defeated · injured', {'detail': '$why · Internal Injury'});
     } else if (s.zoneWins[s.zone] < winsToClear) {
       // A8 (decided 2026-10-21): a death or lost fight resets the zone to 0/20
       final lost = s.zoneWins[s.zone];
       s.zoneWins[s.zone] = 0;
       emit('zoneReset', {'map': m.id, 'zone': s.zone, 'lost': lost, 'name': m.zones[s.zone].name});
-      notice('defeat', '$why · ${m.zones[s.zone].name} back to 0/$winsToClear');
+      notice('defeat', 'Defeated · zone reset', {'detail': '$why · ${m.zones[s.zone].name} back to 0/$winsToClear'});
     } else {
-      notice('defeat', '$why · Internal Injury');
+      notice('defeat', 'Defeated · injured', {'detail': '$why · Internal Injury'});
     }
     if (!s.farmMode && s.consecutiveLosses >= fallbackLosses) {
       // A8: after 3 consecutive losses, back to the previous zone (or zone 1 of the previous map)
@@ -729,7 +729,7 @@ extension SimCombat on Sim {
       }
       s.consecutiveLosses = 0;
       emit('fallback', {'map': curMap.id, 'zone': s.zone});
-      notice('fallback', 'Your cultivation is insufficient · back to ${curMap.zones[s.zone].name}');
+      notice('fallback', 'Fell back a zone', {'detail': 'Your cultivation is insufficient · back to ${curMap.zones[s.zone].name}'});
     }
     _retreat();
   }

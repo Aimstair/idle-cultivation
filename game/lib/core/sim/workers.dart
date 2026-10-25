@@ -377,7 +377,7 @@ extension SimWorkers on Sim {
     emit('jobDone', {'slot': slot, 'skill': j.skill, 'id': j.id, 'done': j.done, 'why': why});
     if (w.queue.isEmpty) {
       emit('workerIdle', {'slot': slot, 'skill': j.skill});
-      notice('workerIdle', 'Worker ${slot + 1} is idle · ${lifeSkill(j.skill).name}');
+      notice('workerIdle', 'Worker ${slot + 1} idle', {'detail': 'Worker ${slot + 1} is idle · ${lifeSkill(j.skill).name}'});
     }
   }
 }

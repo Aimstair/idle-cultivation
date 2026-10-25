@@ -24,6 +24,9 @@ class AppPrefs extends ChangeNotifier {
   bool holdAutoTap = false;
   bool notifyOfflineCap = true, notifyRoutine = true;
   int quietFrom = 22, quietTo = 8;
+  /// The player tapped through the launch's "Tap to enter" once on this device (F00: the first launch
+  /// after install shows it; returning phone players skip it).
+  bool launchedBefore = false;
 
   static const _identityKeys = {'dye', 'hz', 'id', 'tut', 'tutSkip', 'seen'};
 
@@ -88,7 +91,7 @@ class AppPrefs extends ChangeNotifier {
   Map<String, dynamic> _toJson() => {
         ..._legacy, // kept until migrated into a save
         'music': music, 'fx': effects, 'amb': ambience, 'rm': reduceMotion, 'hold': holdAutoTap,
-        'nCap': notifyOfflineCap, 'nRoutine': notifyRoutine, 'qFrom': quietFrom, 'qTo': quietTo,
+        'nCap': notifyOfflineCap, 'nRoutine': notifyRoutine, 'qFrom': quietFrom, 'qTo': quietTo, 'in': launchedBefore,
       };
 
   void _fromJson(Map<String, dynamic> j) {
@@ -102,5 +105,6 @@ class AppPrefs extends ChangeNotifier {
     notifyRoutine = j['nRoutine'] as bool? ?? true;
     quietFrom = j['qFrom'] as int? ?? 22;
     quietTo = j['qTo'] as int? ?? 8;
+    launchedBefore = j['in'] as bool? ?? false;
   }
 }

@@ -1,0 +1,16 @@
+# The native splash (board F00 · Launch, frame 1): the 修仙 seal on ink the instant the icon is tapped.
+# The first Flutter frame (lib/app/ui/screens/f00_launch.dart) draws the seal in the same place (screen
+# centre, 100 dp) and grows the rest around it. The launcher icon is not touched. Dark mode = light mode.
+# The web has its own HTML splash (web/index.html), iOS comes later.
+#   node ../tools/export/brand.js              (re-render the PNGs from art/ui/brand/seal.html)
+#   dart run flutter_native_splash:create      (writes android/app/src/main/res)
+flutter_native_splash:
+  color: "#1A0804"
+  image: splash/splash_seal.png # 4x: a 100 dp seal on a 140 dp square
+  fullscreen: true # the game is immersive (main.dart): no status bar over the splash either
+  android_12:
+    image: splash/splash_android12.png # 288 dp icon area, the seal 100 dp in the centre, no icon background
+    color: "#1A0804"
+  android: true
+  ios: false
+  web: false

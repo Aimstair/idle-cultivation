@@ -33,7 +33,7 @@ extension SimProgression on Sim {
     if (s.refillPlan == 2 && (s.activity != Activity.meditate || s.qi >= s.qiMax - 1e-6)) {
       s.refillPlan = 0;
       emit('refillDone', {'tribulation': s.tribPending});
-      if (s.tribPending != null) notice('tribulation', 'HP and Qi refilled · the Heavens are waiting');
+      if (s.tribPending != null) notice('tribulation', 'The Heavens wait', {'detail': 'HP and Qi refilled · the Heavens are waiting'});
     }
   }
 

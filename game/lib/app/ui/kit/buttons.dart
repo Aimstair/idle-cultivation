@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'motion.dart';
+import 'sound.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -21,12 +22,15 @@ Frame _frame(BtnTone t) => switch (t) {
 /// Press feedback used by every kit button: the face moves down (UI-STYLE-SPEC "pressed = move down")
 /// and gives a little (scale .97), easing in over 100 ms and settling back with a soft overshoot
 /// (220 ms, ease-back). A quick tap still plays the whole press. Instant under Reduce Motion.
+/// Every tap sounds (11-Audio §6): [sound] (default the soft wood tap) plays unless the callback asked
+/// for a sound of its own; null keeps the tap silent.
 class Pressable extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
   final double sink;
   final String? semantics;
-  const Pressable({super.key, required this.child, this.onTap, this.sink = 2, this.semantics});
+  final String? sound;
+  const Pressable({super.key, required this.child, this.onTap, this.sink = 2, this.semantics, this.sound = 'ui_tap'});
   @override
   State<Pressable> createState() => _PressableState();
 }
@@ -69,7 +73,7 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
           onTapDown: widget.onTap == null ? null : (_) => _press(),
           onTapCancel: _release,
           onTapUp: (_) => _release(),
-          onTap: widget.onTap,
+          onTap: widget.onTap == null ? null : () => KitSound.tap(widget.onTap!, widget.sound),
           child: AnimatedBuilder(
             animation: _k,
             child: widget.child,
@@ -95,8 +99,9 @@ class KitButton extends StatelessWidget {
   final double height;
   final double fontSize;
   final String? semantics;
+  final String? sound;
   const KitButton({super.key, this.label, this.child, this.tone = BtnTone.primary, this.onTap, this.width, this.height = 48,
-      this.fontSize = 16, this.semantics});
+      this.fontSize = 16, this.semantics, this.sound = 'ui_tap'});
   @override
   Widget build(BuildContext context) {
     final t = onTap == null ? BtnTone.off : tone;
@@ -104,6 +109,7 @@ class KitButton extends StatelessWidget {
       onTap: onTap,
       sink: 4,
       semantics: semantics ?? label,
+      sound: sound,
       child: FrameBox(_frame(t), width: width, height: height,
           child: Center(child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white))),
     );
@@ -127,7 +133,9 @@ class RoundButton extends StatelessWidget {
       RoundKind.info => Art.ui('kit/controls/btn_info'),
       RoundKind.plus => Art.ui('hub/btn_plus'),
     };
-    return Pressable(onTap: onTap, semantics: semantics, child: KitImage(path, width: size, height: size));
+    // back and close sound like a panel closing; info and plus like a tap
+    final sound = switch (kind) { RoundKind.back => 'ui_back', RoundKind.close => 'ui_close', _ => 'ui_tap' };
+    return Pressable(onTap: onTap, semantics: semantics, sound: sound, child: KitImage(path, width: size, height: size));
   }
 }
 
