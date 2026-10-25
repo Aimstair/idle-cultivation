@@ -66,3 +66,23 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 - **M1 go-ahead (2026-10-21):** the user approved the screens, chose app id `com.aimteralabs.idlecultivation`, uses their existing personal Play account, accepted the M1-PLAN §10 defaults and approved `soundfile` + `fontTools`. New rule: death or a lost fight resets the current zone to 0/20; retreating keeps progress.
 - **Art export:** `node tools/export/export.js [filters]` renders every `art/**/*.svg` (not masters/monsters/pets) through headless Chrome to `game/assets/art/<path>.png` + `2.0x/` + `3.0x/` (1x = the SVG viewBox size; blur filters baked). Skips up-to-date files. First run: `npm install` in `tools/export/`.
 - **Drop folder:** Sheet A+ hero rows are in the manifest (`where = Hero`, ids `hero_<m|f>_<pose>`); they save to `art/masters/hero_official/<m|f>_<pose>_original.png` + `_cutout.png` and come first in `next.html`.
+
+## Update 2026-10-25 (calmer, livelier)
+- **Audio:** `game/lib/app/audio.dart` was rewritten.
+  - Every player now mixes with the others and takes no audio focus. Before this, Android audio focus made each sound pause the music and the other sounds.
+  - Music and ambience follow the scene with crossfades, and stingers duck the music smoothly.
+  - Up to 4 SFX can play at once. When all 4 are busy, priority decides which sound is dropped.
+  - Combat sound is "soft and sparse". The rules are in 11-Audio §6.
+- **Sounds:** `tools/audio/build_calm.py` re-voices or softens the loud and bright sounds. Run it after the other build scripts.
+  - Compare before and after in `audio/calm.html`. The originals are kept in `audio/_orig/`.
+  - In-game levels come from the `GameAudio.mix` table.
+  - `game/tool/gen_audio_lengths.py`, run by build_assets, writes `audio_lengths.g.dart`.
+- **Motion:** all of it stops under Reduce Motion. Layout is unchanged.
+  - Battle: idle parallax drift, mist and per-map particles (`flame/ambient.dart`). Shake and flashes are softened.
+  - Hub and Train: `GroundAmbience`, a slow zoom with light rays and particles per ground (`ui/kit/ambient.dart`).
+  - Hero: a squash and a qi ring on each tap.
+  - Transitions: screens crossfade and routes fade and rise.
+  - Bars get a sheen, counters count up, and buttons press smoothly.
+  - Rare item slots glint, and the F03, F05 and F70 modals have glows.
+- **Full screen (Android):** the game runs in immersive mode and draws into the camera cutout (`res/values-v28`). PhoneFrame covers the screen when that trims at most 3% off two edges; otherwise it letterboxes.
+- **Device testing:** the phone (SM-A736B) has the dev flavour installed at versionCode ≥ 2004. Build with `--build-number` above that, and `adb install -r` the profile APK.

@@ -160,6 +160,8 @@ class _F34BagState extends State<F34Bag> {
         newLabel: t.chNewTag,
         locked: it.locked,
         selected: selected,
+        shine: true,
+        shineSeed: it.uid,
       ),
     );
   }

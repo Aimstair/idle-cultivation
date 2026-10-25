@@ -10,6 +10,8 @@ import 'package:flutter/widgets.dart';
 bool reduceMotion(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
 /// Rebuilds [builder] every frame with the seconds since it appeared (0 forever under Reduce Motion).
+/// The result sits behind a RepaintBoundary. For effects that only paint, prefer the ticker-driven
+/// painters in ambient.dart (no rebuild per frame).
 class Looping extends StatefulWidget {
   final Widget Function(BuildContext context, double t) builder;
   const Looping({super.key, required this.builder});
@@ -40,8 +42,9 @@ class _LoopingState extends State<Looping> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
+  // its own layer: a frame of this loop repaints only what it draws, not the whole screen around it
   @override
-  Widget build(BuildContext context) => widget.builder(context, _t);
+  Widget build(BuildContext context) => RepaintBoundary(child: widget.builder(context, _t));
 }
 
 /// Motion maths matching the CSS keyframes (ease-in-out halves approximated by a cosine).

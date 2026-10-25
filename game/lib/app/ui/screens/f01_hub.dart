@@ -23,13 +23,26 @@ class F01Hub extends StatelessWidget {
     final ground = vm.meditateGround;
     // the realm robe in the worn dye (vm/hero_look.dart), on the board's feet line
     final (look: hero, box: heroBox) = placeHero(g, 'meditate', const Rect.fromLTWH(70, 208, 250, 344));
+    // the cultivator, built once so the bob below only moves it: tap = one second of the Qi rate; a tap
+    // squashes softly and sends a gold qi ring from the dantian (the core glow at 195, 402)
+    final heroW = Semantics(
+      button: true,
+      label: t.heroTapLabel,
+      child: HeroTap(
+        g,
+        ripple: const Color(0xFFFFE7A0),
+        dantian: Offset(195 - heroBox.left, 402 - heroBox.top),
+        child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x8CFFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */,
+      ),
+    );
 
     return SizedBox(
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
-        // ===== painted world: the Meditation Site, darkened under the top bar and the tiles
-        Positioned.fill(child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter)),
+        // ===== painted world: the Meditation Site (breathing slowly, its light and particles: kit/ambient.dart),
+        // darkened under the top bar and the tiles
+        Positioned.fill(child: GroundAmbience(ground.id, child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter))),
         const Positioned(left: 0, top: 0, width: 390, height: 130, child: IgnorePointer(child: ColoredBox(color: Color(0x381E1428)))),
         const Positioned(left: 0, top: 610, width: 390, height: 234, child: IgnorePointer(child: ColoredBox(color: Color(0x521E1428)))),
         // realm aura (circle 195,400 r150)
@@ -50,17 +63,7 @@ class F01Hub extends StatelessWidget {
         }))),
 
         // ===== the cultivator: tap = one second of the Qi rate (max 10 taps/s)
-        Positioned.fromRect(rect: heroBox, child: Looping(builder: (c, tm) => Transform.translate(
-              offset: Offset(0, Kf.bob(tm, 4)),
-              child: Semantics(
-                button: true,
-                label: t.heroTapLabel,
-                child: HeroTap(
-                  g,
-                  child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x8CFFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */,
-                ),
-              ),
-            ))),
+        Positioned.fromRect(rect: heroBox, child: Looping(builder: (c, tm) => Transform.translate(offset: Offset(0, Kf.bob(tm, 4)), child: heroW))),
         // the golden core pulsing at the dantian
         Positioned(left: 171, top: 378, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 3),
             child: const RadialGlow(width: 48, height: 48, colors: [Color(0xD9FFF0B4), Color(0x00FFD678)]))))),
@@ -105,7 +108,7 @@ class F01Hub extends StatelessWidget {
         Positioned(left: 290, top: 296, child: PoolPillar(current: vm.qi, max: vm.qiMax, qi: true, width: 24, height: 206, glow: true,
             semantics: t.qiGaugeLabel(fmtNum(vm.qi), fmtNum(vm.qiMax)))),
         Positioned(left: 262, top: 506, width: 80, child: IgnorePointer(child: Column(children: [
-          St(fmtNum(vm.qi), size: 14, color: K.qiText, align: TextAlign.center),
+          CountUp(vm.qi, format: fmtNum, build: (s) => St(s, size: 14, color: K.qiText, align: TextAlign.center)),
           const SizedBox(height: 3),
           St.thin(t.poolOfMax(fmtNum(vm.qiMax)), size: 11, color: K.qi1, align: TextAlign.center),
         ]))),

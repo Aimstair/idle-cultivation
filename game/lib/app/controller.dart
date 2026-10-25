@@ -97,8 +97,27 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     ready = true;
     _ticker = vsync.createTicker(_onTick)..start();
     _autosave = Timer.periodic(const Duration(seconds: 30), (_) => save());
-    audio.setScene(state.activity == Activity.battle ? 'battle' : 'hub');
+    syncAudioScene();
     notifyListeners();
+  }
+
+  /// Music and ambience for what is on screen (11-Audio §2/§4): the title on the intro, the map theme on
+  /// the world/region/stage maps, battle / boss / dungeon music, or the hub (day or night by ground).
+  void syncAudioScene() {
+    final path = router?.routeInformationProvider.value.uri.path ?? '/';
+    final s = state;
+    final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle) || sim.inDungeon;
+    final AudioScene scene;
+    if (path.startsWith('/intro') || path.startsWith('/create')) {
+      scene = AudioScene.of('title');
+    } else if (path.startsWith('/map') || path.startsWith('/dungeons')) {
+      scene = AudioScene.of('map');
+    } else if (battle) {
+      scene = AudioScene.of('battle', map: s.mapIdx + 1, boss: s.zone == 3, dungeon: sim.inDungeon);
+    } else {
+      scene = AudioScene.of('hub', ground: s.activity == Activity.train ? s.trainGround : s.meditateGround);
+    }
+    audio.setScene(scene);
   }
 
   /// The offline return runs off the UI thread (`compute(runOfflineJob)`, M1-PLAN §2.5), so F61 never janks.
@@ -282,7 +301,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (pendingOffline != null) return; // paused under the welcome-back screen
     final before = state.activity;
     sim.advance(dt * timeScale);
-    if (state.activity != before) audio.setScene(state.activity == Activity.battle ? 'battle' : 'hub');
+    if (state.activity != before || frame % 20 == 0) syncAudioScene();
     _route();
     if (state.playSeconds - _lastSample >= 1) {
       _lastSample = state.playSeconds;
@@ -352,10 +371,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           killTimes.add(state.playSeconds);
           _recordLoot(e.d['loot'] as List);
           if (!fast || (e.d['enemy'] as Enemy).boss) battleEvents.add(e);
-          audio.forKill(e.d);
+          audio.forKill(e.d, fast: fast);
         case 'spawn':
-          battleEvents.add(e);
-          if (!fast) audio.sfx('enemy_spawn', vol: 0.4);
+          battleEvents.add(e); // spawns stay silent (soft and sparse)
         case 'levelUp':
           audio.sfx('prg_level');
         case 'realmUp':
@@ -380,7 +398,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         case 'tapGained':
           tapFloats.add((at: DateTime.now(), amount: e.d['amount'] as double, kind: e.d['kind'] as String));
           if (tapFloats.length > 8) tapFloats.removeAt(0);
-          audio.sfx('ui_tap', vol: 0.25);
+          audio.forTap();
         default:
           battleEvents.add(e);
       }
@@ -415,10 +433,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void setActivity(Activity a) {
-    act((s) => s.setActivity(a), sfx: 'ui_tap');
-    if (a == Activity.meditate) audio.sfx('prg_meditate_start', vol: 0.6);
-    if (a == Activity.train) audio.sfx('prg_train_start', vol: 0.8);
-    audio.setScene(a == Activity.battle ? 'battle' : 'hub');
+    act((s) => s.setActivity(a));
+    audio.sfx(a == Activity.meditate ? 'prg_meditate_start' : a == Activity.train ? 'prg_train_start' : 'ui_tap');
+    syncAudioScene();
   }
 
   void collectOffline() {
@@ -459,8 +476,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     sim = Sim(state);
     toasts.clear();
     modals.clear();
-    audio.setScene('hub');
     router?.go('/intro');
+    syncAudioScene();
     notifyListeners();
   }
 
@@ -473,6 +490,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
     if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.hidden || s == AppLifecycleState.detached) save();
+    // nothing plays while the app is away (11-Audio §6); a pulled-down shade (inactive) keeps the music
+    if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) audio.suspend();
+    if (s == AppLifecycleState.resumed) audio.resumeAll();
   }
 
   @override

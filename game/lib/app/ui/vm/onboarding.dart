@@ -104,7 +104,7 @@ class ShellDirector with WidgetsBindingObserver {
 
   void _start() {
     final s = g.state;
-    g.audio.setVolumes(music: .45 / .7 * p.music, sfx: .8 / .85 * p.effects); // Settings · Sound (F67)
+    g.audio.setVolumes(music: p.music, sfx: p.effects, ambience: p.ambience); // Settings · Sound (F67)
     // saves from before the tutorial existed: nothing to teach
     if (!g.demoMode && s.tutorialStep == 0 && !s.tutorialSkipped && (s.realm > 0 || s.level > 2 || s.playSeconds > 600)) {
       s.tutorialSkipped = true;

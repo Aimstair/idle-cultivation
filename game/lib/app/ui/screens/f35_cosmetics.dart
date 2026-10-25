@@ -47,8 +47,8 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
   List<Widget> _body(BuildContext context, GearVm vm, L10n t) {
     final s = g.state;
     return [
-      Positioned(left: 240, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: fmtNum(s.stones))),
-      Positioned(left: 240, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: '${s.jade}',
+      Positioned(left: 240, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: s.stones)),
+      Positioned(left: 240, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: s.jade.toDouble(), whole: true,
           onPlus: () => g.router?.push('/shop/jade'), plusLabel: t.buyJade)),
       // tabs (text only, 118 wide, gap 3)
       Positioned(left: 14, top: 72, child: Row(children: [

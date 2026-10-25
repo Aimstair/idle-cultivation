@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'motion.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -17,7 +18,9 @@ Frame _frame(BtnTone t) => switch (t) {
       BtnTone.off => Frame.btnOff,
     };
 
-/// Press feedback used by every kit button: the face moves down (UI-STYLE-SPEC "pressed = move down").
+/// Press feedback used by every kit button: the face moves down (UI-STYLE-SPEC "pressed = move down")
+/// and gives a little (scale .97), easing in over 100 ms and settling back with a soft overshoot
+/// (220 ms, ease-back). A quick tap still plays the whole press. Instant under Reduce Motion.
 class Pressable extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -28,8 +31,34 @@ class Pressable extends StatefulWidget {
   State<Pressable> createState() => _PressableState();
 }
 
-class _PressableState extends State<Pressable> {
+class _PressableState extends State<Pressable> with SingleTickerProviderStateMixin {
   bool _down = false;
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 100),
+      reverseDuration: const Duration(milliseconds: 220));
+  late final _k = CurvedAnimation(parent: _c, curve: Curves.easeOut, reverseCurve: Curves.easeInBack);
+
+  void _press() {
+    _down = true;
+    if (reduceMotion(context)) return setState(() => _c.value = 1);
+    // let a quick tap finish its press before releasing
+    _c.forward().whenCompleteOrCancel(() {
+      if (!_down && mounted) _c.reverse();
+    });
+  }
+
+  void _release() {
+    _down = false;
+    if (reduceMotion(context)) return setState(() => _c.value = 0);
+    if (!_c.isAnimating) _c.reverse();
+  }
+
+  @override
+  void dispose() {
+    _k.dispose();
+    _c.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
@@ -37,11 +66,21 @@ class _PressableState extends State<Pressable> {
         enabled: widget.onTap != null,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapDown: widget.onTap == null ? null : (_) => setState(() => _down = true),
-          onTapCancel: () => setState(() => _down = false),
-          onTapUp: (_) => setState(() => _down = false),
+          onTapDown: widget.onTap == null ? null : (_) => _press(),
+          onTapCancel: _release,
+          onTapUp: (_) => _release(),
           onTap: widget.onTap,
-          child: Transform.translate(offset: Offset(0, _down ? widget.sink : 0), child: widget.child),
+          child: AnimatedBuilder(
+            animation: _k,
+            child: widget.child,
+            builder: (c, child) {
+              final k = _k.value; // dips just below 0 on the way back (ease-back)
+              return Transform.translate(
+                offset: Offset(0, widget.sink * k.clamp(0.0, 1.0)),
+                child: Transform.scale(scale: 1 - .03 * k, child: child),
+              );
+            },
+          ),
         ),
       );
 }

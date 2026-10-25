@@ -53,6 +53,8 @@ class F03Breakthrough extends StatelessWidget {
         closeAt(322, 76, () => closeModal(g, e), t.mClose),
 
         // header
+        // the gate charging behind the realm seal (kit/ambient.dart); still when the gate is sealed
+        if (!sealed) const Positioned(left: 20, top: 62, child: SealCharge(size: 104)),
         Positioned(left: 42, top: 84, child: PaperSeal(target.hanzi, size: 60)),
         Positioned(left: 114, top: 82, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Lbl(t.btRealmBreakthrough, color: K.ink2, drop: false),

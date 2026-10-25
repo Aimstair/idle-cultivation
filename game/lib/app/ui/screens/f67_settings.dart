@@ -35,6 +35,11 @@ class _F67SettingsState extends State<F67Settings> {
 
   void _set(void Function(AppPrefs p) f) {
     g.audio.sfx('ui_tap');
+    _vol(f);
+  }
+
+  /// Sliders: no click on every step of a drag.
+  void _vol(void Function(AppPrefs p) f) {
     p.update(f);
     applyAudioPrefs(g);
   }
@@ -49,9 +54,9 @@ class _F67SettingsState extends State<F67Settings> {
         final capH = (g.sim.offlineCapNow / 3600).round();
         final cards = <(double, List<Widget>, String, String?)>[
           (116, [
-            _row(Glyph(_music, size: 15, color: K.goldEdge), t.seMusic, _Slider(p.music, _Fill.gold, t.seMusic, (v) => _set((p) => p.music = v)), h: 24),
-            _row(Glyph(_effects, size: 15, color: K.goldEdge), t.seEffects, _Slider(p.effects, _Fill.qi, t.seEffects, (v) => _set((p) => p.effects = v)), h: 24),
-            _row(Glyph(_ambience, size: 15, color: K.goldEdge), t.seAmbience, _Slider(p.ambience, _Fill.jade, t.seAmbience, (v) => _set((p) => p.ambience = v)), h: 24),
+            _row(Glyph(_music, size: 15, color: K.goldEdge), t.seMusic, _Slider(p.music, _Fill.gold, t.seMusic, (v) => _vol((p) => p.music = v)), h: 24),
+            _row(Glyph(_effects, size: 15, color: K.goldEdge), t.seEffects, _Slider(p.effects, _Fill.qi, t.seEffects, (v) => _vol((p) => p.effects = v)), h: 24),
+            _row(Glyph(_ambience, size: 15, color: K.goldEdge), t.seAmbience, _Slider(p.ambience, _Fill.jade, t.seAmbience, (v) => _vol((p) => p.ambience = v)), h: 24),
           ], t.seSound, null),
           (116, [
             _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyCap(capH), _toggle(p.notifyOfflineCap, t.seNotifyCapLabel, () => _set((p) => p.notifyOfflineCap = !p.notifyOfflineCap)), h: 24),
@@ -105,6 +110,8 @@ class _F67SettingsState extends State<F67Settings> {
         return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: KitImage(Art.bg('grounds/ground12_cloud_sea_peak'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
           const Positioned.fill(child: ColoredBox(color: Color(0xA31E1016))),
+          // a faint drift of motes behind the content (kit/ambient.dart)
+          const Positioned.fill(child: AmbientMotes()),
           const Positioned(left: 0, top: 0, width: 390, height: 120, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
               begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .6, 1])))),
           const Positioned(left: 0, right: 0, bottom: 0, height: 90, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
@@ -183,10 +190,10 @@ class _F67SettingsState extends State<F67Settings> {
       );
 }
 
-/// Applies the Sound sliders to the audio mixer (music and effects; ambience has no channel yet).
+/// Applies the Sound sliders (Music, Effects, Ambience) to the audio mixer.
 void applyAudioPrefs(GameController g) {
   final p = AppPrefs.i;
-  g.audio.setVolumes(music: .45 / .7 * p.music, sfx: .8 / .85 * p.effects);
+  g.audio.setVolumes(music: p.music, sfx: p.effects, ambience: p.ambience);
 }
 
 enum _Fill { gold, qi, jade }

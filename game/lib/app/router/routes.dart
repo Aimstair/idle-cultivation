@@ -2,6 +2,8 @@
 // (F02) / Battle by the current activity, as the activity tiles do; Character (F30-F34) and Pavilion (F53) are routes.
 // Every route sits inside the 390 x 844 phone frame with the overlay host on top.
 
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/model.dart';
@@ -56,69 +58,69 @@ GoRouter buildRouter(GameController g) {
         ShellRoute(
           builder: (context, state, child) => PhoneFrame(g, child: OverlayHost(g, child: child)),
           routes: [
-            GoRoute(path: '/', pageBuilder: (c, s) => NoTransitionPage(child: PlayScreen(g))),
+            GoRoute(path: '/', pageBuilder: (c, s) => FadeRisePage(child: PlayScreen(g))),
             // Character (F30-F34) and the Sword Pavilion (F53); /gear is the Hub's Gear rail (= Equipment)
-            GoRoute(path: '/gear', pageBuilder: (c, s) => NoTransitionPage(child: F30Equipment(g))),
-            GoRoute(path: '/character/overview', pageBuilder: (c, s) => NoTransitionPage(child: F31Overview(g))),
-            GoRoute(path: '/character/equipment', pageBuilder: (c, s) => NoTransitionPage(
+            GoRoute(path: '/gear', pageBuilder: (c, s) => FadeRisePage(child: F30Equipment(g))),
+            GoRoute(path: '/character/overview', pageBuilder: (c, s) => FadeRisePage(child: F31Overview(g))),
+            GoRoute(path: '/character/equipment', pageBuilder: (c, s) => FadeRisePage(
                 child: F30Equipment(g, key: ValueKey(s.uri.toString()), initialItem: int.tryParse(s.uri.queryParameters['item'] ?? '')))),
-            GoRoute(path: '/character/techniques', pageBuilder: (c, s) => NoTransitionPage(child: F33Techniques(g))),
-            GoRoute(path: '/character/bag', pageBuilder: (c, s) => NoTransitionPage(child: F34Bag(g))),
+            GoRoute(path: '/character/techniques', pageBuilder: (c, s) => FadeRisePage(child: F33Techniques(g))),
+            GoRoute(path: '/character/bag', pageBuilder: (c, s) => FadeRisePage(child: F34Bag(g))),
             // Maps and dungeons (F12-F18): /map/region/:r and /map/stage/:m take 1-based numbers;
             // ?f=meditate|train|battle opens a filter, ?sel=map06|<ground id> a sheet, ?zone=N a zone card
-            GoRoute(path: '/map', pageBuilder: (c, s) => NoTransitionPage(child: F12World(g))),
-            GoRoute(path: '/map/region/:r', pageBuilder: (c, s) => NoTransitionPage(child: F13Region(g,
+            GoRoute(path: '/map', pageBuilder: (c, s) => FadeRisePage(child: F12World(g))),
+            GoRoute(path: '/map/region/:r', pageBuilder: (c, s) => FadeRisePage(child: F13Region(g,
                 key: ValueKey(s.uri.toString()),
                 region: ((int.tryParse(s.pathParameters['r'] ?? '') ?? 1) - 1).clamp(0, 2),
                 filter: MapFilter.values.firstWhere((f) => f.name == s.uri.queryParameters['f'], orElse: () => MapFilter.all),
                 select: s.uri.queryParameters['sel']))),
-            GoRoute(path: '/map/stage/:m', pageBuilder: (c, s) => NoTransitionPage(child: F15Stage(g,
+            GoRoute(path: '/map/stage/:m', pageBuilder: (c, s) => FadeRisePage(child: F15Stage(g,
                 key: ValueKey(s.uri.toString()),
                 map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, 7),
                 zone: int.tryParse(s.uri.queryParameters['zone'] ?? '')))),
-            GoRoute(path: '/map/unlock/:m', pageBuilder: (c, s) => NoTransitionPage(child: F16BossUnlock(g,
+            GoRoute(path: '/map/unlock/:m', pageBuilder: (c, s) => FadeRisePage(child: F16BossUnlock(g,
                 map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, 7)))),
-            GoRoute(path: '/dungeons', pageBuilder: (c, s) => NoTransitionPage(child: F17Dungeons(g))),
-            GoRoute(path: '/dungeons/clear', pageBuilder: (c, s) => NoTransitionPage(child: F18DungeonClear(g))),
-            GoRoute(path: '/pavilion', pageBuilder: (c, s) => NoTransitionPage(child: F53SwordPavilion(g))),
+            GoRoute(path: '/dungeons', pageBuilder: (c, s) => FadeRisePage(child: F17Dungeons(g))),
+            GoRoute(path: '/dungeons/clear', pageBuilder: (c, s) => FadeRisePage(child: F18DungeonClear(g))),
+            GoRoute(path: '/pavilion', pageBuilder: (c, s) => FadeRisePage(child: F53SwordPavilion(g))),
             // life skills (F40-F47), Rebirth (F23), Routine (F60); /life/forge?tab=craft|enhance|reforge|salvage
-            GoRoute(path: '/life/workers', pageBuilder: (c, s) => NoTransitionPage(child: F40Workers(g))),
-            GoRoute(path: '/life/mining', pageBuilder: (c, s) => NoTransitionPage(child: F41Mining(g))),
-            GoRoute(path: '/life/alchemy', pageBuilder: (c, s) => NoTransitionPage(child: F42Alchemy(g))),
-            GoRoute(path: '/life/forge', pageBuilder: (c, s) => NoTransitionPage(child: F43Forge(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/life/workers', pageBuilder: (c, s) => FadeRisePage(child: F40Workers(g))),
+            GoRoute(path: '/life/mining', pageBuilder: (c, s) => FadeRisePage(child: F41Mining(g))),
+            GoRoute(path: '/life/alchemy', pageBuilder: (c, s) => FadeRisePage(child: F42Alchemy(g))),
+            GoRoute(path: '/life/forge', pageBuilder: (c, s) => FadeRisePage(child: F43Forge(g, key: ValueKey(s.uri.toString()),
                 tab: s.uri.queryParameters['tab'] ?? 'enhance'))),
-            GoRoute(path: '/rebirth', pageBuilder: (c, s) => NoTransitionPage(child: F23Rebirth(g))),
+            GoRoute(path: '/rebirth', pageBuilder: (c, s) => FadeRisePage(child: F23Rebirth(g))),
             // M2 Pets (F37, F38 /pets/:id) and Spirit Fields (F44)
-            GoRoute(path: '/pets', pageBuilder: (c, s) => NoTransitionPage(child: F37Pets(g))),
-            GoRoute(path: '/pets/:id', pageBuilder: (c, s) => NoTransitionPage(child: F38PetDetail(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/pets', pageBuilder: (c, s) => FadeRisePage(child: F37Pets(g))),
+            GoRoute(path: '/pets/:id', pageBuilder: (c, s) => FadeRisePage(child: F38PetDetail(g, key: ValueKey(s.uri.toString()),
                 id: s.pathParameters['id'] ?? ''))),
-            GoRoute(path: '/life/fields', pageBuilder: (c, s) => NoTransitionPage(child: F44Fields(g))),
+            GoRoute(path: '/life/fields', pageBuilder: (c, s) => FadeRisePage(child: F44Fields(g))),
             // M2: Past-Life Perks (?branch=dao|body|fortune&sel=<perk>), Trial Tower, Memory Fragments (?f=N), opening (?frame=1-4, ?replay=1)
-            GoRoute(path: '/karma', pageBuilder: (c, s) => NoTransitionPage(child: F24Karma(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/karma', pageBuilder: (c, s) => FadeRisePage(child: F24Karma(g, key: ValueKey(s.uri.toString()),
                 branch: PerkBranch.values.where((b) => b.name == s.uri.queryParameters['branch']).firstOrNull, select: s.uri.queryParameters['sel']))),
-            GoRoute(path: '/tower', pageBuilder: (c, s) => NoTransitionPage(child: F19TrialTower(g))),
-            GoRoute(path: '/memory', pageBuilder: (c, s) => NoTransitionPage(child: F65Memory(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/tower', pageBuilder: (c, s) => FadeRisePage(child: F19TrialTower(g))),
+            GoRoute(path: '/memory', pageBuilder: (c, s) => FadeRisePage(child: F65Memory(g, key: ValueKey(s.uri.toString()),
                 open: int.tryParse(s.uri.queryParameters['f'] ?? '')))),
-            GoRoute(path: '/intro', pageBuilder: (c, s) => NoTransitionPage(child: F62Intro(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/intro', pageBuilder: (c, s) => FadeRisePage(child: F62Intro(g, key: ValueKey(s.uri.toString()),
                 frame: int.tryParse(s.uri.queryParameters['frame'] ?? '') ?? 1, replay: s.uri.queryParameters['replay'] == '1'))),
             // M2 quests (F54 Daily / Weekly / Path, F55 Honours = /achievements), ranks (F56), mail (F68)
-            GoRoute(path: '/quests', pageBuilder: (c, s) => NoTransitionPage(child: F54Quests(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/quests', pageBuilder: (c, s) => FadeRisePage(child: F54Quests(g, key: ValueKey(s.uri.toString()),
                 tab: QuestTab.values.firstWhere((x) => x.name == s.uri.queryParameters['tab'], orElse: () => QuestTab.daily)))),
-            GoRoute(path: '/achievements', pageBuilder: (c, s) => NoTransitionPage(child: F54Quests(g, tab: QuestTab.honours))),
-            GoRoute(path: '/ranks', pageBuilder: (c, s) => NoTransitionPage(child: F56Leaderboards(g))),
-            GoRoute(path: '/mail', pageBuilder: (c, s) => NoTransitionPage(child: F68Mail(g))),
-            GoRoute(path: '/routine', pageBuilder: (c, s) => NoTransitionPage(child: F60Routine(g))),
+            GoRoute(path: '/achievements', pageBuilder: (c, s) => FadeRisePage(child: F54Quests(g, tab: QuestTab.honours))),
+            GoRoute(path: '/ranks', pageBuilder: (c, s) => FadeRisePage(child: F56Leaderboards(g))),
+            GoRoute(path: '/mail', pageBuilder: (c, s) => FadeRisePage(child: F68Mail(g))),
+            GoRoute(path: '/routine', pageBuilder: (c, s) => FadeRisePage(child: F60Routine(g))),
             // Shell (F50-F67): shop tabs, settings, character creation on a fresh save
             GoRoute(path: '/shop', redirect: (c, s) => '/shop/featured'),
-            GoRoute(path: '/shop/:tab', pageBuilder: (c, s) => NoTransitionPage(child: F50Shop(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/shop/:tab', pageBuilder: (c, s) => FadeRisePage(child: F50Shop(g, key: ValueKey(s.uri.toString()),
                 tab: const {'jade': ShopTab.jade, 'noads': ShopTab.noAds, 'jadeshop': ShopTab.jadeShop}[s.pathParameters['tab']] ?? ShopTab.featured))),
-            GoRoute(path: '/settings', pageBuilder: (c, s) => NoTransitionPage(child: F67Settings(g))),
-            GoRoute(path: '/create', pageBuilder: (c, s) => NoTransitionPage(child: F63Create(g))),
+            GoRoute(path: '/settings', pageBuilder: (c, s) => FadeRisePage(child: F67Settings(g))),
+            GoRoute(path: '/create', pageBuilder: (c, s) => FadeRisePage(child: F63Create(g))),
             // M2 cosmetics and the event (F35, F58, F59); /cosmetics?tab=auras, /wheel?odds=1 opens the Odds sheet
-            GoRoute(path: '/cosmetics', pageBuilder: (c, s) => NoTransitionPage(child: F35Cosmetics(g, key: ValueKey(s.uri.toString()),
+            GoRoute(path: '/cosmetics', pageBuilder: (c, s) => FadeRisePage(child: F35Cosmetics(g, key: ValueKey(s.uri.toString()),
                 tab: s.uri.queryParameters['tab'] == 'auras' ? 1 : 0))),
-            GoRoute(path: '/event', pageBuilder: (c, s) => NoTransitionPage(child: F58Event(g))),
-            GoRoute(path: '/wheel', pageBuilder: (c, s) => NoTransitionPage(child: F59Wheel(g, odds: s.uri.queryParameters['odds'] == '1'))),
+            GoRoute(path: '/event', pageBuilder: (c, s) => FadeRisePage(child: F58Event(g))),
+            GoRoute(path: '/wheel', pageBuilder: (c, s) => FadeRisePage(child: F59Wheel(g, odds: s.uri.queryParameters['odds'] == '1'))),
           ],
         ),
         // dev: the robe-dye check sheet, full window (screens/dev_dyes.dart)
@@ -127,29 +129,57 @@ GoRouter buildRouter(GameController g) {
     );
 }
 
-/// The phone-sized game (390 x 844) scaled to the window.
+/// The phone-sized game (390 x 844) scaled to the window. On a phone (immersive, main.dart) it covers the
+/// whole screen when that trims at most 3% off two edges (a 20:9 phone loses ~5 px a side); a screen of
+/// a very different shape (tablet, desktop window) shows the whole stage with dark bands instead.
 class PhoneFrame extends StatelessWidget {
   final GameController g;
   final Widget child;
   const PhoneFrame(this.g, {super.key, required this.child});
+
+  static const _maxTrim = 1.06; // cover / contain scale: up to 3% off each trimmed edge
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: FittedBox(
-              child: SizedBox(
-                width: 390,
-                height: 844,
-                // Settings · Reduce motion stops every loop (kit Looping reads disableAnimations)
-                child: ListenableBuilder(listenable: AppPrefs.i, builder: (context, _) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(disableAnimations: AppPrefs.i.reduceMotion || MediaQuery.of(context).disableAnimations),
-                  child: ClipRect(child: Listener(onPointerDown: (_) => g.audio.unlock(), child: child)),
-                )),
-              ),
-            ),
-          ),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final stage = SizedBox(
+      width: 390,
+      height: 844,
+      // Settings · Reduce motion stops every loop (kit Looping reads disableAnimations)
+      child: ListenableBuilder(listenable: AppPrefs.i, builder: (context, _) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: AppPrefs.i.reduceMotion || MediaQuery.of(context).disableAnimations),
+        child: ClipRect(child: Listener(onPointerDown: (_) => g.audio.unlock(), child: child)),
+      )),
+    );
+    final phone = defaultTargetPlatform == TargetPlatform.android;
+    final body = LayoutBuilder(builder: (context, box) {
+      final contain = math.min(box.maxWidth / 390, box.maxHeight / 844);
+      final cover = math.max(box.maxWidth / 390, box.maxHeight / 844);
+      final fit = cover / contain <= _maxTrim ? BoxFit.cover : BoxFit.contain;
+      return ClipRect(child: SizedBox.expand(child: FittedBox(fit: fit, child: stage)));
+    });
+    return Scaffold(backgroundColor: const Color(0xFF1A0804), body: phone ? body : SafeArea(child: body));
+  }
+}
+
+/// The routes' page: a soft fade with an 8 px rise (220 ms, ease-out cubic) on push, the reverse on pop.
+/// Siblings swapped in place (Character tabs, quest tabs) update the same page and do not animate.
+/// Under Reduce Motion the page appears at once (the route still takes its 220 ms, unseen).
+class FadeRisePage<T> extends CustomTransitionPage<T> {
+  const FadeRisePage({required super.child})
+      : super(
+          transitionDuration: const Duration(milliseconds: 220),
+          reverseTransitionDuration: const Duration(milliseconds: 220),
+          transitionsBuilder: _fadeRise,
+        );
+
+  static Widget _fadeRise(BuildContext context, Animation<double> a, Animation<double> b, Widget child) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    final k = a.drive(CurveTween(curve: Curves.easeOutCubic)); // listens to the route only while shown
+    return FadeTransition(
+      opacity: k,
+      child: AnimatedBuilder(animation: k, child: child, builder: (c, child) => Transform.translate(offset: Offset(0, 8 * (1 - k.value)), child: child)),
+    );
+  }
 }
 
 class PlayScreen extends StatelessWidget {
@@ -163,7 +193,17 @@ class PlayScreen extends StatelessWidget {
           final s = g.state;
           final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle);
           final train = s.activity == Activity.train && !battle;
-          return battle ? F10Battle(g) : train ? F02Train(g) : F01Hub(g);
+          // Hub / Train / Battle crossfade (350 ms) when the activity changes; at once under Reduce Motion
+          final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+          return AnimatedSwitcher(
+            duration: still ? Duration.zero : const Duration(milliseconds: 350),
+            switchInCurve: Curves.easeInOut,
+            switchOutCurve: Curves.easeInOut,
+            child: KeyedSubtree(
+              key: ValueKey(battle ? 'battle' : train ? 'train' : 'hub'),
+              child: battle ? F10Battle(g) : train ? F02Train(g) : F01Hub(g),
+            ),
+          );
         },
       );
 }

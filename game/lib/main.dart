@@ -16,6 +16,8 @@ void bootstrap(Env env) {
   Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment)
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   runApp(const ProviderScope(child: IdleCultivationApp()));
 }
 

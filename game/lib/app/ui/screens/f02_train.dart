@@ -25,13 +25,27 @@ class F02Train extends StatelessWidget {
     // the training pose in the realm robe and worn dye (vm/hero_look.dart), where the board stands the hero
     final (look: hero, box: heroBox) = placeHero(g, 'train', const Rect.fromLTWH(90, 178, 210, 315), refPose: 'stand');
     final cur = vm.stage(vm.bodyStage);
+    final heroW = Stack(clipBehavior: Clip.none, children: [
+      Positioned.fromRect(rect: heroBox, child: Semantics(
+        button: true,
+        label: t.trainHeroTapLabel,
+        child: HeroTap(
+          g,
+          ripple: const Color(0xFFD8CCFF),
+          dantian: Offset(197 - heroBox.left, 350 - heroBox.top),
+          child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x99968CDC), 12, filter: saturate(.92)) /* worn aura (vm/cosmetics_vm.dart) */,
+        ),
+      )),
+      // meridian chart over the body: tempered layers glow
+      Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => CustomPaint(painter: _Meridians(vm.layer, tm))))),
+    ]);
 
     return SizedBox(
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
-        // ===== painted world: the Training Ground
-        Positioned.fill(child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter)),
+        // ===== painted world: the Training Ground (breathing slowly, its light and particles: kit/ambient.dart)
+        Positioned.fill(child: GroundAmbience(ground.id, child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter))),
         const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x801A0804), Color(0x001A0804)]))))),
 
@@ -53,17 +67,14 @@ class F02Train extends StatelessWidget {
           ]);
         }))),
 
-        // ===== the cultivator, standing on the ground's floor (tap = one second of Tempering)
-        Positioned.fromRect(rect: heroBox, child: Semantics(
-          button: true,
-          label: t.trainHeroTapLabel,
-          child: HeroTap(
-            g,
-            child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x99968CDC), 12, filter: saturate(.92)) /* worn aura (vm/cosmetics_vm.dart) */,
-          ),
-        )),
-        // meridian chart over the body: tempered layers glow
-        Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => CustomPaint(painter: _Meridians(vm.layer, tm))))),
+        // ===== the cultivator, standing on the ground's floor (tap = one second of Tempering), breathing:
+        // a 1.2 % swell from the feet every 4 s, the meridian chart breathing with the body. A tap squashes
+        // softly and sends a violet qi ring from the lower dantian (197, 350; the Train palette is violet)
+        Positioned.fill(child: Looping(builder: (c, tm) => Transform.scale(
+              scale: 1 + .012 * Kf.wave(tm, 4),
+              alignment: Alignment(heroBox.center.dx / 195 - 1, heroBox.bottom / 422 - 1),
+              child: heroW,
+            ))),
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) {
           const mx = <double>[150.0, 236, 176, 214, 126], my = <double>[470.0, 480, 460, 470, 440];
           return Stack(clipBehavior: Clip.none, children: [
@@ -96,7 +107,7 @@ class F02Train extends StatelessWidget {
         Positioned(left: 340, top: 172, child: PoolPillar(current: vm.hp, max: vm.hpMax, qi: false, width: 26, height: 212,
             semantics: t.hpGaugeLabel(fmtNum(vm.hp), fmtNum(vm.hpMax)))),
         Positioned(left: 316, top: 392, width: 68, child: IgnorePointer(child: Column(children: [
-          St(fmtNum(vm.hp), size: 15, color: K.hp1, align: TextAlign.center),
+          CountUp(vm.hp, format: fmtNum, build: (s) => St(s, size: 15, color: K.hp1, align: TextAlign.center)),
           const SizedBox(height: 3),
           St.thin(t.poolOfMax(fmtNum(vm.hpMax)), size: 11, color: K.hpText, align: TextAlign.center),
         ]))),

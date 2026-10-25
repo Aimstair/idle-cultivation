@@ -51,7 +51,7 @@ class _F17State extends State<F17Dungeons> {
             const Positioned(left: 60, top: 11, child: Seal('秘境', size: 44, fontSize: 17)),
             Positioned(left: 112, top: 22, child: St(t.dnTitle, size: 21)),
             Positioned(left: 113, top: 46, child: St.thin(vm.regionLine, size: 10.5, color: K.muted)),
-            Positioned(left: 270, top: 20, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: '${g.state.jade}', onPlus: () => openShop(g, 'jade'),
+            Positioned(left: 270, top: 20, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: () => openShop(g, 'jade'),
                 plusLabel: t.buyJade)),
             // weekly modifier
             Positioned(left: 10, top: 67, width: 370, height: 52, child: _modifier(t, vm)),

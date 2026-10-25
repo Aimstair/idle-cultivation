@@ -67,6 +67,8 @@ class F05BodyStage extends StatelessWidget {
         ...hangingScroll(),
         closeAt(322, 76, () => closeModal(g, e), t.mClose),
 
+        // the stage gate charging behind its seal, in the Train violet (kit/ambient.dart)
+        if (!sealed) const Positioned(left: 20, top: 62, child: SealCharge(size: 104, glow: Color(0xFFC9BEFF), ring: Color(0xFF6E5AC0))),
         Positioned(left: 42, top: 84, child: PaperSeal(sealed ? bodyHanzi(s.bodyStage + 1) : next.hanzi.isEmpty ? bodyHanzi(s.bodyStage + 1) : next.hanzi, size: 60)),
         Positioned(left: 114, top: 82, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Lbl(t.bsTitle, color: K.ink2, drop: false),

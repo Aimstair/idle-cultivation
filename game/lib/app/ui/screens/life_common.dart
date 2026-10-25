@@ -32,6 +32,8 @@ List<Widget> lifeBackdrop(String bg, {Color dim = const Color(0x9E1E1016), doubl
               colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .55, 1]))))),
       Positioned(left: 0, right: 0, bottom: 0, height: bband, child: const IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xE01A0804)]))))),
+      // a faint drift of motes behind the content (kit/ambient.dart)
+      const Positioned.fill(child: AmbientMotes()),
     ];
 
 /// Back button, seal and title at the boards' header positions.

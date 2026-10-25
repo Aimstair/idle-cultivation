@@ -2,6 +2,7 @@
 // Import this one file: `import '../kit/kit.dart';`
 
 export 'activity.dart';
+export 'ambient.dart';
 export 'art.dart';
 export 'bars.dart';
 export 'buttons.dart';

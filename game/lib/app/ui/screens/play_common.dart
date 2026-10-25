@@ -3,6 +3,7 @@
 
 import 'dart:async';
 import 'dart:ui' as ui;
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
@@ -89,23 +90,58 @@ void openStarterOffer(GameController g) {
 }
 
 /// The tap target over the cultivator (Hub, Train): a tap = one second of the rate; with Settings ·
-/// Hold to auto-tap, holding keeps tapping at 5 taps/s (14-UI-Tutorial §9).
+/// Hold to auto-tap, holding keeps tapping at 5 taps/s (14-UI-Tutorial §9). Each tap gives a soft
+/// squash (scale .97 at the feet, back over 180 ms, ease-out) and, with [ripple], one qi ring from the
+/// [dantian] (a point in the child's box; 600 ms, at most three alive). None under Reduce Motion.
 class HeroTap extends StatefulWidget {
   final GameController g;
   final Widget child;
-  const HeroTap(this.g, {super.key, required this.child});
+  final Color? ripple;
+  final Offset dantian;
+  const HeroTap(this.g, {super.key, required this.child, this.ripple, this.dantian = Offset.zero});
   @override
   State<HeroTap> createState() => _HeroTapState();
 }
 
-class _HeroTapState extends State<HeroTap> {
+class _HeroTapState extends State<HeroTap> with SingleTickerProviderStateMixin {
   Timer? _hold;
+  // tap feedback: one ticker, only running while a squash or a ring is alive
+  final _clock = Stopwatch()..start();
+  late final Ticker _fx = createTicker((_) => _frame());
+  final _rings = <double>[];
+  double _last = -10, _now = 0;
+
+  double get _secs => _clock.elapsedMicroseconds / 1e6;
+
   void _tap() {
     final s = widget.g.state;
     final hint = s.activity == Activity.train ? 'tap_train' : 'tap_qi'; // the first-use tap hint is done
     if (!s.tipsSeen.contains(hint)) s.tipsSeen.add(hint);
     widget.g.act((sm) => sm.tap());
+    if (!mounted || reduceMotion(context)) return;
+    _now = _last = _secs;
+    if (widget.ripple != null) {
+      _rings.add(_now);
+      if (_rings.length > 3) _rings.removeAt(0);
+    }
+    if (!_fx.isActive) _fx.start();
+    setState(() {});
   }
+
+  void _frame() {
+    _now = _secs;
+    _rings.removeWhere((r) => _now - r >= QiRipplePainter.life);
+    if (_rings.isEmpty && _now - _last > .25) _fx.stop();
+    setState(() {});
+  }
+
+  /// .97 within 50 ms, then back to 1 over 180 ms (ease-out).
+  double get _squash {
+    final d = _now - _last;
+    if (d < 0 || d >= .23) return 1;
+    return d < .05 ? 1 - .03 * Kf.easeOut(d / .05) : .97 + .03 * Kf.easeOut((d - .05) / .18);
+  }
+
   void _stop() {
     _hold?.cancel();
     _hold = null;
@@ -114,6 +150,7 @@ class _HeroTapState extends State<HeroTap> {
   @override
   void dispose() {
     _stop();
+    _fx.dispose();
     super.dispose();
   }
 
@@ -129,7 +166,11 @@ class _HeroTapState extends State<HeroTap> {
         },
         onPointerUp: (_) => _stop(),
         onPointerCancel: (_) => _stop(),
-        child: widget.child,
+        child: Stack(clipBehavior: Clip.none, fit: StackFit.passthrough, children: [
+          Transform.scale(scale: _squash, alignment: Alignment.bottomCenter, child: RepaintBoundary(child: widget.child)),
+          if (widget.ripple != null && _rings.isNotEmpty)
+            Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: QiRipplePainter(_rings, _now, widget.dantian, widget.ripple!)))),
+        ]),
       );
 }
 
@@ -138,7 +179,7 @@ List<Widget> topBar(BuildContext context, GameController g, PlayVm vm) {
   final t = vm.t;
   return hubTopBar(
     TopBarData(portrait: vm.portrait, nameHanzi: vm.nameHanzi, name: vm.name, realm: vm.realm, realmSeal: vm.realmSeal,
-        stones: vm.stones, jade: vm.jade),
+        stones: vm.stones, jade: vm.jade, stonesN: g.state.stones, jadeN: g.state.jade.toDouble()),
     onProfile: () => g.openOverlay('overview'),
     onJade: () => openShop(g, 'jade'),
     onMenu: () => openMenu(g),

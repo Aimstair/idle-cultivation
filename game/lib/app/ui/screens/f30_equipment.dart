@@ -202,7 +202,7 @@ class _F30EquipmentState extends State<F30Equipment> {
                 child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(16),
                     boxShadow: const [BoxShadow(color: Color(0xCC8FDCFF), blurRadius: 16)])))))),
           GearSlot(size: 72, rarity: it == null ? SlotRarity.empty : GearVm.slotRarity(it.rarity), icon: it?.def.icon,
-              chip: it != null && it.enh > 0 ? '+${it.enh}' : null, chipFont: 11),
+              chip: it != null && it.enh > 0 ? '+${it.enh}' : null, chipFont: 11, shine: true, shineSeed: it?.uid ?? 0),
         ]),
         const SizedBox(height: 7),
         if (it == null) ...[
@@ -233,7 +233,7 @@ class _F30EquipmentState extends State<F30Equipment> {
           vm.armorLine(it)),
       child: SizedBox(width: 84, child: Column(children: [
         GearSlot(size: 64, rarity: it == null ? SlotRarity.empty : GearVm.slotRarity(it.rarity), icon: it?.def.icon,
-            chip: it != null && it.enh > 0 ? '+${it.enh}' : null, chipFont: 11),
+            chip: it != null && it.enh > 0 ? '+${it.enh}' : null, chipFont: 11, shine: true, shineSeed: it?.uid ?? 0),
         const SizedBox(height: 3),
         _line(St.thin(it == null ? vm.slotName(k) : vm.name(it), size: 10.5, color: it == null ? K.dim : K.white), 12),
         const SizedBox(height: 3),
@@ -258,7 +258,7 @@ class _F30EquipmentState extends State<F30Equipment> {
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Row(children: [
           Padding(padding: const EdgeInsets.only(top: 2), child: GearSlot(size: 42, rarity: it == null ? SlotRarity.empty : GearVm.slotRarity(it.rarity),
-              icon: it?.def.icon, locked: !open, lockAt: LockAt.topRight, lockSize: 18)),
+              icon: it?.def.icon, locked: !open, lockAt: LockAt.topRight, lockSize: 18, shine: true, shineSeed: it?.uid ?? 0)),
           const SizedBox(width: 8),
           Expanded(child: Transform.translate(offset: const Offset(0, -2), child: Column(mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start, children: [

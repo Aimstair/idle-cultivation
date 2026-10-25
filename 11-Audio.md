@@ -2,7 +2,7 @@
 
 Everything you hear in *Idle Cultivation* for **v1.0**: what to make, how it should sound, the tools, copy-paste prompts, and the technical specs the game needs. Companion to the [Art Bible](08-Art-Bible.md) (the visual moments here have matching sounds) and [06-Tech](06-Tech.md).
 
-> **Update 2026-10-19:** audio is now **synthesised in code** by Claude (`tools/audio/`, physical instrument models), not generated in Suno/ElevenLabs. The ids, moods and specs below still apply; the prompts in §2–§4 are kept as the creative brief and as a fallback. **The full v1.0 set is done (104 files):** 8 music loops, 10 stingers, 8 ambience beds, 78 SFX in `audio/music|stingers|ambience|sfx/`; listen via `audio/index.html`. Rebuild: `py tools/audio/build_m0.py`, `build_music.py`, `build_stingers.py`, `build_ambience.py`, `build_sfx.py`, then `make_index.py` (seeded, so builds are reproducible; WAVs are git-ignored). Loudness is matched per category (stingers −17 dB RMS, ambience −22, SFX −16 to −24 by category). `py tools/audio/qa.py <folder> out.png` checks levels, clipping, loop seams and draws spectrograms.
+> **Update 2026-10-19:** audio is now **synthesised in code** by Claude (`tools/audio/`, physical instrument models), not generated in Suno/ElevenLabs. The ids, moods and specs below still apply; the prompts in §2–§4 are kept as the creative brief and as a fallback. **The full v1.0 set is done (104 files):** 8 music loops, 10 stingers, 8 ambience beds, 78 SFX in `audio/music|stingers|ambience|sfx/`; listen via `audio/index.html`. Rebuild: `py tools/audio/build_m0.py`, `build_music.py`, `build_stingers.py`, `build_ambience.py`, `build_sfx.py`, then `make_index.py`, then `build_calm.py` (the 2026-10-25 calm pass, §6) (seeded, so builds are reproducible; WAVs are git-ignored). Loudness is matched per category (stingers −17 dB RMS, ambience −22, SFX −16 to −24 by category). `py tools/audio/qa.py <folder> out.png` checks levels, clipping, loop seams and draws spectrograms.
 
 ## 1. Direction
 
@@ -111,15 +111,18 @@ Short, punchy, mono. ElevenLabs prompts: describe the sound plainly, say the len
 Total: about **$15** if everything is generated within one month. **Before paying, read each tool's current terms page**: the reviews disagree in places, and the rules change. Generate everything **while the paid plan is active**, and keep a screenshot of your plan and the date as proof of licence. Avoid Udio for now: reviews disagree on its commercial rights and report its downloads were suspended.
 
 ## 6. Mixing & behaviour in the game
+> **Update 2026-10-25 (calm pass, user: "make the game feel more relaxing"):** built in `game/lib/app/audio.dart` (tests: `game/test/app/audio_test.dart`). Sounds now **mix, never interrupt**: every player uses an audio context with no audio focus (Android `USAGE_GAME`, focus none; iOS ambient + mix with others). Before this, each new sound took Android audio focus and paused the music and any sound still ringing. **Combat is soft and sparse:** one plain hero hit in three makes a sound and one enemy hit in four; combat arts play only their cast sound; spawns are silent; common loot is silent; kills that come fast play quieter; above 10× speed only boss kills and Earth+ loot play. The hero tap is the new `tap_qi`, a low water drop limited to one every 120 ms. `tools/audio/build_calm.py`, run after the other build scripts, re-voices 11 sounds and softens 52 others (low-pass, soft attack, shorter tail). Originals are kept in `audio/_orig/`, and you can compare before and after in `audio/calm.html`. Each sound's in-game level is the per-id `GameAudio.mix` table, so levels change without a rebuild.
+
 | Rule | Value |
 |---|---|
-| Buses | Music · Ambience · SFX · UI, each with its own volume slider; plus master mute |
-| Default levels | Music 60%, Ambience 40%, SFX 80%, UI 60% |
+| Buses | Music (two decks, 2 s equal-power crossfade) · Ambience (two decks, 3 s crossfade) · Stingers (2 voices) · SFX/UI pool (8 players, max 4 ringing). Settings sliders: Music, Effects, Ambience; plus mute |
+| Scene → music + bed | Hub: `mus_hub_day`, or `mus_hub_night` on Moonlit Lake / Yin Altar / Observatory, with the ground's bed. Battle: `mus_battle`, `mus_boss` (boss zone) or `mus_dungeon`, with the map's bed at 60%. World/region/stage maps and dungeon list: `mus_map`. Intro and character creation: `mus_title` |
+| Default levels | Music slider 70% → 0.42, Ambience 50% → 0.6 (the beds are mastered 8 dB under the music), Effects 85% × the per-sound mix gain (0.25–0.6) |
 | Loudness targets | Music −18 LUFS integrated, ambience −26 LUFS, SFX peaks ≤ −1 dBTP; all files normalised so nothing jumps |
-| Ducking | Music dips 40% under stingers and big moments (breakthrough, boss win, rare drop) |
-| Repetition | Each hit SFX plays with ±5% random pitch and ±2 dB volume so 10 kills a minute don't sound identical; max 4 simultaneous SFX |
-| Idle / background | Battle and hub SFX mute while the app is in the background; nothing plays during offline time |
-| Phone settings | iOS "ambient" audio session: respects the silent switch and lets the player's own music keep playing (then game music auto-mutes) |
+| Ducking | Music eases to 55% within 0.3 s under a stinger and returns over 1.5 s once the stinger ends |
+| Repetition | Combat sounds play at ±5% pitch (playback rate) and up to −1.4 dB of random volume. At most 4 SFX ring at once. When all 4 are busy, a new sound takes the lowest-priority voice only if it outranks it (UI < hits < kills < loot < progression), otherwise it is dropped. Each sound has a minimum gap before it can repeat |
+| Idle / background | Music and beds pause when the app is paused or hidden and resume on return; SFX stop |
+| Phone settings | No audio focus is taken, so the game mixes with the player's own music; iOS uses the ambient category |
 | Haptics | Paired with the same moments as the Art Bible (§6): light tap on buttons, medium on breakthrough, heavy on realm breakthrough and Immortal drops |
 | Accessibility | All key info is also visual; sound is never required |
 

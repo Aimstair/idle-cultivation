@@ -56,8 +56,8 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
             Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.chBack)),
             const Positioned(left: 60, top: 11, child: Seal('剑阁', size: 42, fontSize: 16.5)),
             Positioned(left: 112, top: 22, child: St(t.chPavilionTitle, size: 19)),
-            Positioned(left: 270, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: fmtNum(g.state.stones))),
-            Positioned(left: 270, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: '${g.state.jade}',
+            Positioned(left: 270, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: g.state.stones)),
+            Positioned(left: 270, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true,
                 onPlus: () => openShop(g, 'jade'), plusLabel: t.buyJade)),
             if (!sim.pavilionUnlocked)
               Positioned(left: 30, right: 30, top: 300, child: bodyText(t.chPavilionLocked(unlockById('sword_pavilion').at), size: 13,

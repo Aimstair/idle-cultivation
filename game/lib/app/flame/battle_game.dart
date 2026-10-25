@@ -6,6 +6,11 @@
 // (submerge, shield tint, phase 2, channel, freeze / root holds, stun sparks). Geometry and timings
 // follow the ★ Battle · live sim board (design/screens/F10_Battle.dc.html).
 //
+// Calm by design (an idle game): the far and mid layers drift slowly while you watch, with mist, a
+// breathing sky light and a particle preset per map (flame/ambient.dart); screen shake and the stage
+// flash are soft. Reduce Motion (F67, AppPrefs) stops the drift, the ambient clock and the idle
+// breathing, and drops the shake and the flash; it is read every frame, so toggling applies live.
+//
 // One game per controller, kept alive across visits (`BattleGame.of(g)`): it subscribes to the sim's
 // battle events while mounted and resyncs with the sim when it is shown again.
 
@@ -21,11 +26,20 @@ import '../../core/data.dart';
 import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../controller.dart';
+import '../services/prefs.dart';
 import '../ui/kit/hero_image.dart';
 import '../ui/vm/hero_look.dart';
+import 'ambient.dart';
 import 'vfx/recipe_player.dart';
 
 const stageGround = 406.0, enemyCx = 302.0;
+
+/// The idle drift of the parallax (px/s at 1x): far 0.2x = 1.4 px/s, mid 0.5x = 3.5 px/s, near (the
+/// ground the fighters stand on) none.
+const _driftRate = 7.0;
+
+/// Reduce Motion (F67).
+bool get _still => AppPrefs.i.reduceMotion;
 
 /// Text the stage shows, filled in by the Battle screen from the ARB strings (the game has no context).
 class StageText {
@@ -47,7 +61,7 @@ class StageText {
   String Function(String status) statusName = (s) => s;
 }
 
-class BattleGame extends FlameGame {
+class BattleGame extends FlameGame implements AmbientHost {
   final GameController g;
   BattleGame._(this.g) {
     // session counters live as long as the controller (cheap: they only count)
@@ -89,7 +103,15 @@ class BattleGame extends FlameGame {
   HeroLook? _heroLook;
   EnemySprite? enemy;
   StreamSubscription<SimEvent>? _sub;
-  double scroll = 0, scrollTarget = 0;
+  @override
+  double scroll = 0;
+  double scrollTarget = 0;
+  /// The idle parallax drift and the ambient clock; both stop under Reduce Motion (no jump on resume).
+  double drift = 0;
+  @override
+  double ambientT = 0;
+  @override
+  String get bgKey => _bg;
   double _shake = 0, _shakeAmp = 0;
   final _rng = math.Random();
   double _lastDeath = -10;
@@ -115,11 +137,11 @@ class BattleGame extends FlameGame {
       l.removeFromParent();
     }
     _layers.clear();
-    var pri = -30;
-    for (final (name, speed) in [('far', 0.2), ('mid', 0.5), ('near', 1.0)]) {
+    // fixed slots, so the ambient layers sit between them (onLoad) even when a layer is missing
+    for (final (name, speed, pri) in [('far', 0.2, -40), ('mid', 0.5, -30), ('near', 1.0, -20)]) {
       try {
         final img = await _bgs.load('${bg}_$name.webp');
-        final l = _Parallax(img, speed, this, priority: pri++);
+        final l = _Parallax(img, speed, this, priority: pri);
         _layers.add(l);
         add(l);
       } catch (_) {
@@ -131,6 +153,12 @@ class BattleGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await _loadBg();
+    // ambient: horizon mist + sky light (far | mid), ground haze (mid | near), particles behind the
+    // fighters (over the ground, under their shadows) and a faint few in front (under the VFX)
+    add(AmbientMist(this, low: false, priority: -35));
+    add(AmbientMist(this, low: true, priority: -25));
+    add(AmbientParticles(this, front: false, priority: -15));
+    add(AmbientParticles(this, front: true, priority: 30));
     add(_Shadow(const Offset(34, stageGround - 6), 104, -10));
     final look = heroLook(sim, 'battle');
     hero = HeroSprite(await HeroDye.image(look.plain, look.dye), _heroBox(look));
@@ -140,7 +168,7 @@ class BattleGame extends FlameGame {
     await vfx.load([for (final a in arts.values) if (!a.m2) a.id]);
     player = VfxPlayer(vfx, anchor, (px) {
       _shake = .12;
-      _shakeAmp = px;
+      _shakeAmp = px * .5; // calm pass: half the recipe's shake
     });
     add(player);
     _flash = _Flash();
@@ -252,6 +280,10 @@ class BattleGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     _clock += dt;
+    if (!_still) {
+      drift += _driftRate * dt;
+      ambientT += dt;
+    }
     if (_wantBg != _bg) _loadBg();
     if (scroll < scrollTarget) scroll = math.min(scrollTarget, scroll + 150 * dt / 1.1);
     final s = g.state;
@@ -272,9 +304,11 @@ class BattleGame extends FlameGame {
 
   @override
   void render(Canvas canvas) {
-    if (_shake > 0) {
+    if (_shake > 0 && !_still) {
+      // eases out over its 0.12 s instead of jittering at full strength to the end
+      final amp = _shakeAmp * (_shake / .12);
       canvas.save();
-      canvas.translate((_rng.nextDouble() - .5) * 2 * _shakeAmp, (_rng.nextDouble() - .5) * 2 * _shakeAmp);
+      canvas.translate((_rng.nextDouble() - .5) * 2 * amp, (_rng.nextDouble() - .5) * 2 * amp);
       super.render(canvas);
       canvas.restore();
     } else {
@@ -383,7 +417,7 @@ class BattleGame extends FlameGame {
         } else {
           final st = d['status'] as String?;
           banner(text.bossSkill(name, st == null ? null : _statusLabel(st)), 300, 190, boss: true);
-          _flash.flash(.35);
+          _flash.flash(.18);
           hero.hurt();
         }
       case 'bossChannel':
@@ -405,7 +439,7 @@ class BattleGame extends FlameGame {
       case 'zoneReset':
         _lastDeath = _clock;
         hero.hurt();
-        _flash.flash(.5, true);
+        _flash.flash(.25, true);
         banner(text.defeated(d['name'] as String, winsToClear), 195, 176, boss: true, size: 16);
       case 'bossLost':
         _lastDeath = _clock;
@@ -474,16 +508,18 @@ class _Parallax extends PositionComponent {
   final ui.Image img;
   final double speed;
   final BattleGame stage;
+  late final Rect _src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+  final _paint = Paint()..filterQuality = FilterQuality.medium;
   _Parallax(this.img, this.speed, this.stage, {super.priority}) : super(size: Vector2(390, 560));
   @override
   void render(Canvas canvas) {
     final c = canvas;
-    final off = -(stage.scroll * speed) % 780;
-    final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
-    final p = Paint()..filterQuality = FilterQuality.medium;
-    for (final x in [off - 780, off, off + 780]) {
+    // the near layer is the ground under the fighters: it only moves with the walk between fights
+    final idle = speed < 1 ? stage.drift : 0.0;
+    final off = -((stage.scroll + idle) * speed) % 780;
+    for (var x = off - 780; x <= off + 780; x += 780) {
       if (x > 390 || x + 780 < 0) continue;
-      c.drawImageRect(img, src, Rect.fromLTWH(x, 0, 780, 560), p);
+      c.drawImageRect(img, _src, Rect.fromLTWH(x, 0, 780, 560), _paint);
     }
   }
 }
@@ -562,14 +598,15 @@ class HeroSprite extends PositionComponent {
     }
     if (castT < 1) y -= 10 * math.sin(castT * math.pi);
     if (hurtT < 1) x -= 8 * (1 - hurtT) * (hurtT < .15 ? hurtT / .15 : 1);
+    final still = _still;
     switch (mode) {
       case HeroMode.idle:
-        sy = 1 + .025 * (1 - math.cos(t * math.pi * 2 / 2.2)) / 2;
+        if (!still) sy = 1 + .025 * (1 - math.cos(t * math.pi * 2 / 2.2)) / 2;
       case HeroMode.run:
         y -= 4 * (1 - math.cos(t * math.pi * 2 / .26)) / 2;
         rot += (2 - 3 * (1 - math.cos(t * math.pi * 2 / .26)) / 2) * math.pi / 180;
       case HeroMode.train:
-        final w = (1 - math.cos(t * math.pi * 2 / .9)) / 2;
+        final w = still ? 0.0 : (1 - math.cos(t * math.pi * 2 / .9)) / 2;
         y -= 3 * w;
         sy = 1 + .03 * w;
     }
@@ -591,7 +628,7 @@ class HeroSprite extends PositionComponent {
     if (aura != null) {
       // the worn aura: a soft glow in its colour, breathing (4 s)
       c.saveLayer(dst.inflate(24), Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8));
-      _drawSprite(c, img, dst, filter: ColorFilter.mode(aura, BlendMode.srcIn), opacity: .55 + .3 * (1 - math.cos(t * math.pi * 2 / 4)) / 2);
+      _drawSprite(c, img, dst, filter: ColorFilter.mode(aura, BlendMode.srcIn), opacity: still ? .7 : .55 + .3 * (1 - math.cos(t * math.pi * 2 / 4)) / 2);
       c.restore();
     }
     final filter = hurtT < .3 ? _hitFlash : mode == HeroMode.train ? _saturate(.8) : null;
@@ -658,7 +695,8 @@ class EnemySprite extends PositionComponent {
     }
     op *= 1 - .78 * sub;
     y += 18 * sub;
-    final sy = 1 + .025 * (1 - math.cos(t * math.pi * 2 / 1.8)) / 2;
+    final still = _still;
+    final sy = still ? 1.0 : 1 + .025 * (1 - math.cos(t * math.pi * 2 / 1.8)) / 2;
     // ground shadow (`.shadow`: 76% of the sprite width at y 400)
     final sw = box.width * .76;
     c.save();
@@ -679,7 +717,7 @@ class EnemySprite extends PositionComponent {
     } else if (shield) {
       f = const ColorFilter.mode(Color(0x4D9AF6FF), BlendMode.srcATop);
     } else if (enraged) {
-      f = ColorFilter.mode(Color.fromRGBO(240, 60, 40, .18 + .12 * math.sin(t * 6)), BlendMode.srcATop);
+      f = ColorFilter.mode(Color.fromRGBO(240, 60, 40, still ? .24 : .18 + .12 * math.sin(t * 6)), BlendMode.srcATop);
     }
     _drawSprite(c, img, dst, filter: f, opacity: op);
     c.restore();
@@ -687,7 +725,7 @@ class EnemySprite extends PositionComponent {
       // a small ring of sparks orbiting the head (Lightning Spear / Mountain Fist Stun)
       final p = Paint()..color = const Color(0xFFFFF2A0);
       for (var i = 0; i < 5; i++) {
-        final a = t * 5 + i * math.pi * 2 / 5;
+        final a = (still ? 0 : t * 5) + i * math.pi * 2 / 5;
         c.drawCircle(Offset(box.center.dx + x + 22 * math.cos(a), box.top + 6 + 7 * math.sin(a)), 2.6, p);
       }
     }
@@ -863,15 +901,16 @@ class _Seal extends PositionComponent {
   }
 }
 
-/// White (or red) full-stage flash (`.flash`, opacity .75 -> 0 over 0.5 s).
+/// White (or red) full-stage flash (`.flash`, fading to 0 over 0.5 s). Calm pass: the peak is capped at
+/// .25 (the board's .75 was harsh on a phone); none under Reduce Motion.
 class _Flash extends PositionComponent {
-  double t = 1, peak = .75;
+  double t = 1, peak = .25;
   bool red = false;
   _Flash() : super(priority: 70);
-  void flash([double p = .75, bool red = false]) => _set(p, red);
+  void flash([double p = .25, bool red = false]) => _set(p, red);
   void _set(double p, bool red) {
     t = 0;
-    peak = p;
+    peak = math.min(p, .25);
     this.red = red;
   }
 
@@ -880,7 +919,7 @@ class _Flash extends PositionComponent {
   @override
   void render(Canvas canvas) {
     final c = canvas;
-    if (t >= 1) return;
+    if (t >= 1 || _still) return;
     c.drawRect(const Rect.fromLTWH(0, 0, 390, 560), Paint()..color = (red ? const Color(0xFFE0533D) : const Color(0xFFFFFFFF)).withValues(alpha: peak * (1 - t)));
   }
 }

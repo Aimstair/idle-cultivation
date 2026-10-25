@@ -4,6 +4,7 @@
 // (222, 40) 108 x 26, Menu at (332, 0) 56 x 70.
 
 import 'package:flutter/widgets.dart';
+import 'ambient.dart';
 import 'art.dart';
 import 'buttons.dart';
 import 'seals.dart';
@@ -51,12 +52,16 @@ class ProfilePlate extends StatelessWidget {
 }
 
 /// `bar_currency` with the coin hanging off its left end and the value right-aligned (Jade adds `btn_plus`).
+/// With [amount] the number counts to each new value (kit/ambient.dart CountUp) instead of jumping:
+/// fmtNum, or whole numbers when [whole] (Jade).
 class CurrencyBar extends StatelessWidget {
   final String coin; // Art.ui('hub/cur_stone') / Art.ui('hub/cur_jade')
   final String value;
+  final double? amount;
+  final bool whole;
   final VoidCallback? onPlus;
   final String plusLabel;
-  const CurrencyBar({super.key, required this.coin, required this.value, this.onPlus, this.plusLabel = ''});
+  const CurrencyBar({super.key, required this.coin, this.value = '', this.amount, this.whole = false, this.onPlus, this.plusLabel = ''});
   @override
   Widget build(BuildContext context) => SizedBox(
         width: 108,
@@ -64,7 +69,9 @@ class CurrencyBar extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
           Positioned(left: -13, top: -3, child: KitImage(coin, width: 32, height: 32)),
-          Positioned(right: 26, top: 6, child: St(value, size: 14)),
+          Positioned(right: 26, top: 6, child: amount == null
+              ? St(value, size: 14)
+              : CountUp(amount!, format: whole ? (v) => '${v.round()}' : fmtNum, build: (s) => St(s, size: 14))),
           if (onPlus != null) Positioned(right: -6, top: 0, child: RoundButton(RoundKind.plus, size: 26, onTap: onPlus, semantics: plusLabel)),
         ]),
       );
@@ -89,8 +96,10 @@ class MenuButton extends StatelessWidget {
 /// Data for the shared top bar.
 class TopBarData {
   final String portrait, nameHanzi, name, realm, realmSeal, stones, jade;
+  /// The raw amounts, when given the bars count up to changes.
+  final double? stonesN, jadeN;
   const TopBarData({required this.portrait, required this.nameHanzi, required this.name, required this.realm, required this.realmSeal,
-      required this.stones, required this.jade});
+      required this.stones, required this.jade, this.stonesN, this.jadeN});
 }
 
 /// The whole Hub top bar, positioned for a 390-wide Stack. Returns a list of Positioned children.
@@ -98,7 +107,7 @@ List<Widget> hubTopBar(TopBarData d, {VoidCallback? onProfile, VoidCallback? onJ
     required String menuLabel, required String buyJadeLabel, required String profileLabel}) => [
       Positioned(left: 2, top: 3, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
           realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel)),
-      Positioned(left: 222, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones)),
-      Positioned(left: 222, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, onPlus: onJade, plusLabel: buyJadeLabel)),
+      Positioned(left: 222, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN)),
+      Positioned(left: 222, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade, plusLabel: buyJadeLabel)),
       Positioned(left: 332, top: 0, child: MenuButton(label: menuLabel, onTap: onMenu)),
     ];

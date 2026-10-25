@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'buttons.dart';
 import 'chips.dart';
+import 'ambient.dart';
 import 'motion.dart';
 import 'slots.dart';
 import 'text.dart';
@@ -165,9 +166,14 @@ class GearSlot extends StatelessWidget {
   final double? lockLeft;
   final double lockSize;
   final Widget? overlay;
+  /// A slow glint across the well for Spirit tier and up and for NEW items (Bag, Equipment).
+  final bool shine;
+  /// Offsets this slot's glint in its cycle (the item's uid), so a grid never glints in step.
+  final int shineSeed;
   const GearSlot({super.key, this.size = 58, this.rarity = SlotRarity.mortal, this.icon, this.iconInset = .17, this.chip,
       this.chipFont = 10.5, this.equipped = false, this.isNew = false, this.locked = false, this.selected = false, this.dimIcon = false,
-      this.equippedLabel = 'E', this.newLabel = 'NEW', this.lockAt = LockAt.topLeft, this.lockSize = 20, this.lockLeft, this.overlay});
+      this.equippedLabel = 'E', this.newLabel = 'NEW', this.lockAt = LockAt.topLeft, this.lockSize = 20, this.lockLeft, this.overlay,
+      this.shine = false, this.shineSeed = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -192,6 +198,10 @@ class GearSlot extends StatelessWidget {
         if (icon != null)
           Positioned(left: inset, top: inset, width: inner, height: inner,
               child: KitImage(Art.ui(icon!), filter: dimIcon ? grayBright(1, .45) : null)),
+        // the glint runs inside the frame's well (8..64 of the 72-unit frame)
+        if (shine && icon != null && rarity != SlotRarity.empty && (isNew || rarity.index >= SlotRarity.spirit.index))
+          Positioned.fill(left: size * .11, top: size * .11, right: size * .11, bottom: size * .11,
+              child: SlotGlint(radius: size * .12, seed: shineSeed * 31 + (icon.hashCode & 0xFFFF))),
         ?overlay,
         if (chip != null)
           Positioned(right: -4, bottom: -4, child: Container(

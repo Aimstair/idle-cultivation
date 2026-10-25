@@ -278,6 +278,7 @@ def build_m1():
             shutil.copy2(src, out)
         made["audio"].append(out)
     print(f"  {len(made['audio'])} OGG files in assets/m1/audio/")
+    subprocess.run([sys.executable, os.path.join(GAME, "tool", "gen_audio_lengths.py")], check=True)
     keep = {os.path.normcase(p) for v in made.values() for p in v}
     stale = [p for p in glob.glob(os.path.join(M1, "**", "*.*"), recursive=True)
              if os.path.isfile(p) and os.path.normcase(p) not in keep]

@@ -70,7 +70,7 @@ class ForgeShell extends StatelessWidget {
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       ...lifeBackdrop('grounds/ground13_volcano_crater_forge', dim: const Color(0x9E160E1A), align: Alignment.bottomCenter),
       ...lifeHeader(context, g, seal: '锻造', title: t.lfForgeTitle, backLabel: t.lfBackWorkers, toWorkers: true),
-      Positioned(left: 272, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: fmtNum(g.state.stones))),
+      Positioned(left: 272, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: g.state.stones)),
       Positioned(left: 272, top: 40, child: SizedBox(width: 108, height: 26, child: Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
         Positioned(left: -11, top: -2, child: KitImage(Art.ui('items/materials/refining_stone'), width: 30, height: 30)),

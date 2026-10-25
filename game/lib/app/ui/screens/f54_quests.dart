@@ -429,6 +429,8 @@ List<Widget> questBackdrop({String bg = 'grounds/ground00b_village_courtyard', d
       Positioned(left: 0, right: 0, bottom: 0, height: bottom, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
               colors: [const Color(0x001A0804), Color.fromRGBO(26, 8, 4, bottomAlpha)]))))),
+      // a faint drift of motes behind the content (kit/ambient.dart)
+      const Positioned.fill(child: AmbientMotes()),
       if (petals)
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(clipBehavior: Clip.none, children: [
               for (var i = 0; i < 3; i++)
