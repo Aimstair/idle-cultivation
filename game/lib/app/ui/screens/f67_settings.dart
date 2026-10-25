@@ -116,7 +116,7 @@ class _F67SettingsState extends State<F67Settings> {
               begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .6, 1])))),
           const Positioned(left: 0, right: 0, bottom: 0, height: 90, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
               begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xCC1A0804)])))),
-          Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
+          Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
           const Positioned(left: 60, top: 11, child: Seal('设置', size: 42, fontSize: 16.5)),
           Positioned(left: 112, top: 22, child: St(t.seTitle, size: 21)),
           ...positioned,

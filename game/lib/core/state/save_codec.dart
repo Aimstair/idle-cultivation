@@ -1,10 +1,12 @@
-// Save format v2 (M1-PLAN §2.4): { v, meta: {savedAt, deviceId, sha}, eternal: {...}, life: {...} }.
+// Save format v3 (M1-PLAN §2.4): { v, meta: {savedAt, deviceId, sha}, eternal: {...}, life: {...} }.
+// v3 (2026-10-25): Qi, Tempering and HP amounts are in game units (x Balance.unit = 100).
 // `eternal` survives Rebirth (identity, Jade, settings-like choices); `life` is reset by it.
 // The checksum is sha256 of the JSON body (eternal + life); a mismatch means the file is corrupt.
 // Pure Dart (crypto is pure Dart too), so saves can be checked in tests and isolates.
 
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
+import '../data.dart' show Balance, qiFloorDefault, qiUnit;
 import '../model.dart';
 
 class SaveCorrupt implements Exception {
@@ -15,7 +17,7 @@ class SaveCorrupt implements Exception {
 }
 
 class SaveCodec {
-  static const version = 2;
+  static const version = 3;
 
   /// GameState keys kept across lives (12-Rebirth "Your soul keeps": Jade, Routines, retreat points).
   /// Checked against 12-Rebirth "Your soul keeps" / "Left behind" in test/core/rebirth_test.dart.
@@ -77,7 +79,13 @@ class SaveCodec {
     }
     var v = (doc['v'] as num?)?.toInt() ?? 1;
     if (v > version) throw SaveCorrupt('save v$v is newer than this build (v$version)');
-    final verify = v >= 2;
+    // The checksum covers the document as it was written (v2+), so it is checked before migrating.
+    if (v >= 2) {
+      final meta = Map<String, dynamic>.from(doc['meta'] as Map? ?? const {});
+      final eternal = Map<String, dynamic>.from(doc['eternal'] as Map? ?? const {});
+      final life = Map<String, dynamic>.from(doc['life'] as Map? ?? const {});
+      if (meta['sha'] != _sha(eternal, life)) throw SaveCorrupt('checksum mismatch');
+    }
     while (v < version) {
       doc = migrations[v]!(doc);
       v++;
@@ -85,7 +93,6 @@ class SaveCodec {
     final meta = Map<String, dynamic>.from(doc['meta'] as Map? ?? const {});
     final eternal = Map<String, dynamic>.from(doc['eternal'] as Map? ?? const {});
     final life = Map<String, dynamic>.from(doc['life'] as Map? ?? const {});
-    if (verify && meta['sha'] != _sha(eternal, life)) throw SaveCorrupt('checksum mismatch');
     try {
       final s = GameState.fromJson({...life, ...eternal});
       s.lastSaveMs = (meta['savedAt'] as num?)?.toInt() ?? 0;
@@ -111,7 +118,51 @@ class SaveCodec {
         'life': life,
       };
     },
+    // v2 -> v3 (2026-10-25, big numbers): every Qi, Tempering and HP amount is x Balance.unit (100); Qi in
+    // Meridian Opening uses its level's ramped unit (content/realms.dart qiUnit: 5 at MO 1 ... 100 at MO 9).
+    // Scales the pools, the Routine's loop readouts, the flat HP/DEF/ATK of gear (bag and Pavilion stock) and
+    // the Ranks "today" baseline of combat power; the old Qi floor default 0 becomes 25%. Rates, costs and
+    // enemy stats are derived, so pacing is unchanged.
+    2: (doc) {
+      final eternal = Map<String, dynamic>.from(doc['eternal'] as Map? ?? const {});
+      final life = Map<String, dynamic>.from(doc['life'] as Map? ?? const {});
+      int at(String k, int def) => ((life[k] ?? eternal[k]) as num?)?.toInt() ?? def;
+      final qiF = qiUnit(at('realm', 0), at('level', 1));
+      for (final m in [eternal, life]) {
+        _scaleKeys(m, const ['qi', 'qiMax'], qiF);
+        _scaleKeys(m, const ['hp', 'hpMax']);
+        for (final k in const ['rtLoop0', 'rtLast']) {
+          if (m[k] is Map) m[k] = _scaleKeys(_scaleKeys(Map<String, dynamic>.from(m[k] as Map), const ['qiMax'], qiF), const ['hpMax']);
+        }
+        if (m['qiFloor'] is num && (m['qiFloor'] as num) == 0) m['qiFloor'] = qiFloorDefault;
+        for (final k in const ['bag', 'pavStock']) {
+          if (m[k] is! List) continue;
+          m[k] = [
+            for (final e in m[k] as List)
+              if (e is Map && e['s'] is Map)
+                {...Map<String, dynamic>.from(e), 's': _scaleKeys(Map<String, dynamic>.from(e['s'] as Map), const ['hp', 'def', 'atk'])}
+              else
+                e,
+          ];
+        }
+        if (m['qst'] is Map && (m['qst'] as Map)['r0'] is Map) {
+          final q = Map<String, dynamic>.from(m['qst'] as Map);
+          q['r0'] = _scaleKeys(Map<String, dynamic>.from(q['r0'] as Map), const ['power']);
+          m['qst'] = q;
+        }
+      }
+      return {...doc, 'v': 3, 'eternal': eternal, 'life': life};
+    },
   };
+
+  /// Multiplies the numeric [keys] of [m] by [f] (default Balance.unit) in place (v2 -> v3) and returns [m].
+  static Map<String, dynamic> _scaleKeys(Map<String, dynamic> m, List<String> keys, [double f = Balance.unit]) {
+    for (final k in keys) {
+      final v = m[k];
+      if (v is num) m[k] = v * f;
+    }
+    return m;
+  }
 
   static String _sha(Map<String, dynamic> eternal, Map<String, dynamic> life) =>
       sha256.convert(utf8.encode(jsonEncode({'eternal': eternal, 'life': life}))).toString();

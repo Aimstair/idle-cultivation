@@ -58,8 +58,8 @@ class LifeFixture {
     final st = GameState()
       ..realm = 4
       ..level = 4
-      ..qiMax = 462e3
-      ..qi = 296e3
+      ..qiMax = 462e3 * Balance.unit
+      ..qi = 296e3 * Balance.unit
       ..bodyStage = 1
       ..bodyLayer = 6
       ..stones = 48200
@@ -79,8 +79,8 @@ class LifeFixture {
     st.mapWins['map06'] = [20, 16, 0];
     st.mapIdx = 5;
     st.zone = 1;
-    st.hpMax = 16.8e3;
-    st.hp = 14.2e3;
+    st.hpMax = 16.8e3 * Balance.unit;
+    st.hp = 14.2e3 * Balance.unit;
     st.bestLadder = ladderPos(4, 4);
     st.skillLv = {'mining': 42, 'alchemy': 36, 'forging': 28, 'woodcutting': 12, 'fishing': 8, 'cooking': 5, 'farming': 18};
     st.skillXp = {'mining': 2110, 'alchemy': 610, 'forging': lifeXpToNext(28) * .22, 'woodcutting': lifeXpToNext(12) * .58,
@@ -172,7 +172,7 @@ class LifeFixture {
           ..rebirthQiMult = 1.5
           ..rebirthBodyMult = 1.28
           ..lifeStartMs = DateTime.now().millisecondsSinceEpoch - 14 * 86400000;
-        st.qiMax = 1.29e6;
+        st.qiMax = 1.29e6 * Balance.unit;
         st.qi = st.qiMax * .4;
         route = '/rebirth';
       case 'F60':
@@ -183,7 +183,7 @@ class LifeFixture {
         ]);
         st.routineOn = true;
         st.routineLoops = 2;
-        st.routineLast = {'t': 9600, 'qiMax': 12100, 'hpMax': 900, 'kills': 410};
+        st.routineLast = {'t': 9600, 'qiMax': 12100 * Balance.unit, 'hpMax': 900 * Balance.unit, 'kills': 410};
         route = '/routine';
       case 'F61':
         st.qi = st.qiMax;

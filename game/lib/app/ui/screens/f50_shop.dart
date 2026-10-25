@@ -87,12 +87,12 @@ class ShopChrome {
 
   /// Back, the 宝阁 seal, "Shop 珍宝阁", Spirit Stones and Jade (+ opens the Jade tab).
   List<Widget> header(BuildContext context) => [
-        Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
+        Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
         const Positioned(left: 60, top: 11, child: Seal('宝阁', size: 42, fontSize: 16.5)),
         Positioned(left: 112, top: 22, child: St(t.shTitle, size: 21)),
         Positioned(left: 170, top: 27, child: Text('珍宝阁', style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
-        Positioned(left: 270, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: g.state.stones)),
-        Positioned(left: 270, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: onJade, plusLabel: t.buyJade)),
+        Positioned(left: 264, top: 12, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: g.state.stones)),
+        Positioned(left: 264, top: 44, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: onJade, plusLabel: t.buyJade)),
       ];
 
   /// The tab strip (scrolls sideways; the Jade Shop board shows it scrolled 190 px).

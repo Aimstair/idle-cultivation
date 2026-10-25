@@ -571,7 +571,8 @@ class _InkMountains extends CustomPainter {
   bool shouldRepaint(_InkMountains o) => false;
 }
 
-/// The ornate gold corner brackets (46 px, 3 px gold with a rosewood edge, a diamond at the tip).
+/// The ornate gold corner brackets (46 px, 3 px gold with a rosewood edge, a diamond at the tip), 8 px
+/// further in than the board so the rounded display corners on phones don't cut the diamonds.
 class _Corners extends CustomPainter {
   const _Corners();
   @override
@@ -589,6 +590,7 @@ class _Corners extends CustomPainter {
       // mirror each corner from the top-left one
       canvas.translate(fx ? size.width : 0, fy ? size.height : 0);
       canvas.scale(fx ? -1 : 1, fy ? -1 : 1);
+      canvas.translate(8, 8);
       final l = Path()
         ..moveTo(17.5, 62)
         ..lineTo(17.5, 27.5)

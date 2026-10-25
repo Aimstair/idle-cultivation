@@ -82,7 +82,7 @@ extension SimKarma on Sim {
   double get perkQiMult {
     var m = 1 + perkById('lingering_qi').per * perkRank('lingering_qi');
     final sw = perkRank('still_waters');
-    if (sw > 0 && s.qi < s.qiMax - 1e-9) m *= 1 + perkById('still_waters').per * sw;
+    if (sw > 0 && s.qi < s.qiMax - poolEpsFine) m *= 1 + perkById('still_waters').per * sw;
     return m;
   }
 
@@ -90,7 +90,7 @@ extension SimKarma on Sim {
   double get perkTemperMult {
     var m = 1 + perkById('iron_will').per * perkRank('iron_will');
     final sw = perkRank('still_waters');
-    if (sw > 0 && s.hp < hpMaxEff - 1e-9) m *= 1 + perkById('still_waters').per * sw;
+    if (sw > 0 && s.hp < hpMaxEff - poolEpsFine) m *= 1 + perkById('still_waters').per * sw;
     return m;
   }
 
@@ -128,6 +128,7 @@ extension SimKarma on Sim {
   /// The start of a new life (12-Rebirth): Born at the Foundation (FE 1) replaces Reincarnated Prodigy
   /// (Qi Sea 9); Reborn Body starts at Iron Bone layer 1 (Copper Skin complete). Pools start full.
   void _applyLifeStartPerks() {
+    final r0 = s.realm, l0 = s.level;
     if (hasPerk('born_at_foundation')) {
       s.realm = 3;
       s.level = 1;
@@ -136,6 +137,7 @@ extension SimKarma on Sim {
       s.level = 9;
     }
     if (s.realm > 0) {
+      _rescaleQiPool(r0, l0); // out of MO 1's ramped units (content/realms.dart)
       s.qiMax = math.max(s.qiMax, qiCap(s.realm, s.level));
       if (s.bodyStage < 0) {
         s.bodyStage = 0; // the body track opens at Qi Condensation 1

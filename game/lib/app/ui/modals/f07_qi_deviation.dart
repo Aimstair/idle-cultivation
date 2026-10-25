@@ -54,7 +54,7 @@ class F07QiDeviation extends StatelessWidget {
         ModalDim(qi ? const Color(0xC70A1630) : const Color(0xC7200A10)),
         Positioned(left: 35, top: 90, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 3.2),
             child: RadialGlow(width: 320, height: 320, colors: qi ? const [Color(0x735FD3E0), Color(0x005FD3E0)] : const [Color(0x73F0503A), Color(0x00F0503A)]))))),
-        closeAt(334, 10, () => closeModal(g, e), t.mClose),
+        closeAt(330, 14, () => closeModal(g, e), t.mClose), // board (334, 10), in from the rounded phone corner
         // the injury seal (blue ink for Qi)
         Positioned(left: 163, top: 40, child: Transform.rotate(angle: 5 * math.pi / 180, child: Container(
           width: 64,

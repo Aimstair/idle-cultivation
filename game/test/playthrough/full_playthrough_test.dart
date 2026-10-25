@@ -1,6 +1,6 @@
 // Full M1 playthrough (M1-PLAN §3.3 pacing bot, §8 S6 exit criterion "testers enjoy the first week
 // (accelerated), no progression blockers"): a fresh save played by the typical-player bot
-// (test/playthrough/bot.dart) with the default combat settings (Qi floor 0%, arts on Auto) through life 1
+// (test/playthrough/bot.dart) with the default combat settings (Qi floor 25%, arts on Auto) through life 1
 // to Golden Core 9, a rebirth, and life 2 back to Golden Core 9, with ~12 effective hours a day, 3-6
 // check-ins and offline gaps on the analytic offline sim.
 // Prints the milestone table against 03-Economy "Resulting milestones" (typical) and checks that
@@ -18,7 +18,8 @@ import 'bot.dart';
 const seed = int.fromEnvironment('SEED', defaultValue: 3);
 
 /// 03-Economy "Resulting milestones" (typical, recommended route), calendar day (0-based: 1.1 = early day 2).
-const targets = {'L1 GC 1': 1.1, 'L1 rebirth': 4.2, 'L2 GC 9': 7.0};
+/// Moved 2026-10-25 with the x4 refill boost (was GC 1 1.1, rebirth 4.2, life 2's GC 9 7.0).
+const targets = {'L1 GC 1': 0.7, 'L1 rebirth': 2.2, 'L2 GC 9': 3.7};
 
 void report(PlayBot bot) {
   // ignore: avoid_print
@@ -71,36 +72,41 @@ void report(PlayBot bot) {
 }
 
 void main() {
-  test('typical player, default Qi floor 0%: life 1 to GC 9, rebirth, life 2 to GC 9, no blockers', () {
+  test('typical player, default Qi floor 25%: life 1 to GC 9, rebirth, life 2 to GC 9, no blockers', () {
     // The main pacing test (user, 2026-10-22): combat arts stay on Auto and spend Qi down to the default
-    // floor 0%; the art Qi costs (06-Techniques, 0.015-0.05% of Max Qi per cast) are tuned so this player
+    // floor (25% since 2026-10-25, with art costs of 2-4% of Max Qi per cast, 06-Techniques); this player
     // still meets the 03-Economy typical targets. The player buys the Jade-shop Auto-Breakthrough with the
     // free first-clear Jade.
-    final bot = PlayBot(seed: seed, qiFloor: 0);
+    final bot = PlayBot(seed: seed, qiFloor: qiFloorDefault);
     bot.play(days: 16, done: () => bot.mile.containsKey('L2 GC 9'));
     report(bot);
     final m = bot.mile;
-    expect(bot.s.qiFloor, 0);
+    expect(bot.s.qiFloor, qiFloorDefault);
     expect(m.containsKey('L2 GC 9'), true, reason: bot.log.reversed.take(40).join('\n'));
     expect(bot.anomalies, isEmpty);
-    // pacing within ~1 day of the 03-Economy typical targets (GC ~day 1-2, first rebirth ~4-5, life 2's
-    // GC 9 ~7). Seeds 1-6 (2026-10-22): GC 1 at 1.3-2.3, the rebirth at 4.2-5.0, life 2's GC 9 at 6.5-8.5,
-    // except when the body enters Silver Marrow late in a life (seeds 4-5: the Train step refills ~670K-HP
-    // layers and Meditate drops to ~25%, the rebirth slips to ~7.2 or life 2's GC 9 to ~9.5).
-    expect(m['L1 GC 1']!, lessThan(3.0));
-    expect(m['L1 rebirth']!, inInclusiveRange(3.0, 6.0));
-    expect(m['L2 GC 9']!, lessThan(9.0));
+    // pacing with the x4 refill boost (2026-10-25, user chose the faster game). Measured, seeds 1-6:
+    // GC 1 at 1.17-2.15 (1.18 / 2.15 / 1.19 / 1.17 / 2.11 / 2.08 for seeds 3, 1, 5, 2, 4, 6; it lands either
+    // late on day 1 or after the first night), the rebirth at 3.00-4.14 (3.14 / 4.00 / 4.00 / 3.00 / 4.00 /
+    // 4.14), life 2's GC 9 at 5.28-6.50 (5.28 / 5.50 / 6.50 / 5.29 / 6.28 / 6.23). Before the boost (art
+    // costs 2-4%, seeds 3, 1, 5): GC 1 2.00 / 3.07 / 2.28, rebirth 11.1 / 7.0 / 10.0, GC 9 14.3 / 12.2 / 14.3.
+    // The bot trails the workbook route (GC 0.7, rebirth 2.2, GC 9 3.7) by about 1.5x: check-in gaps and
+    // Battle's half of the day. Bounds: about half a day past the slowest seed.
+    expect(m['L1 GC 1']!, lessThan(2.75));
+    expect(m['L1 rebirth']!, inInclusiveRange(2.5, 5.0));
+    expect(m['L2 GC 9']!, lessThan(7.5));
     // no gate waits on something that never comes (a wait past a day is a blocker)
     for (final e in bot.waits.entries) {
       expect(e.value, lessThan(24), reason: e.key);
     }
     // Tribulation I happened in both lives and was cleared
     expect(bot.tribs.where((t) => t.won).length, 2);
-    // the split stays near the typical 40/30/30
+    // the split stays near the typical 40/30/30. With the x4 boost HP refills fast, so Train shrinks and
+    // Battle grows: life 1 measured (meditate / train / battle %, seeds 3, 1, 5, 2, 4, 6) 33/35/32,
+    // 39/10/50, 33/33/34, 42/11/47, 40/14/47, 33/30/37
     final a = bot.actTime.first;
     final tot = a.values.fold(0.0, (x, y) => x + y);
     expect((a[Activity.meditate] ?? 0) / tot, inInclusiveRange(0.25, 0.50));
-    expect((a[Activity.battle] ?? 0) / tot, inInclusiveRange(0.20, 0.50));
+    expect((a[Activity.battle] ?? 0) / tot, inInclusiveRange(0.25, 0.55));
     // Spirit Stones keep mattering (user, 2026-10-22): a finished life spends most of its income (seeds 1-6:
     // 93-99%, with the spend-down before the rebirth), life 2 stopped right at its GC 9 still spends a good
     // part (44-93%), and at the first rebirth there is gear below the Golden Core cap (+10) to put stones into.

@@ -34,6 +34,8 @@ REGEN, OFF_EFF, STEP, ACH = v("B14"), v("B15"), v("B16"), v("B17")
 OH = v("B20")
 FAST_H, FAST_MED, FAST_TRAIN = v("B21"), v("B22"), v("B23")
 SURGE_H, TAP_MIN, TAP_PS, TAP_S, PALM = v("B24"), v("B25"), v("B26"), v("B27"), v("B28")
+UNIT, TBR = v("B33"), v("B59")  # unit scale (x100, 2026-10-25) and the Tempering base rate (entered / unit)
+K = v("B60")  # refill boost: x rate while a pool is below Max (2026-10-25)
 TYP = TYP_H * TYP_MED
 FAST = FAST_H * FAST_MED + SURGE_H + TAP_MIN * 60 * TAP_PS * TAP_S * (1 + 0.25 * PALM) / 3600
 
@@ -41,8 +43,8 @@ FAST = FAST_H * FAST_MED + SURGE_H + TAP_MIN * 60 * TAP_PS * TAP_S * (1 + 0.25 *
 RIDX = range(36, 46)
 R = [I[f"C{r}"].value for r in RIDX]
 RNAME = [I[f"B{r}"].value for r in RIDX]
-BASE = [I[f"E{r}"].value for r in RIDX]
-RR = [I[f"F{r}"].value for r in RIDX]
+BASE = [I[f"E{r}"].value * UNIT for r in RIDX]
+RR = [I[f"F{r}"].value * UNIT for r in RIDX]
 TGT_T = [I[f"G{r}"].value for r in RIDX]
 TGT_F = [I[f"H{r}"].value for r in RIDX]
 GAIN = [I[f"I{r}"].value for r in RIDX]
@@ -50,7 +52,7 @@ QK = [I[f"J{r}"].value for r in RIDX]
 OVR = [I[f"K{r}"].value for r in RIDX]
 BIDX = range(50, 57)
 S = [I[f"B{r}"].value for r in BIDX]
-BB = [I[f"C{r}"].value for r in BIDX]
+BB = [I[f"C{r}"].value * UNIT for r in BIDX]
 EXB = [I[f"D{r}"].value for r in BIDX]
 SG = [I[f"E{r}"].value for r in BIDX]
 BK = [I[f"F{r}"].value for r in BIDX]
@@ -79,7 +81,7 @@ def pace(bases, ratef):
                 cur = nb
             elif L == 1:
                 mx = max(mx, nb)
-            h = (max(0, min(mx, cost) - cur) / rate + max(0, cost - mx) / (EFF * rate)) / 3600
+            h = (max(0, min(mx, cost) - cur) / (K * rate) + max(0, cost - mx) / (EFF * rate)) / 3600
             rows.append((i, L, h, cum))
             cum += h
             cur = max(cur, cost) - cost
@@ -88,7 +90,7 @@ def pace(bases, ratef):
 
 
 Q = pace(BASE, lambda i, L: RR[i] * P ** (L - 1) * EXT[i])
-B = pace(BB, lambda i, L: STEP ** i * P ** (L - 1) * EXB[i])
+B = pace(BB, lambda i, L: TBR * UNIT * STEP ** i * P ** (L - 1) * EXB[i])
 qcum = lambda r, L: next(c for i, l, h, c in Q if R[i] == r and l == L)
 
 
@@ -113,6 +115,14 @@ part of '../data.dart';
 
 abstract final class Balance {{
   // ---- Inputs: global constants
+  /// Unit scale (Inputs B33, 2026-10-25): every Qi, Tempering and HP amount is x this (big numbers).
+  /// realmBase, realmRate, bodyBase and temperBaseRate below already include it; days don't change.
+  static const unit = {num(UNIT)};
+  /// Tempering rate per second at Copper Skin 1 before EXT_body (B59 x unit); x4 per stage, x1.10 per layer.
+  static const temperBaseRate = {num(TBR * UNIT)};
+  /// Refill boost (Inputs B60, 2026-10-25): every rate-driven refill (Meditate, Train, base regen) runs
+  /// x this while the pool is below Max, then 1x at full; growth past full is never boosted.
+  static const refillBoost = {num(K)};
   /// Qi/Tempering work per level grows x1.15 (Inputs B4, 03-Economy).
   static const costGrowth = {num(G)};
   /// Qi/Tempering rate per level grows x1.10 (B5).

@@ -40,7 +40,7 @@ List<Widget> lifeBackdrop(String bg, {Color dim = const Color(0x9E1E1016), doubl
 List<Widget> lifeHeader(BuildContext context, GameController g, {required String seal, required String title, required String backLabel,
         bool toWorkers = false, double sealSize = 44, double sealFont = 17, double titleSize = 21}) =>
     [
-      Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => lifeBack(context, g, toWorkers: toWorkers), semantics: backLabel)),
+      Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => lifeBack(context, g, toWorkers: toWorkers), semantics: backLabel)),
       Positioned(left: 60, top: 11, child: Seal(seal, size: sealSize, fontSize: sealFont)),
       Positioned(left: 112, top: 22, child: St(title, size: titleSize)),
     ];

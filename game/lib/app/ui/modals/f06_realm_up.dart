@@ -157,9 +157,9 @@ class F06RealmUp extends StatelessWidget {
           for (final (i, p) in paths.indexed) Positioned(left: _pathLeft(i, paths.length), top: 626, child: _path(p)),
         ],
 
-        // memory fragment
+        // memory fragment (this block sits 8 px above the board: off the bottom edge on phones)
         if (fragment != null)
-          Positioned(left: 22, top: 716, child: Pressable(
+          Positioned(left: 22, top: 708, child: Pressable(
             sink: 0,
             onTap: () {
               closeModal(g, e);
@@ -178,16 +178,16 @@ class F06RealmUp extends StatelessWidget {
           )),
 
         // consolidating
-        Positioned(left: 22, right: 110, top: 792, child: Row(children: [
+        Positioned(left: 22, right: 110, top: 784, child: Row(children: [
           Expanded(child: KitBar(poolMax <= 0 ? 0 : pool / poolMax, tone: body ? BarTone.hp : BarTone.qi, height: 12)),
           const SizedBox(width: 8),
           St.thin(t.ruConsolidating, size: 11, color: body ? K.hp1 : K.qiText),
         ])),
-        Positioned(left: 22, top: 812, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
+        Positioned(left: 22, top: 804, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
             style: nunito(10.5, color: K.muted, height: 1.25))),
 
         // continue
-        Positioned(left: 308, top: 776, child: Pressable(
+        Positioned(left: 306, top: 768, child: Pressable(
           onTap: () => closeModal(g, e),
           semantics: t.ruContinue,
           sink: 3,

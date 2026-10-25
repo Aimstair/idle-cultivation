@@ -43,6 +43,7 @@ Loops are 2–3 minutes, instrumental, and loop seamlessly (I trim and crossfade
 | `stg_rebirth` | Rebirth | Rebirth jackpot animation | 5–6 s |
 | `stg_trib_win` | Tribulation passed | | 4–5 s |
 | `stg_trib_lose` | Tribulation failed | | 3 s |
+| `stg_boss_intro` | Boss entrance: a low swell, war drums (taiko hits closing in, small drums flamming), a reversed breath, then a big taiko, gong and soft cymbal at 2.3 s | Before every boss fight (boss button, Auto-Advance, Boss Farm, a dungeon's boss): plays as the battle dims, the gong lands with the boss's 首領 seal, then `mus_boss` crossfades in as the fight starts; ducks the music to 20%; cut short (250 ms fade) when the entrance is skipped | 3.8 s |
 
 ### Music prompts (Suno, Instrumental ON)
 Paste the style line, then the track line. Generate 2–4 versions, pick the best, and save as `<id>.mp3`.

@@ -76,8 +76,8 @@ String gearBoardDemo(GameController g, String which) {
 
   // ---- equipped (F30)
   add('iron_jian', Rarity.spirit, {'dmg': 1.339}, affixes: {'atkPct': 0.03, 'critPct': 0.015}, enh: 6, equip: true);
-  add('robe_t3', Rarity.earth, {'hp': 1033, 'def': 62}, affixes: {'defPct': 0.05, 'spd': 5}, enh: 5, equip: true);
-  add('bracers_t3', Rarity.earth, {'atk': 160.3, 'crit': 0.01}, affixes: {'atkPct': 0.05, 'critDmgPct': 0.12}, enh: 4, equip: true);
+  add('robe_t3', Rarity.earth, {'hp': 1033 * Balance.unit, 'def': 62 * Balance.unit}, affixes: {'defPct': 0.05, 'spd': 5}, enh: 5, equip: true);
+  add('bracers_t3', Rarity.earth, {'atk': 160.3 * Balance.unit, 'crit': 0.01}, affixes: {'atkPct': 0.05, 'critDmgPct': 0.12}, enh: 4, equip: true);
   add('boots_t2', Rarity.spirit, {'spd': 8.04, 'dodge': 0.01}, affixes: {'dodgePct': 0.015}, enh: 3, equip: true);
   add('talisman_t3', Rarity.heaven, {'qiMult': 1.42, 'btChance': 0.034}, equip: true);
   add('ring_t3', Rarity.earth, {'temperMult': 1.2925, 'healPct': 0.0755}, enh: 3, equip: true);

@@ -15,6 +15,7 @@ export 'glyph.dart';
 export 'header.dart';
 export 'hero_image.dart';
 export 'hub_bar.dart';
+export 'ink_wipe.dart';
 export 'map.dart';
 export 'motion.dart';
 export 'panels.dart';

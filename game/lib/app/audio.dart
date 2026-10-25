@@ -345,17 +345,38 @@ class GameAudio {
   }
 
   // ------------------------------------------------------------------ stingers
-  /// A big-moment cue: the music dips to 55% while it plays and comes back gently.
-  void stinger(String id) {
+  /// A big-moment cue: the music dips to [duck] (55%) while it plays and comes back gently. The boss
+  /// entrance's war drums take the music lower (20%), so the drums carry the build.
+  void stinger(String id, {double duck = 0.55}) {
     requests++;
     if (!_live) return;
-    final v = _stingers[_nextStinger];
+    final i = _nextStinger;
+    final v = _stingers[i];
     _nextStinger = (_nextStinger + 1) % _stingers.length;
+    _stingerId[i] = id;
     v.play(id, volume: (0.85 * math.max(sfxVol, 0.35)).clamp(0.0, 1.0));
-    _duckTarget = 0.55;
+    _duckTarget = math.min(_duckTarget, duck);
     final len = audioLengths[id] ?? 4000;
     final until = _now().add(Duration(milliseconds: math.min(len, 6000)));
     if (until.isAfter(_duckUntil)) _duckUntil = until;
+    _kick();
+  }
+
+  late final List<String?> _stingerId = List.filled(_stingers.length, null);
+
+  /// Cuts a stinger short (a skipped boss entrance): a quick 250 ms fade, then it stops, and the music
+  /// comes back up.
+  void cutStinger(String id) {
+    for (var i = 0; i < _stingers.length; i++) {
+      if (_stingerId[i] != id) continue;
+      _stingerId[i] = null;
+      final v = _stingers[i];
+      final from = (0.85 * math.max(sfxVol, 0.35)).clamp(0.0, 1.0);
+      for (var k = 1; k <= 5; k++) {
+        _later(k * 50, () => k == 5 ? v.stop() : v.setVolume(from * (1 - k / 5)));
+      }
+    }
+    _duckUntil = _now().subtract(const Duration(milliseconds: 1));
     _kick();
   }
 

@@ -160,12 +160,12 @@ void main() {
           ..realm = 1
           ..level = 6
           ..bodyStage = 0
-          ..bodyLayer = 6
+          ..bodyLayer = 3 // a light body: with the x4 refill boost (2026-10-25) Copper Skin 6 never retreats here
           ..activity = Activity.battle
           ..autoRoutine = false
           ..bestLadder = ladderPos(5, 1);
         s.qiMax = s.qi = qiCap(1, 6);
-        s.hpMax = hpCap(0, 6);
+        s.hpMax = hpCap(0, 3);
         final sim = Sim(s)..clock = () => _now;
         s.hp = sim.hpMaxEff;
         s.mapWins['map01'] = [20, 20, 0];

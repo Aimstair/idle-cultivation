@@ -121,11 +121,13 @@ abstract final class KOutline {
   static const drop15 = [Shadow(offset: Offset(0, 1.5), color: K.rose)];
 }
 
-/// Number format used on every board: 48.2K, 1.29M, 296K (three significant figures above 10K).
+/// Number format used on every board: 48.2K, 1.29M, 296K (three significant figures above 10K), up to
+/// Qa (1e15) for the x100 game units of Qi and HP (2026-10-25).
 String fmtNum(double v) {
   if (v.isNaN || v.isInfinite) return '0';
   final a = v.abs();
   String sig(double x, String u) => '${x >= 100 ? x.toStringAsFixed(0) : x >= 10 ? x.toStringAsFixed(1) : x.toStringAsFixed(2)}$u';
+  if (a >= 1e15) return sig(v / 1e15, 'Qa');
   if (a >= 1e12) return sig(v / 1e12, 'T');
   if (a >= 1e9) return sig(v / 1e9, 'B');
   if (a >= 1e6) return sig(v / 1e6, 'M');
@@ -133,6 +135,19 @@ String fmtNum(double v) {
   if (a >= 100) return v.toStringAsFixed(0);
   if (a >= 10) return v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
   return v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
+}
+
+/// A gain's number, compact like the board ("+5", "+96", "+1.2K", "+3.4M", up to Qa): K from 1,000,
+/// so a tap reads "+1.1K" (toasts, tap floats).
+String fmtGain(double v) {
+  final a = v.abs();
+  String one(double x, String u) => '${x >= 100 ? x.toStringAsFixed(0) : x.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '')}$u';
+  if (a >= 1e15) return one(v / 1e15, 'Qa');
+  if (a >= 1e12) return one(v / 1e12, 'T');
+  if (a >= 1e9) return one(v / 1e9, 'B');
+  if (a >= 1e6) return one(v / 1e6, 'M');
+  if (a >= 1e3) return one(v / 1e3, 'K');
+  return a >= 10 ? v.toStringAsFixed(0) : v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
 }
 
 /// Multiplier chip text: ×1.32.

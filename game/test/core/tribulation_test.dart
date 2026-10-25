@@ -4,7 +4,9 @@ import 'package:idle_cultivation/core/data.dart';
 import 'package:idle_cultivation/core/model.dart';
 import 'package:idle_cultivation/core/sim.dart';
 
-/// FE 9 with Tribulation I pending, an Iron Bone 5 body (Copper Skin completed) and [hp] / [hpMax].
+/// FE 9 with Tribulation I pending, an Iron Bone 5 body (Copper Skin completed) and [hp] / [hpMax] (game units).
+/// Literal HP below is written in the old units x [u] (Balance.unit, the x100 rescale of 2026-10-25).
+const u = Balance.unit;
 Sim pending(double hpMax, {double? hp}) {
   final s = GameState()
     ..realm = 3
@@ -22,7 +24,7 @@ Sim pending(double hpMax, {double? hp}) {
 
 void main() {
   test('three strikes; damage = power x (1 - resist) x power/(power + DEF); Copper Skin gives -5%', () {
-    final sim = pending(20000);
+    final sim = pending(20000 * u);
     final d = tribulations['trib1']!;
     expect(d.strikes, 3);
     final dmg = sim.tribStrikeDamage(d, 0);
@@ -34,13 +36,13 @@ void main() {
     expect(p.totalDamage / d.recHp, inInclusiveRange(1.25, 1.36));
     // the recommended DEF is the intended body (Iron Bone 3) plus its robe: not a tiny number
     expect(p.recDef, closeTo(baseDef * 1.06 * 1.06 * 1.4 + d.recGearDef, 1e-6));
-    expect(p.recDef, greaterThan(15));
+    expect(p.recDef, greaterThan(15 * u));
     // on the intended cultivator one strike takes strikeShare of recHp
     expect(sim.tribStrikeDamage(d, 0, defense: d.recDef), closeTo(d.strikeShare * d.recHp, 1e-6));
   });
 
   test('win: GC 1, Max Qi jumps, HP keeps the damage, first-clear rewards once', () {
-    final sim = pending(16000);
+    final sim = pending(16000 * u);
     final jade0 = sim.s.jade, qiMax0 = sim.s.qiMax;
     expect(sim.tribulationPreview()!.rating, TribRating.certain);
     expect(sim.startTribulation(), true);
@@ -59,7 +61,7 @@ void main() {
     expect(sim.s.tribPending, isNull);
     expect(sim.s.qiMax, greaterThanOrEqualTo(qiStartMax(4)));
     expect(qiStartMax(4), greaterThan(qiMax0));
-    expect(sim.s.hp, lessThan(16000 - 8000), reason: 'damage taken stays after the fight');
+    expect(sim.s.hp, lessThan((16000 - 8000) * u), reason: 'damage taken stays after the fight');
     expect(sim.s.jade, jade0 + 50);
     expect(sim.count('thunder_essence'), 3);
     expect(sim.s.titles, contains('Thunder-Touched'));
@@ -67,7 +69,7 @@ void main() {
     expect(up.d['trib'], 'trib1');
     expect(up.d['firstClear'], true);
     // a later life clears it again: no second reward
-    final again = pending(16000);
+    final again = pending(16000 * u);
     again.s.tribCleared = List.of(sim.s.tribCleared);
     again.resolveTribulationNow();
     expect(again.s.realm, 4);
@@ -76,7 +78,7 @@ void main() {
   });
 
   test('loss: HP 0, Internal Injury, still pending, retry after 10 min (or at once via the ad)', () {
-    final sim = pending(16000, hp: 5000);
+    final sim = pending(16000 * u, hp: 5000 * u);
     final p = sim.tribulationPreview()!;
     expect(p.rating, TribRating.low);
     expect(p.hpFull, false);
@@ -96,9 +98,9 @@ void main() {
   });
 
   test('Healing Pills auto-fire below the 40% threshold and can turn a loss into a win', () {
-    final none = pending(11000);
+    final none = pending(11000 * u);
     expect(none.tribulationPreview()!.survival, lessThan(0.40));
-    final sim = pending(11000);
+    final sim = pending(11000 * u);
     sim.addItem('healing_pill', count: 2);
     final p = sim.tribulationPreview()!;
     expect(p.healingPills, 2);
@@ -109,7 +111,7 @@ void main() {
   });
 
   test('a Lightning Ward Pill takes -20% and is used up by the fight', () {
-    final sim = pending(30000);
+    final sim = pending(30000 * u);
     final plain = sim.tribulationPreview()!.totalDamage;
     sim.addItem('lightning_ward_pill');
     final warded = sim.tribulationPreview()!;
@@ -120,7 +122,7 @@ void main() {
   });
 
   test('Postpone & refill: Train to full, then Meditate to full; the fight never starts by itself', () {
-    final sim = pending(16000, hp: 4000);
+    final sim = pending(16000 * u, hp: 4000 * u);
     sim.postponeTribulation();
     expect(sim.s.activity, Activity.train);
     expect(sim.s.refillPlan, 1);
@@ -131,8 +133,8 @@ void main() {
     }
     expect(sim.s.refillPlan, 0);
     expect(sim.s.activity, Activity.meditate);
-    expect(sim.s.hp, greaterThanOrEqualTo(sim.hpMaxEff - 1e-6));
-    expect(sim.s.qi, greaterThanOrEqualTo(sim.s.qiMax - 1e-6));
+    expect(sim.s.hp, greaterThanOrEqualTo(sim.hpMaxEff - poolEps));
+    expect(sim.s.qi, greaterThanOrEqualTo(sim.s.qiMax - poolEps));
     expect(sim.s.tribPending, 'trib1');
     expect(sim.tribulationActive, false);
     expect(sim.events.any((e) => e.type == 'refillDone'), true);
@@ -140,7 +142,7 @@ void main() {
 
   test('F21 balance: the typical GC-entry body faces a real but fair risk; pills help, Train fixes it', () {
     // the typical player of the playthrough bot at GC entry: Iron Bone 3, Max HP ~1.12x what Heaven asks
-    // (F21: needed 36.0K, yours 40.4K), DEF ~30 with a T2 robe, 3 Healing Pills (F21: "3 owned")
+    // (F21: needed 36.0K, yours 40.4K, x100 in game units), DEF ~3K with a T2 robe, 3 Healing Pills (F21: "3 owned")
     final d = tribulations['trib1']!;
     Sim typical({required double hpShare, int pills = 3}) {
       final sim = pending(1.12 * d.recHp, hp: hpShare * 1.12 * d.recHp)

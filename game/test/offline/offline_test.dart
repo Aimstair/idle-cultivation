@@ -41,9 +41,10 @@ void main() {
     final sim = simOf(fixtureRoutine());
     sim.s.injuries.add(Injury(InjuryType.qiDeviation, 600));
     // a body that trails the zone (Max HP below the zone's reference), so Battle steps end at the retreat
-    // point rather than at the 1 h Battle-step limit (field monsters hit for ~the reference Tempering rate)
+    // point rather than at the 1 h Battle-step limit (field monsters hit for ~the reference Tempering rate);
+    // layer 3, not 5, since the x4 refill boost on base regen (2026-10-25) makes layer 5 outlast the step
     sim.s.bodyStage = 0;
-    sim.s.bodyLayer = 5;
+    sim.s.bodyLayer = 3;
     sim.s.hpMax = 500;
     sim.s.hp = sim.hpMaxEff;
     final sum = sim.simulateOffline(6 * 3600);

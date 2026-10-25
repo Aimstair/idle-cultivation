@@ -43,7 +43,8 @@ void main() {
       levels++;
     }
     expect(levels, greaterThan(2));
-    expect(sim.s.qiMax, 10 * qiCap(0, 1), reason: 'spending lowers current only');
+    // the MO ramp moves Max into each new level's unit (x1.45 per level); spending lowers current only
+    expect(sim.s.qiMax, closeTo(10 * qiCap(0, 1) * qiRamp(0, sim.s.level) / qiRamp(0, 1), 1e-6), reason: 'spending lowers current only');
     expect(sim.s.qi, lessThan(sim.qiCost));
   });
 
@@ -85,7 +86,7 @@ void main() {
     final q = sim.s.qi;
     expect(sim.attemptQi(), 'level');
     expect(sim.s.level, 2);
-    expect(sim.s.qi, closeTo(q - 0.8 * cap, 1e-6));
+    expect(sim.s.qi, closeTo((q - 0.8 * cap) * qiRamp(0, 2) / qiRamp(0, 1), 1e-6), reason: 'what is left moves into the unit of MO 2');
     // force a short attempt
     sim.advance(400);
     sim.s.qi = 0.1;
@@ -103,8 +104,9 @@ void main() {
     final tFE = tQC + meditateTo(sim, 3);
     // ignore: avoid_print
     print('meditation to QC: ${(tQC / 60).toStringAsFixed(1)} min, to FE: ${(tFE / 60).toStringAsFixed(1)} min');
-    expect(tQC / 60, inInclusiveRange(3, 12));
-    expect(tFE / 60, inInclusiveRange(25, 90));
+    // the x4 refill boost (2026-10-25) takes the refill part off every level: QC ~2.9 min, FE ~20 min
+    expect(tQC / 60, inInclusiveRange(1.5, 12));
+    expect(tFE / 60, inInclusiveRange(12, 90));
     expect(sim.s.giftedFoundationPill, true);
     expect(sim.s.realm, 3);
     expect(sim.bodyUnlocked, true, reason: 'Body Cultivation unlocks at QC 1');
@@ -187,7 +189,7 @@ void main() {
       ..activity = Activity.battle;
     final sim = Sim(s);
     sim.advance(1); // spawn
-    s.hp = -1; // a killing blow (regen this step can't lift it above 0)
+    s.hp = -Balance.unit; // a killing blow (regen this step can't lift it above 0)
     sim.advance(0.1);
     expect(s.zoneWins, [20, 0, 0]);
     expect(sim.events.any((e) => e.type == 'zoneReset'), true);

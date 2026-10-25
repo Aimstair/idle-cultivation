@@ -47,11 +47,11 @@ class _F17State extends State<F17Dungeons> {
             const Positioned(left: 0, right: 0, top: 0, height: 96, child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))),
             // header
-            Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.dnBack)),
+            Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.dnBack)),
             const Positioned(left: 60, top: 11, child: Seal('秘境', size: 44, fontSize: 17)),
             Positioned(left: 112, top: 22, child: St(t.dnTitle, size: 21)),
             Positioned(left: 113, top: 46, child: St.thin(vm.regionLine, size: 10.5, color: K.muted)),
-            Positioned(left: 270, top: 20, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: () => openShop(g, 'jade'),
+            Positioned(left: 264, top: 20, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: () => openShop(g, 'jade'),
                 plusLabel: t.buyJade)),
             // weekly modifier
             Positioned(left: 10, top: 67, width: 370, height: 52, child: _modifier(t, vm)),

@@ -31,8 +31,8 @@ class F31Overview extends StatelessWidget {
     final pv = PlayVm(g, t);
     final body = sim.bodyUnlocked ? pv.stage(s.bodyStage) : pv.stage(-1);
     return [
-      // portrait with the realm seal
-      Positioned(left: 8, top: 70, width: 76, height: 76, child: Stack(clipBehavior: Clip.none, children: [
+      // portrait with the realm seal (4 px in from the board, the seal 4 px further: rounded phone corners)
+      Positioned(left: 12, top: 70, width: 76, height: 76, child: Stack(clipBehavior: Clip.none, children: [
         Positioned(left: 9, top: 10, width: 58, height: 56, child: ClipRect(child: DecoratedBox(
           decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), radius: .9, colors: [Color(0xFF4E6AC0), Color(0xFF1A2450)])),
           child: Stack(clipBehavior: Clip.hardEdge, children: [
@@ -40,7 +40,7 @@ class F31Overview extends StatelessWidget {
           ]),
         ))),
         Positioned.fill(child: KitImage(Art.ui('hub/frame_portrait'))),
-        Positioned(left: -2, top: 55, child: MiniSeal(realms[s.realm].hanzi)),
+        Positioned(left: 2, top: 55, child: MiniSeal(realms[s.realm].hanzi)),
       ])),
       // name plate
       Positioned(left: 88, top: 70, width: 128, height: 32, child: Stack(children: [
@@ -147,13 +147,13 @@ class F31Overview extends StatelessWidget {
       const SizedBox(height: 4),
       Row(children: [
         Expanded(child: Column(children: [
-          srow('stat_atk', t.chStatAtk, fmtInt(sim.atk)),
+          srow('stat_atk', t.chStatAtk, fmtNum(sim.atk)),
           srow('stat_spd', t.chStatSpd, fmtInt(sim.spd)),
           srow('stat_dodge', t.chStatDodge, fmtPct(sim.dodge, fixed: true)),
         ])),
         const SizedBox(width: 14),
         Expanded(child: Column(children: [
-          srow('stat_def', t.chStatDef, fmtInt(sim.def)),
+          srow('stat_def', t.chStatDef, fmtNum(sim.def)),
           srow('stat_crit', t.chStatCrit, fmtPct(sim.crit, fixed: true), color: K.goldEdge),
           srow('stat_critdmg', t.chStatCritDmg, '+${fmtPct(sim.critDmg)}', color: K.goldEdge),
         ])),

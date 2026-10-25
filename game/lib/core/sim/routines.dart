@@ -182,7 +182,7 @@ extension SimRoutines on Sim {
         rt3.driving = false;
       }
       // after a breakthrough (or any low HP) Battle waits until HP reaches the resume point
-      if (s.hp < s.resumePct * hpMaxEff - 1e-6) {
+      if (s.hp < s.resumePct * hpMaxEff - poolEps) {
         s.routineWait = true;
         _routineActivity(Activity.train);
       } else {
@@ -243,9 +243,9 @@ extension SimRoutines on Sim {
       case 'hpBelow':
         return s.hp < st.v * hpMaxEff || _routineBattleTimedOut(st);
       case 'hpFull':
-        return s.routineT >= routineMinFullSeconds - 1e-9 && s.hp >= hpMaxEff - 1e-6;
+        return s.routineT >= routineMinFullSeconds - 1e-9 && s.hp >= hpMaxEff - poolEps;
       case 'qiFull':
-        return s.routineT >= routineMinFullSeconds - 1e-9 && s.qi >= s.qiMax - 1e-6;
+        return s.routineT >= routineMinFullSeconds - 1e-9 && s.qi >= s.qiMax - poolEps;
       case 'minutes':
         return s.routineT >= st.v * 60 - 1e-9;
     }
@@ -268,7 +268,7 @@ extension SimRoutines on Sim {
     final st = r.steps[s.routineStep];
     final act = Activity.values[st.act];
     if (act == Activity.battle && s.routineWait) {
-      if (s.hp >= s.resumePct * hpMaxEff - 1e-6) {
+      if (s.hp >= s.resumePct * hpMaxEff - poolEps) {
         s.routineWait = false;
         s.routineFought = true;
         _routineActivity(Activity.battle);
@@ -293,29 +293,31 @@ extension SimRoutines on Sim {
 
   // ------------------------------------------------------------------ pool timing at today's rates
   /// Seconds until current Qi reaches [target] in the current activity (Meditate grows Max at 25%).
+  /// Refills below Max run at the refill boost (x4).
   double _secondsToQiNow(double target) {
-    if (s.qi >= target - 1e-9) return 0;
+    if (s.qi >= target - poolEpsFine) return 0;
     if (s.activity == Activity.meditate) return secondsToQi(target);
-    if (target > s.qiMax + 1e-9) return double.infinity;
-    final r = qiRateNow * baseRegen;
+    if (target > s.qiMax + poolEpsFine) return double.infinity;
+    final r = qiRateNow * baseRegen * refillBoost;
     return r <= 0 ? double.infinity : (target - s.qi) / r;
   }
 
   /// Seconds until current HP reaches [target] in the current activity (Train grows Max at 25%).
+  /// Refills below Max run at the refill boost (x4).
   double _secondsToHpNow(double target) {
-    if (s.hp >= target - 1e-9) return 0;
+    if (s.hp >= target - poolEpsFine) return 0;
     final max = hpMaxEff;
     if (s.activity == Activity.train) {
       final r = temperNow;
       if (r <= 0) return double.infinity;
-      final fill = (math.min(target, max) - s.hp) / r;
-      if (target <= max + 1e-9 || !bodyUnlocked) return target <= max + 1e-9 ? fill : double.infinity;
+      final fill = (math.min(target, max) - s.hp) / (refillBoost * r);
+      if (target <= max + poolEpsFine || !bodyUnlocked) return target <= max + poolEpsFine ? fill : double.infinity;
       // growth raises raw Max HP at 25%; the effective Max moves by d(hpMaxEff)/d(hpMax)
       final k = gearHpMax((s.hpMax + 1) * masteryMult('hp')) - max;
       return fill + (target - max) / (growthEfficiency * r * math.max(1e-9, k));
     }
-    if (target > max + 1e-9) return double.infinity;
-    final r = temperNow * baseRegen;
+    if (target > max + poolEpsFine) return double.infinity;
+    final r = temperNow * baseRegen * refillBoost;
     return r <= 0 ? double.infinity : (target - s.hp) / r;
   }
 }

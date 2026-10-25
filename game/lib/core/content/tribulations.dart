@@ -51,7 +51,7 @@ class TribulationDef {
 /// so 1-3 Healing Pills made it Certain from almost any HP.
 const tribulations = <String, TribulationDef>{
   'trib1': TribulationDef(id: 'trib1', numeral: 'I', name: 'Three-Strike Lightning', intoRealm: 4, strikes: 3,
-      recHp: 9000, recResist: 0.05, strikeShare: 0.435, intendedStage: 1, intendedLayer: 3, recGearDef: 18,
+      recHp: 9000 * Balance.unit, recResist: 0.05, strikeShare: 0.435, intendedStage: 1, intendedLayer: 3, recGearDef: 18 * Balance.unit,
       essence: 3, jade: 50, title: 'Thunder-Touched'),
 };
 

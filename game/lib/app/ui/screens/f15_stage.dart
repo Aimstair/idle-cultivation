@@ -89,14 +89,14 @@ class _F15StageState extends State<F15Stage> {
             FogSpec(-50, 30, 150, 88, .6, reverse: true),
           ])),
           if (m.n < maps.length)
-            Positioned(right: 8, top: 62, child: _dimChip([
+            Positioned(right: 14, top: 62, child: _dimChip([
               if (!sim.mapUnlocked(m.n)) const PictIcon(Pict.lock, size: 10, color: K.muted, strokeWidth: 3.2),
               St.thin(t.mpLiesBeyond(maps[m.n].name), size: 10.5, color: K.muted),
             ])),
           // header
           const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
-          Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackTo(r.name))),
+          Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackTo(r.name))),
           Positioned(left: 0, right: 0, top: 13, child: Center(child: Container(
             height: 36,
             padding: const EdgeInsets.fromLTRB(7, 0, 12, 0),
@@ -115,7 +115,7 @@ class _F15StageState extends State<F15Stage> {
             ]),
           ))),
           if (below.isNotEmpty)
-            Positioned(left: 12, bottom: 12, child: Pressable(
+            Positioned(left: 18, bottom: 16, child: Pressable( // clear of the rounded phone corner
               onTap: () => _scroll.animateTo(math.min(844.0, _offset + 400), duration: const Duration(milliseconds: 500), curve: Curves.easeOut),
               semantics: _belowText(t, below.first),
               child: _dimChip([const PictIcon(Pict.down, size: 10, color: K.muted), St.thin(_belowText(t, below.first), size: 10.5, color: K.muted)]),
@@ -195,7 +195,8 @@ class _F15StageState extends State<F15Stage> {
         ),
         child: St(t.bvBossTag, size: 11, align: TextAlign.center),
       ))),
-      Positioned(left: c.dx - 120, top: c.dy + 64, width: 240, child: IgnorePointer(child: Column(children: [
+      // plates keep 12 px from the screen edges (rounded phone corners)
+      Positioned(left: c.dx.clamp(95.0, 295.0) - 120, top: c.dy + 64, width: 240, child: IgnorePointer(child: Column(children: [
         RegionBanner(width: 166, child: St(boss.name, size: 13)),
         const SizedBox(height: 3),
         MapSub(children: [
@@ -211,11 +212,11 @@ class _F15StageState extends State<F15Stage> {
       g.audio.sfx('ui_error');
       return;
     }
-    g.act((s) {
-      s.travel(i, zone: 2, farm: true);
-      s.challengeBoss();
-    }, sfx: 'ui_tap');
+    // to the map's zone 3, then the boss entrance on Battle (boss_intro.dart) starts the fight
+    g.act((s) => s.travel(i, zone: 2, farm: true), sfx: 'ui_tap');
     context.go('/');
+    final m = maps[i];
+    g.startBossIntro(m.boss, m.name, then: () => g.act((s) => s.challengeBoss()));
   }
 
   // ------------------------------------------------------------------ the map's Cultivation Ground
@@ -242,7 +243,7 @@ class _F15StageState extends State<F15Stage> {
             dropShadow: const Offset(0, 2), dropColor: K.shadow50, filter: sealed ? grayBright(.6, .72) : null),
       )),
       if (sealed) Positioned(left: c.dx + 12, top: c.dy - 30, child: IgnorePointer(child: KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22))),
-      Positioned(left: c.dx - 160, top: c.dy + 34, width: 240, child: IgnorePointer(child: Column(children: [
+      Positioned(left: (c.dx - 40).clamp(117.0, 273.0) - 120, top: c.dy + 34, width: 240, child: IgnorePointer(child: Column(children: [
         RegionBanner(width: 210, child: FittedBox(fit: BoxFit.scaleDown, child: St(gd.name, size: 11.5, color: K.muted))),
         const SizedBox(height: 3),
         MapSub(children: [St.thin(sub, size: 10.5, color: gd.meditate ? K.jade1 : K.vioText)]),
@@ -290,8 +291,10 @@ class _F15StageState extends State<F15Stage> {
     if (mineIsHere) {
       out.add(Positioned(left: c.dx - 20, top: c.dy - 84, child: IgnorePointer(child: PlayerPin(portrait: heroLook(g.sim, 'portrait').path))));
     }
-    out.add(Positioned(left: c.dx - 120, top: c.dy + (current ? 34 : 30), width: 240, child: IgnorePointer(child: Column(children: [
-      RegionBanner(width: current ? 136 : 170, child: St(zone.name, size: 12, color: open ? K.white : K.muted)),
+    final plateW = current ? 136.0 : 170.0;
+    out.add(Positioned(left: c.dx.clamp(12 + plateW / 2, 378 - plateW / 2) - 120, top: c.dy + (current ? 34 : 30), width: 240,
+        child: IgnorePointer(child: Column(children: [
+      RegionBanner(width: plateW, child: St(zone.name, size: 12, color: open ? K.white : K.muted)),
       if (!open) ...[
         const SizedBox(height: 3),
         MapSub(children: [St.thin(t.mpMoreWins('$winsLeft'), size: 10.5, color: K.muted)]),

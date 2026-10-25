@@ -197,7 +197,7 @@ class Boot extends ChangeNotifier {
       // F62 frame 1 (the strongest under heaven) and frame 3's hut
       paths.addAll([Art.char('hero_${s.female ? 'f' : 'm'}_golden_core'), Art.bg('grounds/ground00a_humble_hut')]);
     } else {
-      final train = s.activity == Activity.train && !s.routineReturnToBattle;
+      final train = s.activity == Activity.train; // a retreat recovers on Train too (play_view.dart)
       if (train) {
         paths.add(Art.bg(g.sim.activeGround('train').art.replaceFirst('bg/', '')));
         paths.add(heroLook(g.sim, 'train').path);

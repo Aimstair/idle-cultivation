@@ -187,7 +187,7 @@ class Sim {
         _vesselQi(qiRateNow, true, dt);
         _vesselHp(temperNow * baseRegen, false, dt);
         // a Mortal Body's retreat waits here (Train opens at QC 1, sim/combat.dart _retreat)
-        if (s.routineReturnToBattle && !bodyUnlocked && s.hp >= s.resumePct * hpMaxEff - 1e-6) {
+        if (s.routineReturnToBattle && !bodyUnlocked && s.hp >= s.resumePct * hpMaxEff - poolEps) {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
@@ -196,7 +196,7 @@ class Sim {
       case Activity.train:
         _vesselHp(temperNow, bodyUnlocked, dt);
         _vesselQi(qiRateNow * baseRegen, false, dt);
-        if (s.routineReturnToBattle && s.hp >= s.resumePct * hpMaxEff - 1e-6) {
+        if (s.routineReturnToBattle && s.hp >= s.resumePct * hpMaxEff - poolEps) {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
@@ -212,11 +212,37 @@ class Sim {
     _checkGift();
   }
 
-  void _vesselQi(double rate, bool grow, double dt) => _addQi(rate * dt, grow);
-  void _vesselHp(double rate, bool grow, double dt) => _addHp(rate * dt, grow);
+  /// A rate-driven gain over [dt] (Meditate, Train, base regen; Vessel v2 + the refill boost): while
+  /// the pool is below Max it refills at [refillBoost] x [rate], so it fills in deficit / (4 x rate);
+  /// the rest of [dt] runs at 1x and, with [grow], raises Max at 25% efficiency (never boosted).
+  void _vesselQi(double rate, bool grow, double dt) {
+    if (rate <= 0 || dt <= 0) return;
+    final left = _boostedFill(s.qiMax - s.qi, rate, dt, (v) => s.qi += v, () => s.qi = s.qiMax);
+    if (left > 0) _addQi(rate * left, grow);
+  }
 
-  /// Vessel v2: the amount refills the pool first; with [grow], what is left raises Max at
-  /// 25% efficiency, with no ceiling.
+  void _vesselHp(double rate, bool grow, double dt) {
+    if (rate <= 0 || dt <= 0) return;
+    final max = hpMaxEff;
+    final left = _boostedFill(max - s.hp, rate, dt, (v) => s.hp += v, () => s.hp = max);
+    if (left > 0) _addHp(rate * left, grow);
+  }
+
+  /// Refills a [deficit] at the boosted rate; returns the seconds of [dt] left once the pool is full.
+  double _boostedFill(double deficit, double rate, double dt, void Function(double) add, void Function() fill) {
+    if (deficit <= 0) return dt;
+    final fast = refillBoost * rate;
+    final tFill = deficit / fast;
+    if (tFill >= dt) {
+      add(fast * dt);
+      return 0;
+    }
+    fill();
+    return dt - tFill;
+  }
+
+  /// Vessel v2, amount-based (taps, pills, rewards; no refill boost): the amount refills the pool
+  /// first; with [grow], what is left raises Max at 25% efficiency, with no ceiling.
   void _addQi(double amount, bool grow) {
     final fill = math.min(amount, math.max(0.0, s.qiMax - s.qi));
     s.qi += fill;

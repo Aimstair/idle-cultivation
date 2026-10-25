@@ -44,7 +44,7 @@ class F08RollFail extends StatelessWidget {
       child: Stack(clipBehavior: Clip.none, children: [
         const ModalDim(Color(0xB30E0A1E)),
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => CustomPaint(painter: _MoonClouds(Kf.wave(tm, 9)))))),
-        closeAt(334, 10, () => closeModal(g, e), t.mClose),
+        closeAt(330, 14, () => closeModal(g, e), t.mClose), // board (334, 10), in from the rounded phone corner
         Positioned(left: 163, top: 40, child: Seal(t.rfSeal, size: 64, fontSize: 26)),
         Positioned(left: 0, right: 0, top: 118, child: Column(children: [
           St(t.rfTitle, size: 28, align: TextAlign.center),

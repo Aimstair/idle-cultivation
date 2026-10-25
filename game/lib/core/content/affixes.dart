@@ -96,11 +96,27 @@ String statLabel(String key) {
 bool isMultStat(String key) => key == 'dmg' || key.endsWith('Mult');
 bool isFlatStat(String key) => const {'hp', 'def', 'atk', 'spd'}.contains(key);
 
-/// Formatted value: ×1.12, +186, +9%, +2.4%.
+/// Formatted value: ×1.12, +186K, +62.0K, +9%, +2.4%. HP, DEF and ATK are amounts in game units
+/// (× Balance.unit), so they use the board's compact form; SPD stays a plain number.
 String fmtStat(String key, double v) {
   if (isMultStat(key)) return '×${v.toStringAsFixed(2)}';
-  if (isFlatStat(key)) return '+${v.round()}';
+  if (isFlatStat(key)) return '+${key == 'spd' ? v.round() : fmtAmount(v)}';
   final p = v * 100;
   final s = (p - p.roundToDouble()).abs() < 0.05 ? p.round().toString() : p.toStringAsFixed(1);
   return '${reducingStats.contains(key) ? '−' : '+'}$s%';
+}
+
+/// The board's number style in core (same as the app's fmtNum): 9,500 -> "9500", 48,200 -> "48.2K",
+/// then M, B, T and Qa with three significant figures.
+String fmtAmount(double v) {
+  if (v.isNaN || v.isInfinite) return '0';
+  final a = v.abs();
+  String sig(double x, String u) => '${x >= 100 ? x.toStringAsFixed(0) : x >= 10 ? x.toStringAsFixed(1) : x.toStringAsFixed(2)}$u';
+  if (a >= 1e15) return sig(v / 1e15, 'Qa');
+  if (a >= 1e12) return sig(v / 1e12, 'T');
+  if (a >= 1e9) return sig(v / 1e9, 'B');
+  if (a >= 1e6) return sig(v / 1e6, 'M');
+  if (a >= 1e4) return sig(v / 1e3, 'K');
+  if (a >= 100) return v.toStringAsFixed(0);
+  return v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
 }

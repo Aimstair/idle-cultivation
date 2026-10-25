@@ -21,7 +21,7 @@ extension SimBreakthrough on Sim {
       final pill = realms[s.realm + 1].gatePill;
       if (pill != null && count(pill) == 0) return BtStatus.needPill;
     }
-    return s.qi >= qiCost - 1e-6 ? BtStatus.ready : BtStatus.short;
+    return s.qi >= qiCost - poolEps ? BtStatus.ready : BtStatus.short;
   }
 
   /// Why the Qi plaque is blocked at the M1 ceiling (GC 9 -> NS), else null.
@@ -139,6 +139,7 @@ extension SimBreakthrough on Sim {
     if (s.level < 9) {
       s.qi -= cost;
       s.level++;
+      _rescaleQiPool(r0, l0); // the Meridian Opening ramp (content/realms.dart)
       emit('levelUp', {'realm': s.realm, 'level': s.level, 'cost': cost, 'auto': auto});
       _checkUnlocks(r0, l0);
       return 'level';
@@ -174,6 +175,15 @@ extension SimBreakthrough on Sim {
     return 'realm';
   }
 
+  /// The Meridian Opening ramp (content/realms.dart): after a Qi level change from [r0] / [l0] the stored
+  /// pool moves into the new level's units (u(new) / u(old): x1.45 per MO level, x1 from MO 9 on).
+  void _rescaleQiPool(int r0, int l0) {
+    final f = qiRamp(s.realm, s.level) / qiRamp(r0, l0);
+    if (f == 1) return;
+    s.qi *= f;
+    s.qiMax *= f;
+  }
+
   void _takeBestGatePill(String pill) {
     Item? best;
     for (final it in s.bag) {
@@ -190,6 +200,7 @@ extension SimBreakthrough on Sim {
     final from = s.realm, l0 = s.level;
     s.realm = next;
     s.level = 1;
+    _rescaleQiPool(from, l0);
     s.qiMax = math.max(s.qiMax, qiStartMax(next));
     emit('realmUp', {'realm': next, 'from': from, ...extra});
     if (next == 1 && !bodyUnlocked) {

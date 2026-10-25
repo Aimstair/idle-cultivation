@@ -9,9 +9,12 @@ class ArtDef {
   final int tier;
   final double mult; // × ATK per hit (0 = no damage)
   final int hits;
-  /// Qi cost per cast as a share of Max Qi (06-Techniques: 0.015-0.05%; retuned 2026-10-22 from 3-10% so
-  /// arts on Auto with the default Qi floor 0% cost about the Battle base regen instead of the whole pool
-  /// every Battle step), and the cooldown in seconds.
+  /// Qi cost per cast as a share of Max Qi, and the cooldown in seconds. Retuned 2026-10-25 (user: at
+  /// 0.015-0.05% a cast cost ~1 Qi and arts never needed replenishing): 2% of Max Qi for T1 arts, 3% for T2,
+  /// 4% for T3 (old per-art offsets kept: Water Mirror Shield and Flame Palm 2.25%, Thousand Blades 5%,
+  /// T4 Tidal Wave 6%), with the default Qi floor raised to 25% (balance/player.dart qiFloorDefault), so
+  /// arts on Auto drain the pool to the floor and a Meditate step refills it. (The 2026-10-22 costs were
+  /// the old 3-10% / 200.)
   final double qiCost, cooldown;
   /// root | stun | freeze | burn | poison | heal | shield | defBuff (null = damage only)
   final String? effect;
@@ -28,34 +31,34 @@ class ArtDef {
 
 const arts = <String, ArtDef>{
   // Metal
-  'flying_sword': ArtDef('flying_sword', 'Flying Sword', Elem.metal, 1, 1.5, 0.00015, 4,
+  'flying_sword': ArtDef('flying_sword', 'Flying Sword', Elem.metal, 1, 1.5, 0.02, 4,
       source: 'Bandit Chief Zhao', desc: '150% ATK, single target. +30% with a Flying Sword equipped.'),
-  'golden_bell_guard': ArtDef('golden_bell_guard', 'Golden Bell Guard', Elem.metal, 2, 0, 0.0002, 14, effect: 'defBuff', duration: 6, value: 0.40,
+  'golden_bell_guard': ArtDef('golden_bell_guard', 'Golden Bell Guard', Elem.metal, 2, 0, 0.03, 14, effect: 'defBuff', duration: 6, value: 0.40,
       source: 'Fallen Elder', desc: '+40% DEF for 6 s'),
-  'lightning_spear': ArtDef('lightning_spear', 'Lightning Spear', Elem.metal, 3, 2.2, 0.0002, 6, effect: 'stun', chance: 0.20, duration: 1,
+  'lightning_spear': ArtDef('lightning_spear', 'Lightning Spear', Elem.metal, 3, 2.2, 0.04, 6, effect: 'stun', chance: 0.20, duration: 1,
       source: 'Thunder Hawk', desc: '220% ATK, 20% chance to Stun 1 s'),
   // Wood
-  'vine_bind': ArtDef('vine_bind', 'Vine Bind', Elem.wood, 1, 1.0, 0.00015, 6, effect: 'root', chance: 0.25, duration: 3,
+  'vine_bind': ArtDef('vine_bind', 'Vine Bind', Elem.wood, 1, 1.0, 0.02, 6, effect: 'root', chance: 0.25, duration: 3,
       source: 'Bamboo Viper King', desc: '100% ATK, 25% chance to Root'),
-  'verdant_heal': ArtDef('verdant_heal', 'Verdant Heal', Elem.wood, 2, 0, 0.0002, 12, effect: 'heal', value: 0.20,
+  'verdant_heal': ArtDef('verdant_heal', 'Verdant Heal', Elem.wood, 2, 0, 0.03, 12, effect: 'heal', value: 0.20,
       source: 'Manual Fragments (Maps 1–3)', desc: 'Heal 20% max HP'),
-  'poison_mist': ArtDef('poison_mist', 'Poison Mist', Elem.wood, 3, 0, 0.0002, 10, effect: 'poison', duration: 6, value: 0.04,
+  'poison_mist': ArtDef('poison_mist', 'Poison Mist', Elem.wood, 3, 0, 0.04, 10, effect: 'poison', duration: 6, value: 0.04,
       source: 'Thousand-Year Toad', desc: 'Poison all enemies: 4% ATK/s for 6 s'),
   // Water
-  'water_mirror_shield': ArtDef('water_mirror_shield', 'Water Mirror Shield', Elem.water, 2, 0, 0.00015, 10, effect: 'shield', duration: 8, value: 0.20,
+  'water_mirror_shield': ArtDef('water_mirror_shield', 'Water Mirror Shield', Elem.water, 2, 0, 0.0225, 10, effect: 'shield', duration: 8, value: 0.20,
       source: 'Lake Serpent', desc: 'Shield 20% max HP'),
-  'frost_needle': ArtDef('frost_needle', 'Frost Needle', Elem.water, 3, 1.8, 0.0002, 7, effect: 'freeze', chance: 0.30, duration: 1.5,
+  'frost_needle': ArtDef('frost_needle', 'Frost Needle', Elem.water, 3, 1.8, 0.04, 7, effect: 'freeze', chance: 0.30, duration: 1.5,
       source: 'Frost Qilin', desc: '180% ATK, 30% chance to Freeze 1.5 s'),
   // Fire
-  'flame_palm': ArtDef('flame_palm', 'Flame Palm', Elem.fire, 2, 1.2, 0.00015, 5, effect: 'burn', duration: 4, value: 0.03,
+  'flame_palm': ArtDef('flame_palm', 'Flame Palm', Elem.fire, 2, 1.2, 0.0225, 5, effect: 'burn', duration: 4, value: 0.03,
       source: 'Flame Ape', desc: '120% ATK + Burn'),
   // Earth
-  'mountain_fist': ArtDef('mountain_fist', 'Mountain Fist', Elem.earth, 2, 2.0, 0.0002, 7, effect: 'stun', chance: 0.15, duration: 1,
+  'mountain_fist': ArtDef('mountain_fist', 'Mountain Fist', Elem.earth, 2, 2.0, 0.03, 7, effect: 'stun', chance: 0.15, duration: 1,
       source: 'Fallen Elder', desc: '200% ATK, 15% chance to Stun 1 s'),
   // Shown locked on F33 (M2 sources)
-  'thousand_blades': ArtDef('thousand_blades', 'Thousand Blades', Elem.metal, 3, 0.8, 0.00025, 8, hits: 3,
+  'thousand_blades': ArtDef('thousand_blades', 'Thousand Blades', Elem.metal, 3, 0.8, 0.05, 8, hits: 3,
       source: 'Sword Saints D2', desc: '80% ATK × 3, all enemies', m2: true),
-  'tidal_wave': ArtDef('tidal_wave', 'Tidal Wave', Elem.water, 4, 2.0, 0.0003, 10,
+  'tidal_wave': ArtDef('tidal_wave', 'Tidal Wave', Elem.water, 4, 2.0, 0.06, 10,
       source: 'Kraken Matriarch', desc: '200% ATK to all, pushes back enemy action bars 20%', m2: true),
 };
 

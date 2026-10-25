@@ -18,10 +18,11 @@ Sim body(int stage, int layer, {double hpShare = 1.0}) {
 }
 
 void main() {
-  test('stages and BODY_BASE come from the workbook: 400 / 12,500 / 1,100,000', () {
+  test('stages and BODY_BASE come from the workbook: 400 / 12,500 / 1,100,000 x the unit (100)', () {
     expect(bodyStages.map((b) => b.name), ['Copper Skin', 'Iron Bone', 'Silver Marrow']);
-    expect(bodyStages.map((b) => b.base), [400, 12500, 1100000]);
-    expect(temperRate(2, 1), 16, reason: 'x4 per stage');
+    expect(Balance.unit, 100);
+    expect(bodyStages.map((b) => b.base), [400e2, 12500e2, 1100000e2]);
+    expect(temperRate(2, 1), 16 * Balance.unit, reason: 'x4 per stage');
   });
 
   test('Mortal Body before QC 1; QC 1 starts Copper Skin 1', () {
@@ -77,7 +78,7 @@ void main() {
     sim.addItem('flame_ape_blood', count: 3);
     final t0 = sim.temperNow, d0 = sim.def;
     expect(sim.attemptBody(), 'failPool');
-    expect(sim.s.hp, 1);
+    expect(sim.s.hp, hpLeftOnFail, reason: '1 HP in workbook units (x the unit)');
     expect(sim.count('iron_ore'), 40);
     expect(sim.temperNow, closeTo(t0 * 0.8, 1e-9));
     expect(sim.def, closeTo(d0 * 0.95, 1e-9));

@@ -36,12 +36,12 @@ class F37Pets extends StatelessWidget {
           final core = _bestCore();
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop(petsBg, dim: const Color(0x8016121A), bband: 0),
-            Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.lfBack)),
+            Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.lfBack)),
             const Positioned(left: 60, top: 11, child: Seal('灵兽', size: 44, fontSize: 17)),
             Positioned(left: 112, top: 22, child: St(t.ptTitle, size: 21)),
-            Positioned(right: 10, top: 12, child: pill([KitImage(Art.ui('items/materials/beast_core'), width: 20, height: 20),
+            Positioned(right: 14, top: 14, child: pill([KitImage(Art.ui('items/materials/beast_core'), width: 20, height: 20),
               pillText(fmtInt(sim.count(core).toDouble()), color: K.goldEdge)], height: 22)),
-            Positioned(right: 10, top: 38, child: pill([KitImage(Art.ui('items/materials/beast_egg'), width: 16, height: 16),
+            Positioned(right: 14, top: 40, child: pill([KitImage(Art.ui('items/materials/beast_egg'), width: 16, height: 16),
               pillText('${sim.eggsOwned()}', color: K.goldEdge)], height: 22)),
             // the slot board: the active pet on its spring stone
             ...springStone(aura: const Offset(14, 84), auraSize: 236, halo: const Offset(48, 118), haloSize: 168, halo2: const Offset(64, 134),
@@ -69,8 +69,8 @@ class F37Pets extends StatelessWidget {
               Positioned(left: 30, top: 186, width: 200, child: Text(sim.petsOwned == 0 ? t.ptNoPets : t.ptNoActive, textAlign: TextAlign.center,
                   style: nunito(12, color: K.muted))),
             // passive slots
-            Positioned(left: 262, top: 78, child: St.thin(t.ptPassiveSlots.toUpperCase(), size: 10, color: K.muted, spacing: 1)),
-            for (var i = 0; i < 3; i++) Positioned(left: 262, top: 96 + 70.0 * i, width: 122, height: 60, child: _passiveSlot(context, t, i)),
+            Positioned(left: 256, top: 78, child: St.thin(t.ptPassiveSlots.toUpperCase(), size: 10, color: K.muted, spacing: 1)),
+            for (var i = 0; i < 3; i++) Positioned(left: 256, top: 96 + 70.0 * i, width: 122, height: 60, child: _passiveSlot(context, t, i)), // board x 262
             // the active pet's role
             if (ad != null) Positioned(left: 10, right: 10, top: 345, height: 64, child: _roleCard(t, ad, active!)),
             // roster
@@ -79,7 +79,7 @@ class F37Pets extends StatelessWidget {
               TextSpan(text: '${sim.petsOwned}', style: const TextStyle(color: K.goldEdge)),
               TextSpan(text: ' ${t.ptOfTotal('$petRosterSize')}'),
             ]), style: baloo(11, color: K.cream, height: 1.2))], height: 22)),
-            Positioned(right: 10, top: 413, child: _incubator(context, t)),
+            Positioned(right: 14, top: 413, child: _incubator(context, t)),
             const Positioned(left: 10, right: 10, top: 444, height: 278, child: KitWindow(child: SizedBox.expand())),
             // the grid sits over the frame (as on the board, the last row's labels touch its rim); it scrolls past 12 pets
             Positioned(left: 26, width: 338, top: 459, height: 256, child: _roster(context, t)),

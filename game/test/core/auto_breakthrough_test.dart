@@ -67,12 +67,12 @@ void main() {
     expect(sum.seconds, 3600);
   });
 
-  test('refill estimates for the warning modals: refill time, then growth at 25%', () {
+  test('refill estimates for the warning modals: boosted refill time (x4), then growth at 25%', () {
     final sim = Sim(GameState());
     sim.s.qi = 0;
     final r = sim.qiRateNow;
-    expect(sim.secondsToQi(sim.s.qiMax), closeTo(sim.s.qiMax / r, 1e-9));
-    expect(sim.secondsToQi(sim.s.qiMax + 10), closeTo(sim.s.qiMax / r + 10 / (0.25 * r), 1e-9));
+    expect(sim.secondsToQi(sim.s.qiMax), closeTo(sim.s.qiMax / (refillBoost * r), 1e-9));
+    expect(sim.secondsToQi(sim.s.qiMax + 10), closeTo(sim.s.qiMax / (refillBoost * r) + 10 / (0.25 * r), 1e-9));
     sim.s.qi = sim.s.qiMax;
     expect(sim.secondsToQi(1), 0);
   });

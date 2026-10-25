@@ -51,7 +51,7 @@ class _F68MailState extends State<F68Mail> {
       final toClaim = sim.mailToClaim;
       return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
         ...questBackdrop(bg: 'grounds/ground00a_humble_hut', dim: .62, band: 130, bottom: 140, petals: false),
-        Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
+        Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
         const Positioned(left: 60, top: 11, child: Seal('书信', size: 42, fontSize: 16.5)),
         Positioned(left: 112, top: 22, child: St(t.mlTitle, size: 21)),
         Positioned(right: 12, top: 20, child: headerChip(

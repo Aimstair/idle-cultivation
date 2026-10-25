@@ -136,7 +136,7 @@ class GameState {
   Activity activity = Activity.meditate;
   bool autoRoutine = true; // default routine: Battle -> Train when HP is low -> back to Battle at the resume point
   bool routineReturnToBattle = false;
-  double retreatPct = retreatDefault, resumePct = resumeDefault, qiFloor = 0.0;
+  double retreatPct = retreatDefault, resumePct = resumeDefault, qiFloor = qiFloorDefault;
   double lastTapAt = -1; // playSeconds of the last accepted tap (not saved)
   String meditateGround = 'humble_hut';
   String trainGround = 'village_courtyard';
@@ -325,7 +325,7 @@ class GameState {
     s.routineReturnToBattle = j['rtb'] ?? false;
     s.retreatPct = d('retreat', retreatDefault);
     s.resumePct = d('resume', resumeDefault);
-    s.qiFloor = d('qiFloor', 0);
+    s.qiFloor = d('qiFloor', qiFloorDefault);
     s.meditateGround = j['medGround'] ?? 'humble_hut';
     s.trainGround = j['trainGround'] ?? 'village_courtyard';
     s.unlockedGrounds = List<String>.from(j['grounds'] ?? s.unlockedGrounds);

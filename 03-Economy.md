@@ -17,6 +17,8 @@ Rule: **Jade must never buy Qi or realm progress directly.** It only buys conven
 
 ## Core Formulas
 
+**Unit scale (decided 2026-10-25, big numbers):** every amount of **Qi, Tempering and HP** in the game is **×100** the numbers in this document and in Balancing.xlsx (`Balance.unit`, Inputs B33). That covers pools, rates, costs, ATK/DEF/damage, enemy HP, gear HP/DEF/ATK, tribulation strength and combat power; Spirit Stones, Jade, items, SPD, crit and dodge don't change. Amounts and rates scale together, so **no pacing hour or day changes**. **Meridian Opening ramps into the scale:** its Qi unit is `u(MO, L) = 100 × 20^((L−9)/8)` (5 at MO 1, ×1.45 per level, 100 at MO 9), so the first tap is +3 and an MO 9 tap +129; each MO breakthrough rescales the pool by u(new)/u(old), which keeps every level's time unchanged. From QC 1 on, a tap is +100 and up. Saves migrate (v2 → v3).
+
 ### Qi per level: the Vessel Model (see [02-Systems §0](02-Systems.md))
 Vessel Model v2 (decided 2026-10-21): **Max Qi has no cap.** Once the pool is full, the rate keeps raising Max at 25% efficiency, forever. `cap(R, L)` is kept, but it is now the **cost scale**: it sets the price of each breakthrough, not a ceiling. Each level's time is **refill + the growth needed to hold the next cost**:
 ```
@@ -30,16 +32,17 @@ cost(R, L)  = 0.8 × cap(R, L)                  L = 1…8   (paid from current Q
 cost(R, 9)  = cap(R, 9)                                  (realm gate; what used to be "100% of the peak cap")
 
 growth time = (Max needed − Max now) / (0.25 × rate)    (expansion at 25% efficiency, only while full; Max needed = the next cost)
-refill time = spend / rate                              (spend = the cost just paid; spending lowers current only, Max stays)
+refill time = spend / (4 × rate)                        (refill boost ×4; spend = the cost just paid; spending lowers current only, Max stays)
 ```
+**Refill boost (decided 2026-10-25, user: "when we are regenerating their qi or health, we give them a boost so it refills faster then goes back to normal when filled up"):** while a pool is **below Max**, every **rate-driven** refill runs **×4** (`Balance.refillBoost`, Balancing.xlsx Inputs B60): Meditate (Qi), Train (HP) and the 10% base regen of the other pool in every activity (Battle, tribulations and the Trial Tower included). The moment the pool is full the rate drops back to **×1**, and **growth past full is never boosted** (still 25% of the plain rate). So a step of `dt` splits in two: the pool fills for `deficit / (4 × rate)` seconds, the rest of `dt` grows Max at 1×. **Taps, pills, bursts and quest rewards are amounts, not rates: no boost.** The offline closed form treats "pool full" as a rate breakpoint, so it stays exact. The user chose the **faster game**: the boost was not offset by higher costs, so every pacing day below moved (see "Resulting milestones").
 A breakthrough is allowed whenever **current ≥ cost**. Because Max is uncapped, the pool can hold several costs, and breakthroughs can be **chained** (Qi 30K, costs 10K then 20K → two breakthroughs, pool empty).
 
-**Pacing check** (a player who breaks through as soon as the pool holds the cost): total Qi produced per level ≈ the refill of the previous spend + the growth needed to hold the next cost.
-- Normal level: refill of the previous cost (0.608 × work(L−1)) + growth from that cost to the next (0.608 × 0.15 × work(L−1) ÷ 0.25 ≈ 0.365 × work(L−1)) ≈ 0.97 × work(L−1) ≈ **0.85 × work(L)**.
-- At the gate: refill of the level-8 cost (0.608 × work8) + growth from 0.608 to 1.216 × work8 (÷ 0.25 = 2.43 × work8) ≈ **3.0 × work(8)**. ✓
-- Right after a realm jump, Max is already above the first cost (`cap(R+1,1)/1.15` > `cost(R+1,1)`), so level 1 is a pure refill.
+**Pacing check** (a player who breaks through as soon as the pool holds the cost), in seconds of plain rate: time per level ≈ the boosted refill of the previous spend + the growth needed to hold the next cost.
+- Normal level: refill of the previous cost (0.608 × work(L−1) ÷ 4 = 0.152 × work(L−1)) + growth from that cost to the next (0.608 × 0.15 × work(L−1) ÷ 0.25 ≈ 0.365 × work(L−1)) ≈ 0.52 × work(L−1) ≈ **0.45 × work(L)** (was 0.85 before the boost: about 47% less time).
+- At the gate: refill of the level-8 cost (0.152 × work8) + growth from 0.608 to 1.216 × work8 (÷ 0.25 = 2.43 × work8) ≈ **2.6 × work(8)** (was 3.0: about 15% less).
+- Right after a realm jump, Max is already above the first cost (`cap(R+1,1)/1.15` > `cost(R+1,1)`), so level 1 is a pure refill, now ¼ of its old time.
 - Players who wait longer than needed grow Max beyond the next cost, which they later spend as a chain; total Qi to reach a given level is about the same.
-- **Balancing.xlsx re-checked 2026-10-21:** sheet Qi_Pacing models exactly this (break as soon as current ≥ cost), and the BASE values below were retuned on it.
+- **Balancing.xlsx re-checked 2026-10-21:** sheet Qi_Pacing models exactly this (break as soon as current ≥ cost), and the BASE values below were retuned on it. Since 2026-10-25 its "Refill h" column is divided by the refill boost (Inputs B60).
 
 After a realm breakthrough, Max Qi becomes **max(current Max, `cap(R+1, 1) / 1.15`)**, so it never shrinks, and current Qi is whatever was left after the gate cost. That's the **consolidation** refill.
 
@@ -63,7 +66,7 @@ After a realm breakthrough, Max Qi becomes **max(current Max, `cap(R+1, 1) / 1.1
 | Void Breaking | **3.0 × 10⁹** (was 1.6 × 10⁹) | ×3,125 |
 | Mahayana | 2.7 × 10¹⁰ | ×15,625 |
 | Great Ascension | 4.6 × 10¹¹ | ×78,125 |
-*NS, SF and VB were retuned on 2026-10-21 in [Balancing.xlsx](Balancing.xlsx) (Vessel Model v2 + the recommended rebirth route) so a typical player reaches Void Breaking around day 40 and the fastest around day 22 ("Resulting milestones" below). MA and GA keep their old values (M3 content, retune when built). **The spreadsheet is the source of truth.***
+*NS, SF and VB were retuned on 2026-10-21 in [Balancing.xlsx](Balancing.xlsx) (Vessel Model v2 + the recommended rebirth route) so a typical player reached Void Breaking around day 40 and the fastest around day 22; with the ×4 refill boost (2026-10-25, BASE unchanged) that is now **day ~23 / ~12.5** ("Resulting milestones" below). MA and GA keep their old values (M3 content, retune when built). **The spreadsheet is the source of truth.***
 Later Planes restart their own BASE/REALM_RATE ladders ([content/16-Planes-Ascension](content/16-Planes-Ascension.md)).
 
 ### Qi rate
@@ -86,11 +89,11 @@ Two tracks feed stats, so neither can be skipped:
 | Max Qi (pool, also spent by combat arts) | = the Qi pool (Vessel Model) | — |
 | Max HP (pool, also combat HP) | — | = the HP pool (Vessel Model) |
 | DEF | — | ×1.06 per layer |
-| HP regen | — | = Tempering rate while HP isn't full. Potions add bursts |
+| HP regen | — | = Tempering rate while HP isn't full (×4 refill boost below Max; base regen elsewhere 10% × 4). Potions add bursts |
 
 - A major **Qi** breakthrough multiplies ATK by **×2.5** from Foundation Establishment on. The three short opening-realm gates (MO→QC, QC→QS, QS→FE) give **×1.35** each ([content/01-Realms](content/01-Realms.md)).
 - A **Body** stage breakthrough multiplies DEF by **×1.4** (exceptions: Diamond Vajra Body ×1.6, Immortal Body ×1.8, per [content/02-Body](content/02-Body.md)). Max HP jumps to the new stage's base.
-- **Combat arts cost a % of Max Qi** (0.015–0.05% per cast since 2026-10-22, [content/06-Techniques](content/06-Techniques.md)), and monster damage is tuned as a % of the intended Max HP, so the shared pools scale naturally.
+- **Combat arts cost a % of Max Qi** (since 2026-10-25: **2% per cast for T1 arts, 3% for T2, 4% for T3**, with a default Qi floor of 25%; [content/06-Techniques](content/06-Techniques.md)), and monster damage is tuned as a % of the intended Max HP, so the shared pools scale naturally.
 - **Exercise mastery** (levels 1–99): +1% of its stat per level, so a maxed exercise gives about +99%, permanently (kept through rebirth).
 - Gear adds about 40–60% on top of base at the intended map tier. This makes gear matter without overriding realms.
 
@@ -98,45 +101,47 @@ Two tracks feed stats, so neither can be skipped:
 - Monster HP/ATK in a zone = `zoneTier × 1.18^zoneIndex`, tuned so a player at the **intended realm/level** clears zone 1 at ~95% win rate and the boss at ~60%.
 
 ## Pacing Table (Qi only, first life, realms 1–6)
-Vessel Model v2, the player breaks through as soon as current Qi covers the cost (Balancing.xlsx, sheet Qi_Pacing). Times are **meditation time in the first life** (rebirth multiplier ×1); each later life divides them by its Qi multiplier. "Cost" is paid from current Qi; "Time" is the refill plus the Max growth needed to hold the cost.
+Vessel Model v2, the player breaks through as soon as current Qi covers the cost (Balancing.xlsx, sheet Qi_Pacing). Times are **meditation time in the first life** (rebirth multiplier ×1); each later life divides them by its Qi multiplier. "Cost" is paid from current Qi; "Time" is the boosted refill (×4) plus the Max growth needed to hold the cost (times updated 2026-10-25 for the refill boost).
 
 | Realm | Lvl | Cost (Qi) | Qi/s | Time | Cumulative (meditation) |
 |---|---|---|---|---|---|
-| Meridian Opening | 1–9 → BT (realm total) | 9 → … | 0.6 → 1.3 | ~4 min | 4 min |
-| Qi Condensation | 1–9 → BT (realm total) | 30 → … | 1.2 → 2.5 | ~8 min | 12 min |
-| Qi Sea | 1–9 → BT (realm total) | 152 → … | 2.4 → 5.0 | ~20 min | 32 min |
-| Foundation Est. | 1 | 7,296 | 9.9 | 12 min | 44 min |
-| Foundation Est. | 2 | 8,390 | 10.9 | 15 min | 59 min |
-| Foundation Est. | 3 | 9,649 | 12.0 | 19 min | 1.3 h |
-| Foundation Est. | 4 | 11,096 | 13.2 | 19 min | 1.6 h |
-| Foundation Est. | 5 | 12,761 | 14.6 | 20 min | 2.0 h |
-| Foundation Est. | 6 | 14,675 | 16.0 | 21 min | 2.3 h |
-| Foundation Est. | 7 | 16,876 | 17.6 | 22 min | 2.7 h |
-| Foundation Est. | 8 | 19,408 | 19.4 | 23 min | 3.1 h |
-| Foundation Est. | 9 → BT | 38,815 | 21.3 | 1.3 h | 4.3 h |
-| Golden Core | 1 | 243,200 | 72.2 | 56 min | 5.3 h |
-| Golden Core | 2 | 279,680 | 79.4 | 1.1 h | 6.4 h |
-| Golden Core | 3 | 321,632 | 87.3 | 1.4 h | 7.8 h |
-| Golden Core | 4 | 369,877 | 96.1 | 1.5 h | 9.3 h |
-| Golden Core | 5 | 425,358 | 105.7 | 1.6 h | 10.9 h |
-| Golden Core | 6 | 489,162 | 116.2 | 1.6 h | 12.5 h |
-| Golden Core | 7 | 562,536 | 127.9 | 1.7 h | 14.2 h |
-| Golden Core | 8 | 646,917 | 140.6 | 1.8 h | 16.0 h |
-| Golden Core | 9 → BT | 1,293,834 | 154.7 | 5.8 h | 21.8 h |
-| Nascent Soul | 1 | 9,120,000 | 533.6 | 4.7 h | 26.5 h |
-| Nascent Soul | 2 | 10,488,000 | 587.0 | 5.8 h | 32.3 h |
-| Nascent Soul | 3 | 12,061,200 | 645.7 | 7.2 h | 39.5 h |
-| Nascent Soul | 4 | 13,870,380 | 710.2 | 7.5 h | 47.1 h |
-| Nascent Soul | 5 | 15,950,937 | 781.3 | 7.9 h | 55.0 h |
-| Nascent Soul | 6 | 18,343,578 | 859.4 | 8.2 h | 63.2 h |
-| Nascent Soul | 7 | 21,095,114 | 945.3 | 8.6 h | 71.9 h |
-| Nascent Soul | 8 | 24,259,381 | 1,039.9 | 9.0 h | 80.9 h |
-| Nascent Soul | 9 → BT | 48,518,763 | 1,143.8 | 29.5 h | 110.3 h |
+| Meridian Opening | 1–9 → BT (realm total) | 9 → … | 0.6 → 1.3 | ~3 min | 3 min |
+| Qi Condensation | 1–9 → BT (realm total) | 30 → … | 1.2 → 2.5 | ~4 min | 7 min |
+| Qi Sea | 1–9 → BT (realm total) | 152 → … | 2.4 → 5.0 | ~12 min | 19 min |
+| Foundation Est. | 1 | 7,296 | 9.9 | 3 min | 23 min |
+| Foundation Est. | 2 | 8,390 | 10.9 | 6 min | 28 min |
+| Foundation Est. | 3 | 9,649 | 12.0 | 10 min | 38 min |
+| Foundation Est. | 4 | 11,096 | 13.2 | 10 min | 49 min |
+| Foundation Est. | 5 | 12,761 | 14.6 | 11 min | 59 min |
+| Foundation Est. | 6 | 14,675 | 16.0 | 11 min | 1.2 h |
+| Foundation Est. | 7 | 16,876 | 17.6 | 12 min | 1.4 h |
+| Foundation Est. | 8 | 19,408 | 19.4 | 12 min | 1.6 h |
+| Foundation Est. | 9 → BT | 38,815 | 21.3 | 1.1 h | 2.7 h |
+| Golden Core | 1 | 243,200 | 72.2 | 14 min | 2.9 h |
+| Golden Core | 2 | 279,680 | 79.4 | 27 min | 3.3 h |
+| Golden Core | 3 | 321,632 | 87.3 | 45 min | 4.1 h |
+| Golden Core | 4 | 369,877 | 96.1 | 47 min | 4.9 h |
+| Golden Core | 5 | 425,358 | 105.7 | 50 min | 5.7 h |
+| Golden Core | 6 | 489,162 | 116.2 | 52 min | 6.6 h |
+| Golden Core | 7 | 562,536 | 127.9 | 54 min | 7.5 h |
+| Golden Core | 8 | 646,917 | 140.6 | 57 min | 8.4 h |
+| Golden Core | 9 → BT | 1,293,834 | 154.7 | 4.9 h | 13.4 h |
+| Nascent Soul | 1 | 9,120,000 | 533.6 | 1.2 h | 14.5 h |
+| Nascent Soul | 2 | 10,488,000 | 587.0 | 2.3 h | 16.8 h |
+| Nascent Soul | 3 | 12,061,200 | 645.7 | 3.8 h | 20.6 h |
+| Nascent Soul | 4 | 13,870,380 | 710.2 | 4.0 h | 24.6 h |
+| Nascent Soul | 5 | 15,950,937 | 781.3 | 4.2 h | 28.8 h |
+| Nascent Soul | 6 | 18,343,578 | 859.4 | 4.4 h | 33.2 h |
+| Nascent Soul | 7 | 21,095,114 | 945.3 | 4.6 h | 37.8 h |
+| Nascent Soul | 8 | 24,259,381 | 1,039.9 | 4.8 h | 42.6 h |
+| Nascent Soul | 9 → BT | 48,518,763 | 1,143.8 | 25.0 h | 67.6 h |
 
-Soul Formation (first life: levels ~12–23 h, peak ~75 h) and Void Breaking (levels ~12–22 h, peak ~73 h) are only reached in a later life, where the Qi multiplier divides these times (life 4 on the recommended route: ×4.28 → SF and VB levels about 3–5 h, peaks ~17 h).
+Soul Formation (first life: levels ~3–12 h, peak ~64 h) and Void Breaking (levels ~3–12 h, peak ~62 h) are only reached in a later life, where the Qi multiplier divides these times (life 4 on the recommended route: ×4.28 → SF and VB levels about 0.7–2.9 h, peaks ~15 h).
 
-### Resulting milestones (retuned 2026-10-21)
-**Goal (user, 2026-10-21):** v1.0 tops out at **Void Breaking**, and the next realms ship about a month after launch. A **typical** player should reach Void Breaking around **day 40**, the **fastest** realistic player around **day 22**. The first session and day 1 stay as they were. Both follow the **recommended rebirth route** ([content/12-Rebirth](content/12-Rebirth.md)): rebirth at **GC peak → NS 5 → NS peak**, then the fourth life pushes through SF into VB.
+### Resulting milestones (retuned 2026-10-21, moved 2026-10-25 by the refill boost)
+**Goal (user, 2026-10-21):** v1.0 tops out at **Void Breaking**, and the next realms ship about a month after launch. A **typical** player should reach Void Breaking around **day 40**, the **fastest** realistic player around **day 22**. The first session and day 1 stay as they were.
+
+**2026-10-25 refill boost ×4, user chose faster:** with the boost and no cost change, the typical player now reaches Void Breaking around **day 23** and the fastest around **day 12.5**; the target cells and the Checks ranges in Balancing.xlsx moved to these results (VB typical 21–25 / fastest 11.5–13.5 OK; FE ≤ 0.5 h and GC ≤ 3 h of meditation). The tables below are the new numbers. Mahayana content (M3) still ships about a month after launch, so a fast player now waits at VB longer; retune MA/GA when they are built. Both follow the **recommended rebirth route** ([content/12-Rebirth](content/12-Rebirth.md)): rebirth at **GC peak → NS 5 → NS peak**, then the fourth life pushes through SF into VB.
 
 **Two player profiles** (Balancing.xlsx, Inputs):
 | Profile | Effective h/day | Split (Meditate / Train / Battle) | Extras | Qi-equivalent meditation per day |
@@ -144,42 +149,44 @@ Soul Formation (first life: levels ~12–23 h, peak ~75 h) and Void Breaking (le
 | **Typical** | 12 (3–6 check-ins, 8 h offline cap) | 40 / 30 / 30 | No tapping, no ad boosts | 12 × 0.40 = **4.8 h** |
 | **Fastest** (dedicated, free-to-play) | 14 (checks in every few hours, collects right before and after sleep) | 45 / 30 / 25 | Qi Surge ads (×2 for 2 h, 3/day): ~2 h land on Meditate → +2 h. Taps ~5 min/day at ~6 taps/s = 1,800 taps × 1 s of rate → +0.5 h | 6.3 + 2 + 0.5 = **8.8 h** |
 
-Both profiles also pay a **gate overhead ×1.25** on Qi time (materials, failed success rolls, tribulation prep; the old notes said +20–40%). So a calendar day gives 4.8 ÷ 1.25 = **3.84 h** (typical) or 8.8 ÷ 1.25 = **7.04 h** (fastest) of first-life-equivalent Qi time. The typical player is 8.8 ÷ 4.8 = **1.83×** slower than the fastest on the same route, which is why ~40 and ~22 go together.
+Both profiles also pay a **gate overhead ×1.25** on Qi time (materials, failed success rolls, tribulation prep; the old notes said +20–40%). So a calendar day gives 4.8 ÷ 1.25 = **3.84 h** (typical) or 8.8 ÷ 1.25 = **7.04 h** (fastest) of first-life-equivalent Qi time. The typical player is 8.8 ÷ 4.8 = **1.83×** slower than the fastest on the same route, which is why ~23 and ~12.5 (before the boost ~40 and ~22) go together.
 
 **The maths (Qi hours on the route):**
 | Life | Rebirth at | Qi × during life | Qi h in this life | Ends at (Qi h) | Typical: ends day | Fastest: ends day |
 |---|---|---|---|---|---|---|
-| 1 | GC peak (GC 9) | ×1.00 | 16.0 | 16.0 | 4.2 | 2.3 |
-| 2 | NS 5 | ×1.50 (+0.50) | 47.1 ÷ 1.50 = 31.4 | 47.4 | 12.3 | 6.7 |
-| 3 | NS peak (NS 9) | ×2.78 (+1.28) | 80.9 ÷ 2.78 = 29.1 | 76.5 | 19.9 | 10.9 |
-| 4 | — (push to VB, then MA) | ×4.28 (+1.50) | SF at 110.3 ÷ 4.28 = 25.8 → **102.3**; VB at 335.7 ÷ 4.28 = 78.4 → **155.0**; MA at 555.4 ÷ 4.28 = 129.8 → **206.3** | | SF 26.6 · VB **40.4** · MA 53.7 | SF 14.5 · VB **22.0** · MA 29.3 |
+| 1 | GC peak (GC 9) | ×1.00 | 8.4 | 8.4 | 2.2 | 1.2 |
+| 2 | NS 5 | ×1.50 (+0.50) | 24.6 ÷ 1.50 = 16.4 | 24.9 | 6.5 | 3.5 |
+| 3 | NS peak (NS 9) | ×2.78 (+1.28) | 42.6 ÷ 2.78 = 15.3 | 40.2 | 10.5 | 5.7 |
+| 4 | — (push to VB, then MA) | ×4.28 (+1.50) | SF at 67.6 ÷ 4.28 = 15.8 → **56.0**; VB at 205.8 ÷ 4.28 = 48.1 → **88.3**; MA at 340.5 ÷ 4.28 = 79.6 → **119.8** | | SF 14.6 · VB **23.0** · MA 31.2 | SF 8.0 · VB **12.5** · MA 17.0 |
 
-Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8). Checked with pycel (`tools/balancing/verify.py`) on Balancing.xlsx.
+Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8). Checked with pycel (`tools/balancing/verify.py`) on Balancing.xlsx. Before the boost: life ends at day 4.2 / 12.3 / 19.9, SF 26.6, VB 40.4, MA 53.7 (typical).
 
 | Milestone | First life meditation | Typical (route) | Fastest (route) |
 |---|---|---|---|
 | First level-up | <1 min | First session | First session |
-| Reach Qi Condensation | 4 min | First session | First session |
-| Reach Qi Sea | 12 min | First session | First session |
-| Reach Foundation Establishment | ~32 min | Day 1 (first session) | Day 1 (first session) |
-| Reach Golden Core | ~4.3 h | **Day 1** | **Day 1** (~0.6) |
-| First rebirth (GC peak) | ~16 h | Day ~4 | Day ~2 |
-| Reach Nascent Soul (life 2) | — | **Day ~8** | **Day ~4** |
-| Reach Soul Formation (life 4) | — | **Day ~27** | **Day ~15** |
-| Reach Void Breaking (life 4) | — | **Day ~40** | **Day ~22** |
-| Reach Mahayana (M3, if life 4 continues) | — | Day ~54 | Day ~29 |
+| Reach Qi Condensation | 3 min | First session | First session |
+| Reach Qi Sea | 7 min | First session | First session |
+| Reach Foundation Establishment | ~19 min | Day 1 (first session) | Day 1 (first session) |
+| Reach Golden Core | ~2.7 h | **Day 1** (~0.7) | **Day 1** (~0.4) |
+| First rebirth (GC peak) | ~8.4 h | Day ~2.2 | Day ~1.2 |
+| Reach Nascent Soul (life 2) | — | **Day ~4.5** | **Day ~2.5** |
+| Reach Soul Formation (life 4) | — | **Day ~14.6** | **Day ~8** |
+| Reach Void Breaking (life 4) | — | **Day ~23** | **Day ~12.5** |
+| Reach Mahayana (M3, if life 4 continues) | — | Day ~31 | Day ~17 |
 
-Without any rebirth, the typical player would need ~87 days to reach VB: rebirths are the intended path, and the Rebirth screen's advice tag nudges the route above.
+The headless playthrough bot (`game/test/playthrough/full_playthrough_test.dart`, real sim with check-ins, offline gaps, Battle drain and combat arts) runs about 1.5× behind this route on the early milestones: life 1's GC 1 at day 1.2–2.2, the first rebirth at day 3.0–4.1, life 2's GC 9 at day 5.3–6.5 (seeds 1–6, 2026-10-25).
+
+Without any rebirth, the typical player would need ~54 days (~87 before the boost) to reach VB: rebirths are the intended path, and the Rebirth screen's advice tag nudges the route above.
 
 ### Pacing philosophy: fast start, steady later (decided)
 | Phase | Pace | Where the rush comes from |
 |---|---|---|
-| First hour | Very fast | A level-up every 15–60 s, 3 realms in ~30 min of meditation, first sword drop, first ground unlock |
-| Days 1–8 | Fast | Golden Core on day 1, the first rebirth around day 4 (2 for the fastest), Nascent Soul around day 8 (4). Breakthroughs every hour or two |
-| Day 8+ | Steady | Levels take hours, realms take days, but every session has small wins: drops, crafts, perks, harvests |
+| First hour | Very fast | A level-up every 15–60 s, 3 realms in ~20 min of meditation, first sword drop, first ground unlock |
+| Days 1–5 | Fast | Golden Core on day 1, the first rebirth around day 2 (1 for the fastest), Nascent Soul around day 4.5 (2.5). Breakthroughs every hour or two |
+| Day 5+ | Steady | Levels take hours, realms take days, but every session has small wins: drops, crafts, perks, harvests |
 | Rebirths | Spikes | Each new life replays the fast early realms at ×1.5 → ×2.8 → ×4.3 speed |
 
-Why not faster: v1.0 ends at Void Breaking, and Mahayana ships about a month after launch. The fastest player arrives at VB around day 22 and finishes it about when Mahayana lands (~day 29); typical players reach VB around day 40. The rush comes from **reward frequency and feedback**, not from burning through realms ([01-GDD § Reward Cadence](01-GDD.md)).
+Why not faster (2026-10-21): v1.0 ends at Void Breaking, and Mahayana ships about a month after launch. The fastest player was meant to arrive at VB around day 22 and finish it about when Mahayana lands (~day 29); typical players around day 40. **Since 2026-10-25 the user chose the faster game** (refill boost ×4): the fastest player reaches VB around day 12.5 and its peak around day 17, the typical player VB around day 23, so VB and rebirth loops have to carry the wait for Mahayana. The rush comes from **reward frequency and feedback**, not from burning through realms ([01-GDD § Reward Cadence](01-GDD.md)).
 
 **Retune 2026-10-21 (what changed):** under Vessel Model v2 the old constants put VB at ~day 29 (typical) / ~16 (fastest) once rebirths were counted; the old "VB day ~40" figure was a first-life, no-rebirth number. Target set by the user: typical ~40, fastest ~22. Changes: `BASE[NS]` 13M → **15M**, `BASE[SF]` 130M → **350M**, `BASE[VB]` 1.6B → **3.0B** (so VB lasts until Mahayana arrives, instead of being shorter than SF). FE and GC (the first session and day 1) are unchanged. MA and GA keep their old BASE (M3; retune when built).
 
@@ -200,13 +207,15 @@ The body **resets every life** too, so it's paced on the same rebirth route as Q
 
 | Stage | BODY_BASE | Stage time (first-life Train h) | Done at (first-life Train h) | Where it lands on the route (typical · fastest) |
 |---|---|---|---|---|
-| Copper Skin | 400 | ~1.2 h | ~1.2 h | Done in the first session, during FE |
-| Iron Bone | 12,500 | ~6.6 h | ~7.7 h | Done in Golden Core, life 1 (day ~2 · ~2) |
-| Silver Marrow | **1,100,000** (was 300,000) | ~87 h | ~94 h | Silver 2 at the first rebirth (day ~4), Silver 8 at the second (day ~12); done around the NS-peak rebirth (life 3, day ~20) · fastest Silver 8 there |
-| Jade Flesh | **29,000,000** (was 4.7M) | ~357 h | ~451 h | Jade 3 at SF reach (day ~27), **done at VB reach (day ~40)** · fastest Jade 5 at VB (day ~22) |
-| Golden Body | **2.9 × 10⁸** (was 77M) | ~595 h | ~1,046 h | Golden 7 at MA reach (day ~54) · fastest Jade 9 (day ~29) |
-| Diamond Vajra Body | **3.2 × 10⁹** (was 840M) | ~1,094 h | ~2,139 h | MA–GA (M3) |
-| Immortal Body | **2.1 × 10¹⁰** (was 5.5B) | ~1,242 h | ~3,381 h | GA and beyond (M3) |
+| Copper Skin | 400 | ~0.8 h | ~0.8 h | Done in the first session, during FE |
+| Iron Bone | 12,500 | ~4.0 h | ~4.8 h | Done in Golden Core, life 1 (day ~1–2) |
+| Silver Marrow | **1,100,000** (was 300,000) | ~53 h | ~58 h | Silver 2 at the first rebirth (day ~2.2), Silver 8 at the second (day ~6.5); done around the NS-peak rebirth (life 3, day ~10.5) · fastest Silver 8 there |
+| Jade Flesh | **29,000,000** (was 4.7M) | ~219 h | ~277 h | Jade 3 at SF reach (day ~14.6), **done at VB reach (day ~23)** · fastest Jade 7 at VB (day ~12.5) |
+| Golden Body | **2.9 × 10⁸** (was 77M) | ~365 h | ~641 h | Golden 5 at MA reach (day ~31) · fastest Jade 9 (day ~17) |
+| Diamond Vajra Body | **3.2 × 10⁹** (was 840M) | ~670 h | ~1,312 h | MA–GA (M3) |
+| Immortal Body | **2.1 × 10¹⁰** (was 5.5B) | ~762 h | ~2,073 h | GA and beyond (M3) |
+
+*Stage hours updated 2026-10-25 for the ×4 refill boost (Train refills HP ×4 while below Max).*
 
 **Design intent:** the body stage trails the Qi realm by about one step, so the player always feels "my body needs to catch up" before a tribulation. Durations exclude the time spent farming breakthrough materials. The fastest player trains less per day relative to their Qi pace, so their body trails by a bit more (Jade 5 at VB); Training more, Beast Blood and baths close the gap.
 
@@ -288,7 +297,7 @@ LifeSkills = jobs completed = floor(offlineSeconds / jobDuration) × 1.0
 - Offline time is checked against a trusted time source when online (see [06-Tech](06-Tech.md)) to discourage clock cheating.
 
 ## Number Formatting
-Numbers grow large past Soul Formation. Use suffixes K, M, B, T, then aa, ab… (or scientific notation as an option). The game will need a big-number type from realm 6 onward.
+Numbers grow large past Soul Formation (×100 game units since 2026-10-25). Use suffixes K, M, B, T, Qa (1e15), then aa, ab… (or scientific notation as an option). The game will need a big-number type from realm 6 onward.
 
 ## Balancing Process
 **The working model is [Balancing.xlsx](Balancing.xlsx)** (Inputs → EXT_Budget → Qi/Body pacing → Rebirth → Grounds economy → Checks).

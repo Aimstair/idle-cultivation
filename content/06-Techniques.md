@@ -38,55 +38,55 @@ Two kinds of technique: **Cultivation Methods** (passive, boost Qi gain and stat
 Method Qi bonuses **multiply** with the Talisman's × Qi rate ([05-Equipment](05-Equipment.md#accessories)): for example, Nine Suns (+35%) with a Spirit Talisman (×1.20) gives ×1.62. Together they make up most of the `EXT` assumption in [03-Economy](../03-Economy.md) (1.0 / 1.5 / 2.5 / 4.0 for realms 1–4). Keep the two in sync when tuning.
 
 ## Combat Arts (26)
-Qi cost is **0.015–0.05% of Max Qi** per cast, paid from your **shared cultivation pool** ([02-Systems §0](../02-Systems.md)). Every cast means more Meditate time later before Max Qi can grow, so arts set to Auto trade cultivation time for kill speed. A **Qi floor** of 100% turns them all off ([03-Combat-Maps A5](03-Combat-Maps.md)). Damage is a % of ATK.
+Qi cost is **2% of Max Qi per cast for T1 arts, 3% for T2, 4% for T3** (more for higher tiers), paid from your **shared cultivation pool** ([02-Systems §0](../02-Systems.md)). Every cast means more Meditate time later before Max Qi can grow, so arts set to Auto trade cultivation time for kill speed. A **Qi floor** of 100% turns them all off ([03-Combat-Maps A5](03-Combat-Maps.md)). Damage is a % of ATK.
 
-**Retuned 2026-10-22 (user: arts keep spending down to the default floor 0%):** costs are the old 3–10% ÷ 200, same ratios between arts. At the old costs two arts emptied the pool in about a minute of every Battle step, so each Meditate step first refilled the whole pool and a typical player stalled in Golden Core (GC 3–4 by day 9–16). Now two arts on Auto spend about 0.006% of Max Qi per second: in Foundation Establishment the Battle base regen (10% of the Qi rate) covers it, and in Golden Core it costs about that regen (roughly 1 Meditate minute per 8–12 Battle minutes). The pacing bot with the default floor 0% meets the [03-Economy](../03-Economy.md) targets. Because the cost is a share of Max Qi, it weighs more in later realms (Max Qi grows faster than the rate): recheck when NS+ is built.
+**Retuned 2026-10-25 (user: Vine Bind cost about 1 Qi, so arts never needed replenishing):** T1 arts cost 2% of Max Qi, T2 3%, T3 4%; the old per-art offsets are kept (Water Mirror Shield and Flame Palm 2.25%, Thousand Blades 5%), and T4+ arts follow the T3 step (old cost × 200). The default **Qi floor is 25%** (was 0%), so arts on Auto drain the pool to the floor in a Battle step and the next Meditate step refills it before Max Qi grows. *History: on 2026-10-22 the costs were the old 3–10% ÷ 200 (0.015–0.05%) with a 0% floor, because at full price and a 0% floor two arts emptied the whole pool every Battle step and a typical player stalled in Golden Core.*
 
 ### Metal
 | Art | Tier | Effect | Qi | CD | Source | Milestone |
 |---|---|---|---|---|---|---|
-| Flying Sword | T1 | 150% ATK, single target. **+30% damage with a Flying Sword-type sword equipped** | 0.015% | 4 s | Bandit Chief Zhao (Map 2) | M1 |
-| Golden Bell Guard | T2 | +40% DEF for 6 s | 0.02% | 14 s | Fallen Elder (Map 5) | M1 |
-| Lightning Spear | T3 | 220% ATK, 20% chance to Stun 1 s | 0.02% | 6 s | Thunder Hawk (Map 6) | M1 |
-| Thousand Blades | T3 | 80% ATK × 3, all enemies | 0.025% | 8 s | D2 | M2 |
-| Sword Domain | T7 | 5 s field: all enemies take 60% ATK/s | 0.04% | 18 s | Sword Wraith Emperor (Map 18) / D2 | M3 |
-| Heavenly Judgement | T9 | 600% ATK, executes targets below 20% HP | 0.05% | 20 s | Heavenly General (Map 24) | M3 |
+| Flying Sword | T1 | 150% ATK, single target. **+30% damage with a Flying Sword-type sword equipped** | 2% | 4 s | Bandit Chief Zhao (Map 2) | M1 |
+| Golden Bell Guard | T2 | +40% DEF for 6 s | 3% | 14 s | Fallen Elder (Map 5) | M1 |
+| Lightning Spear | T3 | 220% ATK, 20% chance to Stun 1 s | 4% | 6 s | Thunder Hawk (Map 6) | M1 |
+| Thousand Blades | T3 | 80% ATK × 3, all enemies | 5% | 8 s | D2 | M2 |
+| Sword Domain | T7 | 5 s field: all enemies take 60% ATK/s | 8% | 18 s | Sword Wraith Emperor (Map 18) / D2 | M3 |
+| Heavenly Judgement | T9 | 600% ATK, executes targets below 20% HP | 10% | 20 s | Heavenly General (Map 24) | M3 |
 
 ### Wood
 | Art | Tier | Effect | Qi | CD | Source | Milestone |
 |---|---|---|---|---|---|---|
-| Vine Bind | T1 | 100% ATK, 25% chance to Root | 0.015% | 6 s | Bamboo Viper King (Map 1) | M1 |
-| Verdant Heal | T2 | Heal 20% max HP | 0.02% | 12 s | Manual Fragments (Maps 1–3) | M1 |
-| Poison Mist | T3 | Poison all enemies: 4% ATK/s for 6 s | 0.02% | 10 s | Thousand-Year Toad (Map 7) | M1 |
-| Thorn Storm | T5 | 130% ATK × 2 to all, applies Bleed | 0.03% | 10 s | Ancient Ape Sovereign (Map 14) | M2 |
-| World Tree Blessing | T7 | Heal 30% HP + regen 3% HP/s for 6 s | 0.04% | 20 s | Elder Treant (Map 19) | M3 |
+| Vine Bind | T1 | 100% ATK, 25% chance to Root | 2% | 6 s | Bamboo Viper King (Map 1) | M1 |
+| Verdant Heal | T2 | Heal 20% max HP | 3% | 12 s | Manual Fragments (Maps 1–3) | M1 |
+| Poison Mist | T3 | Poison all enemies: 4% ATK/s for 6 s | 4% | 10 s | Thousand-Year Toad (Map 7) | M1 |
+| Thorn Storm | T5 | 130% ATK × 2 to all, applies Bleed | 6% | 10 s | Ancient Ape Sovereign (Map 14) | M2 |
+| World Tree Blessing | T7 | Heal 30% HP + regen 3% HP/s for 6 s | 8% | 20 s | Elder Treant (Map 19) | M3 |
 
 ### Water
 | Art | Tier | Effect | Qi | CD | Source | Milestone |
 |---|---|---|---|---|---|---|
-| Water Mirror Shield | T2 | Shield 20% max HP | 0.015% | 10 s | Lake Serpent (Map 3) | M1 |
-| Frost Needle | T3 | 180% ATK, 30% chance to Freeze 1.5 s | 0.02% | 7 s | Frost Qilin (Map 8) | M1 |
-| Tidal Wave | T4 | 200% ATK to all, pushes back enemy action bars 20% | 0.03% | 10 s | Kraken Matriarch (Map 11) | M2 |
-| Star Sea Torrent | T6 | 70% ATK × 6 hits, refunds 0.015% Max Qi (half its cost) | 0.03% | 12 s | Star-Eater Leviathan (Map 16) | M2 |
-| Abyssal Dragon Roar | T7 | 350% ATK to all, enemies −20% ATK for 5 s | 0.045% | 16 s | Abyss Dragon (Map 20) / D6 | M3 |
+| Water Mirror Shield | T2 | Shield 20% max HP | 2.25% | 10 s | Lake Serpent (Map 3) | M1 |
+| Frost Needle | T3 | 180% ATK, 30% chance to Freeze 1.5 s | 4% | 7 s | Frost Qilin (Map 8) | M1 |
+| Tidal Wave | T4 | 200% ATK to all, pushes back enemy action bars 20% | 6% | 10 s | Kraken Matriarch (Map 11) | M2 |
+| Star Sea Torrent | T6 | 70% ATK × 6 hits, refunds 3% Max Qi (half its cost) | 6% | 12 s | Star-Eater Leviathan (Map 16) | M2 |
+| Abyssal Dragon Roar | T7 | 350% ATK to all, enemies −20% ATK for 5 s | 9% | 16 s | Abyss Dragon (Map 20) / D6 | M3 |
 
 ### Fire
 | Art | Tier | Effect | Qi | CD | Source | Milestone |
 |---|---|---|---|---|---|---|
-| Flame Palm | T2 | 120% ATK + Burn | 0.015% | 5 s | Flame Ape (Map 4) | M1 |
-| Fire Crow Strike | T4 | 3 crows × 110% ATK, each 30% chance to Burn | 0.02% | 7 s | Sand Wyrm (Map 9) | M2 |
-| Lava Eruption | T5 | 280% ATK to all + Burn | 0.035% | 12 s | Lava Salamander Lord (Map 13) | M2 |
-| Demon Flame | T6 | 400% ATK single target, also costs 10% of current HP | 0.03% | 10 s | Demon General (Map 17) | M2 |
-| Vermilion Phoenix Dive | T8 | 500% ATK to all + heal 15% HP | 0.05% | 18 s | Vermilion Phoenix (Map 22) | M3 |
+| Flame Palm | T2 | 120% ATK + Burn | 2.25% | 5 s | Flame Ape (Map 4) | M1 |
+| Fire Crow Strike | T4 | 3 crows × 110% ATK, each 30% chance to Burn | 4% | 7 s | Sand Wyrm (Map 9) | M2 |
+| Lava Eruption | T5 | 280% ATK to all + Burn | 7% | 12 s | Lava Salamander Lord (Map 13) | M2 |
+| Demon Flame | T6 | 400% ATK single target, also costs 10% of current HP | 6% | 10 s | Demon General (Map 17) | M2 |
+| Vermilion Phoenix Dive | T8 | 500% ATK to all + heal 15% HP | 10% | 18 s | Vermilion Phoenix (Map 22) | M3 |
 
 ### Earth
 | Art | Tier | Effect | Qi | CD | Source | Milestone |
 |---|---|---|---|---|---|---|
-| Mountain Fist | T2 | 200% ATK, 15% chance to Stun 1 s | 0.02% | 7 s | Fallen Elder (Map 5) | M1 |
-| Earth Wall | T4 | Shield 35% HP + Taunt (protects your pet) | 0.025% | 14 s | Corpse King (Map 10) | M2 |
-| Void Collapse | T6 | 300% ATK to all, ignores 50% DEF | 0.04% | 12 s | Void Golem (Map 15) / D5 | M2 |
-| Celestial Mountain Seal | T8 | 450% ATK + guaranteed Stun 2 s | 0.045% | 16 s | Fallen Celestial (Map 21) | M3 |
-| Chaos Devour | T9 | 500% ATK, heals for 50% of damage dealt | 0.05% | 18 s | Taotie the Devourer (Map 25) | M3 |
+| Mountain Fist | T2 | 200% ATK, 15% chance to Stun 1 s | 3% | 7 s | Fallen Elder (Map 5) | M1 |
+| Earth Wall | T4 | Shield 35% HP + Taunt (protects your pet) | 5% | 14 s | Corpse King (Map 10) | M2 |
+| Void Collapse | T6 | 300% ATK to all, ignores 50% DEF | 8% | 12 s | Void Golem (Map 15) / D5 | M2 |
+| Celestial Mountain Seal | T8 | 450% ATK + guaranteed Stun 2 s | 9% | 16 s | Fallen Celestial (Map 21) | M3 |
+| Chaos Devour | T9 | 500% ATK, heals for 50% of damage dealt | 10% | 18 s | Taotie the Devourer (Map 25) | M3 |
 
 ## Comprehension (levels 1–10)
 - Every technique starts at **level 1** when learned.
@@ -127,5 +127,5 @@ Qi cost is **0.015–0.05% of Max Qi** per cast, paid from your **shared cultiva
 ## Decisions
 - Element schools: +10% when the method and all arts share an element (see [Element Schools](#element-schools)).
 - The second method slot stays at **50% effect**.
-- Combat art Qi cost stays as a **% of Max Qi**, now **0.015–0.05%** per cast (2026-10-22: the old 3–10% ÷ 200, so the default Qi floor 0% stays on the pacing targets).
+- Combat art Qi cost stays as a **% of Max Qi**: **2% (T1), 3% (T2), 4% (T3)** per cast, with a default Qi floor of 25% (2026-10-25; was 0.015–0.05% with a 0% floor from 2026-10-22).
 - Healing arts are kept as-is. Tune in the closed beta.

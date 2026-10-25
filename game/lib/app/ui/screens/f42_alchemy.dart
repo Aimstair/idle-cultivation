@@ -95,14 +95,14 @@ class _F42AlchemyState extends State<F42Alchemy> {
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop('grounds/ground13_volcano_crater_forge', dim: const Color(0x8C1E0C08)),
             ...lifeHeader(context, g, seal: '炼丹', title: t.lfAlchemyTitle, backLabel: t.lfBackWorkers, toWorkers: true),
-            Positioned(right: 10, top: 12, child: Pressable(
+            Positioned(right: 14, top: 14, child: Pressable(
               sink: 0,
               semantics: t.lfFurnaceLabel(f.name, '${(f.success * 100).round()}', '${(f.shift * 100).round()}', fmtMult(f.timeMult)),
               onTap: () => lifeToast(g, t.lfFurnaceToast(f.name, '${(f.success * 100).round()}'), sfx: 'ui_tap'),
               child: pill([KitImage(Art.ui('items/drops/furnace_${f.id}'), width: 18, height: 18), pillText(f.name)], height: 22),
             )),
             if (nf != null)
-              Positioned(right: 10, top: 39, child: Pressable(
+              Positioned(right: 14, top: 41, child: Pressable(
                 sink: 0,
                 semantics: t.lfFurnaceUpgradeLabel(nf.name, fmtNum(nf.stones)),
                 onTap: () {

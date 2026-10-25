@@ -357,45 +357,82 @@ class _MotesPainter extends CustomPainter {
 
 /// A soft sheen sweeping along a bar's fill every [period] s (1.3 s pass, white at <= .22), and, when
 /// [full], a slow brighten breathing over the fill (4 s). Place it over the fill, inside its clip.
-/// The ticker only repaints during a pass (or while full). Nothing under Reduce Motion.
+/// [boost]: the pool is refilling at the x4 refill boost (2026-10-25, 03-Economy): a brighter, faster
+/// sheen (a .9 s pass every 1.6 s, white at <= .5) and a light wash join in, and ease out over ~.6 s
+/// once the pool is full. The ticker only repaints during a pass (or while full / boosted). Under
+/// Reduce Motion nothing moves: a boosted fill is just drawn a little brighter.
 class BarSheen extends StatefulWidget {
-  final bool vertical, full;
+  final bool vertical, full, boost;
   final double period;
-  const BarSheen({super.key, this.vertical = false, this.full = false, this.period = 6});
+  const BarSheen({super.key, this.vertical = false, this.full = false, this.boost = false, this.period = 6});
   @override
   State<BarSheen> createState() => _BarSheenState();
+}
+
+/// The eased 0..1 strength of the boost look, shared by a sheen's state and its painter.
+class _BoostLevel {
+  double v;
+  _BoostLevel(this.v);
 }
 
 class _BarSheenState extends AmbientState<BarSheen> {
   // each bar starts its cycle at its own offset so a screen of bars never sweeps in step
   late final double _offset = _hash(identityHashCode(this) % 997, 5) * widget.period;
   bool _was = false;
+  // starts at its target, so a screen opened mid-refill shows the boost at once (no fade-in)
+  late final _BoostLevel _boost = _BoostLevel(widget.boost ? 1 : 0);
+  double? _last;
 
   @override
   void onClock(double t) {
+    final dt = _last == null ? 0.0 : (t - _last!).clamp(0.0, .1);
+    _last = t;
+    final target = widget.boost ? 1.0 : 0.0;
+    _boost.v += (target - _boost.v) * (1 - math.exp(-dt / .2)); // eases in/out in ~.6 s
+    if ((_boost.v - target).abs() < .002) _boost.v = target;
     final now = Kf.phase(t + _offset, widget.period) * widget.period < _BarSheenPainter.pass;
-    if (now || _was || widget.full) clock.value = t + _offset;
+    if (now || _was || widget.full || _boost.v > 0) clock.value = t + _offset;
     _was = now;
   }
 
   @override
   Widget build(BuildContext context) => still
-      ? const SizedBox.expand()
+      ? (widget.boost
+          ? const IgnorePointer(child: ColoredBox(color: Color(0x14FFFFF0), child: SizedBox.expand()))
+          : const SizedBox.expand())
       : IgnorePointer(child: RepaintBoundary(child: CustomPaint(size: Size.infinite,
-          painter: _BarSheenPainter(clock, widget.vertical, widget.full, widget.period))));
+          painter: _BarSheenPainter(clock, widget.vertical, widget.full, widget.period, _boost))));
 }
 
 class _BarSheenPainter extends CustomPainter {
   static const pass = 1.3;
+  // the boosted sweep: faster and brighter than the idle one
+  static const fastPeriod = 1.6, fastPass = .9;
   final ValueNotifier<double> clock;
   final bool vertical, full;
   final double period;
+  final _BoostLevel boost;
   final Paint _band = Paint();
+  final Paint _fast = Paint();
   final Paint _wash = Paint();
   Size? _for;
-  _BarSheenPainter(this.clock, this.vertical, this.full, this.period) : super(repaint: clock);
+  _BarSheenPainter(this.clock, this.vertical, this.full, this.period, this.boost) : super(repaint: clock);
 
   double get _w => 26;
+  double get _fw => 34;
+
+  /// One band at progress [k] (0..1): bottom -> top along a pool pillar, left -> right along a bar.
+  void _sweep(Canvas canvas, Size size, Paint p, double k, double w) {
+    canvas.save();
+    if (vertical) {
+      canvas.translate(0, size.height - k * (size.height + w));
+      canvas.drawRect(Rect.fromLTWH(0, 0, size.width, w), p);
+    } else {
+      canvas.translate(-w + k * (size.width + w), 0);
+      canvas.drawRect(Rect.fromLTWH(0, 0, w, size.height), p);
+    }
+    canvas.restore();
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -409,29 +446,37 @@ class _BarSheenPainter extends CustomPainter {
         end: vertical ? Alignment.topCenter : Alignment.centerRight,
         colors: const [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
       ).createShader(vertical ? Rect.fromLTWH(0, 0, size.width, _w) : Rect.fromLTWH(0, 0, _w, size.height));
+      _fast.shader = LinearGradient(
+        begin: vertical ? Alignment.bottomCenter : Alignment.centerLeft,
+        end: vertical ? Alignment.topCenter : Alignment.centerRight,
+        colors: const [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+      ).createShader(vertical ? Rect.fromLTWH(0, 0, size.width, _fw) : Rect.fromLTWH(0, 0, _fw, size.height));
     }
-    if (full) {
-      _wash.color = Color.fromRGBO(255, 255, 240, .1 * Kf.wave(t, 4));
+    // keep the bands on the fill: a band entering or leaving would otherwise tint the empty well above it
+    canvas.clipRect(Offset.zero & size);
+    final b = boost.v;
+    var wash = full ? .1 * Kf.wave(t, 4) : 0.0;
+    if (b > 0) wash = math.max(wash, b * (.07 + .04 * Kf.wave(t, fastPeriod))); // refilling: the fill runs brighter
+    if (wash > 0) {
+      _wash.color = Color.fromRGBO(255, 255, 240, wash);
       canvas.drawRect(Offset.zero & size, _wash);
+    }
+    if (b > 0) {
+      final fs = Kf.phase(t, fastPeriod) * fastPeriod;
+      if (fs < fastPass) {
+        _fast.color = Color.fromRGBO(255, 255, 255, .5 * b);
+        _sweep(canvas, size, _fast, Curves.easeInOut.transform(fs / fastPass), _fw);
+      }
     }
     final s = Kf.phase(t, period) * period;
     if (s >= pass) return;
-    final k = Curves.easeInOut.transform(s / pass);
-    _band.color = const Color.fromRGBO(255, 255, 255, .22);
-    canvas.save();
-    if (vertical) {
-      // bottom -> top along a pool pillar
-      canvas.translate(0, size.height - k * (size.height + _w));
-      canvas.drawRect(Rect.fromLTWH(0, 0, size.width, _w), _band);
-    } else {
-      canvas.translate(-_w + k * (size.width + _w), 0);
-      canvas.drawRect(Rect.fromLTWH(0, 0, _w, size.height), _band);
-    }
-    canvas.restore();
+    _band.color = Color.fromRGBO(255, 255, 255, .22 * (1 - .5 * b)); // the idle sweep steps back while boosted
+    _sweep(canvas, size, _band, Curves.easeInOut.transform(s / pass), _w);
   }
 
   @override
-  bool shouldRepaint(_BarSheenPainter o) => o.clock != clock || o.vertical != vertical || o.full != full || o.period != period;
+  bool shouldRepaint(_BarSheenPainter o) =>
+      o.clock != clock || o.vertical != vertical || o.full != full || o.period != period || o.boost != boost;
 }
 
 /// The soft glow around a nearly full bar (>= 95 %), breathing over 4 s. Sized to the bar's box plus

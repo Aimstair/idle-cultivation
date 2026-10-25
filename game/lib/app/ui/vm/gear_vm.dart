@@ -212,8 +212,8 @@ class GearVm {
     final st = sim.effStats(it);
     String pct(double v) => fmtPct(v);
     return switch (it.def.kind) {
-      ItemKind.robe => t.chArmorRobeLine(fmtInt(st['hp'] ?? 0), fmtInt(st['def'] ?? 0)),
-      ItemKind.bracers => t.chArmorBracersLine(fmtInt(st['atk'] ?? 0), pct(st['crit'] ?? 0)),
+      ItemKind.robe => t.chArmorRobeLine(fmtNum(st['hp'] ?? 0), fmtNum(st['def'] ?? 0)),
+      ItemKind.bracers => t.chArmorBracersLine(fmtNum(st['atk'] ?? 0), pct(st['crit'] ?? 0)),
       ItemKind.boots => t.chArmorBootsLine(fmtInt(st['spd'] ?? 0), pct(st['dodge'] ?? 0)),
       _ => '',
     };
@@ -233,7 +233,9 @@ class GearVm {
     final ds = sim.compare(it);
     StatDelta? up, down;
     // a change of a stat both pieces have ranks before a stat that is only gained or lost (F34: "−0.02 Temp")
-    double score(StatDelta d) => (isMultStat(d.key) ? d.delta * 100 : isFlatStat(d.key) ? d.delta / 10 : d.delta * 100) *
+    // flat HP/DEF/ATK are in game units (x Balance.unit); SPD is not
+    double flat(StatDelta d) => d.key == 'spd' ? d.delta / 10 : d.delta / (10 * Balance.unit);
+    double score(StatDelta d) => (isMultStat(d.key) ? d.delta * 100 : isFlatStat(d.key) ? flat(d) : d.delta * 100) *
         (d.status == 'up' || d.status == 'down' ? 1000 : 1);
     for (final d in ds) {
       if (d.status == 'same') continue;
@@ -262,14 +264,16 @@ class GearVm {
     final hp = d['hp']!, qi = d['qi']!, temper = d['temper']!, power = d['power']!;
     final qiPct = sim.qiRateNow <= 0 ? 0.0 : qi / sim.qiRateNow;
     final tPct = sim.temperNow <= 0 ? 0.0 : temper / sim.temperNow;
-    if (hp.abs() >= 1) parts.add((t.chVerdictHp('${hp >= 0 ? '+' : '−'}${fmtInt(hp.abs())}'), hp > 0));
+    // thresholds in game units (Qi/HP/power are x Balance.unit since 2026-10-25)
+    if (hp.abs() >= Balance.unit) parts.add((t.chVerdictHp('${hp >= 0 ? '+' : '−'}${fmtNum(hp.abs())}'), hp > 0));
     if (qiPct.abs() >= 0.001) parts.add((qiPct > 0 ? t.chVerdictQiUp(fmtPct(qiPct.abs())) : t.chVerdictQiDown(fmtPct(qiPct.abs())), qiPct > 0));
     if (tPct.abs() >= 0.001) {
       parts.add((tPct > 0 ? t.chVerdictTemperUp(fmtPct(tPct.abs())) : t.chVerdictTemperDown(fmtPct(tPct.abs())), tPct > 0));
     }
-    if (parts.isEmpty && power.abs() >= 1) parts.add((t.chVerdictPower('${power >= 0 ? '+' : '−'}${fmtInt(power.abs())}'), power > 0));
-    final better = <String>[if (power > 0.5) t.chActBattle, if (temper > 1e-9) t.chActTrain, if (qi > 1e-9) t.chActMeditate];
-    final worse = <String>[if (power < -0.5) t.chActBattle, if (temper < -1e-9) t.chActTrain, if (qi < -1e-9) t.chActMeditate];
+    if (parts.isEmpty && power.abs() >= Balance.unit) parts.add((t.chVerdictPower('${power >= 0 ? '+' : '−'}${fmtNum(power.abs())}'), power > 0));
+    const half = 0.5 * Balance.unit;
+    final better = <String>[if (power > half) t.chActBattle, if (temper > poolEpsFine) t.chActTrain, if (qi > poolEpsFine) t.chActMeditate];
+    final worse = <String>[if (power < -half) t.chActBattle, if (temper < -poolEpsFine) t.chActTrain, if (qi < -poolEpsFine) t.chActMeditate];
     final tail = better.isEmpty && worse.isEmpty
         ? ''
         : better.isEmpty
@@ -302,7 +306,7 @@ class GearVm {
   }
 
   // ------------------------------------------------------------------ overview (F31)
-  String get power => fmtInt(sim.combatPower);
+  String get power => fmtNum(sim.combatPower);
   int get schoolMatches {
     final e = sim.methodElement;
     var n = e == Elem.none ? 0 : 1;

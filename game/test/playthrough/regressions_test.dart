@@ -8,18 +8,23 @@ import 'package:idle_cultivation/core/sim.dart';
 import '../core/world_helpers.dart';
 
 void main() {
-  test('field monsters: at the intended realm a Battle step lasts about as long as the Train step that refills it', () {
+  test('field monsters: at the intended realm a Battle step lasts longer than the Train step that refills it', () {
     // Before: each hit took 1.5% of the reference Max HP, a Battle step lasted ~1 min (10 fights) and a
     // Grind & Grow day was ~2% battle, which starved stones, map materials and boss respawns.
+    // Since the x4 refill boost (2026-10-25) Train refills the band 4x faster and base regen in Battle is x4
+    // too, so the old "about as long" (0.7-4x) became 6.6-44x (measured per zone, maps 1-8: e.g. map 1
+    // 10 / 9.0 / 17.9, map 8 12.6 / 7.7 / 7.2; Battle steps 3 min to 2.4 h, Train 0.3-16 min). Field damage
+    // (monFieldK) was not retuned for the boost: the user chose the faster game. The check keeps Battle
+    // from shrinking back to a starved step, and catches a zone where fights stop costing HP at all.
     for (var i = 0; i < maps.length; i++) {
       for (var z = 0; z < 3; z++) {
         final g = maps[i].zones[z].power;
         final sim = Sim(refState(g))..s.mapIdx = i;
         final e = sim.combatEstimate(i, z, fights: 24);
-        final train = (sim.s.resumePct - sim.s.retreatPct) * sim.hpMaxEff / sim.temperNow;
+        final train = (sim.s.resumePct - sim.s.retreatPct) * sim.hpMaxEff / (refillBoost * sim.temperNow); // boosted refill
         final ratio = e.retreatSeconds / train;
         expect(e.winRate, 1.0, reason: '${maps[i].name} z${z + 1}: zone fights stay winnable');
-        expect(ratio, inInclusiveRange(0.7, 4.0), reason: '${maps[i].name} z${z + 1}: battle/train = ${ratio.toStringAsFixed(2)}');
+        expect(ratio, inInclusiveRange(4.0, 60.0), reason: '${maps[i].name} z${z + 1}: battle/train = ${ratio.toStringAsFixed(2)}');
       }
     }
   });

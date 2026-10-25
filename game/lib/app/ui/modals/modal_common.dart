@@ -22,8 +22,8 @@ class ModalDim extends StatelessWidget {
 Widget closeAt(double left, double top, VoidCallback onTap, String label) =>
     Positioned(left: left, top: top, child: RoundButton(RoundKind.close, onTap: onTap, semantics: label));
 
-/// The round back arrow at (8, 10) (F21 header).
-Widget backAt(VoidCallback onTap, String label) => Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: onTap, semantics: label));
+/// The round back arrow at (10, 12) (F21 header; board (8, 10), nudged in for rounded phone corners).
+Widget backAt(VoidCallback onTap, String label) => Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: onTap, semantics: label));
 
 /// Closes [e] (the queue plays the close sound), then rebuilds.
 void closeModal(GameController g, ModalEntry e) {

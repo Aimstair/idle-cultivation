@@ -141,7 +141,7 @@ The route that reaches Void Breaking fastest (Balancing.xlsx, Rebirth sheet; mat
 | Life 1 | Push to **Golden Core Peak** (~16 h of meditation: day ~4 typical, ~2 fastest). Rebirth there (+0.5×). Buy Lingering Qi, and Steady Palm if you tap (Disciplined Routine if idling a lot) |
 | Life 2 | Reach Nascent Soul (day ~8 · ~4) and rebirth at **NS 5** (+1.28×, the next level takes ~5 h). Train the body into Silver Marrow. Take Lingering Qi 2 → Reincarnated Prodigy, and Iron Will |
 | Life 3 | Rebirth at **Nascent Soul Peak** (+1.5×, ×4.28 in total). Body to Silver Marrow peak / Jade Flesh 1 for the Body multiplier. Map Memory once you have 10 Karma |
-| Life 4 | **Don't rebirth:** push through Soul Formation into **Void Breaking**, the top of v1.0 (day ~40 typical, ~22 fastest). Body to Jade Flesh peak / Golden Body. An SF rebirth only costs a day or two if you want the Karma |
+| Life 4 | **Don't rebirth:** push through Soul Formation into **Void Breaking**, the top of v1.0 (day ~23 typical, ~12.5 fastest since the ×4 refill boost of 2026-10-25; was ~40 / ~22). Body to Jade Flesh peak / Golden Body. An SF rebirth only costs a day or two if you want the Karma |
 | Lives 5+ (M3) | Rebirth deep (VB+ gives +5.7–7.5×) and aim for a new deepest realm each life. Deep rebirths dwarf early ones, so spamming shallow rebirths is inefficient by design |
 | Endgame | Once Great Ascension and Diamond Vajra Body are in reach, do one last strong life and **Ascend**. Dao Marks scale with √(Qi × Body multiplier), so the final rebirths still pay off |
 | Rule of thumb | Rebirth when **gain ≥ 25% of your current total multiplier** and the next level takes more than 4 h |

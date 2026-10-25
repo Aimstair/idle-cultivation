@@ -184,7 +184,7 @@ extension SimPets on Sim {
         for (var i = 0; i < a.hits; i++) {
           final mitig = atk / (atk + e.def_ * petDefMult(e));
           final v = s.rng.range(0.95, 1.05);
-          final dmg = math.max(1.0, power * a.pct * mitig * adv * v);
+          final dmg = math.max(minDamage, power * a.pct * mitig * adv * v);
           _hurtEnemy(e, dmg);
           dealt += dmg;
         }

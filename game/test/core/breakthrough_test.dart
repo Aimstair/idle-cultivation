@@ -19,7 +19,8 @@ Sim atPeak(int realm, {double qiShare = 1.0}) {
 void main() {
   test('chain: a big pool pays MO 1 -> 9 in a row; the tutorial gate needs Qi only (no pill, no roll)', () {
     final sim = Sim(GameState());
-    sim.s.qiMax = 20 * qiCap(0, 9);
+    // the pool is written in MO 1's ramped unit (content/realms.dart qiRamp): it reads 20 x cap(MO 9) by MO 9
+    sim.s.qiMax = 20 * qiCap(0, 9) * qiRamp(0, 1);
     sim.s.qi = sim.s.qiMax;
     final results = <String>[];
     while (sim.qiStatus == BtStatus.ready && sim.s.realm == 0) {
@@ -29,7 +30,7 @@ void main() {
     expect(results.last, 'realm');
     expect(sim.s.realm, 1);
     expect(sim.gateChance, isNull, reason: 'QC 1 is no gate');
-    expect(sim.s.qiMax, 20 * qiCap(0, 9), reason: 'Max stays; spending lowers current only');
+    expect(sim.s.qiMax, closeTo(20 * qiCap(0, 9), 1e-6), reason: 'Max only moves into the unit of each level; spending lowers current only');
     expect(sim.events.where((e) => e.type == 'levelUp').length, 8);
   });
 
@@ -144,8 +145,9 @@ void main() {
     final sim = Sim(GameState()
       ..realm = 4
       ..level = 1);
-    expect(sim.qiCost, closeTo(0.8 * 0.76 * 400000, 1e-6)); // 243,200 (03-Economy pacing table)
-    expect(qiCap(4, 9), closeTo(1.6 * 0.76 * 400000 * 1.15 * 1.15 * 1.15 * 1.15 * 1.15 * 1.15 * 1.15, 1e-3));
-    expect(qiRate(4, 1), 25);
+    // 243,200 x the unit (03-Economy pacing table, x100 since 2026-10-25)
+    expect(sim.qiCost, closeTo(0.8 * 0.76 * 400000 * Balance.unit, 1e-3));
+    expect(qiCap(4, 9), closeTo(1.6 * 0.76 * 400000 * Balance.unit * 1.15 * 1.15 * 1.15 * 1.15 * 1.15 * 1.15 * 1.15, 1));
+    expect(qiRate(4, 1), 25 * Balance.unit);
   });
 }

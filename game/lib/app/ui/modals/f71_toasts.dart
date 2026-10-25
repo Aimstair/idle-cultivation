@@ -29,16 +29,16 @@ class ToastPlaces {
   final Offset origin;
   const ToastPlaces({this.stripTop = 92, this.counters = false, this.qiCap, this.origin = const Offset(195, 325)});
 
-  /// F01 Hub: board positions (F71A frames 1-3).
-  static const hub = ToastPlaces(counters: true, qiCap: Offset(302, 289));
+  /// F01 Hub: board positions (F71A frames 1-3), the strip 8 px lower with the top bar (kit/hub_bar.dart).
+  static const hub = ToastPlaces(stripTop: 100, counters: true, qiCap: Offset(302, 289));
   /// F02 Train: the same top bar, no Qi gauge.
-  static const train = ToastPlaces(counters: true, origin: Offset(195, 300));
+  static const train = ToastPlaces(stripTop: 100, counters: true, origin: Offset(195, 300));
 }
 
-/// The coin centres of the Hub top bar (CurrencyBar at x 222, coin at -13/-3, 32 px) and where a gain's
-/// icon lands (board: the `.gain` ends at x 224, y 10 / 42).
-const _coin = {'stones': Offset(225, 21), 'jade': Offset(225, 53)};
-const _land = {'stones': Offset(238, 24), 'jade': Offset(238, 56)};
+/// The coin centres of the Hub top bar (CurrencyBar at (228, 17) / (228, 49), coin at -13/-3, 32 px) and
+/// where a gain's icon lands (board: the `.gain` ends 13 px right of the coin centre, 3 px lower).
+const _coin = {'stones': Offset(231, 30), 'jade': Offset(231, 62)};
+const _land = {'stones': Offset(244, 33), 'jade': Offset(244, 65)};
 
 /// The toast layer over a screen: the seal strip, the tip strip and the resource gains.
 class F71ToastLane extends StatelessWidget {
@@ -116,8 +116,8 @@ class _Strip extends StatelessWidget {
         final e = Kf.easeOut(ms / 300);
         op = e;
         dy = -14 * (1 - e);
-      } else if (!s.sticky && ms > ToastCenter.showMs - 400) {
-        final k = ((ms - (ToastCenter.showMs - 400)) / 400).clamp(0.0, 1.0);
+      } else if (!s.sticky && ms > s.ms - 400) {
+        final k = ((ms - (s.ms - 400)) / 400).clamp(0.0, 1.0);
         op = 1 - k;
         dy = -6 * k;
       }

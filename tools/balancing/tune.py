@@ -16,11 +16,13 @@ G,P,EFF,SP,CF,PK=v("B4"),v("B5"),v("B6"),v("B7"),v("B8"),v("B9")
 OH=v("B20")
 TYP=v("B10")*v("B11"); FAST=v("B21")*v("B22")+v("B24")+v("B25")*60*v("B26")*v("B27")*(1+0.25*v("B28"))/3600
 TTR=v("B10")*v("B12"); FTR=v("B21")*v("B23"); STEP=v("B16")
+UNIT=v("B33"); TBR=v("B59")  # unit scale (×100, 2026-10-25) and the Tempering base rate (÷ unit)
+K=v("B60")  # refill boost (×4 while a pool is below Max, 2026-10-25)
 R=[I[f"C{36+i}"].value for i in range(10)]
-BASE=[I[f"E{36+i}"].value for i in range(10)]; RR=[I[f"F{36+i}"].value for i in range(10)]
+BASE=[I[f"E{36+i}"].value*UNIT for i in range(10)]; RR=[I[f"F{36+i}"].value*UNIT for i in range(10)]
 TGT_T=[I[f"G{36+i}"].value for i in range(10)]; TGT_F=[I[f"H{36+i}"].value for i in range(10)]
 GAIN=[I[f"I{36+i}"].value for i in range(10)]; QK=[I[f"J{36+i}"].value for i in range(10)]
-S=[I[f"B{50+i}"].value for i in range(7)]; BB=[I[f"C{50+i}"].value for i in range(7)]
+S=[I[f"B{50+i}"].value for i in range(7)]; BB=[I[f"C{50+i}"].value*UNIT for i in range(7)]
 EXB=[I[f"D{50+i}"].value for i in range(7)]; SG=[I[f"E{50+i}"].value for i in range(7)]; BK=[I[f"F{50+i}"].value for i in range(7)]
 EXT=[]
 for i in range(10):
@@ -37,12 +39,12 @@ def pace(bases,ratef):
             nb=CF*bases[i]/G
             if mx is None: mx=nb;cur=nb
             elif L==1: mx=max(mx,nb)
-            h=(max(0,min(mx,cost)-cur)/rate+max(0,cost-mx)/(EFF*rate))/3600
+            h=(max(0,min(mx,cost)-cur)/(K*rate)+max(0,cost-mx)/(EFF*rate))/3600
             rows.append((i,L,h,cum)); cum+=h
             cur=max(cur,cost)-cost; mx=max(mx,cost)
     return rows
 Q=pace(BASE,lambda i,L: RR[i]*P**(L-1)*EXT[i])
-B=pace(BB,lambda i,L: STEP**i*P**(L-1)*EXB[i])
+B=pace(BB,lambda i,L: TBR*UNIT*STEP**i*P**(L-1)*EXB[i])
 qcum=lambda r,L: next(c for i,l,h,c in Q if R[i]==r and l==L)
 def body(eq):
     last=B[0]

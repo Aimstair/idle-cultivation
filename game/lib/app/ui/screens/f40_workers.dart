@@ -31,14 +31,14 @@ class F40Workers extends StatelessWidget {
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop('grounds/ground00b_village_courtyard', dim: const Color(0x9E1E1016), bband: 120),
             ...lifeHeader(context, g, seal: '工匠', title: t.lfWorkersTitle, backLabel: t.lfBack),
-            Positioned(right: 10, top: 12, child: pill([
+            Positioned(right: 14, top: 14, child: pill([
               Glyph(CraftGlyphs.workers, size: 16),
               Text.rich(TextSpan(children: [
                 TextSpan(text: t.lfBusyCount('$busy', '$open'), style: const TextStyle(color: K.goldEdge)),
                 TextSpan(text: ' ${t.lfBusy}'),
               ]), style: baloo(12, color: K.cream, height: 1.2)),
             ], height: 22)),
-            Positioned(right: 10, top: 38, child: pill([
+            Positioned(right: 14, top: 40, child: pill([
               Glyph(CraftGlyphs.timer, size: 14),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.lfOffline} '),

@@ -2,9 +2,10 @@
 //
 // The analytic run is a phase machine over the current activity or Routine step:
 //  * Meditate / Train are closed-form: one Sim.step(dt) per segment, where dt runs to the next thing
-//    that changes a rate or a decision (an injury or buff ending, a mastery level, the cost that
-//    Auto-Breakthrough waits for, a Routine condition, the resume point, the offline end). The vessel
-//    rules are linear inside a segment (refill, then grow Max at 25%), so a long step is exact.
+//    that changes a rate or a decision (an injury or buff ending, a mastery level, a pool filling up
+//    (the refill boost ends there), the cost that Auto-Breakthrough waits for, a Routine condition, the
+//    resume point, the offline end). The vessel rules are piecewise linear inside a segment (boosted
+//    refill, then 1x growth at 25%), so a long step is exact.
 //  * Battle is sampled: the real fight runs in short windows; once a regime is stable its kill rate and
 //    HP/Qi drift are extrapolated (loot is still rolled per kill, at the 80% offline efficiency) up to
 //    the next regime change (zone clear, boss respawn, the retreat/pill zone, timers), then it samples again.
@@ -282,6 +283,9 @@ extension SimOffline on Sim {
         if (r > 0) at(need / r + eps);
       }
     }
+    // a pool filling up: the refill boost (x4) ends and rates that depend on a non-full pool change
+    if (s.qi < s.qiMax - poolEpsFine) at(_secondsToQiNow(s.qiMax) + eps);
+    if (s.hp < hpMaxEff - poolEpsFine) at(_secondsToHpNow(hpMaxEff) + eps);
     // Auto-Breakthrough: the moment current covers the next cost
     if (autoBreakthroughActive) {
       if (s.level < 9 && s.tribPending == null && qiStatus == BtStatus.short) at(_secondsToQiNow(qiCost) + eps);
@@ -364,7 +368,7 @@ extension SimOffline on Sim {
     final st = routineStepNow;
     if (st != null && st.until == 'hpBelow') low = math.max(low, st.v);
     final hpLow = (low + 0.05) * max;
-    if (dh < -1e-9) at((s.hp - hpLow) / -dh);
+    if (dh < -poolEpsFine) at((s.hp - hpLow) / -dh);
     if (s.hp < hpLow) return 0;
     // Qi: combat arts stop near the floor; Auto-Breakthrough waits for a cost
     var maxArt = 0.0;
@@ -372,8 +376,8 @@ extension SimOffline on Sim {
       final id = s.artSlots[i];
       if (id != null && arts[id] != null) maxArt = math.max(maxArt, artCost(arts[id]!));
     }
-    if (maxArt > 0 && dq < -1e-9) at((s.qi - (s.qiFloor + 2 * maxArt) * s.qiMax) / -dq);
-    if (autoBreakthroughActive && s.level < 9 && s.tribPending == null && qiStatus == BtStatus.short && dq > 1e-9) {
+    if (maxArt > 0 && dq < -poolEpsFine) at((s.qi - (s.qiFloor + 2 * maxArt) * s.qiMax) / -dq);
+    if (autoBreakthroughActive && s.level < 9 && s.tribPending == null && qiStatus == BtStatus.short && dq > poolEpsFine) {
       at((qiCost - s.qi) / dq);
     }
     // zone progress: a clear, an auto-advance, the boss

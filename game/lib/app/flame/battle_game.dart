@@ -1,9 +1,11 @@
 // The Battle stage (F10, Flame): the map's 3-layer parallax (780 px tiles at 0.2 / 0.5 / 1x), the hero
 // in the left third and the enemy centred on x 302 on the ground line y 406, code animation (idle
-// breathing, lunge, cast, hurt, knockback, enter, death fade, run between fights, training bob during a
-// retreat), hit / crit / miss numbers, the art VFX from the recipes (vfx/recipe_player.dart), banners
-// (art names, boss skills, zone cleared, retreat, death), the 击败 seal and flashes, and boss feedback
-// (submerge, shield tint, phase 2, channel, freeze / root holds, stun sparks). Geometry and timings
+// breathing, lunge, cast, hurt, knockback, enter, death fade, run between fights, the retreat's red flush
+// and fade into mist), hit / crit / miss numbers, the art VFX from the recipes (vfx/recipe_player.dart),
+// fight callouts as small F71A seal strips (art names, the boss's moves, waves), kill gains as icon + "+N"
+// rising in place, the 击败 seal and flashes, and boss feedback (submerge, shield tint, phase 2, channel,
+// freeze / root holds, stun sparks). Zone cleared, defeat and the retreat are seal strips in the screen's
+// toast lane; the boss's entrance is the screen's (ui/screens/boss_intro.dart). Geometry and timings
 // follow the ★ Battle · live sim board (design/screens/F10_Battle.dc.html).
 //
 // Calm by design (an idle game): the far and mid layers drift slowly while you watch, with mist, a
@@ -28,7 +30,9 @@ import '../../core/sim.dart';
 import '../controller.dart';
 import '../services/prefs.dart';
 import '../ui/kit/hero_image.dart';
+import '../ui/kit/tokens.dart' show fmtGain;
 import '../ui/vm/hero_look.dart';
+import '../ui/vm/m1_fixture.dart' show M1Fixture;
 import 'ambient.dart';
 import 'vfx/recipe_player.dart';
 
@@ -42,20 +46,14 @@ const _driftRate = 7.0;
 bool get _still => AppPrefs.i.reduceMotion;
 
 /// Text the stage shows, filled in by the Battle screen from the ARB strings (the game has no context).
+/// Zone cleared, boss awakens, defeat, fallback and the retreat are F71A seal strips in the Battle
+/// screen's toast lane now (sim notices, play_view.dart); the stage keeps only the fight's own callouts.
 class StageText {
-  String Function(String zone) zoneCleared = (z) => '$z cleared!';
-  String Function(String boss) bossAwakens = (b) => '$b awakens!';
-  String Function(String boss) bossRises = (b) => '$b rises!';
-  String retreat = 'Retreat · Train to full';
-  String retreatRest = 'Retreat · Rest to full'; // before QC 1 the hero recovers by meditating
-  String Function(String zone, int wins) defeated = (z, w) => 'Defeated · $z back to 0/$w';
-  String defeatedBoss = 'Defeated';
   String miss = 'Miss', dodge = 'Dodge', rooted = 'Rooted', frozen = 'Frozen', stunned = 'Stunned', burning = 'Burn', poison = 'Poison';
   String submerges = 'Submerges…', emerges = 'Emerges · Freeze!', phase2 = 'Phase 2', shieldBroken = 'Shield broken!', interrupted = 'Interrupted!';
   String enraged = 'Enraged!';
   String Function(String skill, String? status) bossSkill = (s, st) => st == null ? s : '$s · $st';
   String Function(String skill) channel = (s) => '$s…';
-  String Function(String stones) stones = (s) => '+$s stones';
   String Function(int wave) wave = (w) => 'Wave $w';
   String elite = 'Elite!', miniBoss = 'Mini-boss!', dungeonBoss = 'Boss!';
   String Function(String status) statusName = (s) => s;
@@ -114,8 +112,6 @@ class BattleGame extends FlameGame implements AmbientHost {
   String get bgKey => _bg;
   double _shake = 0, _shakeAmp = 0;
   final _rng = math.Random();
-  double _lastDeath = -10;
-  double _clock = 0;
   late final _Flash _flash;
 
   Sim get sim => g.sim;
@@ -173,6 +169,12 @@ class BattleGame extends FlameGame implements AmbientHost {
     add(player);
     _flash = _Flash();
     add(_flash);
+    if (M1Fixture.of(g)?.board == 'F10T') {
+      // board fixture: a fight callout, a boss move and a kill gain, held (vm/m1_fixture.dart)
+      add(_Callout('Flying Sword', '金', const Offset(85, 240), hold: .7));
+      add(_Callout('Thunder Claw · Stun', '凶', const Offset(300, 324), threat: true, hold: .7));
+      add(_Gain('+1.2K', const Offset(300, 372), _ui, hold: .5));
+    }
   }
 
   @override
@@ -279,7 +281,6 @@ class BattleGame extends FlameGame implements AmbientHost {
   @override
   void update(double dt) {
     super.update(dt);
-    _clock += dt;
     if (!_still) {
       drift += _driftRate * dt;
       ambientT += dt;
@@ -288,7 +289,11 @@ class BattleGame extends FlameGame implements AmbientHost {
     if (scroll < scrollTarget) scroll = math.min(scrollTarget, scroll + 150 * dt / 1.1);
     final s = g.state;
     final retreating = s.activity != Activity.battle;
-    hero.mode = retreating ? HeroMode.train : (scroll < scrollTarget - .5 ? HeroMode.run : HeroMode.idle);
+    // the retreat's warning beat (play_view.dart): the hero flushes red twice, then fades into mist as
+    // the ink wipe comes in (the screen then swaps to Train)
+    final wt = g.view.warnT;
+    hero.warnT = wt;
+    hero.mode = wt != null ? HeroMode.idle : retreating ? HeroMode.train : (scroll < scrollTarget - .5 ? HeroMode.run : HeroMode.idle);
     if (retreating && enemy != null && enemy!.dieT < 0) enemy!.die();
     final e = enemy;
     if (e != null && e.e == sim.enemy) {
@@ -338,11 +343,36 @@ class BattleGame extends FlameGame implements AmbientHost {
 
   void _float(String text, Offset at, _FloatKind kind, {double delay = 0}) => add(_Float(text, at, kind, delay: delay));
 
-  /// A banner centred on [x] (kept on screen).
-  void banner(String text, double x, double y, {bool boss = false, double size = 15}) =>
-      add(_Float(text, Offset(x, y), boss ? _FloatKind.bannerBoss : _FloatKind.bannerArt, size: size));
+  /// A fight callout centred on [x] (kept on screen): a small F71A seal strip in the stage, [seal] one
+  /// hanzi; [threat] (the boss's moves) takes the muted seal and a red rim.
+  void callout(String text, String seal, double x, double y, {bool threat = false}) {
+    // the screen's seal strip (F71A lane, under the rail; lower in a boss fight), the boss bar and the
+    // nameplates hold the top of the stage: the enemy's callouts sit just under its nameplate (under the
+    // boss bar for a boss), and the hero's and the waves' drop onto the hero's head while a strip is up
+    final q = g.modals.toasts.queue;
+    final strip = q.isNotEmpty && q.first.shown != null;
+    final boss = sim.enemy?.boss ?? false;
+    final b = enemyBox;
+    if (x > 195) {
+      if (boss) {
+        y = strip ? 250 : 196;
+      } else if (b != null) {
+        y = math.max(150.0, b.top - 34) + 58;
+      } else if (strip) {
+        y = 250;
+      }
+    } else if (strip) {
+      y = 240;
+    }
+    // a new callout at the same spot replaces the one still showing there
+    children.whereType<_Callout>().where((c) => (c.at.dy - y).abs() < 1 && (c.at.dx - x).abs() < 1).toList().forEach((c) => c.removeFromParent());
+    add(_Callout(text, seal, Offset(x, y), threat: threat));
+  }
 
   String _num(double v) {
+    if (v >= 1e15) return '${(v / 1e15).toStringAsFixed(1)}Qa';
+    if (v >= 1e12) return '${(v / 1e12).toStringAsFixed(1)}T';
+    if (v >= 1e9) return '${(v / 1e9).toStringAsFixed(1)}B';
     if (v >= 1e6) return '${(v / 1e6).toStringAsFixed(1)}M';
     if (v >= 1e4) return '${(v / 1e3).toStringAsFixed(1)}K';
     return v.round().toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
@@ -365,8 +395,8 @@ class BattleGame extends FlameGame implements AmbientHost {
       case 'spawn':
         final en = d['enemy'] as Enemy;
         _spawn(en);
-        if (en.boss) banner(text.bossRises(en.def.name), 300, 190, boss: true);
-        if (en.elite) banner(text.elite, 300, 190, boss: true);
+        // a boss's entrance is the screen's (boss_intro.dart)
+        if (en.elite) callout(text.elite, '精', 300, 190, threat: true);
       case 'hit':
         if (d['byPlayer'] == true) {
           _playerHit(d, e);
@@ -388,8 +418,9 @@ class BattleGame extends FlameGame implements AmbientHost {
           e.die();
           final st = d['stones'] as double;
           if (st > 0) {
+            // a resource gain (F71A): the Spirit Stone icon + "+N", rising in place (no counter on Battle)
             final b = e.box;
-            _float(text.stones(st >= 10 ? st.toStringAsFixed(0) : st.toStringAsFixed(1)), Offset(b.center.dx - 30, b.top + b.height * .4), _FloatKind.gold);
+            add(_Gain('+${fmtGain(st)}', Offset(b.center.dx, b.top + b.height * .4), _ui));
           }
         }
         enemy = null;
@@ -402,57 +433,49 @@ class BattleGame extends FlameGame implements AmbientHost {
       case 'phase2':
         final mech = e?.e.def.mech;
         if (mech != null && mech.p2Submerge) {
-          banner(text.submerges, 300, 190, boss: true);
+          callout(text.submerges, '潛', 300, 190, threat: true);
         } else if (mech != null && mech.p2Enrage) {
-          banner(text.enraged, 300, 190, boss: true);
+          callout(text.enraged, '怒', 300, 190, threat: true);
         } else {
-          banner(text.phase2, 300, 190, boss: true);
+          callout(text.phase2, '變', 300, 190, threat: true);
         }
       case 'bossSkill':
         final name = d['name'] as String;
         if (name == 'Emerge') {
-          banner(text.emerges, 300, 190, boss: true);
+          callout(text.emerges, '凶', 300, 190, threat: true);
         } else if (name == 'Summon' || name == 'Burst') {
-          banner(text.bossSkill(name, null), 300, 190, boss: true);
+          callout(text.bossSkill(name, null), '凶', 300, 190, threat: true);
         } else {
           final st = d['status'] as String?;
-          banner(text.bossSkill(name, st == null ? null : _statusLabel(st)), 300, 190, boss: true);
+          callout(text.bossSkill(name, st == null ? null : _statusLabel(st)), '凶', 300, 190, threat: true);
           _flash.flash(.18);
           hero.hurt();
         }
       case 'bossChannel':
-        banner(text.channel(d['name'] as String), 300, 190, boss: true);
+        callout(text.channel(d['name'] as String), '凶', 300, 190, threat: true);
       case 'interrupt':
-        banner(text.interrupted, 300, 190);
+        callout(text.interrupted, '斷', 300, 190);
       case 'shieldBroken':
-        banner(text.shieldBroken, 300, 190);
+        callout(text.shieldBroken, '破', 300, 190);
       case 'enrage':
-        if (e?.e.boss == true) banner(text.enraged, 300, 190, boss: true);
-      case 'zoneCleared':
-        final m = maps[mapIndexById(d['map'] as String)];
-        final z = d['zone'] as int;
-        if (z < 2) {
-          banner(text.zoneCleared(m.zones[z].name), 195, 150);
-        } else {
-          banner(text.bossAwakens(monsters[m.boss]!.name), 195, 150, boss: true);
-        }
+        if (e?.e.boss == true) callout(text.enraged, '怒', 300, 190, threat: true);
       case 'zoneReset':
-        _lastDeath = _clock;
+        // the 敗 strip says it (sim notice 'defeat'); the stage shows the blow
         hero.hurt();
         _flash.flash(.25, true);
-        banner(text.defeated(d['name'] as String, winsToClear), 195, 176, boss: true, size: 16);
-      case 'bossLost':
-        _lastDeath = _clock;
-        banner(text.defeatedBoss, 195, 176, boss: true, size: 16);
       case 'retreat':
         e?.die();
         enemy = null;
         enemyBox = null;
-        if (_clock - _lastDeath > .5) banner(d['to'] == 'meditate' ? text.retreatRest : text.retreat, 85, 176, boss: true);
       case 'dungeonWave':
         final k = d['kind'] as String;
-        banner(k == 'boss' ? text.dungeonBoss : k == 'miniboss' ? text.miniBoss : k == 'elite' ? text.elite : text.wave(d['wave'] as int), 195, 150,
-            boss: k != 'wave');
+        if (k != 'boss') {
+          // the boss wave gets the boss entrance (boss_intro.dart)
+          final w = (d['wave'] as int?) ?? 0;
+          callout(k == 'miniboss' ? text.miniBoss : k == 'elite' ? text.elite : text.wave(w),
+              k == 'miniboss' ? '將' : k == 'elite' ? '精' : w >= 1 && w <= 10 ? '一二三四五六七八九十'[w - 1] : '波', 195, 150,
+              threat: k != 'wave');
+        }
       case 'travel':
         _resync();
       case 'bossDefeated':
@@ -465,7 +488,9 @@ class BattleGame extends FlameGame implements AmbientHost {
     final support = d['support'] as String?;
     if (art != null) {
       hero.cast();
-      banner(arts[art]?.name ?? art, 85, 176);
+      final def = arts[art];
+      final hz = elemHanzi[def?.element] ?? '';
+      callout(def?.name ?? art, hz.isEmpty ? '術' : hz, 85, 162);
       final en = e?.e;
       bool Function()? alive;
       if (support == 'shield') alive = () => sim.cr.shield > 0;
@@ -572,6 +597,9 @@ class HeroSprite extends PositionComponent {
   double t = 0, lungeT = 1, hurtT = 1, castT = 1;
   double dx = 0;
   HeroMode mode = HeroMode.idle;
+  /// The retreat's warning beat (s since the retreat; play_view.dart), null when none runs: two red
+  /// flushes, then the hero lifts a little and fades into a pale qi mist as the ink wipe comes in.
+  double? warnT;
   // the M1 sprite is trimmed to alpha: the board's 118 x 170 cutout box becomes [box] (BattleGame._heroBox)
   HeroSprite(this.img, this.box) : super(priority: 4);
   void lunge() => lungeT = 0;
@@ -610,6 +638,17 @@ class HeroSprite extends PositionComponent {
         y -= 3 * w;
         sy = 1 + .03 * w;
     }
+    // the retreat's warning: red flushes, then the fade into mist (.55-1.05 s)
+    final wt = warnT;
+    var fade = 1.0, flush = 0.0;
+    if (wt != null) {
+      flush = still ? .25 : .38 * (.5 - .5 * math.cos(2 * math.pi * wt / .45)) * (wt < .9 ? 1 : 0);
+      if (!still) {
+        final k = ((wt - .55) / .5).clamp(0.0, 1.0);
+        fade = 1 - k * k * (3 - 2 * k);
+        y -= 12 * (1 - fade);
+      }
+    }
     dx = x;
     c.save();
     c.translate(box.center.dx + x, box.bottom + y);
@@ -631,8 +670,18 @@ class HeroSprite extends PositionComponent {
       _drawSprite(c, img, dst, filter: ColorFilter.mode(aura, BlendMode.srcIn), opacity: still ? .7 : .55 + .3 * (1 - math.cos(t * math.pi * 2 / 4)) / 2);
       c.restore();
     }
-    final filter = hurtT < .3 ? _hitFlash : mode == HeroMode.train ? _saturate(.8) : null;
-    _drawSprite(c, img, dst, filter: filter);
+    if (fade < 1) {
+      // the pale qi mist the hero dissolves into
+      c.saveLayer(dst.inflate(30), Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12));
+      _drawSprite(c, img, dst, filter: const ColorFilter.mode(Color(0xFFDDEBFF), BlendMode.srcIn), opacity: .7 * math.sin(math.pi * (1 - fade)));
+      c.restore();
+    }
+    final filter = hurtT < .3
+        ? _hitFlash
+        : flush > 0
+            ? ColorFilter.mode(Color.fromRGBO(255, 50, 30, flush), BlendMode.srcATop)
+            : mode == HeroMode.train ? _saturate(.8) : null;
+    _drawSprite(c, img, dst, filter: filter, opacity: fade);
     final sw = sword;
     if (sw != null) {
       // the item icon is drawn diagonally (hilt bottom-left, ~(.24, .74)): turn its blade to the grip's
@@ -641,7 +690,7 @@ class HeroSprite extends PositionComponent {
       c.save();
       c.translate(dst.left + grip.x * dst.width, dst.top + grip.y * dst.height);
       c.rotate((grip.angle + 45) * math.pi / 180);
-      _drawSprite(c, sw, Rect.fromLTWH(-.24 * s, -.74 * s, s, s), filter: filter);
+      _drawSprite(c, sw, Rect.fromLTWH(-.24 * s, -.74 * s, s, s), filter: filter, opacity: fade);
       c.restore();
     }
     c.restore();
@@ -732,9 +781,9 @@ class EnemySprite extends PositionComponent {
   }
 }
 
-enum _FloatKind { normal, crit, taken, gold, muted, status, bannerArt, bannerBoss }
+enum _FloatKind { normal, crit, taken, muted, status }
 
-/// Damage numbers (`.dmg` n/c/t/g/m with popA / critA) and banners (`.banner.art` / `.boss`, bannerA).
+/// Damage numbers (`.dmg` n/c/t/m with popA / critA): the fight's own feedback, not toasts.
 class _Float extends PositionComponent {
   final String text;
   final Offset at;
@@ -743,24 +792,19 @@ class _Float extends PositionComponent {
   double life = 0;
   late final TextPainter _stroke, _fill;
   late final double _dur;
-  _Float(this.text, this.at, this.kind, {this.delay = 0, double size = 15}) : super(priority: 50) {
-    final banner = kind == _FloatKind.bannerArt || kind == _FloatKind.bannerBoss;
+  _Float(this.text, this.at, this.kind, {this.delay = 0}) : super(priority: 50) {
     final fs = switch (kind) {
       _FloatKind.normal => 22.0,
       _FloatKind.crit => 32.0,
       _FloatKind.taken => 20.0,
-      _FloatKind.gold || _FloatKind.muted || _FloatKind.status => 16.0,
-      _ => size,
+      _FloatKind.muted || _FloatKind.status => 16.0,
     };
     final color = switch (kind) {
       _FloatKind.normal => const Color(0xFFFFFFFF),
       _FloatKind.crit => const Color(0xFFFFD45A),
       _FloatKind.taken => const Color(0xFFFF6A52),
-      _FloatKind.gold => const Color(0xFFFFE7A0),
       _FloatKind.muted => const Color(0xFFC9D2E4),
       _FloatKind.status => const Color(0xFF9BE07C),
-      _FloatKind.bannerArt => const Color(0xFF2A1008),
-      _FloatKind.bannerBoss => const Color(0xFFFFFFFF),
     };
     final style = TextStyle(fontFamily: 'Baloo2', fontSize: fs, fontWeight: FontWeight.w800, height: 1);
     _stroke = TextPainter(
@@ -772,10 +816,8 @@ class _Float extends PositionComponent {
         textDirection: TextDirection.ltr)
       ..layout();
     _fill = TextPainter(text: TextSpan(text: text, style: style.copyWith(color: color)), textDirection: TextDirection.ltr)..layout();
-    _dur = banner ? 1.2 : kind == _FloatKind.crit ? 1.1 : .95;
+    _dur = kind == _FloatKind.crit ? 1.1 : .95;
   }
-
-  bool get _banner => kind == _FloatKind.bannerArt || kind == _FloatKind.bannerBoss;
 
   @override
   void update(double dt) {
@@ -789,27 +831,6 @@ class _Float extends PositionComponent {
     final k = (life - delay) / _dur;
     if (k < 0) return;
     double a, s, dy = 0, rot = 0;
-    if (_banner) {
-      // bannerA: scale .6 -> 1.08 (15%) -> 1 (25%), hold to 80%, rise 16 px and fade
-      a = k < .15 ? k / .15 : k > .8 ? (1 - k) / .2 : 1;
-      s = k < .15 ? .6 + .48 * k / .15 : k < .25 ? 1.08 - .08 * (k - .15) / .1 : 1;
-      dy = k < .15 ? 10 * (1 - k / .15) : k > .8 ? -16 * (k - .8) / .2 : 0;
-      final w = _fill.width + 20, h = _fill.height + 5;
-      final cx = at.dx.clamp(w / 2 + 6, 384 - w / 2);
-      c.save();
-      c.translate(cx, at.dy + dy);
-      c.scale(s);
-      c.saveLayer(null, Paint()..color = Color.fromRGBO(255, 255, 255, a.clamp(0.0, 1.0)));
-      final r = RRect.fromRectAndRadius(Rect.fromLTWH(-w / 2, -h / 2, w, h), const Radius.circular(10));
-      final grad = kind == _FloatKind.bannerArt ? [const Color(0xFFFFF6C8), const Color(0xFFE8B657)] : [const Color(0xFFFF9A7A), const Color(0xFFC21E10)];
-      c.drawRRect(r, Paint()..shader = ui.Gradient.linear(Offset(0, -h / 2), Offset(0, h / 2), grad));
-      c.drawRRect(r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0xFF2A1008));
-      if (kind == _FloatKind.bannerBoss) _stroke.paint(c, Offset(-_fill.width / 2, -_fill.height / 2 + 1));
-      _fill.paint(c, Offset(-_fill.width / 2, -_fill.height / 2 + 1));
-      c.restore();
-      c.restore();
-      return;
-    }
     if (kind == _FloatKind.crit) {
       // critA: scale .4 -> 1.45 (12%) -> 1 (26%), rotate -8 -> 3 -> 0, rise 40 px after 78%
       a = k < .12 ? k / .12 : k > .78 ? (1 - k) / .22 : 1;
@@ -831,6 +852,169 @@ class _Float extends PositionComponent {
     _fill.paint(c, Offset.zero);
     c.restore();
     c.restore();
+  }
+}
+
+/// Outlined Baloo text (the kit's `.st`: a rosewood outline and a small drop).
+(TextPainter, TextPainter) _stText(String text, double size, Color color) {
+  final style = TextStyle(fontFamily: 'Baloo2', fontSize: size, fontWeight: FontWeight.w800, height: 1);
+  final stroke = TextPainter(
+      text: TextSpan(text: text, style: style.copyWith(foreground: Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.2
+        ..strokeJoin = StrokeJoin.round
+        ..color = const Color(0xFF2A1008))),
+      textDirection: TextDirection.ltr)
+    ..layout();
+  final fill = TextPainter(text: TextSpan(text: text, style: style.copyWith(color: color)), textDirection: TextDirection.ltr)..layout();
+  return (stroke, fill);
+}
+
+/// A fight callout (art names, the boss's moves, waves): the F71A seal strip at stage size. A dark ink
+/// pill (h 30, gold inner rim) with one hanzi seal stamped over its left end and one short line; the
+/// boss's moves take the muted seal and a red rim. In from 8 px above (.22 s), the seal dropping from
+/// 1.6x, held, then out with a 6 px rise (1.25 s in all). Reduce Motion: it appears and goes.
+class _Callout extends PositionComponent {
+  final String text, seal;
+  final Offset at;
+  final bool threat;
+  double life = 0;
+  static const _dur = 1.25;
+  late final (TextPainter, TextPainter) _line = _stText(text, 13.5, threat ? const Color(0xFFFFE2D6) : const Color(0xFFFFFFFF));
+  late final TextPainter _glyph = TextPainter(
+      text: TextSpan(text: seal, style: TextStyle(fontFamily: 'MaShanZheng', fontSize: 19, height: 1,
+          color: threat ? const Color(0xFFF3DCCB) : const Color(0xFFFFE7A0))),
+      textDirection: TextDirection.ltr)
+    ..layout();
+  /// Board fixtures: held at this time (s).
+  final double? hold;
+  _Callout(this.text, this.seal, this.at, {this.threat = false, this.hold}) : super(priority: 55);
+
+  @override
+  void update(double dt) {
+    life = hold ?? life + dt;
+    if (life >= _dur) removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final c = canvas;
+    final k = life;
+    final still = _still;
+    var a = 1.0, dy = 0.0, ss = 1.0, so = 1.0;
+    if (!still) {
+      if (k < .22) {
+        final e = Curves.easeOut.transform(k / .22);
+        a = e;
+        dy = -8 * (1 - e);
+      } else if (k > _dur - .3) {
+        final o = (k - (_dur - .3)) / .3;
+        a = 1 - o;
+        dy = -6 * o;
+      }
+      if (k < .06) {
+        so = 0;
+      } else if (k < .3) {
+        final e = Curves.easeOut.transform((k - .06) / .24);
+        ss = 1.6 - .68 * e;
+        so = e;
+      } else if (k < .42) {
+        ss = .92 + .08 * Curves.easeOut.transform((k - .3) / .12);
+      }
+    }
+    final (stroke, fill) = _line;
+    const h = 30.0, sealW = 32.0;
+    final w = 40 + fill.width + 14;
+    final cx = at.dx.clamp(w / 2 + 8, 382 - w / 2);
+    c.save();
+    c.translate(cx, at.dy + dy);
+    c.saveLayer(null, Paint()..color = Color.fromRGBO(255, 255, 255, a.clamp(0.0, 1.0)));
+    final r = RRect.fromRectAndRadius(Rect.fromLTWH(-w / 2, -h / 2, w, h), const Radius.circular(h / 2));
+    c.drawRRect(r.inflate(1.5), Paint()..color = const Color(0xFF2A1008));
+    c.drawRRect(r, Paint()..shader = ui.Gradient.linear(Offset(0, -h / 2), Offset(0, h / 2), [const Color(0xF23A190C), const Color(0xF21A0804)]));
+    c.drawRRect(r.deflate(.75), Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = threat ? const Color(0xCCE0533D) : const Color(0xB3E8B657));
+    stroke.paint(c, Offset(-w / 2 + 40, -fill.height / 2 + 1));
+    fill.paint(c, Offset(-w / 2 + 40, -fill.height / 2 + 1));
+    // the seal, stamped over the left end (rotate -8deg)
+    if (so > 0) {
+      c.save();
+      c.translate(-w / 2 + 12, -1);
+      c.rotate(-8 * math.pi / 180);
+      c.scale(ss);
+      c.saveLayer(null, Paint()..color = Color.fromRGBO(255, 255, 255, so.clamp(0.0, 1.0)));
+      final sr = RRect.fromRectAndRadius(const Rect.fromLTWH(-sealW / 2, -sealW / 2, sealW, sealW), const Radius.circular(4));
+      c.drawRRect(sr.inflate(1.5), Paint()..color = const Color(0xFF2A1008));
+      c.drawRRect(sr, Paint()
+        ..shader = ui.Gradient.radial(const Offset(-5, -7), sealW * .75,
+            threat ? [const Color(0xFF9A6A5E), const Color(0xFF5A2E26)] : [const Color(0xFFF04A30), const Color(0xFF9E1208)]));
+      c.drawRRect(sr.deflate(1), Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = const Color(0xFFFFE7A0));
+      _glyph.paint(c, Offset(-_glyph.width / 2, -_glyph.height / 2));
+      c.restore();
+      c.restore();
+    }
+    c.restore();
+    c.restore();
+  }
+}
+
+/// A resource gain from a kill (F71A): the Spirit Stone icon + "+N" in outlined Baloo, rising in place
+/// over the fallen enemy (Battle has no counter to fly to): up from 8 px below, held, out 10 px higher.
+class _Gain extends PositionComponent {
+  final String amount;
+  final Offset at;
+  final Images ui_;
+  ui.Image? _icon;
+  double life = 0;
+  static const _dur = 1.4;
+  late final (TextPainter, TextPainter) _line = _stText(amount, 15, const Color(0xFFFFF3D6));
+  final double? hold;
+  _Gain(this.amount, this.at, this.ui_, {this.hold}) : super(priority: 52) {
+    const key = 'hub/2.0x/cur_stone.webp';
+    if (ui_.containsKey(key)) {
+      _icon = ui_.fromCache(key);
+    } else {
+      ui_.load(key).then((i) {
+        _icon = i;
+      }, onError: (Object _) {});
+    }
+  }
+
+  @override
+  void update(double dt) {
+    life = hold ?? life + dt;
+    if (life >= _dur) removeFromParent();
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final k = life / _dur;
+    final still = _still;
+    final dy = still ? 0.0 : k < .2 ? 8 * (1 - k / .2) : k < .7 ? 0.0 : -10 * (k - .7) / .3;
+    final a = still ? 1.0 : k < .2 ? k / .2 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
+    final (stroke, fill) = _line;
+    const s = 26.0;
+    final w = s + 3 + fill.width;
+    canvas.save();
+    canvas.translate(at.dx - w / 2, at.dy + dy);
+    canvas.saveLayer(null, Paint()..color = Color.fromRGBO(255, 255, 255, a.clamp(0.0, 1.0)));
+    final icon = _icon;
+    if (icon != null) {
+      final src = Rect.fromLTWH(0, 0, icon.width.toDouble(), icon.height.toDouble());
+      // the kit's drop: the icon's shape, dark, 2 px lower
+      canvas.drawImageRect(icon, src, const Rect.fromLTWH(0, -s / 2 + 2, s, s), Paint()
+        ..colorFilter = const ColorFilter.mode(Color(0x8C140804), BlendMode.srcIn));
+      canvas.drawImageRect(icon, src, const Rect.fromLTWH(0, -s / 2, s, s), Paint()..filterQuality = FilterQuality.medium);
+    }
+    stroke.paint(canvas, Offset(s + 3, -fill.height / 2 + 1));
+    fill.paint(canvas, Offset(s + 3, -fill.height / 2 + 1));
+    canvas.restore();
+    canvas.restore();
   }
 }
 

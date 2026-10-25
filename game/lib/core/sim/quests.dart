@@ -496,8 +496,8 @@ extension SimQuests on Sim {
         _qCount('qiLevel', 1);
         if (d['cost'] is num) {
           final cost = (d['cost'] as num).toDouble();
-          if (s.qi <= .01 * cost + 1e-9) _ctr('razor');
-          if (s.qi + cost >= s.qiMax - 1e-6) _ctr('brimming');
+          if (s.qi <= .01 * cost + poolEpsFine) _ctr('razor');
+          if (s.qi + cost >= s.qiMax - poolEps) _ctr('brimming');
         }
       case 'realmUp':
         _qCount('qiLevel', 1);

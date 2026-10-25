@@ -45,9 +45,9 @@ class PetsFixture {
     for (final e in {'beast_core_t3': 142, 'beast_core_t2': 36, 'beast_egg_t3': 1, 'spirit_beast_feast': 4, 'beast_growth_pill': 2}.entries) {
       setCount(e.key, e.value);
     }
-    // Max HP for the healer line (5% every 8 s ≈ 11.7K HP/min): about 31.2K effective
+    // Max HP for the healer line (5% every 8 s ≈ 1.17M HP/min): about 3.12M effective (x Balance.unit)
     for (var i = 0; i < 3; i++) {
-      st.hpMax *= 31200 / sim.hpMaxEff;
+      st.hpMax *= 31200 * Balance.unit / sim.hpMaxEff;
     }
     st.hp = sim.hpMaxEff * .85;
     g.initialRoute = board == 'F38' ? '/pets/p02' : '/pets';

@@ -4,12 +4,13 @@
 // Sutra, Ember Hot Springs, mastery, a running Medicinal Bath, 2 Thunder Hawk Blood); `PlayVm`
 // then overrides only what is listed here. Never used outside `?board=F01|F02` in dev builds.
 
+import '../../../core/data.dart' show Balance;
 import '../../controller.dart';
 
 class BoardFixture {
-  /// Hub location ribbon: "+96 Qi/s" (the sim gives ~53/s at GC 4 with today's balance).
+  /// Hub location ribbon: "+9.6K Qi/s" (the sim gives ~5.3K/s at GC 4 with today's balance; game units, x Balance.unit).
   final double? qiRate;
-  /// Train rate chip: "+9.7/s" (the multiplier ×3.75 is real: ground ×1.25 × bath ×3).
+  /// Train rate chip: "+970/s" (the multiplier ×3.75 is real: ground ×1.25 × bath ×3).
   final double? temperRate;
   /// Battle tile chip "Peak Z2" (Thunder Peak, map 6, is not in the core yet).
   final String? battleChip;
@@ -23,8 +24,8 @@ class BoardFixture {
       this.alchemyBadge, this.mailBadge, this.questsBadge, this.eventChip, this.shopFree});
 
   static const _hubTrain = BoardFixture(
-    qiRate: 96,
-    temperRate: 9.7,
+    qiRate: 96 * Balance.unit,
+    temperRate: 9.7 * Balance.unit,
     battleChip: 'Peak Z2',
     goalBoss: 'Bamboo Viper King',
     goalDone: 2,

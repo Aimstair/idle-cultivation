@@ -388,16 +388,16 @@ class RankSample {
   const RankSample(this.name, this.title, this.realm, this.level, this.power, this.sprite);
 }
 
-/// The F56 sample cultivators (names, titles, realms and power as on the board).
+/// The F56 sample cultivators (names, titles, realms and power as on the board; power in game units, × Balance.unit).
 const rankSamples = <RankSample>[
-  RankSample('Xue Qingyan', 'Elder', 5, 4, 48920, 'hero_f_golden_core'),
-  RankSample('Bai Wuchen', 'Elder', 5, 3, 45310, 'hero_m_battle'),
-  RankSample('Mo Lanting', 'Elder', 5, 3, 41780, 'hero_f_stand'),
-  RankSample('Shen Yuhan', 'Elder', 5, 2, 39200, 'hero_m_golden_core'),
-  RankSample('Gu Feiyang', 'Elder', 5, 2, 37950, 'hero_f_battle'),
-  RankSample('Ye Lingshuang', 'Elder', 5, 1, 36400, 'hero_f_stand'),
-  RankSample('Qin Zhaoyu', 'Elder', 5, 1, 35110, 'hero_m_battle'),
-  RankSample('Han Mingxi', 'Core Disciple', 4, 9, 34870, 'hero_f_golden_core'),
+  RankSample('Xue Qingyan', 'Elder', 5, 4, 48920 * Balance.unit, 'hero_f_golden_core'),
+  RankSample('Bai Wuchen', 'Elder', 5, 3, 45310 * Balance.unit, 'hero_m_battle'),
+  RankSample('Mo Lanting', 'Elder', 5, 3, 41780 * Balance.unit, 'hero_f_stand'),
+  RankSample('Shen Yuhan', 'Elder', 5, 2, 39200 * Balance.unit, 'hero_m_golden_core'),
+  RankSample('Gu Feiyang', 'Elder', 5, 2, 37950 * Balance.unit, 'hero_f_battle'),
+  RankSample('Ye Lingshuang', 'Elder', 5, 1, 36400 * Balance.unit, 'hero_f_stand'),
+  RankSample('Qin Zhaoyu', 'Elder', 5, 1, 35110 * Balance.unit, 'hero_m_battle'),
+  RankSample('Han Mingxi', 'Core Disciple', 4, 9, 34870 * Balance.unit, 'hero_f_golden_core'),
 ];
 
 /// Power-board seasons: 6 weeks; Top 100: title frame + Jade ×200 · Top 1,000: Jade ×50 (13-Sect-Events §3).

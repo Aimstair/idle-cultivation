@@ -29,7 +29,7 @@ void applyModalFixture(GameController g, GameState st, String board) {
       q.open('F03');
     case 'F04':
       _gc4(st);
-      st.qi = 290e3;
+      st.qi = 290e3 * Balance.unit;
       st.injuries.add(Injury(InjuryType.qiDeviation, 161));
       sim.addItem('qi_recovery_pill', count: 4);
       q.open('F04', d: {'track': 'qi'});
@@ -65,7 +65,7 @@ void applyModalFixture(GameController g, GameState st, String board) {
       st.injuries.add(Injury(InjuryType.qiDeviation, 298));
       sim.addItem('mending_pill', count: 2);
       sim.addItem('qi_recovery_pill', count: 4);
-      q.open('F07', d: {'track': 'qi', 'had': 290e3, 'need': sim.qiCost, 'realm': 4, 'level': 4, 'qiMax': st.qiMax, 'stacks': 1});
+      q.open('F07', d: {'track': 'qi', 'had': 290e3 * Balance.unit, 'need': sim.qiCost, 'realm': 4, 'level': 4, 'qiMax': st.qiMax, 'stacks': 1});
     case 'F08':
       _feGate(st, sim, qiCover: .5);
       st.insight = 2;
@@ -79,7 +79,7 @@ void applyModalFixture(GameController g, GameState st, String board) {
       st.tribPending = 'trib1';
       // the body Tribulation I is tuned for (Iron Bone 5, ~12K Max HP), so the estimate is not a formality
       st.bodyLayer = 5;
-      st.hpMax = 12.4e3 / sim.masteryMult('hp');
+      st.hpMax = 12.4e3 * Balance.unit / sim.masteryMult('hp');
       st.qi = .22 * st.qiMax;
       sim.addItem('lightning_ward_pill');
       // the board's 'Fair' estimate: current HP just above the expected damage, full HP comfortably above it
@@ -141,7 +141,7 @@ void applyModalFixture(GameController g, GameState st, String board) {
         case 'F71':
           hold({'kind': 'zone', 'text': 'Zone cleared', 'zone': 3, 'label': 'Zone 3 cleared'});
         case 'F71B':
-          c.gainAll(gainsOf({'jade': 5, 'stones': 1200, 'qi': 96}));
+          c.gainAll(gainsOf({'jade': 5, 'stones': 1200, 'qi': 96 * Balance.unit}));
           for (final (i, x) in c.gains.indexed) {
             x
               ..sticky = true
@@ -164,8 +164,8 @@ void _gc4(GameState st) {
   st
     ..realm = 4
     ..level = 4
-    ..qiMax = 462e3
-    ..qi = 296e3
+    ..qiMax = 462e3 * Balance.unit
+    ..qi = 296e3 * Balance.unit
     ..bodyStage = 1
     ..bodyLayer = 6
     ..knownMethods = ['basic_breathing', 'azure_cloud']

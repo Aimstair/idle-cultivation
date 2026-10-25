@@ -17,8 +17,12 @@ import '../../controller.dart';
 import '../../flame/battle_game.dart';
 import '../kit/kit.dart';
 import '../modals/f11_combat_settings.dart';
+import '../modals/f71_toasts.dart' show ToastPlaces;
 import '../vm/battle_vm.dart';
+import '../vm/hero_look.dart' show heroLook;
 import '../vm/m1_fixture.dart';
+import 'boss_intro.dart';
+import 'play_common.dart' show toastLane;
 
 class F10Battle extends StatefulWidget {
   final GameController g;
@@ -47,6 +51,16 @@ class _F10BattleState extends State<F10Battle> {
         if (mounted) context.push('/map/unlock/${m.n}');
       });
     };
+    // a retreat lands on Train (the Hub for a Mortal Body) under the ink wipe: have its ground and hero
+    // pose decoded before then, so the ink never leaves on a half-drawn screen
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final train = g.sim.bodyUnlocked;
+      final ground = g.sim.activeGround(train ? 'train' : 'meditate');
+      for (final p in [Art.bg(ground.art.replaceFirst('bg/', '')), heroLook(g.sim, train ? 'train' : 'meditate').path]) {
+        precacheImage(kitProvider(p), context).catchError((Object _) {});
+      }
+    });
     _sub = g.battleEvents.stream.listen((e) {
       if (e.type == 'dungeonEnd' && e.d['why'] != 'sweep' && mounted) {
         Future.delayed(const Duration(milliseconds: 900), () {
@@ -65,13 +79,6 @@ class _F10BattleState extends State<F10Battle> {
 
   void _stageText(L10n t) {
     final x = game.text;
-    x.zoneCleared = t.bvZoneCleared;
-    x.bossAwakens = t.bvBossAwakens;
-    x.bossRises = t.bvBossRises;
-    x.retreat = t.bvRetreatBanner;
-    x.retreatRest = t.bvRetreatRestBanner;
-    x.defeated = (z, w) => t.zoneReset(z, w);
-    x.defeatedBoss = t.bvDefeated;
     x.miss = t.bvMiss;
     x.dodge = t.bvDodge;
     x.rooted = t.bvStRooted;
@@ -87,7 +94,6 @@ class _F10BattleState extends State<F10Battle> {
     x.enraged = t.bvEnraged;
     x.bossSkill = (s, st) => st == null || st.isEmpty ? s : t.bvBossSkill(s, st);
     x.channel = t.bvChannel;
-    x.stones = t.bvStonesFloat;
     x.wave = (w) => t.bvWave('$w');
     x.elite = t.bvElite;
     x.miniBoss = t.bvMiniBoss;
@@ -110,6 +116,11 @@ class _F10BattleState extends State<F10Battle> {
     _stageText(t);
     final vm = BattleVm(g, t, liveKills: game.sessionKills);
     final e = vm.enemy;
+    // the retreat's warning beat (play_view.dart): the HP bar pulses red twice, a soft red vignette
+    final still = reduceMotion(context);
+    final wt = g.view.warnT;
+    final warn = wt == null ? 0.0 : still ? .8 : Kf.easeOut((wt / .15).clamp(0.0, 1.0)) * (.45 + .55 * (.5 - .5 * math.cos(2 * math.pi * wt / .45)));
+    final intro = g.bossIntro;
     return SizedBox(
       width: 390,
       height: 844,
@@ -122,16 +133,20 @@ class _F10BattleState extends State<F10Battle> {
           const Positioned(left: 0, right: 0, top: 0, height: 140, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x8C0E0814), Color(0x000E0814)]))))),
 
+          // ===== low HP: a soft red vignette over the stage while the retreat's warning beat runs
+          if (warn > 0) Positioned(left: 0, top: 0, width: 390, height: 844, child: IgnorePointer(
+              child: CustomPaint(painter: _Vignette(warn)))),
+
           // ===== nameplates
-          Positioned(left: 36, top: 186, width: 98, child: _HeroHud(vm)),
+          Positioned(left: 36, top: 186, width: 98, child: _HeroHud(vm, warn: warn)),
           if (e != null && !e.boss && game.enemyBox != null) _enemyHud(vm, e),
 
-          // ===== map pill + settings
-          Positioned(left: 10, top: 14, child: _MapPill(vm, onTap: () {
+          // ===== map pill + settings (in from the board's corners: rounded display corners on phones)
+          Positioned(left: 16, top: 16, child: _MapPill(vm, onTap: () {
             g.audio.sfx('ui_tap');
             context.push('/map/stage/${vm.map.n}');
           })),
-          Positioned(right: 10, top: 9, child: _SettingsButton(on: settings, label: t.bvSettingsLabel, onTap: () {
+          Positioned(right: 16, top: 13, child: _SettingsButton(on: settings, label: t.bvSettingsLabel, onTap: () {
             g.audio.sfx(settings ? 'ui_close' : 'ui_open');
             setState(() => settings = !settings);
           })),
@@ -145,8 +160,11 @@ class _F10BattleState extends State<F10Battle> {
 
           // ===== combat arts + boss
           Positioned(left: 0, right: 0, top: 500, height: 96, child: _ArtsRow(vm, onBoss: () {
+            if (g.bossIntro != null) return;
             if (vm.bossBtn == BossBtn.ready) {
-              g.act((s) => s.challengeBoss(), sfx: 'ui_tap');
+              // the boss entrance first (war drums, ink band, name plate and seal), then the fight
+              g.audio.sfx('ui_tap');
+              g.startBossIntro(vm.map.boss, vm.map.name, then: () => g.act((s) => s.challengeBoss()));
             } else {
               g.audio.sfx('ui_error');
             }
@@ -180,8 +198,15 @@ class _F10BattleState extends State<F10Battle> {
           // ===== activity tiles (Hub geometry, Battle active)
           ..._tiles(t, vm),
 
+          // ===== F71A toasts: the seal strip under the zone rail (lower while the boss bar shows); gains
+          // with no counter here rise in place over the stage
+          toastLane(g, at: ToastPlaces(stripTop: e != null && e.boss ? 184 : 136, origin: const Offset(195, 300))),
+
           // ===== F11 Combat settings
           if (settings) Positioned.fill(child: F11CombatSettings(g, onClose: () => setState(() => settings = false))),
+
+          // ===== the boss entrance (play_view.dart BossIntro): over everything, tap to skip after 1 s
+          if (intro != null) Positioned.fill(child: BossIntroLayer(g, intro)),
         ]),
       ),
     );
@@ -206,7 +231,7 @@ class _F10BattleState extends State<F10Battle> {
 
   Widget _enemyHud(BattleVm vm, Enemy e) {
     final b = game.enemyBox!;
-    final left = (b.center.dx - 52).clamp(214.0, 280.0);
+    final left = (b.center.dx - 52).clamp(214.0, 274.0); // ends by x 378: clear of the rounded phone corners
     final top = math.max(150.0, b.top - 34);
     return Positioned(left: left, top: top, width: 104, child: IgnorePointer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
@@ -227,25 +252,34 @@ class _F10BattleState extends State<F10Battle> {
 // ------------------------------------------------------------------ parts
 
 /// `.bar` of the Battle board: a 9-10 px well with a 1.5 px gold rim, the fill easing over .35 s and a
-/// pale ghost trailing it (.9 s after .25 s); optional white tick (retreat point).
+/// pale ghost trailing it (.9 s after .25 s); optional white tick (retreat point). [boost]: the pool
+/// refills at the x4 refill boost (below Max): the kit's brighter, faster sheen over the fill, easing back
+/// at full and still under Reduce Motion (kit/ambient.dart BarSheen). [warn] 0..1 turns the rim red with a
+/// red glow (the retreat's warning beat).
 class PoolBar extends StatelessWidget {
   final double value;
   final double height;
   final BarTone tone;
   final double? tick;
-  const PoolBar({super.key, required this.value, this.height = 9, this.tone = BarTone.hp, this.tick});
+  final bool boost;
+  final double warn;
+  const PoolBar({super.key, required this.value, this.height = 9, this.tone = BarTone.hp, this.tick, this.boost = false, this.warn = 0});
   @override
   Widget build(BuildContext context) {
     final v = value.clamp(0.0, 1.0);
     final grad = tone == BarTone.qi
         ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.qi1, K.qi2, K.qi3], stops: [0, .45, 1])
         : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.hp1, K.hp2, K.hp3], stops: [0, .45, 1]);
+    final w = warn.clamp(0.0, 1.0);
+    final sheen = BarSheen(full: v >= .95, boost: boost, period: 7);
     return SizedBox(
       height: height,
       child: Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: Container(
-          decoration: BoxDecoration(color: K.rose3, borderRadius: BorderRadius.circular(5), border: Border.all(color: K.goldRim, width: 1.5),
-              boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.2)]),
+          decoration: BoxDecoration(color: K.rose3, borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: Color.lerp(K.goldRim, const Color(0xFFFF4A32), w)!, width: 1.5 + w),
+              boxShadow: [const BoxShadow(color: K.rose, spreadRadius: 1.2),
+                if (w > 0) BoxShadow(color: Color.fromRGBO(255, 60, 40, .75 * w), blurRadius: 4 + 8 * w, spreadRadius: 1 + 2 * w)]),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(3.5),
             child: LayoutBuilder(builder: (c, box) => Stack(children: [
@@ -260,8 +294,9 @@ class PoolBar extends StatelessWidget {
                 tween: Tween(end: v),
                 duration: const Duration(milliseconds: 350),
                 curve: Curves.easeOut,
-                builder: (c, f, _) => Positioned(left: 0, top: 0, bottom: 0, width: box.maxWidth * f,
-                    child: DecoratedBox(decoration: BoxDecoration(gradient: grad))),
+                child: sheen,
+                builder: (c, f, sheen) => Positioned(left: 0, top: 0, bottom: 0, width: box.maxWidth * f,
+                    child: DecoratedBox(decoration: BoxDecoration(gradient: grad), child: f > 0 ? sheen : null)),
               ),
             ])),
           ),
@@ -314,7 +349,9 @@ class _StatusRow extends StatelessWidget {
 
 class _HeroHud extends StatelessWidget {
   final BattleVm vm;
-  const _HeroHud(this.vm);
+  /// The retreat's warning beat (0..1): the HP bar's rim and glow turn red.
+  final double warn;
+  const _HeroHud(this.vm, {this.warn = 0});
   @override
   Widget build(BuildContext context) => IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -324,9 +361,10 @@ class _HeroHud extends StatelessWidget {
             Flexible(child: St(vm.heroName, size: 12)),
           ]),
           const SizedBox(height: 3),
-          PoolBar(value: vm.hpFrac, height: 10, tick: vm.retreatPct),
+          // both pools refill at the x4 refill boost while below Max (03-Economy): the boost sheen
+          PoolBar(value: vm.hpFrac, height: 10, tick: vm.retreatPct, boost: vm.hpFrac < 1, warn: warn),
           const SizedBox(height: 3),
-          PoolBar(value: vm.qiFrac, height: 6, tone: BarTone.qi),
+          PoolBar(value: vm.qiFrac, height: 6, tone: BarTone.qi, boost: vm.qiFrac < 1),
         ]),
         if (vm.heroStatus.isNotEmpty) Positioned(right: -26, top: 16, child: _StatusRow(vm.heroStatus, vertical: true)),
       ]));
@@ -768,3 +806,21 @@ class _LootSlot extends StatelessWidget {
       );
 }
 
+
+/// The retreat's warning: a soft red vignette over the stage (clear centre, red at the edges), its
+/// strength the beat's pulse.
+class _Vignette extends CustomPainter {
+  final double k;
+  const _Vignette(this.k);
+  @override
+  void paint(Canvas c, Size s) {
+    final r = Offset.zero & s;
+    c.drawRect(r, Paint()
+      ..shader = RadialGradient(center: const Alignment(-.3, -.3), radius: 1.1,
+          colors: [const Color(0x00C81E14), Color.fromRGBO(200, 30, 20, .16 * k), Color.fromRGBO(170, 16, 10, .62 * k)],
+          stops: const [.38, .68, 1]).createShader(r));
+  }
+
+  @override
+  bool shouldRepaint(_Vignette o) => o.k != k;
+}

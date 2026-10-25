@@ -65,15 +65,16 @@ class F66Menu extends StatelessWidget {
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _close, child: const ColoredBox(color: Color(0xB3100608)))),
       // the fan that opened this, lit above the dim
-      Positioned(left: 326, top: -6, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
+      Positioned(left: 316, top: 3, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
           child: const RadialGlow(width: 70, height: 70, colors: [Color(0xE6FFE08A), Color(0x00FFE08A)]))))),
-      Positioned(left: 332, top: 0, child: MenuButton(label: t.menu, onTap: _close)),
+      Positioned(left: 322, top: 9, child: MenuButton(label: t.menu, onTap: _close)),
 
-      Positioned(left: 14, top: 76, width: 362, height: 556, child: Semantics(label: t.menu, child: Stack(clipBehavior: Clip.none, children: [
+      Positioned(left: 14, top: 85, width: 362, height: 556, child: Semantics(label: t.menu, child: Stack(clipBehavior: Clip.none, children: [
         Positioned(right: 16, top: -14, child: CustomPaint(size: const Size(24, 14), painter: _Pointer())),
         Positioned.fill(child: KitWindow(width: 362, height: 556, child: const SizedBox())),
-        Positioned(right: -10, top: -10, child: RoundButton(RoundKind.close, onTap: _close, semantics: t.mClose)),
-        const Positioned(left: -8, top: -8, child: Seal('目录', size: 44, fontSize: 17)),
+        // the close and the seal stay 12 px inside the screen (rounded display corners)
+        Positioned(right: -2, top: -10, child: RoundButton(RoundKind.close, onTap: _close, semantics: t.mClose)),
+        const Positioned(left: -2, top: -8, child: Seal('目录', size: 44, fontSize: 17)),
         Positioned(left: 46, top: 14, child: St(t.menu, size: 21)),
         Positioned(left: 46, top: 40, child: Text(t.muSub, style: nunito(11, color: K.tanDim2, weight: FontWeight.w800, height: 1))),
 

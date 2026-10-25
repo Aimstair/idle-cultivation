@@ -32,10 +32,14 @@ void main() {
               expect(it.stats['dmg']!, inInclusiveRange(lo - 1e-3, hi + 1e-3), reason: '${d.id} $r');
               if (d.swordType == 'saber') expect(it.stats['critDmg'], closeTo(0.20 + 0.05 * (t - 1), 1e-9));
             case ItemKind.robe:
-              expect(it.stats['hp']!, inInclusiveRange(60 * scale * mainRoll[i][0] - 1, 60 * scale * mainRoll[i][1] + 1));
-              expect(it.stats['def']!, closeTo(6 * scale, 0.1));
+              // HP, DEF and ATK in game units (x Balance.unit); SPD is not an amount
+              // rolls round at the workbook grain: 1 unit for HP, 0.1 unit for DEF and ATK
+              const u = Balance.unit;
+              expect(it.stats['hp']!, inInclusiveRange(60 * u * scale * mainRoll[i][0] - u / 2, 60 * u * scale * mainRoll[i][1] + u / 2));
+              expect(it.stats['hp']! % u, 0);
+              expect(it.stats['def']!, closeTo(6 * u * scale, 0.05 * u + 1e-6));
             case ItemKind.bracers:
-              expect(it.stats['atk']!, inInclusiveRange(5 * scale * mainRoll[i][0] - 0.1, 5 * scale * mainRoll[i][1] + 0.1));
+              expect(it.stats['atk']!, inInclusiveRange(5 * Balance.unit * scale * mainRoll[i][0] - 0.05 * Balance.unit, 5 * Balance.unit * scale * mainRoll[i][1] + 0.05 * Balance.unit));
               expect(it.stats['crit'], 0.01);
             case ItemKind.boots:
               expect(it.stats['spd']!, inInclusiveRange(3 * scale * mainRoll[i][0] - 0.1, 3 * scale * mainRoll[i][1] + 0.1));

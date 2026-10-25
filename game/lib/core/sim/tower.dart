@@ -88,7 +88,7 @@ extension SimTower on Sim {
     if (!towerUnlocked) return 'Reach ${Balance.realmNames[towerRealm]} $towerLevel';
     if (trib != null) return 'The Heavens are striking';
     if (cr.run != null) return 'Leave the dungeon first';
-    if (s.hp <= 1) return 'Train first';
+    if (s.hp <= hpLeftOnFail) return 'Train first';
     return null;
   }
 
@@ -166,8 +166,8 @@ extension SimTower on Sim {
           r = FightResult.timeout;
           break;
         }
-        _addHp(temperNow * baseRegen * combatTick, false);
-        _addQi(qiRateNow * baseRegen * combatTick, false);
+        _vesselHp(temperNow * baseRegen, false, combatTick); // base regen, boosted while below Max
+        _vesselQi(qiRateNow * baseRegen, false, combatTick);
         for (final k in s.artCd.keys.toList()) {
           s.artCd[k] = math.max(0, s.artCd[k]! - combatTick);
         }

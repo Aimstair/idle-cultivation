@@ -69,7 +69,7 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Worldwide launch on **Google Play (Android) first**; the Apple App Store follows later (decided 2026-10-21)
 - **Beta KPI gates to proceed to launch:** D1 ≥ 40%, D7 ≥ 15%, crash-free ≥ 99.5%.
 - **Launch KPI targets:** D1 45%, D7 18%, D30 7%, ARPDAU ≥ $0.08.
-- **Content at launch:** realms 1–8 (Meridian Opening → Void Breaking), reached around day 40 by a typical player and day 22 by the fastest, on the recommended rebirth route ([03-Economy](03-Economy.md)), then VB levels and rebirth loops until Mahayana ships about a month after launch. That covers the D30 target.
+- **Content at launch:** realms 1–8 (Meridian Opening → Void Breaking), reached around day 23 by a typical player and day 12.5 by the fastest (day 40 / 22 before the ×4 refill boost of 2026-10-25), on the recommended rebirth route ([03-Economy](03-Economy.md)), then VB levels and rebirth loops until Mahayana ships about a month after launch. That covers the D30 target.
 
 ## M3: Post-launch (ongoing, ~6-week update cadence)
 - [ ] Sects (guilds): sect shop, co-op boss (async), Friends list + gifts, Sect-owned Meditation Site

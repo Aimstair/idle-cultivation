@@ -9,6 +9,8 @@ import '../../../core/data.dart';
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
+import '../../play_view.dart';
+import '../modals/toast_center.dart';
 
 /// A sample dungeon result for F18 (the board clears D2, which is M2 content).
 class FixtureRun {
@@ -36,6 +38,12 @@ class M1Fixture {
   static const _battle = M1Fixture('F10', kpm: '7.2', sph: '17.3K', dph: '38', retreat: '~14m', kills: '36');
   static final _all = <String, M1Fixture>{
     'F10': _battle,
+    // the retreat, the way back, the boss entrance and Battle's toasts (play_view.dart), each held at
+    // `&fxAt=` seconds (defaults below): F10R the warning beat, F10W the ink wipe covering, F02R Train
+    // recovering, F02K the way back's beat, F01R the Hub resting, F10B the boss entrance, F10T a seal
+    // strip, a fight callout and a kill gain on Battle
+    for (final b in const ['F10R', 'F10W', 'F02R', 'F02K', 'F01R', 'F10B', 'F10T'])
+      b: M1Fixture(b, kpm: '7.2', sph: '17.3K', dph: '38', retreat: '~14m', kills: '36'),
     'F11': const M1Fixture('F11', kpm: '7.2', sph: '17.3K', dph: '38', retreat: '~14m', kills: '36', openSettings: true),
     'F12': const M1Fixture('F12'),
     'F13': const M1Fixture('F13', kpm: '7.2', showM2: true),
@@ -71,8 +79,8 @@ class M1Fixture {
     final st = GameState()
       ..realm = 4
       ..level = 4
-      ..qiMax = 462e3
-      ..qi = 296e3
+      ..qiMax = 462e3 * Balance.unit
+      ..qi = 296e3 * Balance.unit
       ..bodyStage = 1
       ..bodyLayer = 6
       ..stones = 48200
@@ -96,12 +104,13 @@ class M1Fixture {
     st.mapIdx = 5;
     st.towerFloor = 12; // F14: "Trial Tower · Floor 12"
     st.zone = 1;
-    st.hpMax = 19.1e3;
+    st.hpMax = 19.1e3 * Balance.unit;
     st.hp = st.hpMax * .71;
     g.state = st;
     final sim = Sim(st)..clock = () => fixedClockMs;
     g.sim = sim;
-    sim.addItem('healing_pill', count: 12);
+    // (no Healing Pills with &retreatIn=: their auto-use would heal the hero over the retreat point)
+    if (Uri.base.queryParameters['retreatIn'] == null) sim.addItem('healing_pill', count: 12);
     st.dungeonStars['d1'] = [3, 3, 2, 1, 0];
     g.timeScale = live ? 1 : 0;
     // the fight in progress: Storm Mantis at 48% HP (F11)
@@ -117,7 +126,62 @@ class M1Fixture {
         {'id': 'spirit_crystal', 'r': Rarity.mortal.index, 'n': 2, 'fresh': -99},
         {'id': 'bracers_t3', 'r': Rarity.earth.index, 'n': 1, 'fresh': -99},
       ]);
+    final fxAt = double.tryParse(Uri.base.queryParameters['fxAt'] ?? '');
+    // `&hp=0.32&live=1`: start the live fight near the retreat point (to watch the real retreat)
+    final hpAt = double.tryParse(Uri.base.queryParameters['hp'] ?? '');
+    if (hpAt != null) st.hp = st.hpMax * hpAt;
+    // `&live=1&retreatIn=3`: HP drops under the retreat point after 3 s (the real retreat, then Train);
+    // `&resume=0.4` brings the way back soon after
+    final retreatIn = double.tryParse(Uri.base.queryParameters['retreatIn'] ?? '');
+    final resume = double.tryParse(Uri.base.queryParameters['resume'] ?? '');
+    if (resume != null) st.resumePct = resume;
+    // `&live=1&bossReady=1`: Thunder Peak's zone 3 cleared, the boss button ready (tap it for the entrance)
+    if (Uri.base.queryParameters['bossReady'] == '1') {
+      st.mapWins['map06'] = [20, 20, 20];
+      st.zone = 2;
+      st.farmMode = Uri.base.queryParameters['auto'] != '1'; // &auto=1: Auto-Advance steps into the boss by itself
+    }
+    if (retreatIn != null) {
+      var t = 0.0;
+      g.debugTick = (dt) {
+        if (t < retreatIn && (t += dt) >= retreatIn) g.state.hp = g.state.hpMax * .2;
+      };
+    }
+    void retreatStrip() => g.modals.toasts.push(SealToast(ToastTier.setback, '傷', 'Low HP · retreating', key: 'retreat'))
+      ..sticky = true
+      ..shown = DateTime.now().subtract(const Duration(seconds: 1));
+    void recovering(double hp) {
+      st
+        ..activity = Activity.train
+        ..routineReturnToBattle = true
+        ..hp = st.hpMax * hp;
+      sim.enemy = null;
+    }
     switch (board) {
+      case 'F10R' || 'F10W':
+        recovering(.27);
+        retreatStrip();
+        g.view.debugHold(PlayFx.retreat, PlayKey.battle, fxAt ?? (board == 'F10R' ? .4 : 1.2));
+      case 'F02R':
+        recovering(.58);
+      case 'F02K':
+        recovering(.8);
+        st
+          ..activity = Activity.battle
+          ..routineReturnToBattle = false;
+        g.view.debugHold(PlayFx.back, PlayKey.train, fxAt ?? .3);
+      case 'F01R':
+        recovering(.44);
+        st.activity = Activity.meditate;
+      case 'F10B':
+        st.mapWins['map06'] = [20, 20, 20];
+        st.zone = 2;
+        g.bossIntro = BossIntro(maps[5].boss, maps[5].name)..freezeAt = fxAt ?? 2.6;
+      case 'F10T':
+        g.modals.toasts.notice({'kind': 'zone', 'text': 'Zone cleared', 'zone': 2, 'label': 'Zone 2 cleared'});
+        g.modals.toasts.queue.first
+          ..sticky = true
+          ..shown = DateTime.now().subtract(const Duration(seconds: 1));
       case 'F12':
         g.initialRoute = '/map';
       case 'F13':
@@ -136,7 +200,7 @@ class M1Fixture {
         sim.enemy = null;
         g.initialRoute = '/map/unlock/6';
       case 'F17':
-        st.hp = 16.4e3;
+        st.hp = 16.4e3 * Balance.unit;
         g.initialRoute = '/dungeons';
       case 'F18':
         st.hp = st.hpMax * .64;

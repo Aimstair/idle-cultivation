@@ -69,7 +69,7 @@ class _F38State extends State<F38PetDetail> {
           if (p == null || d == null) {
             return Stack(children: [
               ...lifeBackdrop(petsBg, dim: const Color(0x8016121A)),
-              Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.ptBackToPets)),
+              Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.ptBackToPets)),
               Center(child: Text(t.ptNotOwned, style: nunito(13, color: K.muted))),
             ]);
           }
@@ -78,13 +78,13 @@ class _F38State extends State<F38PetDetail> {
           final qty = math.max(1, math.min(_qty, math.max(1, sim.count(food))));
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop(petsBg, dim: const Color(0x8016121A)),
-            Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.ptBackToPets)),
+            Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.ptBackToPets)),
             Positioned(left: 60, top: 11, child: Seal(d.hanzi.isNotEmpty && p.stage == 1 ? d.hanzi : '灵兽', size: 44, fontSize: 17)),
             Positioned(left: 112, top: 22, right: 96, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: St(d.name(p.stage), size: 21))),
-            Positioned(right: 10, top: 12, child: pill([KitImage(Art.ui('items/materials/beast_core'), width: 20, height: 20),
+            Positioned(right: 14, top: 14, child: pill([KitImage(Art.ui('items/materials/beast_core'), width: 20, height: 20),
               pillText(fmtInt(sim.count(foods[1]).toDouble()), color: K.goldEdge)], height: 22)),
-            Positioned(right: 10, top: 38, child: pill([_bowl(18), pillText(fmtInt(sim.count(food).toDouble()), color: K.goldEdge)], height: 22)),
+            Positioned(right: 14, top: 40, child: pill([_bowl(18), pillText(fmtInt(sim.count(food).toDouble()), color: K.goldEdge)], height: 22)),
             // the pet on its spring stone
             ...springStone(aura: const Offset(60, 70), auraSize: 270, halo: const Offset(98, 106), haloSize: 194, halo2: const Offset(116, 124),
                 halo2Size: 158, stone: const Offset(45, 248), stoneW: 300,
@@ -93,8 +93,8 @@ class _F38State extends State<F38PetDetail> {
             Positioned(left: 150, top: 258, child: stonePulse(90, 28)),
             Positioned(left: 12, top: 76, width: 64, child: _leftColumn(t, d, p)),
             // the evolution line
-            Positioned(right: 12, top: 72, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
-            for (var st = 1; st <= 3; st++) Positioned(right: 10, top: 88 + 64.0 * (st - 1), width: 66, height: 58, child: _stage(t, d, p, st)),
+            Positioned(right: 16, top: 72, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
+            for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 88 + 64.0 * (st - 1), width: 66, height: 58, child: _stage(t, d, p, st)), // board right 10
             Positioned(left: 0, right: 0, top: 296, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               mini(t.ptStageOf('${p.stage}'), kind: MiniKind.gold),
               const SizedBox(width: 4),

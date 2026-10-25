@@ -55,9 +55,9 @@ The **"All"** element (Heaven's Gate) rotates every 20 s through the five elemen
 - Combat arts spend **your cultivation Qi**: the same pool shown on the Cultivate screen ([02-Systems §0](../02-Systems.md)). "Qi Pool" in older text means **Max Qi**.
 - In battle, Qi only gets **base regen** (10% of the Meditate rate, [02-Systems §0](../02-Systems.md)). Qi carries over between fights. It refills properly only while **Meditating** (or with Qi Recovery Pills). Any Qi spent here means meditation time later before Max Qi can grow again.
 - Combat arts auto-cast in **slot priority order** when they are off cooldown **and** affordable. Otherwise the unit does a basic attack.
-- Cost: **0.015–0.05% of Max Qi** per cast ([06-Techniques](06-Techniques.md); the old 3–10% ÷ 200, retuned 2026-10-22). Cooldowns are 4–15 s.
+- Cost: **2% of Max Qi per cast for T1 arts, 3% for T2, 4% for T3** ([06-Techniques](06-Techniques.md); retuned 2026-10-25, was 0.015–0.05% from 2026-10-22). Cooldowns are 4–15 s.
 - Players can set each slot to **Auto / Hold for Boss / Off**.
-- **Qi floor (setting, default 0%):** arts set to Auto stop casting below this % of Max Qi. Set it to 100% to never spend Qi in battle, which saves meditation time later but lowers kill speed ([02-Systems §3](../02-Systems.md)). **Decided 2026-10-22:** the default stays 0% and arts stay on Auto; the art costs are tuned so this default meets the [03-Economy](../03-Economy.md) pacing targets (two arts on Auto cost about the Battle base regen in Golden Core).
+- **Qi floor (setting, default 25%):** arts set to Auto stop casting below this % of Max Qi. Set it to 100% to never spend Qi in battle, which saves meditation time later but lowers kill speed ([02-Systems §3](../02-Systems.md)). **Decided 2026-10-25 (user: at ~1 Qi a cast arts never needed replenishing):** costs are 2–4% of Max Qi and the default floor is 25%, so arts on Auto drain the pool to the floor during a Battle step and a Meditate step refills it. Saves still on the old default 0% move to 25%.
 
 ## A6. Status Effects
 | Effect | Behavior | Stacks | Typical duration |
@@ -129,7 +129,7 @@ Routine cycle (e.g. Battle → Train → repeat):
 
 killsPerMin  = 60 / fightTime × winRate × uptime
 ```
-- **Qi:** arts spend Qi (minus Qi base regen) until the Qi floor, then stop. That lowers DPS for the rest of the Battle step. A Meditate step later refills it before Max Qi can grow. At the 2026-10-22 costs the Battle base regen (10% of the Qi rate) covers two arts in Foundation Establishment and about matches them in Golden Core, so a Battle step drains little of the pool.
+- **Qi:** arts spend Qi (minus Qi base regen) until the Qi floor, then stop. That lowers DPS for the rest of the Battle step. A Meditate step later refills it before Max Qi can grow. At the 2026-10-25 costs (2–4% a cast) two arts on Auto reach the 25% floor within a Battle step, so the following Meditate step refills up to 75% of the pool before Max Qi grows again.
 - **Growth** only happens in **Train/Meditate** steps, after the pool is full. Battle steps never grow anything.
 - **Healer pets** reduce `dmgPerFight`, so they are the main way to lengthen Battle steps and raise uptime.
 - **No Routine:** the cultivator battles until the retreat point, then stops. The offline sim stops counting kills from that moment, and the return screen says "Retreated after 1h 12m".

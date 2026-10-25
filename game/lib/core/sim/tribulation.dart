@@ -43,7 +43,7 @@ class TribulationPreview {
       required this.healingPills, required this.bodyWeak, required this.cooldown});
 
   double get totalDamage => strikeDamage.fold(0, (a, b) => a + b);
-  bool get hpFull => hp >= maxHp - 1e-6;
+  bool get hpFull => hp >= maxHp - poolEps;
 }
 
 TribRating tribRatingFor(double p) =>

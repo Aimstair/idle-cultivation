@@ -72,7 +72,7 @@ class _F54QuestsState extends State<F54Quests> {
 
   // ------------------------------------------------------------------ chrome
   List<Widget> _header(BuildContext context, L10n t) => [
-        Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
+        Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
         const Positioned(left: 60, top: 11, child: Seal('任务', size: 42, fontSize: 16.5)),
         Positioned(left: 112, top: 22, child: St(t.qsTitle, size: 21)),
         if (tab == QuestTab.honours)

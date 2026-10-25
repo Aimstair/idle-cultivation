@@ -154,11 +154,11 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
             filter: burst ? null : grayBright(.6, .72))),
         if (!burst) Positioned(left: ground.dx + 12, top: ground.dy - 30, child: KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22)),
         if (burst) ...[
-          Positioned(left: ground.dx - 75, top: ground.dy + 42, width: 150, child: _plaque(t.mpGroundUnlocked)),
-          Positioned(left: ground.dx - 150, top: ground.dy + 72, width: 220, child: St.thin(
+          Positioned(left: (ground.dx - 75).clamp(12.0, 228.0), top: ground.dy + 42, width: 150, child: _plaque(t.mpGroundUnlocked)),
+          Positioned(left: (ground.dx - 150).clamp(12.0, 158.0), top: ground.dy + 72, width: 220, child: St.thin(
               '${gd.name} · ${gd.meditate ? t.tileCultivate : t.tileTrain} ${fmtMult(sim.groundEffMult(gd))}', size: 11, color: K.vioText, align: TextAlign.right)),
         ] else
-          Positioned(left: ground.dx - 145, top: ground.dy + 34, width: 210, child: RegionBanner(width: 210,
+          Positioned(left: (ground.dx - 145).clamp(12.0, 168.0), top: ground.dy + 34, width: 210, child: RegionBanner(width: 210, // 12 px from the edges
               child: FittedBox(fit: BoxFit.scaleDown, child: St(gd.name, size: 11.5, color: K.muted)))),
       ],
       // zone nodes, all cleared
@@ -178,7 +178,7 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
       if (beat1)
         Positioned(left: 0, right: 0, top: 13, child: Center(child: _pill([KitImage(vm.elemIcon(m.element), width: 24, height: 24), St(m.name, size: 16)])))
       else
-        Positioned(left: 12, top: 14, child: _pill([const Beads(3, size: 13, glowLast: true), const SizedBox(width: 4), St(t.mpMapComplete(m.name), size: 12.5)])),
+        Positioned(left: 16, top: 16, child: _pill([const Beads(3, size: 13, glowLast: true), const SizedBox(width: 4), St(t.mpMapComplete(m.name), size: 12.5)])),
     ]));
   }
 
@@ -188,7 +188,7 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
           Text(glyph, style: brush(20, color: const Color(0xFF0E3A2C))),
         ]))),
         Positioned(left: c.dx + 10, top: c.dy - 30, child: const MiniBeatSeal()),
-        Positioned(left: c.dx - 85, top: c.dy + 30, child: RegionBanner(width: 170, child: St(name, size: 12))),
+        Positioned(left: (c.dx - 85).clamp(12.0, 208.0), top: c.dy + 30, child: RegionBanner(width: 170, child: St(name, size: 12))),
       ];
 
   Widget _pill(List<Widget> kids) => Container(

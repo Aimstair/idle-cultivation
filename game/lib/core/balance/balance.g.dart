@@ -6,6 +6,14 @@ part of '../data.dart';
 
 abstract final class Balance {
   // ---- Inputs: global constants
+  /// Unit scale (Inputs B33, 2026-10-25): every Qi, Tempering and HP amount is x this (big numbers).
+  /// realmBase, realmRate, bodyBase and temperBaseRate below already include it; days don't change.
+  static const unit = 100.0;
+  /// Tempering rate per second at Copper Skin 1 before EXT_body (B59 x unit); x4 per stage, x1.10 per layer.
+  static const temperBaseRate = 100.0;
+  /// Refill boost (Inputs B60, 2026-10-25): every rate-driven refill (Meditate, Train, base regen) runs
+  /// x this while the pool is below Max, then 1x at full; growth past full is never boosted.
+  static const refillBoost = 4.0;
   /// Qi/Tempering work per level grows x1.15 (Inputs B4, 03-Economy).
   static const costGrowth = 1.15;
   /// Qi/Tempering rate per level grows x1.10 (B5).
@@ -50,23 +58,23 @@ abstract final class Balance {
   static const realmIds = <String>["MO", "QC", "QS", "FE", "GC", "NS", "SF", "VB", "MA", "GA"];
   static const realmNames = <String>["Meridian Opening", "Qi Condensation", "Qi Sea", "Foundation Establishment", "Golden Core", "Nascent Soul", "Soul Formation", "Void Breaking", "Mahayana", "Great Ascension"];
   /// BASE[R]: Qi work of level 1.
-  static const realmBase = <double>[15.0, 50.0, 250.0, 12000.0, 400000.0, 15000000.0, 350000000.0, 3000000000.0, 27000000000.0, 460000000000.0];
+  static const realmBase = <double>[1500.0, 5000.0, 25000.0, 1200000.0, 40000000.0, 1500000000.0, 35000000000.0, 300000000000.0, 2700000000000.0, 46000000000000.0];
   /// REALM_RATE[R].
-  static const realmRate = <double>[0.6, 1.0, 2.0, 5.0, 25.0, 125.0, 625.0, 3125.0, 15625.0, 78125.0];
+  static const realmRate = <double>[60.0, 100.0, 200.0, 500.0, 2500.0, 12500.0, 62500.0, 312500.0, 1562500.0, 7812500.0];
   /// Rebirth: REALM_GAIN[R] (stacking, 03-Economy).
   static const realmGain = <double>[0.0, 0.0, 0.0, 0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0];
   /// Karma added by reaching the realm (M2).
   static const realmKarma = <double>[0.0, 0.0, 0.0, 0.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0];
   /// Target first-reach day on the recommended rebirth route (typical / fastest).
-  static const realmTargetDayTypical = <double>[0.0, 0.02, 0.05, 0.15, 1.1, 8.0, 27.0, 40.0, 54.0, 110.0];
-  static const realmTargetDayFastest = <double>[0.0, 0.01, 0.03, 0.08, 0.6, 4.3, 14.5, 22.0, 29.0, 60.0];
+  static const realmTargetDayTypical = <double>[0.0, 0.01, 0.03, 0.08, 0.7, 4.5, 14.6, 23.0, 31.0, 110.0];
+  static const realmTargetDayFastest = <double>[0.0, 0.01, 0.02, 0.05, 0.4, 2.5, 8.0, 12.5, 17.0, 60.0];
   /// EXT used in pacing (EXT_Budget: ground x Talisman x method x achievements x element match).
   static const extBudget = <double>[1.0, 1.1550000000000002, 1.176494, 1.988415, 2.8868994000000003, 4.26888, 7.824173499999999, 13.763200000000001, 26.545455750000002, 57.65760000000001];
 
   // ---- body stages (Inputs rows 50-56), index 0 = Copper Skin
   static const bodyStageNames = <String>["Copper Skin", "Iron Bone", "Silver Marrow", "Jade Flesh", "Golden Body", "Diamond Vajra Body", "Immortal Body"];
   /// BODY_BASE[S]: Tempering work of layer 1.
-  static const bodyBase = <double>[400.0, 12500.0, 1100000.0, 29000000.0, 290000000.0, 3200000000.0, 21000000000.0];
+  static const bodyBase = <double>[40000.0, 1250000.0, 110000000.0, 2900000000.0, 29000000000.0, 320000000000.0, 2100000000000.0];
   /// EXT_body assumed in pacing (baths, Ring, Training Ground, mastery).
   static const extBody = <double>[1.0, 1.5, 2.5, 4.0, 6.0, 9.0, 13.0];
   /// Rebirth: STAGE_GAIN[S].

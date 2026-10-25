@@ -5830,30 +5830,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String bvZoneCleared(String zone) {
-    return '$zone cleared!';
-  }
-
-  @override
-  String bvBossAwakens(String boss) {
-    return '$boss awakens!';
-  }
-
-  @override
-  String bvBossRises(String boss) {
-    return '$boss rises!';
-  }
-
-  @override
-  String get bvRetreatBanner => 'Retreat · Train to full';
-
-  @override
-  String get bvRetreatRestBanner => 'Retreat · Rest to full';
-
-  @override
-  String get bvDefeated => 'Defeated';
-
-  @override
   String get bvMiss => 'Miss';
 
   @override
@@ -5897,11 +5873,6 @@ class L10nEn extends L10n {
 
   @override
   String get bvAdds => 'Adds';
-
-  @override
-  String bvStonesFloat(String stones) {
-    return '+$stones stones';
-  }
 
   @override
   String bvWave(String wave) {
@@ -8602,4 +8573,55 @@ class L10nEn extends L10n {
   @override
   String get bvHealerNoneYet =>
       'Put a healer (Jade Rabbit, Star Whale Calf) in the active slot: it heals in battle and pushes your retreat back.';
+
+  @override
+  String get bvRetreatToast => 'Low HP · retreating';
+
+  @override
+  String get bvRetreatToastLabel => 'Low HP, retreating to recover';
+
+  @override
+  String get pvRecovering => 'Recovering';
+
+  @override
+  String get pvResting => 'Resting';
+
+  @override
+  String get pvToBattle => 'To battle!';
+
+  @override
+  String rcBackAt(String pct) {
+    return 'Back to battle at $pct%';
+  }
+
+  @override
+  String get rcReady => 'Back to battle!';
+
+  @override
+  String rcLabel(String now, String pct) {
+    return 'Recovering, HP $now%, back to battle at $pct%';
+  }
+
+  @override
+  String rcResume(String pct) {
+    return 'Resume $pct%';
+  }
+
+  @override
+  String biBossOf(String place) {
+    return 'Boss of $place';
+  }
+
+  @override
+  String biGuardianOf(String place) {
+    return 'Guardian of $place';
+  }
+
+  @override
+  String get biTapSkip => 'Tap to skip';
+
+  @override
+  String biLabel(String boss, String title) {
+    return '$boss appears. $title';
+  }
 }

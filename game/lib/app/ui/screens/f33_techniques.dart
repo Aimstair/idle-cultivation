@@ -71,11 +71,11 @@ class _F33TechniquesState extends State<F33Techniques> {
     final methodSlot2 = unlockById('method_slot_2');
     return [
       // header chips
-      Positioned(right: 10, top: 11, child: Semantics(label: t.chComprehensionLabel('$comp'), child: KitPill(children: [
+      Positioned(right: 14, top: 14, child: Semantics(label: t.chComprehensionLabel('$comp'), child: KitPill(children: [
         KitImage(Art.ui('items/techniques/res_comprehension'), width: 18, height: 18),
         Text('$comp', style: baloo(12, color: K.goldEdge)),
       ]))),
-      Positioned(right: 10, top: 37, child: Pressable(
+      Positioned(right: 14, top: 40, child: Pressable(
         sink: 0,
         semantics: t.chFragmentsLabel('${sim.fragments}', '$fragmentsPerManual'),
         onTap: () {
@@ -482,8 +482,9 @@ class _F33TechniquesState extends State<F33Techniques> {
   }
 }
 
-/// Art costs are tiny shares of Max Qi (0.015%…0.05%): show up to 3 decimals.
+/// Art costs are shares of Max Qi (2-6% since 2026-10-25; a cost cut can take them below 1%).
 String artPct(double f) {
   final p = f * 100;
-  return '${p >= 1 ? p.toStringAsFixed(0) : p.toStringAsFixed(3).replaceFirst(RegExp(r'0+$'), '')}%';
+  final txt = p >= 1 ? p.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '') : p.toStringAsFixed(3).replaceFirst(RegExp(r'0+$'), '');
+  return '$txt%'; // 2%, 2.25%, 1.9% (a Talisman's cost cut)
 }

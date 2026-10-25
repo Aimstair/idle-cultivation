@@ -32,7 +32,7 @@ class _F21State extends State<F21Tribulation> {
   /// The preview runs a small Monte Carlo: recompute only when its inputs move.
   TribulationPreview? get preview {
     final s = g.state, sim = g.sim;
-    final k = '${s.tribPending}|${(s.hp / 50).round()}|${sim.hpMaxEff.round()}|${sim.count(healingPill)}|${sim.count(lightningWardPill)}|${sim.def.round()}';
+    final k = '${s.tribPending}|${(s.hp / (50 * Balance.unit)).round()}|${sim.hpMaxEff.round()}|${sim.count(healingPill)}|${sim.count(lightningWardPill)}|${sim.def.round()}';
     if (k != _key) {
       _key = k;
       _p = sim.tribulationPreview();
@@ -111,7 +111,7 @@ class _F21State extends State<F21Tribulation> {
             const SizedBox(width: 24),
           ])),
           _askRow('kit/rarity/stat_hp', t.tribMaxHp, fmtNum(p.recHp), fmtNum(p.maxHp), ok[0]),
-          _askRow('kit/rarity/stat_def', 'DEF', fmtInt(p.recDef), fmtInt(p.defense), ok[1]),
+          _askRow('kit/rarity/stat_def', 'DEF', fmtNum(p.recDef), fmtNum(p.defense), ok[1]),
           _askRow('kit/status/st_shield', t.tribResist, pct(p.recResist), pct(p.resist), ok[2]),
           SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: Text(
               resistLine.isEmpty ? t.tribDamageOnly(fmtNum(p.totalDamage)) : t.tribResistLine(resistLine, fmtNum(p.totalDamage)),

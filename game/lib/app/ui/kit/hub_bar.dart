@@ -1,7 +1,8 @@
 // The Hub top bar (F01/F02, 14-UI-Tutorial §1.2): the profile scroll plate (portrait window, brush +
 // English name, realm, the realm seal hanging off its corner; no progress bar), the Spirit Stone and
-// Jade bars, and the Menu fan. Exact board geometry: plate at (2, 3) 214 x 72, bars at (222, 8) and
-// (222, 40) 108 x 26, Menu at (332, 0) 56 x 70.
+// Jade bars, and the Menu fan. Board geometry: plate at (2, 3) 214 x 72, bars at (222, 8) and
+// (222, 40) 108 x 26, Menu at (332, 0) 56 x 70; on phones the bar sits 9 px lower and 12 px in from
+// each side (rounded display corners and the cover crop), so the bars are 96 wide (hubTopBar).
 
 import 'package:flutter/widgets.dart';
 import 'ambient.dart';
@@ -45,7 +46,7 @@ class ProfilePlate extends StatelessWidget {
             ])),
             Positioned(left: 77, top: 41, width: 126, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: St(realm, size: 13.5, color: K.goldEdge))),
-            Positioned(left: -1, top: 46, child: MiniSeal(realmSeal)),
+            Positioned(left: 0, top: 46, child: MiniSeal(realmSeal)),
           ]),
         ),
       );
@@ -61,10 +62,12 @@ class CurrencyBar extends StatelessWidget {
   final bool whole;
   final VoidCallback? onPlus;
   final String plusLabel;
-  const CurrencyBar({super.key, required this.coin, this.value = '', this.amount, this.whole = false, this.onPlus, this.plusLabel = ''});
+  final double width;
+  const CurrencyBar({super.key, required this.coin, this.value = '', this.amount, this.whole = false, this.onPlus, this.plusLabel = '',
+      this.width = 108});
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: 108,
+        width: width,
         height: 26,
         child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
@@ -105,9 +108,10 @@ class TopBarData {
 /// The whole Hub top bar, positioned for a 390-wide Stack. Returns a list of Positioned children.
 List<Widget> hubTopBar(TopBarData d, {VoidCallback? onProfile, VoidCallback? onJade, VoidCallback? onMenu,
     required String menuLabel, required String buyJadeLabel, required String profileLabel}) => [
-      Positioned(left: 2, top: 3, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
+      Positioned(left: 14, top: 12, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
           realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel)),
-      Positioned(left: 222, top: 8, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN)),
-      Positioned(left: 222, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade, plusLabel: buyJadeLabel)),
-      Positioned(left: 332, top: 0, child: MenuButton(label: menuLabel, onTap: onMenu)),
+      Positioned(left: 228, top: 17, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN, width: 96)),
+      Positioned(left: 228, top: 49, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade,
+          plusLabel: buyJadeLabel, width: 96)),
+      Positioned(left: 322, top: 9, child: MenuButton(label: menuLabel, onTap: onMenu)),
     ];

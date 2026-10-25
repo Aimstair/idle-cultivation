@@ -97,7 +97,7 @@ class F64Tutorial extends StatelessWidget {
           final up = k < .12 ? 6 * k / .12 : 6 + 58 * (k - .12) / .88;
           final op = k < .12 ? k / .12 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
           return Transform.translate(offset: Offset(0, -up), child: Opacity(opacity: op.clamp(0.0, 1.0),
-              child: St('+${fmtNum(g.sim.qiRateNow)}', size: 18, color: K.qi1)));
+              child: St('+${fmtGain(g.sim.qiRateNow)}', size: 18, color: K.qi1)));
         }))),
       ],
       if (sp.hand != null)

@@ -28,9 +28,11 @@ const bodyStages = <BodyStageDef>[
 /// The stage after the M1 ceiling (Silver Marrow 9), shown sealed.
 const bodyStageBeyond = BodyStageDef(3, 'jade', 'Jade Flesh', '', 1.4, {}, temperBonus: 0.10); // no hanzi in the docs yet
 
-const mortalBodyHp = 100.0;
-const mortalTemper = 1.0;
-const baseDef = 2.0;
+// Qi, Tempering and HP amounts are in game units: x Balance.unit (100, the big-numbers rescale of
+// 2026-10-25), so a Mortal Body has 100K HP and DEF 2K. Ratios and days are unchanged.
+const mortalBodyHp = 100.0 * Balance.unit;
+const mortalTemper = Balance.temperBaseRate;
+const baseDef = 2.0 * Balance.unit;
 
 double hpWork(int s, int layer) {
   final b = bodyStages[s].base;
@@ -46,7 +48,7 @@ double hpCap(int s, int layer) {
 double hpStartMax(int s) => hpCap(s, 1) / Balance.costGrowth;
 
 double temperRate(int s, int layer) =>
-    1.0 * math.pow(Balance.bodyStageRateStep, s) * math.pow(Balance.rateGrowth, layer - 1);
+    Balance.temperBaseRate * math.pow(Balance.bodyStageRateStep, s) * math.pow(Balance.rateGrowth, layer - 1);
 
 // ---------------------------------------------------------------- exercises (02-Body "Training Exercises")
 class ExerciseDef {

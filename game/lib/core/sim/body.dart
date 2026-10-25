@@ -14,7 +14,7 @@ extension SimBody on Sim {
     if (!bodyUnlocked) return BtStatus.locked;
     if (s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length) return BtStatus.nextMilestone;
     if (s.bodyLayer >= 9 && bodyGateMissing.isNotEmpty) return BtStatus.needPill;
-    return s.hp >= bodyCost - 1e-6 ? BtStatus.ready : BtStatus.short;
+    return s.hp >= bodyCost - poolEps ? BtStatus.ready : BtStatus.short;
   }
 
   /// Why the body plaque is blocked at the M1 ceiling (Silver Marrow 9 -> Jade Flesh), else null.
@@ -43,7 +43,7 @@ extension SimBody on Sim {
     final cost = bodyCost;
     if (st == BtStatus.short) {
       final had = s.hp;
-      s.hp = 1;
+      s.hp = hpLeftOnFail;
       s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
       emit('btFail', {'kind': 'body', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.internalInjury)});
       notice('injury', 'Internal Injury', {'detail': 'Internal Injury · not enough HP'});
@@ -57,7 +57,7 @@ extension SimBody on Sim {
     }
     bodyGateMaterials.forEach((k, v) => removeItem(k, v));
     final hpMax0 = hpMaxEff;
-    s.hp = math.max(1, s.hp - cost);
+    s.hp = math.max(hpLeftOnFail, s.hp - cost);
     s.bodyStage++;
     s.bodyLayer = 1;
     s.hpMax = math.max(s.hpMax, hpStartMax(s.bodyStage)); // Max never shrinks

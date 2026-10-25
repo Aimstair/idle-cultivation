@@ -88,7 +88,7 @@ class _F34BagState extends State<F34Bag> {
         ]),
       )),
       // sort
-      Positioned(right: 10, top: 10, child: Pressable(
+      Positioned(right: 14, top: 14, child: Pressable(
         semantics: t.chSortLabel(_sortName(t)),
         onTap: () {
           g.audio.sfx('ui_toggle');

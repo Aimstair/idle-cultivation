@@ -70,7 +70,9 @@ class _F13RegionState extends State<F13Region> {
   Offset _pinAt(GroundDef gd) {
     final i = gd.map - 1;
     final p = places.firstWhere((p) => p.map == i, orElse: () => places.first);
-    return p.at + (groundPinOffset[i] ?? const Offset(-74, -64));
+    final at = p.at + (groundPinOffset[i] ?? const Offset(-74, -64));
+    // pins and their chips stay 12+ px inside the screen (rounded phone corners)
+    return Offset(at.dx.clamp(38.0, 352.0), at.dy);
   }
 
   bool _placeOpen(Place p) => switch (p.kind) {
@@ -155,7 +157,7 @@ class _F13RegionState extends State<F13Region> {
           // header
           const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
-          Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackToPlane)),
+          Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackToPlane)),
           Positioned(left: 70, top: 10, width: 266, height: 44, child: Stack(clipBehavior: Clip.none, children: [
             RegionBanner(width: 266, height: 44, child: Padding(padding: const EdgeInsets.only(left: 16), child: Column(mainAxisSize: MainAxisSize.min, children: [
               FittedBox(fit: BoxFit.scaleDown, child: St(r.name, size: 15)),
@@ -165,7 +167,7 @@ class _F13RegionState extends State<F13Region> {
             ]))),
             Positioned(left: -14, top: 2, child: Seal(r.seal, size: 40, fontSize: 15)),
           ])),
-          Positioned(right: 8, top: 10, child: Pressable(onTap: () => soon(context, g, r.name), semantics: t.mpAbout,
+          Positioned(right: 12, top: 12, child: Pressable(onTap: () => soon(context, g, r.name), semantics: t.mpAbout,
               child: Medallion(size: 44, child: KitImage(Art.ui('kit/controls/btn_info'), width: 30, height: 30)))),
           // filters
           Positioned(left: 0, right: 0, top: 54, child: Semantics(label: t.mpShow, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -326,7 +328,9 @@ class _F13RegionState extends State<F13Region> {
         : p.kind == PlaceKind.tower
             ? at + const Offset(0, -112) // F14: the tower's plate floats above its pagoda
             : at + Offset(0, p.slot.isOdd ? 76 : 64);
-    out.add(Positioned(left: plateAt.dx - 120, top: plateAt.dy, width: 240, child: IgnorePointer(child: Column(children: [
+    // the plate keeps 12 px from the screen edges (rounded phone corners); its sub chip follows
+    final plateX = plateAt.dx.clamp(12 + w / 2, 378 - w / 2);
+    out.add(Positioned(left: plateX - 120, top: plateAt.dy, width: 240, child: IgnorePointer(child: Column(children: [
       NamePlate(name, width: w, fontSize: right ? 12.5 : 12, color: open ? K.white : K.muted, elemIcon: isMap ? vm.elemIcon(maps[p.map].element) : null),
       const SizedBox(height: 3),
       _sub(t, p, open),
@@ -424,6 +428,8 @@ class _F13RegionState extends State<F13Region> {
     final at = _pinAt(gd);
     final sealed = !sim.groundUsable(gd.id);
     final jade = gd.meditate;
+    final plateW = (gd.name.length * 7.6 + 50).clamp(150.0, 250.0);
+    final plateX = at.dx.clamp(12 + plateW / 2, 378 - plateW / 2); // 12 px from the screen edges
     final reqs = [
       if (!sim.groundRealmOk(gd)) t.mpRequires('${realmAbbr(gd.minRealm)} ${gd.minLevel}'),
       if (!sim.groundUnlocked(gd.id)) gd.bossName ?? '',
@@ -447,8 +453,8 @@ class _F13RegionState extends State<F13Region> {
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: St(fmtMult(sim.groundEffMult(gd)), size: 13, color: jade ? K.jade1 : K.vioText),
       ))),
-      Positioned(left: at.dx - 140, top: at.dy + 54, width: 280, child: IgnorePointer(child: Column(children: [
-        NamePlate(gd.name, width: (gd.name.length * 7.6 + 50).clamp(150.0, 250.0)),
+      Positioned(left: plateX - 140, top: at.dy + 54, width: 280, child: IgnorePointer(child: Column(children: [
+        NamePlate(gd.name, width: plateW),
         if (reqs.isNotEmpty) ...[
           const SizedBox(height: 3),
           MapSub(gradient: MapSub.red, border: K.rose, children: [St.thin(reqs.join(' · '), size: 10.5, color: K.hpText)]),

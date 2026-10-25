@@ -58,7 +58,7 @@ void main() {
       t += combatTick;
     }
     final cleared = sim.dungeonRun!.cleared;
-    sim.s.hp = -1;
+    sim.s.hp = -Balance.unit;
     while (sim.inDungeon && t < 500) {
       sim.step(combatTick);
       t += combatTick;

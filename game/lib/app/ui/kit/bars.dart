@@ -27,12 +27,14 @@ Color barGlow(BarTone t) => switch (t) {
     };
 
 /// `.bar`: a dark well with a gold rim (12 px + 2 px border), fill = [value] 0..1. The fill catches a
-/// slow sheen every ~6 s, and glows softly from 95 % (kit/ambient.dart).
+/// slow sheen every ~6 s, and glows softly from 95 % (kit/ambient.dart). [boost]: a Qi/HP pool
+/// refilling at the x4 refill boost gets the brighter, faster sheen.
 class KitBar extends StatelessWidget {
   final double value;
   final BarTone tone;
   final double height;
-  const KitBar(this.value, {super.key, this.tone = BarTone.gold, this.height = 12});
+  final bool boost;
+  const KitBar(this.value, {super.key, this.tone = BarTone.gold, this.height = 12, this.boost = false});
   @override
   Widget build(BuildContext context) {
     final v = value.clamp(0.0, 1.0), full = v >= .95;
@@ -53,7 +55,7 @@ class KitBar extends StatelessWidget {
             heightFactor: 1,
             child: Stack(fit: StackFit.expand, children: [
               DecoratedBox(decoration: BoxDecoration(gradient: barGradient(tone), borderRadius: BorderRadius.circular(5))),
-              if (v > 0) BarSheen(full: full),
+              if (v > 0) BarSheen(full: full, boost: boost),
             ]),
           ),
         ),
@@ -99,12 +101,16 @@ class PoolPillar extends StatelessWidget {
   /// The Hub Qi gauge has a soft cyan pulse around it; Train's HP gauge does not.
   final bool glow;
   final String semantics;
+  /// The pool is refilling at the x4 refill boost (2026-10-25): every pool below Max refills (the
+  /// activity's rate or base regen), so by default it is current < max.
+  final bool? boost;
   const PoolPillar({super.key, required this.current, required this.max, required this.qi, required this.width, required this.height,
-      this.glow = false, this.semantics = ''});
+      this.glow = false, this.semantics = '', this.boost});
 
   @override
   Widget build(BuildContext context) {
     final f = max <= 0 ? 0.0 : (current / max).clamp(0.0, 1.0);
+    final refilling = boost ?? (max > 0 && current < max * (1 - 1e-9));
     return Semantics(
       label: semantics,
       child: SizedBox(
@@ -132,8 +138,9 @@ class PoolPillar extends StatelessWidget {
                   Positioned(left: 0, right: 0, bottom: 0, height: box.maxHeight * f,
                       child: Stack(fit: StackFit.expand, children: [
                         DecoratedBox(decoration: BoxDecoration(gradient: qi ? KGrad.qiPillar : KGrad.hpPillar)),
-                        // a sheen rising up the pool every ~7 s; the brighten when full
-                        if (f > 0) BarSheen(vertical: true, full: f >= .95, period: 7),
+                        // a sheen rising up the pool every ~7 s; the brighten when full; while the pool refills
+                        // (x4 refill boost, 03-Economy) a brighter, faster sheen that eases back at full
+                        if (f > 0) BarSheen(vertical: true, full: f >= .95, boost: refilling, period: 7),
                       ])),
                   Positioned(left: 3, top: 0, bottom: 0, width: 3,
                       child: ColoredBox(color: qi ? const Color(0x80FFFFFF) : const Color(0x59FFFFFF))),

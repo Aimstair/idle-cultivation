@@ -13,6 +13,8 @@ import '../core/model.dart';
 import '../core/sim.dart';
 import 'audio.dart';
 import 'env.dart';
+import 'play_view.dart';
+import 'ui/modals/toast_center.dart' show SealToast, ToastTier;
 import 'services/prefs.dart';
 import 'services/save_store.dart';
 import 'ui/kit/sound.dart';
@@ -52,6 +54,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   double _lastSample = -1;
   // "+N" floats from taps on the cultivator (Hub and Train)
   final List<({DateTime at, double amount, String kind})> tapFloats = [];
+  /// What the play screen shows and the retreat / back-to-battle moves (play_view.dart).
+  final view = PlayView();
+  /// The boss entrance on Battle (play_view.dart), null when none runs.
+  BossIntro? bossIntro;
+  DateTime _introFiredAt = DateTime(0);
+  /// Board fixtures only: called every frame with the real dt (vm/m1_fixture.dart `&retreatIn=`).
+  void Function(double dt)? debugTick;
+  PlayKey? _lastShown;
 
   Future<void> init(TickerProvider vsync) async {
     WidgetsBinding.instance.addObserver(this);
@@ -106,7 +116,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   void syncAudioScene() {
     final path = router?.routeInformationProvider.value.uri.path ?? '/';
     final s = state;
-    final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle) || sim.inDungeon;
+    // the play screen's view (play_view.dart): a retreat keeps the battle music through its warning beat,
+    // then Train's (or the Hub's) as the ink wipe lands there; back to battle the same way
+    final shown = view.key(s, sim);
+    final battle = shown == PlayKey.battle;
+    // the boss music starts with the fight, after the entrance's war drums (stg_boss_intro)
+    final intro = bossIntro;
+    final bossNow = s.zone == 3 && (intro == null || intro.fired);
     final top = modals.modal?.board;
     final AudioScene scene;
     if (path.startsWith('/launch') || path.startsWith('/intro') || path.startsWith('/create')) {
@@ -118,9 +134,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     } else if (path.startsWith('/tower')) {
       scene = AudioScene.of('tower');
     } else if (battle) {
-      scene = AudioScene.of('battle', map: s.mapIdx + 1, boss: s.zone == 3, dungeon: sim.inDungeon);
+      scene = AudioScene.of('battle', map: s.mapIdx + 1, boss: bossNow, dungeon: sim.inDungeon);
     } else {
-      scene = AudioScene.of('hub', ground: s.activity == Activity.train ? s.trainGround : s.meditateGround);
+      scene = AudioScene.of('hub', ground: shown == PlayKey.train ? s.trainGround : s.meditateGround);
     }
     audio.setScene(scene);
   }
@@ -173,6 +189,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // F10-F18 battle, maps and dungeons (ui/vm/m1_fixture.dart; F16A-F16D = the four storyboard beats)
     'F10': 'm1:F10', 'F11': 'm1:F11', 'F12': 'm1:F12', 'F13': 'm1:F13', 'F14': 'm1:F14', 'F15': 'm1:F15', 'F16': 'm1:F16D',
     'F16A': 'm1:F16A', 'F16B': 'm1:F16B', 'F16C': 'm1:F16C', 'F16D': 'm1:F16D', 'F17': 'm1:F17', 'F18': 'm1:F18',
+    // the retreat, the way back, the boss entrance and Battle's toasts, held at &fxAt= (vm/m1_fixture.dart)
+    'F10R': 'm1:F10R', 'F10W': 'm1:F10W', 'F02R': 'm1:F02R', 'F02K': 'm1:F02K', 'F01R': 'm1:F01R', 'F10B': 'm1:F10B', 'F10T': 'm1:F10T',
     // the modal boards (ui/vm/modal_fixtures.dart)
     'F03': 'm:F03', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
     'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71', 'F71B': 'm:F71B', 'F71C': 'm:F71C', 'F71D': 'm:F71D',
@@ -278,7 +296,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// The boards' sample save (SCREENS-BRIEF §2) as far as the state allows, for F01/F02: Lin Yue,
-  /// Golden Core 4, Iron Bone 6, 48.2K stones, 320 Jade, Qi 296K / 462K, HP 14.2K / 16.8K, meditating at
+  /// Golden Core 4, Iron Bone 6, 48.2K stones, 320 Jade, Qi 29.6M / 46.2M, HP 1.42M / 1.68M (the boards' 296K / 462K
+  /// and 14.2K / 16.8K x Balance.unit since the big-numbers rescale of 2026-10-25), meditating at
   /// Moonlit Lake Pavilion with the Water method (x1.32), training at Ember Hot Springs (x1.25) on
   /// Waterfall Endurance with a Medicinal Bath running. What the core cannot produce yet comes from
   /// ui/vm/board_fixture.dart.
@@ -286,8 +305,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     st
       ..realm = 4
       ..level = 4
-      ..qiMax = 462e3
-      ..qi = 296e3
+      ..qiMax = 462e3 * Balance.unit
+      ..qi = 296e3 * Balance.unit
       ..bodyStage = 1
       ..bodyLayer = 6
       ..stones = 48200
@@ -303,8 +322,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       ..bathLeft = 18 * 60;
     sim.addItem('thunder_hawk_blood', count: 2);
     sim.addGear('cloth_boots', Rarity.spirit); // unequipped upgrade: the "!" on Gear
-    st.hpMax = (16.8e3 - sim.gearStat(ItemKind.robe, 'hp')) / sim.masteryMult('hp');
-    st.hp = 14.2e3;
+    st.hpMax = (16.8e3 * Balance.unit - sim.gearStat(ItemKind.robe, 'hp')) / sim.masteryMult('hp');
+    st.hp = 14.2e3 * Balance.unit;
   }
 
   bool demoMode = false;
@@ -333,10 +352,20 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (dt > 0.25) dt = 0.25;
     if (pendingOffline != null) return; // paused under the welcome-back screen
     final before = state.activity;
-    sim.advance(dt * timeScale);
+    // a boss that stepped in on its own waits under its entrance (a few seconds, play_view.dart BossIntro)
+    final intro = bossIntro;
+    debugTick?.call(dt);
+    if (intro == null || !intro.hold || intro.fired) sim.advance(dt * timeScale);
     _watchRoute();
     if (state.activity != before || frame % 20 == 0) syncAudioScene();
     _route();
+    _tickIntro(dt);
+    view.still = AppPrefs.i.reduceMotion;
+    view.update(state, sim, dt, fast: timeScale > 10);
+    if (view.shown != _lastShown) {
+      _lastShown = view.shown;
+      syncAudioScene();
+    }
     if (state.playSeconds - _lastSample >= 1) {
       _lastSample = state.playSeconds;
       hpSamples.add([state.playSeconds, state.hp, state.activity == Activity.battle ? 1 : 0]);
@@ -389,11 +418,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     final evs = List<SimEvent>.of(sim.events);
     sim.events.clear();
     final fast = timeScale > 10;
+    var defeated = false; // a lost fight's 敗 strip already says why the hero leaves
     for (final e in evs) {
       modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
       if (_saveAfter.contains(e.type)) saveSoon();
       switch (e.type) {
         case 'notice':
+          if (e.d['kind'] == 'defeat') defeated = true;
           _toast(e.d);
           audio.forNotice(e.d['kind']);
         case 'hit':
@@ -406,7 +437,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.forKill(e.d, fast: fast);
         case 'spawn':
           battleEvents.add(e);
-          audio.forSpawn(e.d['enemy'] as Enemy, fast: fast);
+          final en = e.d['enemy'] as Enemy;
+          // a boss that steps in on its own (Auto-Advance, Boss Farm, a dungeon's last wave) gets its
+          // entrance, the sim waiting under it; the boss button's fight already had one
+          if (en.boss && !fast && bossIntro == null && DateTime.now().difference(_introFiredAt).inMilliseconds > 2500 &&
+              view.shown == PlayKey.battle && _routePath == '/') {
+            final run = sim.dungeonRun;
+            startBossIntro(en.def.id, run != null ? dungeonById(run.id).name : sim.curMap.name, dungeon: run != null, hold: true);
+          } else {
+            audio.forSpawn(en, fast: fast);
+          }
         case 'levelUp' || 'realmUp' || 'bodyUp' || 'bodyStageUp' || 'btFail':
           audio.forEvent(e.type, e.d, fast: fast);
         case 'phase2':
@@ -418,6 +458,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         case 'retreat':
           battleEvents.add(e);
           audio.forEvent(e.type, e.d, fast: fast);
+          // the warning beat, then the ink wipe to Train (play_view.dart); the 傷 strip shows through the
+          // beat and goes as the wipe passes (Train's recovery chip takes over); a repeat merges into "×2"
+          view.onRetreat('${e.d['to']}');
+          if (!defeated) {
+            modals.toasts.push(SealToast(ToastTier.setback, '傷', 'Low HP · retreating', textOf: (t) => t.bvRetreatToast,
+                semanticsOf: (t) => t.bvRetreatToastLabel, key: 'retreat', ms: 2200));
+          }
         case 'questDone' || 'achievementDone':
           // F71A Quest complete (tap to claim); board demos stay as drawn
           if (!demoMode) pushQuestToast(this, {...e.d, 'kind': e.d['kind'] ?? 'achievement'});
@@ -462,6 +509,51 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     act((s) => s.setActivity(a));
     audio.sfx(a == Activity.meditate ? 'prg_meditate_start' : a == Activity.train ? 'prg_train_start' : 'ui_tap');
     syncAudioScene();
+  }
+
+  // ------------------------------------------------------------------ the boss entrance (play_view.dart)
+  /// Starts the boss entrance for [boss] (monster id) at [place]. [then] starts the fight when it ends
+  /// (the boss button); [hold] keeps the sim waiting under it instead (a boss already on stage). At debug
+  /// speed the fight starts at once.
+  void startBossIntro(String boss, String place, {bool dungeon = false, bool hold = false, void Function()? then}) {
+    if (timeScale > 10 || bossIntro != null) {
+      then?.call();
+      return;
+    }
+    bossIntro = BossIntro(boss, place, dungeon: dungeon, hold: hold, then: then);
+    audio.unlock();
+    audio.stinger('stg_boss_intro', duck: .2);
+    syncAudioScene();
+    notifyListeners();
+  }
+
+  /// A tap on the entrance after its first second: a quick fade-out, then the fight.
+  void skipBossIntro() {
+    final b = bossIntro;
+    if (b == null || !b.canSkip) return;
+    b.skippedAt = b.t;
+    audio.cutStinger('stg_boss_intro');
+    audio.sfx('ui_tap');
+  }
+
+  void _tickIntro(double dt) {
+    final b = bossIntro;
+    if (b == null) return;
+    b.advance(dt);
+    // the boss button's intro waits on a fight that has not started: a retreat (or leaving Battle) ends it
+    if (!b.fired && !b.hold && (state.activity != Activity.battle || view.fx == PlayFx.retreat)) {
+      bossIntro = null;
+      audio.cutStinger('stg_boss_intro');
+      syncAudioScene();
+      return;
+    }
+    if (!b.fired && b.t >= b.fightAt) {
+      b.fired = true;
+      _introFiredAt = DateTime.now();
+      b.then?.call();
+      syncAudioScene(); // the boss music crossfades in under the end of the drums
+    }
+    if (b.done) bossIntro = null;
   }
 
   void collectOffline() {

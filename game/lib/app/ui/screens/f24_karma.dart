@@ -107,7 +107,7 @@ class _F24KarmaState extends State<F24Karma> {
             // header
             ...lifeHeader(context, g, seal: '因果', title: t.kmTitle, backLabel: t.lfBack, titleSize: 20),
             Positioned(left: 113, top: 45, child: St.thin(t.kmSub('${km.earned}', '${km.spent}', '${g.state.rebirths + 1}'), size: 10.5, color: K.karma1)),
-            Positioned(right: 10, top: 20, child: Semantics(label: t.kmKarmaLabel('${km.karma}'), child: pill([
+            Positioned(right: 14, top: 20, child: Semantics(label: t.kmKarmaLabel('${km.karma}'), child: pill([
               KitImage(Art.ui('items/techniques/res_karma'), width: 24, height: 24),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${km.karma}', style: const TextStyle(color: K.karma1)),

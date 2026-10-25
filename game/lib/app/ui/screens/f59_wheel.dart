@@ -80,16 +80,16 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
               begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB180406), Color(0x80180406), Color(0x00180406)], stops: [0, .55, 1]))))),
 
           // header
-          Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.mBack)),
+          Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.mBack)),
           const Positioned(left: 60, top: 11, child: Seal('福轮', size: 42, fontSize: 16.5)),
           Positioned(left: 110, top: 14, child: St(t.whTitle, size: 19)),
           Positioned(left: 110, top: 38, child: Text('转运轮', style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
           Positioned(left: 162, top: 43, child: St.thin(t.whEventLine, size: 10.5, color: K.hpText)),
-          Positioned(left: 270, top: 8, child: SizedBox(width: 108, height: 26, child: Stack(clipBehavior: Clip.none, children: [
+          Positioned(left: 264, top: 12, child: SizedBox(width: 108, height: 26, child: Stack(clipBehavior: Clip.none, children: [
             CurrencyBar(coin: Art.ui('screens/token_wheel'), value: '${ev.tokens}'),
             Positioned(right: 52, top: 9, child: St.thin(t.whTokens, size: 9, color: K.goldEdge)),
           ]))),
-          Positioned(left: 270, top: 40, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: '${g.state.jade}',
+          Positioned(left: 264, top: 44, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: '${g.state.jade}',
               onPlus: () => g.router?.push('/shop/jade'), plusLabel: t.buyJade)),
 
           // lanterns flanking the wheel

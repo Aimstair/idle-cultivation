@@ -25,6 +25,7 @@ Every start opens on `/launch` (`lib/app/ui/screens/f00_launch.dart`, loading in
 ## Handy while playing
 - **Menu** (top right on the hub) › Debug (dev builds) opens the debug panel: time ×1/×10/×100, fill pools, grant stones/pills/gear/arts, jump to a realm, simulate 1 h / 8 h away, mute, reset save.
 - Board states for screenshots (dev only, never saved): `?board=F00` (launch · loading; `F00A` splash, `F00C` ready), `F01` (Hub), `F02` (Train), `F03` (gate), `F04` (not enough), `F06` (realm up), `F10` (Battle), `F16` (boss), `F30` (Gear), `F61` (offline). The old `?demo=hub|train|...` still works.
+- Retreat, way back, boss entrance and Battle toasts (`lib/app/play_view.dart`), held at `&fxAt=<s>`: `F10R` (warning beat), `F10W` (ink wipe), `F02R` (Train recovering), `F02K` (the way back's beat), `F01R` (Hub resting), `F10B` (boss entrance), `F10T` (a strip, fight callouts and a kill gain). Live: `?board=F10&live=1&retreatIn=8` (HP drops under the retreat point after 8 s; `&resume=0.4` sets the resume point), `?board=F10&live=1&bossReady=1` (tap the boss button; `&auto=1` lets Auto-Advance step into the boss).
 
 ## Release (Play internal testing)
 1. Once: `powershell -ExecutionPolicy Bypass -File game\tool\make_upload_key.ps1` (creates the upload key and `android/key.properties`; back both up off the PC).

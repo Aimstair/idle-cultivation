@@ -12,7 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
-import '../vm/modal_vm.dart' show fmtInt, modalHero;
+import '../vm/modal_vm.dart' show modalHero;
 import '../vm/battle_vm.dart' show elemDisc;
 import 'life_common.dart';
 import 'play_common.dart';
@@ -96,7 +96,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
             // header
             ...lifeHeader(context, g, seal: '试炼', title: t.twTitle, backLabel: t.lfBack),
-            Positioned(right: 10, top: 20, child: Semantics(label: t.twResetLabel(_span(sim.towerResetIn)), child: pill([
+            Positioned(right: 14, top: 20, child: Semantics(label: t.twResetLabel(_span(sim.towerResetIn)), child: pill([
               Glyph(Glyphs.timer, size: 14, color: K.goldEdge, width: 2.4),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.twReset} '),
@@ -130,9 +130,9 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 KitImage(Art.ui('kit/rarity/stat_atk'), width: 20, height: 20),
                 const SizedBox(width: 8),
                 // the board's flex row wraps both readouts onto two lines ("Recommended / 41,200 power")
-                SizedBox(width: 90, child: RichLineLite(t.twRecommended(fmtInt(rec)), maxLines: 2, style: nunito(11, color: K.muted, height: 1.2))),
+                SizedBox(width: 90, child: RichLineLite(t.twRecommended(fmtNum(rec)), maxLines: 2, style: nunito(11, color: K.muted, height: 1.2))),
                 const Spacer(),
-                SizedBox(width: 46, child: RichLineLite(safe ? t.twYoursOk(fmtInt(mine)) : t.twYoursLow(fmtInt(mine)), maxLines: 2,
+                SizedBox(width: 46, child: RichLineLite(safe ? t.twYoursOk(fmtNum(mine)) : t.twYoursLow(fmtNum(mine)), maxLines: 2,
                     style: nunito(11, color: K.muted, height: 1.2))),
                 const SizedBox(width: 8),
                 mini(safe ? t.twSafe : t.twRisky, kind: safe ? MiniKind.jade : MiniKind.red),
@@ -235,7 +235,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             : foes.length == 2
                 ? const [Rect.fromLTWH(206, 108, 104, 94), Rect.fromLTWH(282, 120, 94, 85)]
                 : const [Rect.fromLTWH(250, 82, 84, 76), Rect.fromLTWH(206, 108, 104, 94), Rect.fromLTWH(282, 120, 94, 85)];
-    final plates = boss || foes.length == 1 ? const [Offset(208, 70)] : const [Offset(208, 78), Offset(288, 56)];
+    final plates = boss || foes.length == 1 ? const [Offset(208, 70)] : const [Offset(208, 78), Offset(280, 56)]; // board x 288, in from the screen edge
     final type = boss ? null : m.archetype;
     final elem = elemNames[m.element]!;
     return Stack(clipBehavior: Clip.none, children: [

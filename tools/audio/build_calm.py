@@ -241,11 +241,13 @@ for name, args in SOFTEN.items():
 # ------------------------------------------------------------------ before / after page
 REVOICED = ["tap_qi", "ui_tap", "ui_claim", "atk_light", "hit_crit", "enemy_death", "loot_spirit", "loot_earth", "loot_heaven",
             "prg_level", "prg_meditate_start"]
+# new stingers made since the calm pass (build_stingers.py), listed so the page has every new sound
+NEW_STINGERS = ["stg_boss_intro"]
 rows = []
-for name in ADDED + REVOICED + list(SOFTEN):
+for name in ADDED + NEW_STINGERS + REVOICED + list(SOFTEN):
     new = f"{folder(name)}/{name}.wav"
     old = f"_orig/{name}.wav" if os.path.exists(os.path.join(ORIG, name + ".wav")) else None
-    kind = "added" if name in ADDED else "re-voiced" if name in REVOICED else "softened"
+    kind = "added" if name in ADDED + NEW_STINGERS else "re-voiced" if name in REVOICED else "softened"
     before = f'<audio controls preload="none" src="{old}"></audio>' if old else '<span class="none">new sound</span>'
     rows.append(f'<tr><td><code>{name}</code><small>{kind}</small></td><td>{before}</td><td><audio controls preload="none" src="{new}"></audio></td></tr>')
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Calm pass · before / after</title>

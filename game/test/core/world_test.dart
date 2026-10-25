@@ -111,7 +111,7 @@ void main() {
       ..zoneWins = [20, 6, 0];
     final sim = Sim(s);
     sim.advance(1);
-    s.hp = -1;
+    s.hp = -Balance.unit;
     sim.advance(0.1);
     expect(s.zoneWins, [20, 0, 0]);
     expect(s.activity, Activity.meditate, reason: 'a Mortal Body (MO 9) rests on Meditate: Train opens at QC 1');
@@ -123,7 +123,7 @@ void main() {
     expect(sim2.challengeBoss(), true);
     sim2.advance(1);
     expect(sim2.enemy?.boss, true);
-    s2.hp = -1;
+    s2.hp = -Balance.unit;
     sim2.advance(0.1);
     expect(s2.zone, 2);
     expect(s2.zoneWins, [20, 20, 20]);
@@ -152,7 +152,7 @@ void main() {
       s2.activity = Activity.battle;
       s2.hp = s2.hpMax;
       sim2.advance(1.2);
-      s2.hp = -1;
+      s2.hp = -Balance.unit;
       sim2.advance(0.1);
     }
     expect(s2.zone, 0, reason: 'fell back to the previous zone');
@@ -167,7 +167,7 @@ void main() {
       s3.activity = Activity.battle;
       s3.hp = s3.hpMax;
       sim3.advance(1.2);
-      s3.hp = -1;
+      s3.hp = -Balance.unit;
       sim3.advance(0.1);
     }
     expect(s3.zone, 1, reason: 'Farm mode stays');

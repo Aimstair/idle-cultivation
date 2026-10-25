@@ -95,7 +95,7 @@ extension SimCombat on Sim {
   double _damage(double atk, double mult, double def, double elem, bool crit, double critMul, {double pierce = 0}) {
     final mitig = atk / (atk + def * (1 - pierce));
     final v = s.rng.range(0.95, 1.05);
-    return math.max(1, atk * mult * mitig * elem * (crit ? critMul : 1) * v);
+    return math.max(minDamage, atk * mult * mitig * elem * (crit ? critMul : 1) * v);
   }
 
   double get _playerDefNow {
@@ -371,7 +371,7 @@ extension SimCombat on Sim {
   double _enemyHit(Enemy e, double mult) {
     final atkNow = e.atk * (enraged ? 1.5 : 1);
     var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
-    if (e.hitScale != 1) d = math.max(1, d * e.hitScale); // field monsters (A2: minimum damage 1)
+    if (e.hitScale != 1) d = math.max(minDamage, d * e.hitScale); // field monsters (A2: minimum damage 1, x the unit)
     if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
     return d;
   }

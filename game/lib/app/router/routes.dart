@@ -6,9 +6,11 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/model.dart';
+import '../../l10n/app_localizations.dart';
 import '../controller.dart';
+import '../play_view.dart';
 import '../services/boot.dart';
+import '../ui/kit/ink_wipe.dart';
 import '../ui/screens/f00_launch.dart';
 import '../ui/screens/f01_hub.dart';
 import '../ui/screens/f02_train.dart';
@@ -198,20 +200,30 @@ class PlayScreen extends StatelessWidget {
         listenable: g,
         builder: (context, _) {
           if (!g.ready) return const ColoredBox(color: Color(0xFF1A0804));
-          final s = g.state;
-          final battle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle);
-          final train = s.activity == Activity.train && !battle;
+          // what shows is the view's (play_view.dart): a retreat holds Battle through its warning beat,
+          // then swaps under the ink wipe; a tile tap swaps at once
+          final v = g.view;
+          final shown = v.key(g.state, g.sim);
           // Hub / Train / Battle crossfade (350 ms) when the activity changes; at once under Reduce Motion
+          // or under the ink
           final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-          return AnimatedSwitcher(
-            duration: still ? Duration.zero : const Duration(milliseconds: 350),
-            switchInCurve: Curves.easeInOut,
-            switchOutCurve: Curves.easeInOut,
-            child: KeyedSubtree(
-              key: ValueKey(battle ? 'battle' : train ? 'train' : 'hub'),
-              child: battle ? F10Battle(g) : train ? F02Train(g) : F01Hub(g),
-            ),
-          );
+          final wipe = v.wipe;
+          final t = L10n.of(context);
+          return Stack(children: [
+            Positioned.fill(child: AnimatedSwitcher(
+              duration: still || v.fx != null ? Duration.zero : const Duration(milliseconds: 350),
+              switchInCurve: Curves.easeInOut,
+              switchOutCurve: Curves.easeInOut,
+              child: KeyedSubtree(
+                key: ValueKey(shown),
+                child: switch (shown) { PlayKey.battle => F10Battle(g), PlayKey.train => F02Train(g), PlayKey.hub => F01Hub(g) },
+              ),
+            )),
+            if (wipe != null)
+              Positioned.fill(child: v.fx == PlayFx.retreat
+                  ? InkWipe(progress: wipe, seal: v.retreatTo == 'meditate' ? '調息' : '養', line: v.retreatTo == 'meditate' ? t.pvResting : t.pvRecovering)
+                  : InkWipe(progress: wipe, fromRight: true, seal: '戰', line: t.pvToBattle)),
+          ]);
         },
       );
 }

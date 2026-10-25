@@ -65,7 +65,7 @@ class F41Mining extends StatelessWidget {
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop('grounds/ground06_thunderstruck_summit', dim: const Color(0x941A101E)),
             ...lifeHeader(context, g, seal: '采矿', title: t.lfMiningTitle, backLabel: t.lfBackWorkers, toWorkers: true),
-            Positioned(right: 10, top: 20, child: pill([
+            Positioned(right: 14, top: 20, child: pill([
               KitImage(Art.ui(pickaxeIcon(pk)), width: 20, height: 20),
               Text.rich(TextSpan(children: [
                 TextSpan(text: sim.pickaxeDef.name),
@@ -89,7 +89,7 @@ class F41Mining extends StatelessWidget {
             Positioned(left: 14, top: 622, child: St(t.lfMastery, size: 13)),
             Positioned(left: 80, top: 624, child: Text(t.lfPerksAt('$miningDoubleLevel', '$miningBonusLevel', '$miningFastLevel', '$miningMasterLevel'),
                 style: nunito(10, color: K.muted, height: 1.2))),
-            Positioned(left: 40, right: 40, top: 664, child: thinBar(lvl / 100, height: 8)),
+            Positioned(left: 46, right: 46, top: 664, child: thinBar(lvl / 100, height: 8)),
             ..._mastery(t, lvl),
             // actions
             Positioned(left: 62, top: 738, child: ActButton(
@@ -265,7 +265,7 @@ class F41Mining extends StatelessWidget {
       (miningFastLevel, t.lfPerkFast('${((1 - miningFastMult) * 100).round()}')),
       (miningMasterLevel, lifeSkill('mining').title ?? ''),
     ];
-    const xs = [8.0, 104.0, 212.0, 312.0];
+    const xs = [14.0, 108.0, 210.0, 306.0]; // board 8 / 104 / 212 / 312: the end labels stay 12 px inside the screen
     final nextIdx = perks.indexWhere((p) => lvl < p.$1);
     return [
       for (final (i, p) in perks.indexed)

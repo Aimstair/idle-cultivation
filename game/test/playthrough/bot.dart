@@ -81,7 +81,7 @@ class PlayBot {
   /// Switch to the Body Focus preset while the life's Train share is under 30% (else Grind & Grow only).
   final bool bodyPresetMix;
 
-  /// The F11 Qi floor the player sets (default 0%: combat arts may spend the whole pool).
+  /// The F11 Qi floor the player sets (default 25% since 2026-10-25: combat arts stop at a quarter of the pool).
   final double qiFloor;
 
   /// Buy the Jade-shop Auto-Breakthrough (300 Jade, F57) as soon as the free Jade allows it.
@@ -89,7 +89,7 @@ class PlayBot {
   /// Lives to play: the bot rebirths at GC 9 until this life.
   final int maxLives;
 
-  PlayBot({int seed = 7, this.verbose = false, this.bodyPresetMix = true, this.qiFloor = 0, this.buyAutoBt = true, this.maxLives = 2})
+  PlayBot({int seed = 7, this.verbose = false, this.bodyPresetMix = true, this.qiFloor = qiFloorDefault, this.buyAutoBt = true, this.maxLives = 2})
       : sim = Sim(GameState()),
         rng = Rng(seed) {
     sim.clock = () => now;

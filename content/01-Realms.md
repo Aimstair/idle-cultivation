@@ -131,7 +131,7 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
 ### 8. Void Breaking (破虚)
 *"You strike, and space itself cracks. The void is no longer a wall but a door."*
 - **Unlocks:** Reforge tier 2, 2nd cultivation-method slot, Dungeon 5.
-- **Pacing:** the top of the v1.0 launch content. Reached around day ~40 (typical) / ~22 (fastest); at ×4.28, 3–5 h per level and ~17 h for the peak, so the fastest life-4 player finishes it around the time Mahayana ships (day ~29; typical ~54).
+- **Pacing:** the top of the v1.0 launch content. Reached around day ~23 (typical) / ~12.5 (fastest) since the ×4 refill boost (2026-10-25; was ~40 / ~22); at ×4.28, ~0.7–2.9 h per level and ~15 h for the peak, so the fastest life-4 player finishes it around day ~17 (typical ~31), well before Mahayana ships.
 - **Gate out:** Mahayana Pill (Alchemy 70) → **Tribulation V**.
 - **Visual:** cracks of starry void flicker around the silhouette.
 

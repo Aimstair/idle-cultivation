@@ -8901,42 +8901,6 @@ abstract class L10n {
   /// **'Combat art slot {slot}, empty'**
   String bvArtEmptyLabel(String slot);
 
-  /// Stage banner when 20 wins clear a zone
-  ///
-  /// In en, this message translates to:
-  /// **'{zone} cleared!'**
-  String bvZoneCleared(String zone);
-
-  /// Stage banner when Zone 3 is cleared
-  ///
-  /// In en, this message translates to:
-  /// **'{boss} awakens!'**
-  String bvBossAwakens(String boss);
-
-  /// Stage banner when the boss enters
-  ///
-  /// In en, this message translates to:
-  /// **'{boss} rises!'**
-  String bvBossRises(String boss);
-
-  /// Stage banner over the hero on a retreat (progress kept)
-  ///
-  /// In en, this message translates to:
-  /// **'Retreat · Train to full'**
-  String get bvRetreatBanner;
-
-  /// Retreat banner before Body Cultivation opens (QC 1): the hero meditates to recover
-  ///
-  /// In en, this message translates to:
-  /// **'Retreat · Rest to full'**
-  String get bvRetreatRestBanner;
-
-  /// Stage banner after a lost boss fight
-  ///
-  /// In en, this message translates to:
-  /// **'Defeated'**
-  String get bvDefeated;
-
   /// Hit float when the boss is untargetable
   ///
   /// In en, this message translates to:
@@ -9014,12 +8978,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Adds'**
   String get bvAdds;
-
-  /// Float over a defeated monster
-  ///
-  /// In en, this message translates to:
-  /// **'+{stones} stones'**
-  String bvStonesFloat(String stones);
 
   /// Dungeon wave banner
   ///
@@ -13214,6 +13172,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Put a healer (Jade Rabbit, Star Whale Calf) in the active slot: it heals in battle and pushes your retreat back.'**
   String get bvHealerNoneYet;
+
+  /// F71A setback strip (seal 傷) on Battle when HP falls under the retreat point; it rides the ink wipe to Train
+  ///
+  /// In en, this message translates to:
+  /// **'Low HP · retreating'**
+  String get bvRetreatToast;
+
+  /// Accessibility for bvRetreatToast
+  ///
+  /// In en, this message translates to:
+  /// **'Low HP, retreating to recover'**
+  String get bvRetreatToastLabel;
+
+  /// One line on the ink wipe from Battle to Train after a retreat (seal 養)
+  ///
+  /// In en, this message translates to:
+  /// **'Recovering'**
+  String get pvRecovering;
+
+  /// One line on the ink wipe from Battle to the Hub after a Mortal Body's retreat (seal 調息)
+  ///
+  /// In en, this message translates to:
+  /// **'Resting'**
+  String get pvResting;
+
+  /// One line on the ink wipe back to Battle at the resume point (seal 戰)
+  ///
+  /// In en, this message translates to:
+  /// **'To battle!'**
+  String get pvToBattle;
+
+  /// Recovery chip on Train / Hub after a retreat: HP % where the fight resumes
+  ///
+  /// In en, this message translates to:
+  /// **'Back to battle at {pct}%'**
+  String rcBackAt(String pct);
+
+  /// Recovery chip at the resume point, just before the wipe back to Battle
+  ///
+  /// In en, this message translates to:
+  /// **'Back to battle!'**
+  String get rcReady;
+
+  /// Accessibility for the recovery chip
+  ///
+  /// In en, this message translates to:
+  /// **'Recovering, HP {now}%, back to battle at {pct}%'**
+  String rcLabel(String now, String pct);
+
+  /// Tiny label by the resume tick on the Train HP gauge
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {pct}%'**
+  String rcResume(String pct);
+
+  /// Boss entrance: the line over the boss's name plate (map boss)
+  ///
+  /// In en, this message translates to:
+  /// **'Boss of {place}'**
+  String biBossOf(String place);
+
+  /// Boss entrance: the line over a dungeon boss's name plate
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian of {place}'**
+  String biGuardianOf(String place);
+
+  /// Boss entrance: hint after the first second
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get biTapSkip;
+
+  /// Accessibility for the boss entrance
+  ///
+  /// In en, this message translates to:
+  /// **'{boss} appears. {title}'**
+  String biLabel(String boss, String title);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

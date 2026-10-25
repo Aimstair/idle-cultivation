@@ -58,7 +58,7 @@ class _F60RoutineState extends State<F60Routine> {
             ...lifeBackdrop('grounds/ground03_moonlit_lake_pavilion', dim: const Color(0xA81E1016), hband: 150, bband: 150),
             const MoteLayer([Mote.cyan(340, 300, 0), Mote.cyan(362, 420, 1.6), Mote.cyan(20, 380, 3.1)], period: 5),
             ...lifeHeader(context, g, seal: '功课', title: t.lfRoutineTitle, backLabel: t.lfBack, sealSize: 42, sealFont: 16.5),
-            Positioned(right: 12, top: 20, child: _statusChip(t, running)),
+            Positioned(right: 14, top: 20, child: _statusChip(t, running)),
             // name + presets
             Positioned(left: 12, top: 68, width: 366, height: 112, child: KitCard(child: Stack(clipBehavior: Clip.none, children: [
               Positioned(left: 0, top: 1, child: Text(t.lfRoutineName.toUpperCase(), style: lbl())),

@@ -70,7 +70,7 @@ class _F30EquipmentState extends State<F30Equipment> {
     final (look: hero, box: heroBox) = placeHero(g, 'stand', const Rect.fromLTWH(105, 136, 180, 270)); // realm robe + dye
     return [
       // power pill
-      Positioned(right: 10, top: 20, child: Semantics(label: t.chPowerLabel(vm.power), child: KitPill(children: [
+      Positioned(right: 14, top: 20, child: Semantics(label: t.chPowerLabel(vm.power), child: KitPill(children: [
         KitImage(Art.ui('kit/rarity/stat_atk'), width: 18, height: 18),
         Text.rich(TextSpan(children: [
           TextSpan(text: vm.power, style: baloo(12, color: K.goldEdge)),
@@ -115,10 +115,12 @@ class _F30EquipmentState extends State<F30Equipment> {
       Positioned.fromRect(rect: heroBox, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(
           offset: Offset(0, Kf.bob(tm, 4)), child: heroGlow(hero, heroBox, heroAuraColor(g.sim) ?? const Color(0x80FFECBE), 14) /* worn aura (vm/cosmetics_vm.dart) */)))),
       // paper doll
-      Positioned(left: 10, top: 128, child: _sword(vm, t)),
-      Positioned(left: 10, top: 296, child: _armor(vm, t, ItemKind.bracers)),
-      Positioned(left: 296, top: 128, child: _armor(vm, t, ItemKind.robe)),
-      Positioned(left: 296, top: 296, child: _armor(vm, t, ItemKind.boots)),
+      // the slot columns (board x 10 / 296) sit a little in, and their stat lines stay 12 px inside the
+      // screen (rounded phone corners, _line)
+      Positioned(left: _leftCol, top: 128, child: _sword(vm, t)),
+      Positioned(left: _leftCol, top: 296, child: _armor(vm, t, ItemKind.bracers)),
+      Positioned(left: _rightCol, top: 128, child: _armor(vm, t, ItemKind.robe)),
+      Positioned(left: _rightCol, top: 296, child: _armor(vm, t, ItemKind.boots)),
       // accessories
       Positioned(left: 10, top: 440, width: 370, child: Semantics(label: t.chAccessories, child: Column(children: [
         _accessory(vm, t, ItemKind.talisman),
@@ -183,8 +185,13 @@ class _F30EquipmentState extends State<F30Equipment> {
         ])),
       );
 
-  /// A one-line label that may overflow its 84 px column, centred (`.st` is nowrap on the boards).
-  Widget _line(Widget child, double h) => SizedBox(width: 84, height: h, child: OverflowBox(maxWidth: 160, child: Center(child: child)));
+  static const _leftCol = 14.0, _rightCol = 292.0;
+
+  /// A one-line label that may overflow its 84 px column, centred (`.st` is nowrap on the boards), but
+  /// never closer than 12 px to the screen edge: a wide line on the [right] column ends at x 378, on
+  /// the left one starts at x 12.
+  Widget _line(Widget child, double h, {bool right = false}) => SizedBox(width: 84, height: h, child: CustomSingleChildLayout(
+      delegate: _LineLayout(minX: 12 - _leftCol, maxRight: right ? 378 - _rightCol : double.infinity), child: child));
 
   Widget _sword(GearVm vm, L10n t) {
     final it = g.sim.equippedItem(ItemKind.sword);
@@ -235,9 +242,10 @@ class _F30EquipmentState extends State<F30Equipment> {
         GearSlot(size: 64, rarity: it == null ? SlotRarity.empty : GearVm.slotRarity(it.rarity), icon: it?.def.icon,
             chip: it != null && it.enh > 0 ? '+${it.enh}' : null, chipFont: 11, shine: true, shineSeed: it?.uid ?? 0),
         const SizedBox(height: 3),
-        _line(St.thin(it == null ? vm.slotName(k) : vm.name(it), size: 10.5, color: it == null ? K.dim : K.white), 12),
+        _line(St.thin(it == null ? vm.slotName(k) : vm.name(it), size: 10.5, color: it == null ? K.dim : K.white), 12, right: k != ItemKind.bracers),
         const SizedBox(height: 3),
-        _line(it == null ? bodyText(t.chSlotEmpty, size: 10, color: K.dim) : St.thin(vm.armorLine(it), size: 10, color: K.tileCultivate), 11),
+        _line(it == null ? bodyText(t.chSlotEmpty, size: 10, color: K.dim) : St.thin(vm.armorLine(it), size: 10, color: K.tileCultivate), 11,
+            right: k != ItemKind.bracers),
       ])),
     );
   }
@@ -290,4 +298,22 @@ class _F30EquipmentState extends State<F30Equipment> {
 
   /// The boards colour each accessory's name by its rarity.
   Color _accColor(ItemKind k, Item it) => GearVm.rarityColor(it.rarity);
+}
+
+/// Centres a line on its column, kept within [minX, maxRight] of the column (screen-edge clearance).
+class _LineLayout extends SingleChildLayoutDelegate {
+  final double minX, maxRight;
+  const _LineLayout({required this.minX, required this.maxRight});
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => BoxConstraints(maxWidth: 160, maxHeight: c.maxHeight);
+  @override
+  Offset getPositionForChild(Size size, Size child) {
+    var x = (size.width - child.width) / 2;
+    if (x + child.width > maxRight) x = maxRight - child.width;
+    if (x < minX) x = minX;
+    return Offset(x, (size.height - child.height) / 2);
+  }
+
+  @override
+  bool shouldRelayout(_LineLayout o) => o.minX != minX || o.maxRight != maxRight;
 }

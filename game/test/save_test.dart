@@ -33,12 +33,12 @@ void main() {
     expect(() => SaveCodec.decode('{"v":99}'), throwsA(isA<SaveCorrupt>()));
   });
 
-  test('the M0 (v1) fixture migrates: focus fields dropped, Max Qi/HP kept', () {
+  test('the M0 (v1) fixture migrates: focus fields dropped, Max Qi/HP kept (x the unit since v3)', () {
     final s = SaveCodec.decode(File('test/fixtures/saves/v1_m0.json').readAsStringSync());
     expect(s.realm, 1);
     expect(s.level, 5);
-    expect(s.qiMax, 61.2);
-    expect(s.hpMax, 320.0);
+    expect(s.qiMax, closeTo(61.2 * Balance.unit, 1e-6));
+    expect(s.hpMax, closeTo(320.0 * Balance.unit, 1e-6));
     expect(s.zoneWins, [20, 6, 0]);
     expect(s.bag.length, 2);
     expect(s.jade, 50);

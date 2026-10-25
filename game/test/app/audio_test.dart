@@ -399,4 +399,28 @@ void main() {
     }
     expect(music.volume, closeTo(full, 0.01));
   });
+
+  test('the boss entrance (stg_boss_intro) ducks the music to 20%; a skip fades it out and the music comes back', () {
+    a.setScene(AudioScene.of('battle', map: 1));
+    for (var i = 0; i < 60; i++) {
+      a.tick(0.05);
+    }
+    final music = voices.firstWhere((v) => v.id == 'mus_battle');
+    final full = music.volume;
+    a.stinger('stg_boss_intro', duck: .2);
+    expect(stingers(), ['stg_boss_intro']);
+    for (var i = 0; i < 10; i++) {
+      a.tick(0.05);
+    }
+    expect(music.volume, closeTo(full * 0.2, 0.01));
+    a.cutStinger('stg_boss_intro');
+    for (final (_, f) in later) {
+      f();
+    }
+    expect(log.last, 'stop oneShot stg_boss_intro');
+    for (var i = 0; i < 40; i++) {
+      a.tick(0.05);
+    }
+    expect(music.volume, closeTo(full, 0.01));
+  });
 }

@@ -121,8 +121,9 @@ extension SimZones on Sim {
   // ------------------------------------------------------------------ estimates (A11)
   String _estKey(int i, int zone) {
     final eq = [for (final k in gearSlots) '${s.equipped[k.name]}:${equippedItem(k)?.enh}'].join(',');
-    return [i, zone, s.realm, s.level, s.bodyStage, s.bodyLayer, (math.log(math.max(1, s.hpMax)) * 40).round(),
-        (math.log(math.max(1, s.qiMax)) * 40).round(), eq, s.artSlots.join(','), s.artModes.join(','), s.qiFloor, s.healPillPct,
+    // pools bucketed in workbook units (÷ the unit), so the cache refreshes at the same points as before the rescale
+    return [i, zone, s.realm, s.level, s.bodyStage, s.bodyLayer, (math.log(math.max(1, s.hpMax / Balance.unit)) * 40).round(),
+        (math.log(math.max(1, s.qiMax / qiUnit(s.realm, s.level))) * 40).round(), eq, s.artSlots.join(','), s.artModes.join(','), s.qiFloor, s.healPillPct,
         s.equippedMethod, s.injuries.length, cr.calibBossDmg].join('|');
   }
 
@@ -154,8 +155,8 @@ extension SimZones on Sim {
       final hp0 = c.s.hp;
       var r = FightResult.none;
       while (r == FightResult.none && c.fightTime < bossTimeoutSeconds + 1) {
-        c._addHp(c.temperNow * baseRegen * combatTick, false);
-        c._addQi(c.qiRateNow * baseRegen * combatTick, false);
+        c._vesselHp(c.temperNow * baseRegen, false, combatTick); // base regen, boosted while below Max
+        c._vesselQi(c.qiRateNow * baseRegen, false, combatTick);
         for (final k in c.s.artCd.keys.toList()) {
           c.s.artCd[k] = math.max(0, c.s.artCd[k]! - combatTick);
         }
@@ -179,9 +180,10 @@ extension SimZones on Sim {
     if (boss) drops += m.bossSig.values.fold(0.0, (a, b) => a + b);
     final band = (s.resumePct - s.retreatPct) * hpMaxEff;
     // net HP lost per fight cycle: the fight's damage (base regen during it included) minus the base
-    // regen of the 1 s respawn gap; in a zone you over-power it can reach 0 (A11: never retreats)
-    final net = dpf - temperNow * baseRegen * respawnDelay;
-    final retreat = net <= 1e-9 ? double.infinity : band / net * (ft + respawnDelay);
+    // regen of the 1 s respawn gap (boosted x4: HP is below Max in the band); in a zone you over-power it
+    // can reach 0 (A11: never retreats)
+    final net = dpf - temperNow * baseRegen * refillBoost * respawnDelay;
+    final retreat = net <= poolEpsFine ? double.infinity : band / net * (ft + respawnDelay);
     final est = CombatEstimate(winRate, ft, dpf, kpm, kpm * 60 * spk, kpm * 60 * drops, retreat);
     if (cr.est.length > 64) cr.est.clear();
     cr.est[key] = est;
@@ -203,7 +205,7 @@ extension SimZones on Sim {
   /// "Retreat ~14m": seconds until the retreat point from the current HP at the current zone's pace.
   double get retreatEta {
     final e = currentEstimate;
-    if (e.dmgPerFight <= 1e-9) return double.infinity;
+    if (e.dmgPerFight <= poolEpsFine) return double.infinity;
     final left = s.hp - s.retreatPct * hpMaxEff;
     return math.max(0, left / e.dmgPerFight * (e.fightTime + respawnDelay));
   }

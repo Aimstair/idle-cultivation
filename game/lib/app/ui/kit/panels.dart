@@ -62,20 +62,6 @@ class KitRibbon extends StatelessWidget {
   Widget build(BuildContext context) => FrameBox(Frame.ribbon, width: width, height: 50, child: Center(child: St(text, size: fontSize)));
 }
 
-/// `.toast` frame (F71) with an optional leading icon.
-class KitToast extends StatelessWidget {
-  final String text;
-  final Widget? icon;
-  final double? width;
-  const KitToast(this.text, {super.key, this.icon, this.width});
-  @override
-  Widget build(BuildContext context) => FrameBox(Frame.toast, width: width,
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[icon!, const SizedBox(width: 6)],
-        Flexible(child: Text(text, textAlign: TextAlign.center, style: nunito(12.5, weight: FontWeight.w800, height: 1.2))),
-      ]));
-}
-
 /// `.sec` section rule: small caps label, optional hint, and a gold line fading to the right.
 class SectionRule extends StatelessWidget {
   final String label;

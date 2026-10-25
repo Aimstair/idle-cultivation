@@ -79,9 +79,9 @@ class _F44State extends State<F44Fields> {
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
             ...lifeBackdrop('grounds/ground01_bamboo_grove_hermitage', dim: const Color(0x85101C16)),
             ...lifeHeader(context, g, seal: '灵田', title: t.fdTitle, backLabel: t.lfBackWorkers, toWorkers: true),
-            Positioned(right: 10, top: 12, child: pill([residueIcon(18), pillText(t.fdResidue), pillText('${sim.count('pill_residue')}', color: K.goldEdge)],
+            Positioned(right: 14, top: 14, child: pill([residueIcon(18), pillText(t.fdResidue), pillText('${sim.count('pill_residue')}', color: K.goldEdge)],
                 height: 22, gap: 4)),
-            Positioned(right: 10, top: 38, child: pill([Transform.translate(offset: const Offset(0, -4),
+            Positioned(right: 14, top: 40, child: pill([Transform.translate(offset: const Offset(0, -4),
                 child: KitImage(Art.ui('items/materials/seed_pouch'), width: 20, height: 20)),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '$_seedCount', style: const TextStyle(color: K.goldEdge)),

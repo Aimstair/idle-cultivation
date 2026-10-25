@@ -3,6 +3,7 @@
 // cleared, the pin and halo on your region, the next region locked ("Reach Nascent Soul"), the rest
 // hidden in clouds. Plane tabs (Mortal Plane / Immortal, locked) and the 天路 seal in the header.
 
+import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data.dart';
@@ -62,7 +63,7 @@ class _F12WorldState extends State<F12World> {
           // header
           const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
-          Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBack)),
+          Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBack)),
           Positioned(left: 86, top: 12, width: 218, height: 46, child: Semantics(label: t.mpPlane, child: Stack(clipBehavior: Clip.none, children: [
             Positioned(left: 0, right: 0, bottom: 0, height: 7, child: Container(decoration: BoxDecoration(
               gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
@@ -110,6 +111,11 @@ class _F12WorldState extends State<F12World> {
                 ? t.mpRegionOpen(w.name, realmName(w.band))
                 : t.mpRegionLocked(w.name, realmName(w.band), t.mpReach(realmName(w.band)));
     final x = w.at.dx, y = w.at.dy;
+    // a plate on the left keeps 12 px from the screen edge (rounded phone corners): it narrows instead
+    // of sliding under the medallion, and its name scales down to fit
+    final gap = here ? 24.0 : (r == 3 ? 24.0 : 20.0);
+    final bannerLeft = left ? math.max(12.0, x - w.bannerW - gap) : x + gap;
+    final bannerW = left ? x - gap - bannerLeft : w.bannerW;
     return [
       if (here) ...[
         Positioned(left: x + (-55), top: y + (-55), child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
@@ -119,10 +125,10 @@ class _F12WorldState extends State<F12World> {
       ],
       // the plate and its status chip (board offsets from the medallion centre)
       Positioned(
-        left: x + (left ? -(w.bannerW + (here ? 24 : 20)) : (r == 3 ? 24 : 20)),
+        left: bannerLeft,
         top: y + (here ? -22 : (r == 3 ? -24 : -14)),
-        child: RegionBanner(width: w.bannerW, child: St(here ? w.name : '${w.name} · ${w.band}', size: here ? 12.5 : 11.5,
-            color: unlocked ? K.white : K.muted)),
+        child: RegionBanner(width: bannerW, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: FittedBox(
+            fit: BoxFit.scaleDown, child: St(here ? w.name : '${w.name} · ${w.band}', size: here ? 12.5 : 11.5, color: unlocked ? K.white : K.muted)))),
       ),
       if (here)
         Positioned(left: x + (left ? -170 : 40), top: y + (14), child: MapSub(gradient: MapSub.red, border: K.rose,

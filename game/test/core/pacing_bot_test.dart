@@ -43,7 +43,7 @@ void main() {
       if (sim.qiStatus != BtStatus.ready) continue;
       if (sim.gateChance != null) s.insight = 20; // failed rolls belong to the x1.25 gate overhead
       if (sim.attemptQi() == 'tribulation') {
-        s.hpMax = s.hp = 1e7; // the Train share keeps the body ready; the fight itself is tested elsewhere
+        s.hpMax = s.hp = 1e7 * Balance.unit; // the Train share keeps the body ready; the fight itself is tested elsewhere
         expect(sim.resolveTribulationNow(), true);
       }
       at.putIfAbsent('${realms[s.realm].id} ${s.level}', () => t / 3600);

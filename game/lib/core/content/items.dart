@@ -191,8 +191,9 @@ const swordDamage = [[1.05, 1.15], [1.15, 1.30], [1.30, 1.50], [1.50, 1.80], [1.
 const swordTierBonus = 0.05;
 /// Armour main-stat roll (× base) by rarity.
 const mainRoll = [[0.8, 1.0], [1.0, 1.2], [1.2, 1.5], [1.5, 1.9], [2.0, 2.5]];
-/// T1 base main / secondary stats. Flat stats scale ×2.5 per tier, % secondaries don't.
-const robeBaseHp = 60.0, robeBaseDef = 6.0, bracerBaseAtk = 5.0, bracerBaseCrit = 0.01, bootBaseSpd = 3.0, bootBaseDodge = 0.01;
+/// T1 base main / secondary stats. Flat stats scale ×2.5 per tier, % secondaries don't. HP, DEF and ATK
+/// are in game units (× Balance.unit); SPD, crit and dodge are not amounts and stay as they are.
+const robeBaseHp = 60.0 * Balance.unit, robeBaseDef = 6.0 * Balance.unit, bracerBaseAtk = 5.0 * Balance.unit, bracerBaseCrit = 0.01, bootBaseSpd = 3.0, bootBaseDodge = 0.01;
 const tierStatGrowth = 2.5;
 const itemLevelStep = 0.10; // each item level (zone 1 -> 1 ... boss/dungeon -> 4) adds +10% main stat
 /// Affix count by rarity (gear); the Jian adds one (max 5).

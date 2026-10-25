@@ -134,7 +134,7 @@ class F22TribulationFight extends StatelessWidget {
         ]))),
         if (landing && lastDmg > 0)
           Positioned(left: 0, right: 0, top: 296 + _dmgDy(k), child: IgnorePointer(child: Opacity(opacity: _dmgOp(k), child: Transform.scale(scale: _dmgScale(k),
-              child: St('−${fmtInt(lastDmg)}', size: 36, color: K.karma1, align: TextAlign.center))))),
+              child: St('−${fmtNum(lastDmg)}', size: 36, color: K.karma1, align: TextAlign.center))))),
         if (resist.isNotEmpty)
           for (final (i, r) in resist.entries.toList().reversed.indexed)
             Positioned(left: i == 0 && ward ? 258 : 40, top: i == 0 && ward ? 470 : 500, child: _resistChip('${r.key} −${pct(r.value)}', i == 0 && ward)),
@@ -212,7 +212,7 @@ class F22TribulationFight extends StatelessWidget {
                         KitMini(falls ? t.f22AtRisk : t.f22OnTrack, tone: falls ? MiniTone.red : MiniTone.jade),
                         const Spacer(),
                         if (landed < n)
-                          RichLine(t.f22Rest(landed + 1 == n ? '$n' : '${landed + 1}–$n', '−${restDmg >= 1e4 ? fmtNum(restDmg) : fmtInt(restDmg)}',
+                          RichLine(t.f22Rest(landed + 1 == n ? '$n' : '${landed + 1}–$n', '−${fmtNum(restDmg)}',
                               def.lastStrikeMult > 1 ? t.f22LastX('×${def.lastStrikeMult.toStringAsFixed(0)}') : ''),
                               style: nunito(10, color: K.muted, height: 1.2)),
                       ]),

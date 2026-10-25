@@ -111,6 +111,8 @@ extension SimGear on Sim {
   // ------------------------------------------------------------------ rolls
   double _rr(List<double> r) => s.rng.range(r[0], r[1]);
   double _r3(double v) => (v * 1000).roundToDouble() / 1000;
+  /// Rounds a flat HP/DEF/ATK roll to [step] workbook units (x Balance.unit).
+  double _ru(double v, double step) => (v / (step * Balance.unit)).roundToDouble() * step * Balance.unit;
 
   /// Main and secondary stats (05-Equipment "Item Tier, Level & Requirements" and "Swords").
   Map<String, double> rollMain(ItemDef d, Rarity r, int ilvl) {
@@ -121,9 +123,10 @@ extension SimGear on Sim {
         final dmg = _rr(swordDamage[i]) + swordTierBonus * (t - 1);
         return {'dmg': _r3(dmg), if (d.swordType == 'saber') 'critDmg': _r3(0.20 + 0.05 * (t - 1))};
       case ItemKind.robe:
-        return {'hp': (robeBaseHp * scale * _rr(mainRoll[i])).roundToDouble(), 'def': (robeBaseDef * scale * 10).roundToDouble() / 10};
+        // HP, DEF and ATK round at the workbook grain (1 and 0.1 of a unit): "+5,400 HP", not "+5,432"
+        return {'hp': _ru(robeBaseHp * scale * _rr(mainRoll[i]), 1), 'def': _ru(robeBaseDef * scale, 0.1)};
       case ItemKind.bracers:
-        return {'atk': (bracerBaseAtk * scale * _rr(mainRoll[i]) * 10).roundToDouble() / 10, 'crit': bracerBaseCrit};
+        return {'atk': _ru(bracerBaseAtk * scale * _rr(mainRoll[i]), 0.1), 'crit': bracerBaseCrit};
       case ItemKind.boots:
         return {'spd': (bootBaseSpd * scale * _rr(mainRoll[i]) * 10).roundToDouble() / 10, 'dodge': bootBaseDodge};
       case ItemKind.talisman || ItemKind.ring || ItemKind.pendant:
@@ -407,7 +410,7 @@ extension SimGear on Sim {
     double score() => switch (priority) {
           'qi' => qiRateNow * 1000 + combatPower * 1e-6,
           'body' => temperNow * 1000 + hpMaxEff * 1e-3,
-          'stones' => gearStonesMult * 1000 + combatPower * 1e-6,
+          'stones' => gearStonesMult * 1000 * Balance.unit + combatPower * 1e-6, // every score is in game units
           _ => combatPower,
         };
     for (final k in gearSlots) {
@@ -422,7 +425,7 @@ extension SimGear on Sim {
         s.equipped[k.name] = c.uid;
         _gearChanged();
         final sc = score();
-        if (sc > bestScore + 1e-9) {
+        if (sc > bestScore + poolEpsFine) {
           bestScore = sc;
           best = c.uid;
         }
@@ -615,7 +618,7 @@ extension SimGear on Sim {
       return true;
     }
     if (d.hpPct > 0) {
-      if (s.hp >= hpMaxEff - 1e-9) return false;
+      if (s.hp >= hpMaxEff - poolEpsFine) return false;
       final heal = d.hpPct * hpMaxEff * healFactor;
       s.hp = math.min(hpMaxEff, s.hp + heal);
       removeItem(defId, 1);
@@ -623,7 +626,7 @@ extension SimGear on Sim {
       return true;
     }
     if (d.qiPct > 0) {
-      if (s.qi >= s.qiMax - 1e-9) return false;
+      if (s.qi >= s.qiMax - poolEpsFine) return false;
       final q = d.qiPct * s.qiMax;
       s.qi = math.min(s.qiMax, s.qi + q);
       removeItem(defId, 1);

@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
 import '../../../l10n/app_localizations.dart';
 import '../kit/art.dart';
+import '../kit/tokens.dart' show fmtGain;
 
 enum ToastTier { progress, setback, info }
 
@@ -34,8 +35,11 @@ class SealToast {
   final DateTime queued = DateTime.now();
   DateTime? shown;
   bool sticky = false; // board fixtures keep it on screen
+  /// How long it shows (ms): [ToastCenter.showMs], longer for a strip that rides a screen change (the retreat).
+  final int ms;
   SealToast(this.tier, this.seal, this.text,
-      {this.textOf, this.semantics, this.semanticsOf, String? key, bool? muted, this.chipIcon, this.chipText, this.action, this.actionOf, this.onTap})
+      {this.textOf, this.semantics, this.semanticsOf, String? key, bool? muted, this.chipIcon, this.chipText, this.action, this.actionOf, this.onTap,
+      this.ms = ToastCenter.showMs})
       : key = key ?? '$seal|$text',
         muted = muted ?? tier == ToastTier.setback;
 
@@ -121,7 +125,7 @@ class ToastCenter {
         if (h.tier != ToastTier.info) sound?.call('ui_stamp');
         return h;
       }
-      if (h.sticky || now.difference(s).inMilliseconds < showMs) return h;
+      if (h.sticky || now.difference(s).inMilliseconds < h.ms) return h;
       _queue.removeAt(0);
     }
     return null;
@@ -214,15 +218,6 @@ class ToastCenter {
   }
 }
 
-/// A gain's number, compact like the board ("+5", "+96", "+1.2K", "+3.4M").
-String fmtGain(double v) {
-  final a = v.abs();
-  String one(double x, String u) => '${x >= 100 ? x.toStringAsFixed(0) : x.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '')}$u';
-  if (a >= 1e9) return one(v / 1e9, 'B');
-  if (a >= 1e6) return one(v / 1e6, 'M');
-  if (a >= 1e3) return one(v / 1e3, 'K');
-  return a >= 10 ? v.toStringAsFixed(0) : v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
-}
 
 /// Gains from a reward map (core keys: stones, jade, qi, insight, karma, or an item id).
 List<({String icon, String amount, String label, String? target, Color color})> gainsOf(Map<String, num> m) {

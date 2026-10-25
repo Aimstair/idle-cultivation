@@ -16,6 +16,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../../play_view.dart' show PlayKey;
 import '../../services/prefs.dart';
 import '../modals/modal_queue.dart';
 import '../modals/toast_center.dart';
@@ -126,7 +127,7 @@ class ShellDirector with WidgetsBindingObserver {
     if (path != '/' || g.modals.modal != null || g.pendingOffline != null) return null;
     final s = g.state;
     final sim = g.sim;
-    final onBattle = s.activity == Activity.battle || (s.activity == Activity.train && s.routineReturnToBattle);
+    final onBattle = g.view.key(s, sim) == PlayKey.battle; // a retreat recovers on Train (play_view.dart)
     final onHub = s.activity == Activity.meditate && !onBattle;
     switch (s.tutorialStep) {
       case 0 || 1 || 2:

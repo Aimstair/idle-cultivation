@@ -34,21 +34,36 @@ const realmBeyond = RealmDef(5, 'NS', 'Nascent Soul', '元婴', 15.6, gateChance
 const realmCeiling = 4;
 const beyondCeilingText = 'The path beyond opens in v1.0';
 
-double qiWork(int r, int level) {
+// ---- Meridian Opening ramp (2026-10-25). Qi amounts are in game units, x Balance.unit (100) from Qi
+// Condensation on. Meridian Opening ramps up to that scale instead of starting there: its unit at level L is
+// u(MO, L) = Balance.unit x 20^((L - 9) / 8), i.e. 5 at MO 1 (a first tap of +3) rising x1.45 per level to
+// 100 at MO 9 (+129). Rate, work, cost, cap and the starting Max all use the level's unit, and every Qi level
+// change rescales the stored pool by u(new) / u(old) (sim/breakthrough.dart), so each level takes exactly as
+// long as before and the vessel visibly widens at each breakthrough. Tempering, HP and combat are not ramped.
+const moRampSpan = 20.0;
+
+/// The ramp factor of [r] / [level] on top of Balance.unit: 1/20 at MO 1 ... 1 at MO 9 and in every later realm.
+double qiRamp(int r, int level) => r > 0 ? 1.0 : math.pow(moRampSpan, (level.clamp(1, 9) - 9) / 8).toDouble();
+
+/// u(R, L): game units of Qi per workbook unit at [r] / [level] (5 at MO 1, 100 from MO 9 on).
+double qiUnit(int r, int level) => Balance.unit * qiRamp(r, level);
+
+double _qiWork(int r, int level) {
   final b = realms[r].base;
   if (level >= 9) return 3 * b * math.pow(Balance.costGrowth, 7);
   return b * math.pow(Balance.costGrowth, level - 1);
 }
 
-/// The cost scale cap(R,L) (Vessel v2: no longer a ceiling on Max Qi).
-double qiCap(int r, int level) {
-  if (level >= 9) return Balance.peakCapMult * qiCap(r, 8);
-  return Balance.capFactor * qiWork(r, level);
-}
+double _qiCap(int r, int level) => level >= 9 ? Balance.peakCapMult * _qiCap(r, 8) : Balance.capFactor * _qiWork(r, level);
 
-/// Max Qi on entering a realm: cap(R,1) / 1.15 (03-Economy consolidation).
-double qiStartMax(int r) => qiCap(r, 1) / Balance.costGrowth;
+double qiWork(int r, int level) => _qiWork(r, level) * qiRamp(r, level);
 
-double qiRate(int r, int level) => realms[r].rate * math.pow(Balance.rateGrowth, level - 1);
+/// The cost scale cap(R,L) (Vessel v2: no longer a ceiling on Max Qi), in the level's units.
+double qiCap(int r, int level) => _qiCap(r, level) * qiRamp(r, level);
+
+/// Max Qi on entering a realm: cap(R,1) / 1.15 (03-Economy consolidation), in level 1's units.
+double qiStartMax(int r) => _qiCap(r, 1) / Balance.costGrowth * qiRamp(r, 1);
+
+double qiRate(int r, int level) => realms[r].rate * math.pow(Balance.rateGrowth, level - 1) * qiRamp(r, level);
 
 String stageName(int level) => level <= 3 ? 'Early' : level <= 6 ? 'Middle' : level <= 8 ? 'Late' : 'Peak';

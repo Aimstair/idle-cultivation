@@ -196,7 +196,7 @@ List<Widget> injuryChip(BuildContext context, GameController g) {
   final n = g.state.injuries.length;
   if (n == 0) return const [];
   return [
-    Positioned(left: 28, top: 58, child: Pressable(
+    Positioned(left: 40, top: 67, child: Pressable(
       onTap: () => showInjuries(context, g),
       semantics: L10n.of(context).injuriesLabel('$n'),
       child: KitPill(height: 20, padding: const EdgeInsets.fromLTRB(3, 0, 6, 0), gap: 2,

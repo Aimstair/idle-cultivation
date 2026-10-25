@@ -16,6 +16,7 @@ import '../ui/modals/f22_tribulation_fight.dart';
 import '../ui/modals/f69_unlock.dart';
 import '../ui/modals/f61_offline.dart';
 import '../ui/modals/f70_ground_unlocked.dart';
+import '../ui/modals/f71_toasts.dart';
 import '../ui/modals/modal_queue.dart';
 import '../ui/modals/f52_starter_offer.dart';
 import '../ui/modals/f64_tutorial.dart';
@@ -32,10 +33,14 @@ class OverlayHost extends StatelessWidget {
         listenable: g,
         builder: (context, _) {
           // nothing opens over the launch (F00): queued modals and the offline return wait for the Hub
-          final launching = g.router?.routerDelegate.currentConfiguration.uri.path == Boot.route;
+          final path = g.router?.routerDelegate.currentConfiguration.uri.path ?? '/';
+          final launching = path == Boot.route;
           final m = launching ? null : g.modals.modal;
           return Stack(children: [
             Positioned.fill(child: child),
+            // the F71A lane for the routes that draw none of their own (maps, dungeons, cosmetics, memories),
+            // so a strip raised there shows instead of going stale
+            if (lanelessRoute(path)) Positioned.fill(child: F71ToastLane(g, at: const ToastPlaces(stripTop: 122, origin: Offset(195, 232)))),
             // F64 tutorial layer (only on the activity screens, never under a modal)
             if (ShellDirector.current?.step case final st?) Positioned.fill(child: F64Tutorial(g, st)),
             if (m != null) Positioned.fill(child: _Appear(key: ValueKey(m.seq), child: modalFor(g, m))),
@@ -78,3 +83,9 @@ class _Appear extends StatelessWidget {
     );
   }
 }
+
+/// Routes whose screens draw no F71A toast lane of their own (the play screen, Character, life skills,
+/// shop, quests and the rest call toastLane(); the launch, the opening and creation, and the boss-unlock
+/// storyboard show no toasts).
+bool lanelessRoute(String path) =>
+    (path.startsWith('/map') && !path.startsWith('/map/unlock')) || path.startsWith('/dungeons') || path == '/memory' || path == '/cosmetics';

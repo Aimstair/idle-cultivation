@@ -13,6 +13,7 @@ import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
+import 'recovery_chip.dart';
 
 class F02Train extends StatelessWidget {
   final GameController g;
@@ -94,11 +95,12 @@ class F02Train extends StatelessWidget {
         ...injuryChip(context, g),
 
         // ===== body header: stage seal, stage + layer, 9 layer pips, Tempering/s chip
-        Positioned(left: 12, top: 88, child: Seal(cur.hanzi, size: 46, fontSize: 18)),
-        Positioned(left: 68, top: 88, child: St(vm.bodyTitle, size: 21)),
-        Positioned(left: 69, top: 116, child: Semantics(label: t.layerOfNineLabel('${vm.layer}'), child: LayerPips(vm.layer))),
+        // (6 px under the board's y: the top bar sits 9 px lower on phones, kit/hub_bar.dart)
+        Positioned(left: 12, top: 94, child: Seal(cur.hanzi, size: 46, fontSize: 18)),
+        Positioned(left: 68, top: 94, child: St(vm.bodyTitle, size: 21)),
+        Positioned(left: 69, top: 122, child: Semantics(label: t.layerOfNineLabel('${vm.layer}'), child: LayerPips(vm.layer))),
         // the board puts this label at x 250, over the 9th pip; it sits right after the pips instead
-        Positioned(left: 279, top: 118, child: St.thin(t.layerOfNine('${vm.layer}'), size: 10.5, color: K.vioText)),
+        Positioned(left: 279, top: 124, child: St.thin(t.layerOfNine('${vm.layer}'), size: 10.5, color: K.vioText)),
 
         // ===== left rail: the stage ladder
         ..._ladder(vm, t),
@@ -115,7 +117,7 @@ class F02Train extends StatelessWidget {
         // ===== tap hint + "+N" floats
         if (vm.showTapHint) Positioned(left: 0, right: 0, top: 490, child: Center(child: TapHint(t.tapToTrainFaster, style: TapHintStyle.train))),
         Positioned.fill(child: TapFloatLayer(floats: [for (final f in g.tapFloats) if (f.kind != 'qi') f], origin: const Offset(236, 330),
-            color: K.vio1, format: fmtNum)),
+            color: K.vio1, format: fmtGain)),
 
         // ===== exercises · bath · beast blood
         ..._medallions(context, vm, t),
@@ -142,6 +144,10 @@ class F02Train extends StatelessWidget {
           onTap: () => _temper(context),
         )),
 
+        // ===== after a retreat: recovering, back to battle at the resume point (recovery_chip.dart)
+        resumeTick(g),
+        recoveryChip(g, context, top: 146),
+
         // ===== activity tiles (Train active)
         ...tiles(g, vm, TileKind.train),
         toastLane(g, at: ToastPlaces.train),
@@ -153,18 +159,19 @@ class F02Train extends StatelessWidget {
   /// (F04, HP), layer 9 opens the stage gate (F05).
   void _temper(BuildContext context) => openBodyBreakthrough(g);
 
+  /// The stage ladder, 8 px in from the board's x 4 so the labels clear the screen edge on phones.
   List<Widget> _ladder(PlayVm vm, L10n t) {
     final st = vm.bodyStage;
     final prev = st >= 0 ? vm.stage(st - 1) : null;
     final cur = vm.stage(st), next = vm.stage(st + 1);
     return [
       if (prev != null) ...[
-        Positioned(left: 4, top: 156, child: _Rung(prev, _palette(st - 1), done: true, label: t.stageTempered(prev.name))),
-        Positioned(left: 36, top: 222, child: const _Connector(lit: true)),
+        Positioned(left: 12, top: 156, child: _Rung(prev, _palette(st - 1), done: true, label: t.stageTempered(prev.name))),
+        Positioned(left: 44, top: 222, child: const _Connector(lit: true)),
       ],
-      Positioned(left: 4, top: 246, child: _Rung(cur, _palette(st), current: true, label: t.stageCurrent(cur.name))),
-      Positioned(left: 36, top: 322, child: const _Connector(lit: false)),
-      Positioned(left: 4, top: 348, child: _Rung(next, const [], locked: true, label: t.stageNextLocked(next.name))),
+      Positioned(left: 12, top: 246, child: _Rung(cur, _palette(st), current: true, label: t.stageCurrent(cur.name))),
+      Positioned(left: 44, top: 322, child: const _Connector(lit: false)),
+      Positioned(left: 12, top: 348, child: _Rung(next, const [], locked: true, label: t.stageNextLocked(next.name))),
     ];
   }
 

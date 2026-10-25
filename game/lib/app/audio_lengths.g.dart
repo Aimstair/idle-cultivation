@@ -82,6 +82,7 @@ const audioLengths = <String, int>{
   'st_freeze': 600,
   'st_poison': 500,
   'st_stun': 700,
+  'stg_boss_intro': 3800,
   'stg_boss_win': 4200,
   'stg_breakthrough': 3400,
   'stg_fail': 3200,

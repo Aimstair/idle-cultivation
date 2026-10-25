@@ -135,3 +135,22 @@ for m in (50, 53, 57):
     b.add(c, 0.3, 0.32, 0.0)
 b.add(erhu(midi(62), 2.2, rng, glide=(3, 1.4, 0.2), vib_cents=30, swell=-0.2), 0.5, 0.6, 0.1)
 finish("stg_trib_lose", b, rt=2.6, wet=0.38, lp_hz=10000)
+
+# Boss entrance (3.8 s, 2026-10-25): the battle dims to a low swell, war drums build (taiko hits closing in,
+# small drums flamming between them), a breath of reversed air pulls in, and at 2.3 s a big taiko, gong and
+# soft cymbal land with the boss's seal (ui/screens/boss_intro.dart); the gong rings out under the boss music.
+b = Bus(3.8)
+b.add(pad([midi(33), midi(40)], 3.7, att=2.0, rel=0.9, bright=0.3, rng=rng), 0.0, 0.55, 0.0)
+for m in (45, 52):
+    b.add(choir(midi(m), 3.0, rng, voices=4, att=1.6, rel=1.0, vowel="o"), 0.6, 0.16, 0.0)
+hits = [0.0, 0.62, 1.12, 1.5, 1.78, 1.98, 2.12, 2.22]
+for j, at in enumerate(hits):
+    b.add(taiko(1.2, 88 + j * 2, 38, 0.45, rng), at, 0.55 + j * 0.045, (-0.25 if j % 2 else 0.25) * (1 - j / 10))
+for j, at in enumerate([1.62, 1.88, 2.05, 2.17, 2.26]):
+    b.add(drum_small(0.25, rng), at, 0.16 + j * 0.03, 0.35 if j % 2 else -0.35)
+b.add(lp(noise_burst(0.9, 300, 4000, att=0.85, decay=0.05, rng=rng), 4000), 1.4, 0.22, 0.0)
+b.add(taiko(2.2, 84, 30, 0.95, rng), 2.3, 1.0, 0.0)
+b.add(drum_low(1.2, 70, 32, 0.5, rng), 2.3, 0.7, 0.0)
+b.add(gong(66, 3.0, rng, rise=0.04), 2.3, 0.7, 0.0)
+b.add(cymbal(1.5, rng, decay=0.6), 2.32, 0.18, 0.15)
+finish("stg_boss_intro", b, rt=2.8, wet=0.36, lp_hz=8000)

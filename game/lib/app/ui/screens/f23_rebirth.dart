@@ -127,7 +127,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
             // header
             ...lifeHeader(context, g, seal: '轮回', title: t.lfRebirthTitle, backLabel: t.lfBack),
             Positioned(left: 113, top: 45, child: St.thin(t.lfReincarnateQ(pv.backTo, body), size: 10.5, color: K.karma1)),
-            Positioned(right: 10, top: 20, child: Semantics(label: t.lfLifeLabel('${pv.life}', '${pv.lifeDays.round()}'), child: pill([
+            Positioned(right: 14, top: 20, child: Semantics(label: t.lfLifeLabel('${pv.life}', '${pv.lifeDays.round()}'), child: pill([
               KitImage(Art.ui('hub/rebirth'), width: 20, height: 20),
               Text.rich(TextSpan(children: [
                 TextSpan(text: t.lfLifeN('${pv.life}'), style: const TextStyle(color: K.goldEdge)),

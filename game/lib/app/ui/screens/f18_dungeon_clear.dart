@@ -49,10 +49,10 @@ class F18DungeonClear extends StatelessWidget {
               const Positioned.fill(child: _Motes()),
             ],
             // header
-            Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.dnBackToDungeons)),
+            Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.dnBackToDungeons)),
             Positioned(left: 60, top: 11, child: Seal(r.won ? '通关' : '秘境', size: 44, fontSize: 17)),
             Positioned(left: 112, top: 22, child: St(r.won ? t.dnCleared : t.dnRunEnded, size: 21)),
-            Positioned(right: 10, top: 20, child: Semantics(label: t.dnRunTimeLabel(r.time), child: KitPill(children: [
+            Positioned(right: 14, top: 20, child: Semantics(label: t.dnRunTimeLabel(r.time), child: KitPill(children: [
               const PictIcon(Pict.stopwatch, size: 14, color: K.goldEdge),
               Text(r.time, style: baloo(12, color: K.goldEdge, height: 1.2)),
             ]))),

@@ -144,7 +144,7 @@ class _F63CreateState extends State<F63Create> {
           begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xC71A0804), Color(0xEB1A0804)], stops: [0, .35, 1]))))),
 
       // header (the back arrow returns to the opening cutscene, F62 frame 3)
-      Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, semantics: t.lfBack, onTap: () {
+      Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, semantics: t.lfBack, onTap: () {
         g.audio.sfx('ui_tap');
         g.router?.go('/intro?frame=3');
       })),

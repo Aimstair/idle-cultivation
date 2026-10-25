@@ -26,11 +26,11 @@ extension SimProgression on Sim {
   }
 
   void _refillPlanStep() {
-    if (s.refillPlan == 1 && (s.activity != Activity.train || s.hp >= hpMaxEff - 1e-6)) {
+    if (s.refillPlan == 1 && (s.activity != Activity.train || s.hp >= hpMaxEff - poolEps)) {
       s.refillPlan = 2;
       s.activity = Activity.meditate;
     }
-    if (s.refillPlan == 2 && (s.activity != Activity.meditate || s.qi >= s.qiMax - 1e-6)) {
+    if (s.refillPlan == 2 && (s.activity != Activity.meditate || s.qi >= s.qiMax - poolEps)) {
       s.refillPlan = 0;
       emit('refillDone', {'tribulation': s.tribPending});
       if (s.tribPending != null) notice('tribulation', 'The Heavens wait', {'detail': 'HP and Qi refilled · the Heavens are waiting'});
@@ -38,12 +38,12 @@ extension SimProgression on Sim {
   }
 
   // ------------------------------------------------------------------ refill estimates (F04, F05, F07, F08)
-  /// Seconds of Meditating until current Qi reaches [target] at today's rate: refill to Max, then
-  /// Max growth at 25% (Vessel v2). Infinite when the rate is 0.
+  /// Seconds of Meditating until current Qi reaches [target] at today's rate: refill to Max at the
+  /// refill boost (x4), then Max growth at 25% of the plain rate (Vessel v2). Infinite when the rate is 0.
   double secondsToQi(double target) {
     final r = qiRateNow;
     if (r <= 0) return double.infinity;
-    final fill = math.max(0.0, math.min(target, s.qiMax) - s.qi) / r;
+    final fill = math.max(0.0, math.min(target, s.qiMax) - s.qi) / (refillBoost * r);
     final grow = math.max(0.0, target - s.qiMax) / (growthEfficiency * r);
     return fill + grow;
   }
@@ -55,7 +55,7 @@ extension SimProgression on Sim {
     if (b != null && s.activity != Activity.train) r *= b.temperMult;
     if (r <= 0) return double.infinity;
     final max = hpMaxEff;
-    final fill = math.max(0.0, math.min(target, max) - s.hp) / r;
+    final fill = math.max(0.0, math.min(target, max) - s.hp) / (refillBoost * r);
     final grow = math.max(0.0, target - max) / (growthEfficiency * r * masteryMult('hp'));
     return fill + grow;
   }

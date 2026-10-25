@@ -11,6 +11,8 @@ import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
+import 'recovery_chip.dart';
+import '../../play_view.dart' show PlayView;
 
 class F01Hub extends StatelessWidget {
   final GameController g;
@@ -97,7 +99,7 @@ class F01Hub extends StatelessWidget {
         ...injuryChip(context, g),
 
         // next goal bubble
-        Positioned(left: 98, top: 84, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps
+        Positioned(left: 98, top: 92, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps
 
         // side rails (14-UI-Tutorial §1.3): icons appear as their systems unlock (00-Registry §1), stacked
         // at the board's pitch; Pets shows locked until NS 1; the M2 systems (Mail, Event, Ranks) stand as
@@ -114,9 +116,11 @@ class F01Hub extends StatelessWidget {
         ]))),
 
         // tap hint (first use) and the "+N" floats
-        if (vm.showTapHint) Positioned(left: 0, right: 0, top: 180, child: Center(child: TapHint(t.tapToGatherQi))),
+        if (vm.showTapHint && !PlayView.recovering(g.state)) Positioned(left: 0, right: 0, top: 180, child: Center(child: TapHint(t.tapToGatherQi))),
+        // a Mortal Body's retreat rests here: back to battle at the resume point (recovery_chip.dart)
+        recoveryChip(g, context, top: 174),
         Positioned.fill(child: TapFloatLayer(floats: [for (final f in g.tapFloats) if (f.kind == 'qi') f], origin: const Offset(228, 372),
-            color: K.qi1, format: fmtNum)),
+            color: K.qi1, format: fmtGain)),
 
         // location ribbon
         Positioned(left: 77, top: 560, child: LocationRibbon(
@@ -185,11 +189,11 @@ class F01Hub extends StatelessWidget {
     var y = 90.0;
     for (final (w, extra) in left) {
       y += extra;
-      out.add(Positioned(left: 6, top: y, child: w));
+      out.add(Positioned(left: 12, top: y, child: w));
       y += 76;
     }
     for (var i = 0; i < right.length; i++) {
-      out.add(Positioned(left: 320, top: 90 + 84.0 * i, child: right[i]));
+      out.add(Positioned(left: 312, top: 90 + 84.0 * i, child: right[i]));
     }
     return out;
   }

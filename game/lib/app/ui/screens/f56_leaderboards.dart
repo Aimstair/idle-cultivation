@@ -68,7 +68,7 @@ class _F56State extends State<F56Leaderboards> {
 
   String _score(L10n t, RankRow r) => switch (board) {
         'realm' => '${realmAt(r.realm).id} ${r.level}',
-        'power' => fmtInt(r.score),
+        'power' => fmtNum(r.score),
         _ => t.rkFloor('${r.score.round()}'),
       };
 
@@ -96,7 +96,7 @@ class _F56State extends State<F56Leaderboards> {
                 }),
             ])))),
         // header
-        Positioned(left: 8, top: 10, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
+        Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => questBack(context, g), semantics: t.lfBack)),
         const Positioned(left: 60, top: 11, child: Seal('天榜', size: 42, fontSize: 16.5)),
         Positioned(left: 112, top: 22, child: St(t.rkTitle, size: 21)),
         Positioned(right: 12, top: 20, child: headerChip(const Glyph(_gGlobe, size: 13, color: K.goldEdge), t.rkLocal)),

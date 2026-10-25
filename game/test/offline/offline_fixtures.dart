@@ -40,16 +40,18 @@ GameState fixtureMeditate() {
 }
 
 /// Battling map 1 with the default routine (Battle -> Train at the retreat point -> Battle at full HP).
+/// Copper Skin 2: with the x4 refill boost on base regen (2026-10-25) a Copper Skin 6 body never reaches
+/// the retreat point in zone 3, so the body trails the zone to keep the retreat cycle in the fixture.
 GameState fixtureBattle() {
   final s = GameState()
     ..realm = 1
     ..level = 6
     ..bodyStage = 0
-    ..bodyLayer = 6
+    ..bodyLayer = 2
     ..activity = Activity.battle;
   s.bagBuys = 300;
   s.qiMax = s.qi = qiCap(1, 6);
-  s.hpMax = hpCap(0, 6);
+  s.hpMax = hpCap(0, 2);
   s.hp = s.hpMax;
   final sim = simOf(s);
   _gear(sim, 1, Rarity.spirit);
