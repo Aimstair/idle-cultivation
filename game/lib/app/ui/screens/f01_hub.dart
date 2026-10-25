@@ -122,11 +122,6 @@ class F01Hub extends StatelessWidget {
         Positioned(left: 77, top: 560, child: LocationRibbon(
           glyph: vm.meditateGlyph,
           name: vm.meditateRibbonName,
-          below: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-            St(t.qiPerSecond(fmtNum(vm.qiRate)), size: 15, color: K.qiText),
-            const SizedBox(width: 7),
-            St(fmtMult(vm.meditateMult), size: 12.5, color: K.goldEdge),
-          ]),
           onTap: () => openGrounds(g, 'meditate'),
           semantics: t.meditateGroundLabel(ground.name, fmtNum(vm.qiRate), fmtMult(vm.meditateMult)),
         )),

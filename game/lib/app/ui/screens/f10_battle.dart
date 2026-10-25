@@ -196,9 +196,9 @@ class _F10BattleState extends State<F10Battle> {
     return ActivityTilesBar(
       active: TileKind.battle,
       battle: TileData(label: t.tileBattle, chip: vm.battleChip, onTap: () => g.audio.sfx('ui_tap'), semantics: t.tileBattleLabel(where)),
-      cultivate: TileData(label: t.tileCultivate, chip: fmtMult(sim.groundEffMult(med)), onTap: () => go(Activity.meditate, false),
+      cultivate: TileData(label: t.tileCultivate, chip: '', onTap: () => go(Activity.meditate, false),
           semantics: t.tileCultivateLabel(med.name, fmtMult(sim.groundEffMult(med)))),
-      train: TileData(label: t.tileTrain, chip: trainLocked ? t.realmShort('QC', '1') : fmtMult(sim.groundEffMult(tr)), locked: trainLocked,
+      train: TileData(label: t.tileTrain, chip: trainLocked ? t.realmShort('QC', '1') : '', locked: trainLocked,
           onTap: () => go(Activity.train, trainLocked),
           semantics: trainLocked ? t.lockedUntil(t.tileTrain, t.realmShort('QC', '1')) : t.tileTrainLabel(tr.name, fmtMult(sim.groundEffMult(tr)))),
     ).positioned();

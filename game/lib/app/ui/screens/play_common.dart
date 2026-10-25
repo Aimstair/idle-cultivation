@@ -212,9 +212,9 @@ List<Widget> tiles(GameController g, PlayVm vm, TileKind active) {
     active: active,
     battle: TileData(label: t.tileBattle, chip: vm.battleChip, locked: vm.battleLocked, onTap: () => go(Activity.battle, vm.battleLocked),
         semantics: vm.battleLocked ? t.lockedUntil(t.tileBattle, vm.battleChip) : t.tileBattleLabel(vm.battleWhere)),
-    cultivate: TileData(label: t.tileCultivate, chip: fmtMult(vm.meditateMult), onTap: () => go(Activity.meditate, false),
+    cultivate: TileData(label: t.tileCultivate, chip: '', onTap: () => go(Activity.meditate, false),
         semantics: t.tileCultivateLabel(vm.meditateGround.name, fmtMult(vm.meditateMult))),
-    train: TileData(label: t.tileTrain, chip: vm.trainLocked ? vm.trainLockChip : fmtMult(vm.trainMult), locked: vm.trainLocked,
+    train: TileData(label: t.tileTrain, chip: vm.trainLocked ? vm.trainLockChip : '', locked: vm.trainLocked,
         onTap: () => go(Activity.train, vm.trainLocked),
         semantics: vm.trainLocked ? t.lockedUntil(t.tileTrain, vm.trainLockChip) : t.tileTrainLabel(vm.trainGround.name, fmtMult(vm.trainMult))),
   ).positioned();

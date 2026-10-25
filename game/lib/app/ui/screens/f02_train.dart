@@ -98,7 +98,6 @@ class F02Train extends StatelessWidget {
         Positioned(left: 69, top: 116, child: Semantics(label: t.layerOfNineLabel('${vm.layer}'), child: LayerPips(vm.layer))),
         // the board puts this label at x 250, over the 9th pip; it sits right after the pips instead
         Positioned(left: 279, top: 118, child: St.thin(t.layerOfNine('${vm.layer}'), size: 10.5, color: K.vioText)),
-        Positioned(right: 10, top: 88, child: _TemperChip(vm, onTap: () => soon(context, g, t.temperRateLabel(fmtNum(vm.temperRateNow))))),
 
         // ===== left rail: the stage ladder
         ..._ladder(vm, t),
@@ -128,7 +127,6 @@ class F02Train extends StatelessWidget {
           nameLeft: 58,
           nameWidth: 128,
           nameTop: 14,
-          chip: KitChip(fmtMult(vm.trainMult), size: 10.5, thin: true, color: K.vioText),
           onTap: () => openGrounds(g, 'train'),
           semantics: t.trainGroundLabel(ground.name, fmtMult(vm.trainMult)),
         )),
@@ -230,49 +228,6 @@ class F02Train extends StatelessWidget {
   }
 }
 
-/// "+9.7/s ×3.75 ›": the Tempering rate chip (button, 30 px tall).
-class _TemperChip extends StatelessWidget {
-  final PlayVm vm;
-  final VoidCallback onTap;
-  const _TemperChip(this.vm, {required this.onTap});
-  @override
-  Widget build(BuildContext context) => Pressable(
-        onTap: onTap,
-        semantics: vm.t.temperRateLabel(fmtNum(vm.temperRateNow)),
-        child: Container(
-          height: 30,
-          padding: const EdgeInsets.fromLTRB(4, 0, 10, 0),
-          decoration: BoxDecoration(
-            gradient: KGrad.roseV,
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: K.goldRim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
-          ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            KitImage(Art.ui('kit/rarity/stat_tempering'), width: 24, height: 24),
-            const SizedBox(width: 5),
-            St(vm.t.temperRate(fmtNum(vm.temperRateNow)), size: 13.5, color: K.vio1),
-            const SizedBox(width: 5),
-            St.thin(fmtMult(vm.temperMult), size: 11, color: K.goldEdge),
-            const SizedBox(width: 5),
-            const CustomPaint(size: Size(10, 12), painter: _Chevron()),
-          ]),
-        ),
-      );
-}
-
-class _Chevron extends CustomPainter {
-  const _Chevron();
-  @override
-  void paint(Canvas c, Size s) => c.drawPath(Path()..moveTo(3, 2)..lineTo(7, 6)..lineTo(3, 10), Paint()
-    ..color = K.goldEdge
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.4
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round);
-  @override
-  bool shouldRepaint(_Chevron o) => false;
-}
 
 /// One rung of the stage ladder (`.stg`, 76 x 84): tempered (46 px, jade tick), current (56 px, gold
 /// ring, violet pulse), next (46 px, dashed, locked).

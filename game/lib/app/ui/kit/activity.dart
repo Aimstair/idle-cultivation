@@ -65,7 +65,7 @@ class ActivityTilesBar extends StatelessWidget {
           ],
           Positioned(left: 4, top: 2, child: KitImage(Art.ui(icon), width: 80, height: 80, opacity: d.locked ? .45 : (glow != null ? 1 : .95))),
           if (d.locked) Positioned(left: 50, top: 44, child: KitImage(Art.ui('kit/map/lock_badge'), width: 24, height: 24)),
-          Positioned(right: -4, top: 0, child: KitChip(d.chip, color: chipColor)),
+          if (d.chip.isNotEmpty) Positioned(right: -4, top: 0, child: KitChip(d.chip, color: chipColor)),
           Positioned(left: -20, right: -20, bottom: 2, child: St(d.label, size: 15, color: labelColor, align: TextAlign.center)),
         ]),
       ));
@@ -83,7 +83,7 @@ class ActivityTilesBar extends StatelessWidget {
           Positioned(left: 6, top: 2, child: glow != null
               ? Looping(builder: (c, t) => Transform.translate(offset: Offset(0, Kf.bob(t)), child: KitImage(Art.ui(icon), width: 92, height: 92)))
               : KitImage(Art.ui(icon), width: 92, height: 92, opacity: .95)),
-          Positioned(right: chipRight, top: 6, child: KitChip(d.chip, color: chipColor)),
+          if (d.chip.isNotEmpty) Positioned(right: chipRight, top: 6, child: KitChip(d.chip, color: chipColor)),
           Positioned(left: -20, right: -20, bottom: 0, child: St(d.label, size: 16, color: labelColor, align: TextAlign.center)),
         ]),
       ));
