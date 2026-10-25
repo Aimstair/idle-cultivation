@@ -37,19 +37,29 @@ class _PlayerVoice implements Voice {
   final VoiceKind kind;
   _PlayerVoice(this.kind) {
     p.setAudioContext(_mixContext).catchError((_) {}); // set on every player: the global default only reaches later ones
+    // No position stream: the default one asks the platform for the position on every frame while a player
+    // plays, and a lowLatency (SoundPool) player never reports its end, so after a few minutes ~10 calls a
+    // frame flooded the main thread until every sound stopped.
+    p.positionUpdater = null;
     p.setReleaseMode(kind == VoiceKind.loop ? ReleaseMode.loop : ReleaseMode.stop).catchError((_) {});
     if (kind == VoiceKind.sfx) p.setPlayerMode(PlayerMode.lowLatency).catchError((_) {});
   }
   @override
   Future<void> play(String id, {required double volume, double rate = 1}) async {
     try {
+      _sent = volume;
       await p.play(AssetSource(_src(id)), volume: volume);
       if (rate != 1) await p.setPlaybackRate(rate);
     } catch (_) {}
   }
 
+  double _sent = -1;
   @override
-  Future<void> setVolume(double v) => p.setVolume(v).catchError((_) {});
+  Future<void> setVolume(double v) async {
+    if ((v - _sent).abs() < .002) return; // fades call this 20x a second: only real changes cross the channel
+    _sent = v;
+    await p.setVolume(v).catchError((_) {});
+  }
   @override
   Future<void> stop() => p.stop().catchError((_) {});
   @override

@@ -16,8 +16,17 @@ void bootstrap(Env env) {
   Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment)
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  // edge to edge: the status and nav bars stay, see-through over the dark frame; the game sits between them
+  // (PhoneFrame's SafeArea)
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Color(0x00000000),
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: Color(0x00000000),
+    systemNavigationBarIconBrightness: Brightness.light,
+    systemNavigationBarContrastEnforced: false,
+  ));
   runApp(const ProviderScope(child: IdleCultivationApp()));
 }
 

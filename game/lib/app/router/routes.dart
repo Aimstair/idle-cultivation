@@ -3,7 +3,6 @@
 // Every route sits inside the 390 x 844 phone frame with the overlay host on top.
 
 import 'dart:math' as math;
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/model.dart';
@@ -129,9 +128,9 @@ GoRouter buildRouter(GameController g) {
     );
 }
 
-/// The phone-sized game (390 x 844) scaled to the window. On a phone (immersive, main.dart) it covers the
-/// whole screen when that trims at most 3% off two edges (a 20:9 phone loses ~5 px a side); a screen of
-/// a very different shape (tablet, desktop window) shows the whole stage with dark bands instead.
+/// The phone-sized game (390 x 844) scaled into the safe area between the status bar and the nav bar
+/// (edge to edge, main.dart). It covers that area when that trims at most 3% off two edges; a very
+/// different shape shows the whole stage with dark bands instead.
 class PhoneFrame extends StatelessWidget {
   final GameController g;
   final Widget child;
@@ -150,14 +149,13 @@ class PhoneFrame extends StatelessWidget {
         child: ClipRect(child: Listener(onPointerDown: (_) => g.audio.unlock(), child: child)),
       )),
     );
-    final phone = defaultTargetPlatform == TargetPlatform.android;
     final body = LayoutBuilder(builder: (context, box) {
       final contain = math.min(box.maxWidth / 390, box.maxHeight / 844);
       final cover = math.max(box.maxWidth / 390, box.maxHeight / 844);
       final fit = cover / contain <= _maxTrim ? BoxFit.cover : BoxFit.contain;
       return ClipRect(child: SizedBox.expand(child: FittedBox(fit: fit, child: stage)));
     });
-    return Scaffold(backgroundColor: const Color(0xFF1A0804), body: phone ? body : SafeArea(child: body));
+    return Scaffold(backgroundColor: const Color(0xFF1A0804), body: SafeArea(child: body));
   }
 }
 
