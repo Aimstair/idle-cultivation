@@ -2,9 +2,10 @@
 //   icon_variants/A.png B.png C.png   512 x 512, 32-bit (tools/store/icon.html?v=)
 //   feature_1024x500.png              1024 x 500, opaque (feature.html)
 //   screens/01.png ... 06.png         1080 x 1920, opaque 24-bit (screen.html?n=)
+//   screens_v2/01.png ... 06.png      1080 x 1920, opaque 24-bit, set 2 "illustrated key art" (scene.html?n=)
 //   launcher_B_bare.png               1024 x 1024, the chosen icon (B) without the seal: the source of
 //                                     the launcher and web icons (tools/store/launcher.py)
-// Filters match the output path (e.g. `node tools/store/render.js screens/03 icon`). Pages wait for
+// Filters match the output path (e.g. `node tools/store/render.js screens/03 icon`, `screens_v2`). Pages wait for
 // body[data-ready]. Opaque outputs are flattened to RGB with Pillow (`py`), since Play rejects alpha in
 // screenshots. Uses puppeteer-core from tools/export (npm install there once).
 const path = require('path');
@@ -20,6 +21,7 @@ const jobs = [
   ...['A', 'B', 'C'].map((v) => ({ url: `${page('icon.html')}?v=${v}`, w: 512, h: 512, file: `icon_variants/${v}.png`, alpha: true })),
   { url: page('feature.html'), w: 1024, h: 500, file: 'feature_1024x500.png' },
   ...[1, 2, 3, 4, 5, 6].map((n) => ({ url: `${page('screen.html')}?n=${n}`, w: 1080, h: 1920, file: `screens/0${n}.png` })),
+  ...[1, 2, 3, 4, 5, 6].map((n) => ({ url: `${page('scene.html')}?n=${n}`, w: 1080, h: 1920, file: `screens_v2/0${n}.png` })),
   { url: `${page('icon.html')}?v=B&bare=1`, w: 512, h: 512, scale: 2, file: 'launcher_B_bare.png', alpha: true },
 ];
 

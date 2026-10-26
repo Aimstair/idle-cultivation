@@ -1,0 +1,13 @@
+/* Play store screenshots, set 2 ("illustrated key art", tools/store/scene.html). Shares the fonts, palette
+   and the kit seal with store.css; this file adds the scene stage and the layer stack. */
+html,body{width:1080px;height:1920px}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#140A14}
+#c > *{position:absolute}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.L svg{position:absolute;left:0;top:0;overflow:visible}
+/* a cutout placed by its anchor (default: bottom centre) */
+.put{position:absolute;max-width:none;transform-origin:50% 100%}
+/* a background picture (SVG painted at its display size, so it stays crisp) */
+.bgimg{position:absolute;max-width:none}
+/* the seal stamped on the keyword plate (the kit .seal of store.css, bigger rim) */
+#seal{z-index:96}

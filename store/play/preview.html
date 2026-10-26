@@ -110,6 +110,20 @@ code{font-size:13px}
     <tr><td>6</td><td>閒</td><td>GROW WHILE AWAY · Idle progress, offline gains</td><td><code>?board=F61</code> offline return, <code>F02</code> Train, <code>F43</code> Forge</td></tr>
   </table>
   <p class="muted" style="margin:10px 0 0">Changed from the plan: sub-line 1 was "From mortal to immortal" and sub-line 2 "Nine realms of power". v1.0 stops at Golden Core 9 and has five realms (MO, QC, QS, FE, GC), so both were made true. All captures use <code>&amp;female=1</code>.</p></div>
+
+  <h2>7 · Set 2 · illustrated key art</h2>
+  <p class="lead">A second, separate set of six 1080 × 1920 screenshots (<code>screens_v2/</code>): staged scenes instead of captures, built only from the game's own art. One template for all six: a two-line headline at the top (cream line, bigger gold line), a full-bleed scene, and the keyword on a rosewood-and-gold plate with the vermilion seal. Use either set, or mix.</p>
+  <div class="panel"><div class="strip" id="strip2"></div></div>
+  <div class="screens" id="screens2" style="margin-top:16px"></div>
+  <div class="panel" style="margin-top:16px"><table>
+    <tr><th>#</th><th>Seal</th><th>Headline · keyword</th><th>Scene and art</th></tr>
+    <tr><td>1</td><td>修炼</td><td>Sit, Breathe &amp; / GROW STRONGER · CULTIVATE</td><td>Ground 03 Moonlit Lake Pavilion, <code>f_meditate</code> (hair gaps cleaned), golden Qi rings and the dantian core</td></tr>
+    <tr><td>2</td><td>突破</td><td>Defy the Heavens to Reach / GOLDEN CORE · BREAKTHROUGH</td><td>Ground 06 Thunderstruck Summit, <code>f_golden_core</code>, Tribulation lightning and beam, the five realm seals 开脉 凝气 气海 筑基 金丹 orbiting</td></tr>
+    <tr><td>3</td><td>战斗</td><td>Master 10 Combat Arts / CUT THEM DOWN · BATTLE</td><td>Battle stage map01 Misty Bamboo Grove, <code>f_battle_empty</code>, Flying Sword into a Mist Fox, a Wild Boar in Vine Bind, damage numbers in the battle style</td></tr>
+    <tr><td>4</td><td>首领</td><td>Face 8 Fearsome Bosses / TOPPLE GIANTS · BOSS</td><td>Battle stage map04 Ember Hills, the Flame Ape (map 4 boss) with its nameplate, <code>f_train</code> casting Frost Needle</td></tr>
+    <tr><td>5</td><td>锻造</td><td>Loot, Craft &amp; Enhance / LEGENDARY GEAR · FORGE</td><td><code>f_stand</code>, the forge fire and mandala, loot in rarity frames on light pillars: Spirit pendant, Earth robe, Heaven Frostbite Saber, Immortal Thunder Hawk's Talon +10</td></tr>
+    <tr><td>6</td><td>闭关</td><td>Close the App &amp; / KEEP GROWING · IDLE GAINS</td><td>Dusk-to-dawn sky over a sea of clouds, <code>f_meditate</code>, the moon-to-sun arc with "Up to 8 h offline", Spirit Stones, Qi, ore and a sword flying in</td></tr>
+  </table></div>
 </main>
 <script>
 // superellipse (n = 4) for the squircle mask
@@ -141,6 +155,10 @@ const names = ['CULTIVATE', 'BREAK THROUGH', 'BATTLE', 'CHALLENGE BOSSES', 'EXPL
 document.getElementById('strip').innerHTML = shots.map((s) => `<img src="${s}" alt="">`).join('');
 document.getElementById('stripFlush').innerHTML = shots.map((s) => `<img src="${s}" alt="">`).join('');
 document.getElementById('screens').innerHTML = shots.map((s, i) => `<figure style="margin:0"><a href="${s}"><img src="${s}" alt="${names[i]}"></a><figcaption>0${i + 1} · ${names[i]}</figcaption></figure>`).join('');
+const shots2 = [1, 2, 3, 4, 5, 6].map((n) => `screens_v2/0${n}.png`);
+const names2 = ['CULTIVATE', 'BREAKTHROUGH', 'BATTLE', 'BOSS', 'FORGE', 'IDLE GAINS'];
+document.getElementById('strip2').innerHTML = shots2.map((s) => `<img src="${s}" alt="">`).join('');
+document.getElementById('screens2').innerHTML = shots2.map((s, i) => `<figure style="margin:0"><a href="${s}"><img src="${s}" alt="${names2[i]}"></a><figcaption>Set 2 · 0${i + 1} · ${names2[i]}</figcaption></figure>`).join('');
 function listing(el, v) {
   el.innerHTML = `<img class="fg" src="feature_1024x500.png" alt="">
     <div class="head"><img src="icon_variants/${v}.png" alt=""><div><div class="t">Idle Cultivation</div><div class="d">Developer name</div></div></div>

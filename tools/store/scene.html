@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- Play store screenshots, SET 2 "illustrated key art", 1080 x 1920, ?n=1..6 (&grid=1 draws a 100 px grid).
+     Staged scenes made only from the game's own art (official GPT hero cutouts, monster/boss masters,
+     the vector battle stages and Cultivation Grounds, combat-art VFX sprites, item icons, kit pieces).
+     One template for all six (the structure of a classic mobile-RPG ad, in our ink & gold language):
+       top     a two-line headline: line 1 cream, line 2 bigger in gold, both with a thick rosewood outline
+               and a drop, over a soft ink veil
+       middle  a full-bleed scene: Lin Yue large, interacting, with VFX behind and in front
+       bottom  a brush-lobed ink wash (ui/kit/ink_wipe.dart) carrying the keyword plate: a rosewood board
+               with a gold rim, a gold crest and red tassels (RegionBanner / btn_breakthrough language), the
+               F71A vermilion seal stamped on its left end, the keyword in gold display type
+     Rendered by tools/store/render.js -> store/play/screens_v2/0n.png. Copy kept true to v1.0 (M1). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<div id="c"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const N = Math.min(6, Math.max(1, +(q.get('n') || 1)));
+const HERO = '../../art/masters/hero_official/', CUT = 'cutouts/', MON = '../../art/monsters/', BG = '../../art/bg/', VFX = '../../art/vfx/arts/', UI = '../../art/ui/';
+const W = 1080, H = 1920;
+const c = document.getElementById('c');
+const waits = [];
+
+// ---- copy: [seal, line 1, line 2, keyword] (checked against v1.0 = M1: realms MO-GC, 10 combat arts,
+//      8 maps with 8 bosses, Tribulation I on FE -> GC, gear T1-T3 in five rarities, offline cap 8 h)
+const COPIES = [
+  ['修炼', 'Sit, Breathe &', 'GROW STRONGER', 'CULTIVATE'],
+  ['突破', 'Defy the Heavens to Reach', 'GOLDEN CORE', 'BREAKTHROUGH'],
+  ['战斗', 'Master 10 Combat Arts', 'CUT THEM DOWN', 'BATTLE'],
+  ['首领', 'Face 8 Fearsome Bosses', 'TOPPLE GIANTS', 'BOSS'],
+  ['锻造', 'Loot, Craft & Enhance', 'LEGENDARY GEAR', 'FORGE'],
+  ['闭关', 'Close the App &', 'KEEP GROWING', 'IDLE GAINS'],
+];
+const [HZ, LINE1, LINE2, KEY] = COPIES[N - 1];
+
+// ---- helpers
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const lobe = (x, s, a = 24) => a * (.55 * Math.sin(x * .0105 + s) + .3 * Math.sin(x * .029 + s * 2.3) + .15 * Math.sin(x * .067 + s * 4.1));
+let uid = 0; const id = (p) => `${p}${++uid}`;
+function el(tag, cls, z) { const e = document.createElement(tag); if (cls) e.className = cls; if (z != null) e.style.zIndex = z; c.appendChild(e); return e; }
+/** A full-frame SVG layer at z (optional CSS blend mode / opacity / filter). */
+function svg(html, z, { blend = '', opacity = 1, filter = '' } = {}) {
+  const d = el('div', 'L', z); if (blend) d.style.mixBlendMode = blend; d.style.opacity = opacity; if (filter) d.style.filter = filter;
+  d.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${html}</svg>`; return d;
+}
+function load(i) { waits.push(i.decode().catch(() => console.error('missing', i.src))); return i; }
+/** A background picture at its display size. */
+function pic(src, { x = 0, y = 0, w, h, z = 0, flip = false, filter = '', opacity = 1, blend = '' }) {
+  const i = load(Object.assign(new Image(), { src })); i.className = 'bgimg';
+  Object.assign(i.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transform: flip ? 'scaleX(-1)' : '' });
+  c.appendChild(i); return i;
+}
+/** A cutout or sprite: (x, y) is its anchor (ax, ay as fractions; default bottom centre), h its height
+    (or w its width), rot in degrees around the anchor, flip mirrors it. */
+function put(src, { x, y, h, w, ax = .5, ay = 1, rot = 0, flip = false, z = 30, filter = '', opacity = 1, blend = '' }) {
+  const i = load(Object.assign(new Image(), { src })); i.className = 'put';
+  Object.assign(i.style, { left: x + 'px', top: y + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transformOrigin: `${ax * 100}% ${ay * 100}%`,
+    transform: `translate(${-ax * 100}%, ${-ay * 100}%) rotate(${rot}deg)${flip ? ' scaleX(-1)' : ''}` });
+  if (h) i.style.height = h + 'px'; if (w) i.style.width = w + 'px';
+  c.appendChild(i); return i;
+}
+const glow = (cx, cy, r, col, op, sy = 1) => { const g = id('gl'); return `<defs><radialGradient id="${g}" cx="${cx}" cy="${cy / sy}" r="${r}" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="${col}" stop-opacity="${op}"/><stop offset=".42" stop-color="${col}" stop-opacity="${op * .42}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="${cx}" cy="${cy / sy}" rx="${r}" ry="${r}" fill="url(#${g})" transform="scale(1 ${sy})"/>`; };
+const rays = (cx, cy, n, R, col, op, seed = 1, wide = .05) => { const g = id('ry'), f = id('rb'), r = rng(seed); return `<defs><radialGradient id="${g}" cx="${cx}" cy="${cy}" r="${R}" gradientUnits="userSpaceOnUse">
+  <stop offset=".04" stop-color="${col}" stop-opacity="${op}"/><stop offset=".5" stop-color="${col}" stop-opacity="${op * .35}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>
+  <filter id="${f}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <g fill="url(#${g})" filter="url(#${f})">${Array.from({ length: n }, (_, i) => { const a = (i + r() * .6) / n * Math.PI * 2, w = wide * (.4 + r() * 1.1);
+    return `<path d="M${cx} ${cy} L${cx + R * Math.cos(a - w)} ${cy + R * Math.sin(a - w)} L${cx + R * Math.cos(a + w)} ${cy + R * Math.sin(a + w)}Z"/>`; }).join('')}</g>`; };
+/** Gold (or tinted) motes: n soft dots in a box. */
+function motes(n, x0, y0, x1, y1, seed, col = '#FFD45A', core = '#FFF6C8', size = 1) {
+  const g = id('mo'), r = rng(seed); let s = `<defs><radialGradient id="${g}"><stop offset="0" stop-color="${core}"/><stop offset=".28" stop-color="${col}" stop-opacity=".9"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
+  for (let i = 0; i < n; i++) { const rad = (3 + r() * r() * 12) * size; s += `<circle cx="${(x0 + r() * (x1 - x0)).toFixed(0)}" cy="${(y0 + r() * (y1 - y0)).toFixed(0)}" r="${(rad * 2.6).toFixed(1)}" fill="url(#${g})" opacity="${(.45 + r() * .55).toFixed(2)}"/>`; }
+  return s;
+}
+/** A jagged lightning bolt from (x1,y1) to (x2,y2), with optional forks: three strokes (glow, body, core). */
+function bolt(x1, y1, x2, y2, seed, { jag = 60, steps = 14, glowCol = '#A87CFF', body = '#D9C8FF', core = '#FFFFFF', w = 10, forks = 3 } = {}) {
+  const r = rng(seed);
+  const path = (ax, ay, bx, by, n, j) => { let d = `M${ax.toFixed(1)} ${ay.toFixed(1)}`; const pts = [[ax, ay]];
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+    for (let i = 1; i < n; i++) { const t = i / n, o = (r() - .5) * 2 * j * Math.sin(t * Math.PI) ** .5; const px = ax + dx * t + nx * o, py = ay + dy * t + ny * o; pts.push([px, py]); d += ` L${px.toFixed(1)} ${py.toFixed(1)}`; }
+    d += ` L${bx} ${by}`; pts.push([bx, by]); return { d, pts }; };
+  const main = path(x1, y1, x2, y2, steps, jag); const ds = [[main.d, w]];
+  for (let k = 0; k < forks; k++) { const p = main.pts[2 + Math.floor(r() * (main.pts.length - 5))]; const a = Math.atan2(y2 - y1, x2 - x1) + (r() > .5 ? 1 : -1) * (.4 + r() * .6), L = 120 + r() * 220;
+    ds.push([path(p[0], p[1], p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L, 6, jag * .45).d, w * .5]); }
+  const f1 = id('bf'), f2 = id('bf');
+  return `<defs><filter id="${f1}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${w * 1.8}"/></filter>
+    <filter id="${f2}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${w * .45}"/></filter></defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${glowCol}" stroke-width="${ww * 4}" opacity=".75" filter="url(#${f1})"/>`).join('')}
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${body}" stroke-width="${ww * 1.5}" filter="url(#${f2})"/>`).join('')}
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${core}" stroke-width="${ww * .55}"/>`).join('')}</g>`;
+}
+/** Anime focus lines around (cx, cy): thin wedges from radius r0 outwards. */
+function speed(cx, cy, n, r0, col, op, seed) { const r = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, w = .004 + r() * .01, R0 = r0 * (.8 + r() * .6), R1 = 1700;
+    s += `<path d="M${cx + R0 * Math.cos(a)} ${cy + R0 * Math.sin(a)} L${cx + R1 * Math.cos(a - w)} ${cy + R1 * Math.sin(a - w)} L${cx + R1 * Math.cos(a + w)} ${cy + R1 * Math.sin(a + w)}Z" opacity="${(op * (.4 + r() * .6)).toFixed(2)}"/>`; }
+  return `<g fill="${col}">${s}</g>`; }
+/** A ring of an ellipse split at its widest points: half = 'back' (upper arc) or 'front' (lower arc). */
+function ringArc(cx, cy, rx, ry, tilt, half, col, w, op) {
+  const sweep = half === 'back' ? 1 : 0, f = id('rf'); // from the left end: 1 = clockwise = over the top
+  const d = `M${cx - rx} ${cy} A${rx} ${ry} 0 0 ${sweep} ${cx + rx} ${cy}`;
+  return `<defs><filter id="${f}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="${w * 1.6}"/></filter></defs>
+    <g transform="rotate(${tilt} ${cx} ${cy})" fill="none" stroke-linecap="round"><path d="${d}" stroke="${col}" stroke-width="${w * 4}" opacity="${op * .55}" filter="url(#${f})"/>
+    <path d="${d}" stroke="${col}" stroke-width="${w}" opacity="${op}"/><path d="${d}" stroke="#FFFBE6" stroke-width="${w * .35}" opacity="${op}"/></g>`;
+}
+/** Battle-style numbers (battle_game.dart _Float: Baloo 2 800, rosewood stroke; crit gold with "!"). */
+function dmg(text, x, y, size, col, rot = 0, z = 70) {
+  return svg(`<g transform="translate(${x} ${y}) rotate(${rot})"><text text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${size}"
+    fill="rgba(10,4,6,.6)" stroke="rgba(10,4,6,.6)" stroke-width="${size * .2}" stroke-linejoin="round" y="${size * .07}">${text}</text>
+    <text text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${size}" fill="${col}" stroke="#2A1008" stroke-width="${size * .16}" stroke-linejoin="round" paint-order="stroke">${text}</text></g>`, z);
+}
+/** The kit seal (store.css .seal) as an element. */
+function seal(hz, x, y, s, rot, z, { glowCol = '', dim = false } = {}) {
+  const d = el('div', 'seal', z); const two = hz.length > 1;
+  Object.assign(d.style, { left: x - s / 2 + 'px', top: y - s / 2 + 'px', width: s + 'px', height: s + 'px', fontSize: s * (two ? .4 : .66) + 'px', lineHeight: .95,
+    borderWidth: Math.max(3, s * .035) + 'px', transform: `rotate(${rot}deg)`, paddingTop: s * .03 + 'px',
+    boxShadow: `0 0 0 ${Math.max(3, s * .025)}px #2A1008, 0 ${s * .05}px 0 rgba(10,4,6,.6)${glowCol ? `, 0 0 ${s * .45}px ${s * .1}px ${glowCol}` : ''}`,
+    filter: dim ? 'saturate(.6) brightness(.8)' : '' });
+  d.innerHTML = two ? hz[0] + '<br>' + hz[1] : hz; return d;
+}
+/** A small RegionBanner plate (kit/map/banner_region.svg drawn at size) with gold text, for in-scene labels. */
+function bannerSvg(cx, cy, w, h, text, fs, { col = '#FFF3D6', cords = true } = {}) {
+  const g = id('bw'), r = id('br'); return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4A22"/><stop offset=".18" stop-color="#6A3414"/><stop offset=".34" stop-color="#7A3E1A"/><stop offset=".55" stop-color="#4E2410"/><stop offset=".72" stop-color="#5A2A12"/><stop offset="1" stop-color="#2A1008"/></linearGradient>
+  <linearGradient id="${r}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".35" stop-color="#FFD45A"/><stop offset="1" stop-color="#B8812A"/></linearGradient></defs>
+  <g transform="translate(${cx - w / 2} ${cy - h / 2})">
+  ${cords ? [w * .1, w * .9].map((x) => `<path d="M${x} ${-h * .55} V${h * .1}" stroke="#2A1008" stroke-width="${h * .16}" stroke-linecap="round"/><path d="M${x} ${-h * .55} V${h * .1}" stroke="#C21E10" stroke-width="${h * .08}" stroke-linecap="round"/><circle cx="${x}" cy="${h * .1}" r="${h * .12}" fill="url(#${r})" stroke="#2A1008" stroke-width="${h * .05}"/>`).join('') : ''}
+  <rect x="${h * .04}" y="${h * .1}" width="${w}" height="${h}" rx="${h * .15}" fill="#2A1008" opacity=".4"/>
+  <rect width="${w}" height="${h}" rx="${h * .14}" fill="url(#${g})" stroke="#2A1008" stroke-width="${h * .09}"/>
+  <rect x="${h * .11}" y="${h * .11}" width="${w - h * .22}" height="${h - h * .22}" rx="${h * .09}" fill="none" stroke="url(#${r})" stroke-width="${h * .055}"/>
+  ${cords ? [w * .1, w * .9].map((x) => `<circle cx="${x}" cy="${h * .02}" r="${h * .1}" fill="url(#${r})" stroke="#2A1008" stroke-width="${h * .045}"/>`).join('') : ''}
+  <text x="${w / 2}" y="${h * .5 + fs * .36}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fs}" fill="${col}" stroke="#2A1008" stroke-width="${fs * .14}" stroke-linejoin="round" paint-order="stroke">${text}</text></g>`;
+}
+/** Soft drop shadow + rim light filter for a cutout. */
+const lift = (rim = 'rgba(255,220,140,.35)', sh = 'rgba(0,0,0,.55)') => `drop-shadow(0 0 14px ${rim}) drop-shadow(0 26px 30px ${sh})`;
+
+// ---- the six scenes
+const FR = {
+  1() { // CULTIVATE: Lin Yue on her lotus at the Moonlit Lake pavilion, golden Qi rings, the dantian core
+    pic(BG + 'grounds/ground03_moonlit_lake_pavilion.svg', { x: -60, y: -150, w: 1200, h: 2597, z: 0 });
+    svg(`<rect width="1080" height="1920" fill="#0A1030" opacity=".25"/>`, 1);
+    const cx = 540, cy = 1105;
+    svg(rays(cx, 760, 26, 1150, '#FFE7A0', .32, 4, .05) + glow(cx, 900, 640, '#FFD45A', .42), 10, { blend: 'screen' });
+    svg([[300, 66, -4, .7], [440, 104, -4, .85], [580, 140, -4, .55]].map(([rx, ry, t, o]) => ringArc(cx, cy, rx, ry, t, 'back', '#FFD45A', 7, o)).join(''), 12, { blend: 'screen' });
+    put(CUT + 'f_meditate_cutout.png', { x: cx, y: 1600, h: 1180, z: 30, filter: lift('rgba(255,225,150,.45)') });
+    svg(glow(cx, cy - 10, 150, '#FFF2B0', .95) + glow(cx, cy - 10, 60, '#FFFFFF', .9)
+      + [[300, 66, -4, .7], [440, 104, -4, .85], [580, 140, -4, .55]].map(([rx, ry, t, o]) => ringArc(cx, cy, rx, ry, t, 'front', '#FFD45A', 7, o)).join('')
+      + motes(70, 40, 520, 1040, 1560, 11) + motes(26, 300, 900, 780, 1300, 12, '#FFE7A0', '#FFFFFF', 1.4), 40, { blend: 'screen' });
+  },
+  2() { // BREAK THROUGH: the Golden Core pose under Tribulation lightning, the five realm seals orbiting
+    pic(BG + 'grounds/ground06_thunderstruck_summit.svg', { x: -60, y: -120, w: 1200, h: 2597, z: 0 });
+    svg(`<rect width="1080" height="1920" fill="#1A0A2E" opacity=".35"/>`, 1);
+    // storm vortex + the heavenly beam
+    const vx = 540, vy = 400;
+    svg(glow(vx, vy, 560, '#8A5AE8', .6, .5) + [560, 440, 330, 230, 140].map((rx, i) => `<ellipse cx="${vx}" cy="${vy}" rx="${rx}" ry="${rx * .28}" fill="none" stroke="${i % 2 ? '#C8A8FF' : '#7A4AE0'}" stroke-width="${9 - i}" opacity="${.4 + i * .1}" stroke-dasharray="${rx * .9} ${rx * .35}" transform="rotate(${i * 22 - 10} ${vx} ${vy}) "/>`).join('')
+      + glow(vx, vy, 140, '#FFF2B0', .9, .5), 5, { blend: 'screen' });
+    svg(`<defs><linearGradient id="beam" x1="0" y1="${vy}" x2="0" y2="1700" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset=".6" stop-color="#FFD45A" stop-opacity=".45"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></linearGradient>
+      <filter id="bb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+      <path d="M${vx - 70} ${vy} L${vx + 70} ${vy} L${vx + 320} 1700 L${vx - 320} 1700Z" fill="url(#beam)" filter="url(#bb)"/>
+      <path d="M${vx - 18} ${vy} L${vx + 18} ${vy} L${vx + 90} 1700 L${vx - 90} 1700Z" fill="url(#beam)" filter="url(#bb)"/>` + rays(540, 900, 30, 1100, '#FFE7A0', .3, 9) + glow(540, 920, 560, '#FFC850', .5), 8, { blend: 'screen' });
+    // tribulation bolts behind her
+    svg(bolt(vx - 120, vy + 30, 70, 1460, 3, { jag: 80, w: 10 }) + bolt(vx + 140, vy + 30, 1020, 1400, 5, { jag: 80, w: 10 }) + bolt(vx - 60, vy + 20, 250, 900, 13, { jag: 40, w: 6, forks: 1 }), 9, { blend: 'screen' });
+    // orbit of the five realm seals: 开脉 -> 金丹 around her, the back half behind her
+    const ox = 540, oy = 830, orx = 455, ory = 170, tilt = -6;
+    svg(ringArc(ox, oy, orx, ory, tilt, 'back', '#FFD45A', 7, .95), 20, { blend: 'screen' });
+    put(HERO + 'f_golden_core_cutout.png', { x: 540, y: 1660, h: 1300, z: 30, filter: lift('rgba(255,215,120,.55)') });
+    const coreY = 1660 - 1300 + .37 * 1300;
+    svg(glow(530, coreY, 130, '#FFF2B0', .95) + glow(530, coreY, 40, '#FFFFFF', .9) + ringArc(ox, oy, orx, ory, tilt, 'front', '#FFD45A', 7, .95)
+      + bolt(vx + 10, vy + 50, 548, 470, 8, { jag: 30, w: 13, forks: 2, glowCol: '#FFC850', body: '#FFF2B0' }) + glow(548, 470, 150, '#FFFFFF', .75)
+      + motes(60, 40, 500, 1040, 1600, 21), 40, { blend: 'screen' });
+    const realms = ['开脉', '凝气', '气海', '筑基', '金丹'];
+    const ang = [330, 216, 158, 115, 50]; // degrees on the ellipse (90 = front, 270 = back)
+    realms.forEach((hz, i) => { const a = ang[i] * Math.PI / 180, t = tilt * Math.PI / 180;
+      const ex = orx * Math.cos(a), ey = ory * Math.sin(a), px = ox + ex * Math.cos(t) - ey * Math.sin(t), py = oy + ex * Math.sin(t) + ey * Math.cos(t);
+      const last = i === 4, s = last ? 210 : [100, 100, 118, 132][i];
+      seal(hz, px, py, s, (i % 2 ? 7 : -7), 45, { glowCol: last ? 'rgba(255,200,90,.9)' : 'rgba(255,200,90,.4)' }); });
+  },
+  3() { // BATTLE: the Bamboo Grove stage, Flying Sword streaking into a Mist Fox, a boar caught in Vine Bind
+    const s = 1920 / 560, wl = 780 * s, ox = -560;
+    ['far', 'mid', 'near'].forEach((l, i) => pic(BG + `battle/map01_${l}.svg`, { x: ox, y: 0, w: wl, h: 1920, z: i }));
+    svg(`<rect width="1080" height="1920" fill="#06140E" opacity=".3"/>` + glow(760, 840, 700, '#000000', 0), 3);
+    svg(speed(770, 900, 110, 330, '#FFFFFF', .26, 3), 4);
+    svg(glow(770, 900, 520, '#BFE6FF', .55), 5, { blend: 'screen' });
+    // the fox (flipped to face her) and the boar
+    put(MON + 'm01_mistfox.png', { x: 1010, y: 1000, h: 470, z: 20, rot: 3, filter: lift('rgba(200,230,255,.35)') });
+    put(MON + 'm01_boar.png', { x: 990, y: 1530, h: 560, z: 24, filter: lift('rgba(255,240,200,.3)') });
+    put(VFX + 'vfx_vine_bind_ground.svg', { x: 880, y: 1580, w: 640, z: 25, opacity: .95 });
+    put(HERO + 'f_battle_empty_cutout.png', { x: 290, y: 1640, h: 1160, z: 30, filter: lift('rgba(190,230,255,.45)') });
+    svg(glow(566, 822, 70, '#FFFFFF', .9) + glow(566, 822, 160, '#BFE6FF', .6), 31, { blend: 'screen' });
+    put(VFX + 'vfx_flying_sword_proj.svg', { x: 745, y: 915, w: 400, ax: .85, ay: .5, rot: 22, z: 32, filter: 'drop-shadow(0 0 24px rgba(200,235,255,.95))' });
+    put(VFX + 'vfx_flying_sword_impact.svg', { x: 760, y: 925, w: 240, ax: .5, ay: .5, z: 33, blend: 'screen' });
+    svg(motes(50, 400, 500, 1080, 1500, 31, '#CFF0FF', '#FFFFFF'), 40, { blend: 'screen' });
+    dmg('18.4K!', 790, 620, 150, '#FFD45A', -8);
+    dmg('6,240', 930, 1150, 84, '#FFFFFF', 4);
+    dmg('Root', 990, 1240, 56, '#9BE07C', -4);
+  },
+  4() { // BOSS: the Flame Ape towering over Ember Hills, Lin Yue answering with Frost Needle
+    const s = 1920 / 560, wl = 780 * s, ox = -1000;
+    ['far', 'mid', 'near'].forEach((l, i) => pic(BG + `battle/map04_${l}.svg`, { x: ox, y: 0, w: wl, h: 1920, z: i }));
+    svg(`<rect width="1080" height="1920" fill="#2A0608" opacity=".42"/>` + glow(680, 760, 760, '#FF5A20', .55), 3);
+    svg(rays(700, 760, 22, 1300, '#FFB060', .35, 12, .06) + motes(90, 0, 300, 1080, 1700, 41, '#FF8A30', '#FFF2A0', 1.1), 5, { blend: 'screen' });
+    put(MON + 'm04_flameape.png', { x: 690, y: 1500, h: 1420, z: 20, filter: 'drop-shadow(0 0 60px rgba(255,110,40,.6)) drop-shadow(0 30px 40px rgba(0,0,0,.5))' });
+    svg(speed(900, 780, 80, 380, '#FFE2C0', .2, 5), 24);
+    put(HERO + 'f_train_cutout.png', { x: 250, y: 1700, h: 1050, z: 30, filter: lift('rgba(150,210,255,.55)') });
+    put(VFX + 'vfx_frost_needle_proj.svg', { x: 600, y: 1005, w: 470, ax: .08, ay: .5, rot: -28, z: 32, filter: 'drop-shadow(0 0 22px rgba(160,220,255,.9))' });
+    put(VFX + 'vfx_frost_needle_impact.svg', { x: 935, y: 800, w: 400, ax: .5, ay: .5, z: 33, blend: 'screen' });
+    svg(motes(30, 300, 700, 900, 1300, 44, '#BFE6FF', '#FFFFFF', 1.2), 40, { blend: 'screen' });
+    svg(bannerSvg(810, 450, 360, 84, 'Flame Ape', 50, { col: '#FFD45A' }), 45);
+    put(UI + 'kit/rarity/el_fire.svg', { x: 636, y: 452, w: 120, ax: .5, ay: .5, z: 46, filter: 'drop-shadow(0 3px 0 rgba(20,8,4,.6))' });
+    dmg('42.7K!', 790, 1080, 140, '#FFD45A', 6);
+  },
+  5() { // FORGE: loot in four rarities bursting out of the forge fire on light pillars around Lin Yue
+    svg(`<defs><radialGradient id="bg5" cx="540" cy="1250" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A2E2A"/><stop offset=".45" stop-color="#341430"/><stop offset="1" stop-color="#100612"/></radialGradient></defs>
+      <rect width="1080" height="1920" fill="url(#bg5)"/>`, 0);
+    pic(BG + 'battle/map05_far.svg', { x: -900, y: 160, w: 2674, h: 1920, z: 1, opacity: .2, filter: 'saturate(.3) brightness(.55)' });
+    // the forge mandala behind her, the fire below, sparks
+    const mx = 540, my = 860, fx = 540, fy = 1490;
+    const r5 = rng(55); let sparks = '';
+    for (let i = 0; i < 70; i++) { const a = -Math.PI * (.08 + r5() * .84), r0 = 60 + r5() * 260, L = 60 + r5() * 260, w = 2 + r5() * 4;
+      const x0 = fx + r0 * Math.cos(a), y0 = fy + r0 * Math.sin(a) * .8, x1 = x0 + L * Math.cos(a), y1 = y0 + L * Math.sin(a) * .8;
+      sparks += `<path d="M${x0.toFixed(0)} ${y0.toFixed(0)} L${x1.toFixed(0)} ${y1.toFixed(0)}" stroke="url(#spk)" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="${(.5 + r5() * .5).toFixed(2)}"/>`; }
+    svg(glow(fx, fy + 60, 820, '#FF8A20', .85) + glow(fx, fy, 300, '#FFE7A0', .9) + glow(mx, my, 520, '#FFC850', .4) + rays(mx, my, 28, 1200, '#FFE7A0', .22, 7)
+      + [430, 380, 300].map((r, i) => `<circle cx="${mx}" cy="${my}" r="${r}" fill="none" stroke="#FFD45A" stroke-width="${[6, 2.5, 4][i]}" opacity="${[.55, .4, .35][i]}" ${i === 1 ? 'stroke-dasharray="4 18" stroke-linecap="round"' : ''}/>`).join('')
+      + Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<circle cx="${mx + 430 * Math.cos(a)}" cy="${my + 430 * Math.sin(a)}" r="10" fill="#FFE7A0" opacity=".7"/>`; }).join('')
+      + `<defs><linearGradient id="spk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6C8"/><stop offset="1" stop-color="#FF8A20" stop-opacity="0"/></linearGradient></defs>`, 2, { blend: 'screen' });
+    // loot, by rarity (05-Equipment: Mortal, Spirit, Earth, Heaven, Immortal; legendary swords drop as Immortal, combat.dart): [x, y, size, rot, colour, frame, icon, label, label colour]
+    const L = [[180, 740, 230, -9, '#3FC79A', 'spirit', 'items/armor/pendant_t3', 'Spirit', '#9BE8C4'],
+      [185, 1120, 240, 7, '#3B7FE0', 'earth', 'items/armor/robe_t3', 'Earth', '#A9D2FF'],
+      [905, 1150, 250, -7, '#9A6AE8', 'heaven', 'items/swords/saber_t3_frostbite', 'Heaven', '#D6BEFF'],
+      [875, 700, 320, 8, '#FFB030', 'immortal', 'items/swords/leg_thunder_hawks_talon', 'Immortal', '#FFD45A']];
+    // light pillars and the trails each piece left flying out of the fire
+    L.forEach(([x, y, sz, rot, col], i) => { const g = id('pl');
+      svg(`<defs><linearGradient id="${g}" x1="0" y1="1750" x2="0" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".25" stop-color="${col}" stop-opacity=".8"/><stop offset=".8" stop-color="${col}" stop-opacity=".2"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>
+        <linearGradient id="${g}t" x1="${fx}" y1="${fy}" x2="${x}" y2="${y}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset=".6" stop-color="${col}" stop-opacity=".7"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>
+        <filter id="${g}f" x="-100%" y="-5%" width="300%" height="110%"><feGaussianBlur stdDeviation="16"/></filter><filter id="${g}g"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <rect x="${x - 80}" y="150" width="160" height="1600" fill="url(#${g})" filter="url(#${g}f)"/><rect x="${x - 18}" y="150" width="36" height="1600" fill="url(#${g})" opacity=".9" filter="url(#${g}f)"/>
+        <path d="M${fx} ${fy} Q${(fx + x) / 2 + (x < 540 ? -60 : 60)} ${fy - 80} ${x} ${y}" fill="none" stroke="url(#${g}t)" stroke-width="${sz * .1}" stroke-linecap="round" filter="url(#${g}g)"/>`
+        + glow(x, y, sz * .9, col, .75), 6 + i, { blend: 'screen' }); });
+    put(HERO + 'f_stand_cutout.png', { x: 540, y: 1660, h: 1170, z: 30, filter: lift('rgba(255,200,120,.5)') });
+    L.forEach(([x, y, sz, rot, col, rar, icon, name, tc], i) => {
+      put(UI + `kit/rarity/rarity_${rar}.svg`, { x, y, w: sz, ax: .5, ay: .5, rot, z: 36, filter: `drop-shadow(0 0 30px ${col}) drop-shadow(0 14px 16px rgba(0,0,0,.6))` });
+      put(UI + icon + '.svg', { x, y: y - 4, w: sz * .88, ax: .5, ay: .5, rot, z: 37 });
+      svg(bannerSvg(x, y + sz * .6, Math.max(200, sz * .8), 60, name, 38, { col: tc, cords: false }), 38);
+    });
+    svg(bannerSvg(990, 560, 104, 56, '+10', 38, { col: '#9BE07C', cords: false }), 39);
+    svg(sparks + motes(90, 40, 1000, 1040, 1800, 51, '#FF9A30', '#FFF2A0', 1.1) + motes(40, 200, 300, 880, 1000, 52), 40, { blend: 'screen' });
+  },
+  6() { // IDLE GAINS: night turning to dawn over a sea of clouds, Lin Yue meditating while stones and Qi pour in
+    svg(`<defs><linearGradient id="sky6" x1="0" y1="200" x2="1080" y2="1200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#160F38"/><stop offset=".3" stop-color="#3E3070"/><stop offset=".55" stop-color="#9A6A9E"/><stop offset=".78" stop-color="#F09A82"/><stop offset="1" stop-color="#FFD08A"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#sky6)"/>` + motes(60, 0, 360, 520, 900, 66, '#E8DFFF', '#FFFFFF', .5), 0);
+    // far ink ridges (atmospheric perspective), the sun rising on the right, the moon setting on the left
+    const ridge = (seed, base, amp, col, op) => { const r = rng(seed), ph = [r() * 6, r() * 6, r() * 6]; let d = `M-10 1920 L-10 ${base}`;
+      for (let x = -10; x <= 1090; x += 12) d += ` L${x} ${(base - amp * (.5 * Math.abs(Math.sin(x * .0042 + ph[0])) + .32 * Math.abs(Math.sin(x * .011 + ph[1])) + .18 * Math.sin(x * .026 + ph[2]))).toFixed(1)}`;
+      return `<path d="${d} L1090 1920Z" fill="${col}" opacity="${op}"/>`; };
+    svg(glow(905, 900, 640, '#FFD48A', .85) + `<circle cx="905" cy="900" r="118" fill="#FFF4CC"/>` + glow(905, 900, 210, '#FFFFFF', .6)
+      + glow(175, 700, 280, '#D8D0FF', .55) + `<mask id="cres"><rect width="1080" height="1920" fill="#fff"/><circle cx="212" cy="676" r="74" fill="#000"/></mask><circle cx="175" cy="700" r="80" fill="#F4F2FF" mask="url(#cres)"/>`, 1);
+    svg(ridge(3, 1150, 200, '#6A4A86', .5) + ridge(5, 1240, 170, '#5A3A70', .7) + ridge(8, 1320, 140, '#3E2650', .85), 2);
+    // the arc from moon to sun, with the offline cap on a banner at its top
+    svg(`<defs><filter id="arcb"><feGaussianBlur stdDeviation="8"/></filter></defs>
+      <path d="M175 700 Q 540 200 905 900" fill="none" stroke="#FFC850" stroke-width="16" opacity=".35" filter="url(#arcb)"/>
+      <path d="M175 700 Q 540 200 905 900" fill="none" stroke="#FFE7A0" stroke-width="7" stroke-dasharray="3 22" stroke-linecap="round"/>` + bannerSvg(540, 470, 360, 80, 'Up to 8 h offline', 42), 3);
+    const r = rng(61); let cl = '';
+    for (let i = 0; i < 46; i++) { const x = r() * 1200 - 60, y = 1260 + r() * 520, w = 170 + r() * 280; cl += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(w * .3).toFixed(0)}" fill="${r() > .5 ? '#FBE8E8' : '#E8CFE6'}" opacity="${(.55 + r() * .4).toFixed(2)}"/>`; }
+    svg(`<defs><filter id="cb"><feGaussianBlur stdDeviation="7"/></filter></defs><g filter="url(#cb)">${cl}</g>`, 4);
+    svg(glow(540, 1050, 560, '#FFD45A', .5) + rays(540, 1000, 24, 1000, '#FFE7A0', .26, 3), 10, { blend: 'screen' });
+    // gains streaming in: each icon flies in from the sky on a golden comet tail
+    const icons = [['hub/cur_stone', 800, 700, 130, -12, 1090, 470], ['hub/cur_stone', 920, 960, 104, 14, 1100, 820], ['items/techniques/res_qi', 225, 950, 120, 0, -20, 820],
+      ['items/materials/ore_spirit_crystal', 300, 700, 112, -8, 40, 470], ['items/swords/jian_t2_spirit_steel', 905, 1200, 130, 8, 1100, 1330], ['hub/cur_stone', 150, 1200, 92, -16, -30, 1330],
+      ['hub/cur_stone', 690, 560, 70, 10, 860, 330]];
+    svg(icons.map(([, x, y, w, , sx, sy]) => { const g = id('st'), mxp = (sx + x) / 2 + (y - sy) * .18, myp = (sy + y) / 2 - (x - sx) * .1;
+      return `<defs><linearGradient id="${g}" x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC850" stop-opacity="0"/><stop offset=".6" stop-color="#FFC850" stop-opacity=".7"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="1"/></linearGradient>
+        <filter id="${g}f"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <path d="M${sx} ${sy} Q${mxp} ${myp} ${x} ${y}" fill="none" stroke="url(#${g})" stroke-width="${w * .42}" stroke-linecap="round" filter="url(#${g}f)"/>
+        <path d="M${sx} ${sy} Q${mxp} ${myp} ${x} ${y}" fill="none" stroke="url(#${g})" stroke-width="${w * .08}" stroke-linecap="round"/>`; }).join('')
+      + motes(70, 80, 520, 1000, 1400, 62), 33);
+    put(CUT + 'f_meditate_cutout.png', { x: 540, y: 1600, h: 1040, z: 30, filter: lift('rgba(255,225,160,.55)') });
+    icons.forEach(([p, x, y, w, rot]) => put(UI + p + '.svg', { x, y, w, ax: .5, ay: .5, rot, z: 35, filter: 'drop-shadow(0 0 20px rgba(255,220,120,.85)) drop-shadow(0 6px 6px rgba(20,8,4,.4))' }));
+    dmg('+52.6K', 800, 600, 66, '#FFFFFF', 0);
+    dmg('+1.2M Qi', 230, 860, 54, '#9AE8FF', 0);
+  },
+};
+FR[N]();
+
+// ---- the frame: top veil + headline, bottom ink wash + keyword plate
+function frameText() {
+  const fs1 = 74, y1 = 150, y2 = 316;
+  // line 2: one size for the whole set (fits the widest of the six in 1000 px, at most 150)
+  const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); m.setAttribute('width', 2000); m.setAttribute('height', 300); document.body.appendChild(m);
+  const measure = (t, fs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.setAttribute('font-family', "'Baloo 2'"); e.setAttribute('font-weight', '800'); e.setAttribute('font-size', fs); e.textContent = t; m.appendChild(e); return e.getComputedTextLength(); };
+  const fs2 = Math.min(150, Math.floor(150 * 990 / Math.max(...COPIES.map((k) => measure(k[2], 150)))));
+  const fsk = Math.min(140, Math.floor(140 * 650 / Math.max(...COPIES.map((k) => measure(k[3], 140)))));
+  const fs1fit = Math.min(fs1, Math.floor(fs1 * 1000 / measure(LINE1, fs1)));
+  m.remove();
+  const PY = 1712, PW = 900, PH = 206, px = 540 - PW / 2 + 45, py = PY - PH / 2, tx = px + (130 + PW - 36) / 2;
+  // ink wash at the bottom: brush-lobed edge, paler wash ahead of it, dust
+  const edge = (y0, sd, sh) => { let d = `M-20 1940 L-20 ${(y0 + lobe(-20, sd) + sh).toFixed(1)}`; for (let x = 0; x <= 1100; x += 8) d += ` L${x} ${(y0 + lobe(x * 3 + N * 977, sd) + sh).toFixed(1)}`; return d + ' L1100 1940 Z'; };
+  const r = rng(7 + N); let dust = '';
+  for (let i = 0; i < 70; i++) { const x = r() * 1080, d = -4 - r() * 40, rad = 1.2 + r() * 2.8; dust += `<circle cx="${x.toFixed(0)}" cy="${(1515 + lobe(x * 3 + N * 977, .4) + d).toFixed(1)}" r="${rad.toFixed(1)}" fill="#FFD678" opacity="${(.35 + r() * .5).toFixed(2)}"/>`; }
+  const plate = `
+    <defs>
+      <linearGradient id="tv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E070B" stop-opacity=".9"/><stop offset=".45" stop-color="#160A12" stop-opacity=".6"/><stop offset="1" stop-color="#160A12" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ink" x1="0" y1="1480" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E0E16" stop-opacity=".82"/><stop offset=".35" stop-color="#150A10" stop-opacity=".94"/><stop offset="1" stop-color="#080305"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="${y2 - fs2 * .78}" x2="0" y2="${y2 + fs2 * .08}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".3" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFC93A"/><stop offset=".8" stop-color="#E39A26"/><stop offset="1" stop-color="#B8701A"/></linearGradient>
+      <linearGradient id="g1" x1="0" y1="${y1 - fs1 * .75}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFF3D6"/><stop offset="1" stop-color="#F2DDB0"/></linearGradient>
+      <linearGradient id="gk" x1="0" y1="${PY - fsk * .45}" x2="0" y2="${PY + fsk * .35}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".3" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFC93A"/><stop offset=".85" stop-color="#E39A26"/><stop offset="1" stop-color="#B8701A"/></linearGradient>
+      <linearGradient id="pf" x1="0" y1="${py}" x2="0" y2="${py + PH}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".25" stop-color="#FFD45A"/><stop offset=".6" stop-color="#D69A2A"/><stop offset=".85" stop-color="#9A5E14"/><stop offset="1" stop-color="#E8B657"/></linearGradient>
+      <linearGradient id="pw" x1="0" y1="${py}" x2="0" y2="${py + PH}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7A3E1A"/><stop offset=".22" stop-color="#5A2A12"/><stop offset=".6" stop-color="#3A190C"/><stop offset="1" stop-color="#1A0804"/></linearGradient>
+      <linearGradient id="ps" x1="0" y1="${py + 16}" x2="0" y2="${py + PH * .5}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".2"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <radialGradient id="ph" cx="540" cy="${PY}" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC850" stop-opacity=".55"/><stop offset=".5" stop-color="#FFB030" stop-opacity=".16"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient>
+      <filter id="tsh" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    </defs>
+    <rect width="1080" height="560" fill="url(#tv)"/>
+    <path d="${edge(1515, 1.7, -30)}" fill="#2A1420" opacity=".45"/>
+    <path d="${edge(1515, 1.7, -14)}" fill="#1E0E16" opacity=".6"/>
+    <path d="${edge(1515, .4, 0)}" fill="url(#ink)"/>
+    ${dust}
+    <g filter="url(#tsh)">
+      <text x="540" y="${y1 + 6}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fs1fit}" fill="rgba(10,4,6,.75)" stroke="rgba(10,4,6,.75)" stroke-width="${fs1fit * .2}" stroke-linejoin="round">${LINE1.replace('&', '&amp;')}</text>
+      <text x="540" y="${y1}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fs1fit}" fill="url(#g1)" stroke="#2A1008" stroke-width="${fs1fit * .2}" stroke-linejoin="round" paint-order="stroke">${LINE1.replace('&', '&amp;')}</text>
+      <text x="540" y="${y2 + 11}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fs2}" fill="rgba(10,4,6,.8)" stroke="rgba(10,4,6,.8)" stroke-width="${fs2 * .2}" stroke-linejoin="round">${LINE2}</text>
+      <text x="540" y="${y2}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fs2}" fill="url(#g2)" stroke="#2A1008" stroke-width="${fs2 * .2}" stroke-linejoin="round" paint-order="stroke">${LINE2}</text>
+    </g>
+    <ellipse cx="540" cy="${PY}" rx="560" ry="200" fill="url(#ph)"/>
+    ${[px + 70, px + PW - 70].map((x) => `<g><path d="M${x} ${py + PH - 10} V${py + PH + 34}" stroke="#2A1008" stroke-width="10" stroke-linecap="round"/><path d="M${x} ${py + PH - 10} V${py + PH + 34}" stroke="#C21E10" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${x}" cy="${py + PH + 36}" r="11" fill="url(#pf)" stroke="#2A1008" stroke-width="4"/>
+      <path d="M${x - 11} ${py + PH + 46} L${x + 11} ${py + PH + 46} L${x + 15} ${py + PH + 96} Q${x} ${py + PH + 104} ${x - 15} ${py + PH + 96}Z" fill="#C21E10" stroke="#2A1008" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M${x - 4} ${py + PH + 52} L${x - 6} ${py + PH + 92}" stroke="#FF6A44" stroke-width="3" stroke-linecap="round"/></g>`).join('')}
+    <rect x="${px}" y="${py + 10}" width="${PW}" height="${PH}" rx="36" fill="#0A0406" opacity=".6"/>
+    <rect x="${px}" y="${py}" width="${PW}" height="${PH}" rx="36" fill="url(#pf)" stroke="#2A1008" stroke-width="7"/>
+    <rect x="${px + 16}" y="${py + 16}" width="${PW - 32}" height="${PH - 32}" rx="24" fill="url(#pw)" stroke="#2A1008" stroke-width="4"/>
+    <rect x="${px + 16}" y="${py + 16}" width="${PW - 32}" height="${PH * .42}" rx="24" fill="url(#ps)"/>
+    <rect x="${px + 27}" y="${py + 27}" width="${PW - 54}" height="${PH - 54}" rx="16" fill="none" stroke="#FFE7A0" stroke-width="2.5" opacity=".75"/>
+    ${[[px + 20, py + 20], [px + PW - 20, py + 20], [px + 20, py + PH - 20], [px + PW - 20, py + PH - 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="15" fill="url(#pf)" stroke="#2A1008" stroke-width="4"/><circle cx="${x}" cy="${y}" r="5.5" fill="#C21E10"/>`).join('')}
+    <g transform="translate(${px + PW / 2} ${py})">
+      <path d="M-70 4 Q-40 -36 0 -52 Q40 -36 70 4 Z" fill="url(#pf)" stroke="#2A1008" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-34 0 Q-18 -22 0 -30 Q18 -22 34 0Z" fill="#FFF6C8" opacity=".55"/>
+      <path d="M0 -40 L13 -20 L0 -2 L-13 -20Z" fill="#C21E10" stroke="#2A1008" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-3 -32 L3 -26" stroke="#FF8A6A" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="${tx}" y="${PY + fsk * .36 + 10}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fsk}" fill="rgba(10,4,6,.7)" stroke="rgba(10,4,6,.7)" stroke-width="${fsk * .18}" stroke-linejoin="round">${KEY}</text>
+    <text x="${tx}" y="${PY + fsk * .36}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fsk}" fill="url(#gk)" stroke="#2A1008" stroke-width="${fsk * .18}" stroke-linejoin="round" paint-order="stroke">${KEY}</text>
+    <path d="M${px + 150} ${py + 40} l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7 l16 -7z" fill="#FFF6C8" opacity=".95"/>
+    <path d="M${px + PW - 60} ${py + PH - 60} l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 l11 -5z" fill="#FFF6C8" opacity=".9"/>`;
+  svg(plate, 90);
+  seal(HZ, px + 26, PY - 6, 196, -7, 96, { glowCol: 'rgba(0,0,0,.45)' });
+}
+
+if (q.get('grid')) svg(Array.from({ length: 20 }, (_, i) => `<path d="M0 ${i * 100}H1080M${i * 100} 0V1920" stroke="#0F0" stroke-width="1" opacity=".5"/><text x="${i * 100 + 4}" y="14" fill="#0F0" font-size="14">${i * 100}</text><text x="4" y="${i * 100 + 14}" fill="#0F0" font-size="14">${i * 100}</text>`).join(''), 999);
+
+Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('50px "Ma Shan Zheng"', '修炼突破战斗首领锻造闭关开脉凝气海筑基金丹')]).then(() => {
+  frameText();
+  return Promise.all(waits);
+}).then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>
