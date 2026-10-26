@@ -92,3 +92,7 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 - **Removed (user):** the Hub rate line (+Qi/s ×mult), the Train Tempering chip, and the ×mult chips on the ground ribbon and activity tiles.
 - **Audio bug fixed:** audioplayers' default position updater queried the platform every frame for each playing player. SoundPool players never complete, so after a few minutes the main thread flooded and all sound stopped. Every player now sets `positionUpdater = null`.
 - **Device testing:** the phone (SM-A736B) has the dev flavour installed at versionCode ≥ 2004. Build with `--build-number` above that, and `adb install -r` the profile APK.
+
+## Update 2026-10-27 (store art)
+- **Google Play art** in `store/play/`: `icon_512.png` (= variant **B · Golden Core**, chosen by the user), `icon_variants/A–C`, `feature_1024x500.png`, `screens/01–06.png` (1080×1920, ink band + seal + gold headline over real captures; copy kept true to v1.0), `preview.html` (grids, masks, listing mock).
+- Sources in `tools/store/`: `capture.js` (web build captures, `&female=1` dev param), `icon.html` / `feature.html` / `screen.html` + `store.css`, `render.js` (→ `store/play/`), `launcher.py` (Android adaptive + legacy + round icons and web icons from `launcher_B_bare.png`, no seal).

@@ -79,6 +79,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     await AppPrefs.i.load(demo: demo != null); // device settings (services/prefs.dart)
     if (demo != null) {
       _demo(demo);
+      // `&female=1`: the board state with Lin Yue's female sprites (store screenshots, tools/store/)
+      if (q['female'] == '1') state.female = true;
       // board demos show no tutorial (the F64 fixtures turn it on); the tap hints show as on F01/F02
       if (!ShellDirector.fixtureTutorial) state.tutorialSkipped = true;
       state.playerId = '7F3K-92QA';

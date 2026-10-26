@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Play feature graphic, 1024 x 500 (store plan): Lin Yue (golden_core pose) on the left with the Moonlit Lake
+     moon as her halo, the Moonlit Lake battle stage (map03 far/mid/near) as the ink-wash ground, the 修仙 seal
+     and "Idle Cultivation" in the gold display type on the right, with the F00 launch tagline.
+     Rendered by tools/store/render.js -> store/play/feature_1024x500.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="store.css">
+<style>
+html,body{width:1024px;height:500px}
+#c{position:absolute;left:0;top:0;width:1024px;height:500px;overflow:hidden;background:#141024}
+.bg{position:absolute;top:-93px;width:1300px}
+.bg.a{left:-1177px}.bg.b{left:123px}
+#hero{position:absolute;max-width:none}
+#title{position:absolute;left:452px;width:560px;top:118px;text-align:center}
+#title .headline{font-size:100px;--stroke:12px;--drop:6px;line-height:.98}
+#tag{position:absolute;left:452px;width:560px;top:392px;text-align:center;font-family:"Baloo 2";font-weight:800;font-size:19px;
+  letter-spacing:.32em;color:#FFE7A0;text-shadow:0 2px 0 rgba(10,4,6,.9),0 0 12px rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<div id="c">
+  <img class="bg a" src="../../game/assets/art/bg/battle/map03_far.png" alt="">
+  <img class="bg b" src="../../game/assets/art/bg/battle/map03_far.png" alt="">
+  <img class="bg a" src="../../game/assets/art/bg/battle/map03_mid.png" alt="">
+  <img class="bg b" src="../../game/assets/art/bg/battle/map03_mid.png" alt="">
+  <img class="bg a" src="../../game/assets/art/bg/battle/map03_near.png" alt="">
+  <img class="bg b" src="../../game/assets/art/bg/battle/map03_near.png" alt="">
+  <svg style="position:absolute;inset:0" width="1024" height="500" viewBox="0 0 1024 500">
+    <defs>
+      <linearGradient id="wash" x1="0" x2="1"><stop offset=".45" stop-color="#0E070B" stop-opacity="0"/><stop offset=".7" stop-color="#140A14" stop-opacity=".45"/><stop offset="1" stop-color="#0E070B" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0E070B" stop-opacity="0"/><stop offset="1" stop-color="#0E070B" stop-opacity=".75"/></linearGradient>
+      <radialGradient id="halo" cx="200" cy="150" r="260" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#FFF2C0" stop-opacity=".55"/><stop offset=".6" stop-color="#FFD45A" stop-opacity=".16"/><stop offset="1" stop-color="#FFD45A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="mote"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".3" stop-color="#FFD45A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1024" height="500" fill="url(#floor)"/>
+    <rect width="1024" height="500" fill="url(#wash)"/>
+    <circle cx="200" cy="150" r="260" fill="url(#halo)"/>
+  </svg>
+  <img id="hero" src="../../art/masters/hero_official/f_golden_core_cutout.png" alt="">
+  <svg style="position:absolute;inset:0" width="1024" height="500" viewBox="0 0 1024 500" id="fx"></svg>
+  <div class="seal" id="seal">修<br>仙</div>
+  <div id="title"><span class="headline" data-t="Idle"><span class="gold">Idle</span></span><br><span class="headline" data-t="Cultivation"><span class="gold">Cultivation</span></span></div>
+  <svg style="position:absolute;left:452px;top:372px" width="560" height="14" viewBox="0 0 560 14"><g fill="#FFD45A" stroke="#2A1008" stroke-width="1.5">
+    <path d="M90 7 L262 7" stroke="#FFD45A" stroke-width="2.5" opacity=".85"/><path d="M298 7 L470 7" stroke="#FFD45A" stroke-width="2.5" opacity=".85"/>
+    <path d="M280 0 L287 7 L280 14 L273 7Z"/><path d="M88 7 l-5 -5 l-5 5 l5 5Z"/><path d="M482 7 l-5 -5 l-5 5 l5 5Z"/></g></svg>
+  <div id="tag">BECOME THE STRONGEST AGAIN</div>
+</div>
+<script>
+const hero = document.getElementById('hero');
+const s = .5; // golden_core cutout 1024 x 1536; the head centre (500, 262) at (200, 150), the moon beside her
+Object.assign(hero.style, { width: 1024 * s + 'px', left: 200 - 500 * s + 'px', top: 150 - 262 * s + 'px', filter: 'drop-shadow(0 14px 22px rgba(0,0,0,.5))' });
+const seal = document.getElementById('seal');
+Object.assign(seal.style, { left: '700px', top: '22px', width: '84px', height: '84px', fontSize: '34px', lineHeight: '.95', borderWidth: '3px',
+  transform: 'rotate(-6deg)', paddingTop: '3px', boxShadow: '0 0 0 3px #2A1008, 0 5px 0 rgba(10,4,6,.6), 0 0 24px rgba(0,0,0,.5)' });
+// a few qi motes and the dantian glow on her chest
+const fx = document.getElementById('fx');
+const ox = 200 + (542 - 500) * s, oy = 150 + (572 - 262) * s;
+let m = `<defs><radialGradient id="orb" cx="${ox}" cy="${oy}" r="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".25" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFC03A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="mt"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".3" stop-color="#FFD45A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="${ox}" cy="${oy}" r="80" fill="url(#orb)" style="mix-blend-mode:screen"/>`;
+for (const [x, y, r, o] of [[60, 80, 9, .9], [430, 60, 7, .8], [470, 250, 10, .85], [40, 330, 7, .7], [600, 300, 6, .6], [980, 90, 6, .6], [880, 440, 8, .7], [520, 460, 6, .6], [140, 200, 5, .7], [380, 380, 6, .7]])
+  m += `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="url(#mt)" opacity="${o}"/>`;
+fx.innerHTML = m;
+Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('40px "Ma Shan Zheng"'), ...[...document.images].map((i) => i.decode())])
+  .then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

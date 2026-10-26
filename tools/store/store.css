@@ -1,0 +1,39 @@
+/* Shared look of the Play store art (tools/store/*.html, rendered by render.js into store/play/).
+   Palette and type from game/lib/app/ui/kit/tokens.dart and art/ui/UI-STYLE-SPEC.md; the seal is the
+   kit's `.seal` (art/ui/brand/seal.html), the ink band the brush-lobed wash of ui/kit/ink_wipe.dart. */
+@font-face{font-family:"Baloo 2";font-weight:800;src:url("../../game/assets/fonts/Baloo2-ExtraBold.ttf")}
+@font-face{font-family:"Baloo 2";font-weight:700;src:url("../../game/assets/fonts/Baloo2-Bold.ttf")}
+@font-face{font-family:"Nunito";font-weight:800;src:url("../../game/assets/fonts/Nunito-ExtraBold.ttf")}
+@font-face{font-family:"Nunito";font-weight:700;src:url("../../game/assets/fonts/Nunito-Bold.ttf")}
+@font-face{font-family:"Ma Shan Zheng";src:url("../../game/assets/fonts/MaShanZheng-Regular.ttf")}
+
+:root{
+  --rose:#2A1008; --rose1:#5A2A16; --rose2:#3A190C; --rose3:#1A0804;
+  --gold1:#FFF6C8; --gold2:#FFD45A; --gold3:#D69A2A; --gold4:#9A5E14; --goldEdge:#FFE7A0;
+  --seal1:#F04A30; --seal2:#9E1208;
+  --ink0:#241219; --ink1:#0E070B;
+  --cream:#FFF3D6;
+}
+html,body{margin:0;padding:0;overflow:hidden;background:#120810}
+*{box-sizing:border-box}
+img{display:block}
+.abs{position:absolute}
+
+/* the kit seal: vermilion radial, cream-gold rim and glyph, rosewood outline, a drop under it */
+.seal{position:absolute;display:grid;place-items:center;border-radius:8%;
+  background:radial-gradient(circle at 35% 30%,var(--seal1),var(--seal2));
+  border:solid var(--goldEdge);color:var(--goldEdge);font-family:"Ma Shan Zheng",serif;line-height:1;
+  text-align:center}
+
+/* gold display headline: Baloo 2 ExtraBold, gold gradient face, rosewood outline and a drop */
+.gold{font-family:"Baloo 2";font-weight:800;letter-spacing:.01em;line-height:.92;
+  background:linear-gradient(180deg,#FFFBE0 0%,#FFE58A 30%,#FFC93A 55%,#E39A26 80%,#B8701A 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+/* <span class="headline" data-t="BATTLE"><span class="gold">BATTLE</span></span>: the outline and drop sit
+   in ::before behind the gradient face (a stroke on a clipped gradient would eat the face) */
+.headline{position:relative;display:inline-block;font-family:"Baloo 2";font-weight:800;letter-spacing:.01em;line-height:.92}
+.headline::before{content:attr(data-t);position:absolute;left:0;top:0;right:0;white-space:inherit;
+  font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;
+  color:var(--rose);-webkit-text-stroke:var(--stroke,14px) var(--rose);paint-order:stroke fill;
+  text-shadow:0 var(--drop,8px) 0 rgba(10,4,6,.75),0 0 30px rgba(0,0,0,.45)}
+.headline .gold{position:relative}

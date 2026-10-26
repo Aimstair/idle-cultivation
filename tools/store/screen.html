@@ -1,0 +1,253 @@
+<!doctype html>
+<!-- Play store screenshots, 1080 x 1920 (9:16), ?n=1..6. The "ink & seal" template (store plan):
+       top ~70%   real in-game screens (tools/store/captures/, from capture.js) as tilted gold-rimmed cards,
+                  with Lin Yue or a boss breaking out of them
+       bottom     an ink band with a brush-lobed top edge (the painter of ui/kit/ink_wipe.dart), a red seal
+                  stamped on the edge, a gold display headline and a cream sub-line
+     The six frames are slices of ONE 6480 px strip (sky, ink mountains, mist, a gold qi ribbon, motes and the
+     ink band are drawn in strip coordinates and viewed through viewBox), so they flow into each other in
+     the store. Rendered by tools/store/render.js -> store/play/screens/0n.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="store.css">
+<style>
+html,body{width:1080px;height:1920px}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#140A14}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;border-radius:46px;padding:9px;transform-origin:50% 50%;
+  background:linear-gradient(160deg,#FFF6C8 0%,#FFD45A 22%,#D69A2A 55%,#9A5E14 80%,#E8B657 100%);
+  box-shadow:0 0 0 4px #2A1008,0 34px 70px rgba(6,2,6,.7),0 0 60px rgba(255,200,90,.18)}
+.card .win{position:relative;overflow:hidden;border-radius:37px;background:#000}
+.card .win img{position:absolute;left:0;max-width:none}
+.card .win::after{content:"";position:absolute;inset:0;border-radius:37px;box-shadow:inset 0 0 0 2px rgba(42,16,8,.85),inset 0 0 40px rgba(0,0,0,.25)}
+.cut{position:absolute;max-width:none;transform-origin:50% 50%}
+#text{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#hl{position:absolute;left:40px;right:40px;text-align:center;white-space:nowrap}
+#sub{position:absolute;left:40px;right:40px;text-align:center;font-family:"Nunito";font-weight:800;color:#FFF3D6;
+  font-size:54px;letter-spacing:.015em;text-shadow:0 3px 0 rgba(10,4,6,.9),0 0 18px rgba(0,0,0,.6)}
+#rule{position:absolute;left:0;width:1080px}
+</style>
+</head>
+<body>
+<div id="c">
+  <svg class="layer" id="back" width="1080" height="1920"></svg>
+  <div class="layer" id="scene"></div>
+  <svg class="layer" id="band" width="1080" height="1920"></svg>
+  <div id="text">
+    <div class="seal" id="seal"></div>
+    <div id="hl"></div>
+    <svg id="rule" height="30" viewBox="0 0 1080 30"></svg>
+    <div id="sub"></div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const N = Math.min(6, Math.max(1, +(q.get('n') || 1)));
+const OX = (N - 1) * 1080; // this frame's slice of the 6480 px strip
+const STRIP = 6480, BAND = 1310;
+const CAP = 'captures/', HERO = '../../art/masters/hero_official/', ART = '../../game/assets/art/', MON = '../../art/monsters/';
+
+// ---- copy (store plan; sub-lines checked against v1.0 = M1: realms MO..GC, maps 1-8, 8 bosses, 8 h offline)
+const COPY = [
+  ['修', 'CULTIVATE', 'From mortal to Golden Core'],
+  ['破', 'BREAK THROUGH', 'Rise through five realms'],
+  ['戰', 'BATTLE', 'Wield epic combat arts'],
+  ['首', 'CHALLENGE BOSSES', 'Legends await'],
+  ['遊', 'EXPLORE', 'A vast cultivation world'],
+  ['閒', 'GROW WHILE AWAY', 'Idle progress, offline gains'],
+][N - 1];
+
+// ---- seeded noise (the strip must be identical in every frame)
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const lobe = (x, s) => 24 * (.55 * Math.sin(x * .0105 + s) + .3 * Math.sin(x * .029 + s * 2.3) + .15 * Math.sin(x * .067 + s * 4.1));
+
+// ---- back: sky, moon, ink mountains, mist, the qi ribbon, motes (strip coordinates)
+function ridge(seed, base, amp, step, y2) {
+  const r = rng(seed); const ph = [r() * 6, r() * 6, r() * 6];
+  let d = `M0 ${y2} L0 ${base}`;
+  for (let x = 0; x <= STRIP; x += step) {
+    const y = base - amp * (.5 * Math.abs(Math.sin(x * .0021 + ph[0])) + .32 * Math.abs(Math.sin(x * .0057 + ph[1])) + .18 * Math.sin(x * .013 + ph[2]));
+    d += ` L${x} ${y.toFixed(1)}`;
+  }
+  return d + ` L${STRIP} ${y2} Z`;
+}
+const ribbonY = (x, k) => 560 + 250 * Math.sin(x * .00125 + .5 + k) + 95 * Math.sin(x * .0041 + 2 + k * 2);
+function ribbon(k) { let d = `M-20 ${ribbonY(-20, k).toFixed(1)}`; for (let x = 0; x <= STRIP + 20; x += 12) d += ` L${x} ${ribbonY(x, k).toFixed(1)}`; return d; }
+let motes = ''; { const r = rng(77); for (let i = 0; i < 170; i++) { const x = r() * STRIP, y = 40 + r() * 1250, rad = 2 + r() * r() * 7, o = .35 + r() * .6;
+  motes += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(rad * 3).toFixed(1)}" fill="url(#mote)" opacity="${o.toFixed(2)}"/>`; } }
+let mist = ''; { const r = rng(9); for (let i = 0; i < 26; i++) { const x = r() * STRIP, y = 760 + r() * 520, w = 300 + r() * 500;
+  mist += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(18 + r() * 26).toFixed(0)}" opacity="${(.1 + r() * .14).toFixed(2)}"/>`; } }
+document.getElementById('back').outerHTML = `
+<svg class="layer" id="back" width="1080" height="1920" viewBox="${OX} 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E1B3E"/><stop offset=".35" stop-color="#3A2244"/><stop offset=".62" stop-color="#24142C"/><stop offset="1" stop-color="#120810"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="760" x2="0" y2="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5A3E6E"/><stop offset="1" stop-color="#5A3E6E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="900" x2="0" y2="1380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3C2650"/><stop offset="1" stop-color="#2A1838" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="m3" x1="0" y1="1050" x2="0" y2="1500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#26162E"/><stop offset="1" stop-color="#150A16"/></linearGradient>
+    <radialGradient id="mote"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".25" stop-color="#FFD45A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB030" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moon" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".7" stop-color="#EDE6D6"/><stop offset="1" stop-color="#C9C0D8"/></radialGradient>
+    <radialGradient id="moonglow"><stop offset=".3" stop-color="#E8DFFF" stop-opacity=".35"/><stop offset="1" stop-color="#E8DFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lowmist" x1="0" y1="${BAND - 260}" x2="0" y2="${BAND + 40}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A6AA0" stop-opacity="0"/><stop offset=".8" stop-color="#9A78B0" stop-opacity=".42"/><stop offset="1" stop-color="#B090C0" stop-opacity=".5"/></linearGradient>
+    <filter id="blur18" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur8" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect x="${OX - 10}" y="0" width="1100" height="1920" fill="url(#sky)"/>
+  <circle cx="3300" cy="300" r="520" fill="url(#moonglow)"/>
+  <circle cx="3300" cy="300" r="170" fill="url(#moon)" opacity=".55"/>
+  <path d="${ridge(3, 980, 300, 30, 1500)}" fill="url(#m1)" opacity=".75"/>
+  <g fill="#D8C8F0" filter="url(#blur18)">${mist}</g>
+  <path d="${ridge(5, 1130, 260, 24, 1600)}" fill="url(#m2)"/>
+  <path d="${ridge(8, 1270, 200, 20, 1700)}" fill="url(#m3)"/>
+  <rect x="${OX - 10}" y="${BAND - 260}" width="1100" height="300" fill="url(#lowmist)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="${ribbon(0)}" stroke="#FFC850" stroke-width="20" opacity=".22" filter="url(#blur8)"/>
+    <path d="${ribbon(0)}" stroke="#FFE7A0" stroke-width="3.5" opacity=".75"/>
+    <path d="${ribbon(1.7)}" stroke="#FFE7A0" stroke-width="2" opacity=".35"/>
+  </g>
+  ${motes}
+</svg>`;
+
+// ---- band: the ink wash with a brush-lobed top edge, a paler wash just above, dry-brush hairs, gold dust
+function bandPath(y0, s, shift) { let d = `M-20 1940 L-20 ${(y0 + lobe(-20, s) + shift).toFixed(1)}`;
+  for (let x = 0; x <= STRIP + 20; x += 8) d += ` L${x} ${(y0 + lobe(x, s) + shift).toFixed(1)}`; return d + ` L${STRIP + 20} 1940 Z`; }
+let hairs = '', dust = ''; { const r = rng(11); for (let i = 0; i < 160; i++) { const y = BAND + 30 + r() * 560, x0 = r() * STRIP, w = 200 + r() * 520, h = 1.5 + r() * 4;
+  hairs += `<rect x="${x0.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(1)}" fill="url(#hair)" opacity="${(.4 + r() * .6).toFixed(2)}"/>`; } }
+{ const r = rng(23); for (let i = 0; i < 260; i++) { const x = r() * STRIP, d = -6 - r() * 46, rad = 1.2 + r() * 2.8;
+  dust += `<circle cx="${x.toFixed(0)}" cy="${(BAND + lobe(x, .4) + d).toFixed(1)}" r="${rad.toFixed(1)}" fill="#FFD678" opacity="${(.35 + r() * .5).toFixed(2)}"/>`; } }
+let splash = ''; { const r = rng(5); for (let i = 0; i < 60; i++) { const x = r() * STRIP, d = -14 - r() * 40, rad = 2 + r() * 4;
+  splash += `<circle cx="${x.toFixed(0)}" cy="${(BAND + lobe(x, .4) + d).toFixed(1)}" r="${rad.toFixed(1)}" fill="#120810" opacity=".8"/>`; } }
+document.getElementById('band').outerHTML = `
+<svg class="layer" id="band" width="1080" height="1920" viewBox="${OX} 0 1080 1920">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="${BAND - 30}" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1E0E16"/><stop offset=".3" stop-color="#150A10"/><stop offset="1" stop-color="#080305"/></linearGradient>
+    <radialGradient id="pool" cx="${OX + 540}" cy="${BAND + 260}" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A2A3A" stop-opacity=".38"/><stop offset=".6" stop-color="#3A1A24" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#B07060" stop-opacity="0"/><stop offset=".5" stop-color="#B07060" stop-opacity=".16"/><stop offset="1" stop-color="#B07060" stop-opacity="0"/></linearGradient>
+    <clipPath id="inkclip"><path d="${bandPath(BAND, .4, 0)}"/></clipPath>
+    <linearGradient id="shade" x1="0" y1="${BAND - 260}" x2="0" y2="${BAND + 20}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B0508" stop-opacity="0"/><stop offset="1" stop-color="#0B0508" stop-opacity=".55"/></linearGradient>
+  </defs>
+  <path d="${bandPath(BAND, 1.7, -34)}" fill="#2A1420" opacity=".55"/>
+  <path d="${bandPath(BAND, 1.7, -16)}" fill="#1E0E16" opacity=".8"/>
+  ${splash}
+  <path d="${bandPath(BAND, .4, 0)}" fill="url(#ink)"/>
+  <g clip-path="url(#inkclip)"><rect x="${OX - 10}" y="${BAND - 40}" width="1100" height="700" fill="url(#pool)"/>${hairs}</g>
+  ${dust}
+</svg>`;
+
+// ---- scene helpers
+const scene = document.getElementById('scene');
+const waits = [];
+function img(src) { const i = new Image(); i.src = src; waits.push(i.decode().catch(() => console.error('missing', src))); return i; }
+/** A gold-rimmed card of a capture (390 x 844 css px at 3x), cropped to css rows [c0, c1]. */
+function card({ src, x, y, w, rot = 0, c0 = 0, c1 = 844, z = 1 }) {
+  const iw = w - 18, sc = iw / 390, ih = (c1 - c0) * sc;
+  const el = document.createElement('div');
+  el.className = 'card';
+  Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', transform: `rotate(${rot}deg)`, zIndex: z });
+  const win = document.createElement('div'); win.className = 'win'; win.style.height = ih + 'px';
+  const i = img(CAP + src); i.style.width = iw + 'px'; i.style.top = -c0 * sc + 'px';
+  win.appendChild(i); el.appendChild(win); scene.appendChild(el); return el;
+}
+/** A transparent cutout at height h, its left/top at x/y (flip mirrors it). */
+function cut({ src, x, y, h, rot = 0, flip = false, z = 2, filter = '' }) {
+  const i = img(src); i.className = 'cut';
+  Object.assign(i.style, { left: x + 'px', top: y + 'px', height: h + 'px', zIndex: z, transform: `rotate(${rot}deg)${flip ? ' scaleX(-1)' : ''}`, filter });
+  scene.appendChild(i); return i;
+}
+function svgLayer(html, z = 0) { const d = document.createElement('div'); d.style.cssText = `position:absolute;inset:0;z-index:${z}`;
+  d.innerHTML = `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;overflow:visible">${html}</svg>`; scene.appendChild(d); return d; }
+const rays = (cx, cy, n, R, col, op, id) => `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${R}" gradientUnits="userSpaceOnUse">
+  <stop offset=".05" stop-color="${col}" stop-opacity="${op}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+  <filter id="${id}b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+  <g fill="url(#${id})" filter="url(#${id}b)">${Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + .13, w = i % 2 ? .035 : .065;
+    return `<path d="M${cx} ${cy} L${cx + R * Math.cos(a - w)} ${cy + R * Math.sin(a - w)} L${cx + R * Math.cos(a + w)} ${cy + R * Math.sin(a + w)}Z"/>`; }).join('')}</g>`;
+const glow = (cx, cy, r, col, op, id) => `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="${col}" stop-opacity="${op}"/><stop offset=".45" stop-color="${col}" stop-opacity="${op * .4}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/>`;
+function miniSeal(hz, x, y, s, rot, glowOn) { const d = document.createElement('div'); d.className = 'seal';
+  Object.assign(d.style, { left: x - s / 2 + 'px', top: y - s / 2 + 'px', width: s + 'px', height: s + 'px', fontSize: s * .38 + 'px', lineHeight: .95,
+    borderWidth: Math.max(3, s * .04) + 'px', transform: `rotate(${rot}deg)`, zIndex: 3, paddingTop: s * .03 + 'px',
+    boxShadow: `0 0 0 3px #2A1008, 0 6px 0 rgba(10,4,6,.6)${glowOn ? ', 0 0 50px 12px rgba(255,200,90,.65)' : ''}`,
+    filter: glowOn ? '' : 'saturate(.55) brightness(.75)' });
+  d.innerHTML = hz[0] + '<br>' + hz[1]; scene.appendChild(d); return d; }
+
+// ---- the six frames
+const FR = {
+  1() { // CULTIVATE: the Hub at Moonlit Lake, the golden_core pose large in front, qi rays behind her
+    svgLayer(rays(330, 520, 28, 1100, '#FFE7A0', .38, 'r1') + glow(330, 520, 520, '#FFD45A', .55, 'g1'), 0);
+    card({ src: 'hub.png', x: 470, y: 120, w: 590, rot: 5, z: 1 });
+    cut({ src: HERO + 'f_golden_core_cutout.png', x: -175, y: 36, h: 1330, z: 2, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.55))' });
+    svgLayer(glow(258, 520, 150, '#FFF2B0', .55, 'orb'), 3).style.mixBlendMode = 'screen';
+  },
+  2() { // BREAK THROUGH: the realm-up modal, a gold burst and the five-realm ladder
+    svgLayer(rays(600, 470, 32, 1200, '#FFE7A0', .4, 'r2') + glow(600, 470, 620, '#FFC850', .6, 'g2'), 0);
+    card({ src: 'realmup.png', x: 250, y: 150, w: 700, rot: 3, c0: 0, c1: 614, z: 1 });
+    const L = [['开', '脉'], ['凝', '气'], ['气', '海'], ['筑', '基'], ['金', '丹']];
+    svgLayer(`<path d="M128 1230 C 90 1000, 170 820, 128 640 S 110 330, 150 250" fill="none" stroke="#2A1008" stroke-width="12" stroke-linecap="round"/>
+      <path d="M128 1230 C 90 1000, 170 820, 128 640 S 110 330, 150 250" fill="none" stroke="#FFD45A" stroke-width="6" stroke-linecap="round"/>`, 2);
+    const pos = [[128, 1180], [118, 960], [140, 750], [124, 540], [150, 280]];
+    L.forEach((hz, i) => miniSeal(hz, pos[i][0], pos[i][1], i === 4 ? 170 : 112, i % 2 ? 6 : -6, i === 4));
+  },
+  3() { // BATTLE: Thunder Peak mid-fight, Flying Sword in flight
+    svgLayer(glow(560, 640, 700, '#8FB0FF', .32, 'g3'), 0);
+    card({ src: 'battle_vfx.png', x: 30, y: 150, w: 1020, rot: -2.5, c0: 150, c1: 640, z: 1 });
+    cut({ src: ART + 'vfx/arts/3.0x/vfx_flying_sword_proj.png', x: 690, y: 30, h: 250, rot: -16, z: 3, filter: 'drop-shadow(0 0 22px rgba(200,230,255,.8))' });
+  },
+  4() { // CHALLENGE BOSSES: the boss entrance (silhouette in the card), Thunder Hawk bursting out, Lin Yue facing it
+    svgLayer(glow(760, 520, 640, '#FF5A30', .5, 'g4') + glow(760, 480, 300, '#FFB060', .4, 'g4b'), 0);
+    card({ src: 'boss2.png', x: 330, y: 170, w: 600, rot: 4, c0: 0, c1: 700, z: 1 });
+    cut({ src: MON + 'm06_hawk.png', x: 370, y: -60, h: 1180, z: 2, filter: 'drop-shadow(0 0 40px rgba(120,170,255,.55)) drop-shadow(0 24px 30px rgba(0,0,0,.5))' });
+    cut({ src: HERO + 'f_battle_empty_cutout.png', x: -170, y: 420, h: 1020, z: 3, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.6))' });
+  },
+  5() { // EXPLORE: world, region and stage maps as tilted cards
+    // (region rows 0-480 only: below them F13's fixture shows the M2 dungeon D2 as open)
+    card({ src: 'world.png', x: -10, y: 120, w: 560, rot: -6, c0: 60, c1: 844, z: 1 });
+    card({ src: 'region.png', x: 535, y: 60, w: 545, rot: 5, c0: 0, c1: 480, z: 2 });
+    card({ src: 'stage.png', x: 330, y: 610, w: 600, rot: -1.5, c0: 0, c1: 500, z: 3 });
+  },
+  6() { // GROW WHILE AWAY: the offline return over Train and the Forge
+    svgLayer(glow(560, 360, 520, '#9AFFD8', .3, 'g6') + glow(560, 300, 300, '#FFE7A0', .4, 'g6b'), 0);
+    card({ src: 'train.png', x: -70, y: 260, w: 470, rot: -8, c0: 0, c1: 760, z: 1 });
+    card({ src: 'forge.png', x: 690, y: 330, w: 450, rot: 8, c0: 0, c1: 720, z: 1 });
+    card({ src: 'offline.png', x: 205, y: 90, w: 670, rot: -1.5, c0: 0, c1: 760, z: 2 });
+  },
+};
+FR[N]();
+
+// ---- text: the seal stamped on the band's edge, the gold headline, a gold rule, the cream sub-line
+const [hz, head, sub] = COPY;
+const seal = document.getElementById('seal');
+seal.textContent = hz;
+const S = 150, sy = BAND + lobe(OX + 540, .4) - 8;
+Object.assign(seal.style, { left: 540 - S / 2 + 'px', top: sy - S / 2 + 'px', width: S + 'px', height: S + 'px', fontSize: '104px', borderWidth: '5px',
+  transform: 'rotate(-6deg)', paddingTop: '6px', zIndex: 5, boxShadow: '0 0 0 4px #2A1008, 0 9px 0 rgba(10,4,6,.65), 0 0 40px rgba(0,0,0,.5)' });
+const hl = document.getElementById('hl'), subEl = document.getElementById('sub'), rule = document.getElementById('rule');
+subEl.textContent = sub;
+
+Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('800 50px Nunito'), document.fonts.load('50px "Ma Shan Zheng"'), ...waits]).then(() => {
+  // fit the headline: one line up to 150 px; under 118 px it breaks into two lines instead
+  const lines = (t) => t.split('\n').map((l) => `<span class="headline" data-t="${l}"><span class="gold">${l}</span></span>`).join('<br>');
+  const measure = (t, fs) => { hl.style.fontSize = fs + 'px'; hl.innerHTML = lines(t); return Math.max(...[...hl.querySelectorAll('.headline')].map((e) => e.offsetWidth)); };
+  let text = head, fs = 150; const max = 980;
+  let w = measure(text, fs);
+  if (w > max) fs = Math.floor(fs * max / w);
+  if (fs < 118 && head.includes(' ')) { text = head.replace(' ', '\n'); fs = 150; w = measure(text, fs); if (w > max) fs = Math.floor(fs * max / w); }
+  measure(text, fs);
+  hl.style.setProperty('--stroke', Math.round(fs * .13) + 'px');
+  hl.style.setProperty('--drop', Math.round(fs * .07) + 'px');
+  // the text block (headline, rule, sub-line) centred in the band below the seal
+  const hh = hl.offsetHeight - fs * .1, block = hh + 34 + 40 + 64;
+  const top = sy + S / 2 + Math.max(28, (1885 - (sy + S / 2) - block) / 2);
+  hl.style.top = top + 'px';
+  const ry = top + hh + 34;
+  rule.style.top = ry + 'px';
+  rule.innerHTML = `<g fill="#FFD45A" stroke="#2A1008" stroke-width="2"><path d="M300 15 L520 15" stroke="#FFD45A" stroke-width="3" opacity=".8"/><path d="M560 15 L780 15" stroke="#FFD45A" stroke-width="3" opacity=".8"/>
+    <path d="M540 3 L552 15 L540 27 L528 15Z"/><path d="M296 15 l-7 -7 l-7 7 l7 7Z"/><path d="M798 15 l-7 -7 l-7 7 l7 7Z"/></g>`;
+  subEl.style.top = ry + 40 + 'px';
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Store art review page: every Play asset on one page plus a mock of the store listing.
+     Sources in tools/store/ (render: node tools/store/render.js). Open this file in Chrome. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Store Art</title>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:800;src:url("../../game/assets/fonts/Baloo2-ExtraBold.ttf")}
+:root{--bg:#F4F1EC;--fg:#201A1E;--muted:#6A6064;--card:#FFFFFF;--line:#E2DCD6;--accent:#B0281A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#17131A;--fg:#F2ECE6;--muted:#A89EA4;--card:#221D26;--line:#3A323E;--accent:#F06A50}}
+:root[data-theme="dark"]{--bg:#17131A;--fg:#F2ECE6;--muted:#A89EA4;--card:#221D26;--line:#3A323E;--accent:#F06A50}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 80px}
+h1{font-family:"Baloo 2",system-ui;font-weight:800;font-size:34px;margin:0 0 4px}
+h2{font-family:"Baloo 2",system-ui;font-weight:800;font-size:24px;margin:44px 0 6px}
+h3{font-size:15px;margin:0 0 10px}
+p.lead{color:var(--muted);margin:0 0 8px;max-width:820px}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.variant{flex:1 1 360px;min-width:0}
+.variant img.big{width:100%;max-width:320px;display:block;border-radius:0}
+.tag{display:inline-block;font-weight:700;color:var(--accent)}
+.grid{display:flex;gap:14px;align-items:end;padding:14px;border-radius:10px;margin-top:10px}
+.grid.light{background:#FFFFFF;border:1px solid #E6E6E6}
+.grid.dark{background:#202124}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font:12px/1.2 Roboto,system-ui,sans-serif}
+.grid.light .app{color:#202124}.grid.dark .app{color:#E8EAED}
+.r20{border-radius:20%;overflow:hidden;display:block}
+.mask{overflow:hidden;position:relative;display:block}
+.mask img{position:absolute;width:150%;height:150%;left:-25%;top:-25%;max-width:none}
+.circle{border-radius:50%}
+.squircle{clip-path:url(#sq)}
+.adaptive{display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.adaptive figure{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.feature img{width:100%;max-width:1024px;display:block;border-radius:8px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.strip img{height:330px;border-radius:8px;flex:none}
+.strip.flush{gap:0}.strip.flush img{border-radius:0}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.screens img{width:100%;border-radius:10px;display:block}
+.screens figcaption{font-size:13px;margin-top:6px}
+/* Play listing mock */
+.play{max-width:420px;background:#FFFFFF;color:#202124;border-radius:22px;overflow:hidden;border:1px solid #E0E0E0;font-family:Roboto,system-ui,sans-serif}
+.play.dk{background:#1F1F1F;color:#E3E3E3;border-color:#333}
+.play .fg{width:100%;display:block}
+.play .head{display:flex;gap:14px;padding:14px 16px 4px;align-items:center}
+.play .head img{width:72px;height:72px;border-radius:20%}
+.play .t{font-size:20px;font-weight:500}.play .d{color:#01875F;font-size:13px;font-weight:500}
+.play.dk .d{color:#5BB974}
+.play .meta{display:flex;gap:18px;padding:10px 16px;font-size:12px;color:#5F6368}
+.play.dk .meta{color:#9AA0A6}
+.play .inst{margin:4px 16px 12px;background:#01875F;color:#fff;text-align:center;border-radius:8px;padding:9px;font-weight:500}
+.play.dk .inst{background:#5BB974;color:#1F1F1F}
+.play .shots{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px}
+.play .shots img{height:220px;border-radius:8px;flex:none}
+.play .about{padding:0 16px 16px;font-size:13px}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+code{font-size:13px}
+@media (max-width:600px){.strip img{height:260px}.play .shots img{height:180px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><clipPath id="sq" clipPathUnits="objectBoundingBox"><path id="sqp"/></clipPath></defs></svg>
+<main>
+  <h1>Idle Cultivation · Google Play store art</h1>
+  <p class="lead">Icon variants, feature graphic and the six phone screenshots, plus a mock of the listing. Pick an icon variant (A, B or C) and send notes on the copy and frames. Nothing here is uploaded or wired into the app yet.</p>
+  <div class="toggles"><span class="muted" style="align-self:center">Page theme:</span>
+    <button data-theme-set="auto" aria-pressed="true">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div>
+
+  <h2>1 · Icon: three portraits of Lin Yue</h2>
+  <p class="lead">512 × 512, full square, no rounded corners or shadow in the art (Play rounds the corners). The only text is the 修 seal. The face sits inside the central 66% safe zone, so the adaptive masks below never cut it. The seal sits in the corner, so the Android launcher version (later step) will move it inward or drop it.</p>
+  <div class="row" id="variants"></div>
+
+  <h2>2 · Feature graphic</h2>
+  <p class="lead">1024 × 500. Lin Yue in the Golden Core robe, the Moonlit Lake moon and pavilion (battle stage map03), the 修仙 seal, the title in the display font and the launch tagline.</p>
+  <div class="panel feature"><img src="feature_1024x500.png" alt="Feature graphic"></div>
+
+  <h2>3 · Screenshots as a store strip</h2>
+  <p class="lead">1080 × 1920, opaque PNGs. Below, the six frames side by side the way Play shows them (with gaps), then flush to check that the sky, mountains, qi ribbon and ink band flow across the edges.</p>
+  <div class="panel"><div class="strip" id="strip"></div></div>
+  <div class="panel" style="margin-top:12px"><div class="strip flush" id="stripFlush"></div></div>
+
+  <h2>4 · Listing mock</h2>
+  <div class="toggles" id="vbtn"></div>
+  <div class="row">
+    <div class="play" id="play1"></div>
+    <div class="play dk" id="play2"></div>
+  </div>
+
+  <h2>5 · Each screenshot</h2>
+  <div class="screens" id="screens"></div>
+
+  <h2>6 · Copy and sources</h2>
+  <div class="panel"><table>
+    <tr><th>#</th><th>Seal</th><th>Headline · sub-line</th><th>In-game source (board state)</th></tr>
+    <tr><td>1</td><td>修</td><td>CULTIVATE · From mortal to Golden Core</td><td><code>?board=F01</code> Hub at Moonlit Lake + <code>f_golden_core</code> master</td></tr>
+    <tr><td>2</td><td>破</td><td>BREAK THROUGH · Rise through five realms</td><td><code>?board=F06</code> realm-up (rows 0–614) + the five realm seals 开脉 凝气 气海 筑基 金丹</td></tr>
+    <tr><td>3</td><td>戰</td><td>BATTLE · Wield epic combat arts</td><td><code>?board=F10&amp;live=1</code>, a frame with Flying Sword in flight (rows 150–640) + the Flying Sword VFX sprite</td></tr>
+    <tr><td>4</td><td>首</td><td>CHALLENGE BOSSES · Legends await</td><td><code>?board=F10B&amp;fxAt=1.6</code> boss entrance (silhouette) + Thunder Hawk master + <code>f_battle_empty</code></td></tr>
+    <tr><td>5</td><td>遊</td><td>EXPLORE · A vast cultivation world</td><td><code>?board=F12</code> world, <code>F13</code> region (rows 0–480), <code>F15</code> stage</td></tr>
+    <tr><td>6</td><td>閒</td><td>GROW WHILE AWAY · Idle progress, offline gains</td><td><code>?board=F61</code> offline return, <code>F02</code> Train, <code>F43</code> Forge</td></tr>
+  </table>
+  <p class="muted" style="margin:10px 0 0">Changed from the plan: sub-line 1 was "From mortal to immortal" and sub-line 2 "Nine realms of power". v1.0 stops at Golden Core 9 and has five realms (MO, QC, QS, FE, GC), so both were made true. All captures use <code>&amp;female=1</code>.</p></div>
+</main>
+<script>
+// superellipse (n = 4) for the squircle mask
+{ let d = ''; for (let i = 0; i <= 64; i++) { const t = i / 64 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+  const x = .5 + .5 * Math.sign(c) * Math.abs(c) ** .5, y = .5 + .5 * Math.sign(s) * Math.abs(s) ** .5; d += (i ? 'L' : 'M') + x.toFixed(4) + ' ' + y.toFixed(4); }
+  document.getElementById('sqp').setAttribute('d', d + 'Z'); }
+const V = { A: 'Calm · the FE robe stand portrait, soft gold halo, qi motes. Quietest and clearest at 48 px.',
+  B: 'Golden Core · the golden_core robe, the glowing dantian orb near the bottom edge, qi rays and a qi ring. Brightest.',
+  C: 'Moon · the battle portrait, a big pale crescent moon (echoing her crown), ink mist and a gold medallion rim. Most dynamic.' };
+const vEl = document.getElementById('variants');
+for (const [k, txt] of Object.entries(V)) {
+  const src = `icon_variants/${k}.png`;
+  const app = (cls, s) => `<div class="app"><img class="r20" src="${src}" width="${s}" height="${s}" alt="">${s >= 96 ? 'Idle Cultivation' : 'Idle Cul…'}</div>`;
+  const other = (s) => `<div class="app"><span class="r20" style="width:${s}px;height:${s}px;background:linear-gradient(135deg,#4285F4,#34A853)"></span>Other app</div>`;
+  vEl.insertAdjacentHTML('beforeend', `<div class="panel variant">
+    <h3><span class="tag">${k}</span> · ${txt}</h3>
+    <img class="big" src="${src}" alt="Icon ${k}">
+    <div class="grid light">${other(48)}${app('', 48)}${other(48)}${app('', 96)}</div>
+    <div class="grid dark">${other(48)}${app('', 48)}${other(48)}${app('', 96)}</div>
+    <div class="adaptive">
+      <figure><span class="mask circle" style="width:96px;height:96px"><img src="${src}" alt=""></span>adaptive · circle</figure>
+      <figure><span class="mask squircle" style="width:96px;height:96px"><img src="${src}" alt=""></span>adaptive · squircle</figure>
+      <figure><span class="mask circle" style="width:48px;height:48px"><img src="${src}" alt=""></span>48</figure>
+      <figure><span class="mask squircle" style="width:48px;height:48px"><img src="${src}" alt=""></span>48</figure>
+    </div></div>`);
+}
+const shots = [1, 2, 3, 4, 5, 6].map((n) => `screens/0${n}.png`);
+const names = ['CULTIVATE', 'BREAK THROUGH', 'BATTLE', 'CHALLENGE BOSSES', 'EXPLORE', 'GROW WHILE AWAY'];
+document.getElementById('strip').innerHTML = shots.map((s) => `<img src="${s}" alt="">`).join('');
+document.getElementById('stripFlush').innerHTML = shots.map((s) => `<img src="${s}" alt="">`).join('');
+document.getElementById('screens').innerHTML = shots.map((s, i) => `<figure style="margin:0"><a href="${s}"><img src="${s}" alt="${names[i]}"></a><figcaption>0${i + 1} · ${names[i]}</figcaption></figure>`).join('');
+function listing(el, v) {
+  el.innerHTML = `<img class="fg" src="feature_1024x500.png" alt="">
+    <div class="head"><img src="icon_variants/${v}.png" alt=""><div><div class="t">Idle Cultivation</div><div class="d">Developer name</div></div></div>
+    <div class="meta"><span>Role Playing</span><span>Offline</span><span>Contains ads · In-app purchases</span></div>
+    <div class="inst">Install</div>
+    <div class="shots">${shots.map((s) => `<img src="${s}" alt="">`).join('')}</div>
+    <div class="about"><b>About this game</b><br><span style="opacity:.75">Cultivate, break through the realms and battle the bosses of a vast ink-wash world, even while you are away.</span></div>`;
+}
+const vb = document.getElementById('vbtn');
+let cur = 'A';
+function setV(v) { cur = v; listing(document.getElementById('play1'), v); listing(document.getElementById('play2'), v);
+  vb.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); }
+vb.innerHTML = '<span class="muted" style="align-self:center">Icon in the mock:</span>' + ['A', 'B', 'C'].map((v) => `<button data-v="${v}">Variant ${v}</button>`).join('');
+vb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setV(b.dataset.v); });
+setV('A');
+document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => {
+  const t = b.dataset.themeSet; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-theme-set]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+</script>
+</body>
+</html>
