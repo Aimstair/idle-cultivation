@@ -1,0 +1,44 @@
+/* Trailer storyboard key frames (tools/trailer/panel.html). Shares the store art's fonts, palette and kit
+   seal (tools/store/store.css); this file adds the stage, the layer stack and the board-only overlays
+   (placeholder tags, 9:16 safe zones). The stage size is set by panel.html (1920x1080 or 1080x1920). */
+@font-face{font-family:"Baloo 2";font-weight:800;src:url("../../game/assets/fonts/Baloo2-ExtraBold.ttf")}
+@font-face{font-family:"Baloo 2";font-weight:700;src:url("../../game/assets/fonts/Baloo2-Bold.ttf")}
+@font-face{font-family:"Nunito";font-weight:800;src:url("../../game/assets/fonts/Nunito-ExtraBold.ttf")}
+@font-face{font-family:"Nunito";font-weight:700;src:url("../../game/assets/fonts/Nunito-Bold.ttf")}
+@font-face{font-family:"Ma Shan Zheng";src:url("../../game/assets/fonts/MaShanZheng-Regular.ttf")}
+
+:root{
+  --rose:#2A1008; --gold1:#FFF6C8; --gold2:#FFD45A; --gold3:#D69A2A; --goldEdge:#FFE7A0;
+  --seal1:#F04A30; --seal2:#9E1208; --cream:#FFF3D6;
+}
+html,body{margin:0;padding:0;overflow:hidden;background:#120810}
+*{box-sizing:border-box}
+img{display:block}
+#c{position:absolute;left:0;top:0;overflow:hidden;background:#140A14}
+#c > *{position:absolute}
+.L{position:absolute;left:0;top:0;pointer-events:none}
+.L svg{position:absolute;left:0;top:0;overflow:visible}
+.put{position:absolute;max-width:none;transform-origin:50% 100%}
+.bgimg{position:absolute;max-width:none}
+
+/* the kit seal: vermilion radial, cream-gold rim and glyph, rosewood outline, a drop under it */
+.seal{position:absolute;display:grid;place-items:center;border-radius:8%;
+  background:radial-gradient(circle at 35% 30%,var(--seal1),var(--seal2));
+  border:solid var(--goldEdge);color:var(--goldEdge);font-family:"Ma Shan Zheng",serif;line-height:1;text-align:center}
+.seal.ghost{background:rgba(20,8,10,.35);border-style:dashed;border-color:rgba(255,231,160,.45);color:rgba(255,231,160,.35);box-shadow:none !important}
+
+/* F71A seal-stamp strip (design/canvas/F71A_ToastSeal.dc.html .stamp), scaled by --k */
+.strip{position:absolute;display:flex;align-items:center;white-space:nowrap;
+  height:calc(42px*var(--k));padding:0 calc(16px*var(--k)) 0 calc(54px*var(--k));border-radius:calc(21px*var(--k));
+  background:linear-gradient(rgba(58,25,12,.95),rgba(26,8,4,.95));
+  box-shadow:0 0 0 calc(1.5px*var(--k)) #2A1008,inset 0 0 0 calc(1.5px*var(--k)) rgba(232,182,87,.7),0 calc(8px*var(--k)) calc(18px*var(--k)) rgba(0,0,0,.35);
+  font:800 calc(15.5px*var(--k))/1 "Baloo 2",sans-serif;color:#FFF3D6;text-shadow:0 calc(2px*var(--k)) 0 #2A1008}
+.strip .seal{left:calc(-6px*var(--k));top:calc(-6px*var(--k));width:calc(50px*var(--k));height:calc(50px*var(--k));
+  font-size:calc(28px*var(--k));border-width:calc(2px*var(--k));border-radius:calc(5px*var(--k));transform:rotate(-8deg);
+  box-shadow:0 0 0 calc(1.5px*var(--k)) #2A1008,0 calc(3px*var(--k)) 0 rgba(20,8,4,.45);text-shadow:none}
+
+/* board-only: a placeholder tag (art that does not exist yet), hidden with &clean=1 */
+.ph{position:absolute;z-index:990;max-width:760px;padding:10px 16px 11px;border-radius:10px;
+  background:rgba(14,6,10,.78);border:2.5px dashed #FF5ACD;color:#FFE1F6;
+  font:700 21px/1.25 "Nunito",sans-serif;letter-spacing:.01em}
+.ph b{font:800 17px/1 "Nunito",sans-serif;letter-spacing:.12em;color:#FF8ADB;display:block;margin-bottom:5px}

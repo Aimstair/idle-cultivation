@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Printable contact sheet of the 18 storyboard panels (A3 portrait at 300 dpi: 2480 x 3508), with number,
+     timecode, beat and on-screen text. Data: shots.js. Rendered by render.js -> store/trailer/storyboard/storyboard_sheet.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="trailer.css">
+<style>
+html,body{width:2480px;height:3508px;background:#FBF4E8}
+#c{display:none}
+.sheet{position:absolute;inset:0;padding:64px 70px;color:#2A1008;font-family:Nunito,sans-serif}
+.hd{display:flex;align-items:center;gap:26px;height:110px;border-bottom:4px solid #2A1008;margin-bottom:26px}
+.hd .s{display:grid;place-items:center;width:96px;height:96px;border-radius:8px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);border:3px solid #FFE7A0;box-shadow:0 0 0 3px #2A1008;color:#FFE7A0;font:40px/.95 "Ma Shan Zheng";text-align:center;transform:rotate(-6deg)}
+.hd h1{margin:0;font:800 56px/1 "Baloo 2"}
+.hd p{margin:6px 0 0;font:700 24px/1.2 Nunito;color:#6A4A36}
+.hd .r{margin-left:auto;text-align:right;font:700 22px/1.4 Nunito;color:#6A4A36}
+.grid{display:grid;grid-template-columns:repeat(3,753px);column-gap:40px;row-gap:18px}
+.cell{height:518px;display:flex;flex-direction:column}
+.cell img{width:753px;height:424px;display:block;border:2px solid #2A1008;border-radius:6px;background:#140A14}
+.m{display:flex;align-items:baseline;gap:14px;margin-top:8px}
+.no{font:800 30px/1 "Baloo 2";color:#9E1208}
+.tc{font:800 22px/1 Nunito;background:#2A1008;color:#FFE7A0;border-radius:6px;padding:4px 9px}
+.du{font:700 20px/1 Nunito;color:#6A4A36}
+.bt{font:800 23px/1.1 "Baloo 2";margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px}
+.tx{margin-top:7px;font:700 20px/1.3 Nunito;color:#3A190C;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tx b{color:#9E1208}
+.ft{position:absolute;left:70px;right:70px;bottom:34px;display:flex;justify-content:space-between;font:700 20px Nunito;color:#6A4A36}
+</style>
+</head>
+<body>
+<div id="c"></div>
+<script src="lib.js"></script>
+<script src="shots.js"></script>
+<script>
+const pad2 = (n) => String(n).padStart(2, '0');
+for (const e of [document.documentElement, document.body]) { e.style.width = '2480px'; e.style.height = '3508px'; }
+const sh = document.createElement('div'); sh.className = 'sheet'; document.body.appendChild(sh);
+sh.innerHTML = `<div class="hd"><div class="s">预<br>告</div><div><h1>Idle Cultivation · trailer storyboard</h1><p>30 s hero cut · 16:9 key frames · script draft 1 (store/trailer/SCRIPT.md)</p></div>
+  <div class="r">18 panels · 0:00–0:30<br>full notes: storyboard.html</div></div>
+  <div class="grid">${SHOTS.map((s) => `<div class="cell"><img src="../../store/trailer/storyboard/panels/P${pad2(s.n)}.png">
+    <div class="m"><span class="no">P${pad2(s.n)}</span><span class="tc">${fmt(s.t0)}–${fmt(s.t1)}</span><span class="du">${(s.t1 - s.t0).toFixed(1)} s</span><span class="bt">${s.beat}</span></div>
+    <div class="tx"><b>Text:</b> ${s.text.replace(/</g, '&lt;')}</div></div>`).join('')}</div>
+  <div class="ft"><span>Pink-tagged panels use placeholder art (see storyboard.html)</span><span>tools/trailer/render.js</span></div>`;
+start(() => { [...sh.querySelectorAll('img')].forEach(load); });
+</script>
+</body>
+</html>

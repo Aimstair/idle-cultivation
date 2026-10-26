@@ -40,6 +40,7 @@ p.lead{color:var(--muted);margin:0 0 8px;max-width:820px}
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .strip img{height:330px;border-radius:8px;flex:none}
 .strip.flush{gap:0}.strip.flush img{border-radius:0}
+.cmp-label{font-weight:700;margin:14px 0 6px}.cmp-label:first-of-type{margin-top:0}
 .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .screens img{width:100%;border-radius:10px;display:block}
 .screens figcaption{font-size:13px;margin-top:6px}
@@ -75,6 +76,17 @@ code{font-size:13px}
   <p class="lead">Icon variants, feature graphic and the six phone screenshots, plus a mock of the listing. Pick an icon variant (A, B or C) and send notes on the copy and frames. Nothing here is uploaded or wired into the app yet.</p>
   <div class="toggles"><span class="muted" style="align-self:center">Page theme:</span>
     <button data-theme-set="auto" aria-pressed="true">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div>
+
+  <h2>Compare · set 1 (gameplay) vs set 2 (illustrated)</h2>
+  <p class="lead">The two screenshot sets one above the other, as Play shows them (with gaps), then flush.</p>
+  <div class="panel">
+    <div class="cmp-label">Set 1 · gameplay captures</div><div class="strip" id="cmp1"></div>
+    <div class="cmp-label">Set 2 · illustrated key art</div><div class="strip" id="cmp2"></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <div class="cmp-label">Set 1 · flush</div><div class="strip flush" id="cmp1f"></div>
+    <div class="cmp-label">Set 2 · flush</div><div class="strip flush" id="cmp2f"></div>
+  </div>
 
   <h2>1 · Icon: three portraits of Lin Yue</h2>
   <p class="lead">512 × 512, full square, no rounded corners or shadow in the art (Play rounds the corners). The only text is the 修 seal. The face sits inside the central 66% safe zone, so the adaptive masks below never cut it. The seal sits in the corner, so the Android launcher version (later step) will move it inward or drop it.</p>
@@ -158,6 +170,8 @@ document.getElementById('screens').innerHTML = shots.map((s, i) => `<figure styl
 const shots2 = [1, 2, 3, 4, 5, 6].map((n) => `screens_v2/0${n}.png`);
 const names2 = ['CULTIVATE', 'BREAKTHROUGH', 'BATTLE', 'BOSS', 'FORGE', 'IDLE GAINS'];
 document.getElementById('strip2').innerHTML = shots2.map((s) => `<img src="${s}" alt="">`).join('');
+for (const [id, list] of [['cmp1', shots], ['cmp1f', shots], ['cmp2', shots2], ['cmp2f', shots2]])
+  document.getElementById(id).innerHTML = list.map((s) => `<img src="${s}" alt="">`).join('');
 document.getElementById('screens2').innerHTML = shots2.map((s, i) => `<figure style="margin:0"><a href="${s}"><img src="${s}" alt="${names2[i]}"></a><figcaption>Set 2 · 0${i + 1} · ${names2[i]}</figcaption></figure>`).join('');
 function listing(el, v) {
   el.innerHTML = `<img class="fg" src="feature_1024x500.png" alt="">

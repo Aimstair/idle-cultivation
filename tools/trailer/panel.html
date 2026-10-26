@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Trailer storyboard key frames for the 30 s hero cut (store/trailer/SCRIPT.md, draft 1).
+     ?n=1..18 the panel; &v=916 the 9:16 framing (panels 2, 6, 10, 14, 17, 18); &safe=1 the 9:16 safe-zone overlay;
+     &cta=play the launch end card ("Play free now"); &clean=1 hides the placeholder tags; &t=0..1 the moment in the
+     shot (for later animated frames). Staged only from the game's own art (official GPT hero cutouts, monster/boss
+     masters, the vector battle stages and Cultivation Grounds, combat-art VFX, item icons, kit pieces) plus SVG
+     stand-ins for art that does not exist yet (flagged on the frame). Shot list, timings and notes: shots.js.
+     Rendered by tools/trailer/render.js -> store/trailer/storyboard/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="trailer.css">
+</head>
+<body>
+<div id="c"></div>
+<script src="lib.js"></script>
+<script src="panels16.js"></script>
+<script src="panels916.js"></script>
+<script>
+const N = Math.min(18, Math.max(1, +(Q.get('n') || 1)));
+start(() => {
+  const fn = VERT ? V916[N] : P16[N];
+  if (!fn) { svg(`<rect width="${W}" height="${H}" fill="#222"/><text x="40" y="80" font-size="40" fill="#fff">no ${VERT ? '9:16' : '16:9'} panel ${N}</text>`, 1); return; }
+  fn();
+  if (VERT && Q.get('safe')) safeOverlay();
+});
+</script>
+</body>
+</html>
