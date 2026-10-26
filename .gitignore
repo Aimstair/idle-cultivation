@@ -34,3 +34,10 @@ game/assets/m1/
 
 game/assets/art/
 tools/export/node_modules/
+
+# trailer video: frame segments and other big intermediates (tools/trailer/video.js); the mixed WAVs are rebuilt by tools/audio/build_trailer.py
+store/trailer/video/_work/
+store/trailer/video/audio/*.wav
+
+# trailer MP4s (rebuild: store/trailer/video/README.md)
+store/trailer/video/*.mp4

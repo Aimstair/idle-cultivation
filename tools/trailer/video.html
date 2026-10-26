@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The animated trailer, one frame at a time. ?cut=30|15 the cut (timeline.js), &v=916 the 9:16 framing,
+     &cta=play the launch end card ("Play free now"), &clean=1 hides the board-only placeholder tags (always used
+     for the video). window.renderAt(T) draws the frame at T seconds and resolves when it has painted; the
+     renderer (tools/trailer/video.js) steps T = n / 30 and screenshots each frame. Open with &t=12.3 to look at
+     one moment in a browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="trailer.css">
+</head>
+<body>
+<div id="c"></div>
+<script src="lib.js"></script>
+<script src="panels16.js"></script>
+<script src="panels916.js"></script>
+<script src="timeline.js"></script>
+<script src="anim.js"></script>
+<script src="anim2.js"></script>
+<script src="anim3.js"></script>
+<script src="compose.js"></script>
+<script>
+if (Q.has('t')) renderAt(+Q.get('t'));
+</script>
+</body>
+</html>

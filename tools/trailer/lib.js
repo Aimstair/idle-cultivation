@@ -20,13 +20,15 @@ c.style.width = W + 'px'; c.style.height = H + 'px';
 document.documentElement.style.width = document.body.style.width = W + 'px';
 document.documentElement.style.height = document.body.style.height = H + 'px';
 const waits = [];
+/** The element new layers go into (anim.js groups layers for camera moves and parallax); null = the stage. */
+let CUR = null;
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const lobe = (x, s, a = 24) => a * (.55 * Math.sin(x * .0105 + s) + .3 * Math.sin(x * .029 + s * 2.3) + .15 * Math.sin(x * .067 + s * 4.1));
 let uid = 0; const id = (p) => `${p}${++uid}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-function el(tag, cls, z) { const e = document.createElement(tag); if (cls) e.className = cls; if (z != null) e.style.zIndex = z; c.appendChild(e); return e; }
+function el(tag, cls, z) { const e = document.createElement(tag); if (cls) e.className = cls; if (z != null) e.style.zIndex = z; (CUR || c).appendChild(e); return e; }
 /** A full-stage SVG layer at z (optional CSS blend mode / opacity / filter). */
 function svg(html, z, { blend = '', opacity = 1, filter = '' } = {}) {
   const d = el('div', 'L', z); d.style.width = W + 'px'; d.style.height = H + 'px';
@@ -38,7 +40,7 @@ function load(i) { waits.push(i.decode().catch(() => console.error('missing', i.
 function pic(src, { x = 0, y = 0, w, h, z = 0, flip = false, filter = '', opacity = 1, blend = '' }) {
   const i = load(Object.assign(new Image(), { src })); i.className = 'bgimg';
   Object.assign(i.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transform: flip ? 'scaleX(-1)' : '' });
-  c.appendChild(i); return i;
+  (CUR || c).appendChild(i); return i;
 }
 /** A cutout or sprite anchored at (x, y) (ax, ay as fractions; default bottom centre), h or w its size. */
 function put(src, { x, y, h, w, ax = .5, ay = 1, rot = 0, flip = false, z = 30, filter = '', opacity = 1, blend = '', scale = 1 }) {
@@ -46,7 +48,7 @@ function put(src, { x, y, h, w, ax = .5, ay = 1, rot = 0, flip = false, z = 30, 
   Object.assign(i.style, { left: x + 'px', top: y + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transformOrigin: `${ax * 100}% ${ay * 100}%`,
     transform: `translate(${-ax * 100}%, ${-ay * 100}%) rotate(${rot}deg) scale(${scale})${flip ? ' scaleX(-1)' : ''}` });
   if (h) i.style.height = h + 'px'; if (w) i.style.width = w + 'px';
-  c.appendChild(i); return i;
+  (CUR || c).appendChild(i); return i;
 }
 /** A battle stage (art/bg/battle/<map>_far|mid|near.svg, 780x560) scaled by s, its left edge at ox. */
 function stage(map, { s = W / 780, ox = 0, oy = 0, z = 0, filter = '', layers = ['far', 'mid', 'near'], par = [0, 0, 0] } = {}) {
@@ -210,7 +212,7 @@ function inkBand(yTop, yBot, { z = 12, seed = 3, op = .94 } = {}) {
 // ---------------------------------------------------------------- the keyword plate (store art set 2)
 /** Rosewood board with a gold rim, crest, studs, red tassels; the vermilion seal stamped on its left end; the
     keyword in gold display type. (cx, cy) its centre, pw its width; k scales the height and the details. */
-function plate(key, hz, cx, cy, pw, { k = 1, z = 92, sealRot = -7, sub = '' } = {}) {
+function plate(key, hz, cx, cy, pw, { k = 1, z = 92, sealRot = -7, sub = '', noSeal = false } = {}) {
   const PH = 206 * k, px = cx - pw / 2 + 45 * k, py = cy - PH / 2, tx = px + (130 * k + pw - 36 * k) / 2;
   const avail = pw - 210 * k;
   const fsk = Math.min(140 * k, Math.floor(140 * k * avail / measure(key, 140 * k)));
@@ -239,7 +241,8 @@ function plate(key, hz, cx, cy, pw, { k = 1, z = 92, sealRot = -7, sub = '' } = 
     <text x="${tx}" y="${cy + fsk * .36}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="${fsk}" fill="url(#${g}k)" stroke="#2A1008" stroke-width="${fsk * .18}" stroke-linejoin="round" paint-order="stroke">${esc(key)}</text>
     <path d="M${px + 150 * k} ${py + 40 * k} l${7 * k} ${16 * k} l${16 * k} ${7 * k} l${-16 * k} ${7 * k} l${-7 * k} ${16 * k} l${-7 * k} ${-16 * k} l${-16 * k} ${-7 * k} l${16 * k} ${-7 * k}z" fill="#FFF6C8" opacity=".95"/>`;
   svg(s, z);
-  if (hz) seal(hz, px + 26 * k, cy - 6 * k, 196 * k, sealRot, z + 4, { glowCol: 'rgba(0,0,0,.45)' });
+  if (hz && !noSeal) seal(hz, px + 26 * k, cy - 6 * k, 196 * k, sealRot, z + 4, { glowCol: 'rgba(0,0,0,.45)' });
+  return { sx: px + 26 * k, sy: cy - 6 * k, ss: 196 * k, rot: sealRot };
 }
 
 // ---------------------------------------------------------------- F71A strip
