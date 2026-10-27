@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trailer Voice Auditions</title>
+<style>
+:root{--bg:#f4efe4;--card:#fffaf0;--ink:#1d1a16;--mute:#6b6257;--line:#dcd2c0;--accent:#a3271c;--gold:#9a7428}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120f;--card:#1f1b16;--ink:#efe7d8;--mute:#a59a88;--line:#3a332a;--accent:#e0614f;--gold:#d2a955}}
+:root[data-theme="dark"]{--bg:#14120f;--card:#1f1b16;--ink:#efe7d8;--mute:#a59a88;--line:#3a332a;--accent:#e0614f;--gold:#d2a955}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}h1{font:600 28px/1.2 Georgia,serif;margin:0 0 6px}
+.lead{color:var(--mute);max-width:760px}.lines{border-left:3px solid var(--accent);padding:4px 14px;margin:18px 0;font-family:Georgia,serif;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card header{display:flex;gap:10px;align-items:baseline}.num{color:var(--accent);font:700 14px monospace}
+h2{font:600 18px/1.3 Georgia,serif;margin:0}.blurb{margin:6px 0 10px;color:var(--mute)}
+dl{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;margin:0 0 12px;font-size:13px}dt{color:var(--gold);font-weight:600}dd{margin:0}.m{color:var(--mute)}
+.pl{display:flex;flex-direction:column;gap:2px;margin-top:8px}.pl span{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+audio{width:100%;height:36px}h3{font:600 18px Georgia,serif;margin:36px 0 0}.extra{opacity:.92}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px;max-width:520px}
+ul{padding-left:18px}code{font-size:13px}
+</style></head><body><main>
+<h1>Trailer narrator · voice auditions</h1>
+<p class="lead">Free, commercially licensed TTS running locally on the RTX 4060. Only the engines' own voices: no real or commercial voice was cloned. Cards 03 and 04 prompt Chatterbox with a clip of Kokoro's built-in, synthetic am_onyx voice for a deeper timbre. Pick one (or say what to change: pace, intensity, pitch drop, reverb) and the full voiceover follows.</p>
+<div class="lines">“She once stood above all under heaven… until the one she trusted most struck her down.”<br>“Idle Cultivation. Become the strongest again.”</div>
+<ul class="lead">
+<li><b>Raw</b>: the engine's output, trimmed and level-matched, nothing else.</li>
+<li><b>Trailer</b>: pitch down 1 semitone (2 for Chatterbox's built-in voice, which sits higher), with the formants kept close to natural, warmth at 120 Hz, presence at 4 kHz, de-essing, firm compression, a short hall (1.3 s, 10% wet).</li>
+<li><b>Trailer, no pitch drop</b>: the same chain without the pitch drop, in case the drop sounds unnatural.</li>
+<li><b>In the trailer</b>: line 1 from 0:00.25 over the first 9 s of the 30 s upbeat mix, ducked the way <code>build_trailer.py --vo</code> ducks it, at −14 LUFS. In the storyboard this line spans 0:00–0:05, so a take longer than ~5 s would need a faster read.</li>
+</ul>
+<div class="ref"><div class="pl"><span>Reference: the same 9 s, music only</span><audio controls preload="none" src="_music_only.wav"></audio></div></div>
+<div class="grid"><article class="card">
+<header><span class="num">01</span><h2>Chatterbox · measured</h2></header>
+<p class="blurb">Chatterbox&#x27;s own voice, calm and measured. Natural, but lighter than a classic trailer voice (median F0 ~140 Hz), so the trailer version drops it 2 semitones.</p>
+<dl><dt>Engine</dt><dd>Chatterbox (Resemble AI) · chatterbox-tts 0.1.7</dd>
+<dt>Licence</dt><dd>MIT (commercial use allowed)</dd>
+<dt>Settings</dt><dd>exaggeration 0.45 · cfg_weight 0.3 · temperature 0.7 · built-in voice</dd>
+<dt>Line 1</dt><dd class="m">seed 85 (best of 6, 0 rejected) · 4.22 s · median F0 140 Hz · longest pause 0.08 s · SAPI heard: “She once stood above all under happen until the one she trusted most struck are down” (88% word match)</dd>
+<dt>Line 2</dt><dd class="m">seed 52 (best of 6, 0 rejected) · 2.62 s · median F0 127 Hz · longest pause 0.32 s · SAPI heard: “Idle cultivation the com the strongest again” (77% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="cb_measured_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -2 semitones)</span><audio controls preload="none" src="cb_measured_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="cb_measured_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="cb_measured_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">02</span><h2>Chatterbox · weighty</h2></header>
+<p class="blurb">More drama from the built-in voice. Exaggeration lifts its pitch (F0 140-215 Hz) and speeds it up: it reads more urgent than deep.</p>
+<dl><dt>Engine</dt><dd>Chatterbox (Resemble AI) · chatterbox-tts 0.1.7</dd>
+<dt>Licence</dt><dd>MIT (commercial use allowed)</dd>
+<dt>Settings</dt><dd>exaggeration 0.65 · cfg_weight 0.3 · temperature 0.75 · built-in voice</dd>
+<dt>Line 1</dt><dd class="m">seed 85 (best of 6, 0 rejected) · 4.14 s · median F0 140 Hz · longest pause 0.16 s · SAPI heard: “She once stood above all under happen until the one she trusted most drucker down” (84% word match)</dd>
+<dt>Line 2</dt><dd class="m">seed 23 (best of 6, 0 rejected) · 2.46 s · median F0 172 Hz · longest pause 0.10 s · SAPI heard: “I tell cultivation become the strongest again” (77% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="cb_weighty_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -2 semitones)</span><audio controls preload="none" src="cb_weighty_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="cb_weighty_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="cb_weighty_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">03</span><h2>Chatterbox + onyx prompt · measured</h2></header>
+<p class="blurb">Chatterbox&#x27;s phrasing with a deep timbre (F0 ~95 Hz) from a synthetic Kokoro onyx prompt. Steady and grave; the clearest takes of all (SAPI caught almost every word in most seeds).</p>
+<dl><dt>Engine</dt><dd>Chatterbox (Resemble AI) · chatterbox-tts 0.1.7</dd>
+<dt>Licence</dt><dd>MIT (commercial use allowed)</dd>
+<dt>Settings</dt><dd>exaggeration 0.5 · cfg_weight 0.3 · temperature 0.7 · voice prompt: a 12 s clip of Kokoro&#x27;s built-in am_onyx (synthetic, Apache-2.0)</dd>
+<dt>Line 1</dt><dd class="m">seed 11 (best of 6, 0 rejected) · 5.74 s · median F0 99 Hz · longest pause 0.22 s · SAPI heard: “She once stood above all under heaven until the one she trusted most struck her down” (100% word match)</dd>
+<dt>Line 2</dt><dd class="m">seed 52 (best of 6, 0 rejected) · 3.38 s · median F0 99 Hz · longest pause 0.18 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="cbo_measured_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="cbo_measured_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="cbo_measured_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="cbo_measured_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">04</span><h2>Chatterbox + onyx prompt · dramatic</h2></header>
+<p class="blurb">The same deep voice with more exaggeration: more push and contour on the key words, still ~100 Hz.</p>
+<dl><dt>Engine</dt><dd>Chatterbox (Resemble AI) · chatterbox-tts 0.1.7</dd>
+<dt>Licence</dt><dd>MIT (commercial use allowed)</dd>
+<dt>Settings</dt><dd>exaggeration 0.7 · cfg_weight 0.25 · temperature 0.75 · voice prompt: a 12 s clip of Kokoro&#x27;s built-in am_onyx (synthetic, Apache-2.0)</dd>
+<dt>Line 1</dt><dd class="m">seed 23 (best of 6, 0 rejected) · 5.48 s · median F0 104 Hz · longest pause 0.22 s · SAPI heard: “She once stood above all under heaven until the one she trusted most struck are down” (94% word match)</dd>
+<dt>Line 2</dt><dd class="m">seed 68 (best of 6, 0 rejected) · 3.46 s · median F0 110 Hz · longest pause 0.30 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="cbo_dramatic_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="cbo_dramatic_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="cbo_dramatic_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="cbo_dramatic_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">05</span><h2>Kokoro · am_michael</h2></header>
+<p class="blurb">Kokoro American male, warm and neutral (F0 ~115 Hz).</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice am_michael · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 5.56 s · median F0 115 Hz · longest pause 0.56 s · SAPI heard: “She once stood above all under heaven until the one she trusted most rocker down” (90% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 3.26 s · median F0 124 Hz · longest pause 0.36 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_am_michael_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_am_michael_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="ko_am_michael_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="ko_am_michael_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">06</span><h2>Kokoro · am_onyx</h2></header>
+<p class="blurb">Kokoro&#x27;s deepest voice (F0 ~85 Hz): dark and smooth, a little flat in delivery.</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice am_onyx · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 5.34 s · median F0 85 Hz · longest pause 0.14 s · SAPI heard: “She once stood above all under heaven and to the one she trusted most Rucker down” (81% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 3.62 s · median F0 84 Hz · longest pause 0.04 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_am_onyx_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_am_onyx_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="ko_am_onyx_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="ko_am_onyx_in_trailer.wav"></audio></div></div></article>
+<article class="card">
+<header><span class="num">07</span><h2>Kokoro · bm_lewis</h2></header>
+<p class="blurb">Kokoro British male, low and gravelly (F0 ~76-95 Hz).</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice bm_lewis · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 5.38 s · median F0 92 Hz · longest pause 0.60 s · SAPI heard: “She once stood above all into heaven until the one she trusted most struck it down” (88% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 3.58 s · median F0 73 Hz · longest pause 0.42 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_bm_lewis_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_bm_lewis_trailer.wav"></audio></div><div class="pl"><span>Trailer, no pitch drop</span><audio controls preload="none" src="ko_bm_lewis_trailer_nopitch.wav"></audio></div><div class="pl"><span>Line 1 in the trailer (0:00–0:09)</span><audio controls preload="none" src="ko_bm_lewis_in_trailer.wav"></audio></div></div></article></div>
+<h3>Also generated (the other Kokoro voices)</h3><div class="grid"><article class="card extra">
+<header><span class="num"></span><h2>Chatterbox · intense</h2></header>
+<p class="blurb">Too hot: rushed (line 1 in ~3.8 s), pitch up to 250 Hz, and SAPI lost words in most seeds. Kept for reference.</p>
+<dl><dt>Engine</dt><dd>Chatterbox (Resemble AI) · chatterbox-tts 0.1.7</dd>
+<dt>Licence</dt><dd>MIT (commercial use allowed)</dd>
+<dt>Settings</dt><dd>exaggeration 0.9 · cfg_weight 0.25 · temperature 0.8 · built-in voice</dd>
+<dt>Line 1</dt><dd class="m">seed 68 (best of 6, 0 rejected) · 3.86 s · median F0 166 Hz · longest pause 0.08 s · SAPI heard: “She wants to the ball under heaven and to the one she trusted most struck her down” (67% word match)</dd>
+<dt>Line 2</dt><dd class="m">seed 52 (best of 6, 0 rejected) · 2.44 s · median F0 189 Hz · longest pause 0.20 s · SAPI heard: “Cultivation become the strongest again” (91% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="cb_intense_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -2 semitones)</span><audio controls preload="none" src="cb_intense_trailer.wav"></audio></div></div></article>
+<article class="card extra">
+<header><span class="num"></span><h2>Kokoro · bm_daniel</h2></header>
+<p class="blurb">Kokoro British male, clipped and quick (F0 ~123 Hz).</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice bm_daniel · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 4.88 s · median F0 123 Hz · longest pause 0.28 s · SAPI heard: “She once stood above all under heaven until the one she trusted my struck a down” (88% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 3.20 s · median F0 124 Hz · longest pause 0.12 s · SAPI heard: “Idle cultivation become the strongest again” (100% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_bm_daniel_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_bm_daniel_trailer.wav"></audio></div></div></article>
+<article class="card extra">
+<header><span class="num"></span><h2>Kokoro · bm_george</h2></header>
+<p class="blurb">Kokoro British male, crisp and older-sounding (F0 ~140 Hz).</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice bm_george · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 5.72 s · median F0 140 Hz · longest pause 0.46 s · SAPI heard: “She once stood above all under heaven all the one she trusted most rock and down” (81% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 3.66 s · median F0 144 Hz · longest pause 0.30 s · SAPI heard: “I told cultivation become the strongest again” (77% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_bm_george_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_bm_george_trailer.wav"></audio></div></div></article>
+<article class="card extra">
+<header><span class="num"></span><h2>Kokoro · am_fenrir</h2></header>
+<p class="blurb">Kokoro American male with more edge; higher (F0 ~140 Hz).</p>
+<dl><dt>Engine</dt><dd>Kokoro-82M (hexgrad) · kokoro 0.9.4</dd>
+<dt>Licence</dt><dd>Apache-2.0 (commercial use allowed)</dd>
+<dt>Settings</dt><dd>voice am_fenrir · speed 0.88</dd>
+<dt>Line 1</dt><dd class="m">one take (deterministic) · 5.16 s · median F0 144 Hz · longest pause 0.26 s · SAPI heard: “She once did above all under heaven until the when she trusted most Rucker down” (77% word match)</dd>
+<dt>Line 2</dt><dd class="m">one take (deterministic) · 2.74 s · median F0 134 Hz · longest pause 0.12 s · SAPI heard: “I know cultivation become the strongest again” (77% word match)</dd></dl>
+<div class="players"><div class="pl"><span>Raw</span><audio controls preload="none" src="ko_am_fenrir_raw.wav"></audio></div><div class="pl"><span>Trailer (pitch -1 semitone)</span><audio controls preload="none" src="ko_am_fenrir_trailer.wav"></audio></div></div></article></div>
+</main></body></html>
