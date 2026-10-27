@@ -3,7 +3,9 @@ storyboard timeline (tools/trailer/timeline.js). Built by tools/audio/build_trai
 
 120 bpm like the orchestral score, so every cut and hit stays on the beat grid; the drums run double time (16th
 hats with 32nd / triplet rolls, claps on 2 and 4, four-on-the-floor in the peaks) and pump the bass and pads by
-sidechain. The hook is a 2-bar phrase in D minor pentatonic (D F G A C, the yu mode), stated in the first second,
+sidechain. The story intro has no beat (2026-10-27, user): glory (erhu, low strings, guqin), horror on the
+betrayal, a sad waking, then the build from the smirk into the first drop on CULTIVATE. The hook is a 2-bar
+phrase in D minor pentatonic (D F G A C, the yu mode), stated at half speed on erhu in the opening,
 dropped at 7.0, varied in the battle, brightened into the gong mode (D E F# A B) for the lift and reprised on the
 end card, where it resolves home to D.
 """
@@ -21,7 +23,7 @@ rng = np.random.default_rng(8008)
 CH = {
     "Dm": (38, (62, 65, 69)), "Bb": (34, (58, 62, 65)), "C": (36, (60, 64, 67)), "Am": (33, (57, 60, 64)),
     "Eb": (39, (63, 67, 70)), "D": (38, (62, 66, 69)), "G": (31, (59, 62, 67)), "A": (33, (61, 64, 69)),
-    "Bm": (35, (59, 62, 66)), "D5": (38, (62, 69, 74)), "Asus": (33, (62, 64, 69)),
+    "Bm": (35, (59, 62, 66)), "D5": (38, (62, 69, 74)), "Asus": (33, (62, 64, 69)), "Gm": (31, (55, 58, 62)),
 }
 # the hook: (start 16th, length 16ths, midi) over two bars; the last note resolves home (D) or stays open (A)
 HOOK = [(0, 3, 81), (3, 3, 79), (6, 2, 81), (8, 2, 84), (10, 2, 81), (12, 2, 79), (14, 2, 77),
@@ -163,35 +165,105 @@ class Up:
             t += S16 / 2
             k += 1
 
-    def dark(self, t0, t1, crack=None, hush=0.25, tension=True):
-        """The betrayal bed from t0 to t1: a sub boom on the stab, a low drone, a heartbeat that quickens, a reversed
-        cymbal into the crack and another into t1, and a rising tension line (a bowed saw cluster + riser) from the
-        end of the hush to t1."""
-        self.add("drone", sub_boom(1.6, 58, 28, 0.7), t0 + 0.04, 0.5)
-        self.add("drone", lp(pad([midi(26), midi(38), midi(45)], t1 - t0 + 0.3, att=0.12, rel=0.25, bright=0.25, rng=rng), 520), t0, 0.32, 0.0)
-        c = crack if crack is not None else t1
-        # heartbeats: slow before the crack, quickening after it
-        pre = [t0 + 0.25 + k * 0.5 for k in range(int((c - t0 - 0.3) / 0.5))]
-        post = []
-        if crack is not None:
-            t, gap = crack + hush, 0.5
-            while t < t1 - 0.12:
-                post.append(t)
-                t += gap
-                gap = max(0.25, gap * 0.62)
-        for k, at in enumerate(pre + post):
-            self.add("drone", heartbeat(rng=rng), at, 0.75 + 0.05 * k)
-        self.add("fx", reverse_swell(cymbal(c - t0 - 0.15, rng, decay=(c - t0) * 0.4)), t0 + 0.15, 0.16, 0.0)
-        if crack is not None:
-            a = crack + hush
-            d = t1 - a
-            self.add("fx", reverse_swell(cymbal(d, rng, decay=d * 0.5)), a, 0.2, 0.0)
-            self.add("fx", riser(d, rng, lo=200, hi=5000, tone=(45, 57), tone_g=0.5), a, 0.16, 0.0)
-            if tension:  # a bowed cluster climbing D -> A over the hush-to-drop stretch
-                for m0, pan in ((50, -0.3), (57, 0.3), (62, 0.0)):
-                    e = erhu(midi(m0), d + 0.05, rng, glide=(-5, d * 0.9, 0.0), vib_cents=12, vib_rate=7.0, att=0.15, rel=0.03, swell=0.6)
-                    self.add("drone", lp(e, 4000), a, 0.08, pan)
-            self.add("drone", heartbeat(rng=rng), t1 - S16 * 2, 0.9)
+    # ---- the story intro (2026-10-27, user): glory -> horror -> sad, then the build into the first drop. No beat
+    # until the build; erhu, low strings and a sparse guqin carry it, horror sound design takes the betrayal.
+    def guqin(self, at, m, g=0.2, pan=0.0, harmonic=False, dur=3.0):
+        """A guqin pluck: dark, long-ringing; harmonic=True is the bell-like flageolet an octave up."""
+        if harmonic:
+            self.add("pluck", pluck(midi(m + 12), dur, bright=0.95, tau=1.6, pos=0.5, noise=0.05, rng=rng), at, g * 0.8, pan)
+        else:
+            self.add("pluck", pluck(midi(m), dur, bright=0.35, tau=2.2, pos=0.2, noise=0.12, glide=None, rng=rng), at, g, pan)
+
+    def strings(self, chords, t1, g=0.1, lo=True):
+        """The low string bed: a soft bowed pad per chord, root an octave down; [(t, name)]."""
+        for j, (t, name) in enumerate(chords):
+            te = chords[j + 1][0] if j + 1 < len(chords) else t1
+            r, tones = CH[name]
+            fs = [midi(r + 12)] + [midi(m - 12) for m in tones] if lo else [midi(m) for m in tones]
+            self.add("pad", pad(fs, te - t + 0.35, att=0.12 if j else 0.25, rel=0.35, bright=0.35, rng=rng), t, g, 0.0)
+
+    def glory(self, t0, t1, chords, line, booms):
+        """The past life: solemn and majestic with a sad edge. The hook's first bar at half speed on erhu (an
+        octave down) over low strings and a soft low choir, guqin on the chord changes, slow taiko booms."""
+        self.strings(chords, t1, 0.11)
+        for m in (50, 57, 62):
+            self.add("pad", choir(midi(m), t1 - t0 + 0.3, rng, voices=4, att=0.5, rel=0.3, vowel="o"), t0, 0.035, 0.0)
+        for j, (at, m, d) in enumerate(line):
+            gl = (-1.0, 0.12, 0.0) if j else (-2.0, 0.25, 0.0)
+            self.add("lead", lp(erhu(midi(m), d + 0.08, rng, glide=gl, vib_cents=32, vib_rate=5.6, att=0.08, rel=0.1, swell=0.35), 7000), at, 0.26, 0.15)
+        for (t, name) in chords:
+            r = CH[name][0]
+            self.guqin(t, r + 12, 0.24, -0.25)
+            self.guqin(t + BEAT / 2, r + 19, 0.13, 0.25)
+        for (at, g) in booms:
+            self.add("perc", taiko(1.8, 80, 34, 0.7, rng), at, g, 0.0)
+
+    def horror(self, t0, crack, hush=0.25):
+        """The betrayal: the glory is sucked into a reversed swell, a dissonant string stab on the shadow, dread
+        (a tritone drone, a high bowed screech crawling up, heartbeats quickening) into the crack, a second, bigger
+        stab on the crack, then hush seconds of silence."""
+        d = crack - t0
+        self.add("fx", reverse_swell(cymbal(0.6, rng, decay=0.3)), t0 - 0.6, 0.22, 0.0)
+        self.add("fx", reverse_swell(lp(erhu(midi(57), 0.6, rng, vib_cents=0, att=0.01, rel=0.05, swell=0), 3000)), t0 - 0.6, 0.12, 0.0)
+
+        def stab(at, g):
+            self.add("drone", sub_boom(1.4, 60, 27, 0.65), at + 0.01, 0.55 * g)
+            for m, pan in ((38, 0.0), (50, -0.35), (51, 0.35), (56, -0.2), (57, 0.2), (63, 0.0)):
+                self.add("fx", lp(erhu(midi(m), 0.9, rng, vib_cents=6, vib_rate=8, att=0.006, rel=0.5, swell=0.0), 5000), at, 0.07 * g, pan)
+            self.add("fx", lp(cymbal(1.4, rng, decay=0.5), 5000), at, 0.12 * g, 0.0)
+        stab(t0, 1.0)
+        self.add("drone", lp(pad([midi(26), midi(32), midi(38)], d + 0.2, att=0.2, rel=0.08, bright=0.3, rng=rng), 600), t0 + 0.05, 0.3, 0.0)
+        for m, pan in ((86, -0.4), (87, 0.4), (92, 0.0)):
+            e = erhu(midi(m), d, rng, glide=(-4, d, 0.0), vib_cents=22, vib_rate=9.5, att=d * 0.75, rel=0.02, swell=0.0)
+            self.add("fx", lp(hp(e, 900), 9000), t0 + 0.05, 0.035, pan)
+        t, gap = t0 + 0.3, 0.42
+        while t < crack - 0.18:
+            self.add("drone", heartbeat(rng=rng), t, 0.9)
+            t += gap
+            gap = max(0.2, gap * 0.7)
+        self.add("fx", reverse_swell(cymbal(d - 0.2, rng, decay=d * 0.45)), t0 + 0.2, 0.18, 0.0)
+        stab(crack, 1.35)
+
+    def shatter(self, t0, t1):
+        """After the crack: the soul's shards fall (a slow descending bell run), one low guqin note, an erhu sigh."""
+        for j, m in enumerate((93, 89, 86, 81, 77, 74, 69)):
+            self.add("fx", bell(midi(m), 1.6, rng, bright=0.5), t0 + j * 0.085, 0.04 * (1 - 0.08 * j), 0.5 - 0.16 * j)
+        self.guqin(t0, 38, 0.3, 0.0)
+        self.strings([(t0, "Dm")], t1, 0.07)
+        dd = t1 - t0 - 0.05
+        self.add("lead", lp(erhu(midi(65), dd, rng, glide=(4, 0.3, dd * 0.35), vib_cents=36, vib_rate=5.2, att=0.12, rel=0.15, swell=0.2), 6500), t0 + 0.08, 0.2, 0.15)
+
+    def lament(self, t0, t1):
+        """The waking, sad and eerie: an open fifth on guqin, a harmonic, a held erhu note falling a step."""
+        self.guqin(t0, 38, 0.26, -0.2)
+        self.guqin(t0 + 0.02, 45, 0.18, 0.2)
+        self.guqin(t0 + 0.45, 62, 0.14, 0.3, harmonic=True)
+        self.strings([(t0, "Dm")], t1, 0.08)
+        dd = t1 - t0
+        self.add("lead", lp(erhu(midi(67), dd, rng, glide=(2, 0.3, dd * 0.5), vib_cents=40, vib_rate=5.4, att=0.15, rel=0.12, swell=0.25), 6500), t0, 0.22, 0.15)
+
+    def build(self, t0, drop, kicks, rolls_from):
+        """The turn ("But I remember everything"): a riser and a bowed cluster climbing to the drop, the heartbeat
+        turning into kicks, snare rolls tightening from rolls_from, the hook's first notes on guzheng, a reversed
+        cymbal and the "hey!" in the breath before the drop."""
+        d = drop - t0
+        self.add("fx", riser(d - S16, rng, lo=200, hi=7000, tone=(45, 62), tone_g=0.45), t0, 0.17, 0.0)
+        for m0, pan in ((50, -0.3), (57, 0.3), (62, 0.0)):
+            e = erhu(midi(m0), d - S16 + 0.05, rng, glide=(-5, (d - S16) * 0.9, 0.0), vib_cents=12, vib_rate=7.0, att=0.15, rel=0.03, swell=0.6)
+            self.add("drone", lp(e, 4000), t0, 0.08, pan)
+        self.add("drone", heartbeat(rng=rng), t0, 0.9)
+        for j, at in enumerate(kicks):
+            self.k(at, 0.6 + 0.05 * j)
+        r = rolls_from
+        self.roll(r, r + 0.5, BEAT / 2, 0.14, 0.22)
+        self.roll(r + 0.5, r + 0.75, S16, 0.26, 0.34)
+        self.roll(r + 0.75, drop - S16, S16 / 2, 0.36, 0.44)
+        for i in range(int(round((drop - S16 - r) / S16))):
+            self.hh(r + i * S16, 0.08 + 0.01 * i)
+        self.lead(r, HOOK, 0.0, 0.0, 0.22, b=int(round((drop - S16 - r) / S16)))
+        bassline(self, r, drop - S16, [(r, "Bb")], "long")
+        self.rcym(drop, 1.2, 0.22)
+        self.chant(drop - S16, "e", 0.22, 50)
 
     # ---- pitched
     def b808(self, at, ln, m, glide=None):
@@ -373,46 +445,24 @@ def mixdown(U, gates=(), beds_lp=None, beds_hp=None, lead_lp=None, tapestop=None
 # =================================================================== 30 s
 def score30_up():
     U = Up(30.0)
-    # A · 0-3: the hook straight away (filtered beds, the lead clear), past-life glory; tape stop into the betrayal
-    beat(U, 0.0, 2.75, "four", 0.75, clap_g=0.6)
-    bassline(U, 0.0, 3.0, [(0.0, "Dm"), (2.0, "Bb")], "long")
-    U.lead(0.0, HOOK, 0.22, 0.0, 0.2, b=24)
-    U.arp(0.0, 2.75, [(0.0, "Dm"), (2.0, "Bb")], 0.1)
-    for m in (62, 65, 69, 74):
-        U.add("pad", choir(midi(m), 3.0, rng, voices=4, att=0.6, rel=0.3, vowel="a"), 0.0, 0.05, 0.0)
-    U.sparkle(0.05, 0.045)                       # the sword's glint
-    U.crash(1.5, 0.14)                           # the cut to the close-up
-    U.run(1.25, [62, 65, 67, 69, 72, 74, 77, 79], g=0.1)
-    U.sparkle(2.25, 0.05, 98)                    # 天下第一 lands
-    U.chant(2.25, "a", 0.12, 50)
-    # B · 3-5 the betrayal: the stop, then a dark driving bed under the stab; the crack at 4.0 and only 0.25 s of
-    # silence after it; the heartbeat quickens and a tension line rises into 5.0
-    U.dark(3.0, 5.0, crack=4.0, hush=0.25)
-    # C · 5-7: the build, "But I remember everything": four on the floor from the first beat (8ths from 5.5),
-    # the filter opening, claps, 8th then 16th hats, a snare roll to 32nds, the riser, the hook on guzheng and dizi;
-    # a chant shot in the 1/16 breath before the drop
-    for at in (5.0, 5.5, 5.75):
-        U.k(at, 0.66)
-    for i in range(4):
-        U.k(6.0 + i * BEAT / 2, 0.75)
-    for at in (5.5, 6.5):
-        U.cl(at, 0.45)
-    for i in range(8):
-        U.hh(5.0 + i * BEAT / 2, 0.12)
-    for i in range(7):
-        U.hh(6.0 + i * S16, 0.1 + 0.01 * i)
-    U.roll(5.0, 6.0, BEAT, 0.12, 0.16)
-    U.roll(6.0, 6.5, BEAT / 2, 0.18, 0.24)
-    U.roll(6.5, 6.75, S16, 0.26, 0.32)
-    U.roll(6.75, 6.875, S16 / 2, 0.34, 0.4)
-    U.rise(5.0, 6.875, 0.13)
-    U.rcym(7.0, 1.2, 0.22)
-    U.lead(5.0, HOOK, 0.12, 0.0, 0.24, b=16)
-    bassline(U, 5.0, 6.875, [(5.0, "Dm"), (6.0, "Bb")], "long")
-    U.pads([(5.0, "Dm"), (6.0, "Bb")], 6.875, 0.05)
-    U.crash(5.0, 0.18)
-    U.hit(5.0, 0.45)                             # the build starts on a hit, out of the white
-    U.chant(6.875, "e", 0.22, 50)                # "hey!" in the breath
+    # A · 0-3 the past life (glory, a sad edge): no beat; the hook's first bar at half speed on erhu over low
+    # strings, a low choir and guqin; slow taiko booms on the opening, the cut to the close-up and 天下第一
+    U.glory(0.0, 3.0, [(0.0, "Dm"), (1.5, "Bb"), (2.5, "Asus")],
+            [(0.0, 69, 0.75), (0.75, 67, 0.75), (1.5, 69, 0.5), (2.0, 72, 0.5), (2.5, 69, 0.5)],
+            [(0.0, 0.7), (1.5, 0.45), (2.25, 0.6)])
+    U.sparkle(0.05, 0.035)                       # the sword's glint
+    U.sparkle(2.25, 0.045, 98)                   # 天下第一 lands
+    U.guqin(2.25, 74, 0.12, 0.3, harmonic=True)
+    # B · 3-5 the betrayal (horror): sucked into the stab at 3.0, dread into the crack at 4.0, 0.25 s of silence;
+    # the shards fall to an erhu sigh
+    U.horror(3.0, 4.0, hush=0.25)
+    U.shatter(4.25, 5.0)
+    # C · 5-7 the waking (sad), then the turn: the riser from 5.5, the heartbeat becomes kicks on the smirk (5.875),
+    # rolls tighten from 6.0 under "But I remember everything", the "hey!" in the breath, the drop at 7.0
+    U.lament(5.0, 5.875)
+    U.build(5.5, 7.0, [5.875, 6.0, 6.25, 6.5, 6.625, 6.75], 6.0)
+    U.tk(5.875, 0.5)
+    U.tk(6.36, 0.45)                             # "everything" slams
     # D · 7.0 THE DROP: full beat, 808, the hook on dizi + erhu + guzheng, saw pads pumping
     U.hit(7.0)
     beat(U, 7.0, 10.0, "trap", 1.0, rolls=[(8.75, 9.0, S16 / 2), (9.75, 10.0, S16 * 2 / 3)])
@@ -562,13 +612,12 @@ def score30_up():
     U.chant(29.0, "a", 0.14, 50)
     return mixdown(
         U,
-        gates=[(2.98, 4.99, 0.0, 0.01, 0.005), (6.875, 7.0, 0.0, 0.006, 0.004),
+        gates=[(2.98, 4.24, 0.0, 0.01, 0.005), (6.875, 7.0, 0.0, 0.006, 0.004),
                (13.0, 16.875, 1.2, 0.01, 0.05), (21.0, 21.1, 0.0, 0.006, 0.004), (24.94, 25.0, 0.0, 0.006, 0.004)],
-        beds_lp=[(0, 1100), (2.6, 4200), (2.75, 4200), (2.76, 20000), (5.0, 20000), (5.001, 2600), (6.0, 5500), (6.875, 12000),
+        beds_lp=[(0, 20000), (2.4, 20000), (2.98, 900), (2.99, 20000), (5.86, 20000), (5.875, 1800), (6.875, 12000),
                  (6.99, 20000), (16.875, 20000), (17.0, 6500), (18.4, 6500), (18.6, 20000), (30, 20000)],
         beds_hp=[(0, 20), (24.0, 20), (24.94, 600), (25.0, 20), (30, 20)],
-        lead_lp=[(0, 3500), (2.6, 9000), (30, 9000)],
-        tapestop=(2.72, 3.0),
+        lead_lp=[(0, 9000), (2.4, 9000), (2.98, 1200), (2.99, 9000), (30, 9000)],
         duck=[(17.0, 18.6, 1.55, 0.05, 0.3), (27.9, 29.4, 1.4, 0.4, 0.15)],
         hush=[(4.0, 4.25, 0.0, 0.004, 0.03)],
         fade_out=(29.25, 30.0),
@@ -578,40 +627,17 @@ def score30_up():
 # =================================================================== 15 s
 def score15_up():
     U = Up(15.0)
-    # 0-1.6 the hook over filtered beds; the tape stop into the betrayal at 1.6
-    beat(U, 0.0, 1.5, "four", 0.75, clap_g=0.6)
-    bassline(U, 0.0, 1.6, [(0.0, "Dm")], "long")
-    U.lead(0.0, HOOK, 0.22, 0.0, 0.2, b=14)
-    U.arp(0.0, 1.5, [(0.0, "Dm")], 0.1)
-    for m in (62, 65, 69, 74):
-        U.add("pad", choir(midi(m), 1.7, rng, voices=4, att=0.5, rel=0.2, vowel="a"), 0.0, 0.05, 0.0)
-    U.sparkle(1.18, 0.05, 98)
-    U.chant(1.18, "a", 0.12, 50)
-    # 1.6-3.0 the betrayal: the dark bed, the crack at 2.3, 0.25 s of silence, the heartbeat quickens into 3.0
-    U.dark(1.6, 3.0, crack=2.3, hush=0.25)
-    # 3-5 the build, energetic from the first beat
-    for at in (3.0, 3.5, 3.75):
-        U.k(at, 0.66)
-    for i in range(4):
-        U.k(4.0 + i * BEAT / 2, 0.75)
-    for at in (3.5, 4.5):
-        U.cl(at, 0.45)
-    for i in range(8):
-        U.hh(3.0 + i * BEAT / 2, 0.12)
-    U.roll(3.0, 4.0, BEAT, 0.12, 0.16)
-    U.roll(4.0, 4.5, BEAT / 2, 0.18, 0.24)
-    U.roll(4.5, 4.75, S16, 0.26, 0.32)
-    U.roll(4.75, 4.875, S16 / 2, 0.34, 0.4)
-    U.rise(3.0, 4.875, 0.13)
-    U.rcym(5.0, 1.2, 0.22)
-    U.lead(3.0, HOOK, 0.12, 0.0, 0.24, b=16)
-    bassline(U, 3.0, 4.875, [(3.0, "Dm"), (4.0, "Bb")], "long")
-    U.pads([(3.0, "Dm"), (4.0, "Bb")], 4.875, 0.05)
-    U.crash(3.0, 0.18)
-    U.hit(3.0, 0.45)
-    for i in range(7):
-        U.hh(4.0 + i * S16, 0.1 + 0.01 * i)
-    U.chant(4.875, "e", 0.22, 50)
+    # 0-1.6 the past life (glory), 1.6-2.3 the betrayal (horror), the crack at 2.3, 0.25 s of silence, the shards
+    U.glory(0.0, 1.6, [(0.0, "Dm"), (0.8, "Bb"), (1.3, "Asus")],
+            [(0.0, 69, 0.5), (0.5, 67, 0.4), (0.9, 69, 0.35), (1.25, 72, 0.35)], [(0.0, 0.7), (1.18, 0.6)])
+    U.sparkle(1.18, 0.045, 98)
+    U.horror(1.6, 2.3, hush=0.25)
+    U.shatter(2.55, 3.0)
+    # 3-5 the waking (sad), then the turn on the smirk (3.375): kicks, rolls from 4.0, the "hey!", the drop at 5.0
+    U.lament(3.0, 3.375)
+    U.build(3.0, 5.0, [3.375, 3.5, 3.75, 4.0, 4.25, 4.5, 4.625, 4.75], 4.0)
+    U.tk(3.375, 0.5)
+    U.tk(3.86, 0.45)
     # 5.0 the drop through the breakthrough seals (5.22 5.56 5.9, 筑基 6.37); 7.0 金丹
     U.hit(5.0)
     beat(U, 5.0, 6.5, "four", 1.0)
@@ -691,12 +717,11 @@ def score15_up():
     U.chant(14.0, "a", 0.14, 50)
     return mixdown(
         U,
-        gates=[(1.58, 2.99, 0.0, 0.01, 0.005), (4.875, 5.0, 0.0, 0.006, 0.004), (6.94, 7.0, 0.0, 0.006, 0.004),
+        gates=[(1.58, 2.54, 0.0, 0.01, 0.005), (4.875, 5.0, 0.0, 0.006, 0.004), (6.94, 7.0, 0.0, 0.006, 0.004),
                (10.9, 11.0, 0.0, 0.006, 0.004)],
-        beds_lp=[(0, 1100), (1.4, 4200), (1.45, 20000), (3.0, 20000), (3.001, 2600), (4.0, 5500), (4.875, 12000), (4.99, 20000),
+        beds_lp=[(0, 20000), (1.1, 20000), (1.58, 900), (1.59, 20000), (3.36, 20000), (3.375, 1800), (4.875, 12000), (4.99, 20000),
                  (7.875, 20000), (8.0, 6500), (8.75, 6500), (8.95, 20000), (15, 20000)],
-        lead_lp=[(0, 3500), (1.4, 9000), (15, 9000)],
-        tapestop=(1.38, 1.6),
+        lead_lp=[(0, 9000), (1.1, 9000), (1.58, 1200), (1.59, 9000), (15, 9000)],
         duck=[(8.0, 8.95, 1.45, 0.05, 0.25), (13.4, 14.4, 1.3, 0.3, 0.15)],
         hush=[(2.3, 2.55, 0.0, 0.004, 0.03)],
         fade_out=(14.25, 15.0),
