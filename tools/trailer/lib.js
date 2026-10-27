@@ -3,7 +3,7 @@
 // the kit seal, the RegionBanner plate) and extended with the trailer's own pieces: the brush-lobed ink band
 // (ui/kit/ink_wipe.dart), the keyword plate with its stamped seal, subtitle and headline type, the gold ring a
 // seal sends out (boss_intro.dart _Ring), the F71A strip, vermilion screen cracks and shards, the sword of
-// light, the faceless betrayer, a neutral store-badge placeholder and the 9:16 safe-zone overlay.
+// light, the faceless betrayer, the official Google Play badge and the 9:16 safe-zone overlay.
 // Everything is placed in stage pixels: 1920x1080 (16:9) or 1080x1920 (?v=916).
 /* eslint-disable no-unused-vars */
 const Q = new URLSearchParams(location.search);
@@ -349,14 +349,17 @@ function placeholder(lines, { x = 36, y = 36, right = false, bottom = false } = 
   if (right) d.style.right = x + 'px'; else d.style.left = x + 'px';
   if (bottom) d.style.bottom = y + 'px'; else d.style.top = y + 'px';
 }
-/** A neutral store badge placeholder (not the trademark art). */
-function badgePlaceholder(cx, cy, w, h) {
-  return `<g transform="translate(${cx - w / 2} ${cy - h / 2})"><rect width="${w}" height="${h}" rx="${h * .16}" fill="#0B0B0E" stroke="#A8A8B0" stroke-width="${h * .03}"/>
-    <rect x="${h * .08}" y="${h * .08}" width="${w - h * .16}" height="${h * .84}" rx="${h * .1}" fill="none" stroke="#5A5A62" stroke-width="${h * .02}" stroke-dasharray="${h * .08} ${h * .06}"/>
-    <path d="M${h * .32} ${h * .28} L${h * .72} ${h * .5} L${h * .32} ${h * .72}Z" fill="none" stroke="#C8C8D0" stroke-width="${h * .04}" stroke-linejoin="round"/>
-    <text x="${h * .9}" y="${h * .44}" font-family="Nunito" font-weight="800" font-size="${h * .2}" fill="#E8E8EE">Google Play badge</text>
-    <text x="${h * .9}" y="${h * .72}" font-family="Nunito" font-weight="700" font-size="${h * .17}" fill="#A8A8B0">placeholder · official art at export</text></g>`;
+/** The official Google Play badge (store/play/badges/google_play_badge.png: Google's "GET IT ON Google Play" art,
+    cropped to its rounded rectangle, 346x103 px), centred on (cx, cy) at height h. Brand rules: no recolouring,
+    stretching or effects, aspect ratio kept, clear space of at least 1/4 of its height. The source is small, so
+    keep h <= ~1.25x its native 103 px. */
+const BADGE = { src: STORE + 'badges/google_play_badge.png', w: 346, h: 103 };
+function badge(cx, cy, h, z = 25) {
+  return put(BADGE.src, { x: cx, y: cy, h, w: h * BADGE.w / BADGE.h, ax: .5, ay: .5, z });
 }
+/** 9:16 end card: Lin Yue (stand, bottom 1560, h 820) fades out just below the CTA plate, so nothing crowds the
+    badge's clear space under it. */
+function fadeFeet(img) { const m = 'linear-gradient(to bottom, #000 76%, transparent 80.5%)'; img.style.webkitMaskImage = img.style.maskImage = m; return img; }
 /** 9:16 safe zones (TikTok / Reels / Shorts): the bottom 20% (caption, CTA, nav), the right action column, the
     top bar; text and CTA must stay inside the clear area. */
 function safeOverlay() {

@@ -359,7 +359,7 @@ function sleepScene({ hx, base, h }) {
   svg(num('+52.6K', icons[0][1] + (VERT ? -80 : 30), icons[0][2] - 90, 70, '#FFFFFF', 0) + num('+1.2M Qi', icons[2][1] + (VERT ? 60 : -10), icons[2][2] - 100, 58, '#9AE8FF', 0), 70);
 }
 /** The end card: ink and gold, Lin Yue, icon B and the title stamping in with a gold ring, the tagline, the CTA
-    plate and a neutral store-badge placeholder. cta: 'pre' (before launch) or 'play' (at launch). */
+    plate and the official Google Play badge. cta: 'pre' (before launch) or 'play' (at launch). */
 function endCard() {
   const play = Q.get('cta') === 'play';
   const g = id('ec');
@@ -370,7 +370,7 @@ function endCard() {
   // the ink wash rising at the bottom, and wisps across the top
   inkBottom(VERT ? 1500 : 930, { seed: 18, z: 2 });
   // Lin Yue
-  if (VERT) put(HERO + 'f_stand_cutout.png', { x: 495, y: 1560, h: 820, z: 5, filter: lift('rgba(255,215,130,.5)') });
+  if (VERT) fadeFeet(put(HERO + 'f_stand_cutout.png', { x: 495, y: 1560, h: 820, z: 5, filter: lift('rgba(255,215,130,.5)') }));
   else put(HERO + 'f_stand_cutout.png', { x: 390, y: 1130, h: 1060, z: 5, filter: lift('rgba(255,215,130,.5)') });
   // icon B with its gold ring
   svg(ring(ix, iy, is * .72, '#FFD678', 6, .9) + ring(ix, iy, is * .95, '#FFD678', 3, .45) + glow(ix, iy, is, '#FFC850', .6), 8, { blend: 'screen' });
@@ -387,8 +387,7 @@ function endCard() {
   // CTA plate + badge
   const cy = VERT ? 1300 : 790;
   plate(play ? 'PLAY FREE NOW' : 'PRE-REGISTER NOW', '启程', VERT ? 495 : 1230, cy, VERT ? 840 : 860, { k: VERT ? .74 : .72, z: 20 });
-  svg(badgePlaceholder(VERT ? 495 : 1230, cy + (VERT ? 150 : 165), VERT ? 520 : 460, VERT ? 120 : 108), 25);
-  placeholder(['Store badge: neutral placeholder; use the official', 'Google Play badge art and its rules at export'], VERT ? { y: 1590, x: 70 } : { right: true, x: 36, y: 36 });
+  badge(VERT ? 495 : 1230, cy + (VERT ? 156 : 165), VERT ? 104 : 112, 25);
 }
 
 // ---- scene builders used by several panels ------------------------------------------------------

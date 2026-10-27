@@ -143,11 +143,11 @@ const SHOTS = [
   { n: 18, t0: 25.0, t1: 30.0, beat: 'End card', key: true, v916: true,
     shot: 'Ink and gold. Lin Yue stands at left; icon B stamps in with a gold ring, then the 修仙 seal and the title Idle Cultivation; the tagline; the CTA plate (Pre-register now / Play free now) and the Google Play badge.',
     camera: 'Locked. Beats: icon stamp 25.2 (ring), seal 25.6, title 25.8, tagline 26.4, CTA 27.0, badge 27.3; hold to 29.8, fade to black.',
-    text: 'Idle Cultivation · 修仙 · BECOME THE STRONGEST AGAIN · PRE-REGISTER NOW (or PLAY FREE NOW) · store badge',
+    text: 'Idle Cultivation · 修仙 · BECOME THE STRONGEST AGAIN · PRE-REGISTER NOW (or PLAY FREE NOW) · the official Google Play badge',
     sound: 'map_gong as the icon stamps · ui_stamp on 修仙 · NEW trl_guqin_end: the final guqin chord rings out',
     trans: 'Fade to black at 29.8 s',
-    art: 'store/play/icon_512.png (icon B) · f_stand_cutout · keyword plate + 启程 seal · badge placeholder',
-    ph: 'Google Play badge (neutral placeholder; official art and rules at export)' },
+    art: 'store/play/icon_512.png (icon B) · f_stand_cutout · keyword plate + 启程 seal · store/play/badges/google_play_badge.png (official)',
+    ph: '' },
 ];
 
 /** The 15 s cutdown: [panel, start, end, note]. */
@@ -174,7 +174,7 @@ const NEEDS = [
   ['The shatter (P04)', 'An animated vermilion crack + shard burst (code: SVG paths animated per frame, F62 frame 2 language). The key frame is drawn; the animation is to build.'],
   ['Mortal close-up, confident smirk (P06)', 'New hero art: the mortal robe, bust shot, eyes up with a small confident smirk (F and M). The stand pose frowns; the board fakes the beat with an eye glint.'],
   ['Lunge / leap pose (P15)', 'Nice to have: a hero leaping or thrusting pose for the clash (the stance pose is rotated 7°).'],
-  ['Google Play badge (P18)', 'The official badge art from Google’s badge generator, used under its brand rules (size, clear space, no alteration). Now a neutral placeholder.'],
+  ['Google Play badge (P18)', 'The official badge art from Google’s badge generator, used under its brand rules (size, clear space, no alteration). Done: the official badge is in (store/play/badges/google_play_badge.png, cropped from the supplied art, unaltered).'],
   ['Trailer audio (NEW ids)', 'trl_guqin_open, trl_breath, trl_score_30s (a 30 s edit built from mus_title + mus_battle + mus_tribulation stems on the beat map above), trl_guqin_end; all synthesised in tools/audio like the rest.'],
   ['Encoding', 'MP4 export needs ffmpeg (not installed: a new tool, ask first). Frames: these panels become animated by stepping &t=0..1 per shot in panel.html.'],
 ];
@@ -319,7 +319,7 @@ ul.list b{color:var(--gold)}
     <figure><div class="pair"><img src="panels/P18.png" alt="End card, pre-register, 16:9" loading="lazy"><img src="panels_9x16/P18.png" alt="End card, pre-register, 9:16" loading="lazy"></div><figcaption><b>Pre-register now</b> · before launch (Play pre-registration)</figcaption></figure>
     <figure><div class="pair"><img src="panels/P18_play_free.png" alt="End card, play free, 16:9" loading="lazy"><img src="panels_9x16/P18_play_free.png" alt="End card, play free, 9:16" loading="lazy"></div><figcaption><b>Play free now</b> · at launch</figcaption></figure>
   </div>
-  <p class="note">The badge is a neutral placeholder labelled “Google Play badge placeholder”. At export, swap in the official badge from Google’s generator and follow its brand rules.</p>
+  <p class="note">The badge is the official Google Play badge (store/play/badges/google_play_badge.png), unaltered, shown at no more than 1.25× its native size with clear space of at least a quarter of its height.</p>
 
   <h2>Placeholders and new art needed</h2>
   <ul class="list">${NEEDS.map(([a, b]) => `<li><b>${hesc(a)}</b> · ${hesc(b)}</li>`).join('')}</ul>

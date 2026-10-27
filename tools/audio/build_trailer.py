@@ -12,13 +12,20 @@ New ids (audio/trailer/, WAV 44.1 kHz like the rest of the set):
   trl_score_30s    the 30 s score cut to the storyboard's beats (120 bpm, D: yu mode for the fall and the fight,
                    gong mode for the lift and the end)
   trl_score_15s    the same score cut to the 15 s timeline
-Then the score and the game's own sound effects are mixed at the storyboard's cue times (the cues come from
-tools/trailer/timeline.js), limited, and written to store/trailer/video/audio/:
-  trailer_<cut>s_score.wav, trailer_<cut>s_sfx.wav   the two stems (48 kHz)
-  trailer_<cut>s_mix.wav                             the summed, limited mix before loudness normalisation
-  trailer_<cut>s_master.wav                          -14 LUFS integrated, true peak <= -1 dBTP (ffmpeg loudnorm, 2 passes)
+  trl_score_up_30s the upbeat score (the default since 2026-10-27): trap / EDM drums and an 808 under dizi, erhu and
+  trl_score_up_15s guzheng, same 120 bpm grid (tools/audio/trailer_upbeat.py; drums and 808 in tools/audio/edm.py)
+Then a score and the game's own sound effects are mixed at the storyboard's cue times (the cues come from
+tools/trailer/timeline.js), limited, and written to store/trailer/video/audio/ (<score> = upbeat | orchestral):
+  trailer_<cut>s_score_<score>.wav, _sfx_<score>.wav   the two stems (48 kHz)
+  trailer_<cut>s_mix_<score>.wav                       the summed, limited mix before loudness normalisation
+  trailer_<cut>s_master_<score>.wav                    -14 LUFS integrated, true peak <= -1 dBTP (ffmpeg loudnorm, 2 passes)
+  trailer_<cut>s_master.wav                            a copy of the chosen score's master: what the MP4s mux
+
+  py tools/audio/build_trailer.py [30|15 ...] [--score upbeat|orchestral|both] [--mix]
+     --score   which score(s) to build and mix (default upbeat); with both, the upbeat master is the one muxed
+     --mix     reuse the scores already in audio/trailer/, only remix
 """
-import json, os, re, subprocess, sys, glob
+import json, os, re, shutil, subprocess, sys, glob
 import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
@@ -482,7 +489,30 @@ def loudnorm(src, dst, target=-14.2, tp=-1.0):  # -14.2 lands at -14.0 on the fi
     return m, m2
 
 
-def build_mix(cut, score):
+def _follow(key, att, rel):
+    out = np.empty_like(key)
+    a, r = np.exp(-1 / (att * SR)), np.exp(-1 / (rel * SR))
+    cur = 0.0
+    for i, v in enumerate(key):
+        cur = a * cur + (1 - a) * v if v > cur else r * cur + (1 - r) * v
+        out[i] = cur
+    return out
+
+
+def sfx_duck(sfx, thr_db=-26.0, max_db=8.0):
+    """Gain for the music under the effects, so hits punch through the dense upbeat score. Keyed on the effects
+    above 150 Hz (thunder rumbles do not hold it down): the attack of each hit (fast envelope over slow) pulls the
+    music down by up to 6 dB for ~0.15 s; sustained effects (the gong, ambiences) only by up to 2.5 dB, so the
+    music keeps moving under them."""
+    key = np.max(np.abs(hp(sfx, 150)), axis=0)
+    fast, slow = _follow(key, 0.001, 0.04), _follow(key, 0.06, 0.4)
+    trans = _follow(np.maximum(fast - slow, 0), 0.002, 0.15)
+    db = lambda e: 20 * np.log10(e + 1e-9)
+    gr = np.clip((db(trans) - thr_db) * 0.6, 0, 6.0) + np.clip((db(slow) - thr_db) * 0.25, 0, 2.5)
+    return 10 ** (-np.minimum(gr, max_db) / 20)
+
+
+def build_mix(cut, score, kind="orchestral"):
     cfg = json.load(open(os.path.join(WORK, f"cues_{cut}.json"), encoding="utf-8"))
     n = int(cfg["dur"] * SR)
     sfx = np.zeros((2, n))
@@ -490,12 +520,19 @@ def build_mix(cut, score):
     for c in cfg["cues"]:
         if c["id"] not in cache:
             cache[c["id"]] = load_id(c["id"])
-        place(sfx, cache[c["id"]], c["t"], c["db"], c["pan"], c)
+        trim = UP_SFX_TRIM.get(c["id"], 0.0) if kind == "upbeat" else 0.0
+        place(sfx, cache[c["id"]], c["t"], c["db"] + trim, c["pan"], c)
     sc = np.zeros((2, n))
     sc[:, :min(n, score.shape[1])] = score[:, :n]
-    # balance: the score sits about 6 dB under full scale, the effects on top of it
-    sc *= 10 ** (-7.0 / 20)
-    sfx *= 10 ** (-3.0 / 20)
+    if kind == "upbeat":
+        # the dense score sits lower and ducks under each hit; the effects ride on top
+        sc *= 10 ** (UP_SCORE_DB / 20)
+        sfx *= 10 ** (UP_SFX_DB / 20)
+        sc = sc * sfx_duck(sfx)
+    else:
+        # balance: the score sits about 6 dB under full scale, the effects on top of it
+        sc *= 10 ** (-7.0 / 20)
+        sfx *= 10 ** (-3.0 / 20)
     mix = env_fade(sc + sfx, 0.004, 0.25)
     # bring the mix close to -14 LUFS here (the limiter holds the true peaks), so loudnorm's last step stays linear
     pre = -14.2 - lufs(limiter(mix, -1.4))
@@ -504,10 +541,10 @@ def build_mix(cut, score):
         pre += -14.2 - lufs(lim)
     lim = limiter(mix * 10 ** (pre / 20), -1.4)
     for name, x in (("score", sc), ("sfx", sfx)):
-        sf.write(os.path.join(OUT, f"trailer_{cut}s_{name}.wav"), to48(x).T.astype(np.float32), 48000, subtype="FLOAT")
-    mp = os.path.join(OUT, f"trailer_{cut}s_mix.wav")
+        sf.write(os.path.join(OUT, f"trailer_{cut}s_{name}_{kind}.wav"), to48(x).T.astype(np.float32), 48000, subtype="FLOAT")
+    mp = os.path.join(OUT, f"trailer_{cut}s_mix_{kind}.wav")
     sf.write(mp, to48(lim).T.astype(np.float32), 48000, subtype="FLOAT")
-    print(f"  mix {cut}s: raw peak {20 * np.log10(np.max(np.abs(mix))):.1f} dBFS, gain {pre:+.1f} dB into the limiter")
+    print(f"  mix {cut}s {kind}: raw peak {20 * np.log10(np.max(np.abs(mix))):.1f} dBFS, gain {pre:+.1f} dB into the limiter")
     # the balance over time: score vs effects, 0.5 s windows (dB RMS)
     w = int(0.5 * SR)
     row = lambda x: [20 * np.log10(np.sqrt(np.mean(x[:, i:i + w] ** 2)) + 1e-9) for i in range(0, n - w + 1, w)]
@@ -515,26 +552,58 @@ def build_mix(cut, score):
     print("   t   " + " ".join(f"{i * .5:5.1f}" for i in range(len(rs))))
     print("  score" + " ".join(f"{v:5.0f}" for v in rs))
     print("  sfx  " + " ".join(f"{v:5.0f}" for v in rx))
-    m, m2 = loudnorm(mp, os.path.join(OUT, f"trailer_{cut}s_master.wav"))
-    print(f"  master {cut}s: in {m['input_i']} LUFS / {m['input_tp']} dBTP -> out {m2['output_i']} LUFS / {m2['output_tp']} dBTP, LRA {m2['output_lra']} ({m2['normalization_type']})")
+    target = -14.2  # -14.2 usually lands at -14.0; if it misses by more than 0.05 LU, aim again
+    for _ in range(3):
+        m, m2 = loudnorm(mp, os.path.join(OUT, f"trailer_{cut}s_master_{kind}.wav"), target)
+        miss = -14.0 - float(m2["output_i"])
+        if abs(miss) <= 0.05:
+            break
+        target += miss
+    print(f"  master {cut}s {kind}: in {m['input_i']} LUFS / {m['input_tp']} dBTP -> out {m2['output_i']} LUFS / {m2['output_tp']} dBTP, LRA {m2['output_lra']} ({m2['normalization_type']})")
+
+
+UP_SCORE_DB, UP_SFX_DB = -8.0, -1.5  # the upbeat mix balance (before the limiter and loudnorm)
+# per-sound lifts (dB) in the upbeat mix only: the short hits that the beat would otherwise mask (timeline.js keeps
+# the shared cue gains)
+UP_SFX_TRIM = {"atk_heavy": 3.0, "ui_stamp": 1.5, "tap_qi": 2.0, "hit_metal": 2.0, "cast_metal": 1.0}
+SCORE_IDS = {"orchestral": ("trl_score_30s", "trl_score_15s"), "upbeat": ("trl_score_up_30s", "trl_score_up_15s")}
 
 
 if __name__ == "__main__":
-    # py build_trailer.py [30|15 ...] [--mix]   (--mix: reuse the scores already in audio/trailer/, only remix)
-    want = [a for a in sys.argv[1:] if not a.startswith("--")] or ["30", "15"]
-    print("Building trailer audio ->", os.path.relpath(TRL, ROOT), "and", os.path.relpath(OUT, ROOT))
+    # py build_trailer.py [30|15 ...] [--score upbeat|orchestral|both] [--mix]
+    want = [a for a in sys.argv[1:] if a.isdigit()] or ["30", "15"]
+    choice = sys.argv[sys.argv.index("--score") + 1] if "--score" in sys.argv else "upbeat"
+    kinds = ["upbeat", "orchestral"] if choice == "both" else [choice]
+    print("Building trailer audio ->", os.path.relpath(TRL, ROOT), "and", os.path.relpath(OUT, ROOT), "| scores:", ", ".join(kinds))
+    scores = {}
     if "--mix" in sys.argv:
         rd = lambda n: sf.read(os.path.join(TRL, n + ".wav"), always_2d=True)[0].T
-        s30, s15 = rd("trl_score_30s"), rd("trl_score_15s")
+        for k in kinds:
+            scores[k] = tuple(rd(i) for i in SCORE_IDS[k])
     else:
+        # the one-shots first and then the orchestral score, in the original order (the same random draws)
         save_id("trl_guqin_open", make_guqin_open())
         save_id("trl_breath", make_breath())
         save_id("trl_wind", make_wind())
         save_id("trl_whoosh", make_whoosh())
         save_id("trl_guqin_end", make_guqin_end())
-        s30 = score30()
-        save_id("trl_score_30s", s30)
-        s15 = score15()
-        save_id("trl_score_15s", s15)
+        if "orchestral" in kinds:
+            s30 = score30()
+            save_id("trl_score_30s", s30)
+            s15 = score15()
+            save_id("trl_score_15s", s15)
+            scores["orchestral"] = (s30, s15)
+        if "upbeat" in kinds:
+            from trailer_upbeat import score30_up, score15_up
+            u30 = score30_up()
+            save_id("trl_score_up_30s", u30)
+            u15 = score15_up()
+            save_id("trl_score_up_15s", u15)
+            scores["upbeat"] = (u30, u15)
     for cut in want:
-        build_mix(cut, s30 if cut == "30" else s15)
+        for k in kinds:
+            build_mix(cut, scores[k][0 if cut == "30" else 1], k)
+        # the MP4s mux trailer_<cut>s_master.wav: the upbeat master when it was built, else the one built
+        src = os.path.join(OUT, f"trailer_{cut}s_master_{kinds[0]}.wav")
+        shutil.copyfile(src, os.path.join(OUT, f"trailer_{cut}s_master.wav"))
+        print(f"  trailer_{cut}s_master.wav <- {os.path.basename(src)}")

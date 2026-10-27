@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailer music: old vs new</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 32px 16px; background: #14090f; color: #f3e6d0; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { color: #c9b79c; margin: 0 0 24px; }
+  section { background: #24121c; border: 1px solid #4a2a36; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  h2 span { font-weight: 400; color: #c9b79c; font-size: 14px; }
+  audio { width: 100%; margin-top: 10px; }
+  small { color: #9c8a70; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trailer music: old vs new (30 s cut)</h1>
+  <p>Both are the full trailer mix (music and game sound effects) mastered the same way: −14 LUFS, true peak ≤ −1 dBTP. Playing one pauses the other.</p>
+  <section>
+    <h2>Old · orchestral <span>guqin, choir and taiko, cinematic</span></h2>
+    <audio controls preload="metadata" src="trailer_30s_master_orchestral.wav"></audio>
+  </section>
+  <section>
+    <h2>New · upbeat <span>trap / EDM drums and an 808 under dizi, erhu and guzheng, with a hook (now in the MP4s)</span></h2>
+    <audio controls preload="metadata" src="trailer_30s_master_upbeat.wav"></audio>
+  </section>
+  <small>Rebuild: <code>py tools/audio/build_trailer.py --score both</code>. The WAVs are git-ignored, so this page plays only after a build.</small>
+</main>
+<script>
+  const players = [...document.querySelectorAll('audio')];
+  players.forEach((a) => a.addEventListener('play', () => players.forEach((b) => { if (b !== a) b.pause(); })));
+</script>
+</body>
+</html>

@@ -207,7 +207,7 @@ SH.P18 = {
     // Lin Yue drifts in from the left
     const hp = EZ.out(kk(lt, 0, .8));
     grp(5, { tf: `translate(${(-140 * (1 - hp)).toFixed(1)}px,${(4 * Math.sin(lt * 1.6)).toFixed(1)}px)`, op: clamp(lt / .35) }, () => {
-      if (VERT) put(HERO + 'f_stand_cutout.png', { x: 495, y: 1560, h: 820, z: 1, filter: lift('rgba(255,215,130,.5)') });
+      if (VERT) fadeFeet(put(HERO + 'f_stand_cutout.png', { x: 495, y: 1560, h: 820, z: 1, filter: lift('rgba(255,215,130,.5)') }));
       else put(HERO + 'f_stand_cutout.png', { x: 390, y: 1130, h: 1060, z: 1, filter: lift('rgba(255,215,130,.5)') });
     });
     // icon B stamps in with its gold ring; the ring then keeps turning and breathing
@@ -240,6 +240,6 @@ SH.P18 = {
     const cy = VERT ? 1300 : 790, ccx = VERT ? 495 : 1230;
     if (lt >= ev.cta) svg(glow(ccx, cy, (VERT ? 520 : 560) * (1 + .04 * Math.sin(lt * 3)), '#FFC850', .22 * clamp((lt - ev.cta) / .4)), 19, { blend: 'screen' });
     plateA(play ? 'PLAY FREE NOW' : 'PRE-REGISTER NOW', '启程', ccx, cy, VERT ? 840 : 860, lt, ev.cta, ev.cta + .15, { k: VERT ? .74 : .72, z: 20 });
-    textIn(25, kk(lt, ev.badge, .35), () => svg(badgePlaceholder(ccx, cy + (VERT ? 150 : 165), VERT ? 520 : 460, VERT ? 120 : 108), 1), { dy: 18, blur: 4 });
+    textIn(25, kk(lt, ev.badge, .35), () => badge(ccx, cy + (VERT ? 156 : 165), VERT ? 104 : 112, 1), { dy: 18, blur: 4 }); // the official badge (lib.js badge())
   },
 };

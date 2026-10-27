@@ -2,6 +2,9 @@
 
 The animated trailer from the approved storyboard (`store/trailer/storyboard/storyboard.html`, script in `store/trailer/SCRIPT.md`). Every frame is drawn in code from the game's own art, and the sound is the project's synthesised score plus the game's sound effects.
 
+- **Music (2026-10-27):** an upbeat, ad-style score: trap / EDM drums and an 808 under dizi, erhu and guzheng, with a 2-bar hook. The earlier cinematic guqin and taiko score can still be built for comparison (`--score orchestral`). Compare the two with `audio/compare.html`.
+- **End card:** the official Google Play badge (`store/play/badges/google_play_badge.png`, 346×103: the supplied `google_play_badge_src.png` cropped to its rounded rectangle, corners transparent, the art itself unaltered). It is drawn at 112 px tall in 16:9 (1.09× native) and 104 px in 9:16 (1.0×), with at least a quarter of its height clear around it; in 9:16 Lin Yue fades out below the CTA plate so nothing crowds it, and it sits above the bottom 20%.
+
 | File | What |
 |---|---|
 | `idle_cultivation_trailer_30s_16x9.mp4` | 30 s hero cut, 1920×1080, for YouTube and the Google Play promo video. End card: PRE-REGISTER NOW |
@@ -10,8 +13,10 @@ The animated trailer from the approved storyboard (`store/trailer/storyboard/sto
 | `idle_cultivation_trailer_30s_16x9_playfree.mp4`, `_30s_9x16_playfree.mp4` | the launch end card: PLAY FREE NOW |
 | `*_poster.png` | one poster frame per video (the end card, full size) |
 | `*_contact.jpg` | a contact sheet of one frame per second, for review |
-| `audio/trailer_<cut>s_master.wav` | the final mix: −14 LUFS integrated, true peak ≤ −1 dBTP, 48 kHz (git-ignored, rebuilt) |
-| `audio/trailer_<cut>s_score.wav`, `_sfx.wav`, `_mix.wav` | the two stems, and the limited mix before loudness normalisation (git-ignored) |
+| `audio/trailer_<cut>s_master.wav` | the final mix the MP4s carry (a copy of the upbeat master): −14 LUFS integrated, true peak ≤ −1 dBTP, 48 kHz (git-ignored, rebuilt) |
+| `audio/trailer_<cut>s_master_upbeat.wav`, `_master_orchestral.wav` | the master of each score |
+| `audio/trailer_<cut>s_score_<score>.wav`, `_sfx_<score>.wav`, `_mix_<score>.wav` | the two stems, and the limited mix before loudness normalisation (git-ignored) |
+| `audio/compare.html` | old (orchestral) vs new (upbeat) 30 s master, side by side |
 
 **Specs (all MP4s):**
 - 30 fps, H.264 High, yuv420p, BT.709;
@@ -25,7 +30,7 @@ From the repo root. Needs Node with puppeteer-core in `tools/export/node_modules
 ```sh
 # 1. sound cues from the timeline, then the trailer audio (new trl_* ids, both scores, mixes, masters)
 node tools/trailer/video.js cues
-py tools/audio/build_trailer.py              # add --mix to only remix with the scores already built
+py tools/audio/build_trailer.py              # the upbeat score (default); --score orchestral | both; --mix only remixes
 
 # 2. frames -> segments (headless Chromes in parallel; with 12 GB RAM use --workers 3: ~9 min per 30 s cut.
 #    Segments are 5 s chunks; a finished chunk leaves a .done marker, so an interrupted run resumes)
@@ -34,6 +39,7 @@ node tools/trailer/video.js frames 30 9x16 --workers 3
 node tools/trailer/video.js frames 15 16x9 --workers 3
 node tools/trailer/video.js frames 15 9x16 --workers 3
 node tools/trailer/video.js frames 30 16x9 --cta play --workers 3   # only re-renders the end-card segment
+# (--only end re-renders just the end-card segment of a cut: delete its end_*.mp4 first)
 node tools/trailer/video.js frames 30 9x16 --cta play --workers 3
 
 # 3. segments + master WAV -> MP4
@@ -57,6 +63,20 @@ py tools/trailer/review.py
   - Everything is driven by `t`. Nothing runs on wall-clock time.
 - `tools/trailer/compose.js` composes a frame. It draws one shot, or two inside a transition: the ink wipe (a port of `ui/kit/ink_wipe.dart`), a whip pan with directional motion blur, a dissolve, or the diagonal split. Then it adds the flashes and fades.
 - `tools/trailer/video.js` renders contiguous frame ranges in parallel headless Chromes. Each one pipes PNG screenshots into ffmpeg as an x264 yuv444p segment, so no PNG sequence touches the disk. The end card is a separate segment, so the "Play free" variants only re-render that part.
-- `tools/audio/build_trailer.py` synthesises the new ids into `audio/trailer/`: `trl_guqin_open`, `trl_breath`, `trl_wind`, `trl_whoosh`, `trl_guqin_end`, `trl_score_30s` and `trl_score_15s`. It then mixes them with the game's existing SFX at the cue times.
+- `tools/audio/build_trailer.py` synthesises the new ids into `audio/trailer/`: `trl_guqin_open`, `trl_breath`, `trl_wind`, `trl_whoosh`, `trl_guqin_end`, the orchestral `trl_score_30s` / `trl_score_15s` and the upbeat `trl_score_up_30s` / `trl_score_up_15s`. It then mixes a score with the game's existing SFX at the cue times.
+  - Upbeat mix: the music ducks under each hit (keyed on the effects' attacks, up to 6 dB, and up to 2.5 dB under sustained effects such as the gong), and a few short hits are lifted 1–3 dB (`UP_SFX_TRIM`), so the hits punch through the beat.
   - A true-peak look-ahead limiter brings the mix near −14 LUFS.
-  - Two-pass ffmpeg `loudnorm` (linear mode) finishes it.
+  - Two-pass ffmpeg `loudnorm` (linear mode) finishes it, re-aimed until it lands within 0.05 LU of −14.
+- The upbeat score (`tools/audio/trailer_upbeat.py`, drums and 808 in `tools/audio/edm.py`) keeps the 120 bpm grid, so every cut and hit in `timeline.js` sits on the beat. The drums run double time: 16th hats with 32nd and triplet rolls, claps on 2 and 4, and four-on-the-floor in the peaks. The kick pumps the 808, the saw pads and the arpeggios by sidechain. The hook is two bars in D minor pentatonic, played by dizi, an erhu an octave below and guzheng plucks.
+
+  | 30 s | 15 s | What the music does |
+  |---|---|---|
+  | 0–3.0 | 0–1.6 | The hook from the first beat, over a low-passed beat opening up and a choir (the past-life glory). A tape stop dives into the betrayal |
+  | 3.0–5.0 | 1.6–3.0 | Near silence: a dark drone and a reversed pluck under the crack |
+  | 5.0–7.0 | 3.0–5.0 | The build under "But I remember everything": kicks from quarters to 16ths, a snare roll to 32nds, a riser, the hook on guzheng opening up; a 1/16 breath of silence |
+  | 7.0 | 5.0 | **The drop**: impact and crash, trap beat, 808, the full hook, saw pads pumping |
+  | 10.0–12.25 | 5.0–7.0 | Break through: four-on-the-floor, taiko under each thunder seal, riser and roll into 金丹; the hit and a guzheng gliss on 金丹 |
+  | 13–17 | — | The battle at peak energy: four-on-the-floor, rolling 808, the hook on dizi and erhu, pipa tremolo, taiko downbeats |
+  | 17.0–21.1 | 8.0–11.0 | The boss: half-time pulse, low-passed and ducked under `stg_boss_intro`, then the build back and a big drop on the clash (21.1 / 11.0) |
+  | 22–25 | — | Grow / sleep: the hook again in the bright gong mode (D E F♯ A B), bells, a high-pass build into the end card |
+  | 25–30 | 12–15 | End card: the hit under the gong, the hook reprised, home to D (28.5 / 14.0), a final button that rings into the fade |
