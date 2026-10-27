@@ -55,12 +55,13 @@ SH.P08 = { scene(lt, ev) { cultivateA(lt, ev, { speed: true }); }, ui: cultivate
 // ---------------------------------------------------------------- P09 / P10 · BREAK THROUGH
 const REALMS = ['开脉', '凝气', '气海', '筑基', '金丹'];
 function sealPos(i) {
-  if (!VERT) { const big = i === 4; return { x: 560 + i * 200 + (big ? 50 : 0), y: 150 + (big ? 30 : 0), s: big ? 230 : 140 }; }
-  return i < 4 ? { x: 135 + i * 150, y: 460, s: 120 } : { x: 805, y: 470, s: 210 };
+  // the row is centred as a group over Lin Yue (16:9: 442..1477, 9:16: 123..958)
+  if (!VERT) { const big = i === 4; return { x: 512 + i * 200 + (big ? 50 : 0), y: 150 + (big ? 30 : 0), s: big ? 230 : 140 }; }
+  return i < 4 ? { x: 183 + i * 150, y: 460, s: 120 } : { x: 853, y: 470, s: 210 };
 }
 /** The realm seals: the first `done` already stamped, then the next ones stamp at times[]. */
 function sealRowA(lt, done, times) {
-  if (!VERT) svg(`<path d="M480 150 H1440" stroke="#FFE7A0" stroke-width="3" opacity=".5" stroke-dasharray="2 14" stroke-linecap="round"/>`, 48);
+  if (!VERT) svg(`<path d="M445 150 H1475" stroke="#FFE7A0" stroke-width="3" opacity=".5" stroke-dasharray="2 14" stroke-linecap="round"/>`, 48);
   REALMS.forEach((hz, i) => {
     const p = sealPos(i), rot = VERT ? (i % 2 ? 6 : -6) : (i % 2 ? 6 : -6);
     const t0 = i < done ? -99 : times[i - done];
@@ -78,10 +79,18 @@ function tribulationA(lt, ev, hero) {
   const st = strike(lt, strikes, .22), on = st ? (st.a < 2 / FPS ? 1 : st.a < 3 / FPS ? .3 : Math.max(0, .8 - st.a * 3.6)) : 0;
   const shk = core && ev.stamps[1] != null ? shake(lt, ev.stamps[1], 6 / FPS, 16, 7) : { sx: 0, sy: 0 };
   const rise = core ? EZ.out(lt / .7) : 0;
-  const cam = Object.assign(core ? { s: 1 + .05 * EZ.sm(lt / 1.5), ox: VERT ? 540 : 1290, oy: VERT ? 1100 : 560, y: lerp(-50, 30, EZ.io(lt / .9)) } : { s: 1 + .02 * lt, ox: VERT ? 540 : 1290, oy: VERT ? 1100 : 560 }, shk);
-  const vx = VERT ? 540 : 1290, vy = VERT ? 560 : 120;
+  const cam = Object.assign(core ? { s: 1 + .05 * EZ.sm(lt / 1.5), ox: VERT ? 540 : 960, oy: VERT ? 1100 : 560, y: lerp(-50, 30, EZ.io(lt / .9)) } : { s: 1 + .02 * lt, ox: VERT ? 540 : 960, oy: VERT ? 1100 : 560 }, shk);
+  const vx = VERT ? 540 : 960, vy = VERT ? 560 : 120;
   layer(0, cam, .6, () => {
-    if (!VERT) ground('ground06_thunderstruck_summit', { s: 5.0, ox: -15, oy: -1720 });
+    if (!VERT) {
+      ground('ground06_thunderstruck_summit', { s: 5.0, ox: -15, oy: -1720 });
+      // with Lin Yue centred, the ground's iron-sand basin (svg x 242-290) would stand alone at her right and tip
+      // the frame: patch it with the summit's own floor and backdrop, the same art shifted right (a horizontal shift
+      // keeps the slab's horizon on its line), feathered in by a mask
+      const m = 'linear-gradient(90deg, transparent 810px, #000 845px, #000 1162px, transparent 1180px)'; // screen x 1125-1495
+      const g = ground('ground06_thunderstruck_summit', { s: 5.0, ox: -15 + 330, oy: -1720 });
+      Object.assign(g.style, { maskImage: m, webkitMaskImage: m });
+    }
     else pic(BG + 'grounds/ground06_thunderstruck_summit.svg', { x: -170, y: -560, w: 390 * 3.2, h: 844 * 3.2, flip: true });
     svg(`<rect x="-100" y="-100" width="${W + 200}" height="${H + 200}" fill="#1A0A2E" opacity="${core ? .3 : .42}"/>`, 1);
     const rs = VERT ? [600, 460, 330, 210] : [700, 540, 400, 280, 170];
@@ -99,19 +108,19 @@ function tribulationA(lt, ev, hero) {
       grp(2, { tf: `translate(${vx}px,${VERT ? 1100 : 560}px) rotate(${(lt * 5).toFixed(2)}deg) translate(${-vx}px,${-(VERT ? 1100 : 560)}px)`, blend: 'screen' }, () => svg(rays(vx, VERT ? 1100 : 560, 30, 1300, '#FFE7A0', .3, 9), 1));
     }
     if (st) { // the strike: a fresh bolt (new shape each strike), plus side bolts
-      const tx = VERT ? 540 : 1290, ty = core ? (VERT ? 1000 : 520) : (VERT ? 1060 : 480);
+      const tx = VERT ? 540 : 960, ty = core ? (VERT ? 1000 : 520) : (VERT ? 1060 : 480);
       svg(bolt(vx + 10, vy + 40, tx + 2, ty, 8 + st.i * 17, { jag: 34, w: 13, forks: 2 }) + bolt(vx - 300, vy, VERT ? 60 : 260, VERT ? 1500 : 900, 5 + st.i * 11, { jag: 90, w: 8 })
         + bolt(vx + 260, vy + 10, VERT ? 1040 : 1720, VERT ? 1450 : 860, 13 + st.i * 7, { jag: 90, w: 8, forks: 2 }) + glow(tx, ty + 40, 300, '#D9C8FF', .6), 3, { blend: 'screen', opacity: on });
     } else if (!core) { // a faint far bolt between strikes keeps the sky alive
       const k = Math.floor(lt * 5), fl = (Math.sin(lt * 37) > .85) ? .5 : 0;
-      if (fl) svg(bolt(vx + 300, vy, VERT ? 1000 : 1800, VERT ? 1100 : 700, 90 + k, { jag: 60, w: 5, forks: 1 }), 3, { blend: 'screen', opacity: fl });
+      if (fl) svg(bolt(vx + 300, vy, VERT ? 1000 : 1650, VERT ? 1100 : 700, 90 + k, { jag: 60, w: 5, forks: 1 }), 3, { blend: 'screen', opacity: fl });
     }
   });
   layer(30, cam, 1, () => {
     if (!core) {
-      if (!VERT) put(HERO + 'f_mortal_meditate_cutout.png', { x: 1290, y: 880, h: 560, z: 1, filter: `brightness(${(1 + .6 * on).toFixed(2)}) drop-shadow(0 0 16px rgba(220,200,255,.7)) drop-shadow(0 20px 26px rgba(0,0,0,.5))` });
+      if (!VERT) put(HERO + 'f_mortal_meditate_cutout.png', { x: 960, y: 880, h: 560, z: 1, filter: `brightness(${(1 + .6 * on).toFixed(2)}) drop-shadow(0 0 16px rgba(220,200,255,.7)) drop-shadow(0 20px 26px rgba(0,0,0,.5))` });
       else put(HERO + 'f_mortal_meditate_cutout.png', { x: 540, y: 1480, h: 760, z: 1, filter: `brightness(${(1 + .6 * on).toFixed(2)}) drop-shadow(0 0 16px rgba(220,200,255,.7)) drop-shadow(0 20px 26px rgba(0,0,0,.5))` });
-      svg(glow(VERT ? 540 : 1292, VERT ? 1120 : 520, 170 + 60 * on, '#FFFFFF', .35 + .5 * on) + motesA(50, 300, 200, VERT ? 1080 : 1600, VERT ? 1700 : 900, 21, lt, { vy: -80, col: '#C8A8FF', core: '#FFFFFF' }), 3, { blend: 'screen' });
+      svg(glow(VERT ? 540 : 962, VERT ? 1120 : 520, 170 + 60 * on, '#FFFFFF', .35 + .5 * on) + motesA(50, 300, 200, VERT ? 1080 : 1600, VERT ? 1700 : 900, 21, lt, { vy: -80, col: '#C8A8FF', core: '#FFFFFF' }), 3, { blend: 'screen' });
     } else {
       const hy = (VERT ? 1840 : 1010) + (VERT ? 160 : 130) * (1 - rise), hh = VERT ? 1100 : 820;
       put(HERO + 'f_golden_core_cutout.png', { x: vx, y: hy, h: hh, z: 1, filter: lift('rgba(255,215,120,.6)') });

@@ -9,6 +9,17 @@ New ids (audio/trailer/, WAV 44.1 kHz like the rest of the set):
   trl_wind         a low breath of wind (the betrayal)
   trl_whoosh       a brush-ink whoosh (ink wipes, whip pans, the lunge)
   trl_guqin_end    the final guqin chord ringing out (end card)
+  trl_plate_hit    the headline-plate impact: a low drum, a crack of noise and a sub drop (CULTIVATE, BREAK THROUGH ...)
+  trl_swish        a short bright swoosh (text slams, punch-ins, glints)
+  trl_whoosh_in    a reversed whoosh that swells into a cut (place it so it ends on the cut: 0.7 s long)
+  trl_brush        a brush-ink stroke on paper (the calligraphy)
+  trl_sparkle      a glint of high bells and shimmer (damage and Qi number pops)
+  trl_ticks        a ripple of coin ticks speeding up (numbers counting up)
+  trl_qi_hum       a soft qi hum: low voices, a bowl and a shimmer (the cultivation bed)
+  trl_rumble       distant rolling thunder, no crack (the breakthrough bed)
+  trl_crickets     night crickets (the offline night)
+  trl_dawn_chime   a soft rising bell chime (dawn)
+  trl_hawk_screech the Thunder Hawk's raptor scream as it bursts into colour
   trl_score_30s    the 30 s score cut to the storyboard's beats (120 bpm, D: yu mode for the fall and the fight,
                    gong mode for the lift and the end)
   trl_score_15s    the same score cut to the 15 s timeline
@@ -24,6 +35,12 @@ tools/trailer/timeline.js), limited, and written to store/trailer/video/audio/ (
   py tools/audio/build_trailer.py [30|15 ...] [--score upbeat|orchestral|both] [--mix]
      --score   which score(s) to build and mix (default upbeat); with both, the upbeat master is the one muxed
      --mix     reuse the scores already in audio/trailer/, only remix
+     --vo F    also mix a voiceover (a WAV, placed at 0 s; --vo-at T to offset it): the music and the ambience duck
+               ~7 dB and the effects ~3 dB under speech -> trailer_<cut>s_master_vo.wav (the plain master is unchanged)
+Every mix also writes trailer_<cut>s_me_<score>.wav: the music + effects stem (no VO) at -16 LUFS with -3 dBTP of
+headroom, so a VO pass can be laid over it later; and trailer_<cut>s_amb_<score>.wav, the ambience-bed stem.
+Cues marked {amb: 1} in timeline.js are ambience beds: they go to their own bus, which does not key the music's
+duck (so the music keeps moving under them).
 """
 import json, os, re, shutil, subprocess, sys, glob
 import numpy as np
@@ -123,6 +140,135 @@ def make_guqin_end(dur=6.0):
         b.add(choir(midi(m), dur - 0.3, rng, voices=4, att=1.0, rel=3.0, vowel="a"), 0.2, 0.08, 0.0)
     x = add_reverb(b.x, reverb_ir(rt60=4.5, damp=3200), wet=0.45)
     return env_fade(master(x, lp_hz=10000), 0, 1.2)
+
+
+rng2 = np.random.default_rng(2710)  # the livelier set draws from its own stream, so the older ids and the orchestral score stay identical
+
+
+def make_plate_hit():
+    """The headline plate landing: a low drum thud, a short dark crack of noise, a sub drop from 70 to 30 Hz and a
+    short room. Stereo, 1.6 s."""
+    d = 1.6
+    t = tvec(d)
+    f = 30 + 42 * np.exp(-t / 0.22)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.55) * smooth(t / 0.003)
+    thud = taiko(0.9, 120, 48, 0.25, rng2)
+    crack = lp(rng2.standard_normal(len(t)), 3800) * np.exp(-t / 0.035) * smooth(t / 0.001)
+    crack /= np.max(np.abs(crack)) + 1e-9
+    x = 0.8 * np.tanh(1.5 * sub) + np.pad(0.55 * thud, (0, len(t) - len(thud))) + 0.38 * crack
+    x = np.array([x, np.concatenate([np.zeros(int(0.003 * SR)), x])[:len(x)]])
+    x = add_reverb(x, reverb_ir(rt60=0.8, damp=3500), wet=0.14)
+    return master(x, hp_hz=22, lp_hz=12000)
+
+
+def make_swish():
+    d = 0.32
+    x = noise_burst(d, 1200, 4500, att=0.1, decay=0.06, rng=rng2, sweep=(3000, 11000))
+    x = np.array([x, np.concatenate([np.zeros(int(0.003 * SR)), x])[:len(x)]])
+    return master(add_reverb(x, reverb_ir(rt60=0.6, damp=7000), wet=0.12), lp_hz=14000)
+
+
+def make_whoosh_in():
+    """A reversed whoosh: it swells over 0.7 s and stops dead (put its end on the cut)."""
+    d = 0.7
+    x = noise_burst(d, 300, 2200, att=0.02, decay=0.22, rng=rng2, sweep=(1200, 7000))
+    x = add_reverb(np.array([x, x]), reverb_ir(rt60=1.0, damp=5000), wet=0.3)[:, :int(d * SR)]
+    x = x[:, ::-1].copy()
+    x[:, -int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))
+    return master(x, lp_hz=12000)
+
+
+def make_brush():
+    """A loaded brush dragged across paper: a band of noise with a fibrous flutter, swelling then lifting off."""
+    d = 0.42
+    t = tvec(d)
+    nz = rng2.standard_normal(len(t))
+    fib = 1 + 0.6 * lp(rng2.standard_normal(len(t)), 90) / 0.1
+    x = bp(nz, 700, 5200) * np.clip(fib, 0.2, 2.2)
+    env = smooth(t / 0.04) * np.exp(-np.maximum(t - 0.12, 0) / 0.12)
+    x = x / (np.std(x) + 1e-9) * env
+    x = np.array([x, np.concatenate([np.zeros(int(0.002 * SR)), x])[:len(x)]])
+    return master(add_reverb(x, reverb_ir(rt60=0.5, damp=6000), wet=0.1), lp_hz=11000)
+
+
+def make_sparkle():
+    d = 0.9
+    b = Bus(d)
+    for j, m in enumerate((96, 103, 100, 108)):
+        b.add(bell(midi(m), 0.8, rng2, bright=0.7), j * 0.035, 0.32 - j * 0.04, -0.4 + j * 0.27)
+    sh = hp(rng2.standard_normal(int(d * SR)), 7000) * np.exp(-tvec(d) / 0.15) * smooth(tvec(d) / 0.01)
+    b.add(sh / (np.std(sh) + 1e-9) * 0.05, 0.0, 1.0, 0.0)
+    return master(add_reverb(b.x, reverb_ir(rt60=1.0, damp=9000), wet=0.25), lp_hz=16000)
+
+
+def make_ticks(n=12, d=0.75):
+    """A ripple of coin ticks that speeds up and rises a little (a number counting up)."""
+    b = Bus(d + 0.2)
+    ts = d * (np.linspace(0, 1, n) ** 0.75)
+    for j, at in enumerate(ts):
+        f = 2600 * 2 ** (j / n * 0.5)
+        w_, b_ = woodblock(f, 0.06, rng2), bell(f * 1.5, 0.12, rng2, bright=0.5)
+        tk = np.pad(w_ * 0.5, (0, max(0, len(b_) - len(w_)))) + np.pad(b_ * 0.25, (0, max(0, len(w_) - len(b_))))
+        b.add(tk, at, 0.4 + 0.3 * j / n, -0.3 if j % 2 else 0.3)
+    return master(b.x, lp_hz=14000)
+
+
+def make_qi_hum(d=3.2):
+    b = Bus(d)
+    for m, g in ((38, 0.5), (45, 0.35), (50, 0.25)):
+        b.add(choir(midi(m), d, rng2, voices=4, att=0.6, rel=0.8, vowel="o"), 0.0, g * 0.5, 0.0)
+    b.add(bowl(midi(62), d, rng2), 0.05, 0.05, 0.2)
+    t = tvec(d)
+    sh = sum(np.sin(2 * np.pi * f * t + rng2.uniform(0, 6)) * (0.5 + 0.5 * np.sin(2 * np.pi * r * t)) for f, r in ((1760, 0.7), (2217, 0.9), (2637, 1.3))) / 3
+    b.add(sh * smooth(t / 0.5) * smooth((d - t) / 0.6) * 0.04, 0.0, 1.0, 0.0)
+    return master(add_reverb(b.x, reverb_ir(rt60=2.5, damp=4000), wet=0.35), lp_hz=9000)
+
+
+def make_rumble(d=3.2):
+    x = thunder(d, rng2, crack=0.0, distance=0.8)
+    x *= smooth(tvec(d) / 0.4) * smooth((d - tvec(d)) / 0.6)
+    y = thunder(d, rng2, crack=0.0, distance=0.9)
+    return master(np.array([x, 0.7 * x + 0.3 * y]), hp_hz=25, lp_hz=1500)
+
+
+def make_crickets(d=1.8):
+    t = tvec(d)
+    out = np.zeros((2, len(t)))
+    for c, (f, rate, ph, pan) in enumerate(((4400, 2.6, 0.0, -0.5), (4700, 3.1, 0.4, 0.45), (4100, 2.2, 0.7, 0.1))):
+        gate = (np.sin(2 * np.pi * rate * t + ph * 6) > 0.35).astype(float)
+        gate = lp(gate, 40)
+        pulse = 0.5 + 0.5 * np.sin(2 * np.pi * 32 * t)
+        s = np.sin(2 * np.pi * f * t) * pulse * np.clip(gate, 0, 1)
+        out += stereo(s * 0.3, pan)
+    out *= smooth(t / 0.3) * smooth((d - t) / 0.4)
+    return master(add_reverb(out, reverb_ir(rt60=1.2, damp=7000), wet=0.3), lp_hz=12000)
+
+
+def make_dawn_chime():
+    b = Bus(2.2)
+    for j, m in enumerate((74, 78, 81, 86, 90)):  # D major pentatonic rising (the gong mode)
+        b.add(bell(midi(m), 1.8, rng2, bright=0.6), j * 0.09, 0.3, -0.4 + 0.2 * j)
+    return master(add_reverb(b.x, reverb_ir(rt60=2.0, damp=7000), wet=0.35), lp_hz=15000)
+
+
+def make_hawk_screech():
+    """A raptor's scream: a harsh harmonic tone that jumps up and slides down (keee-arr), with a rasp, doubled an
+    octave below for size, in a big room."""
+    d = 1.15
+    t = tvec(d)
+    f = 2300 + 900 * smooth(t / 0.06) - 1500 * smooth((t - 0.18) / 0.8)
+    f *= 1 + 0.02 * np.sin(2 * np.pi * 37 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum((0.8 ** k) * np.sin((k + 1) * ph) for k in range(6))
+    rasp = 1 + 0.5 * np.sin(2 * np.pi * 95 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t))
+    nz = bp(rng2.standard_normal(len(t)), 1800, 6000) * 0.25
+    env = smooth(t / 0.025) * np.exp(-np.maximum(t - 0.25, 0) / 0.35) * smooth((d - t) / 0.08)
+    hi = (tone * rasp / 3 + nz) * env
+    ph2 = 2 * np.pi * np.cumsum(f / 2) / SR
+    lo = sum((0.7 ** k) * np.sin((k + 1) * ph2) for k in range(5)) / 3 * env * rasp
+    x = np.tanh(1.4 * (hi + 0.55 * lo))
+    x = np.array([x, np.concatenate([np.zeros(int(0.007 * SR)), x])[:len(x)]])
+    return master(add_reverb(x, reverb_ir(rt60=1.8, damp=5000), wet=0.3), hp_hz=200, lp_hz=11000)
 
 
 # =================================================================== the score
@@ -512,35 +658,52 @@ def sfx_duck(sfx, thr_db=-26.0, max_db=8.0):
     return 10 ** (-np.minimum(gr, max_db) / 20)
 
 
-def build_mix(cut, score, kind="orchestral"):
+def vo_duck(vo, depth_db):
+    """Gain for a bus under a voiceover: follows the speech envelope (20 ms attack, 350 ms release) and dips by up
+    to depth_db while someone is speaking."""
+    key = _follow(np.max(np.abs(vo), axis=0), 0.02, 0.35)
+    on = np.clip((20 * np.log10(key + 1e-9) + 45) / 10, 0, 1)  # 0 below -45 dBFS, fully on from -35 dBFS
+    return 10 ** (-depth_db * on / 20)
+
+
+def build_mix(cut, score, kind="orchestral", vo=None):
     cfg = json.load(open(os.path.join(WORK, f"cues_{cut}.json"), encoding="utf-8"))
     n = int(cfg["dur"] * SR)
     sfx = np.zeros((2, n))
+    amb = np.zeros((2, n))
     cache = {}
     for c in cfg["cues"]:
+        if (c.get("up") or c.get("amb")) and kind != "upbeat":
+            continue  # the livelier cues and ambience beds belong to the upbeat mix (the orchestral one is left as it was)
+        if c.get("orch") and kind == "upbeat":
+            continue
         if c["id"] not in cache:
             cache[c["id"]] = load_id(c["id"])
         trim = UP_SFX_TRIM.get(c["id"], 0.0) if kind == "upbeat" else 0.0
-        place(sfx, cache[c["id"]], c["t"], c["db"] + trim, c["pan"], c)
+        place(amb if c.get("amb") else sfx, cache[c["id"]], c["t"], c["db"] + trim, c["pan"], c)
     sc = np.zeros((2, n))
     sc[:, :min(n, score.shape[1])] = score[:, :n]
     if kind == "upbeat":
         # the dense score sits lower and ducks under each hit; the effects ride on top
         sc *= 10 ** (UP_SCORE_DB / 20)
         sfx *= 10 ** (UP_SFX_DB / 20)
+        amb *= 10 ** (UP_SFX_DB / 20)
         sc = sc * sfx_duck(sfx)
     else:
         # balance: the score sits about 6 dB under full scale, the effects on top of it
         sc *= 10 ** (-7.0 / 20)
         sfx *= 10 ** (-3.0 / 20)
-    mix = env_fade(sc + sfx, 0.004, 0.25)
+    mix = env_fade(sc + sfx + amb, 0.004, 0.25)
     # bring the mix close to -14 LUFS here (the limiter holds the true peaks), so loudnorm's last step stays linear
     pre = -14.2 - lufs(limiter(mix, -1.4))
     for _ in range(2):
         lim = limiter(mix * 10 ** (pre / 20), -1.4)
         pre += -14.2 - lufs(lim)
     lim = limiter(mix * 10 ** (pre / 20), -1.4)
-    for name, x in (("score", sc), ("sfx", sfx)):
+    # the M&E stem (music + effects, no VO) at about -16 LUFS with -3 dBTP of headroom, for a VO pass later
+    me = limiter(mix * 10 ** ((pre - 2.0) / 20), -3.0)
+    sf.write(os.path.join(OUT, f"trailer_{cut}s_me_{kind}.wav"), to48(me).T.astype(np.float32), 48000, subtype="FLOAT")
+    for name, x in (("score", sc), ("sfx", sfx), ("amb", amb)):
         sf.write(os.path.join(OUT, f"trailer_{cut}s_{name}_{kind}.wav"), to48(x).T.astype(np.float32), 48000, subtype="FLOAT")
     mp = os.path.join(OUT, f"trailer_{cut}s_mix_{kind}.wav")
     sf.write(mp, to48(lim).T.astype(np.float32), 48000, subtype="FLOAT")
@@ -560,8 +723,20 @@ def build_mix(cut, score, kind="orchestral"):
             break
         target += miss
     print(f"  master {cut}s {kind}: in {m['input_i']} LUFS / {m['input_tp']} dBTP -> out {m2['output_i']} LUFS / {m2['output_tp']} dBTP, LRA {m2['output_lra']} ({m2['normalization_type']})")
+    if vo is not None:
+        # the VO bus: music and ambience duck ~7 dB, effects ~3 dB under speech; the VO sits on top
+        v = np.zeros((2, n))
+        v[:, :min(n, vo.shape[1])] = vo[:, :n]
+        vmix = env_fade(sc * vo_duck(v, 7.0) + amb * vo_duck(v, 7.0) + sfx * vo_duck(v, 3.0) + v * 10 ** (VO_DB / 20), 0.004, 0.25)
+        pv = -14.2 - lufs(limiter(vmix, -1.4))
+        lv = limiter(vmix * 10 ** (pv / 20), -1.4)
+        vp = os.path.join(OUT, f"trailer_{cut}s_mix_vo.wav")
+        sf.write(vp, to48(lv).T.astype(np.float32), 48000, subtype="FLOAT")
+        m, m2 = loudnorm(vp, os.path.join(OUT, f"trailer_{cut}s_master_vo.wav"))
+        print(f"  master {cut}s with VO: {m2['output_i']} LUFS / {m2['output_tp']} dBTP")
 
 
+VO_DB = -2.0  # the voiceover's level against the effects (before the limiter and loudnorm)
 UP_SCORE_DB, UP_SFX_DB = -8.0, -1.5  # the upbeat mix balance (before the limiter and loudnorm)
 # per-sound lifts (dB) in the upbeat mix only: the short hits that the beat would otherwise mask (timeline.js keeps
 # the shared cue gains)
@@ -587,6 +762,12 @@ if __name__ == "__main__":
         save_id("trl_wind", make_wind())
         save_id("trl_whoosh", make_whoosh())
         save_id("trl_guqin_end", make_guqin_end())
+        if "upbeat" in kinds:  # the 2026-10-27 'livelier' set: transitions, number pops, beds, the hawk
+            for name, fn in (("trl_plate_hit", make_plate_hit), ("trl_swish", make_swish), ("trl_whoosh_in", make_whoosh_in),
+                             ("trl_brush", make_brush), ("trl_sparkle", make_sparkle), ("trl_ticks", make_ticks), ("trl_qi_hum", make_qi_hum),
+                             ("trl_rumble", make_rumble), ("trl_crickets", make_crickets), ("trl_dawn_chime", make_dawn_chime),
+                             ("trl_hawk_screech", make_hawk_screech)):
+                save_id(name, fn())
         if "orchestral" in kinds:
             s30 = score30()
             save_id("trl_score_30s", s30)
@@ -600,9 +781,19 @@ if __name__ == "__main__":
             u15 = score15_up()
             save_id("trl_score_up_15s", u15)
             scores["upbeat"] = (u30, u15)
+    vo = None
+    if "--vo" in sys.argv:
+        v, vsr = sf.read(sys.argv[sys.argv.index("--vo") + 1], always_2d=True)
+        v = v.T if v.shape[1] <= 2 else v
+        if vsr != SR:
+            v = resample_poly(v, SR, vsr, axis=1)
+        if v.shape[0] == 1:
+            v = np.vstack([v, v])
+        at = float(sys.argv[sys.argv.index("--vo-at") + 1]) if "--vo-at" in sys.argv else 0.0
+        vo = np.concatenate([np.zeros((2, int(at * SR))), v], axis=1)
     for cut in want:
         for k in kinds:
-            build_mix(cut, scores[k][0 if cut == "30" else 1], k)
+            build_mix(cut, scores[k][0 if cut == "30" else 1], k, vo if k == kinds[0] else None)
         # the MP4s mux trailer_<cut>s_master.wav: the upbeat master when it was built, else the one built
         src = os.path.join(OUT, f"trailer_{cut}s_master_{kinds[0]}.wav")
         shutil.copyfile(src, os.path.join(OUT, f"trailer_{cut}s_master.wav"))

@@ -8,10 +8,10 @@ dropped at 7.0, varied in the battle, brightened into the gong mode (D E F# A B)
 end card, where it resolves home to D.
 """
 import numpy as np
-from synth import SR, Bus, tvec, smooth, lp, hp, midi, pluck, flute, erhu, choir, pad, cymbal, taiko, bell, \
-    reverb_ir, add_reverb, master
+from synth import SR, Bus, tvec, smooth, lp, hp, bp, midi, pluck, flute, erhu, choir, pad, cymbal, taiko, bell, \
+    reverb_ir, add_reverb, master, _formant_weight
 from edm import kick, clap, snare, hat, bass808, saws, tv_filter, sweep, tape_stop, sidechain, riser, impact, \
-    sub_boom, reverse_swell
+    sub_boom, reverse_swell, tom, heartbeat
 
 BEAT = 0.5
 S16 = BEAT / 4  # 0.125 s
@@ -32,6 +32,37 @@ GONG_OF = {0: 0, 3: 2, 5: 4, 7: 7, 10: 9}  # yu -> gong mode, by semitones above
 def to_gong(m):
     o, pc = divmod(m - 62, 12)
     return 62 + 12 * o + GONG_OF[pc]
+
+
+VOWELS = {"a": [(780, 110, 1.0), (1180, 130, 0.6), (2700, 240, 0.22)],   # "ha"
+          "e": [(520, 90, 1.0), (1850, 170, 0.62), (2550, 230, 0.28)],    # "hey"
+          "o": [(470, 90, 1.0), (820, 120, 0.5), (2800, 260, 0.12)]}
+
+
+def shout(m, dur=0.32, vowel="a", rng=None, voices=7):
+    """A gang-vocal chant shot ("ha!", "hey!") from the choir model's formant voice: several detuned, slightly
+    late voices with a breathy 'h' onset, a quick attack and a falling shout inflection."""
+    rng = rng or np.random.default_rng(0)
+    pre = 0.03
+    t = tvec(dur + pre)
+    n = len(t)
+    out = np.zeros(n)
+    f0 = midi(m)
+    for v in range(voices):
+        d = int((pre + rng.uniform(0, 0.018)) * SR)
+        tt = t[:n - d]
+        semis = rng.uniform(-0.18, 0.18) + 0.8 * np.exp(-tt / 0.03) - 1.6 * smooth((tt - dur * 0.45) / (dur * 0.55))
+        ph = 2 * np.pi * np.cumsum(f0 * 2 ** (semis / 12)) / SR
+        K = max(1, min(40, int(7000 / f0)))
+        ks = np.arange(1, K + 1)
+        w = _formant_weight(ks * f0, VOWELS[vowel]) / ks ** 0.5
+        voice = sum(w[i] * np.sin(ks[i] * ph + rng.uniform(0, 6)) for i in range(K))
+        env = smooth(tt / 0.012) * np.exp(-np.maximum(tt - 0.05, 0) / (dur * 0.45)) * smooth((dur - tt) / 0.04)
+        out[d:] += voice * env
+    out /= np.max(np.abs(out)) + 1e-9
+    h = bp(rng.standard_normal(n), 700, 4500) * np.exp(-np.maximum(t - 0.0, 0) / 0.02) * smooth(t / 0.004) * (t < pre + 0.03)
+    out += 0.35 * h / (np.std(h[: int(0.05 * SR)]) + 1e-9) * 0.25
+    return np.tanh(1.5 * out) / np.tanh(1.5)
 
 
 class Up:
@@ -90,6 +121,77 @@ class Up:
     def tk(self, at, g=0.6):
         """A taiko accent (the cultivation colour inside the beat)."""
         self.add("perc", taiko(1.0, 95, 40, 0.35, rng), at, g, rng.uniform(-.1, .1))
+
+    def tm(self, at, g=0.5, high=False, pan=0.0):
+        """A tom (fills and turnarounds)."""
+        self.add("perc", tom(220 if high else 150, 130 if high else 85, 0.4, 0.15 if high else 0.2, rng), at, g, pan)
+
+    def fill(self, t0, t1, g=0.45, step=S16):
+        """A tom turnaround from high to low between t0 and t1, a snare under the last notes."""
+        n = max(1, int(round((t1 - t0) / step)))
+        for i in range(n):
+            u = i / max(1, n - 1)
+            self.add("perc", tom(240 - 120 * u, 150 - 70 * u, 0.4, 0.16, rng), t0 + i * step, g * (0.8 + 0.3 * u), 0.3 - 0.6 * u)
+
+    def war(self, at, g=0.55):
+        """A war-drum double: two big taiko strokes a 16th apart (flam), the second lower."""
+        self.add("perc", taiko(1.2, 85, 36, 0.45, rng), at, g, -0.12)
+        self.add("perc", taiko(1.2, 78, 34, 0.45, rng), at + S16, g * 0.8, 0.12)
+
+    def chant(self, at, vowel="e", g=0.2, m=50):
+        """A gang chant shot ("hey" e, "ha" a), the low voice and its fifth; onto the fx bus so it rings through
+        the breaths before the drops."""
+        for mm, gg, pan in ((m, 1.0, -0.15), (m + 7, 0.6, 0.15), (m + 12, 0.35, 0.0)):
+            self.add("fx", add_reverb(np.array([shout(mm, 0.34, vowel, rng)] * 2), reverb_ir(rt60=0.9, damp=4000, seed=5), wet=0.2)[0], at - 0.03, g * gg, pan)
+
+    def sparkle(self, at, g=0.05, top=93, n=4, step=0.045):
+        """Bell sparkles: a short run of high bell glints."""
+        for j in range(n):
+            self.add("fx", bell(midi(top - 3 * (j % 2) + 2 * j), 1.2, rng, bright=0.6), at + j * step, g * (1 - 0.12 * j), -0.4 + 0.27 * j)
+
+    def run(self, at, notes, step=S16 / 2, g=0.12, pan=-0.25):
+        """A guzheng run (32nds)."""
+        for j, m in enumerate(notes):
+            self.add("pluck", pluck(midi(m), 0.7, bright=0.85, tau=0.45, pos=0.12, noise=0.22, rng=rng), at + j * step, g * (0.8 + 0.4 * j / max(1, len(notes) - 1)), pan)
+
+    def trill(self, at, m, dur, g=0.12, mode="yu"):
+        """A dizi trill between m and the next note of the mode, 32nds."""
+        up = {"yu": {74: 77, 77: 79, 79: 81, 81: 84, 84: 86, 86: 89, 69: 72, 72: 74}, "gong": {74: 76, 76: 78, 78: 81, 81: 83, 83: 86, 86: 88}}[mode]
+        k, t = 0, at
+        while t < at + dur - 1e-6:
+            self.add("lead", lp(flute(midi(m if k % 2 == 0 else up[m]), S16 / 2 + 0.03, "dizi", rng, swell=0.0), 9000), t, g, 0.3)
+            t += S16 / 2
+            k += 1
+
+    def dark(self, t0, t1, crack=None, hush=0.25, tension=True):
+        """The betrayal bed from t0 to t1: a sub boom on the stab, a low drone, a heartbeat that quickens, a reversed
+        cymbal into the crack and another into t1, and a rising tension line (a bowed saw cluster + riser) from the
+        end of the hush to t1."""
+        self.add("drone", sub_boom(1.6, 58, 28, 0.7), t0 + 0.04, 0.5)
+        self.add("drone", lp(pad([midi(26), midi(38), midi(45)], t1 - t0 + 0.3, att=0.12, rel=0.25, bright=0.25, rng=rng), 520), t0, 0.32, 0.0)
+        c = crack if crack is not None else t1
+        # heartbeats: slow before the crack, quickening after it
+        pre = [t0 + 0.25 + k * 0.5 for k in range(int((c - t0 - 0.3) / 0.5))]
+        post = []
+        if crack is not None:
+            t, gap = crack + hush, 0.5
+            while t < t1 - 0.12:
+                post.append(t)
+                t += gap
+                gap = max(0.25, gap * 0.62)
+        for k, at in enumerate(pre + post):
+            self.add("drone", heartbeat(rng=rng), at, 0.75 + 0.05 * k)
+        self.add("fx", reverse_swell(cymbal(c - t0 - 0.15, rng, decay=(c - t0) * 0.4)), t0 + 0.15, 0.16, 0.0)
+        if crack is not None:
+            a = crack + hush
+            d = t1 - a
+            self.add("fx", reverse_swell(cymbal(d, rng, decay=d * 0.5)), a, 0.2, 0.0)
+            self.add("fx", riser(d, rng, lo=200, hi=5000, tone=(45, 57), tone_g=0.5), a, 0.16, 0.0)
+            if tension:  # a bowed cluster climbing D -> A over the hush-to-drop stretch
+                for m0, pan in ((50, -0.3), (57, 0.3), (62, 0.0)):
+                    e = erhu(midi(m0), d + 0.05, rng, glide=(-5, d * 0.9, 0.0), vib_cents=12, vib_rate=7.0, att=0.15, rel=0.03, swell=0.6)
+                    self.add("drone", lp(e, 4000), a, 0.08, pan)
+            self.add("drone", heartbeat(rng=rng), t1 - S16 * 2, 0.9)
 
     # ---- pitched
     def b808(self, at, ln, m, glide=None):
@@ -223,7 +325,7 @@ def bassline(U, t0, t1, chords, style):
             base += 16
 
 
-def mixdown(U, gates=(), beds_lp=None, beds_hp=None, lead_lp=None, tapestop=None, duck=None, fade_out=(29.2, 30.0)):
+def mixdown(U, gates=(), beds_lp=None, beds_hp=None, lead_lp=None, tapestop=None, duck=None, fade_out=(29.2, 30.0), hush=()):
     """Sum the buses: sidechain on bass, pads and arps; reverb on the melodic buses; then the section automation
     (filter sweeps on the beds, the tape stop, ducks, gates) and the final fade."""
     n = U.n + int(4 * SR)
@@ -260,7 +362,7 @@ def mixdown(U, gates=(), beds_lp=None, beds_hp=None, lead_lp=None, tapestop=None
             g *= 1 - (1 - lvl) * inside
         return g
     x = x * window(gates)  # the silences cut the beat and the lead; risers, cymbals and the drone ring through
-    x = (x + B["fx"] + B["drone"]) * window(duck or ())
+    x = (x + B["fx"] + B["drone"]) * window(duck or ()) * window(hush)  # hush: true silence (all buses) after a crack
     x = x[:, :U.n]
     f0, f1 = fade_out
     fo = 1 - smooth((t[:U.n] - f0) / (f1 - f0))
@@ -278,23 +380,39 @@ def score30_up():
     U.arp(0.0, 2.75, [(0.0, "Dm"), (2.0, "Bb")], 0.1)
     for m in (62, 65, 69, 74):
         U.add("pad", choir(midi(m), 3.0, rng, voices=4, att=0.6, rel=0.3, vowel="a"), 0.0, 0.05, 0.0)
-    # B · 3-5: near silence, a dark drone and a reversed pluck pull into the build
-    U.add("drone", lp(pad([midi(38), midi(45)], 2.2, att=1.2, rel=0.25, bright=0.2, rng=rng), 500), 3.25, 0.16, 0.0)
-    U.add("drone", reverse_swell(pluck(midi(69), 0.9, bright=0.8, tau=0.5, rng=rng)), 4.1, 0.18, -0.2)
-    # C · 5-7: the build, "But I remember everything": quarter kicks to 16ths, a snare roll, the riser, the hook on
-    # guzheng opening up; a 1/16 breath of silence before the drop
+    U.sparkle(0.05, 0.045)                       # the sword's glint
+    U.crash(1.5, 0.14)                           # the cut to the close-up
+    U.run(1.25, [62, 65, 67, 69, 72, 74, 77, 79], g=0.1)
+    U.sparkle(2.25, 0.05, 98)                    # 天下第一 lands
+    U.chant(2.25, "a", 0.12, 50)
+    # B · 3-5 the betrayal: the stop, then a dark driving bed under the stab; the crack at 4.0 and only 0.25 s of
+    # silence after it; the heartbeat quickens and a tension line rises into 5.0
+    U.dark(3.0, 5.0, crack=4.0, hush=0.25)
+    # C · 5-7: the build, "But I remember everything": four on the floor from the first beat (8ths from 5.5),
+    # the filter opening, claps, 8th then 16th hats, a snare roll to 32nds, the riser, the hook on guzheng and dizi;
+    # a chant shot in the 1/16 breath before the drop
+    for at in (5.0, 5.5, 5.75):
+        U.k(at, 0.66)
     for i in range(4):
-        U.k(5.0 + i * BEAT, 0.5 + 0.06 * i)
-    for at in (6.0, 6.25, 6.5, 6.75):
-        U.k(at, 0.3)
-    U.roll(5.0, 6.0, BEAT, 0.06, 0.1)
-    U.roll(6.0, 6.5, BEAT / 2, 0.1, 0.14)
-    U.roll(6.5, 6.75, S16, 0.15, 0.19)
-    U.roll(6.75, 6.875, S16 / 2, 0.2, 0.24)
-    U.rise(5.0, 6.875, 0.09)
-    U.rcym(7.0, 1.2, 0.2)
-    U.lead(5.0, HOOK, 0.0, 0.0, 0.2, b=16)
-    U.b808(5.0, 1.875, 26, None)
+        U.k(6.0 + i * BEAT / 2, 0.75)
+    for at in (5.5, 6.5):
+        U.cl(at, 0.45)
+    for i in range(8):
+        U.hh(5.0 + i * BEAT / 2, 0.12)
+    for i in range(7):
+        U.hh(6.0 + i * S16, 0.1 + 0.01 * i)
+    U.roll(5.0, 6.0, BEAT, 0.12, 0.16)
+    U.roll(6.0, 6.5, BEAT / 2, 0.18, 0.24)
+    U.roll(6.5, 6.75, S16, 0.26, 0.32)
+    U.roll(6.75, 6.875, S16 / 2, 0.34, 0.4)
+    U.rise(5.0, 6.875, 0.13)
+    U.rcym(7.0, 1.2, 0.22)
+    U.lead(5.0, HOOK, 0.12, 0.0, 0.24, b=16)
+    bassline(U, 5.0, 6.875, [(5.0, "Dm"), (6.0, "Bb")], "long")
+    U.pads([(5.0, "Dm"), (6.0, "Bb")], 6.875, 0.05)
+    U.crash(5.0, 0.18)
+    U.hit(5.0, 0.45)                             # the build starts on a hit, out of the white
+    U.chant(6.875, "e", 0.22, 50)                # "hey!" in the breath
     # D · 7.0 THE DROP: full beat, 808, the hook on dizi + erhu + guzheng, saw pads pumping
     U.hit(7.0)
     beat(U, 7.0, 10.0, "trap", 1.0, rolls=[(8.75, 9.0, S16 / 2), (9.75, 10.0, S16 * 2 / 3)])
@@ -302,6 +420,13 @@ def score30_up():
     U.lead(7.0, HOOK, 0.32, 0.2, 0.22, end=81)
     U.arp(7.0, 10.0, [(7.0, "Dm"), (9.0, "Bb")], 0.1)
     U.pads([(7.0, "Dm"), (9.0, "Bb")], 10.0, 0.07)
+    U.crash(8.5, 0.16)                           # the time-lapse
+    U.sparkle(8.5, 0.04, 96)
+    U.chant(8.0, "a", 0.1, 50)
+    U.chant(9.0, "a", 0.1, 50)
+    U.trill(8.75, 81, 0.25, 0.1)
+    U.run(9.5, [62, 65, 67, 69, 72, 74, 77, 79], g=0.11)
+    U.fill(9.5, 9.75, 0.32)
     # E · 10-12.25 BREAK THROUGH: four on the floor, taiko accents under the thunder seals, the riser into 金丹
     U.crash(10.0, 0.25)
     beat(U, 10.0, 12.0, "four", 1.0, rolls=[(10.875, 11.0, S16 / 2)])
@@ -311,22 +436,27 @@ def score30_up():
     U.lead(10.0, HOOK, 0.3, 0.2, 0.22, b=16)
     U.arp(10.0, 12.0, [(10.0, "C"), (11.0, "Am"), (11.5, "Bb")], 0.1)
     U.pads([(10.0, "C"), (11.0, "Am"), (11.5, "Bb"), (12.0, "C")], 12.25, 0.07)
+    U.sparkle(11.47, 0.05, 98)                   # the white-out
+    U.run(11.0, [64, 67, 69, 72, 76, 79, 81, 84], g=0.09, pan=0.25)
     U.roll(11.75, 12.0, S16, 0.3, 0.42)
     U.roll(12.0, 12.19, S16 / 2, 0.44, 0.52)
     U.rise(11.0, 12.2, 0.15, (55, 79))
     U.rcym(12.25, 0.9, 0.22)
-    # 12.25 金丹: the hit, a guzheng gliss up, held D over the 808; hats and a snare fill carry it into the battle
+    # 12.25 金丹: the hit, a guzheng gliss up, held D over the 808; hats and a tom fill carry it into the battle
     U.hit(12.25, 0.8)
     U.tk(12.25, 0.8)
+    U.chant(12.25, "a", 0.18, 50)
     U.gliss([62, 65, 67, 69, 72, 74, 77, 79, 81, 84, 86], 12.3, 0.028, 0.16)
     U.b808(12.25, 0.75, 38, 50)
     U.pads([(12.25, "Dm")], 13.0, 0.08)
     U.add("lead", lp(flute(midi(86), 0.7, "dizi", rng, swell=0.1), 9000), 12.27, 0.22, 0.05)
     for i in range(2, 6):
         U.hh(12.25 + i * S16, 0.12)
-    U.roll(12.75, 13.0, S16 / 2, 0.22, 0.4)
+    U.k(12.75, 0.6)
+    U.fill(12.75, 13.0, 0.36, S16 / 2)
+    U.roll(12.75, 13.0, S16 / 2, 0.18, 0.32)
     # F · 13-17 THE BATTLE (peak): four on the floor, rolling 808, the hook on erhu (an octave up) + dizi,
-    # pipa tremolo, taiko on the downbeats
+    # pipa tremolo, taiko on the downbeats; a crash, a chant and a guzheng run into the second fight at 15.0
     U.hit(13.0, 0.6)
     beat(U, 13.0, 16.875, "four", 1.05, rolls=[(14.75, 15.0, S16 * 2 / 3), (16.5, 16.875, S16 / 2)], clap_g=0.83)
     battle = [(13.0, "Dm"), (14.0, "C"), (15.0, "Bb"), (16.0, "C")]
@@ -338,20 +468,48 @@ def score30_up():
         U.tremolo(m + 12, at + 0.5, at + 1.0, 0.07)
     for at in (13.0, 15.0):
         U.tk(at, 0.6)
+    U.crash(15.0, 0.16)
+    U.chant(15.0, "e", 0.12, 50)
+    U.run(14.5, [69, 72, 74, 77, 79, 81, 84, 86], g=0.09, pan=0.3)
+    U.fill(14.75, 15.0, 0.3, S16 / 2)
+    U.sparkle(15.72, 0.04, 96)                   # the loot
+    U.trill(16.0, 79, 0.5, 0.08)
+    U.fill(16.625, 16.875, 0.34, S16 / 2)
     U.rise(16.0, 16.9, 0.16, (55, 74))
-    # G · 17-21.1 THE BOSS: half time under the stinger (ducked, filtered, the pulse stays), then the build back,
-    # a 1/10 s breath and the big drop on the clash at 21.1
-    beat(U, 17.0, 19.5, "pulse", 0.85)
-    bassline(U, 17.0, 19.5, [(17.0, "Eb"), (19.0, "Dm")], "long")
-    U.pads([(17.0, "Eb"), (19.0, "Dm")], 19.5, 0.06)
-    beat(U, 19.5, 21.0, "half", 0.95, clap_g=0.68)
+    # G · 17-21.1 THE BOSS: a clear half-time groove under the stinger (full-range kick and 808, war-drum doubles,
+    # toms), only lightly ducked; then the build: 16th hats, rolling taiko, chants, the riser, a 1/10 s breath and
+    # the big drop on the clash at 21.1
+    U.hit(17.0, 0.5)
+    beat(U, 17.0, 19.5, "half", 1.05, clap_g=0.68, hat_g=0.17)
+    bassline(U, 17.0, 19.5, [(17.0, "Eb"), (18.0, "Eb"), (19.0, "Dm")], "half")
+    U.pads([(17.0, "Eb"), (19.0, "Dm")], 19.5, 0.05)
+    for at in (17.0, 18.0, 19.0):
+        U.war(at, 0.55)
+    for at in (17.75, 18.75):
+        U.tm(at, 0.42, high=True)
+        U.tm(at + S16, 0.36)
+    U.war(18.5, 0.5)                             # the hawk bursts into colour
+    for k in range(5):
+        U.tk(17.25 + k * BEAT, 0.32)               # the march: a taiko on the off-beats of the half-time
+    U.add("drone", lp(pad([midi(27), midi(39), midi(46)], 2.6, att=0.3, rel=0.3, bright=0.3, rng=rng), 900), 17.0, 0.2, 0.0)
+    beat(U, 19.5, 21.0, "half", 1.0, clap_g=0.72, rolls=[(20.5, 21.0, S16 / 2)])
+    for i in range(12):
+        U.hh(19.5 + i * S16, 0.12, pan=0.3 if i % 2 else 0.1)
     bassline(U, 19.5, 21.0, [(19.5, "Dm"), (20.0, "Eb"), (20.5, "Dm")], "trap")
     U.tremolo(75, 19.5, 20.5, 0.06)
+    for at in (19.5, 20.0):
+        U.war(at, 0.6)
+    for i in range(8):
+        U.tk(20.5 + i * S16 / 2, 0.3 + 0.04 * i)
+    U.chant(20.0, "e", 0.14, 50)
+    U.chant(20.5, "e", 0.17, 52)
     U.roll(20.0, 20.5, S16 * 2, 0.14, 0.2)
-    U.roll(20.5, 20.75, S16, 0.22, 0.28)
-    U.roll(20.75, 21.0, S16 / 2, 0.3, 0.36)
-    U.rise(19.5, 21.0, 0.15, (50, 77))
-    U.rcym(21.1, 1.0, 0.22)
+    U.roll(20.5, 20.75, S16, 0.24, 0.3)
+    U.roll(20.75, 21.0, S16 / 2, 0.32, 0.4)
+    U.fill(20.75, 21.0, 0.4, S16 / 2)
+    U.rise(19.5, 21.0, 0.18, (50, 77))
+    U.rcym(21.1, 1.0, 0.24)
+    U.chant(21.0, "a", 0.2, 50)                  # "ha!" in the breath
     U.hit(21.1, 0.85)
     U.tk(21.1, 0.8)
     beat(U, 21.5, 22.0, "four", 1.0)
@@ -359,6 +517,7 @@ def score30_up():
     U.pads([(21.1, "Dm")], 22.0, 0.08)
     U.lead(21.1, [(0, 7, 81)], 0.3, 0.24, 0.24)
     U.gliss([86, 84, 81, 79, 77, 74, 72, 69], 21.15, 0.03, 0.14)
+    U.fill(21.75, 22.0, 0.3, S16 / 2)
     # H · 22-25 GROW: the hook again in the bright gong mode, four on the floor, bells; the build to the end card
     U.crash(22.0, 0.26)
     grow = [(22.0, "D"), (23.0, "G"), (24.0, "Asus")]
@@ -370,12 +529,18 @@ def score30_up():
     U.pads(grow, 24.94, 0.065)
     for j, m in enumerate((86, 90, 93, 98)):
         U.add("fx", bell(midi(m), 1.6, rng), 22.0 + j * 0.06, 0.05, -0.3 + j * 0.2)
+    U.chant(22.0, "e", 0.12, 50)
+    U.crash(23.5, 0.14)                          # the night sky
+    U.sparkle(23.5, 0.045, 98, 5)
+    U.trill(23.25, 78, 0.25, 0.08, mode="gong")
+    U.run(24.0, [62, 64, 66, 69, 71, 74, 76, 78], g=0.1)
     U.roll(24.5, 24.75, S16, 0.3, 0.38)
     U.roll(24.75, 24.94, S16 / 2, 0.4, 0.5)
+    U.fill(24.5, 24.94, 0.3, S16 / 2)
     U.rise(24.0, 24.94, 0.2, (57, 81))
     U.rcym(25.0, 0.9, 0.2)
     # I · 25-30 END CARD: the hit under the gong, the hook reprised (the signature minor form) resolving home to
-    # D at 28.5; the button at 29.0 rings into the fade
+    # D at 28.5; a crash and a chant on the call to action; the button at 29.0 rings into the fade
     U.hit(25.0, 0.8)
     end = [(25.0, "Dm"), (27.0, "Bb"), (28.0, "C"), (28.5, "Dm")]
     beat(U, 25.0, 28.875, "trap", 0.9, rolls=[(26.75, 27.0, S16 / 2), (28.75, 28.875, S16 / 2)], clap_g=0.68)
@@ -383,22 +548,29 @@ def score30_up():
     U.lead(25.0, HOOK, 0.32, 0.22, 0.24)
     U.arp(25.0, 28.875, end, 0.09)
     U.pads(end, 29.0, 0.065)
-    U.k(29.0, 1.0)
+    U.crash(27.0, 0.16)
+    U.chant(27.0, "e", 0.12, 50)
+    U.fill(26.75, 27.0, 0.3, S16 / 2)
+    U.sparkle(27.3, 0.04, 96)
+    U.fill(28.625, 28.875, 0.3, S16 / 2)
+    U.hit(29.0, 0.8)
     U.crash(29.0, 0.26)
     U.b808(29.0, 1.0, 38, None)
     U.add("pad", saws([midi(m) for m in (50, 57, 62, 69)], 0.9, att=0.005, rel=0.7, lp_hz=3000, rng=rng), 29.0, 0.12, 0.0)
     U.gliss([62, 64, 66, 69, 71, 74, 76, 78, 81, 86], 29.0, 0.025, 0.15)
     U.add("lead", lp(flute(midi(74), 0.9, "dizi", rng, swell=0.0), 9000), 29.0, 0.2, 0.05)
+    U.chant(29.0, "a", 0.14, 50)
     return mixdown(
         U,
         gates=[(2.98, 4.99, 0.0, 0.01, 0.005), (6.875, 7.0, 0.0, 0.006, 0.004),
                (13.0, 16.875, 1.2, 0.01, 0.05), (21.0, 21.1, 0.0, 0.006, 0.004), (24.94, 25.0, 0.0, 0.006, 0.004)],
-        beds_lp=[(0, 650), (2.6, 4200), (2.75, 4200), (2.76, 20000), (5.0, 20000), (5.001, 450), (6.875, 9000), (6.99, 20000),
-                 (16.875, 20000), (17.0, 380), (19.5, 380), (21.0, 9000), (21.1, 20000), (30, 20000)],
+        beds_lp=[(0, 1100), (2.6, 4200), (2.75, 4200), (2.76, 20000), (5.0, 20000), (5.001, 2600), (6.0, 5500), (6.875, 12000),
+                 (6.99, 20000), (16.875, 20000), (17.0, 6500), (18.4, 6500), (18.6, 20000), (30, 20000)],
         beds_hp=[(0, 20), (24.0, 20), (24.94, 600), (25.0, 20), (30, 20)],
         lead_lp=[(0, 3500), (2.6, 9000), (30, 9000)],
         tapestop=(2.72, 3.0),
-        duck=[(17.0, 19.4, 0.36, 0.05, 0.3)],
+        duck=[(17.0, 18.6, 1.55, 0.05, 0.3), (27.9, 29.4, 1.4, 0.4, 0.15)],
+        hush=[(4.0, 4.25, 0.0, 0.004, 0.03)],
         fade_out=(29.25, 30.0),
     )
 
@@ -413,21 +585,33 @@ def score15_up():
     U.arp(0.0, 1.5, [(0.0, "Dm")], 0.1)
     for m in (62, 65, 69, 74):
         U.add("pad", choir(midi(m), 1.7, rng, voices=4, att=0.5, rel=0.2, vowel="a"), 0.0, 0.05, 0.0)
-    U.add("drone", lp(pad([midi(38), midi(45)], 1.3, att=0.7, rel=0.2, bright=0.2, rng=rng), 500), 1.75, 0.16, 0.0)
-    U.add("drone", reverse_swell(pluck(midi(69), 0.8, bright=0.8, tau=0.5, rng=rng)), 2.2, 0.18, -0.2)
-    # 3-5 the build
-    for i in range(2):
-        U.k(3.0 + i * BEAT, 0.5 + 0.06 * i)
-    for at in (4.0, 4.25, 4.5, 4.75):
-        U.k(at, 0.3)
-    U.roll(3.0, 4.0, BEAT, 0.06, 0.1)
-    U.roll(4.0, 4.5, BEAT / 2, 0.1, 0.14)
-    U.roll(4.5, 4.75, S16, 0.15, 0.19)
-    U.roll(4.75, 4.875, S16 / 2, 0.2, 0.24)
-    U.rise(3.0, 4.875, 0.09)
-    U.rcym(5.0, 1.2, 0.2)
-    U.lead(3.0, HOOK, 0.0, 0.0, 0.2, b=16)
-    U.b808(3.0, 1.875, 26, None)
+    U.sparkle(1.18, 0.05, 98)
+    U.chant(1.18, "a", 0.12, 50)
+    # 1.6-3.0 the betrayal: the dark bed, the crack at 2.3, 0.25 s of silence, the heartbeat quickens into 3.0
+    U.dark(1.6, 3.0, crack=2.3, hush=0.25)
+    # 3-5 the build, energetic from the first beat
+    for at in (3.0, 3.5, 3.75):
+        U.k(at, 0.66)
+    for i in range(4):
+        U.k(4.0 + i * BEAT / 2, 0.75)
+    for at in (3.5, 4.5):
+        U.cl(at, 0.45)
+    for i in range(8):
+        U.hh(3.0 + i * BEAT / 2, 0.12)
+    U.roll(3.0, 4.0, BEAT, 0.12, 0.16)
+    U.roll(4.0, 4.5, BEAT / 2, 0.18, 0.24)
+    U.roll(4.5, 4.75, S16, 0.26, 0.32)
+    U.roll(4.75, 4.875, S16 / 2, 0.34, 0.4)
+    U.rise(3.0, 4.875, 0.13)
+    U.rcym(5.0, 1.2, 0.22)
+    U.lead(3.0, HOOK, 0.12, 0.0, 0.24, b=16)
+    bassline(U, 3.0, 4.875, [(3.0, "Dm"), (4.0, "Bb")], "long")
+    U.pads([(3.0, "Dm"), (4.0, "Bb")], 4.875, 0.05)
+    U.crash(3.0, 0.18)
+    U.hit(3.0, 0.45)
+    for i in range(7):
+        U.hh(4.0 + i * S16, 0.1 + 0.01 * i)
+    U.chant(4.875, "e", 0.22, 50)
     # 5.0 the drop through the breakthrough seals (5.22 5.56 5.9, 筑基 6.37); 7.0 金丹
     U.hit(5.0)
     beat(U, 5.0, 6.5, "four", 1.0)
@@ -437,26 +621,47 @@ def score15_up():
     U.lead(5.0, HOOK, 0.32, 0.2, 0.22, b=16)
     U.arp(5.0, 6.5, [(5.0, "Dm"), (6.0, "Bb")], 0.1)
     U.pads([(5.0, "Dm"), (6.0, "Bb"), (6.5, "C")], 7.0, 0.07)
+    U.sparkle(6.37, 0.05, 98)
+    U.run(6.0, [64, 67, 69, 72, 76, 79, 81, 84], g=0.09, pan=0.25)
     U.roll(6.5, 6.75, S16, 0.3, 0.42)
     U.roll(6.75, 6.94, S16 / 2, 0.44, 0.52)
+    U.fill(6.5, 6.75, 0.3)
     U.rise(6.0, 6.94, 0.2, (55, 79))
     U.hit(7.0, 0.8)
     U.tk(7.0, 0.8)
+    U.chant(7.0, "a", 0.18, 50)
     U.gliss([62, 65, 67, 69, 72, 74, 77, 79, 81, 84, 86], 7.05, 0.028, 0.16)
     beat(U, 7.0, 7.875, "four", 1.0)
     bassline(U, 7.0, 8.0, [(7.0, "Dm")], "roll")
     U.lead(7.0, HOOK, 0.3, 0.22, 0.2, a=16, b=24)
     U.pads([(7.0, "Dm")], 8.0, 0.07)
-    # 8-11 the boss: half time under the stinger, the build back, the drop on the clash at 11.0
-    beat(U, 8.0, 9.5, "pulse", 0.85)
-    bassline(U, 8.0, 9.5, [(8.0, "Eb")], "long")
-    U.pads([(8.0, "Eb")], 9.5, 0.06)
-    beat(U, 9.5, 10.9, "half", 0.95, clap_g=0.68)
+    U.fill(7.75, 8.0, 0.34, S16 / 2)
+    # 8-11 the boss: a clear half-time groove under the stinger, the build back, the drop on the clash at 11.0
+    U.hit(8.0, 0.5)
+    beat(U, 8.0, 9.5, "half", 1.05, clap_g=0.68, hat_g=0.17)
+    for k in range(3):
+        U.tk(8.25 + k * BEAT, 0.32)
+    bassline(U, 8.0, 9.5, [(8.0, "Eb"), (9.0, "Dm")], "half")
+    U.pads([(8.0, "Eb")], 9.5, 0.05)
+    for at in (8.0, 9.0):
+        U.war(at, 0.55)
+    U.war(8.85, 0.5)
+    U.tm(8.75, 0.42, high=True)
+    U.add("drone", lp(pad([midi(27), midi(39), midi(46)], 1.7, att=0.3, rel=0.3, bright=0.3, rng=rng), 900), 8.0, 0.2, 0.0)
+    beat(U, 9.5, 10.9, "half", 1.0, clap_g=0.72, rolls=[(10.5, 10.9, S16 / 2)])
+    for i in range(8):
+        U.hh(9.5 + i * S16, 0.12, pan=0.3 if i % 2 else 0.1)
     bassline(U, 9.5, 10.9, [(9.5, "Dm"), (10.0, "Eb"), (10.5, "Dm")], "trap")
+    for at in (9.5, 10.0):
+        U.war(at, 0.6)
+    U.chant(10.0, "e", 0.14, 50)
+    U.chant(10.5, "e", 0.17, 52)
     U.roll(10.0, 10.5, S16, 0.18, 0.25)
-    U.roll(10.5, 10.9, S16 / 2, 0.28, 0.36)
-    U.rise(9.5, 10.9, 0.15, (50, 77))
-    U.rcym(11.0, 1.0, 0.22)
+    U.roll(10.5, 10.9, S16 / 2, 0.28, 0.38)
+    U.fill(10.65, 10.9, 0.4, S16 / 2)
+    U.rise(9.5, 10.9, 0.18, (50, 77))
+    U.rcym(11.0, 1.0, 0.24)
+    U.chant(10.9, "a", 0.2, 50)
     U.hit(11.0, 0.85)
     U.tk(11.0, 0.8)
     beat(U, 11.0, 11.875, "four", 1.0)
@@ -465,6 +670,7 @@ def score15_up():
     U.gliss([86, 84, 81, 79, 77, 74, 72, 69], 11.05, 0.03, 0.14)
     U.pads([(11.0, "Dm")], 12.0, 0.08)
     U.roll(11.75, 11.95, S16 / 2, 0.3, 0.45)
+    U.fill(11.7, 11.95, 0.3, S16 / 2)
     # 12-15 the end card: the hit, the hook's first bar, home to D at 14.0, the fade
     U.hit(12.0, 0.8)
     end = [(12.0, "Dm"), (13.0, "Bb"), (13.5, "C")]
@@ -473,20 +679,25 @@ def score15_up():
     U.lead(12.0, HOOK, 0.32, 0.22, 0.24, b=16)
     U.arp(12.0, 13.875, end, 0.09)
     U.pads(end, 14.0, 0.065)
-    U.k(14.0, 1.0)
+    U.crash(13.0, 0.14)
+    U.chant(13.0, "e", 0.12, 50)
+    U.sparkle(13.2, 0.04, 96)
+    U.hit(14.0, 0.8)
     U.crash(14.0, 0.26)
     U.b808(14.0, 1.0, 38, None)
     U.add("pad", saws([midi(m) for m in (50, 57, 62, 69)], 0.8, att=0.005, rel=0.6, lp_hz=3000, rng=rng), 14.0, 0.12, 0.0)
     U.gliss([62, 64, 66, 69, 71, 74, 76, 78, 81, 86], 14.0, 0.022, 0.15)
     U.add("lead", lp(flute(midi(74), 0.8, "dizi", rng, swell=0.0), 9000), 14.0, 0.2, 0.05)
+    U.chant(14.0, "a", 0.14, 50)
     return mixdown(
         U,
         gates=[(1.58, 2.99, 0.0, 0.01, 0.005), (4.875, 5.0, 0.0, 0.006, 0.004), (6.94, 7.0, 0.0, 0.006, 0.004),
                (10.9, 11.0, 0.0, 0.006, 0.004)],
-        beds_lp=[(0, 650), (1.4, 4200), (1.45, 20000), (3.0, 20000), (3.001, 450), (4.875, 9000), (4.99, 20000),
-                 (7.875, 20000), (8.0, 380), (9.5, 380), (10.9, 9000), (11.0, 20000), (15, 20000)],
+        beds_lp=[(0, 1100), (1.4, 4200), (1.45, 20000), (3.0, 20000), (3.001, 2600), (4.0, 5500), (4.875, 12000), (4.99, 20000),
+                 (7.875, 20000), (8.0, 6500), (8.75, 6500), (8.95, 20000), (15, 20000)],
         lead_lp=[(0, 3500), (1.4, 9000), (15, 9000)],
         tapestop=(1.38, 1.6),
-        duck=[(8.0, 9.4, 0.36, 0.05, 0.25)],
+        duck=[(8.0, 8.95, 1.45, 0.05, 0.25), (13.4, 14.4, 1.3, 0.3, 0.15)],
+        hush=[(2.3, 2.55, 0.0, 0.004, 0.03)],
         fade_out=(14.25, 15.0),
     )

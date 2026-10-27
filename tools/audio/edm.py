@@ -216,3 +216,27 @@ def impact(dur=2.0, rng=None):
 def reverse_swell(x):
     """A reversed copy (cymbal / note) so it swells into the downbeat."""
     return x[::-1].copy()
+
+
+def tom(f0=160, f1=95, dur=0.45, decay=0.18, rng=None):
+    """A floor / rack tom: a pitched body falling from f0 to f1, a stick click, a little skin noise."""
+    rng = rng or np.random.default_rng(0)
+    t = tvec(dur)
+    f = f1 + (f0 - f1) * np.exp(-t / 0.05)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / decay) + 0.25 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * np.exp(-t / (decay * .5))
+    m = int(0.01 * SR)
+    body[:m] += 0.4 * hp(rng.standard_normal(m), 1500) * np.exp(-np.arange(m) / (0.002 * SR))
+    nz = bp(rng.standard_normal(len(t)), 300, 2500) * np.exp(-t / 0.05) * 0.15
+    return _fade_end(np.tanh(1.3 * (body + nz)) / np.tanh(1.3))
+
+
+def heartbeat(g2=0.6, gap=0.14, rng=None):
+    """A heartbeat 'lub-dub': two soft, low, muffled thumps."""
+    rng = rng or np.random.default_rng(0)
+    one = lambda f0: lp(kick(0.32, f0, 38, 0.13, 0.0, 1.4, rng), 260)
+    a, b = one(85), one(72)
+    x = np.zeros(int((gap + 0.34) * SR))
+    x[:len(a)] += a
+    i = int(gap * SR)
+    x[i:i + len(b)] += g2 * b[:len(x) - i]
+    return x

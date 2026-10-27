@@ -6,9 +6,15 @@
 //
 // Times are seconds. A shot draws at local time lt = T - (base ?? t0); ev holds its beats in local seconds, so
 // the 15 s cutdown reuses the same shot code with tighter beats. Cues: [time, sound id, gain dB, pan, options]
-// (options: rate = playback speed, from = start offset into the file, len = max length, fin / fout = fades).
+// (options: rate = playback speed, from = start offset into the file, len = max length, fin / fout = fades;
+// up = upbeat mix only, orch = orchestral mix only, amb = an ambience bed on its own bus that does not duck the music).
+// The 'livelier' pass (2026-10-27) added the U() / AMB() cues: a whoosh or swish on every cut, wipe, whip pan and
+// text slam, a plate hit with a sub drop on each headline plate, sparkles on number pops, ticks while numbers count,
+// and an ambience bed per scene.
 /* eslint-disable no-unused-vars */
 const FPS = 30;
+const U = (o = {}) => Object.assign({ up: 1 }, o);
+const AMB = (o = {}) => Object.assign({ up: 1, amb: 1 }, o);
 
 const BOSS30 = { dim: [0, .35], band: [.15, .6], glow: [.5, .9], sil: [.6, .6], rise: [.6, 1.2], col: [1.5, .6], plate: [1.9, .35], seal: 2.3, head: 1.95 };
 const BOSS15 = { dim: [0, .2], band: [0, .45], glow: [.15, .6], sil: [.2, .4], rise: [.2, .9], col: [.85, .45], plate: [1.15, .3], seal: 1.5, head: 1.2 };
@@ -67,7 +73,7 @@ const CUTS = {
       [4.0, 'shield_break', -2, .1],
       [4.02, 'hit_crit', -8, 0, { rate: .7 }],
       // waking
-      [5.0, 'amb_village', -15, 0, { len: 1.25, fin: .5, fout: .3 }],
+      [5.0, 'amb_village', -15, 0, { len: 1.25, fin: .5, fout: .3, orch: 1 }],
       [5.3, 'trl_breath', -12, 0],
       [6.55, 'trl_whoosh', -9, -.4],
       // cultivate
@@ -114,7 +120,7 @@ const CUTS = {
       [21.1, 'trib_thunder_big', -4, 0],
       [21.86, 'trl_whoosh', -10, .3],
       // grow
-      [22.0, 'amb_fire', -16, .4, { len: 1.6, fin: .2, fout: .4 }],
+      [22.0, 'amb_fire', -16, .4, { len: 1.6, fin: .2, fout: .4, orch: 1 }],
       [22.24, 'ui_stamp', -8, -.3],
       ...[.22, .82].map((t) => [22 + t, 'forge_hammer', 5, -.35]),
       [22.32, 'loot_immortal', -5, -.3],
@@ -128,6 +134,36 @@ const CUTS = {
       [25.25, 'map_gong', 0, 0],
       [25.6, 'ui_stamp', -4, -.2],
       [27.15, 'ui_stamp', -8, 0],
+      // ---- livelier (upbeat mix): the hook's calligraphy, punch-ins, the cut to the close-up, 天下第一 lands
+      [0.35, 'trl_brush', -8, -.2, U()], [0.75, 'trl_brush', -9, .2, U()], [1.25, 'trl_swish', -9, .1, U()],
+      [1.62, 'trl_brush', -9, -.2, U()], [2.0, 'trl_brush', -9, .2, U()], [2.25, 'trl_sparkle', -10, .3, U()],
+      // betrayal: a reversed whoosh into the stab, the blade's glint, a reversed whoosh into the waking
+      [2.3, 'trl_whoosh_in', -10, 0, U()], [3.55, 'trl_swish', -12, .3, U()], [4.3, 'trl_whoosh_in', -12, 0, U()],
+      // waking: birds at the hut, the punch-in, the cut, "But I remember everything" slams in word by word
+      [5.0, 'amb_village', -17, 0, AMB({ len: 5.0, fin: .4, fout: .6 })], [5.85, 'trl_swish', -10, -.2, U()],
+      [5.95, 'trl_whoosh', -11, .3, U()], [6.03, 'trl_swish', -11, .2, U()], [6.17, 'trl_swish', -13, -.2, U()], [6.36, 'trl_plate_hit', -13, 0, U()],
+      // CULTIVATE: the plate, the qi hum, a sparkle on each Qi number, ticks while the time-lapse counts up
+      [7.1, 'trl_plate_hit', -5, 0, U()], [7.0, 'trl_qi_hum', -12, 0, AMB({ fin: .3, fout: .5 })],
+      ...[[7.86, -12], [8.26, -12], [8.75, -11], [9.32, -9], [9.66, -6]].map(([t, db], i) => [t, 'trl_sparkle', db, i % 2 ? -.3 : .3, U()]),
+      [8.55, 'trl_ticks', -12, -.2, U()], [9.1, 'trl_ticks', -11, .2, U()],
+      // BREAK THROUGH: the ink wipe, the plate, a thunder rumble bed, a reversed whoosh into the white-out
+      [9.55, 'trl_whoosh', -11, -.3, U()], [10.03, 'trl_plate_hit', -5, 0, U()], [10.0, 'trl_rumble', -8, 0, AMB({ len: 3.0, fout: .6 })],
+      [10.77, 'trl_whoosh_in', -12, 0, U()], [11.47, 'trl_sparkle', -9, 0, U()],
+      // MASTER COMBAT ARTS: the plate, bamboo then the moonlit lake, sparkles on the damage numbers, ticks on the counter
+      [13.08, 'trl_plate_hit', -5, 0, U()], [13.0, 'amb_bamboo', -16, 0, AMB({ len: 2.1, fin: .2, fout: .3 })], [15.0, 'amb_lake_night', -15, 0, AMB({ len: 2.0, fin: .2, fout: .3 })],
+      [13.53, 'trl_sparkle', -11, .5, U()], [13.68, 'trl_sparkle', -11, .2, U()], [13.83, 'trl_sparkle', -7, .4, U()],
+      [15.44, 'trl_sparkle', -9, .3, U()], [15.55, 'trl_sparkle', -11, .6, U()], [16.3, 'trl_ticks', -11, .5, U()],
+      // the boss: a reversed whoosh into the dissolve, wind and thunder at Thunder Peak, the hawk's screech as it
+      // bursts into colour, the DEFEAT LEGENDARY BOSSES plate, a sparkle on 42.7K
+      [16.3, 'trl_whoosh_in', -11, 0, U()], [17.0, 'amb_storm', -13, 0, AMB({ len: 4.2, fin: .3, fout: .5 })],
+      [18.5, 'trl_hawk_screech', -5, .1, U()], [18.95, 'trl_plate_hit', -5, 0, U()], [21.2, 'trl_sparkle', -7, .3, U()],
+      // GROW STRONGER / EVEN WHILE YOU SLEEP: the plates, forge fire, the dissolve, night crickets into a dawn chime, ticks
+      [22.08, 'trl_plate_hit', -6, 0, U()], [22.0, 'amb_fire', -15, .4, AMB({ len: 1.6, fin: .2, fout: .4 })],
+      [23.35, 'trl_whoosh', -11, .2, U()], [23.58, 'trl_plate_hit', -6, 0, U()], [23.5, 'trl_crickets', -14, 0, AMB()],
+      [23.8, 'trl_ticks', -12, -.2, U()], [24.3, 'trl_ticks', -13, .2, U()], [24.45, 'trl_dawn_chime', -10, 0, U()],
+      // end card: the title lands, the tagline, the call to action, the badge
+      [25.75, 'trl_swish', -10, 0, U()], [25.8, 'trl_plate_hit', -9, 0, U()], [26.4, 'trl_swish', -13, .2, U()],
+      [26.95, 'trl_swish', -11, -.1, U()], [27.3, 'trl_sparkle', -9, 0, U()],
     ],
     score: 'trl_score_30s',
   },
@@ -190,6 +226,15 @@ const CUTS = {
       [12.15, 'map_gong', 0, 0],
       [12.3, 'ui_stamp', -4, -.2],
       [13.15, 'ui_stamp', -8, 0],
+      // ---- livelier (upbeat mix)
+      ...[.1, .32, .62, .96].map((t, i) => [t, 'trl_brush', -8 - (i % 2), i % 2 ? .2 : -.2, U()]), [1.18, 'trl_sparkle', -10, .3, U()],
+      [0.9, 'trl_whoosh_in', -10, 0, U()], [2.0, 'trl_swish', -12, .3, U()], [2.3, 'trl_whoosh_in', -12, 0, U()],
+      [3.0, 'amb_village', -17, 0, AMB({ len: 2.0, fin: .3, fout: .5 })], [3.35, 'trl_swish', -10, -.2, U()], [3.45, 'trl_whoosh', -11, .3, U()],
+      [3.53, 'trl_swish', -11, .2, U()], [3.67, 'trl_swish', -13, -.2, U()], [3.86, 'trl_plate_hit', -13, 0, U()],
+      [5.02, 'trl_plate_hit', -5, 0, U()], [5.0, 'trl_rumble', -8, 0, AMB({ len: 3.0, fout: .6 })], [5.67, 'trl_whoosh_in', -12, 0, U()], [6.37, 'trl_sparkle', -9, 0, U()],
+      [8.0, 'amb_storm', -13, 0, AMB({ len: 3.2, fin: .2, fout: .5 })], [8.85, 'trl_hawk_screech', -5, .1, U()], [9.2, 'trl_plate_hit', -5, 0, U()],
+      [11.1, 'trl_sparkle', -7, .3, U()],
+      [12.35, 'trl_swish', -10, 0, U()], [12.4, 'trl_plate_hit', -9, 0, U()], [12.7, 'trl_swish', -13, .2, U()], [12.95, 'trl_swish', -11, -.1, U()], [13.2, 'trl_sparkle', -9, 0, U()],
     ],
     score: 'trl_score_15s',
   },
