@@ -155,11 +155,13 @@ class _Cord extends CustomPainter {
 }
 
 /// The whole scroll of F03 / F05: cord, top rod at 56, paper 66..776, bottom rod at 770.
-List<Widget> hangingScroll({bool cord = true}) => [
+/// [paper]: how far the scroll is unrolled (the board's 710; shorter when the content is short, so the
+/// scroll never shows an empty stretch).
+List<Widget> hangingScroll({bool cord = true, double paper = 710}) => [
       if (cord) const Positioned(left: 0, top: 0, child: IgnorePointer(child: ScrollCord())),
-      const Positioned(left: 26, top: 66, child: ScrollPaper(height: 710)),
+      Positioned(left: 26, top: 66, child: ScrollPaper(height: paper)),
       const Positioned(left: 14, top: 56, child: ScrollRod()),
-      const Positioned(left: 14, top: 770, child: ScrollRod()),
+      Positioned(left: 14, top: 60 + paper, child: const ScrollRod()),
     ];
 
 // ------------------------------------------------------------------ boxes and cells

@@ -38,12 +38,14 @@ class F51JadePacks extends StatelessWidget {
       Positioned(left: 28, top: 214, child: KitRibbon(t.shFirstBuyRibbon, width: 334, fontSize: 14)),
       for (final (i, id) in small.indexed)
         shopCard(pos[i].$1, pos[i].$2, 177, 166, [
+          // art, amount and bonus sit as one block centred above the price; without a bonus line the block
+          // drops by half its height. The first-buy tag hangs on the card's top edge, clear of the art.
           for (final a in art[id]!)
-            Positioned(left: a.$3, top: -2 + a.$4, child: KitImage(Art.ui(a.$1), width: a.$2, height: a.$2, dropShadow: const Offset(0, 3), dropColor: K.shadow50)),
-          Positioned(left: -4, top: 8, child: packTag(id)),
-          Positioned(left: 0, right: 0, top: 52, child: _amount(fmtInt(products[id]!.jade), t.shJadeWord, 21, 11)),
+            Positioned(left: a.$3, top: -4 + a.$4 + _drop(id), child: KitImage(Art.ui(a.$1), width: a.$2, height: a.$2, dropShadow: const Offset(0, 3), dropColor: K.shadow50)),
+          Positioned(left: -4, top: -13, child: packTag(id)),
+          Positioned(left: 0, right: 0, top: 50 + _drop(id), child: _amount(fmtInt(products[id]!.jade), t.shJadeWord, 21, 11)),
           if (products[id]!.bonus > 0)
-            Positioned(left: 0, right: 0, top: 77, child: Center(child: KitChip(t.shBonus(fmtInt(products[id]!.bonus)), color: K.jade1, size: 10.5))),
+            Positioned(left: 0, right: 0, top: 75, child: Center(child: KitChip(t.shBonus(fmtInt(products[id]!.bonus)), color: K.jade1, size: 10.5))),
           Positioned(left: 10, right: 10, bottom: 0, child: priceButton(ShopActions.price(id), () => ShopActions.buy(g, t, id), width: 133, height: 42,
               size: 15, semantics: t.shPackLabel(fmtInt(g.sim.jadeForPack(id)), ShopActions.price(id)))),
         ]),
@@ -65,6 +67,8 @@ class F51JadePacks extends StatelessWidget {
       Positioned(left: 0, top: 820, child: c.footer(c.billed)),
     ]));
   }
+
+  double _drop(String id) => products[id]!.bonus > 0 ? 0 : 12;
 
   Widget _amount(String n, String word, double size, double small, {bool center = true}) => Row(
         mainAxisAlignment: center ? MainAxisAlignment.center : MainAxisAlignment.start,

@@ -156,7 +156,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
         _bodyBtn(t, true),
       ])),
       // what is worn
-      Positioned(right: -10, top: 6, width: 94, child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+      Positioned(right: 6, top: 8, width: 90, child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Container(height: 22, padding: const EdgeInsets.fromLTRB(6, 1, 6, 0), alignment: Alignment.center,
             decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
             child: Text(t.cosWearing.toUpperCase(), style: lbl(color: K.goldEdge).copyWith(fontSize: 9))),

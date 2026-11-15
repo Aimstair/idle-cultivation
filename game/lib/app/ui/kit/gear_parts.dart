@@ -290,7 +290,7 @@ class BtnBox extends StatelessWidget {
       child: SizedBox(width: width, height: height, child: Stack(children: [
         Positioned.fill(child: NineSlice(asset: f.path, slice: f.slice, border: EdgeInsets.symmetric(vertical: v, horizontal: side))),
         Positioned.fill(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: child)))),
+            child: onBtnFace(Center(child: FittedBox(fit: BoxFit.scaleDown, child: child)), v))),
       ])),
     );
   }

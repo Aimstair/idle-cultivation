@@ -126,7 +126,8 @@ class F64Tutorial extends StatelessWidget {
       Positioned(left: 14, top: 94, child: St.thin(t.tuCounter(step.index + 1, 6), size: 11, color: K.goldEdge)),
 
       // coach mark
-      Positioned(left: 26, top: sp.coachTop, child: _Coach(sp, t, onNext: info ? d?.next : null)),
+      // the card grew by _Coach.pad for its inner padding: a card pointing down keeps its arrow in place
+      Positioned(left: 26, top: sp.coachTop - (sp.arrowDown ? _Coach.pad : 0), child: _Coach(sp, t, onNext: info ? d?.next : null)),
     ]));
   }
 
@@ -138,22 +139,26 @@ class _Coach extends StatelessWidget {
   final L10n t;
   final VoidCallback? onNext;
   const _Coach(this.sp, this.t, {this.onNext});
+
+  /// Extra height for the inner padding (the copy used to run into the parchment's border).
+  static const pad = 16.0;
+
   @override
-  Widget build(BuildContext context) => FrameBox(Frame.parch, width: 338, height: sp.coachHeight, child: Stack(clipBehavior: Clip.none, children: [
+  Widget build(BuildContext context) => FrameBox(Frame.parch, width: 338, height: sp.coachHeight + pad, child: Stack(clipBehavior: Clip.none, children: [
         if (sp.arrowX != null)
           Positioned(left: sp.arrowX! - 26 - 18 - 13, top: sp.arrowDown ? null : -14, bottom: sp.arrowDown ? -14 : null,
               child: CustomPaint(size: const Size(26, 14), painter: _Arrow(sp.arrowDown))),
-        Positioned(right: -4, top: -5, child: PaperSeal(sp.seal, size: 34)),
-        Positioned(left: -2, top: -10, child: Text(sp.label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-        Positioned(left: -2, top: 4, right: 30, child: Text(sp.title, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
+        Positioned(right: 2, top: 2, child: PaperSeal(sp.seal, size: 34)),
+        Positioned(left: 4, top: 2, child: Text(sp.label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
+        Positioned(left: 4, top: 16, right: 42, child: Text(sp.title, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
             style: baloo(18, color: K.ink))),
-        Positioned(left: -2, right: 28, top: 30, child: RichLine(sp.body, strong: K.ink, style: nunito(11.5, color: K.ink, height: 1.3))),
-        if (sp.foot != null && onNext == null) Positioned(left: -2, bottom: -4, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),
+        Positioned(left: 4, right: 40, top: 42, child: RichLine(sp.body, strong: K.ink, style: nunito(11.5, color: K.ink, height: 1.3))),
+        if (sp.foot != null && onNext == null) Positioned(left: 4, bottom: 2, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),
         if (onNext != null)
-          Positioned(right: 0, bottom: -6, child: BtnBox(tone: BtnTone.primary, width: 112, height: 40, side: 14, onTap: onNext, semantics: t.tuGotIt,
+          Positioned(right: 2, bottom: 0, child: BtnBox(tone: BtnTone.primary, width: 112, height: 40, side: 14, onTap: onNext, semantics: t.tuGotIt,
               child: St(t.tuGotIt, size: 14))),
         if (sp.foot != null && onNext != null)
-          Positioned(left: -2, bottom: 6, right: 120, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),
+          Positioned(left: 4, bottom: 10, right: 124, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),
       ]));
 }
 

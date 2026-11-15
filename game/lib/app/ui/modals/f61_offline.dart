@@ -37,6 +37,9 @@ class _F61OfflineState extends State<F61Offline> {
     final s = g.state;
     final full = s.qi >= s.qiMax - 1e-6;
     final lines = _lines(t);
+    // the actions follow the info lines (0-3 of them) and the window ends under the footer: no empty band
+    final actTop = 356 + 28.0 * lines.length + 8;
+    final footTop = actTop + 68;
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       const Positioned.fill(child: ColoredBox(color: Color(0xB8100608))),
       // the chest reveal
@@ -54,12 +57,19 @@ class _F61OfflineState extends State<F61Offline> {
       const Positioned.fill(child: IgnorePointer(child: MoteLayer([Mote.jade(170, 120, 0), Mote(200, 110, .9), Mote.jade(228, 124, 1.8), Mote(152, 104, 2.7),
         Mote.jade(244, 100, 3.4)], period: 4.2, size: 6))),
       // the report
-      Positioned(left: 12, top: 150, width: 366, height: 584, child: KitWindow(child: Stack(clipBehavior: Clip.none, children: [
-        const Positioned(left: -6, top: -8, child: Seal('闭关', size: 46, fontSize: 18)),
-        Positioned(left: 50, top: -4, child: St(t.lfWelcomeBack, size: 18)),
-        Positioned(left: 50, top: 18, child: RichLineLite(
-            sum.routineName == null ? t.lfAwayFor(fmtSpan(t, sum.awaySeconds)) : t.lfAwayRoutine(fmtSpan(t, sum.awaySeconds), sum.routineName!),
-            maxLines: 1, style: nunito(11, color: K.muted, height: 1.2))),
+      Positioned(left: 12, top: 150, width: 366, height: footTop + 30 + 44, child: KitWindow(child: Stack(clipBehavior: Clip.none, children: [
+        // seal + title as one group, centred on the chest's axis (the window's centre)
+        Positioned(left: 0, right: 0, top: -8, child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Seal('闭关', size: 46, fontSize: 18),
+          const SizedBox(width: 10),
+          Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            St(t.lfWelcomeBack, size: 18),
+            const SizedBox(height: 4),
+            RichLineLite(
+                sum.routineName == null ? t.lfAwayFor(fmtSpan(t, sum.awaySeconds)) : t.lfAwayRoutine(fmtSpan(t, sum.awaySeconds), sum.routineName!),
+                maxLines: 1, style: nunito(11, color: K.muted, height: 1.2)),
+          ]),
+        ]))),
         Positioned(left: 0, top: 46, child: Text(t.lfHowTimeBurned.toUpperCase(), style: lbl())),
         Positioned(left: 0, top: 58, width: 322, height: 74, child: _Incense(sum: sum, t: t, retreatPct: s.retreatPct)),
         // grown tiles
@@ -83,7 +93,7 @@ class _F61OfflineState extends State<F61Offline> {
         ])))),
         for (final (i, l) in lines.indexed) Positioned(left: 0, top: 356 + 28.0 * i, width: 322, child: l),
         // actions
-        Positioned(left: 0, top: 446, child: BtnBox(
+        Positioned(left: 0, top: actTop, child: BtnBox(
           width: 150,
           height: 60,
           semantics: t.lfCollect,
@@ -94,8 +104,8 @@ class _F61OfflineState extends State<F61Offline> {
             St(t.lfCollect, size: 17),
           ]),
         )),
-        Positioned(left: 158, top: 446, child: _doubleButton(t)),
-        Positioned(left: 0, top: 514, width: 322, child: Text(t.lfOfflineFooter, textAlign: TextAlign.center,
+        Positioned(left: 158, top: actTop, child: _doubleButton(t)),
+        Positioned(left: 0, top: footTop, width: 322, child: Text(t.lfOfflineFooter, textAlign: TextAlign.center,
             style: nunito(10, color: K.dim, height: 1.2))),
       ]))),
     ]));

@@ -27,6 +27,12 @@ void applyModalFixture(GameController g, GameState st, String board) {
       sim.addItem('heart_calming_pill', count: 2);
       sim.setChancePill(0, 'heart_calming_pill');
       q.open('F03');
+    case 'F03Q': // a gate without a roll (QC 9 -> Qi Sea): the compact scroll
+      st
+        ..realm = 1
+        ..level = 9
+        ..qi = 11.6e3 * Balance.unit;
+      q.open('F03');
     case 'F04':
       _gc4(st);
       st.qi = 290e3 * Balance.unit;

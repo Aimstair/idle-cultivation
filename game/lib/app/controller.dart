@@ -194,7 +194,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // the retreat, the way back, the boss entrance and Battle's toasts, held at &fxAt= (vm/m1_fixture.dart)
     'F10R': 'm1:F10R', 'F10W': 'm1:F10W', 'F02R': 'm1:F02R', 'F02K': 'm1:F02K', 'F01R': 'm1:F01R', 'F10B': 'm1:F10B', 'F10T': 'm1:F10T',
     // the modal boards (ui/vm/modal_fixtures.dart)
-    'F03': 'm:F03', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
+    'F03': 'm:F03', 'F03Q': 'm:F03Q', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
     'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71', 'F71B': 'm:F71B', 'F71C': 'm:F71C', 'F71D': 'm:F71D',
     'F30': 'equipment',
     // life skills, Rebirth, Routine, Offline return (ui/vm/life_fixture.dart)

@@ -204,7 +204,16 @@ enum Frame {
   final EdgeInsets slice, border;
   const Frame(this.asset, this.slice, this.border);
   String get path => Art.ui(asset);
+  bool get isBtn => asset.startsWith('kit/controls/btn_');
 }
+
+/// The `.btn` plaques' lacquer face is not centred on the plate: it spans 3-39 of the 48 units with the
+/// plinth below it (9-slice 18), so content centred on the box sits [v]/6 low on the face ([v] = the
+/// on-screen vertical border); the `.st` 3 px drop adds another .75 optically.
+double btnFaceLift(double v) => v / 6 + .75;
+
+/// [child] moved up onto the button face (paint only; the layout stays as the boards place it).
+Widget onBtnFace(Widget child, double v) => Transform.translate(offset: Offset(0, -btnFaceLift(v)), child: child);
 
 /// A kit frame around [child]: `FrameBox(Frame.card, child: ...)` is a `<div class="card">`.
 class FrameBox extends StatelessWidget {
@@ -215,5 +224,6 @@ class FrameBox extends StatelessWidget {
   const FrameBox(this.frame, {super.key, this.child, this.padding = EdgeInsets.zero, this.width, this.height});
   @override
   Widget build(BuildContext context) => NineSlice(asset: frame.path, slice: frame.slice, border: frame.border,
-      padding: padding, width: width, height: height, child: child);
+      padding: padding, width: width, height: height,
+      child: child == null || !frame.isBtn ? child : onBtnFace(child!, frame.border.top));
 }

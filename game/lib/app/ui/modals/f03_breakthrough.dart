@@ -43,13 +43,18 @@ class F03Breakthrough extends StatelessWidget {
     final tribLabel = tribName ?? (target.tribulation == 'trib2' ? 'II · Six-Strike Lightning' : null);
     final hpMax = sim.hpMaxEff;
     final from = realmLevel(s.realm, s.level);
+    // without a roll (tutorial gates) there is no fail line, no helpers and no chance footer: the action
+    // follows the consequences and the scroll unrolls only that far
+    final top2 = pill == null ? 404.0 : 446.0;
+    final plaqueTop = roll != null ? 598.0 : top2 + 52 + (tribLabel != null ? 48 : 0);
+    final paper = roll != null ? 710.0 : plaqueTop + 62 + 30 - 66;
 
     return SizedBox(
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
         const ModalDim(Color(0xB8100608)),
-        ...hangingScroll(),
+        ...hangingScroll(paper: paper),
         closeAt(322, 76, () => closeModal(g, e), t.mClose),
 
         // header
@@ -116,7 +121,7 @@ class F03Breakthrough extends StatelessWidget {
         ])),
 
         // consequences
-        Positioned(left: 44, right: 44, top: pill == null ? 404 : 446, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Positioned(left: 44, right: 44, top: top2, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (roll != null)
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               KitImage(Art.ui('kit/rarity/stat_breakthrough'), width: 22, height: 22),
@@ -158,7 +163,7 @@ class F03Breakthrough extends StatelessWidget {
         ])),
 
         // the action
-        Positioned(left: 44, top: 598, child: ActionPlaque(
+        Positioned(left: 44, top: plaqueTop, child: ActionPlaque(
           width: 302,
           height: 62,
           glyph: t.breakthroughGlyph,
@@ -184,8 +189,9 @@ class F03Breakthrough extends StatelessWidget {
                 const SizedBox(width: 34),
                 _chanceSlot(t, 1),
               ])),
-        Positioned(left: 0, right: 0, top: 750, child: Center(child: Text(t.btChanceFooter.toUpperCase(),
-            style: lbl(color: K.ink2, size: 9.5)))),
+        if (roll != null)
+          Positioned(left: 0, right: 0, top: 750, child: Center(child: Text(t.btChanceFooter.toUpperCase(),
+              style: lbl(color: K.ink2, size: 9.5)))),
       ]),
     );
   }

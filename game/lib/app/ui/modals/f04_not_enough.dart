@@ -140,7 +140,7 @@ class F04NotEnough extends StatelessWidget {
             sink: 4,
             semantics: qi ? t.neTryLabelQi : t.neTryLabelHp,
             child: NineSlice(asset: Frame.btnRed.path, slice: Frame.btnRed.slice, border: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                width: 140, height: 44, child: Center(child: St(t.neTryAnyway, size: 14))),
+                width: 140, height: 44, child: onBtnFace(Center(child: St(t.neTryAnyway, size: 14)), 12)),
           )),
           const SizedBox(width: 10),
           SizedBox(width: 150, child: Text(qi ? t.neTryNoteQi : t.neTryNoteHp, style: nunito(11, color: K.muted, height: 1.2))),
