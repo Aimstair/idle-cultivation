@@ -8699,4 +8699,17 @@ class L10nEn extends L10n {
 
   @override
   String get shAdNone => 'No ad available right now. Try again soon.';
+
+  @override
+  String get sePrivacyBody =>
+      'Read how we handle your data, or change which ad purposes you allow.';
+
+  @override
+  String get seAdChoices => 'Ad privacy choices';
+
+  @override
+  String get seReadPolicy => 'Read the policy';
+
+  @override
+  String get seOpenFailed => 'Could not open the page';
 }

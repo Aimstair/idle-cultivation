@@ -4413,5 +4413,13 @@
   "seCancel": "Cancel",
   "@seCancel": {"description": "F67 account (cloud save, delete account)"},
   "shAdNone": "No ad available right now. Try again soon.",
-  "@shAdNone": {"description": "Lane row when a rewarded ad could not load (no fill, offline, no consent)"}
+  "@shAdNone": {"description": "Lane row when a rewarded ad could not load (no fill, offline, no consent)"},
+  "sePrivacyBody": "Read how we handle your data, or change which ad purposes you allow.",
+  "@sePrivacyBody": {"description": "F67 privacy links"},
+  "seAdChoices": "Ad privacy choices",
+  "@seAdChoices": {"description": "F67 privacy links"},
+  "seReadPolicy": "Read the policy",
+  "@seReadPolicy": {"description": "F67 privacy links"},
+  "seOpenFailed": "Could not open the page",
+  "@seOpenFailed": {"description": "F67 privacy links"}
 }

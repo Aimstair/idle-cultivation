@@ -15,7 +15,9 @@ import '../../../core/sim.dart';
 import '../../../core/state/save_codec.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../services/account.dart';
+import '../../services/ads.dart';
 import '../../services/prefs.dart';
 import '../../services/save_code.dart';
 import '../kit/kit.dart';
@@ -34,9 +36,26 @@ class F67Settings extends StatefulWidget {
 class _F67SettingsState extends State<F67Settings> {
   String? exportCode;
   CloudSave? found; // a Google sign-in found an existing save: load it?
-  bool confirmDelete = false, busy = false;
+  bool confirmDelete = false, busy = false, privacySheet = false;
   GameController get g => widget.g;
   Account get acc => Account.i;
+
+  static const _site = 'https://aimstair.app/idlecultivation';
+
+  Future<void> _open(String path) async {
+    g.audio.sfx('ui_tap');
+    final ok = await launchUrl(Uri.parse('$_site/$path'), mode: LaunchMode.externalApplication);
+    if (!ok && mounted) _note(L10n.of(context).seOpenFailed);
+  }
+
+  /// Privacy: straight to the policy, or a choice with Ad privacy choices where Google requires it (GDPR).
+  Future<void> _privacy() async {
+    if (await Ads.current.privacyOptionsRequired()) {
+      if (mounted) setState(() => privacySheet = true);
+    } else {
+      await _open('privacy');
+    }
+  }
 
   void _note(String text) => g.modals.addRow(LaneRow('notice', text, icon: 'gift'));
 
@@ -154,9 +173,9 @@ class _F67SettingsState extends State<F67Settings> {
                 }))),
             _row(null, t.seRestore, _value(t.seCheck, () => ShopActions.restore(g, t))),
             SizedBox(height: 26, child: Row(children: [
-              _link(t.sePrivacy, () => soon(context, g, t.sePrivacy)),
+              _link(t.sePrivacy, _privacy),
               Text('  ·  ', style: nunito(11.5, color: K.dim)),
-              _link(t.seTerms, () => soon(context, g, t.seTerms)),
+              _link(t.seTerms, () => _open('terms')),
               Text('  ·  ', style: nunito(11.5, color: K.dim)),
               _link(t.seCredits, () => soon(context, g, t.seCredits)),
               const Spacer(),
@@ -218,6 +237,17 @@ class _F67SettingsState extends State<F67Settings> {
                     child: St(t.seCancel, size: 14)),
                 BtnBox(tone: busy ? BtnTone.off : BtnTone.red, width: 150, height: 44, onTap: busy ? null : () => _delete(t),
                     semantics: t.seDeleteConfirm, child: St(t.seDeleteConfirm, size: 14)),
+              ])),
+          if (privacySheet) Positioned.fill(child: _Sheet(seal: '私', title: t.sePrivacy, body: t.sePrivacyBody, t: t,
+              onClose: () => setState(() => privacySheet = false), actions: [
+                BtnBox(tone: BtnTone.dark, width: 150, height: 44, semantics: t.seAdChoices, onTap: () {
+                  setState(() => privacySheet = false);
+                  Ads.current.showPrivacyOptions();
+                }, child: St(t.seAdChoices, size: 13.5)),
+                BtnBox(tone: BtnTone.primary, width: 150, height: 44, semantics: t.seReadPolicy, onTap: () {
+                  setState(() => privacySheet = false);
+                  _open('privacy');
+                }, child: St(t.seReadPolicy, size: 13.5)),
               ])),
           toastLane(g, top: 120),
         ]));

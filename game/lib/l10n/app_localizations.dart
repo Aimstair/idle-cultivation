@@ -13382,6 +13382,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'No ad available right now. Try again soon.'**
   String get shAdNone;
+
+  /// F67 privacy links
+  ///
+  /// In en, this message translates to:
+  /// **'Read how we handle your data, or change which ad purposes you allow.'**
+  String get sePrivacyBody;
+
+  /// F67 privacy links
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get seAdChoices;
+
+  /// F67 privacy links
+  ///
+  /// In en, this message translates to:
+  /// **'Read the policy'**
+  String get seReadPolicy;
+
+  /// F67 privacy links
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the page'**
+  String get seOpenFailed;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
