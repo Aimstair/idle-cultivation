@@ -44,7 +44,11 @@ extension SimDungeon on Sim {
   void _dinc(String k) => daily[k] = _dn(k) + 1;
 
   // ------------------------------------------------------------------ entries
-  bool dungeonUnlocked(String id) => s.realm >= dungeonById(id).unlockRealm;
+  /// False for ids that are not M1 dungeons (the M2 cards on F17 have no content yet).
+  bool dungeonUnlocked(String id) {
+    final d = dungeons.where((d) => d.id == id).firstOrNull;
+    return d != null && s.realm >= d.unlockRealm;
+  }
 
   /// A tier opens at its realm/level once the previous tier has been cleared.
   bool dungeonTierOpen(String id, int tier) {
