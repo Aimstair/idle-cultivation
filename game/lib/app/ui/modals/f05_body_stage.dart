@@ -43,6 +43,8 @@ class F05BodyStage extends StatelessWidget {
     }
     final healN = sim.count(healingPill);
     final trainWait = waitParts(sim.secondsToHp(hpMax)); // to full HP, not to the (hidden) cost
+    // the sealed gate (Golden Body 9): a short materials box and no rule, so the scroll rolls up
+    final up1 = sealed ? 88.0 : 0.0, up = sealed ? 88.0 + 72 : 0.0;
 
     return SizedBox(
       width: 390,
@@ -62,22 +64,24 @@ class F05BodyStage extends StatelessWidget {
               }),
           ]);
         }))),
-        ...hangingScroll(paper: 620),
+        ...hangingScroll(paper: 620 - up),
         closeAt(322, 76, () => closeModal(g, e), t.mClose),
 
         // the stage gate charging behind its seal, in the Train violet (kit/ambient.dart)
         if (!sealed) const Positioned(left: 20, top: 62, child: SealCharge(size: 104, glow: Color(0xFFC9BEFF), ring: Color(0xFF6E5AC0))),
-        Positioned(left: 42, top: 84, child: PaperSeal(sealed ? bodyHanzi(s.bodyStage + 1) : next.hanzi.isEmpty ? bodyHanzi(s.bodyStage + 1) : next.hanzi, size: 60)),
+        Positioned(left: 42, top: 84, child: PaperSeal(bodyHanzi(s.bodyStage + 1), size: 60)),
         Positioned(left: 114, top: 82, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Lbl(t.bsTitle, color: K.ink2, drop: false),
           const SizedBox(height: 2),
-          Text(next.name, style: baloo(27, color: K.ink, height: 1.05)),
+          SizedBox(width: 200, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: Text(next.name, maxLines: 1, style: baloo(27, color: K.ink, height: 1.05)))),
           const SizedBox(height: 3),
-          Text(t.btFromTo('${cur.name} 9', '${next.name} 1'), style: inkStyle(12, color: K.ink2, height: 1.05)),
+          SizedBox(width: 200, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: Text(t.btFromTo('${cur.name} 9', '${next.name} 1'), maxLines: 1, style: inkStyle(12, color: K.ink2, height: 1.05)))),
         ])),
 
         // STEP 1 · materials (the HP check is gone: F09)
-        Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 154, children: [
+        Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 154 - up1, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.bsStep2, color: K.ink2, drop: false)),
           if (sealed) Positioned(left: 12, right: 12, top: 30, child: Text(sim.bodyBlockedReason ?? '', style: inkStyle(12))),
           for (final (i, m) in mats.entries.indexed)
@@ -85,19 +89,33 @@ class F05BodyStage extends StatelessWidget {
         ])),
 
         // STEP 2 · what changes
-        Positioned(left: 40, top: 318, child: ParchBox(width: 310, height: 94, children: [
+        Positioned(left: 40, top: 318 - up1, child: ParchBox(width: 310, height: sealed ? 66 : 94, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.bsStep3, color: K.ink2, drop: false)),
-          Positioned(left: 10, right: 10, top: 27, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            _pchip('kit/rarity/stat_def', t.bsDefMult(cur.defMult.toStringAsFixed(1))),
-            const SizedBox(width: 6),
-            _pchip('kit/rarity/stat_hp', null, rich: (t.bsMaxHp, fmtNum(hpAfter))),
-            if (next.temperBonus > 0) ...[const SizedBox(width: 6), _pchip('kit/rarity/stat_tempering', pctPlus(next.temperBonus))],
-          ])),
-          Positioned(left: 12, right: 12, top: 61, child: Text(
-              next.id == 'silver' ? '${t.bsVisualSilver} ${t.bsLeftStays}' : t.bsLeftStays, style: inkStyle(11, color: K.ink2, height: 1.2))),
+          if (sealed)
+            Positioned(left: 12, right: 12, top: 30, child: Text(t.bsSealedChanges('${cur.name} 9'), style: inkStyle(12, height: 1.25)))
+          else ...[
+            // completing this stage: DEF x1.4 (+ Jade Flesh +10% Physical ATK, Golden Body +15% element resist)
+            Positioned(left: 10, right: 10, top: 27, child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              _pchip('kit/rarity/stat_def', t.bsDefMult(cur.defMult.toStringAsFixed(1))),
+              if (cur.atkBonus > 0) ...[const SizedBox(width: 6), _pchip('kit/rarity/stat_atk', pctPlus(cur.atkBonus))],
+              if (cur.elemResist > 0) ...[const SizedBox(width: 6), _pchip('kit/status/st_shield', pctPlus(cur.elemResist))],
+              const SizedBox(width: 6),
+              _pchip('kit/rarity/stat_hp', null, rich: (t.bsMaxHp, fmtNum(hpAfter))),
+              if (next.temperBonus > 0) ...[const SizedBox(width: 6), _pchip('kit/rarity/stat_tempering', pctPlus(next.temperBonus))],
+            ]))),
+            Positioned(left: 12, right: 12, top: 61, child: Text(
+                switch (next.id) {
+                  'silver' => '${t.bsVisualSilver} ${t.bsLeftStays}',
+                  'jade' => '${t.bsVisualJade} ${t.bsLeftStays}',
+                  'golden' => '${t.bsVisualGolden} ${t.bsLeftStays}',
+                  _ => t.bsLeftStays,
+                },
+                maxLines: 2, style: inkStyle(11, color: K.ink2, height: 1.2))),
+          ],
         ])),
 
         // the rule
+        if (!sealed)
         Positioned(left: 44, right: 44, top: 422, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           KitImage(Art.ui('kit/status/st_injury'), width: 22, height: 22),
           const SizedBox(width: 8),
@@ -106,7 +124,7 @@ class F05BodyStage extends StatelessWidget {
         ])),
 
         // the action
-        Positioned(left: 44, top: 494, child: ActionPlaque(
+        Positioned(left: 44, top: 494 - up, child: ActionPlaque(
           width: 302,
           height: 62,
           glyph: t.temperGlyph,
@@ -118,7 +136,7 @@ class F05BodyStage extends StatelessWidget {
         )),
 
         // helpers
-        Positioned(left: 44, right: 44, top: 576, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
+        Positioned(left: 44, right: 44, top: 576 - up, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               HelperButton(
                 semantics: t.bsHealLabel('$healN'),
@@ -152,8 +170,9 @@ class F05BodyStage extends StatelessWidget {
                 ),
               ],
             ])),
-        Positioned(left: 0, right: 0, top: 660, child: Center(child: Text((ready ? t.bsAllReady : t.bsFixFooter(reasons.length)).toUpperCase(),
-            style: lbl(color: K.ink2, size: 9.5)))),
+        if (!sealed)
+          Positioned(left: 0, right: 0, top: 660, child: Center(child: Text((ready ? t.bsAllReady : t.bsFixFooter(reasons.length)).toUpperCase(),
+              style: lbl(color: K.ink2, size: 9.5)))),
       ]),
     );
   }
@@ -188,13 +207,15 @@ class F05BodyStage extends StatelessWidget {
     final boss = bossMap(id);
     final ore = miningLevel[id];
     final pillLvl = alchemyLevel[id];
+    final oreMap = materialMap(id);
     final source = ore != null
-        ? t.bsSourceMining('$ore', materialMap(id)?.name ?? '')
+        ? (oreMap != null ? t.bsSourceMining('$ore', oreMap.name) : t.bsSourceMiningOnly('$ore'))
         : boss != null
             ? t.bsSourceBoss(monsters[boss.boss]?.name ?? '', boss.name)
             : pillLvl != null
                 ? (id == 'marrow_pill' ? t.bsSourceMarrow('$pillLvl') : t.mAlchemyN('$pillLvl'))
-                : '';
+                // maps 9-16 are M2 world content: the registry's boss and map (vm/modal_vm.dart)
+                : materialSourceFallback[id] ?? '';
     return Row(children: [
       SizedBox(width: 34, height: 34, child: Stack(children: [
         Positioned.fill(child: KitImage(itemFrame(id))),

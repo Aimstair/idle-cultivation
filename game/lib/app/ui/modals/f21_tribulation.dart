@@ -32,7 +32,8 @@ class _F21State extends State<F21Tribulation> {
   /// The preview runs a small Monte Carlo: recompute only when its inputs move.
   TribulationPreview? get preview {
     final s = g.state, sim = g.sim;
-    final k = '${s.tribPending}|${(s.hp / (50 * Balance.unit)).round()}|${sim.hpMaxEff.round()}|${sim.count(healingPill)}|${sim.count(lightningWardPill)}|${sim.def.round()}';
+    final k = '${s.tribPending}|${(s.hp / (50 * Balance.unit)).round()}|${sim.hpMaxEff.round()}|${sim.count(healingPill)}|${sim.count(lightningWardPill)}|${sim.def.round()}'
+        '|${sim.count(heartDemonWardPill)}|${sim.atk.round()}|${(s.qi / math.max(1, s.qiMax) * 50).round()}';
     if (k != _key) {
       _key = k;
       _p = sim.tribulationPreview();
@@ -57,7 +58,15 @@ class _F21State extends State<F21Tribulation> {
     final healN = p.healingPills;
     final first = !s.tribCleared.contains(d.id);
     final ok = [p.maxHp >= p.recHp, p.defense >= p.recDef, p.resist >= p.recResist - 1e-9];
-    final resistLine = [for (final r in tribResistParts(t, sim, sim.count(lightningWardPill) > 0).entries) '${r.key} ${pct(r.value)}'].join(' + ');
+    // body stages fold into one part once there are two or more (Tribulation III: four parts would not fit)
+    final stageNames = {for (final b in bodyStages) b.name};
+    final stageParts = p.resistParts.entries.where((r) => stageNames.contains(r.key)).toList();
+    final resistLine = [
+      if (stageParts.length >= 2) t.tribResistStages('${stageParts.length}', pct(stageParts.fold(0.0, (a, r) => a + r.value))),
+      for (final r in p.resistParts.entries)
+        if (stageParts.length < 2 || !stageNames.contains(r.key)) '${r.key} ${pct(r.value)}',
+    ].join(' + ');
+    final m = p.mirror; // Tribulation IV, the Heart Demon Trial
 
     return SizedBox(
       width: 390,
@@ -86,8 +95,9 @@ class _F21State extends State<F21Tribulation> {
         Positioned(left: 113, top: 45, child: St.thin(t.tribSub(d.numeral, d.name, realmShortLevel(from.index, 9), into.name), size: 10.5, color: K.karma1)),
 
         // the storm eye
-        Positioned(left: 55, top: 60, child: Semantics(label: t.tribStrikesLabel('${d.strikes}'), child: StormEye(strikes: d.strikes, lastMult: d.lastStrikeMult,
-            label: t.tribStrikes))),
+        Positioned(left: 55, top: 60, child: Semantics(label: d.mirror ? t.tribDemonEyeLabel : t.tribStrikesLabel('${d.strikes}'),
+            child: StormEye(strikes: d.strikes, lastMult: d.lastStrikeMult, label: d.mirror ? t.tribDemonEye : t.tribStrikes,
+                glyph: d.mirror ? t.tribDemonGlyph : null))),
 
         // the cultivator waits on the summit
         Positioned(left: 120, top: 250, child: IgnorePointer(child: Looping(builder: (c, tm) {
@@ -95,15 +105,30 @@ class _F21State extends State<F21Tribulation> {
           return Opacity(opacity: b.opacity, child: Transform.scale(scale: b.scale,
               child: const RadialGlow(width: 150, height: 150, colors: [Color(0x73FFE7A0), Color(0x00FFE7A0)])));
         }))),
+        // the Heart Demon Trial: your own shadow waits beside you (the hero sprite, flipped, tinted)
+        if (d.mirror)
+          Positioned.fromRect(rect: heroBox.shift(const Offset(64, -6)), child: IgnorePointer(child: Opacity(opacity: .9, child: Transform.flip(flipX: true,
+              child: Stack(clipBehavior: Clip.none, children: [
+                Positioned.fill(child: ImageFilteredGlow(path: hero.path, color: const Color(0xCCC0306A), sigma: 7, width: heroBox.width, height: heroBox.height,
+                    fit: BoxFit.contain, alignment: Alignment.bottomCenter)),
+                KitImage(hero.path, width: heroBox.width, height: heroBox.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter, filter: mirrorTint),
+              ]))))),
         Positioned.fromRect(rect: heroBox, child: KitImage(hero.path, width: heroBox.width, height: heroBox.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter,
             semanticLabel: t.tribHeroLabel(s.name))),
         const Positioned(left: 140, top: 392, child: IgnorePointer(child: RadialGlow(width: 110, height: 14, colors: [Color(0xB30A0414), Color(0x000A0414)]))),
         Positioned(left: 262, top: 300, child: _chip(t.tribRealmBody(realmShortLevel(s.realm, s.level), bodyLevel(t, s.bodyStage, s.bodyLayer)), K.goldEdge, K.goldRim,
             const EdgeInsets.fromLTRB(7, 3, 7, 3))),
         Positioned(left: 24, top: 330, child: _chip(t.tribPending, K.hpText, const Color(0xFFE0533D), const EdgeInsets.fromLTRB(7, 4, 7, 2))),
+        // Tribulation III: Paralysis from the 4th strike on
+        if (d.paralysisFrom > 0)
+          Positioned(left: 14, top: 282, child: Semantics(label: t.tribParalysisLine('${d.paralysisFrom}–${d.strikes}', pct(1 - d.paralysisHeal)),
+              child: _paralysisChip(t, d))),
 
         // Heaven asks
         const Positioned(left: 14, top: 392, child: KitWindow(width: 362, height: 148, child: SizedBox())),
+        if (m != null)
+          Positioned(left: 36, top: 414, width: 318, child: Semantics(label: t.tribDemonLabel, child: _demon(t, p, m)))
+        else
         Positioned(left: 36, top: 414, width: 318, child: Semantics(label: t.tribAsksLabel, child: Column(children: [
           SizedBox(height: 18, child: Row(children: [
             Expanded(child: Text(t.tribAsks.toUpperCase(), style: lbl().copyWith(color: K.white, shadows: KOutline.thin))),
@@ -149,7 +174,7 @@ class _F21State extends State<F21Tribulation> {
               Text(_rating(t, p.rating).toUpperCase(), style: lbl(color: K.hpText, size: 9.5).copyWith(shadows: KOutline.thin)),
             ]),
             const SizedBox(width: 10),
-            Expanded(child: RichLine(p.hpFull ? t.tribSurvivalFull : t.tribSurvival(_rating(t, p.ratingAtFull), pct(p.survivalAtFull)),
+            Expanded(child: RichLine(p.hpFull ? t.tribSurvivalFull : p.survivalAtFull <= p.survival ? t.tribSurvivalNow : t.tribSurvival(_rating(t, p.ratingAtFull), pct(p.survivalAtFull)),
                 style: nunito(11, height: 1.3))),
             if (first) ...[
               const SizedBox(width: 10),
@@ -223,6 +248,56 @@ class _F21State extends State<F21Tribulation> {
         TribRating.certain => t.mRatingCertain,
       };
 
+  /// "Your heart demon" (Tribulation IV, in Heaven asks' place): you vs the mirror at 90% of your stats
+  /// (its HP from your current HP, -25% with a Heart Demon Ward Pill), and how long each side lasts.
+  Widget _demon(L10n t, TribulationPreview p, MirrorEstimate m) {
+    final win = fmtSecondsApprox(m.secondsToWin), fall = fmtSecondsApprox(m.secondsToFall);
+    final wardOwned = g.sim.count(heartDemonWardPill);
+    final line = [
+      if (m.ward) t.tribDemonWardOn(pct(heartDemonWardHp)) else if (wardOwned == 0) t.tribDemonWardNone(pct(heartDemonWardHp)),
+      t.tribDemonTimes(win ?? t.tribNever, fall ?? t.tribNever),
+    ].join(' · ');
+    return Column(children: [
+      SizedBox(height: 18, child: Row(children: [
+        Expanded(child: Text(t.tribDemonAsks.toUpperCase(), style: lbl().copyWith(color: K.white, shadows: KOutline.thin))),
+        SizedBox(width: 70, child: Text(t.tribDemonYou.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
+        SizedBox(width: 70, child: Text(t.tribDemonIt.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
+        const SizedBox(width: 24),
+      ])),
+      _vsRow('kit/rarity/stat_hp', t.mHp, fmtNum(p.hp), fmtNum(m.hp), p.hp >= m.hp),
+      _vsRow('kit/rarity/stat_atk', 'ATK', fmtNum(g.sim.atk), fmtNum(m.atk), g.sim.atk >= m.atk),
+      _vsRow('kit/rarity/stat_def', 'DEF', fmtNum(p.defense), fmtNum(m.def), p.defense >= m.def),
+      SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+          child: Text(line, maxLines: 1, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1))))),
+    ]);
+  }
+
+  /// One "you vs it" row: your number jade when it is ahead, the mirror's in its red-violet.
+  Widget _vsRow(String icon, String k, String yours, String its, bool ahead) => SizedBox(height: 27, child: Row(children: [
+        KitImage(Art.ui(icon), width: 18, height: 18),
+        const SizedBox(width: 6),
+        Expanded(child: Text(k, style: nunito(11, color: K.muted, weight: FontWeight.w800, height: 1))),
+        SizedBox(width: 70, child: St.thin(yours, size: 13, color: ahead ? K.jadeBar1 : K.hp1, align: TextAlign.right)),
+        SizedBox(width: 70, child: St.thin(its, size: 13, color: const Color(0xFFE08AB8), align: TextAlign.right)),
+        const SizedBox(width: 6),
+        CheckDot(ahead, size: 18, border: 1.5, glyph: 11),
+      ]));
+
+  /// Tribulation III: "Strikes 4–9 · Paralysis" / "−20% healing to the end" with the status icon.
+  Widget _paralysisChip(L10n t, TribulationDef d) => Container(
+        padding: const EdgeInsets.fromLTRB(5, 3, 8, 3),
+        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.vio2, width: 1.5),
+            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          KitImage(Art.ui('kit/status/st_weaken'), width: 20, height: 20),
+          const SizedBox(width: 5),
+          Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            St.thin(t.tribParalysisA('${d.paralysisFrom}–${d.strikes}'), size: 10.5, color: K.vioText),
+            St.thin(t.tribParalysisB(pct(1 - d.paralysisHeal)), size: 9.5, color: K.muted),
+          ]),
+        ]),
+      );
+
   Widget _chip(String text, Color color, Color rim, EdgeInsets pad) => Container(
         padding: pad,
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: rim, width: 1.5),
@@ -287,7 +362,9 @@ class StormEye extends StatelessWidget {
   final int strikes;
   final double lastMult;
   final String label;
-  const StormEye({super.key, required this.strikes, required this.lastMult, required this.label});
+  /// A brush glyph in place of the strike count (the Heart Demon Trial: 心魔, no lightning).
+  final String? glyph;
+  const StormEye({super.key, required this.strikes, required this.lastMult, required this.label, this.glyph});
 
   /// Bolt spots on the rim (board F21: five white, the sixth gold below right).
   static const _rim = [(34.0, 62.0, -28.0), (72.0, 14.0, -14.0), (132.0, -2.0, 0.0), (192.0, 14.0, 14.0), (230.0, 62.0, 28.0)];
@@ -321,7 +398,11 @@ class StormEye extends StatelessWidget {
             Positioned(left: 14, top: 30, child: KitMini('×${lastMult.toStringAsFixed(0)}', tone: MiniTone.gold)),
           ])),
         Positioned(left: 0, right: 0, top: 78, child: Column(children: [
-          St('$strikes', size: 50, color: K.gold1, align: TextAlign.center),
+          if (glyph != null)
+            Padding(padding: const EdgeInsets.only(top: 8, bottom: 6), child: Text(glyph!, style: brush(40, color: const Color(0xFFFFB0D8), height: 1)
+                .copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose), Shadow(color: Color(0xCCC0306A), blurRadius: 12)])))
+          else
+            St('$strikes', size: 50, color: K.gold1, align: TextAlign.center),
           Transform.translate(offset: const Offset(0, -2), child: Text(label.toUpperCase(),
               style: lbl(color: K.karma1).copyWith(letterSpacing: 2, shadows: KOutline.thin))),
         ])),

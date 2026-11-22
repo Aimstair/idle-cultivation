@@ -578,6 +578,8 @@ class GameAudio {
     'eventShopBuy': ('ui_purchase', 1, 300), 'jadeSpent': ('ui_jade', 1, 300), 'jadeGranted': ('ui_jade', 1, 300),
     'adGranted': ('ui_claim', 1, 500), 'eventToken': ('gain_arrive', 1, 400), 'lanterns': ('gain_arrive', 1, 400),
     'equip': ('ui_equip', 1, 150), 'cosmeticEquipped': ('ui_equip', 1, 150), 'titleEquipped': ('ui_equip', 1, 150),
+    'method2': ('ui_equip', 1, 150), // the second cultivation-method slot (VB 1)
+    'tribPhase': ('boss_phase2', 1, 800), // the Heart Demon Trial: one of its three bars breaks
     'cosmeticOwned': ('ui_unlock', 1, 500), 'titleEarned': ('ui_unlock', 1, 800), 'artLearned': ('ui_unlock', 1, 500),
     'methodLearned': ('ui_unlock', 1, 500), 'perkLearned': ('ui_unlock', 1, 500), 'autoBtOwned': ('ui_unlock', 1, 500),
     'autoSalvageUnlocked': ('ui_unlock', 1, 500), 'bagExpanded': ('ui_unlock', 1, 500), 'plotBought': ('ui_unlock', 1, 500),
@@ -631,6 +633,8 @@ class GameAudio {
         return won ? sfx('chest_open', minGapMs: 1000) : sfx('prg_injury', minGapMs: 1000);
       case 'towerEnd':
         return sfx((d['cleared'] as num? ?? 0) > 0 ? 'chest_open' : 'prg_injury', minGapMs: 800);
+      case 'tribStart': // the Heart Demon Trial has no lightning: its mirror steps out
+        if (d['mirror'] == true) return sfx('boss_phase2', minGapMs: 1000);
       case 'tribStrike':
         final last = d['n'] == d['of'];
         return sfx(last ? 'trib_thunder_big' : 'trib_thunder_small', minGapMs: 300);

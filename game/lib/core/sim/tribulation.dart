@@ -77,8 +77,10 @@ class MirrorEstimate {
 TribRating tribRatingFor(double p) =>
     p >= 0.99 ? TribRating.certain : p >= 0.80 ? TribRating.good : p >= 0.50 ? TribRating.fair : TribRating.low;
 
-/// The mirror fight's time limit (a stalemate is a loss, as a boss timeout is: A7 x 2 for a full duel).
-const mirrorTimeoutSeconds = 2 * bossTimeoutSeconds;
+/// The mirror fight's time limit: a stalemate is a loss, as a boss timeout is. Generous (10 min) because the
+/// duel lasts about your HP / your ATK, which grows long for a body-heavy build; the mirror enrages after 60 s
+/// like a boss, so long duels end well before it.
+const mirrorTimeoutSeconds = 600.0;
 
 /// Spread of the mirror estimate: the log of the time ratio over this gives the survival logit
 /// (calibrated against simulated fights in test/core/tribulation_test.dart).
@@ -171,6 +173,8 @@ extension SimTribulation on Sim {
     } else {
       now = _survival(d, cur, ward);
       full = _survival(d, hpMaxEff, ward);
+      // more HP never hurts: the pill threshold can make the fixed-seed estimate from full read a hair lower
+      if (cur <= hpMaxEff && full.p < now.p) full = (p: now.p, endHp: math.max(full.endHp, now.endHp));
     }
     return TribulationPreview(
       def: d,

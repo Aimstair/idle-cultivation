@@ -3,7 +3,7 @@
 // pills, mining levels of ores, seal glyphs of grounds, unlock icons). Every table cites its doc.
 
 import 'dart:math' as math;
-import 'dart:ui' show Rect;
+import 'dart:ui' show Rect, ColorFilter;
 import '../../../core/data.dart';
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
@@ -82,8 +82,8 @@ String realmShortLevel(int realm, int level) => '${realmAt(realm).id} $level';
 
 BodyStageDef bodyStageAt(int i) => i >= 0 && i < bodyStages.length ? bodyStages[i] : bodyStageBeyond;
 
-/// The body stage glyphs; Jade Flesh has none in the core yet (00-Registry: 玉肌).
-String bodyHanzi(int i) => bodyStageAt(i).hanzi.isEmpty ? '玉肌' : bodyStageAt(i).hanzi;
+/// The body stage glyphs (铜皮 ... 金身, the sealed 金刚 past Golden Body).
+String bodyHanzi(int i) => bodyStageAt(i).hanzi;
 
 /// The realm seal image of the kit (`kit/status/seal_05_gc`).
 String realmSealArt(int i) => Art.ui('kit/status/seal_${(i + 1).toString().padLeft(2, '0')}_${realmAt(i).id.toLowerCase()}');
@@ -107,8 +107,22 @@ const alchemyLevel = <String, int>{
   'qi_recovery_pill': 30, 'mending_pill': 12, 'marrow_pill': 25, 'minor_qi_recovery_pill': 3,
 };
 
-/// Mining level of each ore vein (content/08-Life-Skills "Mining").
-const miningLevel = <String, int>{'copper_ore': 1, 'iron_ore': 15, 'spirit_crystal': 25};
+/// Mining level of each ore vein (content/08-Life-Skills "Mining", content/mining.dart).
+final miningLevel = <String, int>{for (final n in miningNodes) if (!n.m2) n.ore: n.level};
+
+/// Where a gate material comes from when no combat map of this build drops it (00-Registry §3 bosses of
+/// maps 9-16, §"Herbs"): the boss and its map, or the life skill. DOC: 00-Registry.
+const materialSourceFallback = <String, String>{
+  'roc_blood': 'Golden Roc, Sky Bridge Peaks boss',
+  'roc_feather': 'Golden Roc, Sky Bridge Peaks boss',
+  'salamander_heart': 'Lava Salamander Lord, Scorched Volcano boss',
+  'wyrm_blood': 'Sand Wyrm, Crimson Desert boss',
+  'yin_soul_jade': 'Corpse King, Ghost Mist Forest boss',
+  'sovereign_blood': 'Ancient Ape Sovereign, Spirit Beast Plains boss',
+  'leviathan_blood': 'Star-Eater Leviathan, Star Sea Ruins boss',
+  'soul_lotus': 'Farming 55',
+  'blood_ginseng': 'Farming 60',
+};
 
 /// The first combat map that drops [id] as a map material, or whose boss drops it (F05 sources).
 MapDef? materialMap(String id) {
@@ -140,6 +154,10 @@ String unlockIcon(String id) => Art.ui(const {
       'daily_quests': 'kit/rewards/quest_daily',
       'art_slot_2': 'items/techniques/art_flying_sword',
       'art_slot_3': 'items/techniques/art_flying_sword',
+      'pet_slot_2': 'hub/pets',
+      'pet_slot_3': 'hub/pets',
+      'method_slot_2': 'items/techniques/method_void_heart',
+      'reforge_2': 'items/drops/furnace_bronze',
       'pets': 'hub/pets',
       'rebirth': 'hub/rebirth',
       'tribulations': 'kit/vfx/fx_lightning',
@@ -163,6 +181,7 @@ String unlockIcon(String id) => Art.ui(const {
 String unlockChip(UnlockDef u) => const {
       'loadouts': 'Loadouts ×3', 'art_slot_2': 'Art slot 2', 'art_slot_3': 'Art slot 3', 'worker_slot_2': '2nd worker',
       'worker_slot_3': '3rd worker slot', 'pavilion_rotating': 'Pavilion stock', 'spirit_fields': 'Spirit Fields',
+      'pet_slot_2': 'Pet slot 2', 'pet_slot_3': 'Pet slot 3', 'method_slot_2': 'Method slot 2', 'reforge_2': 'Reforge II',
     }[u.id] ?? (u.id.startsWith('dungeon_') ? 'Dungeon ${u.id.substring(8)}' : u.name);
 
 /// The F06 "New paths open" of entering realm [realm]: the shipped unlocks at its level 1 and the
@@ -233,9 +252,27 @@ String bestChancePill(Set<String> except) {
   return ids.firstWhere((i) => !except.contains(i), orElse: () => ids.first);
 }
 
-/// The lightning resist sources of a fight in progress (Sim's own table is private): each completed
-/// body stage 5%, the Lightning Ward Pill 20% if one was used.
+/// The lightning resist sources of a fight in progress, as the core counts them (sim/tribulation.dart):
+/// each completed body stage 5%, Lightning Tempering mastery, the Lightning Ward Pill 20% if one was used.
 Map<String, double> tribResistParts(L10n t, Sim sim, bool ward) => {
-      for (var i = 0; i < sim.completedBodyStages; i++) bodyStages[i].name: tribStageResist,
+      for (var i = 0; i < sim.completedBodyStages && i < bodyStages.length; i++) bodyStages[i].name: tribStageResist,
+      if (sim.masteryLightningResist > 0) exercises['lightning_tempering']!.name: sim.masteryLightningResist,
       if (ward) t.mWardPill: lightningWardResist,
     };
+
+/// "~12 s", "~3m 20s", "~2h 5m" (the Heart Demon estimates); null when it never happens.
+String? fmtSecondsApprox(double s) {
+  if (!s.isFinite || s < 0) return null;
+  final n = math.max(1, s.round());
+  if (n < 60) return '~$n s';
+  if (n < 3600) return '~${n ~/ 60}m ${(n % 60).toString().padLeft(2, '0')}s';
+  return '~${n ~/ 3600}h ${(n % 3600) ~/ 60}m';
+}
+
+/// The Heart Demon (Tribulation IV): the hero sprite, flipped and tinted near-black violet.
+const mirrorTint = ColorFilter.matrix(<double>[
+  .16, .06, .06, 0, 18, //
+  .05, .05, .05, 0, 4, //
+  .14, .08, .22, 0, 30, //
+  0, 0, 0, 1, 0,
+]);

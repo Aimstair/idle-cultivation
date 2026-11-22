@@ -8835,4 +8835,225 @@ class L10nEn extends L10n {
   String btFailChip(String name, String n) {
     return '$name ×$n · lasts 5 min';
   }
+
+  @override
+  String get btSealed => 'sealed';
+
+  @override
+  String btSealedLine(String realm, String peak) {
+    return '<b>$realm is sealed.</b> $peak is the peak of this version.';
+  }
+
+  @override
+  String btIfSucceedsMirror(String trib, String pct) {
+    return '<r>If it succeeds: Tribulation $trib</r> follows: a mirror of you at $pct of your stats, no lightning. It copies your <b>current HP</b>.';
+  }
+
+  @override
+  String btParalysisFrom(String n, String p) {
+    return ' (from strike $n, Paralysis cuts healing by $p)';
+  }
+
+  @override
+  String btGateItem(String name, String n, String source) {
+    return '<b>$name ×$n</b> <s>$source</s>';
+  }
+
+  @override
+  String bsSealedChanges(String stage) {
+    return '$stage is the peak of the body in this version.';
+  }
+
+  @override
+  String get bsVisualJade => 'A green-white sheen shows on the skin.';
+
+  @override
+  String get bsVisualGolden => 'The skin glows gold while training.';
+
+  @override
+  String bsSourceMiningOnly(String lvl) {
+    return 'Mining $lvl';
+  }
+
+  @override
+  String get ruResist => 'Resist';
+
+  @override
+  String get tribDemonEye => 'heart demon';
+
+  @override
+  String get tribDemonEyeLabel =>
+      'Heart Demon Trial: a mirror of yourself, no lightning';
+
+  @override
+  String get tribDemonGlyph => '心魔';
+
+  @override
+  String tribParalysisA(String range) {
+    return 'Strikes $range · Paralysis';
+  }
+
+  @override
+  String tribParalysisB(String p) {
+    return '−$p healing to the end';
+  }
+
+  @override
+  String tribParalysisLine(String range, String p) {
+    return 'Strikes $range leave Paralysis: −$p healing until the end of the fight';
+  }
+
+  @override
+  String get tribDemonLabel => 'Your stats against your heart demon';
+
+  @override
+  String get tribDemonAsks => 'Your heart demon';
+
+  @override
+  String get tribDemonYou => 'You';
+
+  @override
+  String get tribDemonIt => 'It';
+
+  @override
+  String tribDemonWardOn(String p) {
+    return 'Heart Demon Ward: its HP −$p';
+  }
+
+  @override
+  String tribDemonWardNone(String p) {
+    return 'no Ward Pill (−$p its HP)';
+  }
+
+  @override
+  String tribDemonTimes(String win, String fall) {
+    return 'you break it in $win, it breaks you in $fall';
+  }
+
+  @override
+  String get tribNever => 'never';
+
+  @override
+  String get f22Paralysis => 'Paralysis';
+
+  @override
+  String f22ParalysisSub(String p) {
+    return '−$p healing';
+  }
+
+  @override
+  String f22ParalysisLabel(String p) {
+    return 'Paralysis: healing −$p until the end of the fight';
+  }
+
+  @override
+  String get f22Demon => 'Heart Demon';
+
+  @override
+  String get f22DemonLabel => 'Your heart demon, a dark mirror of you';
+
+  @override
+  String f22HeroDuelLabel(String name) {
+    return '$name faces the heart demon';
+  }
+
+  @override
+  String f22DemonBarLabel(String hp, String max, String phase, String of) {
+    return 'Heart demon HP $hp of $max, bar $phase of $of';
+  }
+
+  @override
+  String get f22Phase => 'Bar';
+
+  @override
+  String get f22PhaseSeal => '破';
+
+  @override
+  String f22PhaseBeat(String n, String of) {
+    return 'Bar $n of $of';
+  }
+
+  @override
+  String get f22BarBroken => 'broken';
+
+  @override
+  String get f22BarNow => 'now';
+
+  @override
+  String get f22BarAhead => 'ahead';
+
+  @override
+  String get f22WardShort => 'Ward Pill';
+
+  @override
+  String f22WardSub(String p) {
+    return 'its HP −$p';
+  }
+
+  @override
+  String f22DemonTimes(String win, String fall) {
+    return 'it breaks in <v>$win</v> · you in $fall';
+  }
+
+  @override
+  String f22WonDemon(String realm) {
+    return 'Your heart is unshaken · $realm opens';
+  }
+
+  @override
+  String f22FooterDemon(String realm) {
+    return 'Break your heart demon and $realm opens · heaven judges you alone, pets wait below';
+  }
+
+  @override
+  String get f22Dodge => 'Dodge';
+
+  @override
+  String exerciseAtChip(String stage) {
+    return '$stage';
+  }
+
+  @override
+  String get exercisePrev => 'Previous exercises';
+
+  @override
+  String get exerciseNext => 'More exercises';
+
+  @override
+  String chMethod2Locked(String realm, String share) {
+    return 'Second method slot ($share effect), locked until $realm 1';
+  }
+
+  @override
+  String chMethod2Empty(String share) {
+    return 'Second method slot, $share effect, empty: pick a method';
+  }
+
+  @override
+  String chMethod2Label(String name, String share) {
+    return 'Second method slot: $name at $share effect';
+  }
+
+  @override
+  String get chMethod2NoneKnown => 'Learn a second method to fill this slot';
+
+  @override
+  String chMethod2Put(String share) {
+    return 'Slot 2 · $share';
+  }
+
+  @override
+  String get chMethod2In => 'In slot 2';
+
+  @override
+  String get chMethod2Remove => 'Take it out of slot 2';
+
+  @override
+  String tribResistStages(String n, String p) {
+    return 'Body stages ×$n $p';
+  }
+
+  @override
+  String get tribSurvivalNow =>
+      'Survival from your <r>current</r> HP. Full HP would not raise it.';
 }

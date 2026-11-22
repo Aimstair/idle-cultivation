@@ -183,28 +183,17 @@ class F02Train extends StatelessWidget {
         0 => const [Color(0xFFC07A3E), Color(0xFF6A3414)],
         1 => const [Color(0xFFCFD6E4), Color(0xFF7E8698), Color(0xFF4E5668)],
         2 => const [Color(0xFFFFFFFF), Color(0xFFCFD6E4), Color(0xFF7E8698)],
-        _ => const [K.jade1, K.jade2, K.jade3],
+        3 => const [K.jade1, K.jade2, K.jade3],
+        _ => const [Color(0xFFFFF2A0), Color(0xFFE8B23A), Color(0xFF8A5A10)], // Golden Body (02-Body: golden skin glow)
       };
 
   List<Widget> _medallions(BuildContext context, PlayVm vm, L10n t) {
-    final ex = vm.exerciseRow;
-    const xs = <double>[25.0, 87, 149];
     final bath = vm.bath, blood = vm.blood;
     return [
-      for (var i = 0; i < ex.length && i < 3; i++)
-        Positioned(left: xs[i], top: 524, child: _Medallion(
-          icon: ex[i].icon,
-          chip: t.masteryChip('${ex[i].mastery}'),
-          on: ex[i].active,
-          star: ex[i].focus,
-          dim: !ex[i].unlocked,
-          label: !ex[i].unlocked
-              ? t.exerciseLocked(ex[i].name, ex[i].unlockStage)
-              : [ex[i].active ? t.exerciseActiveLabel(ex[i].name, '${ex[i].mastery}') : t.exerciseLabel(ex[i].name, '${ex[i].mastery}'),
-                  if (ex[i].focus) t.exerciseFocusSuffix].join(', '),
-          onTap: () => ex[i].unlocked ? g.act((sm) => sm.setExercise(ex[i].id), sfx: 'ui_tap') : g.audio.sfx('ui_error'),
-        )),
-      Positioned(left: 186, top: 544, child: IgnorePointer(child: Transform.rotate(angle: math.pi / 2,
+      // the board's three exercise medallions: a window over the unlocked exercises (6 in v1.0) and the
+      // next locked one as its "unlocks at" hint, paged with ‹ › when there are more
+      Positioned(left: 0, top: 516, width: 226, height: 80, child: _ExerciseWindow(g, vm.exerciseRow)),
+      Positioned(left: 194, top: 544, child: IgnorePointer(child: Transform.rotate(angle: math.pi / 2,
           child: KitImage(Art.ui('kit/controls/divider_small'), width: 60, height: 12, opacity: .9)))),
       Positioned(left: 231, top: 524, child: _Medallion(
         icon: bath.icon,
@@ -237,6 +226,83 @@ class F02Train extends StatelessWidget {
   }
 }
 
+
+/// The exercise medallions (F02 shows three): the unlocked exercises plus the next locked one, three at
+/// a time. The window opens on the active exercise; ‹ › page it when there are more than three.
+class _ExerciseWindow extends StatefulWidget {
+  final GameController g;
+  final List<ExerciseVm> all;
+  const _ExerciseWindow(this.g, this.all);
+  @override
+  State<_ExerciseWindow> createState() => _ExerciseWindowState();
+}
+
+class _ExerciseWindowState extends State<_ExerciseWindow> {
+  int? _start;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    final g = widget.g;
+    final unlocked = [for (final e in widget.all) if (e.unlocked) e];
+    final next = widget.all.where((e) => !e.unlocked).firstOrNull;
+    final list = [...unlocked, ?next];
+    final maxStart = math.max(0, list.length - 3);
+    final active = list.indexWhere((e) => e.active);
+    final start = (_start ?? (active < 0 ? 0 : active - 1)).clamp(0, maxStart);
+    const xs = <double>[25.0, 87, 149];
+    void page(int d) {
+      g.audio.sfx('ui_page');
+      setState(() => _start = (start + d).clamp(0, maxStart));
+    }
+
+    return Stack(clipBehavior: Clip.none, children: [
+      for (var i = 0; i < 3 && start + i < list.length; i++)
+        Builder(builder: (_) {
+          final e = list[start + i];
+          return Positioned(left: xs[i], top: 8, child: _Medallion(
+            icon: e.icon,
+            chip: e.unlocked ? t.masteryChip('${e.mastery}') : t.exerciseAtChip(e.unlockStage),
+            on: e.active,
+            star: e.focus,
+            dim: !e.unlocked,
+            label: !e.unlocked
+                ? t.exerciseLocked(e.name, e.unlockStage)
+                : [e.active ? t.exerciseActiveLabel(e.name, '${e.mastery}') : t.exerciseLabel(e.name, '${e.mastery}'),
+                    if (e.focus) t.exerciseFocusSuffix].join(', '),
+            onTap: () => e.unlocked ? g.act((sm) => sm.setExercise(e.id), sfx: 'ui_tap') : g.audio.sfx('ui_error'),
+          ));
+        }),
+      if (start > 0) Positioned(left: 3, top: 22, child: _Pager(left: true, semantics: t.exercisePrev, onTap: () => page(-1))),
+      if (start < maxStart) Positioned(left: 200, top: 22, child: _Pager(left: false, semantics: t.exerciseNext, onTap: () => page(1))),
+    ]);
+  }
+}
+
+/// A small ‹ / › tab beside the exercise medallions (rosewood, gold rim).
+class _Pager extends StatelessWidget {
+  final bool left;
+  final String semantics;
+  final VoidCallback onTap;
+  const _Pager({required this.left, required this.semantics, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        semantics: semantics,
+        child: Container(
+          width: 18,
+          height: 30,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            gradient: KGrad.roseV,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: K.goldRim, width: 1.5),
+            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2))],
+          ),
+          child: St(left ? '‹' : '›', size: 17, color: K.goldEdge, align: TextAlign.center),
+        ),
+      );
+}
 
 /// One rung of the stage ladder (`.stg`, 76 x 84): tempered (46 px, jade tick), current (56 px, gold
 /// ring, violet pulse), next (46 px, dashed, locked).
@@ -296,8 +362,8 @@ class _Rung extends StatelessWidget {
               child: const CustomPaint(painter: _Tick()),
             )),
           if (locked) Positioned(left: 44, top: 30, child: KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22)),
-          Positioned(left: 0, right: 0, top: current ? 60 : 56, child: Center(child: St(stage.name,
-              size: current ? 12 : 11, color: current ? K.white : locked ? K.tanDim : K.tan, align: TextAlign.center))),
+          Positioned(left: -6, right: -6, top: current ? 60 : 56, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(stage.name,
+              size: current ? 12 : 11, color: current ? K.white : locked ? K.tanDim : K.tan, align: TextAlign.center)))),
         ]),
       ),
     );

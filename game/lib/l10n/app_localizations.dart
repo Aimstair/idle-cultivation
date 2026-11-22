@@ -13646,6 +13646,336 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{name} ×{n} · lasts 5 min'**
   String btFailChip(String name, String n);
+
+  /// F03 sealed gate dial label (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'sealed'**
+  String get btSealed;
+
+  /// F03 the sealed gate past the v1.0 ceiling (VB 9) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'<b>{realm} is sealed.</b> {peak} is the peak of this version.'**
+  String btSealedLine(String realm, String peak);
+
+  /// F03 consequence of the SF -> VB gate (Heart Demon Trial) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'<r>If it succeeds: Tribulation {trib}</r> follows: a mirror of you at {pct} of your stats, no lightning. It copies your <b>current HP</b>.'**
+  String btIfSucceedsMirror(String trib, String pct);
+
+  /// F03 Tribulation III note (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **' (from strike {n}, Paralysis cuts healing by {p})'**
+  String btParalysisFrom(String n, String p);
+
+  /// F03 a raw item the gate needs beside its pill (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'<b>{name} ×{n}</b> <s>{source}</s>'**
+  String btGateItem(String name, String n, String source);
+
+  /// F05 sealed body gate (Golden Body 9) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'{stage} is the peak of the body in this version.'**
+  String bsSealedChanges(String stage);
+
+  /// F05 Jade Flesh look (02-Body) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'A green-white sheen shows on the skin.'**
+  String get bsVisualJade;
+
+  /// F05 Golden Body look (02-Body) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'The skin glows gold while training.'**
+  String get bsVisualGolden;
+
+  /// F05 material source without a map (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Mining {lvl}'**
+  String bsSourceMiningOnly(String lvl);
+
+  /// F06 element resist chip (Golden Body) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Resist'**
+  String get ruResist;
+
+  /// F21 storm eye label of Tribulation IV (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'heart demon'**
+  String get tribDemonEye;
+
+  /// F21 storm eye semantics (IV) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Demon Trial: a mirror of yourself, no lightning'**
+  String get tribDemonEyeLabel;
+
+  /// F21/F22 heart demon brush glyph (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'心魔'**
+  String get tribDemonGlyph;
+
+  /// F21 Tribulation III chip, line 1 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Strikes {range} · Paralysis'**
+  String tribParalysisA(String range);
+
+  /// F21 Tribulation III chip, line 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'−{p} healing to the end'**
+  String tribParalysisB(String p);
+
+  /// F21 Tribulation III semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Strikes {range} leave Paralysis: −{p} healing until the end of the fight'**
+  String tribParalysisLine(String range, String p);
+
+  /// F21 IV comparison semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Your stats against your heart demon'**
+  String get tribDemonLabel;
+
+  /// F21 IV panel title (in Heaven asks' place) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Your heart demon'**
+  String get tribDemonAsks;
+
+  /// F21 IV column (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get tribDemonYou;
+
+  /// F21 IV column (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'It'**
+  String get tribDemonIt;
+
+  /// F21 IV ward pill used (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Demon Ward: its HP −{p}'**
+  String tribDemonWardOn(String p);
+
+  /// F21 IV no ward pill owned (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'no Ward Pill (−{p} its HP)'**
+  String tribDemonWardNone(String p);
+
+  /// F21 IV estimate (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'you break it in {win}, it breaks you in {fall}'**
+  String tribDemonTimes(String win, String fall);
+
+  /// F21/F22 an estimate that never happens (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'never'**
+  String get tribNever;
+
+  /// F22 status chip (III) (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Paralysis'**
+  String get f22Paralysis;
+
+  /// F22 status chip effect (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'−{p} healing'**
+  String f22ParalysisSub(String p);
+
+  /// F22 status semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Paralysis: healing −{p} until the end of the fight'**
+  String f22ParalysisLabel(String p);
+
+  /// F22 IV the mirror's name (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Demon'**
+  String get f22Demon;
+
+  /// F22 IV mirror sprite semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Your heart demon, a dark mirror of you'**
+  String get f22DemonLabel;
+
+  /// F22 IV hero semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} faces the heart demon'**
+  String f22HeroDuelLabel(String name);
+
+  /// F22 IV bar semantics (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Heart demon HP {hp} of {max}, bar {phase} of {of}'**
+  String f22DemonBarLabel(String hp, String max, String phase, String of);
+
+  /// F22 IV title "Bar 2 of 3" (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get f22Phase;
+
+  /// F22 IV phase beat seal (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'破'**
+  String get f22PhaseSeal;
+
+  /// F22 IV phase beat (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Bar {n} of {of}'**
+  String f22PhaseBeat(String n, String of);
+
+  /// F22 IV bar state (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'broken'**
+  String get f22BarBroken;
+
+  /// F22 IV bar state (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get f22BarNow;
+
+  /// F22 IV bar state (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'ahead'**
+  String get f22BarAhead;
+
+  /// F22 IV ward chip (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Ward Pill'**
+  String get f22WardShort;
+
+  /// F22 IV ward chip effect (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'its HP −{p}'**
+  String f22WardSub(String p);
+
+  /// F22 IV estimate (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'it breaks in <v>{win}</v> · you in {fall}'**
+  String f22DemonTimes(String win, String fall);
+
+  /// F22 IV won (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Your heart is unshaken · {realm} opens'**
+  String f22WonDemon(String realm);
+
+  /// F22 IV footer (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Break your heart demon and {realm} opens · heaven judges you alone, pets wait below'**
+  String f22FooterDemon(String realm);
+
+  /// F22 IV a dodged hit (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Dodge'**
+  String get f22Dodge;
+
+  /// F02 locked exercise chip: the stage that unlocks it (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}'**
+  String exerciseAtChip(String stage);
+
+  /// F02 exercise pager (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercises'**
+  String get exercisePrev;
+
+  /// F02 exercise pager (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'More exercises'**
+  String get exerciseNext;
+
+  /// F33 method slot 2 locked (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Second method slot ({share} effect), locked until {realm} 1'**
+  String chMethod2Locked(String realm, String share);
+
+  /// F33 method slot 2 empty (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Second method slot, {share} effect, empty: pick a method'**
+  String chMethod2Empty(String share);
+
+  /// F33 method slot 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Second method slot: {name} at {share} effect'**
+  String chMethod2Label(String name, String share);
+
+  /// F33 no method to put in slot 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a second method to fill this slot'**
+  String get chMethod2NoneKnown;
+
+  /// F33 method card: put in slot 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Slot 2 · {share}'**
+  String chMethod2Put(String share);
+
+  /// F33 method card: in slot 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'In slot 2'**
+  String get chMethod2In;
+
+  /// F33 method card: remove from slot 2 (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Take it out of slot 2'**
+  String get chMethod2Remove;
+
+  /// F21 resist line: completed body stages folded into one part (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Body stages ×{n} {p}'**
+  String tribResistStages(String n, String p);
+
+  /// F21 survival when full HP would not help (v1.0 ascent NS-VB)
+  ///
+  /// In en, this message translates to:
+  /// **'Survival from your <r>current</r> HP. Full HP would not raise it.'**
+  String get tribSurvivalNow;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
