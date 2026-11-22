@@ -74,15 +74,15 @@ const tribulations = <String, TribulationDef>{
       recHp: tribRecHp2, recResist: 0.10, strikeShare: tribShare2, intendedStage: 2, intendedLayer: 3, recGearDef: 90 * Balance.unit,
       essence: 6, jade: 80),
   'trib3': TribulationDef(id: 'trib3', numeral: 'III', name: 'Nine-Strike Lightning', intoRealm: 6, strikes: 9,
-      recHp: tribRecHp3, recResist: 0.15, strikeShare: tribShare3, intendedStage: 3, intendedLayer: 1, recGearDef: 300 * Balance.unit,
+      recHp: tribRecHp3, recResist: 0.10, strikeShare: tribShare3, intendedStage: 2, intendedLayer: 9, recGearDef: 120 * Balance.unit,
       paralysisFrom: 4, paralysisHeal: 0.8, essence: 10, jade: 100, title: 'Nine-Strike Survivor'),
   'trib4': TribulationDef(id: 'trib4', numeral: 'IV', name: 'Heart Demon Trial', intoRealm: 7, mirror: true, mirrorShare: 0.9, phases: 3,
       essence: 12, jade: 120, title: 'Heart Unshaken'),
 };
 
 /// Tuned numbers of Tribulations II and III (see above), in game units.
-const tribRecHp2 = 1.2e8, tribShare2 = 0.25;
-const tribRecHp3 = 1.5e9, tribShare3 = 0.27;
+const tribRecHp2 = 9.0e7, tribShare2 = 0.25;
+const tribRecHp3 = 1.8e8, tribShare3 = 0.27;
 
 /// Heart Demon Ward Pill: the Heart Demon Trial's mirror -25% HP (07-Alchemy).
 const heartDemonWardPill = 'heart_demon_ward_pill', heartDemonWardHp = 0.25;

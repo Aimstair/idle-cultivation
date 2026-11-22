@@ -93,6 +93,7 @@ void main() {
     expect(sim.s.level, 1);
     expect(sim.count(thunderEssence), 6);
     expect(sim.s.jade - jade0, 80);
+    sim.step(combatTick); // the deepest-realm stat updates on the next tick
     expect(sim.petsUnlocked, true, reason: 'Pets open at NS 1');
   });
 
@@ -116,12 +117,12 @@ void main() {
     }
     expect(sim.events.where((e) => e.type == 'tribStrike' && e.d['paralysisNew'] == true).length, 1);
     // the estimate counts the weaker pills: fewer survive than without Paralysis
-    final p = (at(5, 9, stage: 3)..s.tribPending = 'trib3');
+    final p = (at(5, 9, stage: 2, layer: 9)..s.tribPending = 'trib3');
     p.s.hpMax = d.recHp;
     p.s.hp = d.recHp;
     p.addItem(healingPill, count: 12);
     expect(p.tribulationPreview()!.survival, inInclusiveRange(0.3, 0.95), reason: 'at exactly what Heaven asks, a real risk');
-    final few = (at(5, 9, stage: 3)..s.tribPending = 'trib3');
+    final few = (at(5, 9, stage: 2, layer: 9)..s.tribPending = 'trib3');
     few.s.hpMax = few.s.hp = d.recHp;
     few.addItem(healingPill, count: 3);
     expect(few.tribulationPreview()!.rating, TribRating.low, reason: 'nine strikes test healing: three pills are not enough');

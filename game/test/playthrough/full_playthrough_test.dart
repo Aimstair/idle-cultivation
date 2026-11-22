@@ -144,12 +144,18 @@ void main() {
     bot.play(days: 70, done: () => bot.mile.containsKey('L4 VB 1'));
     report(bot);
     final m = bot.mile;
-    expect(m.containsKey('L4 VB 1'), true, reason: bot.log.reversed.take(60).join('
-'));
+    expect(m.containsKey('L4 VB 1'), true, reason: bot.log.reversed.take(60).join('\n'));
     expect(bot.anomalies, isEmpty);
     for (final id in ['trib2', 'trib3', 'trib4']) {
       expect(bot.tribs.any((t) => t.id == id && t.won), true, reason: id);
     }
+    // measured 2026-11-23 (seeds 3 / 1 / 5; M2 world maps stood in, see the bot): NS 1 at 5.28 / 6.06 / 6.00,
+    // SF 1 at 15.14 / 16.09 / 15.14, VB 1 at 24.21 / 29.28 / 25.07 against the workbook route's 4.5 / 14.6 / 23.0:
+    // ~1.05-1.27x (the M1 milestones run ~1.5x behind: check-in gaps and Battle's share). Bounds: a few days past
+    // the slowest seed.
+    expect(m['L2 NS 1']!, lessThan(7.5));
+    expect(m['L4 SF 1']!, lessThan(19));
+    expect(m['L4 VB 1']!, lessThan(33));
     for (final e in bot.waits.entries) {
       expect(e.value, lessThan(48), reason: e.key);
     }

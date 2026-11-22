@@ -601,6 +601,8 @@ class PlayBot {
       if (s.realm >= 4) need('purple_cloud_grass', 20);
       if (s.realm >= 5) need('snow_lotus', 10);
     }
+    // Healing Pills for the tribulations (II six strikes, III nine): Spirit Grass drops on maps 1-3 only
+    if (s.realm >= 4 && sim.count(healingPill) < 12) need('spirit_grass', 2 * (12 - sim.count(healingPill)));
     // Qi: the next gate pill from FE on (the Foundation Pill comes as the Elder's gift once), and the gate's
     // raw items (NS -> SF: Soul Lotus x3)
     if (s.realm >= 3 || (s.realm == 2 && s.level >= 5 && sim.count('foundation_pill') == 0 && s.giftedFoundationPill)) {
@@ -720,8 +722,8 @@ class PlayBot {
       return math.max(0, n);
     }
 
-    final heal = sim.count(healingPill) + sim.count('greater_healing_pill');
-    final stock = s.realm >= 4 ? 12 : 8; // Tribulations II-III have six and nine strikes
+    final stock = s.realm >= 4 ? 12 : 8; // Tribulations II-III have six and nine strikes (only Healing Pills fire there)
+    final heal = s.realm >= 4 ? sim.count(healingPill) : sim.count(healingPill) + sim.count('greater_healing_pill');
     if (heal < stock && crafts(healingPill) > 0) return (healingPill, math.min(stock - heal, crafts(healingPill)));
     (String, int)? best;
     var bestXp = 0.0;
