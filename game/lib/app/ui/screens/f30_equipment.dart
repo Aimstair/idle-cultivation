@@ -29,7 +29,8 @@ class F30Equipment extends StatefulWidget {
 
 class _F30EquipmentState extends State<F30Equipment> {
   late int? _card = widget.initialItem;
-  String _priority = 'qi'; // STUB(core): the Prioritise choice is not saved yet
+  /// The saved Prioritise choice (GameState.gearPriority, kept through Rebirth).
+  String get _priority => g.state.gearPriority;
 
   GameController get g => widget.g;
 
@@ -138,8 +139,8 @@ class _F30EquipmentState extends State<F30Equipment> {
         ]) ...[
           Pressable(
             onTap: () {
-              g.audio.sfx('ui_toggle');
-              setState(() => _priority = id);
+              g.act((sm) => sm.setGearPriority(id), sfx: 'ui_toggle');
+              g.saveSoon();
             },
             sink: 0,
             semantics: t.chPrioritiseLabel(label),
@@ -158,7 +159,7 @@ class _F30EquipmentState extends State<F30Equipment> {
         width: 266,
         height: 52,
         semantics: t.chAutoEquipLabel(_prioName(t)),
-        onTap: () => g.act((sm) => sm.autoEquipBest(_priority), sfx: 'ui_equip'),
+        onTap: () => g.act((sm) => sm.autoEquipBest(), sfx: 'ui_equip'),
         child: gapRow([const Glyph(Glyphs.wand, size: 20, color: goldInk), StInk(t.chAutoEquipBest, size: 17)], gap: 6),
       )),
     ];

@@ -1218,7 +1218,7 @@ class L10nEn extends L10n {
   String get lfFilters => 'Filters';
 
   @override
-  String get lfFiltersLabel => 'Filters: rarity, tier, slot';
+  String get lfFiltersLabel => 'Filters: the rarities Select all picks';
 
   @override
   String lfSalvageLockedLabel(String name) {
@@ -8834,5 +8834,195 @@ class L10nEn extends L10n {
   @override
   String btFailChip(String name, String n) {
     return '$name ×$n · lasts 5 min';
+  }
+
+  @override
+  String get ntChannelOffline => 'Offline gains';
+
+  @override
+  String get ntChannelOfflineDesc =>
+      'When your time away reaches the offline cap';
+
+  @override
+  String get ntChannelRoutine => 'Routine';
+
+  @override
+  String get ntChannelRoutineDesc =>
+      'When your Routine stops while you are away';
+
+  @override
+  String get ntChannelDungeon => 'Dungeons';
+
+  @override
+  String get ntChannelDungeonDesc =>
+      'When your daily dungeon entries come back';
+
+  @override
+  String get ntCapTitle => 'Your gains are full';
+
+  @override
+  String ntCapBody(String hours) {
+    return '$hours h of cultivation gathered. Come back and collect it.';
+  }
+
+  @override
+  String get ntRoutineTitle => 'Routine stopped';
+
+  @override
+  String ntRoutineBody(String name) {
+    return '$name has run its course. Your cultivator awaits new orders.';
+  }
+
+  @override
+  String get ntDungeonTitle => 'Dungeon entries refreshed';
+
+  @override
+  String ntDungeonBody(String name) {
+    return 'Fresh entries wait at $name.';
+  }
+
+  @override
+  String get seNotifyDungeon => 'Dungeon entries refreshed';
+
+  @override
+  String get tuTipNotify => 'Your Routine runs while away';
+
+  @override
+  String get tuNotifyMe => 'Alert me';
+
+  @override
+  String mpAboutLine(String band, String n) {
+    return '$band · $n maps';
+  }
+
+  @override
+  String mpAboutBoss(String boss, String state) {
+    return 'Boss $boss · $state';
+  }
+
+  @override
+  String mpAboutGround(String kind, String name, String mult, String sealed) {
+    return '$kind: $name $mult$sealed';
+  }
+
+  @override
+  String get mpAboutRule =>
+      'A boss\'s first defeat opens the next land and a cultivation ground. Each ground works from its minimum realm.';
+
+  @override
+  String get mpAddedRoutine => 'Added to your Routine';
+
+  @override
+  String get mpRoutineFull => 'No free Routine step';
+
+  @override
+  String get hpGrowQ => 'How do I grow stronger?';
+
+  @override
+  String get hpGrowA =>
+      'Cultivate to gather Qi, Train to temper your body, and Battle for Spirit Stones and gear. Your Routine can switch between them for you.';
+
+  @override
+  String get hpTapQ => 'Does tapping help?';
+
+  @override
+  String get hpTapA =>
+      'Yes. Each tap on your cultivator gives one second of your current rate, up to 10 taps a second.';
+
+  @override
+  String get hpBreakQ => 'How do breakthroughs work?';
+
+  @override
+  String get hpBreakA =>
+      'Tap the plaque under your name to see the next cost, paid from your Qi (or HP for the body). You can chain several in a row.';
+
+  @override
+  String get hpBattleQ => 'What is the retreat point?';
+
+  @override
+  String get hpBattleA =>
+      'The HP % where your cultivator stops fighting and trains back up. Set it in Combat settings. Retreating keeps your zone progress; losing a fight resets it to 0/20.';
+
+  @override
+  String get hpAwayQ => 'What happens while I am away?';
+
+  @override
+  String hpAwayA(String hours) {
+    return 'Your activity or Routine keeps running for up to $hours hours. Come back to collect what it gathered.';
+  }
+
+  @override
+  String get hpInjuryQ => 'Why am I injured?';
+
+  @override
+  String get hpInjuryA =>
+      'A failed breakthrough or a lost fight can leave Qi Deviation or Internal Injury. Each stack slows your Qi or Tempering by 20% until it heals. A Meridian Mending Pill cures them.';
+
+  @override
+  String get hpRebirthQ => 'When should I rebirth?';
+
+  @override
+  String get hpRebirthA =>
+      'From Golden Core you can start a new life with lasting Qi and body multipliers. Rebirth when progress slows to a crawl.';
+
+  @override
+  String get hpSaveQ => 'How do I keep my progress?';
+
+  @override
+  String get hpSaveA =>
+      'Link Google in Settings › Account. Your save then follows you to a new phone.';
+
+  @override
+  String get spBody =>
+      'Stuck, found a bug or lost progress? Write to us and keep your player ID in the message.';
+
+  @override
+  String spPlayerId(String id) {
+    return 'Player ID $id';
+  }
+
+  @override
+  String get spEmail => 'Email us';
+
+  @override
+  String get spCopyId => 'Copy player ID';
+
+  @override
+  String spNoMail(String email) {
+    return 'No email app found. Write to $email.';
+  }
+
+  @override
+  String get crGame => 'Idle Cultivation';
+
+  @override
+  String get crBy => 'A game by Aimtera Labs';
+
+  @override
+  String get crEngine => 'Made with Flutter and Flame.';
+
+  @override
+  String get crAudio => 'Music and sound synthesised in-house.';
+
+  @override
+  String get crFonts =>
+      'Fonts: Baloo 2, Nunito and Ma Shan Zheng, under the SIL Open Font License.';
+
+  @override
+  String get crLicences => 'Licences';
+
+  @override
+  String get seLanguageDevice => 'Device language';
+
+  @override
+  String get seLanguageNote => 'More languages are on the way.';
+
+  @override
+  String get lfFiltersBody =>
+      'Select all picks these rarities. Locked and equipped pieces are never picked.';
+
+  @override
+  String lfFilterRarityLabel(String rarity, String n, String state) {
+    return '$rarity, $n pieces, $state';
   }
 }

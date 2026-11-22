@@ -12,11 +12,11 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../info_sheets.dart';
 import '../kit/kit.dart';
 import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
-import 'play_common.dart';
 
 enum MapFilter { all, battle, meditate, train }
 
@@ -93,12 +93,9 @@ class _F13RegionState extends State<F13Region> {
           selMap = selMap == p.map ? null : p.map;
         });
       case PlaceKind.dungeon:
-        if (p.dungeon == 'd1' && sim.dungeonUnlocked('d1') || vm.m2Shown()) {
-          g.audio.sfx('ui_tap');
-          context.push('/dungeons');
-        } else {
-          soon(context, g, p.dungeon == 'd1' ? d1.name : M2Place.tombName);
-        }
+        // F17 with this dungeon's card selected: its tiers and entries, or what it needs to open
+        g.audio.sfx('ui_tap');
+        context.push('/dungeons?sel=${p.dungeon}');
       case PlaceKind.tower:
         if (sim.towerUnlocked) {
           g.audio.sfx('ui_tap');
@@ -171,7 +168,7 @@ class _F13RegionState extends State<F13Region> {
             ]))),
             Positioned(left: -14, top: 2, child: Seal(r.seal, size: 40, fontSize: 15)),
           ])),
-          Positioned(right: 12, top: 12, child: Pressable(onTap: () => soon(context, g, r.name), semantics: t.mpAbout,
+          Positioned(right: 12, top: 12, child: Pressable(onTap: () => showRegionInfo(context, g, widget.region), semantics: t.mpAbout,
               child: Medallion(size: 44, child: KitImage(Art.ui('kit/controls/btn_info'), width: 30, height: 30)))),
           // filters
           Positioned(left: 0, right: 0, top: 54, child: Semantics(label: t.mpShow, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [

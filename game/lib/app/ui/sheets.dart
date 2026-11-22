@@ -83,6 +83,13 @@ String _dur(double s) {
   return '${sec}s';
 }
 
+/// The kit panel (rosewood, gold rim, title, ×) with any body, for the small sheets in info_sheets.dart.
+Future<void> showKitPanel(BuildContext context, GameController g, String title, Widget Function(BuildContext) body, {double width = 340}) =>
+    _panel(context, g, title, body, width: width);
+
+/// The panel's full-width button.
+Widget kitPanelButton(String label, VoidCallback? onTap, {Color color = K.lac2}) => _button(label, onTap, color: color);
+
 /// A system planned for a later milestone (M2 rails) or a short warning: a seal, one line, Got it.
 Future<void> showSoon(BuildContext context, GameController g, String title, String text) {
   final t = L10n.of(context);

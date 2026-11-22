@@ -28,7 +28,7 @@ class SaveCodec {
     // M1 world/gear (12-Rebirth: gear and inventory, techniques and comprehension are kept; first-kill
     // rewards don't repeat; bag expansions, combat settings and the daily caps carry over)
     'bag', 'equipped', 'nextUid', 'knownArts', 'artSlots', 'artModes', 'techLv', 'compre', 'firstClears',
-    'bagBuys', 'salvaged', 'autoSalvage', 'healPill', 'daily',
+    'bagBuys', 'salvaged', 'autoSalvage', 'healPill', 'daily', 'gearPrio',
     // 02-Systems §2c: legendary sword pity counters are kept ("the soul remembers"); lifetime stats
     // (kills, play time, deepest realm) and the one-time Elder's gift don't repeat.
     'pity', 'kills', 'playSeconds', 'gifted', 'best',

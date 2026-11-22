@@ -1,7 +1,7 @@
 // F67 Settings: a port of design/screens/F67_Settings.dc.html with the M1 rows (M1-PLAN §8 S4): Sound
-// (music, effects, ambience), Notifications (offline cap, Routine stopped, quiet hours; stored for the
-// local-notification service), Cultivation (the Auto-Breakthrough toggle once owned; a link to the Jade
-// Shop before), Display & comfort (Language, Reduce motion, Hold to auto-tap · 5/s) and Account (cloud
+// (music, effects, ambience), Notifications (offline cap, Routine stopped, dungeon entries, quiet hours;
+// read by services/notifications.dart), Cultivation (the Auto-Breakthrough toggle once owned; a link to the Jade
+// Shop before), Display & comfort (Language picker, Reduce motion, Hold to auto-tap · 5/s) and Account (cloud
 // save: guest / Link to Google / Linked · synced, Delete account (services/account.dart), Export save code = base64(gzip(save json)), Restore purchases, the legal
 // links and the version). The board's other display rows (number format, text size, colour-blind aid,
 // low-power, dim while idle, damage numbers) wait for their systems. Not on the board: deletion is
@@ -18,8 +18,10 @@ import '../../controller.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/account.dart';
 import '../../services/ads.dart';
+import '../../services/notifications.dart';
 import '../../services/prefs.dart';
 import '../../services/save_code.dart';
+import '../info_sheets.dart';
 import '../kit/kit.dart';
 import '../modals/f66_menu.dart' show appVersion, appBuild;
 import '../modals/modal_queue.dart';
@@ -122,6 +124,13 @@ class _F67SettingsState extends State<F67Settings> {
     _vol(f);
   }
 
+  /// A notification toggle (14-UI-Tutorial §7); switching one on asks for the Android 13+ permission
+  /// if it was not granted yet (never asked at launch; services/notifications.dart).
+  void _notify(bool on, void Function(AppPrefs p, bool on) f) {
+    _set((p) => f(p, on));
+    if (on) Notifications.i.requestPermission('settings');
+  }
+
   /// Sliders: no click on every step of a drag (the slider ticks softly every 5% instead).
   void _vol(void Function(AppPrefs p) f) {
     p.update(f);
@@ -142,9 +151,13 @@ class _F67SettingsState extends State<F67Settings> {
             _row(Glyph(_effects, size: 15, color: K.goldEdge), t.seEffects, _Slider(p.effects, _Fill.qi, t.seEffects, (v) => _vol((p) => p.effects = v)), h: 24),
             _row(Glyph(_ambience, size: 15, color: K.goldEdge), t.seAmbience, _Slider(p.ambience, _Fill.jade, t.seAmbience, (v) => _vol((p) => p.ambience = v)), h: 24),
           ], t.seSound, null),
-          (116, [
-            _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyCap(capH), _toggle(p.notifyOfflineCap, t.seNotifyCapLabel, () => _set((p) => p.notifyOfflineCap = !p.notifyOfflineCap)), h: 24),
-            _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyRoutine, _toggle(p.notifyRoutine, t.seNotifyRoutine, () => _set((p) => p.notifyRoutine = !p.notifyRoutine)), h: 24),
+          (140, [
+            _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyCap(capH), _toggle(p.notifyOfflineCap, t.seNotifyCapLabel,
+                () => _notify(!p.notifyOfflineCap, (p, on) => p.notifyOfflineCap = on)), h: 24),
+            _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyRoutine, _toggle(p.notifyRoutine, t.seNotifyRoutine,
+                () => _notify(!p.notifyRoutine, (p, on) => p.notifyRoutine = on)), h: 24),
+            _row(Glyph(_bell, size: 14, color: K.goldEdge), t.seNotifyDungeon, _toggle(p.notifyDungeon, t.seNotifyDungeon,
+                () => _notify(!p.notifyDungeon, (p, on) => p.notifyDungeon = on)), h: 24),
             _row(Glyph(_moon, size: 14, color: K.goldEdge), t.seQuiet, _value(p.quietFrom == p.quietTo ? t.seOff : '${_hh(p.quietFrom)} – ${_hh(p.quietTo)}', () => _set(_cycleQuiet)), h: 24),
           ], t.seNotifications, t.seMax2),
           (90, [
@@ -155,7 +168,7 @@ class _F67SettingsState extends State<F67Settings> {
             Padding(padding: const EdgeInsets.only(top: 0), child: Text(t.shAutoBtDesc2, style: nunito(10.5, color: K.tanDim2, height: 1.2))),
           ], t.seCultivation, t.shTabJadeShop),
           (122, [
-            _row(null, t.seLanguage, _value(t.seEnglish, () => soon(context, g, t.seLanguage))),
+            _row(null, t.seLanguage, _value(currentLanguageName(), () => showLanguagePicker(context, g))),
             _row(null, t.seReduceMotion, _toggle(p.reduceMotion, t.seReduceMotion, () => _set((p) => p.reduceMotion = !p.reduceMotion))),
             _row(null, t.seHoldTap, _toggle(p.holdAutoTap, t.seHoldTap, () => _set((p) => p.holdAutoTap = !p.holdAutoTap))),
           ], t.seDisplay, null),
@@ -177,7 +190,7 @@ class _F67SettingsState extends State<F67Settings> {
               Text('  ·  ', style: nunito(11.5, color: K.dim)),
               _link(t.seTerms, () => _open('terms')),
               Text('  ·  ', style: nunito(11.5, color: K.dim)),
-              _link(t.seCredits, () => soon(context, g, t.seCredits)),
+              _link(t.seCredits, () => showCredits(context, g)),
               const Spacer(),
               Text(t.muVersion(appVersion, '$appBuild'), style: nunito(10.5, color: K.dim, weight: FontWeight.w800)),
             ])),

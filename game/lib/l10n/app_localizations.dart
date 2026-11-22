@@ -1830,7 +1830,7 @@ abstract class L10n {
   /// Accessibility
   ///
   /// In en, this message translates to:
-  /// **'Filters: rarity, tier, slot'**
+  /// **'Filters: the rarities Select all picks'**
   String get lfFiltersLabel;
 
   /// Accessibility
@@ -13646,6 +13646,318 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{name} ×{n} · lasts 5 min'**
   String btFailChip(String name, String n);
+
+  /// Android notification channel name
+  ///
+  /// In en, this message translates to:
+  /// **'Offline gains'**
+  String get ntChannelOffline;
+
+  /// Android notification channel description
+  ///
+  /// In en, this message translates to:
+  /// **'When your time away reaches the offline cap'**
+  String get ntChannelOfflineDesc;
+
+  /// Android notification channel name
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get ntChannelRoutine;
+
+  /// Android notification channel description
+  ///
+  /// In en, this message translates to:
+  /// **'When your Routine stops while you are away'**
+  String get ntChannelRoutineDesc;
+
+  /// Android notification channel name
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeons'**
+  String get ntChannelDungeon;
+
+  /// Android notification channel description
+  ///
+  /// In en, this message translates to:
+  /// **'When your daily dungeon entries come back'**
+  String get ntChannelDungeonDesc;
+
+  /// Notification: offline cap reached
+  ///
+  /// In en, this message translates to:
+  /// **'Your gains are full'**
+  String get ntCapTitle;
+
+  /// Notification: offline cap reached
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h of cultivation gathered. Come back and collect it.'**
+  String ntCapBody(String hours);
+
+  /// Notification: the Routine stopped while away
+  ///
+  /// In en, this message translates to:
+  /// **'Routine stopped'**
+  String get ntRoutineTitle;
+
+  /// Notification: the Routine stopped while away
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has run its course. Your cultivator awaits new orders.'**
+  String ntRoutineBody(String name);
+
+  /// Notification: daily reset after entries were used
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeon entries refreshed'**
+  String get ntDungeonTitle;
+
+  /// Notification: daily reset after entries were used
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh entries wait at {name}.'**
+  String ntDungeonBody(String name);
+
+  /// F67 notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Dungeon entries refreshed'**
+  String get seNotifyDungeon;
+
+  /// Minute-20 tip (14-UI-Tutorial §5): asks for the notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Your Routine runs while away'**
+  String get tuTipNotify;
+
+  /// Minute-20 tip action: asks for the notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me'**
+  String get tuNotifyMe;
+
+  /// F13 About this region: the realm band and map count
+  ///
+  /// In en, this message translates to:
+  /// **'{band} · {n} maps'**
+  String mpAboutLine(String band, String n);
+
+  /// F13 About this region: a map's boss and its state
+  ///
+  /// In en, this message translates to:
+  /// **'Boss {boss} · {state}'**
+  String mpAboutBoss(String boss, String state);
+
+  /// F13 About this region: the ground a boss unlocks
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {name} {mult}{sealed}'**
+  String mpAboutGround(String kind, String name, String mult, String sealed);
+
+  /// F13 About this region
+  ///
+  /// In en, this message translates to:
+  /// **'A boss\'s first defeat opens the next land and a cultivation ground. Each ground works from its minimum realm.'**
+  String get mpAboutRule;
+
+  /// F15 toast after + Routine
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your Routine'**
+  String get mpAddedRoutine;
+
+  /// F15 toast: the Routine has no Battle step and no free step
+  ///
+  /// In en, this message translates to:
+  /// **'No free Routine step'**
+  String get mpRoutineFull;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'How do I grow stronger?'**
+  String get hpGrowQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivate to gather Qi, Train to temper your body, and Battle for Spirit Stones and gear. Your Routine can switch between them for you.'**
+  String get hpGrowA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Does tapping help?'**
+  String get hpTapQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Each tap on your cultivator gives one second of your current rate, up to 10 taps a second.'**
+  String get hpTapA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'How do breakthroughs work?'**
+  String get hpBreakQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the plaque under your name to see the next cost, paid from your Qi (or HP for the body). You can chain several in a row.'**
+  String get hpBreakA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'What is the retreat point?'**
+  String get hpBattleQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'The HP % where your cultivator stops fighting and trains back up. Set it in Combat settings. Retreating keeps your zone progress; losing a fight resets it to 0/20.'**
+  String get hpBattleA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'What happens while I am away?'**
+  String get hpAwayQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Your activity or Routine keeps running for up to {hours} hours. Come back to collect what it gathered.'**
+  String hpAwayA(String hours);
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Why am I injured?'**
+  String get hpInjuryQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'A failed breakthrough or a lost fight can leave Qi Deviation or Internal Injury. Each stack slows your Qi or Tempering by 20% until it heals. A Meridian Mending Pill cures them.'**
+  String get hpInjuryA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'When should I rebirth?'**
+  String get hpRebirthQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'From Golden Core you can start a new life with lasting Qi and body multipliers. Rebirth when progress slows to a crawl.'**
+  String get hpRebirthA;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'How do I keep my progress?'**
+  String get hpSaveQ;
+
+  /// Help FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Link Google in Settings › Account. Your save then follows you to a new phone.'**
+  String get hpSaveA;
+
+  /// Support sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck, found a bug or lost progress? Write to us and keep your player ID in the message.'**
+  String get spBody;
+
+  /// Support sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Player ID {id}'**
+  String spPlayerId(String id);
+
+  /// Support sheet button
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get spEmail;
+
+  /// Support sheet button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy player ID'**
+  String get spCopyId;
+
+  /// Support sheet toast
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found. Write to {email}.'**
+  String spNoMail(String email);
+
+  /// Credits: the game's name
+  ///
+  /// In en, this message translates to:
+  /// **'Idle Cultivation'**
+  String get crGame;
+
+  /// Credits
+  ///
+  /// In en, this message translates to:
+  /// **'A game by Aimtera Labs'**
+  String get crBy;
+
+  /// Credits
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Flutter and Flame.'**
+  String get crEngine;
+
+  /// Credits
+  ///
+  /// In en, this message translates to:
+  /// **'Music and sound synthesised in-house.'**
+  String get crAudio;
+
+  /// Credits
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts: Baloo 2, Nunito and Ma Shan Zheng, under the SIL Open Font License.'**
+  String get crFonts;
+
+  /// Credits button: the licences page
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get crLicences;
+
+  /// F67 language picker: follow the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get seLanguageDevice;
+
+  /// F67 language picker footer
+  ///
+  /// In en, this message translates to:
+  /// **'More languages are on the way.'**
+  String get seLanguageNote;
+
+  /// F47 Filters sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Select all picks these rarities. Locked and equipped pieces are never picked.'**
+  String get lfFiltersBody;
+
+  /// F47 Filters sheet, accessibility
+  ///
+  /// In en, this message translates to:
+  /// **'{rarity}, {n} pieces, {state}'**
+  String lfFilterRarityLabel(String rarity, String n, String state);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -16,7 +16,9 @@ import 'play_common.dart';
 
 class F17Dungeons extends StatefulWidget {
   final GameController g;
-  const F17Dungeons(this.g, {super.key});
+  /// The card to select first ('d1', 'd2'...: the region map's dungeon place, `/dungeons?sel=`).
+  final String? select;
+  const F17Dungeons(this.g, {super.key, this.select});
   @override
   State<F17Dungeons> createState() => _F17State();
 }
@@ -32,7 +34,7 @@ class _F17State extends State<F17Dungeons> {
     return ListenableBuilder(listenable: g, builder: (context, _) {
       final vm = DungeonVm(g, t);
       final cards = vm.cards;
-      _sel ??= vm.showM2 ? 'd2' : 'd1';
+      _sel ??= widget.select != null && cards.any((c) => c.id == widget.select) ? widget.select : vm.showM2 ? 'd2' : 'd1';
       final bg = _sel == 'd2' ? 'dun02' : 'dun01';
       return SizedBox(
         width: 390,

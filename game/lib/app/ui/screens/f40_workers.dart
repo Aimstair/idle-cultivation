@@ -68,7 +68,8 @@ class F40Workers extends StatelessWidget {
       final realmName = '${d.realm < realms.length ? realms[d.realm].name : Balance.realmNames[d.realm]} ${d.level}';
       final realm = t.lfReachRealm(realmName);
       return Pressable(
-        onTap: () => last ? soon(context, g, t.lfImmortalCave) : g.audio.sfx('ui_error'),
+        // the last row also opens with the Immortal Cave (a Shop · Featured offer, F50)
+        onTap: () => last ? openShop(g, 'featured') : g.audio.sfx('ui_error'),
         sink: 0,
         semantics: last ? t.lfWorkerLockedCaveLabel('$n', realmName) : t.lfWorkerLockedLabel('$n', realmName),
         child: Opacity(opacity: .78, child: KitCard(padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [

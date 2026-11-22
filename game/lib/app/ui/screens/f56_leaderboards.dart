@@ -56,13 +56,15 @@ Widget rankPortrait(String sprite, double size, {Color border = K.goldRim, doubl
 
 class F56Leaderboards extends StatefulWidget {
   final GameController g;
-  const F56Leaderboards(this.g, {super.key});
+  /// The tab to open on: 'realm', 'power' (default) or 'tower' (the Trial Tower's leaderboard card).
+  final String? tab;
+  const F56Leaderboards(this.g, {super.key, this.tab});
   @override
   State<F56Leaderboards> createState() => _F56State();
 }
 
 class _F56State extends State<F56Leaderboards> {
-  String board = 'power';
+  late String board = const ['realm', 'power', 'tower'].contains(widget.tab) ? widget.tab! : 'power';
   GameController get g => widget.g;
   Sim get sim => g.sim;
 

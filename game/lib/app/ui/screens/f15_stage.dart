@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data.dart';
+import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
@@ -16,7 +17,6 @@ import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
 import 'f13_region.dart' show BeatSeal;
-import 'play_common.dart';
 
 class F15Stage extends StatefulWidget {
   final GameController g;
@@ -387,9 +387,9 @@ class _F15StageState extends State<F15Stage> {
                   tone: BtnTone.dark,
                   width: 88,
                   height: 48,
-                  onTap: () => soon(context, g, t.mpAddRoutine),
+                  onTap: open ? () => _addToRoutine(t, z) : null,
                   semantics: t.mpAddRoutineLabel('${z + 1}'),
-                  child: St(t.mpAddRoutine, size: 11, color: K.vioText),
+                  child: St(t.mpAddRoutine, size: 11, color: open ? K.vioText : K.muted),
                 ),
               ]),
             ])),
@@ -423,6 +423,31 @@ class _F15StageState extends State<F15Stage> {
 
   static Color elemDiscColor(Elem e) => const {Elem.metal: Color(0xFFD8DDE6), Elem.water: Color(0xFF7CC4EA), Elem.wood: Color(0xFF8CE07C),
         Elem.fire: Color(0xFFFF9A6A), Elem.earth: Color(0xFFE0B878)}[e] ?? K.tanDim2;
+
+  /// "+ Routine": this zone becomes the Routine's Battle step (the first one; a new first step when it
+  /// has none and a step is free), then the Routine editor (F60) opens to show it.
+  void _addToRoutine(L10n t, int z) {
+    if (!sim.routinesUnlocked) {
+      g.act((sm) => sm.notice('info', t.lfRoutinesLocked(unlockById('routines').at), {'tone': 'error'}), sfx: 'ui_error');
+      return;
+    }
+    final r = sim.routineOrPreset.copy();
+    final where = '$i:$z';
+    final b = r.steps.indexWhere((st) => st.act == Activity.battle.index);
+    if (b >= 0) {
+      r.steps[b].where = where;
+    } else if (r.steps.length < sim.routineStepsMax) {
+      r.steps.insert(0, RoutineStep(Activity.battle.index, 'hpBelow', where: where, v: g.state.retreatPct));
+    } else {
+      g.act((sm) => sm.notice('info', t.mpRoutineFull, {'tone': 'error'}), sfx: 'ui_error');
+      context.push('/routine');
+      return;
+    }
+    g.act((sm) {
+      if (sm.saveRoutine(r)) sm.notice('info', t.mpAddedRoutine);
+    }, sfx: 'ui_tap');
+    context.push('/routine');
+  }
 
   void _battleHere(int z) {
     g.act((s) => s.travel(i, zone: z, farm: z != vm.frontier(i)), sfx: 'ui_tap');

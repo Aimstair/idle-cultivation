@@ -147,7 +147,10 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             Positioned(left: 10, top: 556, width: 370, height: 66, child: Pressable(
               sink: 2,
               semantics: t.twBoardLabel(realm),
-              onTap: () => soon(context, g, t.twLeaderboards),
+              onTap: () {
+                g.audio.sfx('ui_tap');
+                g.router?.push('/ranks?tab=tower'); // F56 at the Trial Tower tab
+              },
               child: KitCard(padding: const EdgeInsets.symmetric(horizontal: 4), child: Row(children: [
                 Container(width: 44, height: 44, alignment: Alignment.center,
                     decoration: BoxDecoration(shape: BoxShape.circle, gradient: KGrad.medGold, border: Border.all(color: K.rose, width: 2.5),

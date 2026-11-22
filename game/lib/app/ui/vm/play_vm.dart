@@ -67,9 +67,13 @@ class PlayVm {
   String get jade => '${s.jade}';
 
   // ------------------------------------------------------------------ rails
-  /// STUB(core): Alchemy ready count (finished brews / idle furnace), Mail unread, Quests claimable,
-  /// Daily Chest ready (FREE on Shop), the running event's countdown, the Starter offer still open.
-  String? get alchemyBadge => fx?.alchemyBadge;
+  /// Alchemy (the life-skills rail, F40): open worker slots standing idle (no job queued), so a finished
+  /// brew or an empty furnace shows. Brews go straight to the bag, so idle slots are what needs a tap.
+  String? get alchemyBadge {
+    if (fx != null) return fx!.alchemyBadge;
+    final idle = sim.workerViews.where((w) => w.open && w.job == null).length;
+    return idle > 0 ? '$idle' : null;
+  }
   /// Mail: unread letters (sim/mail.dart). Quests: everything claimable, achievements included (sim/quests.dart).
   String? get mailBadge => fx?.mailBadge ?? (sim.mailUnread > 0 ? '${sim.mailUnread}' : null);
   String? get questsBadge => fx?.questsBadge ?? (sim.unclaimedRewards > 0 ? '${sim.unclaimedRewards}' : null);

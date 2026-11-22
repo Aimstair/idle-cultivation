@@ -1,4 +1,4 @@
-// Device-only settings (F67: volumes, Reduce Motion, Hold to auto-tap, notifications, quiet hours),
+// Device-only settings (F67: volumes, Reduce Motion, Hold to auto-tap, notifications, quiet hours, language),
 // stored as one JSON string in shared_preferences. They stay on this phone and are not part of the save.
 // Identity and onboarding (brush name, robe dye, player id, tutorial progress, tips seen) live in the
 // save's `eternal` block (GameState, SaveCodec.eternalKeys) so cloud saves carry them; older installs
@@ -22,8 +22,13 @@ class AppPrefs extends ChangeNotifier {
   double music = .7, effects = .85, ambience = .5;
   bool reduceMotion = false;
   bool holdAutoTap = false;
-  bool notifyOfflineCap = true, notifyRoutine = true;
+  bool notifyOfflineCap = true, notifyRoutine = true, notifyDungeon = true;
   int quietFrom = 22, quietTo = 8;
+  /// The system notification permission was asked once (services/notifications.dart); never asked
+  /// again on its own, only from a Settings toggle.
+  bool notifyAsked = false;
+  /// Settings › Language: a language code of L10n.supportedLocales, or '' for the device's language.
+  String locale = '';
   /// The player tapped through the launch's "Tap to enter" once on this device (F00: the first launch
   /// after install shows it; returning phone players skip it).
   bool launchedBefore = false;
@@ -41,6 +46,7 @@ class AppPrefs extends ChangeNotifier {
         _fromJson(j);
       }
     } catch (_) {}
+    notifyListeners(); // the app's locale (main.dart) follows the stored language
   }
 
   /// A new short player id ("7F3K-92QA").
@@ -91,7 +97,8 @@ class AppPrefs extends ChangeNotifier {
   Map<String, dynamic> _toJson() => {
         ..._legacy, // kept until migrated into a save
         'music': music, 'fx': effects, 'amb': ambience, 'rm': reduceMotion, 'hold': holdAutoTap,
-        'nCap': notifyOfflineCap, 'nRoutine': notifyRoutine, 'qFrom': quietFrom, 'qTo': quietTo, 'in': launchedBefore,
+        'nCap': notifyOfflineCap, 'nRoutine': notifyRoutine, 'nDun': notifyDungeon, 'nAsked': notifyAsked, 'qFrom': quietFrom, 'qTo': quietTo,
+        'in': launchedBefore, 'loc': locale,
       };
 
   void _fromJson(Map<String, dynamic> j) {
@@ -103,6 +110,9 @@ class AppPrefs extends ChangeNotifier {
     holdAutoTap = j['hold'] as bool? ?? false;
     notifyOfflineCap = j['nCap'] as bool? ?? true;
     notifyRoutine = j['nRoutine'] as bool? ?? true;
+    notifyDungeon = j['nDun'] as bool? ?? true;
+    notifyAsked = j['nAsked'] as bool? ?? false;
+    locale = j['loc'] as String? ?? '';
     quietFrom = j['qFrom'] as int? ?? 22;
     quietTo = j['qTo'] as int? ?? 8;
     launchedBefore = j['in'] as bool? ?? false;

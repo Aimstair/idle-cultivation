@@ -17,7 +17,9 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../play_view.dart' show PlayKey;
+import '../../services/notifications.dart';
 import '../../services/prefs.dart';
+import '../../services/telemetry.dart';
 import '../modals/modal_queue.dart';
 import '../modals/toast_center.dart';
 
@@ -66,7 +68,7 @@ class ShellDirector with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && g.ready) _login();
+    if (state == AppLifecycleState.resumed && g.ready) g.whenSettled(_login); // after a return's offline catch-up
   }
 
   void _login() {
@@ -114,6 +116,7 @@ class ShellDirector with WidgetsBindingObserver {
     if (!g.demoMode && s.tutorialStep == 0 && !s.tutorialSkipped && (s.realm > 0 || s.level > 2 || s.playSeconds > 600)) {
       s.tutorialSkipped = true;
     }
+    if (!g.demoMode && !s.tutorialDone && s.tutorialStep == 0 && once('an_tutorial_begin')) Telemetry.tutorialStep(0);
     _busy = false;
     _login();
     _busy = true;
@@ -154,6 +157,7 @@ class ShellDirector with WidgetsBindingObserver {
     if (n == 5 && s.activity == Activity.train && !s.routineReturnToBattle) n = 6;
     if (n != s.tutorialStep) {
       s.tutorialStep = n;
+      Telemetry.tutorialStep(n);
       g.saveSoon();
     }
   }
@@ -162,12 +166,14 @@ class ShellDirector with WidgetsBindingObserver {
   void next() {
     g.audio.sfx('ui_tap');
     st.tutorialStep++;
+    Telemetry.tutorialStep(st.tutorialStep);
     g.act((_) {});
     g.saveSoon();
   }
 
   void skip() {
     g.audio.sfx('ui_tap');
+    if (!st.tutorialDone) Telemetry.tutorialSkip(st.tutorialStep);
     st.tutorialSkipped = true;
     g.act((_) {});
     g.saveSoon();
@@ -225,6 +231,13 @@ class ShellDirector with WidgetsBindingObserver {
     if (s.tribPending != null && s.hp < sim.hpMaxEff * .95) {
       _tip('tip_trib_hp', text: t.tuTipTribHp, icon: 'hub/act_train', action: t.tileTrain,
           onTap: () => g.setActivity(Activity.train));
+      return;
+    }
+    // minute 20 (14-UI-Tutorial §5): the Routine keeps running while away; the notification permission is
+    // asked here, never at launch (services/notifications.dart)
+    if (Notifications.supported && !p.notifyAsked && s.playSeconds >= 20 * 60 && s.tutorialDone && !s.tipsSeen.contains('tip_notify')) {
+      _tip('tip_notify', text: t.tuTipNotify, icon: 'hub/act_auto', action: t.tuNotifyMe,
+          onTap: () => Notifications.i.requestPermission('tip'));
       return;
     }
     const acc = {ItemKind.talisman, ItemKind.ring, ItemKind.pendant};

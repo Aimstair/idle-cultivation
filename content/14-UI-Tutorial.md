@@ -468,6 +468,8 @@ Later tips use the **tip strip** (F71A info tier: one line of about 4 words + on
 
 Rules: max **2 notifications per day**, quiet hours 22:00–08:00, every type can be toggled in Settings → Notifications (§8).
 
+*Built in M1 (2026-11-23, `game/lib/app/services/notifications.dart`):* Offline gains capped, Routine stopped (found by projecting the offline run when the app is left) and Dungeon entries refreshed, each with its Settings toggle; planned when the app goes to the background and cancelled on return. The Android 13+ permission is asked by the minute-20 tip ("Your Routine runs while away · Alert me") or when a toggle is switched on, never at launch.
+
 ## 8. Settings (Board F67)
 Opened from **Menu → Settings**. 设置 seal. Four framed sections:
 | Section | Rows |

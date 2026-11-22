@@ -405,8 +405,15 @@ extension SimGear on Sim {
     return {for (final e in after.entries) e.key: e.value - before[e.key]!};
   }
 
-  /// Equips the best wearable piece per slot for a priority (F30 "Prioritise Qi / Body / Damage / Stones").
-  void autoEquipBest(String priority) {
+  /// The F30 Prioritise choice (saved; Auto-equip best uses it). Unknown ids are ignored.
+  void setGearPriority(String priority) {
+    if (gearPriorities.contains(priority)) s.gearPriority = priority;
+  }
+
+  /// Equips the best wearable piece per slot for a priority (F30 "Prioritise Qi / Body / Damage / Stones");
+  /// without one, the saved choice ([GameState.gearPriority]).
+  void autoEquipBest([String? priority]) {
+    priority ??= s.gearPriority;
     double score() => switch (priority) {
           'qi' => qiRateNow * 1000 + combatPower * 1e-6,
           'body' => temperNow * 1000 + hpMaxEff * 1e-3,
