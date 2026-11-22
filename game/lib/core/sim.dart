@@ -159,9 +159,9 @@ class Sim {
   }
 
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
-  double get spd => gearSpd(playerBaseSpd + masteryBonus('spd')) * buffMult('spd') * petMult('spd'); // Shadow Footwork +0.5/level
+  double get spd => gearSpd(playerBaseSpd + masteryBonus('spd')) * buffMult('spd') * petMult('spd') * honourSpdMult; // Shadow Footwork +0.5/level; "+% all stats" honours
   double get crit => gearCrit(playerBaseCrit + petBonus('crit'));
-  double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg') + mealBonus('critDmg')); // Void Angler Sashimi (sim/cooking.dart)
+  double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg') + mealBonus('critDmg') + honourBonus('critDmg')); // Void Angler Sashimi (sim/cooking.dart), Legend Bearer
   double get dodge => math.min(0.60, gearDodge() + petBonus('dodge') + masteryBonus('dodge')); // A3 cap 60%; Shadow Footwork
   double get swordMult => gearSwordMult();
 

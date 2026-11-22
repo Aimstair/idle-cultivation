@@ -709,7 +709,7 @@ extension SimCombat on Sim {
     cr.fightsHere++;
     cr.winsHere++;
     cr.lastFightTime = fightTime;
-    final eff = offline ? offlineCombatEfficiency * petMult('offline') : 1.0; // Void Moth +offline efficiency
+    final eff = offline ? offlineCombatEfficiency * (petMult('offline') + honourBonus('offline')) : 1.0; // Void Moth, Patient Cultivator +offline efficiency
     final zi = math.min(s.zone, 2);
     final tier = e.boss ? m.bossTier : m.zones[zi].tier;
     final stones = tierStones[tier] * m.zones[zi].stones * (e.boss ? bossStonesMult : 1) * eff * gearStonesMult * boostStonesMult; // Fortune Charm ×2

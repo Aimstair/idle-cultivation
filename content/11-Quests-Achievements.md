@@ -245,4 +245,17 @@ Count: 9 + 3 + 9 + 5 + 12 + 6 + 29 (7 skills × 4 + Jack) + 6 + 4 ≈ **83 achie
 - Achievement Qi bonuses total **+300%** (rescaled above).
 - Master Smith: enhancement can fail (non-destructively) per [05-Equipment](05-Equipment.md), so +5% success is meaningful.
 - **Grounds ladder in v1.0 (balance pass 2026-11-23):** "every Cultivation Ground" means all **19** grounds of v1.0 (the 2 starting grounds + one per map 1–17), so *Heaven and Earth Are My Home* (+33% Qi and Tempering) comes with the Demon Border first clear in Void Breaking, *Master of Grounds* (13) around map 11 (Nascent Soul) and *Wanderer of Grounds* (5) in Foundation Establishment. Kept as the end-of-v1.0 chase on purpose: without it the playthrough bot's Qi EXT already meets or beats the workbook budget in every realm (GC ×3.6–4.4 vs 2.9, NS ×6.5–9.6 vs 4.3, SF ×13–14 vs 7.8, VB ×15 vs 13.8), and the M1 pacing test is measured without it. When Mahayana adds grounds the goal grows with the build; a player who already completed it keeps it (achievements are never lost).
-- **Life-skill speed achievements (2026-11-23):** Miner I–IV now speed up Mining jobs (recorded but not applied before), like Woodcutter and Angler for their skills. Still recorded but not applied (no system reads them yet): Farmer (growth speed), Alchemist (pill success), Smith (forge quality), Recycler, Dungeon Diver, Secret Realm Conqueror, Beast Tamer / Menagerie, Scholar, Pill Encyclopedia, Legend Bearer (Crit Dmg), Patient Cultivator and the Sect ones (the Qi, Tempering, Max HP, DEF, Damage/ATK, Max Qi and meal keys are applied).
+- **Life-skill speed achievements (2026-11-23):** Miner I–IV now speed up Mining jobs (recorded but not applied before), like Woodcutter and Angler for their skills.
+- **Remaining achievement bonuses applied (2026-11-23),** each where its system reads it (`honourBonus(key)`, test `game/test/core/achievement_bonus_test.dart`):
+  - Farmer I–IV: grow time ÷ (1 + 2–5%), with the Jade Rabbit's +Farming speed.
+  - Alchemist I–IV: +2–5 points of pill success (still under the 95% cap); the Master Alchemist title's +3% adds the same way.
+  - Smith I–IV: +2–5% forge quality weighs the Spirit, Earth and Heaven bands of the crafted-rarity odds up by that share.
+  - Recycler: +5% Spirit Stones from every salvage (manual, pile and auto-salvage).
+  - Dungeon Diver: at the daily reset one unused entry per dungeon is stored and adds to the next day's 3 (cap 1). Without it unused entries still don't stack.
+  - "+X% all stats" (Secret Realm Conqueror, and with it Tower Climber/Master and the Tower Lord/Immortal titles): ATK, DEF, Max HP and SPD.
+  - Beast Tamer / Menagerie: +2% / +5% to pet passives and assists, like the Ten-Thousand Beast Scripture.
+  - Scholar: +2% Comprehension from duplicates. Comprehension is whole points, so the 0.2 point is a 20% chance of +1.
+  - Pill Encyclopedia: +3% to buff pills (Qi Gathering and the combat pills) and to the HP/Qi restoration pills.
+  - Legend Bearer: +3% Crit Dmg (150% → 153%).
+  - Patient Cultivator: offline combat efficiency 80% × (1 + 1%), added to the Void Moth's bonus.
+  - **Not applied:** Sect Disciple and Pillar of the Sect (+Sect Merit). There is no Sect in v1.0, so they wait for it.
