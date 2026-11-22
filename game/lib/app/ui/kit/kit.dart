@@ -5,6 +5,7 @@ export 'activity.dart';
 export 'ambient.dart';
 export 'art.dart';
 export 'bars.dart';
+export 'bleed.dart';
 export 'buttons.dart';
 export 'char_nav.dart';
 export 'chips.dart';

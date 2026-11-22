@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../controller.dart';
 import '../play_view.dart';
 import '../services/boot.dart';
+import '../ui/kit/bleed.dart';
 import '../ui/kit/ink_wipe.dart';
 import '../ui/screens/f09_breakthrough.dart';
 import '../ui/screens/f00_launch.dart';
@@ -150,28 +151,40 @@ class PhoneFrame extends StatelessWidget {
   final Widget child;
   const PhoneFrame(this.g, {super.key, required this.child});
 
-  static const _maxTrim = 1.06; // cover / contain scale: up to 3% off each trimmed edge
-
   @override
   Widget build(BuildContext context) {
-    final stage = SizedBox(
-      width: 390,
-      height: 844,
-      // Settings · Reduce motion stops every loop (kit Looping reads disableAnimations)
-      child: ListenableBuilder(listenable: AppPrefs.i, builder: (context, _) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(disableAnimations: AppPrefs.i.reduceMotion || MediaQuery.of(context).disableAnimations),
-        child: ClipRect(child: Listener(onPointerDown: (_) => g.audio.unlock(), child: child)),
-      )),
-    );
+    // the whole 390 x 844 stage always shows (contain: the UI is never trimmed); what the phone has
+    // beyond it on either axis is the bleed, which screens fill with their own backgrounds (kit/bleed.dart)
     final body = LayoutBuilder(builder: (context, box) {
-      final contain = math.min(box.maxWidth / 390, box.maxHeight / 844);
-      final cover = math.max(box.maxWidth / 390, box.maxHeight / 844);
-      final fit = cover / contain <= _maxTrim ? BoxFit.cover : BoxFit.contain;
-      return ClipRect(child: SizedBox.expand(child: FittedBox(fit: fit, child: stage)));
+      final s = math.min(box.maxWidth / 390, box.maxHeight / 844);
+      final bx = math.max(0.0, (box.maxWidth / s - 390) / 2), by = math.max(0.0, (box.maxHeight / s - 844) / 2);
+      final stage = SizedBox(
+        width: 390,
+        height: 844,
+        // Settings · Reduce motion stops every loop (kit Looping reads disableAnimations)
+        child: ListenableBuilder(listenable: AppPrefs.i, builder: (context, _) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: AppPrefs.i.reduceMotion || MediaQuery.of(context).disableAnimations),
+          child: StageBleed(x: bx, y: by, child: ClipRect(
+              clipper: _BleedClip(bx, by), // past the stage only as far as the phone reaches
+              child: Listener(onPointerDown: (_) => g.audio.unlock(), child: child))),
+        )),
+      );
+      // the stage keeps its 390 x 844 layout whatever the phone; the scale fits it
+      return ClipRect(child: SizedBox.expand(child: Transform.scale(scale: s,
+          child: OverflowBox(minWidth: 390, maxWidth: 390, minHeight: 844, maxHeight: 844, child: stage))));
     });
     final phone = defaultTargetPlatform == TargetPlatform.android;
     return Scaffold(backgroundColor: const Color(0xFF1A0804), body: phone ? body : SafeArea(child: body));
   }
+}
+
+class _BleedClip extends CustomClipper<Rect> {
+  final double x, y;
+  _BleedClip(this.x, this.y);
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(-x, -y, size.width + x, size.height + y);
+  @override
+  bool shouldReclip(_BleedClip o) => o.x != x || o.y != y;
 }
 
 /// The routes' page: a soft fade with an 8 px rise (220 ms, ease-out cubic) on push, the reverse on pop.

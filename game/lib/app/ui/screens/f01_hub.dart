@@ -44,9 +44,11 @@ class F01Hub extends StatelessWidget {
       child: Stack(clipBehavior: Clip.none, children: [
         // ===== painted world: the Meditation Site (breathing slowly, its light and particles: kit/ambient.dart),
         // darkened under the top bar and the tiles
-        Positioned.fill(child: GroundAmbience(ground.id, child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter))),
-        const Positioned(left: 0, top: 0, width: 390, height: 130, child: IgnorePointer(child: ColoredBox(color: Color(0x381E1428)))),
-        const Positioned(left: 0, top: 610, width: 390, height: 234, child: IgnorePointer(child: ColoredBox(color: Color(0x521E1428)))),
+        // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+        Positioned.fill(child: Bleed(child: GroundAmbience(ground.id, child: KitImage(vm.meditateArt, fit: BoxFit.cover, alignment: Alignment.topCenter)))),
+        // the darker bands under the top bar and the tiles reach the phone's edges too
+        const Positioned(left: 0, top: 0, width: 390, height: 130, child: IgnorePointer(child: Bleed(bottom: false, child: ColoredBox(color: Color(0x381E1428))))),
+        const Positioned(left: 0, top: 610, width: 390, height: 234, child: IgnorePointer(child: Bleed(top: false, child: ColoredBox(color: Color(0x521E1428))))),
         // realm aura (circle 195,400 r150)
         const Positioned(left: 45, top: 250, child: IgnorePointer(child: RadialGlow(width: 300, height: 300,
             colors: [Color(0xE6FFE7A0), Color(0x59F5C35A), Color(0x00F5C35A)], stops: [0, .5, 1]))),

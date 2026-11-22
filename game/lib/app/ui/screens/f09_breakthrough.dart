@@ -227,9 +227,10 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (_, _) {},
-      child: SizedBox(width: 390, height: 844, child: ClipRect(child: Stack(clipBehavior: Clip.none, children: [
+      child: SizedBox(width: 390, height: 844, child: BleedClipRect(child: Stack(clipBehavior: Clip.none, children: [
         // ---- the world, blurred and dark, shaking
-        Positioned(left: -20, top: -20, right: -20, bottom: -20, child: Transform.translate(offset: shake, child: Stack(fit: StackFit.expand, children: [
+        // full bleed past the stage (kit/bleed.dart); 20 spare on each side for the shake
+        Positioned.fill(child: Bleed(child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [Positioned(left: -20, top: -20, right: -20, bottom: -20, child: Transform.translate(offset: shake, child: Stack(fit: StackFit.expand, children: [
           ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4), child: Transform.scale(scale: 1.12, child: ColorFiltered(
               colorFilter: fail ? grayBright(1, .22) : grayBright(.45, .32), child: KitImage(ground, fit: BoxFit.cover)))),
           DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(0, -.06), radius: .75,
@@ -240,7 +241,7 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
             Positioned.fill(child: CustomPaint(painter: _RaysPainter(
                 still ? 0 : _now * 2 * math.pi / (hot ? 9 : win ? 24 : 40),
                 hot || win ? hotC : c2, win ? .85 : flare ? .75 : .08 + p * .5))),
-        ]))),
+        ])))]))),
         // ---- qi motes spiralling into the hero
         if (!win && !fail && !still) Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _MotesPainter(_now, hot ? hotC : c2, 26)))),
         // ---- aura + hero

@@ -15,7 +15,7 @@ class ModalDim extends StatelessWidget {
   const ModalDim(this.color, {super.key});
   @override
   Widget build(BuildContext context) => Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {},
-      child: ColoredBox(color: color)));
+      child: Bleed(child: ColoredBox(color: color)))); // the dim covers the whole phone (kit/bleed.dart)
 }
 
 /// The round close (×) at a board position.
