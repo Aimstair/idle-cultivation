@@ -77,10 +77,10 @@ class F40Workers extends StatelessWidget {
           Expanded(child: Transform.translate(offset: const Offset(0, -2), child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
             St(t.lfWorkerN('$n'), size: 13, color: K.tanDim2),
-            const SizedBox(height: 2),
+            const SizedBox(height: 1),
             Text(last ? t.lfWorker4Desc : v.slot == 1 ? t.lfWorker2Desc : t.lfWorker3Desc, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: nunito(9, color: K.dim, height: 1.25)),
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
             Row(children: [
               mini(realm, color: K.goldEdge),
               if (last) ...[const SizedBox(width: 4), mini(t.lfOrImmortalCave, kind: MiniKind.gold)],

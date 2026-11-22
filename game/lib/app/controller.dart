@@ -223,6 +223,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
   };
 
+  /// Tests only: load the board fixture `?board=[board]` loads (test/app/board_layout_test.dart).
+  void debugBoard(String board) => _demo(boardDemos[board]!);
+
   void _demo(String which) {
     if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
     if (which.startsWith('life:')) return LifeFixture.apply(this, which);

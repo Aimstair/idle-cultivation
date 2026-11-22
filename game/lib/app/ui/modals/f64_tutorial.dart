@@ -34,7 +34,7 @@ class F64Tutorial extends StatelessWidget {
   _Spec _spec(L10n t) {
     switch (step.index) {
       case 0:
-        return _Spec(hole: const Offset(195, 390), radii: const Size(175, 205), coachTop: 582, arrowX: 207, hand: const Offset(214, 404), ripples: true,
+        return _Spec(hole: const Offset(195, 390), radii: const Size(175, 205), coachTop: 582, coachHeight: 124, arrowX: 207, hand: const Offset(214, 404), ripples: true,
             seal: '开脉', label: t.tu1Label, title: t.tu1Title, body: t.tu1Body, foot: t.tu1Foot);
       case 1:
         return _Spec(hole: const Offset(195, 673), radii: const Size(170, 74), coachTop: 436, coachHeight: 132, arrowX: 195, arrowDown: true, hand: const Offset(236, 668),
@@ -153,7 +153,8 @@ class _Coach extends StatelessWidget {
         Positioned(left: 4, top: 2, child: Text(sp.label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
         Positioned(left: 4, top: 16, right: 42, child: Text(sp.title, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
             style: baloo(18, color: K.ink))),
-        Positioned(left: 4, right: 40, top: 42, child: RichLine(sp.body, strong: K.ink, style: nunito(11.5, color: K.ink, height: 1.3))),
+        // the body starts below the seal (2-36), so it takes the card's full width
+        Positioned(left: 4, right: 6, top: 42, child: RichLine(sp.body, strong: K.ink, style: nunito(11.5, color: K.ink, height: 1.3))),
         if (sp.foot != null && onNext == null) Positioned(left: 4, bottom: 2, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),
         if (onNext != null)
           Positioned(right: 2, bottom: 0, child: BtnBox(tone: BtnTone.primary, width: 112, height: 40, side: 14, onTap: onNext, semantics: t.tuGotIt,

@@ -232,7 +232,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
     };
   }
 
-  Widget _gain(String k, Color c, String v, String from, String plus, String src) => SizedBox(width: 112, child: Column(children: [
+  Widget _gain(String k, Color c, String v, String from, String plus, String src) => SizedBox(width: 106, child: Column(children: [
         St.thin(k.toUpperCase(), size: 9.5, color: c, spacing: 1),
         const SizedBox(height: 2),
         St(v, size: 21, color: c),
@@ -245,10 +245,10 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
           St.thin(plus, size: 11, color: K.jadeBar1),
         ]),
         const SizedBox(height: 2),
-        Text(src, maxLines: 1, style: nunito(10, color: K.muted, height: 1.1)),
+        FittedBox(fit: BoxFit.scaleDown, child: Text(src, maxLines: 1, style: nunito(10, color: K.muted, height: 1.1))),
       ]));
 
-  Widget _karma(L10n t, int qi, int body, int balance) => SizedBox(width: 112, child: Column(children: [
+  Widget _karma(L10n t, int qi, int body, int balance) => SizedBox(width: 106, child: Column(children: [
         St.thin(t.lfKarma.toUpperCase(), size: 9.5, color: const Color(0xFFC9B8FF), spacing: 1),
         const SizedBox(height: 2),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [

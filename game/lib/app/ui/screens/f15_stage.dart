@@ -357,7 +357,7 @@ class _F15StageState extends State<F15Stage> {
                     Positioned.fill(child: KitImage(Art.ui(d.$1))),
                     Positioned(left: 6, top: 6, width: 24, height: 24, child: KitImage(Art.ui(d.$2))),
                   ]))),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 4),
                 ],
                 const Spacer(),
                 KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18),

@@ -12,6 +12,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'hero_image.dart';
+import 'text.dart' show St;
 import 'tokens.dart';
 
 abstract final class Art {
@@ -221,8 +222,19 @@ Widget onFrameFace(Widget child, double faceCy) => LayoutBuilder(builder: (c, bo
 /// on-screen vertical border); the `.st` 3 px drop adds another .75 optically.
 double btnFaceLift(double v) => v / 6 + .75;
 
-/// [child] moved up onto the button face (paint only; the layout stays as the boards place it).
-Widget onBtnFace(Widget child, double v) => Transform.translate(offset: Offset(0, -btnFaceLift(v)), child: child);
+/// [child] moved up onto the button face (paint only; the layout stays as the boards place it). A
+/// `.st.thin` label (1 px outline, 2 px drop) sits 1 px lower than the `.st` one the lift was set for,
+/// or it reads high on the face (Settings' Link, the small 26 px buttons).
+Widget onBtnFace(Widget child, double v) =>
+    Transform.translate(offset: Offset(0, -(btnFaceLift(v) - (thinLabel(child) ? 1 : 0))), child: child);
+
+/// Whether [w] is, or wraps, only `.st.thin` text (a thin St, or a row whose St labels are all thin).
+bool thinLabel(Widget w) => switch (w) {
+      St(:final thin) => thin,
+      Align(:final child?) || Padding(:final child?) || FittedBox(:final child?) || SizedBox(:final child?) => thinLabel(child),
+      Flex(:final children) => children.any((c) => c is St) && children.whereType<St>().every((c) => c.thin),
+      _ => false,
+    };
 
 /// A kit frame around [child]: `FrameBox(Frame.card, child: ...)` is a `<div class="card">`.
 class FrameBox extends StatelessWidget {

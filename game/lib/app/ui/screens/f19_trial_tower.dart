@@ -132,13 +132,15 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 const SizedBox(width: 8),
                 // the board's flex row wraps both readouts onto two lines ("Recommended / 41,200 power")
                 SizedBox(width: 90, child: RichLineLite(t.twRecommended(fmtNum(rec)), maxLines: 2, style: nunito(11, color: K.muted, height: 1.2))),
-                const Spacer(),
+                const SizedBox(width: 4),
                 SizedBox(width: 46, child: RichLineLite(safe ? t.twYoursOk(fmtNum(mine)) : t.twYoursLow(fmtNum(mine)), maxLines: 2,
                     style: nunito(11, color: K.muted, height: 1.2))),
                 const SizedBox(width: 8),
                 mini(safe ? t.twSafe : t.twRisky, kind: safe ? MiniKind.jade : MiniKind.red),
                 const SizedBox(width: 8),
-                mini(t.twBossChip('$nextBoss', bossName), gap: 4, icon: KitImage(Art.ui('kit/map/node_boss'), width: 14, height: 14)),
+                // a long boss name shrinks its chip instead of pushing the row past the panel
+                Expanded(child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
+                    child: mini(t.twBossChip('$nextBoss', bossName), gap: 4, icon: KitImage(Art.ui('kit/map/node_boss'), width: 14, height: 14))))),
               ]),
             )),
             // weekly chest track
@@ -236,7 +238,9 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             : foes.length == 2
                 ? const [Rect.fromLTWH(206, 108, 104, 94), Rect.fromLTWH(282, 120, 94, 85)]
                 : const [Rect.fromLTWH(250, 82, 84, 76), Rect.fromLTWH(206, 108, 104, 94), Rect.fromLTWH(282, 120, 94, 85)];
-    final plates = boss || foes.length == 1 ? const [Offset(208, 70)] : const [Offset(208, 78), Offset(280, 56)]; // board x 288, in from the screen edge
+    // two plates sit side by side (82 wide, 8 px apart, 12 px from the edge) so the front foe's name never runs under the back foe's bar
+    final plates = boss || foes.length == 1 ? const [Offset(208, 70)] : const [Offset(206, 78), Offset(296, 56)];
+    final plateW = plates.length == 1 ? 96.0 : 82.0;
     final type = boss ? null : m.archetype;
     final elem = elemNames[m.element]!;
     return Stack(clipBehavior: Clip.none, children: [
@@ -263,7 +267,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
       const Positioned(left: 172, top: 104, child: St('VS', size: 22, color: K.goldEdge)),
       // hero plate
       Positioned(left: 42, top: 14, width: 96, child: _plate(g.state.name, '金', true, hpPct, qiPct)),
-      for (final o in plates) Positioned(left: o.dx, top: o.dy, width: 96, child: _plate(m.name, elemHanzi[m.element] ?? '', false, 1, null, e: m.element)),
+      for (final o in plates) Positioned(left: o.dx, top: o.dy, width: plateW, child: _plate(m.name, elemHanzi[m.element] ?? '', false, 1, null, e: m.element)),
     ]);
   }
 

@@ -330,7 +330,7 @@ class _F13RegionState extends State<F13Region> {
         ? at + const Offset(170, -44)
         : p.kind == PlaceKind.tower
             ? at + const Offset(0, -112) // F14: the tower's plate floats above its pagoda
-            : at + Offset(0, p.slot.isOdd ? 76 : 64);
+            : at + Offset(0, (p.slot.isOdd ? 76 : 64) + (_pinAbove(p) ? 14 : 0));
     // the plate keeps 12 px from the screen edges (rounded phone corners); its sub chip follows
     final plateX = plateAt.dx.clamp(12 + w / 2, 378 - w / 2);
     out.add(Positioned(left: plateX - 120, top: plateAt.dy, width: 240, child: IgnorePointer(child: Column(children: [
@@ -425,6 +425,17 @@ class _F13RegionState extends State<F13Region> {
         ]),
       )),
     ];
+  }
+
+  /// F14: the island's own ground is lit (Meditate / Train filter) and its big pin sits just above the
+  /// island, so the pin's name plate and requirement chip come down to the island's plate: that plate drops 14 px
+  /// to stay clear of them (Glacial Cave over Frozen Abyss, as on the board).
+  bool _pinAbove(Place p) {
+    if (p.kind != PlaceKind.map) return false;
+    final gd = vm.groundOf(p.map);
+    final kind = filter == MapFilter.meditate ? 'meditate' : filter == MapFilter.train ? 'train' : null;
+    final dy = groundPinOffset[p.map]?.dy ?? -64;
+    return gd != null && gd.kind == kind && dy < 0 && dy > -40; // a pin 60+ px up clears the plate anyway
   }
 
   List<Widget> _bigPin(L10n t, GroundDef gd) {

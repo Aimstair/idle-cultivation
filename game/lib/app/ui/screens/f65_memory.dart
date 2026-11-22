@@ -180,7 +180,9 @@ class _F65MemoryState extends State<F65Memory> {
       const Positioned(left: -6, top: 28, child: _Vignette()),
       Positioned(left: 112, right: -2, top: 30, child: Text('"${m.line ?? t.mfUnwritten}"', maxLines: 5, overflow: TextOverflow.ellipsis,
           style: nunito(12, color: K.ink, height: 1.35).copyWith(fontStyle: FontStyle.italic))),
-      Positioned(left: 112, top: 132, child: Text(t.mfRememberedAt(realmName(m.n)), style: nunito(10, color: K.ink2, height: 1.2))),
+      // stops 8 px inside the parchment's right rim (a long realm name ran onto it)
+      Positioned(left: 112, right: 8, top: 132, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+          child: Text(t.mfRememberedAt(realmName(m.n)), maxLines: 1, style: nunito(10, color: K.ink2, height: 1.2)))),
       Positioned(left: -2, right: -2, top: 156, child: Row(children: [
         BtnBox(tone: BtnTone.dark, width: 150, height: 40, semantics: t.mfReplay, onTap: () {
           g.audio.sfx('ui_tap');

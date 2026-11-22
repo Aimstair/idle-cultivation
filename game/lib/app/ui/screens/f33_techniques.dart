@@ -99,7 +99,7 @@ class _F33TechniquesState extends State<F33Techniques> {
         ]),
       )),
       // the cultivation method
-      Positioned(left: 10, right: 10, top: 70, height: 84, child: Pressable(
+      Positioned(left: 10, right: 10, top: 70, height: 88, child: Pressable(
         sink: 0,
         semantics: t.chMethodCardLabel(m.name, elemNames[m.element]!, '${m.tier}', mLv.toString()),
         onTap: () {
@@ -118,15 +118,15 @@ class _F33TechniquesState extends State<F33Techniques> {
           const SizedBox(width: 8),
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             lblSt(m.element == Elem.none ? t.chMethodCaps : '${t.chMethodCaps} · ${elemNames[m.element]}', size: 9.5),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(m.name, size: 14.5)),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             gapRow([
               if (m.qiBonus > 0) Tag.jade(t.chQiBonusChip(fmtPct(m.qiBonus))),
               if (m.bias != '—') Tag(text: m.bias),
               Tag(text: t.chTierShort('${m.tier}')),
             ], align: MainAxisAlignment.start),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             Row(children: [
               St.thin(t.chLevelShort('$mLv'), size: 10.5, color: K.goldEdge),
               const SizedBox(width: 6),
@@ -135,10 +135,11 @@ class _F33TechniquesState extends State<F33Techniques> {
               St.thin(mCost == null ? t.chMaxLevel : t.chToNextLevel('$mHave', '${mCost.$1}', '${mLv + 1}'), size: 10, color: K.muted),
             ]),
           ])),
-          SizedBox(width: 52, height: 52, child: Column(children: [
+          const SizedBox(width: 6),
+          SizedBox(width: 60, height: 52, child: Column(children: [
             Medallion(size: 40, locked: true, child: Glyph(Glyphs.lock, size: 18, color: K.tanDim2)),
             const SizedBox(height: 2),
-            St.thin(t.chMethodSlot2(methodSlot2.at), size: 9, color: K.dim),
+            FittedBox(fit: BoxFit.scaleDown, child: St.thin(t.chMethodSlot2(methodSlot2.at), size: 9, color: K.dim)),
           ])),
         ])),
       )),
@@ -369,7 +370,9 @@ class _F33TechniquesState extends State<F33Techniques> {
         label: t.chTileLocked(name, source),
         child: SizedBox(width: 64, height: 64, child: Stack(clipBehavior: Clip.none, children: [
           GearSlot(size: 64, rarity: SlotRarity.mortal, icon: icon, dimIcon: true, locked: true, lockLeft: 11, lockSize: 22),
-          Positioned(left: -30, right: -30, top: 64 + 15 - 10, child: Center(child: St.thin(source, size: 9.5, color: K.muted, align: TextAlign.center))),
+          // as wide as a grid column less a 4 px gap: neighbouring boss names ran into each other ("Sword Saints D2Kraken Matriarch")
+          Positioned(left: -6, right: -6, top: 64 + 15 - 10, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+              child: St.thin(source, size: 9.5, color: K.muted, align: TextAlign.center)))),
         ])),
       );
 
@@ -391,7 +394,7 @@ class _F33TechniquesState extends State<F33Techniques> {
               for (var i = 0; i < right.length; i++) ...[if (i > 0) const SizedBox(height: 3), right[i]],
             ]),
           ])),
-          const SizedBox(height: 5),
+          const SizedBox(height: 3),
           bottom,
         ]),
       );

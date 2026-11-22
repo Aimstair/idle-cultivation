@@ -90,7 +90,9 @@ class F57JadeShop extends StatelessWidget {
           ])),
           Positioned(left: -4, top: 6, child: ShopTag(t.shPermanent, colors: ShopTag.jade)),
           Positioned(left: 108, top: 6, child: St(t.shAutoBtTitle, size: 17)),
-          Positioned(left: 108, top: 28, width: 240, child: Text(t.shAutoBtDesc, style: nunito(10.5, color: K.muted, height: 1.25).copyWith(letterSpacing: -.2))),
+          // stops 10 px inside the card's right rim (240 wide ran into it); three lines above the Settings chip
+          Positioned(left: 108, top: 28, width: 226, child: Text(t.shAutoBtDesc, maxLines: 3, overflow: TextOverflow.ellipsis,
+              style: nunito(10, color: K.muted, height: 1.25).copyWith(letterSpacing: -.2))),
           Positioned(left: 108, top: 72, child: Pressable(
             onTap: () => g.router?.push('/settings'),
             semantics: t.shOnOffSettings,
@@ -167,9 +169,8 @@ class F57JadeShop extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             St(name, size: 13),
-            const SizedBox(height: 2),
-            ds,
             const SizedBox(height: 1),
+            ds,
             lim,
           ])),
           const SizedBox(width: 8),

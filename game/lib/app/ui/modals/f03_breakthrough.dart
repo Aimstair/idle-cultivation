@@ -181,8 +181,9 @@ class F03Breakthrough extends StatelessWidget {
                 _chanceSlot(t, 1),
               ])),
         if (roll != null)
-          Positioned(left: 0, right: 0, top: plaqueTop + 152, child: Center(child: Text(t.btChanceFooter.toUpperCase(),
-              style: lbl(color: K.ink2, size: 9.5)))),
+          // inside the paper with 8 px each side (it ran edge to edge)
+          Positioned(left: 36, right: 36, top: plaqueTop + 152, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+              child: Text(t.btChanceFooter.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))))),
       ]),
     );
   }
@@ -286,9 +287,11 @@ class BaguaDial extends StatelessWidget {
           Positioned.fill(child: CustomPaint(painter: _DialPainter(value))),
           Positioned.fill(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             const SizedBox(height: 2),
-            Text(pct(value), style: baloo(30, color: K.jade3)),
+            SizedBox(width: 68, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(pct(value), style: baloo(30, color: K.jade3))))),
             const SizedBox(height: 1),
-            Text(label.toUpperCase(), style: lbl(color: K.ink2, size: 9)),
+            // the inner disc is ~66 px across at the label's height
+            SizedBox(width: 62, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+                child: Text(label.toUpperCase(), maxLines: 1, style: lbl(color: K.ink2, size: 9))))),
           ])),
         ]),
       );

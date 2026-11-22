@@ -2724,7 +2724,7 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'{n} Jade on every login day, renews monthly.\nAbout {total} Jade a month, plus <c>+10% Qi</c> while active.'**
+  /// **'{n} Jade every login day, renews monthly.\n{total} Jade a month · <c>+10% Qi</c> while active.'**
   String shMonthlyDesc(String n, String total);
 
   /// Shell boards F50-F67
@@ -4287,10 +4287,10 @@ abstract class L10n {
   /// **'Step 2 · Heaven\'s roll'**
   String get btStep2Roll;
 
-  /// F09 breakthrough run
+  /// Under the dial % (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Breakthrough!'**
+  /// **'success'**
   String get btSuccess;
 
   /// Tutorial gates (modals F03-F71)
@@ -13478,6 +13478,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'hold to stop'**
   String get btHoldStop;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Breakthrough!'**
+  String get btRunSuccess;
 
   /// F09 breakthrough run
   ///

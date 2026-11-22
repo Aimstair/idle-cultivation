@@ -39,11 +39,13 @@ class ProfilePlate extends StatelessWidget {
               ),
             )),
             Positioned.fill(child: KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72)),
-            Positioned(left: 76, top: 17, height: 21, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            // a long name (16 letters, F63) shrinks to the plate's scroll (its right rim sits near x 204)
+            Positioned(left: 76, top: 17, width: 126, height: 21, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
               BrushText(nameHanzi, size: 17),
               const SizedBox(width: 6),
               St(name, size: 11),
-            ])),
+            ]))),
             Positioned(left: 77, top: 41, width: 126, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: St(realm, size: 13.5, color: K.goldEdge))),
             Positioned(left: 0, top: 46, child: MiniSeal(realmSeal)),
@@ -72,9 +74,11 @@ class CurrencyBar extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
           Positioned(left: -13, top: -3, child: KitImage(coin, width: 32, height: 32)),
-          Positioned(right: 26, top: 6, child: amount == null
-              ? St(value, size: 14)
-              : CountUp(amount!, format: whole ? (v) => '${v.round()}' : fmtNum, build: (s) => St(s, size: 14))),
+          // a very long value (a whole-number Jade purse) shrinks before it reaches the coin
+          Positioned(left: 22, right: 26, top: 6, child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
+              child: amount == null
+                  ? St(value, size: 14)
+                  : CountUp(amount!, format: whole ? (v) => '${v.round()}' : fmtNum, build: (s) => St(s, size: 14))))),
           if (onPlus != null) Positioned(right: -6, top: 0, child: RoundButton(RoundKind.plus, size: 26, onTap: onPlus, semantics: plusLabel)),
         ]),
       );

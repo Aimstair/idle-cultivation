@@ -365,7 +365,7 @@ class _HeroHud extends StatelessWidget {
           Row(children: [
             _GlyphDisc(vm.realmGlyph, gradient: realmDisc(vm.s.realm)),
             const SizedBox(width: 4),
-            Flexible(child: St(vm.heroName, size: 12)),
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(vm.heroName, size: 12))), // a 16-letter name fits the plate
           ]),
           const SizedBox(height: 3),
           // both pools refill at the x4 refill boost while below Max (03-Economy): the boost sheen
