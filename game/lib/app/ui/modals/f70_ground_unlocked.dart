@@ -86,7 +86,7 @@ class F70GroundUnlocked extends StatelessWidget {
                 style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25)),
             const Spacer(),
             Container(
-              padding: const EdgeInsets.fromLTRB(9, 3, 9, 2),
+              padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
               decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
                   boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
               child: St('${med ? t.grMeditate : t.grTrain} $multText', size: 13, color: const Color(0xFFB8FFE0)),
@@ -121,7 +121,7 @@ class F70GroundUnlocked extends StatelessWidget {
                   Expanded(child: Text(med ? t.grQiWhile(fmtMult(multOld), fmtMult(multNew)) : t.grHpWhile(fmtMult(multOld), fmtMult(multNew)),
                       style: nunito(10.5, color: K.muted, weight: FontWeight.w800, height: 1.25))),
                   Container(
-                    padding: const EdgeInsets.fromLTRB(8, 2, 8, 1),
+                    padding: const EdgeInsets.fromLTRB(8, 1.5, 8, 1.5),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
                       borderRadius: BorderRadius.circular(9),
@@ -173,7 +173,7 @@ class F70GroundUnlocked extends StatelessWidget {
   }
 
   Widget _fact(String k, String v, Color vc, {bool met = false}) => Container(
-        padding: const EdgeInsets.fromLTRB(0, 6, 0, 5),
+        padding: const EdgeInsets.fromLTRB(0, 5.5, 0, 5.5),
         decoration: BoxDecoration(color: const Color(0x991A0804), borderRadius: BorderRadius.circular(10), border: Border.all(color: K.roseRim, width: 1.5)),
         child: Stack(clipBehavior: Clip.none, children: [
           SizedBox(width: double.infinity, child: Column(children: [

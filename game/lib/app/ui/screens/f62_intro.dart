@@ -158,7 +158,7 @@ class _F62IntroState extends State<F62Intro> {
       ])),
       Positioned(left: 18, top: 60, child: Transform.rotate(angle: -4 * math.pi / 180, child: Container(
         width: 110,
-        padding: const EdgeInsets.fromLTRB(0, 4, 0, 3),
+        padding: const EdgeInsets.fromLTRB(0, 3.5, 0, 3.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: St.thin(t.inPastTitle, size: 11, color: K.goldEdge, align: TextAlign.center),

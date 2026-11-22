@@ -619,7 +619,7 @@ class _BossBar extends StatelessWidget {
     return IgnorePointer(child: Column(children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(6, 2, 6, 1),
+          padding: const EdgeInsets.fromLTRB(6, 1.5, 6, 1.5),
           decoration: BoxDecoration(color: K.lac2, borderRadius: BorderRadius.circular(6), border: Border.all(color: K.goldEdge, width: 1.5)),
           child: St(t.bvBossTag, size: 10),
         ),
@@ -776,7 +776,7 @@ class _BossButton extends StatelessWidget {
         ]))),
         Transform.translate(offset: const Offset(0, -6), child: open
             ? Container(
-                padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+                padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
                 decoration: BoxDecoration(color: b == BossBtn.cooling ? const Color(0xFF4A3E5A) : K.lac2, borderRadius: BorderRadius.circular(7),
                     border: Border.all(color: K.goldEdge, width: 1.5)),
                 child: St(tag, size: 11),

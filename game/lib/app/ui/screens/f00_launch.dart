@@ -695,7 +695,7 @@ class _ReturnChip extends StatelessWidget {
   Widget build(BuildContext context) {
     const dot = St.thin(' · ', size: 13, color: K.goldRim);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 5, 12, 4),
+      padding: const EdgeInsets.fromLTRB(12, 4.5, 12, 4.5),
       decoration: BoxDecoration(
         gradient: KGrad.roseV,
         borderRadius: BorderRadius.circular(8),

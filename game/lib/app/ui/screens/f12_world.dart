@@ -89,7 +89,7 @@ class _F12WorldState extends State<F12World> {
   }
 
   Widget _chipDim(String text) => Container(
-        padding: const EdgeInsets.fromLTRB(10, 3, 10, 2),
+        padding: const EdgeInsets.fromLTRB(10, 2.5, 10, 2.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: St.thin(text, size: 11, color: K.muted),

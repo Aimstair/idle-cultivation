@@ -360,7 +360,7 @@ class TagPill extends StatelessWidget {
   static const rose = [K.rose1, K.rose];
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+        padding: const EdgeInsets.fromLTRB(6, 0, 6, 1),
         decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors,
               stops: colors.length == 3 ? const [0, .6, 1] : null),

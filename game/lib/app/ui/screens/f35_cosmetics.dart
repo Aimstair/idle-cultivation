@@ -157,7 +157,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
       ])),
       // what is worn
       Positioned(right: 6, top: 8, width: 90, child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Container(height: 22, padding: const EdgeInsets.fromLTRB(6, 1, 6, 0), alignment: Alignment.center,
+        Container(height: 22, padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), alignment: Alignment.center,
             decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
             child: Text(t.cosWearing.toUpperCase(), style: lbl(color: K.goldEdge).copyWith(fontSize: 9))),
         const SizedBox(height: 6),
@@ -266,7 +266,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
         ])),
         if (worn) Positioned(left: 0, right: 0, top: -2, child: Center(child: Transform.rotate(angle: -8 * math.pi / 180,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+              padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
               decoration: BoxDecoration(gradient: KGrad.seal, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5),
                   boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
               child: Text(t.cosWearing, style: baloo(9.5, color: K.goldEdge, height: 14 / 9.5)),
@@ -320,7 +320,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
       tap = () => CosmActions.buy(g, t, d.id);
     } else {
       chip = Container(
-        height: 18, padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+        height: 18, padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
         decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.roseRim, width: 1.5)),
         child: Text(d.how, maxLines: 1, softWrap: false, style: baloo(9, color: K.dim, height: 1.6)),
       );

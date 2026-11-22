@@ -174,7 +174,7 @@ class ShopTag extends StatelessWidget {
   static const gold = [K.gold1, K.gold2, K.gold3];
   @override
   Widget build(BuildContext context) => Container(
-        padding: mirror ? const EdgeInsets.fromLTRB(8, 3, 10, 2) : const EdgeInsets.fromLTRB(10, 3, 8, 2),
+        padding: mirror ? const EdgeInsets.fromLTRB(8, 2.5, 10, 2.5) : const EdgeInsets.fromLTRB(10, 2.5, 8, 2.5),
         decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors,
               stops: colors == gold ? const [0, .55, 1] : const [0, .6, 1]),
@@ -384,7 +384,7 @@ class _MonthlyTicket extends StatelessWidget {
       const Positioned(left: -8, top: -10, child: Seal('月卡', size: 34, fontSize: 13.5, angle: -12)),
       // body
       Positioned(right: -4, top: -9, child: Transform.rotate(angle: 3 * math.pi / 180, child: Container(
-        padding: const EdgeInsets.fromLTRB(9, 3, 9, 2),
+        padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
         decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
             colors: ShopTag.red, stops: [0, .6, 1]), borderRadius: BorderRadius.circular(9), border: Border.all(color: K.rose, width: 2)),
         child: St(t.shMostPopular, size: 10, spacing: .6),
@@ -393,7 +393,7 @@ class _MonthlyTicket extends StatelessWidget {
       Positioned(left: 118, top: 40, width: 244, child: RichLine(t.shMonthlyDesc('$monthlyCardJade', fmtInt(total)),
           style: nunito(11.5, color: K.muted, height: 1.25))),
       Positioned(left: 118, top: 84, child: Container(
-        padding: const EdgeInsets.fromLTRB(7, 3, 7, 2),
+        padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: St(active ? t.shDaysLeft(sim.monthlyDaysLeft) : t.shJadeTotal(fmtInt(total)), size: 10.5, color: K.jade1),

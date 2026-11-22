@@ -113,7 +113,7 @@ class F31Overview extends StatelessWidget {
   Widget _win(String title, double bannerW, Widget child) => Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: KitWindow(padding: const EdgeInsets.symmetric(horizontal: 2), child: child)),
         Positioned(left: 0, right: 0, top: 2, child: Center(child: FrameBox(Frame.banner, width: bannerW, height: 36,
-            padding: const EdgeInsets.only(bottom: 2), child: Center(child: St(title, size: 14))))),
+            child: Center(child: St(title, size: 14))))),
       ]);
 
   Widget _stats(GearVm vm, L10n t) {

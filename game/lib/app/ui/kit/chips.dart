@@ -14,7 +14,7 @@ class KitChip extends StatelessWidget {
   const KitChip(this.text, {super.key, this.color = K.goldEdge, this.size = 11, this.thin = false});
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(6, 2, 6, 1),
+        padding: const EdgeInsets.fromLTRB(6, 1, 6, 2),
         decoration: BoxDecoration(
           gradient: KGrad.roseV,
           borderRadius: BorderRadius.circular(8),
@@ -74,7 +74,7 @@ class KitMini extends StatelessWidget {
     };
     return Container(
       height: 15 + 3,
-      padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+      padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
       decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: border, width: 1.5)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[icon!, const SizedBox(width: 3)],
@@ -111,11 +111,11 @@ class RibbonTag extends StatelessWidget {
   final double size;
   final EdgeInsets padding;
   final double radius;
-  const RibbonTag(this.text, {super.key, required this.colors, this.size = 10.5, this.padding = const EdgeInsets.fromLTRB(7, 3, 7, 2), this.radius = 10});
+  const RibbonTag(this.text, {super.key, required this.colors, this.size = 10.5, this.padding = const EdgeInsets.fromLTRB(7, 2, 7, 3), this.radius = 10});
   const RibbonTag.bestValue(this.text, {super.key})
-      : colors = const [K.gold2, Color(0xFFF07A1A)], size = 10.5, padding = const EdgeInsets.fromLTRB(7, 3, 7, 2), radius = 10;
+      : colors = const [K.gold2, Color(0xFFF07A1A)], size = 10.5, padding = const EdgeInsets.fromLTRB(7, 2, 7, 3), radius = 10;
   const RibbonTag.free(this.text, {super.key})
-      : colors = const [Color(0xFF9AFF6A), Color(0xFF2FA01A)], size = 10, padding = const EdgeInsets.fromLTRB(6, 2, 6, 1), radius = 8;
+      : colors = const [Color(0xFF9AFF6A), Color(0xFF2FA01A)], size = 10, padding = const EdgeInsets.fromLTRB(6, 1, 6, 2), radius = 8;
   @override
   Widget build(BuildContext context) => Container(
         padding: padding,
@@ -143,7 +143,7 @@ class CornerTag extends StatelessWidget {
       TagTone.gold => const [K.gold1, K.gold2, K.gold3],
     };
     return Container(
-      padding: const EdgeInsets.fromLTRB(10, 3, 8, 2),
+      padding: const EdgeInsets.fromLTRB(10, 2, 8, 3),
       decoration: BoxDecoration(
         gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors, stops: const [0, .6, 1]),
         borderRadius: const BorderRadius.horizontal(right: Radius.circular(9)),

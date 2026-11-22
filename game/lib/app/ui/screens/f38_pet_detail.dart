@@ -402,7 +402,7 @@ class _F38State extends State<F38PetDetail> {
           Text(t.ptEvolveTo(next), style: baloo(14, color: K.ink)),
           const SizedBox(width: 6),
           Container(
-            padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
             decoration: BoxDecoration(color: K.paper, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.sealPaper, width: 1.5)),
             child: Text(t.ptStageN('${p.stage + 1}'), style: baloo(10, color: K.sealPaper, height: 1.5)),
           ),

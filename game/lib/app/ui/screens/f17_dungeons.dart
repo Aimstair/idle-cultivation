@@ -162,7 +162,7 @@ class _F17State extends State<F17Dungeons> {
           const Spacer(),
           if (fc != null)
             Container(
-              padding: const EdgeInsets.fromLTRB(7, 4, 7, 3),
+              padding: const EdgeInsets.fromLTRB(7, 3.5, 7, 3.5),
               decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Row(mainAxisSize: MainAxisSize.min, children: [

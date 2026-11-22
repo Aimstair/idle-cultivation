@@ -247,7 +247,7 @@ class _F13RegionState extends State<F13Region> {
   }
 
   Widget _dimChip(List<Widget> kids) => Container(
-        padding: const EdgeInsets.fromLTRB(10, 3, 10, 2),
+        padding: const EdgeInsets.fromLTRB(10, 2.5, 10, 2.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: Row(mainAxisSize: MainAxisSize.min, children: [kids[0], const SizedBox(width: 5), kids[1]]),
@@ -377,7 +377,7 @@ class _F13RegionState extends State<F13Region> {
         }
         final f = vm.frontier(i);
         final txt = sim.bossClearedOn(i) ? t.mpBossDefeated : f >= 3 ? t.bvBossAwaits : t.mpZoneProgress('${f + 1}', '${sim.winsOn(i)[f]}', '$winsToClear');
-        return MapSub(padding: const EdgeInsets.fromLTRB(8, 3, 8, 2), children: [Beads(sim.zonesCleared(i)), St.thin(txt, size: 10.5, color: K.goldEdge)]);
+        return MapSub(padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 2.5), children: [Beads(sim.zonesCleared(i)), St.thin(txt, size: 10.5, color: K.goldEdge)]);
       case PlaceKind.dungeon:
         final txt = p.dungeon == 'd1'
             ? t.mpDungeonEntries('${sim.dungeonEntriesLeft('d1')}', '$dungeonFreeEntries')
@@ -448,7 +448,7 @@ class _F13RegionState extends State<F13Region> {
       )),
       if (sealed) Positioned(left: at.dx + 14, top: at.dy - 30, child: IgnorePointer(child: KitImage(Art.ui('kit/map/lock_badge'), width: 24, height: 24))),
       Positioned(left: at.dx - 30, top: at.dy + 26, child: IgnorePointer(child: Container(
-        padding: const EdgeInsets.fromLTRB(8, 2, 8, 1),
+        padding: const EdgeInsets.fromLTRB(8, 1.5, 8, 1.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: jade ? K.jade2 : K.vio2, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: St(fmtMult(sim.groundEffMult(gd)), size: 13, color: jade ? K.jade1 : K.vioText),
@@ -562,7 +562,7 @@ class _F13RegionState extends State<F13Region> {
           const SizedBox(height: 2),
           v,
         ])));
-    Widget box(Widget child, {Gradient? grad, Color border = K.roseRim, EdgeInsets pad = const EdgeInsets.fromLTRB(9, 5, 9, 4)}) =>
+    Widget box(Widget child, {Gradient? grad, Color border = K.roseRim, EdgeInsets pad = const EdgeInsets.fromLTRB(9, 4.5, 9, 4.5)}) =>
         DarkBox(padding: pad, gradient: grad, border: border, child: child);
     Widget k(String s, [Color c = K.tanDim2]) => Text(s.toUpperCase(), maxLines: 1, style: baloo(9, color: c, spacing: .6, height: 1.1));
     final action = gd.meditate ? t.mpMeditateHere : t.mpTrainHere;

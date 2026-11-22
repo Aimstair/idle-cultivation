@@ -278,7 +278,7 @@ class _F67SettingsState extends State<F67Settings> {
         if (chip != null) ...[
           const SizedBox(width: 9),
           Container(
-            padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
             decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.jade2, width: 1.5),
                 boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
             child: St(chip, size: 9.5, color: K.jade1),

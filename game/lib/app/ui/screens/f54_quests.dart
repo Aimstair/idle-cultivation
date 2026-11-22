@@ -458,7 +458,7 @@ void toastQuest(GameController g, String text) => g.act((sm) => sm.notice('info'
 
 /// The header's right chip (`.chip.st.thin`, padding 4 9 3, 11.5 px, gold).
 Widget headerChip(Widget lead, String text) => Container(
-      padding: const EdgeInsets.fromLTRB(9, 4, 9, 3),
+      padding: const EdgeInsets.fromLTRB(9, 3.5, 9, 3.5),
       decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
           boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
       child: Row(mainAxisSize: MainAxisSize.min, children: [lead, const SizedBox(width: 5), St.thin(text, size: 11.5, color: K.goldEdge)]),
@@ -467,7 +467,7 @@ Widget headerChip(Widget lead, String text) => Container(
 /// The red count pill inside Claim all.
 Widget countPill(String n, {double size = 12}) => Container(
       constraints: const BoxConstraints(minWidth: 22),
-      padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+      padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
       decoration: BoxDecoration(gradient: KGrad.badge, borderRadius: BorderRadius.circular(9), border: Border.all(color: K.white, width: 2),
           boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)]),
       child: St(n, size: size, color: K.gold1, align: TextAlign.center),

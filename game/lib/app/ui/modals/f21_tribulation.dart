@@ -153,7 +153,7 @@ class _F21State extends State<F21Tribulation> {
             if (first) ...[
               const SizedBox(width: 10),
               Container(
-                padding: const EdgeInsets.fromLTRB(7, 3, 7, 2),
+                padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
                 decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(t.tribReward, style: baloo(10, color: K.goldEdge, height: 1.2)),
@@ -231,7 +231,7 @@ class _F21State extends State<F21Tribulation> {
 
   Widget _cyanMini(String text) => Container(
         height: 18,
-        padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+        padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
         decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.qi2, width: 1.5)),
         child: Text(text, maxLines: 1, style: baloo(10, color: K.qi1, height: 1.5)),
       );

@@ -105,18 +105,18 @@ class Tag extends StatelessWidget {
   final EdgeInsets padding;
   final bool outlined;
   const Tag({super.key, this.text, this.icon, this.trailing, this.border = K.roseRim, this.color = K.tan, this.height = 19,
-      this.fontSize = 10, this.gap = 3, this.padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), this.outlined = false});
+      this.fontSize = 10, this.gap = 3, this.padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), this.outlined = false});
   const Tag.jade(this.text, {super.key, this.icon, this.trailing, this.height = 19, this.fontSize = 10, this.gap = 3,
-      this.padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), this.outlined = false})
+      this.padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), this.outlined = false})
       : border = K.jade2, color = K.tileCultivateChip;
   const Tag.gold(this.text, {super.key, this.icon, this.trailing, this.height = 19, this.fontSize = 10, this.gap = 3,
-      this.padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), this.outlined = false})
+      this.padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), this.outlined = false})
       : border = K.goldEdge, color = K.goldEdge;
   const Tag.red(this.text, {super.key, this.icon, this.trailing, this.height = 19, this.fontSize = 10, this.gap = 3,
-      this.padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), this.outlined = false})
+      this.padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), this.outlined = false})
       : border = const Color(0xFFE0533D), color = K.hpText;
   const Tag.violet(this.text, {super.key, this.icon, this.trailing, this.height = 19, this.fontSize = 10, this.gap = 3,
-      this.padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), this.outlined = false})
+      this.padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), this.outlined = false})
       : border = K.vio2, color = K.vioText;
 
   @override
@@ -252,8 +252,7 @@ class TextTabs extends StatelessWidget {
             semantics: tabs[i].label,
             child: Stack(clipBehavior: Clip.none, children: [
               FrameBox(i == selected ? Frame.tabOn : Frame.tab, width: width, height: 40, padding: const EdgeInsets.only(bottom: 9),
-                  child: Center(child: Transform.translate(offset: const Offset(0, 3),
-                      child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(tabs[i].label, size: tabs[i].fontSize))))),
+                  child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(tabs[i].label, size: tabs[i].fontSize)))),
               if (tabs[i].badge != null) Positioned(right: -4, top: -10, child: KitBadge(tabs[i].badge!)),
             ]),
           ),
