@@ -5,7 +5,9 @@
 //   I-III  N strikes, damage = power x (1 - resist) x power / (power + DEF). II's last strike hits x2; from
 //          III's 4th strike on Paralysis cuts healing (pills, base regen) by 20% until the end.
 //   IV     the Heart Demon Trial: no lightning; a mirror copy of you at 90% of your stats (same gear and
-//          arts, the current HP and Qi you enter with) fought on the combat engine, its HP in 3 bars.
+//          arts, the current HP and Qi you enter with) fought on the combat engine, its HP in 3 bars. Since the
+//          balance pass of 2026-11-23 it carries half your pills and grows fiercer bar by bar (no enrage), and
+//          F21 simulates the duel (content/tribulations.dart heartDemonFuryStep, heartDemonPouchShare).
 // Win: the new realm (HP stays as the fight left it). Loss: HP 0, +1 Internal Injury, realm stays pending,
 // retry in 10 min. Pets don't take part (heaven judges you alone).
 part of '../sim.dart';
@@ -78,13 +80,13 @@ TribRating tribRatingFor(double p) =>
     p >= 0.99 ? TribRating.certain : p >= 0.80 ? TribRating.good : p >= 0.50 ? TribRating.fair : TribRating.low;
 
 /// The mirror fight's time limit: a stalemate is a loss, as a boss timeout is. Generous (10 min) because the
-/// duel lasts about your HP / your ATK, which grows long for a body-heavy build; the mirror enrages after 60 s
-/// like a boss, so long duels end well before it.
+/// duel lasts about your HP / your ATK (and both pouches), which grows long for a body-heavy build; the mirror
+/// doesn't enrage (its fury by bar is the rising threat), so this is the only clock.
 const mirrorTimeoutSeconds = 600.0;
 
-/// Spread of the mirror estimate: the log of the time ratio over this gives the survival logit
-/// (calibrated against simulated fights in test/core/tribulation_test.dart).
-const mirrorEstimateSpread = 0.12;
+/// Headless duels behind F21's Heart Demon win chance (sim/tribulation.dart _mirrorDuelOdds; before 2026-11-23
+/// a logistic of the time ratio, which read the close duel badly).
+const mirrorDuelSamples = 32;
 
 extension SimTribulation on Sim {
   TribulationDef? get pendingTribulation => s.tribPending == null ? null : tribulations[s.tribPending];
@@ -167,9 +169,8 @@ extension SimTribulation on Sim {
     if (d.mirror) {
       final hdWard = count(heartDemonWardPill) > 0;
       m = mirrorEstimate(d, cur, s.qi, ward: hdWard);
-      final mf = mirrorEstimate(d, hpMaxEff, s.qiMax, ward: hdWard);
-      now = (p: _mirrorOdds(m), endHp: math.max(0.0, cur - m.itsDps * m.secondsToWin));
-      full = (p: _mirrorOdds(mf), endHp: 0);
+      now = (p: _mirrorDuelOdds(cur, s.qi), endHp: math.max(0.0, cur - m.itsDps * m.secondsToWin));
+      full = (p: _mirrorDuelOdds(hpMaxEff, s.qiMax), endHp: 0);
     } else {
       now = _survival(d, cur, ward);
       full = _survival(d, hpMaxEff, ward);
@@ -221,37 +222,114 @@ extension SimTribulation on Sim {
   }
 
   /// The Heart Demon Trial from [hp] / [qi] (the mirror copies them at 90%): both sides' damage per
-  /// second and how long each lasts. Healing Pills count for you (the mirror has none).
+  /// second and how long each lasts. Both pouches count (the mirror carries yours), and its damage carries
+  /// its average fury over the fight (its bars break as it loses HP, [_mirrorFuryAvg]).
   MirrorEstimate mirrorEstimate(TribulationDef d, double hp, double qi, {bool ward = false}) {
-    final k = d.mirrorShare;
-    final mHpMax = k * hpMaxEff, mHp = math.max(1.0, k * hp * (ward ? 1 - heartDemonWardHp : 1));
+    final k = d.mirrorShare, cut = ward ? 1 - heartDemonWardHp : 1.0;
+    final mHpMax = k * hpMaxEff * cut, mHp = math.max(1.0, k * hp * cut);
     final a = atk, df = def, sp = spd;
     final mAtk = k * a, mDef = k * df, mSpd = k * sp;
     final critF = 1 + crit * (critDmg - 1);
     final yourAps = sp / gaugeFull / combatTick, itsAps = mSpd / gaugeFull / combatTick;
     final yours = a * damageMult * a / (a + mDef) * critF * yourAps * _artActionMult(yourAps);
-    final its = mAtk * mAtk / (mAtk + df) * itsAps * _artActionMult(itsAps) * (1 - dodge * 0.5) * (1 - bodyElemResist) * damageTakenMult;
-    final tWin = yours <= 0 ? double.infinity : mHp / yours;
-    final pills = count(healingPill) * healingPillRestore * hpMaxEff + count('greater_healing_pill') * 0.6 * hpMaxEff;
-    final tFall = its <= 0 ? double.infinity : (hp + math.min(pills, hpMaxEff * tWin)) / its;
+    // both pouches are spent before the duel ends (the mirror carries part of yours: Tribulation IV, 2026-11-23)
+    var share = 0.0, itsShare = 0.0;
+    for (final id in heartDemonPills) {
+      final per = (items[id]?.hpPct ?? 0) * (1 + gearHealPct);
+      share += count(id) * per;
+      itsShare += (count(id) * heartDemonPouchShare).floorToDouble() * per;
+    }
+    final its = mAtk * damageMult * mAtk / (mAtk + df) * critF * itsAps * _artActionMult(itsAps) * (1 - dodge * 0.5) * (1 - bodyElemResist) *
+        damageTakenMult * _mirrorFuryAvg(d, mHp / mHpMax, itsShare);
+    final tWin = yours <= 0 ? double.infinity : (mHp + itsShare * mHpMax) / yours;
+    final tFall = its <= 0 ? double.infinity : (hp + share * hpMaxEff) / its;
     return MirrorEstimate(hp: mHp, hpMax: mHpMax, atk: mAtk, def: mDef, spd: mSpd, qi: k * qi, yourDps: yours, itsDps: its,
         secondsToWin: tWin, secondsToFall: tFall, ward: ward);
   }
 
-  double _mirrorOdds(MirrorEstimate m) {
-    if (m.secondsToWin > mirrorTimeoutSeconds) return 0;
-    if (!m.secondsToFall.isFinite) return 1;
-    final x = math.log(m.secondsToFall / m.secondsToWin) / mirrorEstimateSpread;
-    return 1 / (1 + math.exp(-x));
+  /// The mirror's damage multiplier averaged over the HP you take from it (time spent in each bar): it enters
+  /// at [h0] of its Max, drops to the pill threshold, its [pills] (shares of its Max) are burnt in the bar it
+  /// reached there, then it falls to 0. A bar never comes back, so entering hurt gives it its fury early.
+  double _mirrorFuryAvg(TribulationDef d, double h0, double pills) {
+    final n = d.phases, f = heartDemonFuryStep;
+    double fury(double x) => 1 + f * (n - (x * n).ceil()).clamp(0, n - 1);
+    // the HP burnt between fractions a > b, each bar at its own fury
+    double burn(double a, double b) {
+      var w = 0.0;
+      for (var i = 0; i < n; i++) {
+        final lo = i / n, hi = (i + 1) / n;
+        final top = math.min(a, hi), bot = math.max(b, lo);
+        if (top > bot) w += (top - bot) * fury((lo + hi) / 2);
+      }
+      return w;
+    }
+
+    final h = h0.clamp(0.0, 1.0), m0 = math.min(h, s.healPillPct);
+    final total = h + pills;
+    if (total <= 0) return 1;
+    return (burn(h, m0) + pills * fury(math.max(m0, 1e-9)) + burn(m0, 0)) / total;
+  }
+
+  /// F21's win chance for the Heart Demon Trial from [hp] / [qi]: [mirrorDuelSamples] headless duels on a
+  /// copy of you (a fixed seed, so it never moves the game's RNG and reads the same each time), as the Power
+  /// Check does for bosses. The duel is close and swingy (both sides heal, its fury rises bar by bar), which a
+  /// closed form read badly (balance pass 2026-11-23). Cached per situation.
+  double _mirrorDuelOdds(double hp, double qi) {
+    final key = [
+      // HP and Qi in 10% steps (the screen refreshes as the pools refill; each new step costs 32 short duels)
+      (hp / math.max(1, hpMaxEff) * 10).round(), (qi / math.max(1, s.qiMax) * 10).round(), for (final id in heartDemonPills) count(id),
+      count(heartDemonWardPill) > 0, s.realm, s.level, s.bodyStage, s.bodyLayer, (math.log(math.max(1, hpMaxEff)) * 40).round(),
+      cr.gearVersion, s.equippedMethod, s.artSlots.join(','), s.artModes.join(','), s.qiFloor, s.healPillPct, heartDemonFuryStep,
+      s.injuries.length, s.pets.active,
+    ].join('|');
+    final hit = cr.duelOdds[key];
+    if (hit != null) return hit;
+    var wins = 0;
+    for (var k = 0; k < mirrorDuelSamples; k++) {
+      final c = Sim(GameState.fromJson(s.toJson()))
+        ..offline = true
+        ..clock = clock;
+      c.s.rng = Rng(0x4D1220 + k * 7919);
+      c.s.hp = hp;
+      c.s.qi = qi;
+      c.s.tribCooldown = 0;
+      if (!c.startTribulation(skipCooldown: true)) break;
+      var guard = 0;
+      while (c.trib != null && guard++ < 20000) {
+        c.step(combatTick);
+      }
+      if (c.s.tribPending == null) wins++;
+    }
+    final p = wins / mirrorDuelSamples;
+    if (cr.duelOdds.length > 32) cr.duelOdds.clear();
+    return cr.duelOdds[key] = p;
   }
 
   Enemy _makeMirror(TribulationDef d, bool ward) {
-    final k = d.mirrorShare;
-    final e = Enemy(heartDemon, true, k * hpMaxEff, k * atk, k * def, k * spd);
-    e.hp = math.max(1.0, k * s.hp * (ward ? 1 - heartDemonWardHp : 1));
+    final k = d.mirrorShare, cut = ward ? 1 - heartDemonWardHp : 1.0;
+    final e = Enemy(heartDemon, true, k * hpMaxEff * cut, k * atk, k * def, k * spd);
+    e.hp = math.max(1.0, k * s.hp * cut);
     e.v['qi'] = k * s.qi;
     e.v['qiMax'] = k * s.qiMax;
+    for (final id in heartDemonPills) {
+      e.v['pill:$id'] = (count(id) * heartDemonPouchShare).floorToDouble(); // part of your pouch (Tribulation IV, 2026-11-23)
+    }
     return e;
+  }
+
+  /// The mirror's auto-pill: below your F11 threshold it takes a pill from its copy of your pouch, 1 s apart.
+  void _mirrorPill(Enemy e, double dt) {
+    final cd = math.max(0.0, (e.v['pillCd'] ?? 0) - dt);
+    e.v['pillCd'] = cd;
+    if (cd > 0 || e.hp <= 0 || e.hp >= s.healPillPct * e.hpMax) return;
+    for (final id in heartDemonPills) {
+      if ((e.v['pill:$id'] ?? 0) < 1) continue;
+      e.v['pill:$id'] = e.v['pill:$id']! - 1;
+      e.hp = math.min(e.hpMax, e.hp + (items[id]?.hpPct ?? 0) * (1 + gearHealPct) * e.hpMax);
+      e.v['pillCd'] = 1.0;
+      emit('mirrorPill', {'id': id, 'hp': e.hp});
+      return;
+    }
   }
 
   void _mirrorStep(TribulationFight f, double dt) {
@@ -261,7 +339,8 @@ extension SimTribulation on Sim {
     }
     final e = f.mirror!;
     fightTime += dt;
-    if (!enraged && fightTime >= bossEnrageSeconds) _enrage(e);
+    // no boss enrage (balance pass 2026-11-23): with both pouches a prepared duel runs past 60 s, and an
+    // enrage there turned every long duel into a loss; its fury (by bar) is the rising threat instead
     _playerDots(dt);
     _enemyDots(e, dt);
     if (e.hp <= 0) return _winTribulation(f);
@@ -271,7 +350,9 @@ extension SimTribulation on Sim {
     for (final k in f.mirrorCd.keys.toList()) {
       f.mirrorCd[k] = math.max(0, f.mirrorCd[k]! - dt);
     }
+    cr.pillCd = math.max(0, cr.pillCd - dt); // your pill cooldown runs in the duel too (it never did: one pill a fight)
     _autoPill();
+    _mirrorPill(e, dt);
     if (!_paused(cr.pst)) playerGauge += spd * ((cr.pst['slow'] ?? 0) > 0 ? 0.5 : 1);
     if (!_paused(e.st)) e.gauge += e.spd * ((e.st['root'] ?? 0) > 0 ? 0.75 : 1) * (enraged ? 1.3 : 1);
     if (playerGauge >= gaugeFull) {
@@ -301,7 +382,8 @@ extension SimTribulation on Sim {
       final a = id == null ? null : arts[id];
       if (a == null || (f.mirrorCd[a.id] ?? 0) > 0) continue;
       final cost = artCost(a) * qiMax;
-      if ((e.v['qi'] ?? 0) < cost) continue;
+      final q = e.v['qi'] ?? 0;
+      if (q < cost || (qiMax > 0 && (q - cost) / qiMax < s.qiFloor - 1e-9)) continue; // your Qi floor binds it too
       if (a.effect == 'heal' && e.hp > 0.8 * e.hpMax) continue;
       if (a.effect == 'shield' && e.shield > 0) continue;
       if (a.effect == 'defBuff') continue;
@@ -323,7 +405,9 @@ extension SimTribulation on Sim {
     }
     final mult = art == null || art.mult <= 0 ? 1.0 : art.mult * art.hits * artPower(art);
     final isCrit = s.rng.chance(crit);
-    final dmg = _enemyHit(e, mult) * (isCrit ? critDmg : 1);
+    // its fury: +heartDemonFuryStep for each bar it has lost (Tribulation IV, balance pass 2026-11-23)
+    // your sword and ×Damage pendant are its too (it wears your gear; before 2026-11-23 it struck bare-handed)
+    final dmg = _enemyHit(e, mult) * damageMult * (isCrit ? critDmg : 1) * (1 + heartDemonFuryStep * (f.phase - 1));
     _takeDamage(dmg);
     emit('hit', {'byPlayer': false, 'amount': dmg, 'crit': isCrit, 'art': art?.id, 'mirror': true});
   }

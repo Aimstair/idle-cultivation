@@ -139,6 +139,16 @@ const petPassivePerLevel = 0.01;
 const petAssistBase = 0.2, petAssistPerLevel = 0.005;
 /// The active pet's HP = 30% of yours (it returns next fight when knocked out).
 const petHpShare = 0.30;
+/// Enemies target the active pet (09-Pets: "The active pet can be targeted by enemies"; built in the balance
+/// pass of 2026-11-23, before pets were never hit and Earth Wall's Taunt did nothing). Each enemy action
+/// strikes the pet with this chance (assumption) while it stands, isn't swallowed and you aren't taunting;
+/// a knocked-out pet sits out the rest of the fight (no assist) and returns at the next one. Pets are never in
+/// tribulations or the Heart Demon duel.
+const petTargetChance = 0.20;
+/// Taunt (03-Combat-Maps A6: "Enemies must target the taunter", 4 s): the arts that taunt (Earth Wall) draw
+/// every enemy action to you for that long, which protects your pet.
+const tauntSeconds = 4.0;
+const tauntArts = {'earth_wall'};
 /// Element advantage: +10% damage against an element the pet counters.
 const petElementBonus = 0.10;
 /// Bond: +1 per duplicate (max 5), +10% passive per level; past Bond 5 a duplicate gives 10 Beast Cores of its tier.

@@ -127,23 +127,23 @@ Tools never gate a node. They only speed it up.
 ### Meals
 | Lvl | Meal | Ingredients | Cook time | XP | Buff |
 |---|---|---|---|---|---|
-| 1 | Grilled Silver Carp | Silver Carp ×2 | 15 s | 12 | +10% Max HP, 1 h |
-| 5 | Spirit Rice Porridge | Spirit Rice ×3 | 20 s | 18 | +5% Qi rate, 2 h |
-| 15 | Eel Soup | Spirit Eel ×2, Spirit Grass ×2 | 30 s | 35 | +15% ATK, 1 h |
-| 20 | Fire Lotus Tea | Fire Lotus ×1, Spirit Grass ×2 | 30 s | 45 | +10% gathering speed, 2 h |
-| 30 | Steamed Jade Koi | Jade Koi ×2, Spirit Rice ×2 | 45 s | 80 | +20% DEF, 2 h |
-| 45 | Lava Crab Hotpot | Lava Crab ×2, Fire Lotus ×2 | 1 min | 150 | +20% ATK, +10% Fire damage, 2 h |
-| 60 | Star Shrimp Dumplings | Star Shrimp ×3, Spirit Rice ×3 | 1.5 min | 320 | +15% all stats, 2 h |
-| 75 | Void Angler Sashimi | Void Angler ×2, Snow Lotus ×1 | 2 min | 600 | +25% Crit Dmg, +10% SPD, 3 h |
-| 90 | Dragon Carp Feast | Dragon Carp ×1, Blood Ginseng ×2, Spirit Rice ×5 | 3 min | 1,100 | +25% all stats, +10% Qi rate, 4 h |
+| 1 | Grilled Silver Carp | Silver Carp ×2 | 15 s | 24 | +10% Max HP, 1 h |
+| 5 | Spirit Rice Porridge | Spirit Rice ×3 | 20 s | 36 | +5% Qi rate, 2 h |
+| 15 | Eel Soup | Spirit Eel ×2, Spirit Grass ×2 | 30 s | 70 | +15% ATK, 1 h |
+| 20 | Fire Lotus Tea | Fire Lotus ×1, Spirit Grass ×2 | 30 s | 90 | +10% gathering speed, 2 h |
+| 30 | Steamed Jade Koi | Jade Koi ×2, Spirit Rice ×2 | 45 s | 160 | +20% DEF, 2 h |
+| 45 | Lava Crab Hotpot | Lava Crab ×2, Fire Lotus ×2 | 1 min | 300 | +20% ATK, +10% Fire damage, 2 h |
+| 60 | Star Shrimp Dumplings | Star Shrimp ×3, Spirit Rice ×3 | 1.5 min | 640 | +15% all stats, 2 h |
+| 75 | Void Angler Sashimi | Void Angler ×2, Snow Lotus ×1 | 2 min | 1,200 | +25% Crit Dmg, +10% SPD, 3 h |
+| 90 | Dragon Carp Feast | Dragon Carp ×1, Blood Ginseng ×2, Spirit Rice ×5 | 3 min | 2,200 | +25% all stats, +10% Qi rate, 4 h |
 
 ### Pet food
 | Lvl | Food | Ingredients | Cook time | XP | Pet XP |
 |---|---|---|---|---|---|
-| 1 | Beast Chow | Beast Core (T1) ×2, Silver Carp ×1 | 15 s | 10 | 100 |
-| 30 | Spirit Beast Feast | Beast Core (T3) ×2, Jade Koi ×1 | 45 s | 80 | 1,000 |
-| 60 | Star-Grade Beast Feast | Beast Core (T5) ×2, Star Shrimp ×1 | 1.5 min | 320 | 8,000 |
-| 75 | Dragon-Grade Beast Feast | Beast Core (T6) ×2, Void Angler ×1 | 2 min | 600 | 20,000 |
+| 1 | Beast Chow | Beast Core (T1) ×2, Silver Carp ×1 | 15 s | 20 | 100 |
+| 30 | Spirit Beast Feast | Beast Core (T3) ×2, Jade Koi ×1 | 45 s | 160 | 1,000 |
+| 60 | Star-Grade Beast Feast | Beast Core (T5) ×2, Star Shrimp ×1 | 1.5 min | 640 | 8,000 |
+| 75 | Dragon-Grade Beast Feast | Beast Core (T6) ×2, Void Angler ×1 | 2 min | 1,200 | 20,000 |
 
 | Mastery | Perk |
 |---|---|
@@ -242,5 +242,5 @@ How the game reads the rules above where they leave room (code: `game/lib/core/c
 - **Seasoned Wood** (Woodcutting 50) gives +1% alchemy success on any brew that burns wood as fuel.
 - **Tools:** axes and rods use the pickaxe ladder and recipes (Iron, Spirit Crystal, Ice Jade); Ice Jade tools now take Moon Cassia Wood. Starsilver and up wait for their ores.
 - **Accessory pearls:** T1–T2 Talismans, Rings and Pendants keep paying Spirit Stones in place of the pearl (Fishing opens at GC, past that band); from **T3** they take the tier's pearl (Moon Pearl T3–T4).
-- **Pacing check** (test `life_skills_m2_test.dart`): one slot from 1 to 99 on the best node takes ~149 h (Woodcutting) and ~146 h (Fishing) with the Ice Jade tool and the 75 perk, ~220 h with no tool. Cooking at the table's XP takes ~278 h of cook time (no tool; −20% at 75) and is bounded by the catch: open for tuning.
+- **Pacing check** (test `life_skills_m2_test.dart`): one slot from 1 to 99 on the best node takes ~149 h (Woodcutting) and ~146 h (Fishing) with the Ice Jade tool and the 75 perk, ~220 h with no tool. Cooking took ~278 h of cook time at the first table's XP (no tool; −20% at 75), so the balance pass of 2026-11-23 **doubled every recipe's XP** (the tables above): ~139 h now, in the same band (each cook also eats 2–3 ingredients from Fishing and Farming, so the catch still paces it).
 - **Remote Config:** `life_xp_mult` (all life-skill XP), `cook_burn_mult`, `meal_duration_mult` (all 1).

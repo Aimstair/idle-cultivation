@@ -116,25 +116,27 @@ class CookRecipe {
 const _hr = 3600.0;
 
 const cookRecipes = <String, CookRecipe>{
-  // meals (08-Life-Skills "Meals")
-  'grilled_silver_carp': CookRecipe('grilled_silver_carp', 'meal', 1, {'silver_carp': 2}, 15, 12, buff: {'hp': .10}, buffSeconds: 1 * _hr),
-  'spirit_rice_porridge': CookRecipe('spirit_rice_porridge', 'meal', 5, {'spirit_rice': 3}, 20, 18, buff: {'qi': .05}, buffSeconds: 2 * _hr),
-  'eel_soup': CookRecipe('eel_soup', 'meal', 15, {'spirit_eel': 2, 'spirit_grass': 2}, 30, 35, buff: {'atk': .15}, buffSeconds: 1 * _hr),
-  'fire_lotus_tea': CookRecipe('fire_lotus_tea', 'meal', 20, {'fire_lotus': 1, 'spirit_grass': 2}, 30, 45, buff: {'gather': .10}, buffSeconds: 2 * _hr),
-  'steamed_jade_koi': CookRecipe('steamed_jade_koi', 'meal', 30, {'jade_koi': 2, 'spirit_rice': 2}, 45, 80, buff: {'def': .20}, buffSeconds: 2 * _hr),
-  'lava_crab_hotpot': CookRecipe('lava_crab_hotpot', 'meal', 45, {'lava_crab': 2, 'fire_lotus': 2}, 60, 150,
+  // meals (08-Life-Skills "Meals"). XP doubled in the balance pass of 2026-11-23: at the first table one slot took
+  // ~278 h of cook time to Cooking 99 against the 120-150 h of the other life skills (Cooking has no tool and
+  // only the 75 perk speeds it up; each cook also eats 2-3 ingredients from Fishing and Farming); now ~139 h.
+  'grilled_silver_carp': CookRecipe('grilled_silver_carp', 'meal', 1, {'silver_carp': 2}, 15, 24, buff: {'hp': .10}, buffSeconds: 1 * _hr),
+  'spirit_rice_porridge': CookRecipe('spirit_rice_porridge', 'meal', 5, {'spirit_rice': 3}, 20, 36, buff: {'qi': .05}, buffSeconds: 2 * _hr),
+  'eel_soup': CookRecipe('eel_soup', 'meal', 15, {'spirit_eel': 2, 'spirit_grass': 2}, 30, 70, buff: {'atk': .15}, buffSeconds: 1 * _hr),
+  'fire_lotus_tea': CookRecipe('fire_lotus_tea', 'meal', 20, {'fire_lotus': 1, 'spirit_grass': 2}, 30, 90, buff: {'gather': .10}, buffSeconds: 2 * _hr),
+  'steamed_jade_koi': CookRecipe('steamed_jade_koi', 'meal', 30, {'jade_koi': 2, 'spirit_rice': 2}, 45, 160, buff: {'def': .20}, buffSeconds: 2 * _hr),
+  'lava_crab_hotpot': CookRecipe('lava_crab_hotpot', 'meal', 45, {'lava_crab': 2, 'fire_lotus': 2}, 60, 300,
       buff: {'atk': .20, 'fire': .10}, buffSeconds: 2 * _hr),
-  'star_shrimp_dumplings': CookRecipe('star_shrimp_dumplings', 'meal', 60, {'star_shrimp': 3, 'spirit_rice': 3}, 90, 320,
+  'star_shrimp_dumplings': CookRecipe('star_shrimp_dumplings', 'meal', 60, {'star_shrimp': 3, 'spirit_rice': 3}, 90, 640,
       buff: {'all': .15}, buffSeconds: 2 * _hr),
-  'void_angler_sashimi': CookRecipe('void_angler_sashimi', 'meal', 75, {'void_angler': 2, 'snow_lotus': 1}, 120, 600,
+  'void_angler_sashimi': CookRecipe('void_angler_sashimi', 'meal', 75, {'void_angler': 2, 'snow_lotus': 1}, 120, 1200,
       buff: {'critDmg': .25, 'spd': .10}, buffSeconds: 3 * _hr),
-  'dragon_carp_feast': CookRecipe('dragon_carp_feast', 'meal', 90, {'dragon_carp': 1, 'blood_ginseng': 2, 'spirit_rice': 5}, 180, 1100,
+  'dragon_carp_feast': CookRecipe('dragon_carp_feast', 'meal', 90, {'dragon_carp': 1, 'blood_ginseng': 2, 'spirit_rice': 5}, 180, 2200,
       buff: {'all': .25, 'qi': .10}, buffSeconds: 4 * _hr),
   // pet food (08-Life-Skills "Pet food"; the items and their pet XP are in content/pets.dart)
-  'beast_chow': CookRecipe('beast_chow', 'pet', 1, {'beast_core_t1': 2, 'silver_carp': 1}, 15, 10),
-  'spirit_beast_feast': CookRecipe('spirit_beast_feast', 'pet', 30, {'beast_core_t3': 2, 'jade_koi': 1}, 45, 80),
-  'star_beast_feast': CookRecipe('star_beast_feast', 'pet', 60, {'beast_core_t5': 2, 'star_shrimp': 1}, 90, 320),
-  'dragon_beast_feast': CookRecipe('dragon_beast_feast', 'pet', 75, {'beast_core_t6': 2, 'void_angler': 1}, 120, 600),
+  'beast_chow': CookRecipe('beast_chow', 'pet', 1, {'beast_core_t1': 2, 'silver_carp': 1}, 15, 20),
+  'spirit_beast_feast': CookRecipe('spirit_beast_feast', 'pet', 30, {'beast_core_t3': 2, 'jade_koi': 1}, 45, 160),
+  'star_beast_feast': CookRecipe('star_beast_feast', 'pet', 60, {'beast_core_t5': 2, 'star_shrimp': 1}, 90, 640),
+  'dragon_beast_feast': CookRecipe('dragon_beast_feast', 'pet', 75, {'beast_core_t6': 2, 'void_angler': 1}, 120, 1200),
 };
 
 List<CookRecipe> get meals => [for (final r in cookRecipes.values) if (r.isMeal) r];

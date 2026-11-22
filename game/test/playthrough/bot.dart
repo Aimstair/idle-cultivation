@@ -194,7 +194,8 @@ class PlayBot {
 
   void _away(double secs) {
     if (secs <= 0) return;
-    final qiMax0 = s.qiMax, hpMax0 = s.hpMax, realm0 = s.realm, level0 = s.level, stage0 = s.bodyStage, layer0 = s.bodyLayer;
+    // raw Max Qi: a Max Qi % bonus taken off at the check-in (a method or Talisman swap) lowers Max Qi by design
+    final qiMax0 = s.qiMax / s.qiMaxMult, hpMax0 = s.hpMax, realm0 = s.realm, level0 = s.level, stage0 = s.bodyStage, layer0 = s.bodyLayer;
     final bosses0 = s.bossesCleared.length;
     final st0 = s.stones, k0 = s.kills;
     final sum = sim.simulateOffline(secs);
@@ -204,7 +205,7 @@ class PlayBot {
     simSeconds += sum.seconds;
     sum.activityTime.forEach(_countAct);
     // invariants of an offline return: nothing that only grows may shrink
-    if (s.qiMax < qiMax0 - 1e-6) anomalies.add('d${day.toStringAsFixed(2)} offline lowered Max Qi ${qiMax0.round()} -> ${s.qiMax.round()}');
+    if (s.qiMax / s.qiMaxMult < qiMax0 * (1 - 1e-9)) anomalies.add('d${day.toStringAsFixed(2)} offline lowered Max Qi ${qiMax0.round()} -> ${(s.qiMax / s.qiMaxMult).round()}');
     if (s.hpMax < hpMax0 - 1e-6) anomalies.add('d${day.toStringAsFixed(2)} offline lowered Max HP ${hpMax0.round()} -> ${s.hpMax.round()}');
     if (ladderPos(s.realm, s.level) < ladderPos(realm0, level0) || s.bodyStage < stage0 || (s.bodyStage == stage0 && s.bodyLayer < layer0)) {
       anomalies.add('d${day.toStringAsFixed(2)} offline lost levels');
@@ -415,7 +416,8 @@ class PlayBot {
   bool get _tribDeferred {
     if (s.tribPending == null || sim.trib != null) return false;
     final p = sim.tribulationPreview();
-    return p != null && p.survivalAtFull < 0.5 && sim.bodyStatus != BtStatus.nextMilestone;
+    // the Heart Demon mirrors the body, so growing it never helps: prepare (Ward Pill, pills, full HP) and face it
+    return p != null && !p.def.mirror && p.survivalAtFull < 0.5 && sim.bodyStatus != BtStatus.nextMilestone;
   }
 
   void _tribulation() {
@@ -874,7 +876,12 @@ class PlayBot {
       final train = tot <= 0 ? 0.0 : (a[Activity.train] ?? 0) / tot;
       final med = tot <= 0 ? 0.0 : (a[Activity.meditate] ?? 0) / tot;
       // overnight the player leaves the main loop on (Grind & Grow); Body Focus only for day gaps
-      final want = !bodyPresetMix || _night || med < 0.40 || train >= 0.28 ? 'Grind & Grow' : 'Body Focus';
+      // A tribulation left pending until the body catches up (_tribDeferred) means Body Focus, day and night:
+      // with M2 monsters that drain HP (balance pass 2026-11-23), Grind & Grow's Train step only refills, so a
+      // bot that kept to it never grew the body its tribulation waited on (seen: NS 9 for 50+ days).
+      final want = bodyPresetMix && _tribDeferred
+          ? 'Body Focus'
+          : !bodyPresetMix || _night || med < 0.40 || train >= 0.28 ? 'Grind & Grow' : 'Body Focus';
       if (s.routine?.name != want) {
         sim.applyRoutinePreset(want == 'Grind & Grow' ? 'grind' : 'body');
         if (s.routineOn) sim.startRoutine();

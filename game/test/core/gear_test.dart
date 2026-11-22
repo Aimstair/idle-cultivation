@@ -42,7 +42,9 @@ void main() {
               expect(it.stats['atk']!, inInclusiveRange(5 * Balance.unit * scale * mainRoll[i][0] - 0.05 * Balance.unit, 5 * Balance.unit * scale * mainRoll[i][1] + 0.05 * Balance.unit));
               expect(it.stats['crit'], 0.01);
             case ItemKind.boots:
-              expect(it.stats['spd']!, inInclusiveRange(3 * scale * mainRoll[i][0] - 0.1, 3 * scale * mainRoll[i][1] + 0.1));
+              // SPD: x2.5 a tier to T3, x1.2 a tier after (balance pass 2026-11-23, content/items.dart bootSpdTierScale)
+              final ss = math.pow(2.5, math.min(t, 3) - 1) * math.pow(1.2, math.max(0, t - 3)) * (1 + 0.1 * (ilvl - 1));
+              expect(it.stats['spd']!, inInclusiveRange(3 * ss * mainRoll[i][0] - 0.1, 3 * ss * mainRoll[i][1] + 0.1));
               expect(it.stats['dodge'], 0.01);
             default:
               // accessories: no main stat, 1-3 stats from the slot pool, no repeats

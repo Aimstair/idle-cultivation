@@ -33,7 +33,7 @@ void main() {
   });
 
   test('bosses and dungeons keep their 1.5%-of-Max-HP hits (Power Check calibration unchanged)', () {
-    for (final m in maps.take(8)) { // M2 maps: hits shrink with the body ladder (fieldHitScale2), same Battle/Train ratio
+    for (final m in maps.take(8)) { // M2 maps: hits keep the GC 9 share of the reference Max HP (fieldHitScale2)
       final id = m.zones[0].roster.first;
       final f = monsterStats(monsters[id]!, m.zones[0].power, field: true);
       final plain = monsterStats(monsters[id]!, m.zones[0].power);

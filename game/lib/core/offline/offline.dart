@@ -145,6 +145,7 @@ extension SimOffline on Sim {
     final cap = offlineCapNow;
     final capped = seconds > cap;
     final secs = math.max(0.0, math.min(seconds, cap));
+    _syncQiMaxBonus();
     final qi0 = s.qiMax, hp0 = s.hpMax, st0 = s.stones, k0 = s.kills;
     final lv0 = s.realm * 9 + s.level + s.bodyStage * 9 + s.bodyLayer;
     final counts0 = <String, int>{};

@@ -45,7 +45,7 @@ extension SimProgression on Sim {
     final r = qiRateNow;
     if (r <= 0) return double.infinity;
     final fill = math.max(0.0, math.min(target, s.qiMax) - s.qi) / (refillBoost * r);
-    final grow = math.max(0.0, target - s.qiMax) / (growthEfficiency * r);
+    final grow = math.max(0.0, target - s.qiMax) / (growthEfficiency * r * s.qiMaxMult); // growth carries the Max Qi % bonus
     return fill + grow;
   }
 

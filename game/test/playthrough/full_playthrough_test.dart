@@ -152,13 +152,16 @@ void main() {
     for (final id in ['trib2', 'trib3', 'trib4']) {
       expect(bot.tribs.any((t) => t.id == id && t.won), true, reason: id);
     }
-    // measured 2026-11-23 (seeds 3 / 1 / 5; M2 world maps stood in, see the bot): NS 1 at 5.28 / 6.06 / 6.00,
-    // SF 1 at 15.14 / 16.09 / 15.14, VB 1 at 24.21 / 29.28 / 25.07 against the workbook route's 4.5 / 14.6 / 23.0:
-    // ~1.05-1.27x (the M1 milestones run ~1.5x behind: check-in gaps and Battle's share). Bounds: a few days past
-    // the slowest seed.
-    expect(m['L2 NS 1']!, lessThan(7.5));
-    expect(m['L4 SF 1']!, lessThan(19));
-    expect(m['L4 VB 1']!, lessThan(33));
+    // Integrated balance pass (2026-11-23, M2 world merged; seeds 1-10): NS 1 at 4.3-6.1 (mean 5.2), SF 1 at
+    // 13.0-15.3 (mean 14.3), VB 1 at 19.0-27.2 (mean 21.9, median 21.2) against the workbook route's 4.5 / 14.6 /
+    // 23.0. Before the pass (seeds 1-6): NS 6.3, SF 18.1, VB 25.1 on average, with map monsters that never
+    // threatened past GC 9, a body that fell a stage behind and Tribulations II-III left waiting on it. NS 1
+    // follows life 2's GC 9, which keeps the M1 milestones' lag; the spread of VB comes from the Void Pill's 45%
+    // gate roll (a failed roll refills the whole SF 9 gate) and its boss materials. Bounds: a few days past the
+    // slowest seed, and VB not before the fastest profile's route (12.5).
+    expect(m['L2 NS 1']!, lessThan(7.0));
+    expect(m['L4 SF 1']!, lessThan(17.5));
+    expect(m['L4 VB 1']!, inInclusiveRange(12.5, 30));
     for (final e in bot.waits.entries) {
       expect(e.value, lessThan(48), reason: e.key);
     }

@@ -217,7 +217,7 @@ extension SimBreakthrough on Sim {
     s.realm = next;
     s.level = 1;
     _rescaleQiPool(from, l0);
-    s.qiMax = math.max(s.qiMax, qiStartMax(next));
+    s.qiMax = math.max(s.qiMax, qiStartMax(next) * s.qiMaxMult); // the Max Qi % bonus applies to the new base too
     emit('realmUp', {'realm': next, 'from': from, ...extra});
     if (next == 1 && !bodyUnlocked) {
       s.bodyStage = 0;

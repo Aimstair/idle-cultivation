@@ -84,8 +84,21 @@ const tribulations = <String, TribulationDef>{
 const tribRecHp2 = 9.0e7, tribShare2 = 0.25;
 const tribRecHp3 = 1.8e8, tribShare3 = 0.27;
 
-/// Heart Demon Ward Pill: the Heart Demon Trial's mirror -25% HP (07-Alchemy).
+/// Heart Demon Ward Pill: the Heart Demon Trial's mirror -25% HP (07-Alchemy): its Max HP and the HP it
+/// enters with, so its own pills heal less too.
 const heartDemonWardPill = 'heart_demon_ward_pill', heartDemonWardHp = 0.25;
+/// Tribulation IV as a real test (balance pass 2026-11-23; before, a 90% copy that struck bare-handed and never
+/// healed lost to anyone who carried Healing Pills, ~100% for the bot at every attempt). The mirror wears your
+/// sword and pendant, carries half your pouch ([heartDemonPouchShare]) and grows fiercer as its bars break:
+/// +[heartDemonFuryStep] damage for each bar lost (default 1: x2 at the second bar, x3 at the third). Full HP
+/// with the Ward Pill and a stock of Healing Pills is Good (~80-100% on the bot's SF 9 saves), without the Ward
+/// Fair (~40-80%), like Tribulations I-III at their intended preparation (01-Realms).
+double get heartDemonFuryStep => Tunables.get('heart_demon_fury').toDouble(); // Remote Config, default in content/tunables.dart
+/// The share of your Healing / Greater Healing Pills the mirror carries (rounded down): a lesser copy of
+/// your pouch, so your pills still count for you, but a stock of them no longer makes the duel a formality.
+const heartDemonPouchShare = 0.5;
+/// The pills the mirror copies from your pouch, in the order the auto-use takes them (sim/combat.dart).
+const heartDemonPills = ['healing_pill', 'greater_healing_pill'];
 /// The mirror (not a map monster, so not in [monsters]): the app draws the hero's own sprite, tinted dark.
 const heartDemon = MonsterDef('heart_demon', 'Heart Demon', 'hero', 'Boss', Elem.none, rank: 'boss');
 

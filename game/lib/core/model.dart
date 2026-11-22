@@ -132,6 +132,10 @@ class GameState {
   int level = 1;
   double qi = 0;
   double qiMax = qiStartMax(0);
+  /// The Max Qi % bonus already applied to [qiMax] (Endless Sea, the Talisman's Max Qi %, the Kraken pet,
+  /// Brimming Vessel; sim.dart _syncQiMaxBonus): Max Qi stays one stored number, rescaled when the bonus
+  /// changes, so every reader of qiMax sees the bonus.
+  double qiMaxMult = 1.0;
   int insight = 0;
 
   // body track (stage -1 = Mortal Body, before QC 1)
@@ -282,7 +286,7 @@ class GameState {
 
   Map<String, dynamic> toJson() => {
         'v': version, 'name': name, 'female': female,
-        'realm': realm, 'level': level, 'qi': qi, 'qiMax': qiMax, 'insight': insight,
+        'realm': realm, 'level': level, 'qi': qi, 'qiMax': qiMax, 'qmm': qiMaxMult, 'insight': insight,
         'bodyStage': bodyStage, 'bodyLayer': bodyLayer, 'hp': hp, 'hpMax': hpMax,
         'activity': activity.index, 'autoRoutine': autoRoutine, 'rtb': routineReturnToBattle,
         'retreat': retreatPct, 'resume': resumePct, 'qiFloor': qiFloor,
@@ -331,6 +335,7 @@ class GameState {
     s.level = j['level'] ?? 1;
     s.qi = d('qi', 0);
     s.qiMax = d('qiMax', qiStartMax(0));
+    s.qiMaxMult = d('qmm', 1.0);
     s.insight = j['insight'] ?? 0;
     s.bodyStage = j['bodyStage'] ?? -1;
     s.bodyLayer = j['bodyLayer'] ?? 1;

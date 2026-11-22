@@ -129,7 +129,8 @@ extension SimGear on Sim {
       case ItemKind.bracers:
         return {'atk': _ru(bracerBaseAtk * scale * _rr(mainRoll[i]), 0.1), 'crit': bracerBaseCrit};
       case ItemKind.boots:
-        return {'spd': (bootBaseSpd * scale * _rr(mainRoll[i]) * 10).roundToDouble() / 10, 'dodge': bootBaseDodge};
+        final spdScale = bootSpdTierScale(t) * (1 + itemLevelStep * (ilvl - 1));
+        return {'spd': (bootBaseSpd * spdScale * _rr(mainRoll[i]) * 10).roundToDouble() / 10, 'dodge': bootBaseDodge};
       case ItemKind.talisman || ItemKind.ring || ItemKind.pendant:
         return rollAccessory(d, r);
       default:

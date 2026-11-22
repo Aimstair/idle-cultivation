@@ -33,6 +33,10 @@ class CombatRt {
   double? calibPower;
   /// The current foe's cut to your healing (Demon General's Demonic Aura, BossMech.healCut).
   double healCut = 0;
+  /// Heart Demon duel odds already simulated (sim/tribulation.dart _mirrorDuelOdds), by situation.
+  final Map<String, double> duelOdds = {};
+  /// The active pet's HP in this fight (09-Pets: 30% of yours, refilled at each fight; content/pets.dart).
+  double petHp = 0;
 }
 
 enum FightResult { none, won, lost, timeout }
@@ -106,6 +110,7 @@ extension SimCombat on Sim {
     playerGauge = s.rng.range(0, 300);
     e.gauge = s.rng.range(0, 200);
     e.compOwed = cr.gapOwed; // the boosted regen of the gap before this fight is owed too
+    cr.petHp = activePet == null ? 0 : petHpShare * hpMaxEff; // the pet returns at each fight
     cr.gapOwed = 0;
     emit('spawn', {'enemy': e});
   }
@@ -191,7 +196,7 @@ extension SimCombat on Sim {
     if (mech != null) _bossTick(e, mech, dt);
     if (s.hp <= 0) return FightResult.lost;
     _autoPill();
-    if (trib == null && (cr.pst['petGone'] ?? 0) <= 0) _petTick(e, dt); // the pet's assist (sim/pets.dart); never in a tribulation; the Leviathan can swallow it
+    if (trib == null && (cr.pst['petGone'] ?? 0) <= 0 && (cr.pst['petKO'] ?? 0) <= 0) _petTick(e, dt); // the pet's assist (knocked out: none) (sim/pets.dart); never in a tribulation; the Leviathan can swallow it
     if (_dead(e)) return FightResult.won;
 
     // A1 gauges: Stun/Freeze pause, Slow halves, Root −25%
@@ -313,6 +318,7 @@ extension SimCombat on Sim {
         case 'shield':
           cr.shield = art.value * p * hpMaxEff;
           cr.pst['shield'] = art.duration;
+          if (tauntArts.contains(art.id)) cr.pst['taunt'] = tauntSeconds; // Earth Wall: enemies must strike you
         case 'defBuff':
           cr.defBuff = art.value * p;
           cr.pst['defBuff'] = art.duration;
@@ -469,6 +475,16 @@ extension SimCombat on Sim {
     final dodgeChance = e.boss ? dodge * 0.5 : dodge; // A3: bosses ignore 50% of your Dodge
     if (!_paused(cr.pst) && s.rng.chance(dodgeChance)) {
       emit('hit', {'byPlayer': false, 'amount': 0.0, 'dodged': true});
+      return;
+    }
+    // the active pet can be struck instead (09-Pets), unless you taunt (Earth Wall) or it is out of the fight
+    if (trib == null && cr.petHp > 0 && activePet != null && (cr.pst['petGone'] ?? 0) <= 0 && (cr.pst['taunt'] ?? 0) <= 0 &&
+        s.rng.chance(petTargetChance)) {
+      final pd = _enemyHit(e, 1.0);
+      cr.petHp -= pd;
+      e.hits++;
+      if (cr.petHp <= 0) cr.pst['petKO'] = 1e9; // out until the next fight
+      emit('petHit', {'amount': pd, 'ko': cr.petHp <= 0});
       return;
     }
     // the refill-boost compensation owed since its last landed hit, flat (after DEF and the minimum)

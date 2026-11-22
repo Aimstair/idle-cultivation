@@ -294,8 +294,9 @@ void main() {
     expect(wood, inInclusiveRange(120, 155));
     expect(fish, inInclusiveRange(120, 155));
     expect(hours('woodcutting', tool: 0), greaterThan(wood));
-    // Cooking has no tool: ~278 h of cook time at the doc's XP (−20% at 75, no burns), and it is bounded by
-    // the catch anyway (2 carp per 15 s cook vs 1 per 12 s cast). Reported as a tuning question.
+    // Cooking has no tool (only −20% at 75): at the first table's XP it took ~278 h of cook time; the balance
+    // pass of 2026-11-23 doubled every recipe's XP (each cook also eats 2-3 caught or farmed ingredients), so it
+    // sits in the same 120-150 h band (~139 h, no burns).
     var tc = 0.0;
     for (var l = 1; l < 99; l++) {
       final sim = at(7, 1)..s.skillLv['cooking'] = l;
@@ -305,7 +306,7 @@ void main() {
       }
       tc += lifeXpToNext(l) / best;
     }
-    expect(tc / 3600, inInclusiveRange(250, 300));
+    expect(tc / 3600, inInclusiveRange(120, 155));
     // the first unlock pays off fast: Woodcutting 15 (Ironwood) in under 4 h of one slot
     var t15 = 0.0;
     for (var l = 1; l < 15; l++) {
