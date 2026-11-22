@@ -3,8 +3,8 @@
 part of '../data.dart';
 
 /// Breakthrough-chance pills: up to 2 per attempt (the gate pill doesn't count), spent by the roll
-/// whether it succeeds or fails (decided 2026-10-21). Dao Heart Pill (+20%, Alchemy 65) is M2.
-const chancePillBonus = <String, double>{'clear_mind_pill': 0.05, 'heart_calming_pill': 0.10, 'insight_pill': 0.15};
+/// whether it succeeds or fails (decided 2026-10-21). Dao Heart Pill (+20%, Alchemy 65) came with v1.0.
+const chancePillBonus = <String, double>{'clear_mind_pill': 0.05, 'heart_calming_pill': 0.10, 'insight_pill': 0.15, 'dao_heart_pill': 0.20};
 const maxChancePills = 2;
 
 /// Gate-pill quality bonus to the roll: Low +0, Mid +5, High +10, Perfect +15. The grade is the

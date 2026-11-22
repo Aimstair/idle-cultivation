@@ -34,12 +34,12 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 | 1 | Meridian Opening | 0.6 | 1 | — | Start | Start | M0 |
 | 2 | Qi Condensation | 1 | 1.35 | — (no roll) | First session, ~4 min of meditation | First session | M0 |
 | 3 | Qi Sea | 2 | 1.85 | — (no roll) | First session, ~12 min of meditation | First session | M0 |
-| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~32 min of meditation (~1–2 h of play) | Day 1 | M0 |
-| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~4.3 h of meditation) | Day 1 (~0.6) | M1 |
-| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~8 (life 2) | Day ~4 | M2 |
-| 7 | Soul Formation | 625 | 39 | 50% | Day ~27 (life 4) | Day ~15 | M2 |
-| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~40** (life 4) | **Day ~22** | M2 (top of v1.0) |
-| 9 | Mahayana | 15,625 | 244 | 40% | Day ~54 | Day ~29 | M3 |
+| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~19 min of meditation (~1–2 h of play) | Day 1 | M0 |
+| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~0.7; ~2.7 h of meditation) | Day 1 (~0.4) | M1 |
+| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~4.5 (life 2) | Day ~2.5 | M2 (v1.0) |
+| 7 | Soul Formation | 625 | 39 | 50% | Day ~14.6 (life 4) | Day ~8 | M2 (v1.0) |
+| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~23** (life 4) | **Day ~12.5** | M2 (top of v1.0) |
+| 9 | Mahayana | 15,625 | 244 | 40% | Day ~31 | Day ~17 | M3 |
 | 10 | Great Ascension | 78,125 | 610 | 35% | Day ~110 (target) | Day ~60 (target) | M3 |
 | → | **Ascension** (Immortal Plane) | new Plane ladder | — | 30% | Day ~180 (target) | Day ~100 (target) | M3+ |
 

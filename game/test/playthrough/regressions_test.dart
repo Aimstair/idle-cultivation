@@ -129,6 +129,9 @@ void main() {
   });
 
   test('every M1 recipe input and body-gate material has a source, and gate inputs open before their gate', () {
+    // boss drops of the M2 world maps 9-17 (00-Registry §3): the realm their map opens at. Spirit Fields herbs from
+    // GC 1 (Farming; Soul Lotus and Blood Ginseng also drop on maps 10 and 13).
+    const fieldsHerbs = {'soul_lotus': 4, 'blood_ginseng': 4, 'star_orchid': 4};
     /// The earliest realm (index) at which [id] can be obtained, or null if nothing yields it in M1.
     int? earliest(String id) {
       int? best;
@@ -139,10 +142,12 @@ void main() {
       for (final n in miningNodes) {
         if (!n.m2 && (n.ore == id || n.rareItem == id)) at(0); // Mining opens at MO 1; levels come from XP
       }
+      if (fieldsHerbs.containsKey(id)) at(fieldsHerbs[id]!);
       if (d1.ores.contains(id) || id == 'spirit_crystal' || id == 'refining_stone' || dungeonExclusive.containsKey(id)) {
         at(d1.unlockRealm);
       }
       final r = alchemyRecipes[id];
+      if (worldDrops.contains(id)) at(_worldRealm[id]!); // M2 world maps 9-17 (merged from the world branch)
       if (r != null) {
         var worst = 0;
         for (final k in r.inputs.keys) {
@@ -207,3 +212,8 @@ void main() {
     expect(s.bodyLayer, greaterThan(4));
   });
 }
+
+/// Boss drops of the M2 world maps 9-17 and the realm (index) their map opens at (00-Registry §3).
+const _worldRealm = {'wyrm_blood': 5, 'yin_soul_jade': 5, 'kraken_ink': 5, 'roc_feather': 6, 'roc_blood': 6, 'salamander_heart': 6,
+  'sovereign_blood': 6, 'void_core': 7, 'leviathan_blood': 7, 'demon_seal': 7};
+final worldDrops = _worldRealm.keys.toSet();

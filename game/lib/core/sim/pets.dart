@@ -97,7 +97,8 @@ extension SimPets on Sim {
   Map<String, double> petPassive(PetState p) {
     final d = petDef(p.id);
     if (d == null) return const {};
-    final k = petStageMultOf(p) * (1 + petPassivePerLevel * petStageLevels(p)) * (1 + petBondPassive * p.bond);
+    final k = petStageMultOf(p) * (1 + petPassivePerLevel * petStageLevels(p)) * (1 + petBondPassive * p.bond) *
+        (1 + gearTotals.petPct); // Ten-Thousand Beast Scripture
     return {for (final e in d.passive.entries) e.key: e.value * k};
   }
 
@@ -133,7 +134,7 @@ extension SimPets on Sim {
 
   // ------------------------------------------------------------------ the assist
   /// Assist power = your ATK × (0.2 + 0.005 × pet level) × stage multiplier.
-  double petAssistPower(PetState p) => atk * (petAssistBase + petAssistPerLevel * p.level) * petStageMultOf(p);
+  double petAssistPower(PetState p) => atk * (petAssistBase + petAssistPerLevel * p.level) * petStageMultOf(p) * (1 + gearTotals.petPct);
 
   /// A healer's heal per cast as a share of Max HP (5% × stage), or 0.
   double petHealShare(PetState p) {

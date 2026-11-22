@@ -130,14 +130,16 @@ void main() {
     expect(sim.s.qiMax, greaterThan(max0));
   });
 
-  test('GC 9 is the M1 ceiling: "The path beyond opens in v1.0"', () {
-    final sim = atPeak(4);
-    sim.addItem('nascent_pill');
+  test('VB 9 is the v1.0 ceiling: "Mahayana opens in a coming update"; GC 9 now leads on to Nascent Soul', () {
+    final sim = atPeak(7);
     expect(sim.qiStatus, BtStatus.nextMilestone);
-    expect(sim.qiBlockedReason, 'The path beyond opens in v1.0');
+    expect(sim.qiBlockedReason, 'Mahayana opens in a coming update');
     expect(sim.attemptQi(), 'blocked');
-    expect(sim.gateRealm?.name, 'Nascent Soul');
+    expect(sim.gateRealm?.name, 'Mahayana');
     expect(sim.nextRealm, isNull);
+    final gc = atPeak(4)..addItem('nascent_pill');
+    expect(gc.qiBlockedReason, isNull, reason: 'the M1 limit at GC 9 is gone');
+    expect(gc.nextRealm?.name, 'Nascent Soul');
     expect(atPeak(3).qiBlockedReason, isNull, reason: 'the M0 limit at FE is gone');
   });
 

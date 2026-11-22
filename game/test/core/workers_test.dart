@@ -57,7 +57,7 @@ void main() {
     expect(sim.jobRates(Job('mining', 'iron_vein')).perHour.round(), 287);
     expect(sim.jobRates(Job('mining', 'spirit_crystal_vein')).perHour.round(), 215);
     expect(sim.miningNodeState(miningNode('glacial_vein')), 'locked');
-    expect(sim.miningNodeState(miningNode('starsilver_lode')), 'm2');
+    expect(sim.miningNodeState(miningNode('starsilver_lode')), 'locked', reason: 'v1.0: Starsilver opens at Mining 60');
     expect(sim.jobBlockReason(Job('mining', 'glacial_vein')), 'Needs Mining 50');
   });
 

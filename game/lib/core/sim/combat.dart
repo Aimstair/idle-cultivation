@@ -157,7 +157,7 @@ extension SimCombat on Sim {
     if (mech != null) _bossTick(e, mech, dt);
     if (s.hp <= 0) return FightResult.lost;
     _autoPill();
-    _petTick(e, dt); // the active pet's assist and statuses (sim/pets.dart)
+    if (trib == null) _petTick(e, dt); // the active pet's assist and statuses (sim/pets.dart); never in a tribulation
     if (e.hp <= 0) return FightResult.won;
 
     // A1 gauges: Stun/Freeze pause, Slow halves, Root −25%
@@ -218,6 +218,7 @@ extension SimCombat on Sim {
     var dmg = 0.0;
     if ((e.st['burn'] ?? 0) > 0) dmg += 0.03 * e.hpMax * (e.v['burnN'] ?? 0) * dt; // A6 Burn: 3% max HP/s per stack
     if ((e.st['pmist'] ?? 0) > 0) dmg += (e.v['pmistDps'] ?? 0) * dt; // Poison Mist: 4% ATK/s
+    if ((e.st['bleed'] ?? 0) > 0) dmg += (e.v['bleedDps'] ?? 0) * dt; // Thorn Storm: Bleed 4% ATK/s
     if (dmg > 0) e.hp -= dmg;
   }
 
@@ -269,6 +270,7 @@ extension SimCombat on Sim {
   void _playerAct(Enemy e) {
     final art = _pickArt(e);
     final t = gearTotals;
+    if (art != null && art.effect == 'hpCost') s.hp = math.max(1.0, s.hp * (1 - art.value)); // Demon Flame: 10% of current HP
     if (art != null && art.support) {
       final p = artPower(art);
       switch (art.effect) {
@@ -301,7 +303,7 @@ extension SimCombat on Sim {
       return;
     }
     final element = art?.element ?? methodElement;
-    var mult = (art == null ? 1.0 : art.mult * artPower(art)) * damageMult;
+    var mult = (art == null ? 1.0 : art.mult * art.hits * artPower(art)) * damageMult; // multi-hit arts as one blow
     var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
     if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
     mult *= petAtkMult; // War Roar (sim/pets.dart)
@@ -310,12 +312,13 @@ extension SimCombat on Sim {
     if (frozen) mult *= 1.2 * (t.legendary == 'frost_qilin_horn_blade' ? 1.2 : 1); // A6 Freeze: next hit +20%
     final isCrit = s.rng.chance(crit);
     final defNow = e.def_ * (e.phase2 ? (mech?.p2DefMult ?? 1) : 1) * petDefMult(e); // Void Dust
-    final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0));
+    final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0) + (art?.effect == 'pierce' ? art!.value : 0)); // Void Collapse
     var dmg = _damage(atk, mult, defNow, elem, isCrit, critDmg, pierce: pierce);
     if (t.swordType == 'twin' && s.rng.chance(0.25)) dmg *= 1.5; // Twin Swords: extra hit for 50%
     _hurtEnemy(e, dmg);
     String? status;
     if (art != null && art.effect != null && s.rng.chance(art.chance)) status = _applyArtStatus(e, art);
+    if (art != null && art.effect == 'refund') s.qi = math.min(s.qiMax, s.qi + art.value * s.qiMax); // Star Sea Torrent
     if (t.legendary == 'frost_qilin_horn_blade' && s.rng.chance(0.10)) {
       e.st['freeze'] = 1.5;
       status ??= 'freeze';
@@ -371,6 +374,13 @@ extension SimCombat on Sim {
         e.st['burn'] = a.duration;
         e.v['burnN'] = math.min(3, (e.v['burnN'] ?? 0) + 1); // A6 Burn stacks up to 3
         return 'burn';
+      case 'bleed':
+        e.st['bleed'] = a.duration;
+        e.v['bleedDps'] = a.value * artPower(a) * atk;
+        return 'bleed';
+      case 'pushback':
+        e.gauge = math.max(0, e.gauge - a.value * gaugeFull); // Tidal Wave: the action bar -20%
+        return null;
     }
     return null;
   }
@@ -381,7 +391,7 @@ extension SimCombat on Sim {
     var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
     if (e.hitScale != 1) d = math.max(minDamage, d * e.hitScale); // field monsters (A2: minimum damage 1, x the unit)
     if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
-    return d;
+    return d * (1 - bodyElemResist) * damageTakenMult; // Golden Body element resist, Golden Bell Cover (sim/body.dart)
   }
 
   void _takeDamage(double d) {

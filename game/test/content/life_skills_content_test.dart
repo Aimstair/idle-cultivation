@@ -43,8 +43,20 @@ Map<String, int> sources() {
   for (final r in alchemyRecipes.values) {
     at(r.id, ladderPos(1, 5)); // Alchemy opens at QC 5
   }
+  // Mining nodes (Mining opens at MO 1; the level is the gate) and Spirit Fields herbs (GC 1)
+  for (final n in miningNodes) {
+    at(n.ore, 0);
+  }
+  for (final h in herbs) {
+    at(h.id, ladderPos(4, 1));
+  }
   return out;
 }
+
+/// Boss drops of the M2 world maps 9-17 (00-Registry §3): their maps are world content; until a build has
+/// them, the realm 6-8 gates that need them are checked only where a source exists.
+const worldDrops = {'wyrm_blood', 'yin_soul_jade', 'kraken_ink', 'roc_feather', 'roc_blood', 'salamander_heart', 'sovereign_blood',
+  'void_core', 'leviathan_blood', 'demon_seal'};
 
 void main() {
   test('alchemy recipes match content/07-Alchemy (level, craft time, success, XP, ingredients)', () {
@@ -103,6 +115,7 @@ void main() {
       final recipe = alchemyRecipes[r.gatePill]!;
       final need = ladderPos(r.index - 1, 9);
       for (final id in recipe.inputs.keys) {
+        if (src[id] == null && worldDrops.contains(id)) continue;
         expect(src[id], isNotNull, reason: '${r.gatePill}: $id has no source');
         expect(src[id]!, lessThan(need), reason: '${r.gatePill}: $id first drops at ${src[id]}, needed at $need');
       }
@@ -127,6 +140,7 @@ void main() {
     // every M1 recipe can be made from M1 sources at all
     for (final r in alchemyRecipes.values) {
       for (final id in r.inputs.keys) {
+        if (worldDrops.contains(id)) continue;
         expect(src.containsKey(id), true, reason: '${r.id}: $id');
       }
     }

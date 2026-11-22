@@ -1,0 +1,25 @@
+{
+  "art": "thorn_storm", "name": "Thorn Storm", "element": "Wood", "target": "all",
+  "parts": {
+    "field":  { "file": "vfx_thorn_storm_field.svg",  "display": [260, 150], "anchor": [0.5, 1.0] },
+    "impact": { "file": "vfx_thorn_storm_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 160, "part": "kit:fx_glow",  "at": "hero.hand",  "tint": "#5DBB63", "scale": [0.4, 1.1], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 40,  "dur": 220, "part": "kit:fx_swirl", "at": "hero.hand",  "tint": "#9BE37E", "scale": [0.4, 1.4], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 140, "dur": 240, "part": "field",        "at": "enemy.feet", "scale": [0.55, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 360, "dur": 260, "part": "impact",       "at": "enemy.center", "scale": [0.5, 1.1], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 380, "dur": 300, "part": "field",        "at": "enemy.feet", "scale": [1.0, 1.0], "opacity": [1, 1], "ease": "linear" },
+    { "t": 640, "dur": 260, "part": "impact",       "at": "enemy.center", "scale": [0.6, 1.2], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 680, "dur": 420, "part": "field",        "at": "enemy.feet", "scale": [1.0, 1.15], "opacity": [1, 0], "ease": "easeIn" }
+  ],
+  "hitAt": 360, "hitStopMs": 40, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_leaf",  "count": 5,  "tint": "#5DBB63", "at": "hero.hand",       "spread": 30,  "dur": 300 },
+    { "kit": "fx_leaf",  "count": 12, "tint": "#5DBB63", "at": "enemySide.center", "spread": 120, "dur": 900 },
+    { "kit": "fx_shard", "count": 6,  "tint": "#EAF7D6", "at": "enemy.center",    "spread": 70,  "dur": 400 },
+    { "kit": "fx_spark", "count": 6,  "tint": "#C8FFD0", "at": "enemySide.center", "spread": 90,  "dur": 700 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_wood", "hit_wood", "hit_wood"],
+  "notes": "Two sweeps = two hits: the first at 360 ms, the second at 640 ms (same hit-stop and 4 px shake; the second `impact` is the same sprite rotated 90 deg). It is a side-on funnel, so do not rotate `field`; instead scroll it 8 px left-right at 6 Hz and flip it horizontally for the second sweep. Bleed numbers pop in vermilion."
+}

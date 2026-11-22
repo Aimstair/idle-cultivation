@@ -9,7 +9,11 @@ class RealmDef {
   final double? gateChance; // base success roll to break INTO this realm (null = no roll)
   final String? gatePill; // item id needed to break INTO this realm
   final String? tribulation; // tribulation fought after a successful roll INTO this realm
-  const RealmDef(this.index, this.id, this.name, this.hanzi, this.atkMult, {this.gateChance, this.gatePill, this.tribulation});
+  /// Raw items the gate needs on top of the pill (00-Registry §2: NS -> SF also needs Soul Lotus x3),
+  /// checked with the pill and spent with it on success.
+  final Map<String, int> gateItems;
+  const RealmDef(this.index, this.id, this.name, this.hanzi, this.atkMult,
+      {this.gateChance, this.gatePill, this.tribulation, this.gateItems = const {}});
 
   /// BASE[R]: Qi work of level 1 (Balancing.xlsx Inputs).
   double get base => Balance.realmBase[index];
@@ -18,21 +22,28 @@ class RealmDef {
   double get rate => Balance.realmRate[index];
 }
 
-/// The M1 ladder: MO -> QC -> QS -> FE -> GC (01-Realms; tutorial gates MO->QC, QC->QS have no pill and no roll).
+/// The v1.0 ladder: MO -> QC -> QS -> FE -> GC -> NS -> SF -> VB (01-Realms; tutorial gates MO->QC, QC->QS
+/// have no pill and no roll; tribulations from GC on).
 const realms = <RealmDef>[
   RealmDef(0, 'MO', 'Meridian Opening', '开脉', 1.0),
   RealmDef(1, 'QC', 'Qi Condensation', '凝气', 1.35),
   RealmDef(2, 'QS', 'Qi Sea', '气海', 1.85),
   RealmDef(3, 'FE', 'Foundation Establishment', '筑基', 2.5, gateChance: 0.80, gatePill: 'foundation_pill'),
   RealmDef(4, 'GC', 'Golden Core', '金丹', 6.25, gateChance: 0.65, gatePill: 'golden_core_pill', tribulation: 'trib1'),
+  RealmDef(5, 'NS', 'Nascent Soul', '元婴', 15.6, gateChance: 0.55, gatePill: 'nascent_pill', tribulation: 'trib2'),
+  RealmDef(6, 'SF', 'Soul Formation', '化神', 39, gateChance: 0.50, gatePill: 'soul_nurturing_pill', tribulation: 'trib3',
+      gateItems: {'soul_lotus': 3}),
+  RealmDef(7, 'VB', 'Void Breaking', '破虚', 98, gateChance: 0.45, gatePill: 'void_pill', tribulation: 'trib4'),
 ];
 
-/// The next realm past the M1 ceiling: shown (sealed) on the GC 9 gate, never entered in M1.
-const realmBeyond = RealmDef(5, 'NS', 'Nascent Soul', '元婴', 15.6, gateChance: 0.55, gatePill: 'nascent_pill', tribulation: 'trib2');
+/// The next realm past the v1.0 ceiling: shown (sealed) on the VB 9 gate, never entered in v1.0. Its gate
+/// pill (Mahayana Pill, Alchemy 70) and Tribulation V ship with Mahayana (M3), so the sealed gate names none.
+const realmBeyond = RealmDef(8, 'MA', 'Mahayana', '大乘', 244, gateChance: 0.40);
 
-/// The M1 content ceiling is Golden Core 9 (M1-PLAN §1): the GC -> NS gate is blocked with this line.
-const realmCeiling = 4;
-const beyondCeilingText = 'The path beyond opens in v1.0';
+/// The v1.0 content ceiling is Void Breaking 9 (07-Roadmap M2: "then VB levels and rebirth loops until
+/// Mahayana ships about a month after launch"): the VB -> MA gate is blocked with this line.
+const realmCeiling = 7;
+const beyondCeilingText = 'Mahayana opens in a coming update';
 
 // ---- Meridian Opening ramp (2026-10-25). Qi amounts are in game units, x Balance.unit (100) from Qi
 // Condensation on. Meridian Opening ramps up to that scale instead of starting there: its unit at level L is

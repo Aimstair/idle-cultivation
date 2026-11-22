@@ -189,6 +189,14 @@ extension SimQuests on Sim {
         case 'weapon_spirit':
           final it = addGear(jianByTier[tierOfRealm(s.realm) - 1], Rarity.spirit, src: 'Path of Cultivation');
           if (it != null) gear.add(it.uid);
+        case 'gear_heaven':
+          // 11-Quests §3 chapter 5: a Heaven-rarity item in a random slot of your tier
+          final kinds = [ItemKind.sword, ItemKind.robe, ItemKind.bracers, ItemKind.boots];
+          final k = kinds[s.rng.nextInt() % kinds.length];
+          final tier = tierOfRealm(s.realm);
+          final id = k == ItemKind.sword ? jianByTier[tier - 1] : armorByTier[k]![tier - 1];
+          final it = addGear(id, Rarity.heaven, src: 'Path of Cultivation');
+          if (it != null) gear.add(it.uid);
         case 'talisman_earth':
           final it = addGear(armorByTier[ItemKind.talisman]![tierOfRealm(s.realm) - 1], Rarity.earth, src: 'Path of Cultivation');
           if (it != null) gear.add(it.uid);
@@ -296,8 +304,15 @@ extension SimQuests on Sim {
   /// The live steps of chapter [c] (steps on a system missing from this build are skipped).
   List<(String, PathStep)> pathSteps(PathChapter c) => [
         for (final (i, st) in c.steps.indexed)
-          if (questSystemLive(st.requires)) ('c${c.n}.${i + 1}', st),
+          if (questSystemLive(st.requires) && _pathStepInBuild(st)) ('c${c.n}.${i + 1}', st),
       ];
+
+  /// Boss and dungeon steps need their map or dungeon in this build (v1.0 world content: maps 9-17, D2-D5).
+  bool _pathStepInBuild(PathStep st) => switch (st.kind) {
+        'boss' => maps.any((m) => m.id == st.arg),
+        'dungeon' => dungeons.any((d) => d.id == st.arg),
+        _ => true,
+      };
 
   /// The chapter in progress: the first with a live step not done (null when every chapter is done).
   PathChapter? get pathChapter {
@@ -366,6 +381,13 @@ extension SimQuests on Sim {
         return (math.min(c('towerBest'), st.n.toDouble()), st.n.toDouble());
       case 'viewRebirth':
         return (c('viewRebirth') > 0 ? 1 : 0, 1);
+      case 'pet':
+        return (s.pets.owned.isNotEmpty || c('petGained') > 0 ? 1 : 0, 1);
+      case 'plant':
+        return (c('planted') > 0 ? 1 : 0, 1);
+      case 'arts':
+        final n = [for (var i = 0; i < openArtSlots && i < s.artSlots.length; i++) if (s.artSlots[i] != null) 1].length;
+        return (math.min(n, st.n).toDouble(), st.n.toDouble());
     }
     return (0, 1);
   }
@@ -540,6 +562,10 @@ extension SimQuests on Sim {
       case 'bathStarted':
         _qCount('bath', 1);
         _ctr('baths');
+      case 'petGained':
+        _ctr('petGained');
+      case 'planted':
+        _ctr('planted');
       case 'enhance':
         _qCount('enhance', 1);
         if (((d['lvl'] as num?) ?? 0) >= 15) _ctr('enh15');

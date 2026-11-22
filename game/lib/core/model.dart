@@ -157,6 +157,7 @@ class GameState {
   String? bath; // active bath id (one at a time)
   double bathLeft = 0; // real-time seconds left on it
   String equippedMethod = 'basic_breathing';
+  String? method2; // the second cultivation-method slot (VB 1, 50% effect; 06-Techniques)
   // eternal (kept through Rebirth)
   List<String> knownMethods = ['basic_breathing'];
   Map<String, int> mastery = {}; // exercise id -> mastery level (0-99)
@@ -286,7 +287,7 @@ class GameState {
         'equipped': equipped, 'knownArts': knownArts, 'artSlots': artSlots, 'artCd': artCd, 'gifted': giftedFoundationPill,
         'kills': kills, 'playSeconds': playSeconds, 'lastSaveMs': lastSaveMs, 'rng': rng.s,
         'chancePills': chancePills, 'tribPending': tribPending, 'tribCd': tribCooldown, 'refill': refillPlan,
-        'exercise': exercise, 'bath': bath, 'bathLeft': bathLeft, 'method': equippedMethod, 'methods': knownMethods,
+        'exercise': exercise, 'bath': bath, 'bathLeft': bathLeft, 'method': equippedMethod, 'method2': method2, 'methods': knownMethods,
         'mastery': mastery, 'masteryXp': masteryXp, 'autoBtOwned': autoBtOwned, 'autoBtOn': autoBtOn,
         'titles': titles, 'tribCleared': tribCleared, 'unlocksSeen': unlocksSeen,
         'rebirths': rebirths, 'rbQi': rebirthQiMult, 'rbBody': rebirthBodyMult, 'best': bestLadder,
@@ -383,6 +384,7 @@ class GameState {
     s.bath = j['bath'];
     s.bathLeft = d('bathLeft', 0);
     s.equippedMethod = j['method'] ?? 'basic_breathing';
+    s.method2 = j['method2'] as String?;
     s.knownMethods = List<String>.from(j['methods'] ?? s.knownMethods);
     s.mastery = Map<String, int>.from(j['mastery'] ?? {});
     s.masteryXp = (j['masteryXp'] as Map? ?? {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));

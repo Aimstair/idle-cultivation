@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ex_shadow_footwork-boot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8E4FF"/>
+      <stop offset=".45" stop-color="#3B7FE0"/>
+      <stop offset="1" stop-color="#1A2A6E"/>
+    </linearGradient>
+    <linearGradient id="ex_shadow_footwork-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B79BF0"/>
+      <stop offset="1" stop-color="#2A1450"/>
+    </linearGradient>
+    <linearGradient id="ex_shadow_footwork-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C07A3E"/>
+      <stop offset="1" stop-color="#6A3414"/>
+    </linearGradient>
+    <linearGradient id="ex_shadow_footwork-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6D09A"/>
+      <stop offset="1" stop-color="#C07A3E"/>
+    </linearGradient>
+  </defs>
+  <!-- contact shadow -->
+  <ellipse cx="32" cy="60" rx="26" ry="3" fill="#2A1008" opacity=".28"/>
+  <!-- plum-blossom stakes -->
+  <g stroke="#2A1008" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M4 51V58C4 60.6 20 60.6 20 58V51Z" fill="url(#ex_shadow_footwork-wood)"/>
+    <ellipse cx="12" cy="51" rx="8" ry="3.2" fill="url(#ex_shadow_footwork-top)"/>
+    <path d="M22 54.5V58.5C22 61 38 61 38 58.5V54.5Z" fill="url(#ex_shadow_footwork-wood)"/>
+    <ellipse cx="30" cy="54.5" rx="8" ry="3.2" fill="url(#ex_shadow_footwork-top)"/>
+    <path d="M39 47.5V58C39 60.8 59 60.8 59 58V47.5Z" fill="url(#ex_shadow_footwork-wood)"/>
+    <ellipse cx="49" cy="47.5" rx="10" ry="3.8" fill="url(#ex_shadow_footwork-top)"/>
+  </g>
+  <!-- afterimages of the foot (far, then near) -->
+  <path transform="translate(5.5 32.5) scale(1.08)" opacity=".42" fill="url(#ex_shadow_footwork-shade)" stroke="#D8C4FF" stroke-width="1" stroke-linejoin="round"
+    d="M3-26H15V-13C19-11.8 23-10.6 26-9.6C29.5-9.6 31.5-6.5 30.5-3.5C29.8-1.2 28 0 26 0H1C-1.5 0-2-3-1-6C0-9 2-11 2-14Z"/>
+  <path transform="translate(14.5 34) rotate(10) scale(1.08)" opacity=".72" fill="url(#ex_shadow_footwork-shade)" stroke="#D8C4FF" stroke-width="1" stroke-linejoin="round"
+    d="M3-26H15V-13C19-11.8 23-10.6 26-9.6C29.5-9.6 31.5-6.5 30.5-3.5C29.8-1.2 28 0 26 0H1C-1.5 0-2-3-1-6C0-9 2-11 2-14Z"/>
+  <!-- stepping cloth boot -->
+  <g transform="translate(23.5 36.5) rotate(20) scale(1.08)" stroke="#2A1008" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3-26H15V-13C19-11.8 23-10.6 26-9.6C29.5-9.6 31.5-6.5 30.5-3.5C29.8-1.2 28 0 26 0H1C-1.5 0-2-3-1-6C0-9 2-11 2-14Z" fill="url(#ex_shadow_footwork-boot)" stroke-width="2.3"/>
+    <!-- white sole -->
+    <path d="M-1.4-3.2H30.4C29.6-1.2 28 0 26 0H1C-.8 0-1.6-1.5-1.4-3.2Z" fill="#FFF8E4" stroke-width="1.3"/>
+    <!-- legging cuff + red tie -->
+    <path d="M3-26H15V-21H2.6Z" fill="#FFF8E4" stroke-width="1.5"/>
+    <path d="M2.6-21H15V-17.8H2.3Z" fill="#C21E10" stroke-width="1.3"/>
+    <!-- highlights -->
+    <path d="M5-14.5C5-12 4.2-9.6 2.6-7" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".85"/>
+    <path d="M16.5-10.2C19.5-9.4 23-8.4 26-7.2" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".75"/>
+  </g>
+</svg>

@@ -19,9 +19,9 @@ Sim body(int stage, int layer, {double hpShare = 1.0}) {
 
 void main() {
   test('stages and BODY_BASE come from the workbook: 400 / 12,500 / 1,100,000 x the unit (100)', () {
-    expect(bodyStages.map((b) => b.name), ['Copper Skin', 'Iron Bone', 'Silver Marrow']);
+    expect(bodyStages.map((b) => b.name), ['Copper Skin', 'Iron Bone', 'Silver Marrow', 'Jade Flesh', 'Golden Body']);
     expect(Balance.unit, 100);
-    expect(bodyStages.map((b) => b.base), [400e2, 12500e2, 1100000e2]);
+    expect(bodyStages.map((b) => b.base), [400e2, 12500e2, 1100000e2, 29000000e2, 290000000e2]);
     expect(temperRate(2, 1), 16 * Balance.unit, reason: 'x4 per stage');
   });
 
@@ -65,10 +65,11 @@ void main() {
     expect(sim.nextBodyStage, isNull);
   });
 
-  test('Silver Marrow 9 is the M1 ceiling', () {
-    final sim = body(2, 9);
+  test('Golden Body 9 is the v1.0 ceiling (Silver Marrow 9 -> Jade Flesh needs its gate materials)', () {
+    expect(body(2, 9).bodyStatus, BtStatus.needPill);
+    final sim = body(4, 9);
     expect(sim.bodyStatus, BtStatus.nextMilestone);
-    expect(sim.bodyBlockedReason, beyondCeilingText);
+    expect(sim.bodyBlockedReason, bodyBeyondCeilingText);
     expect(sim.attemptBody(), 'blocked');
   });
 

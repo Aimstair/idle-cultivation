@@ -3,7 +3,8 @@
 //
 // One robe per realm (user, 2026-10-22): Meridian Opening = the Mortal clothes, Qi Condensation and
 // Qi Sea = their own robes, Foundation Establishment = the blue-white fur robe (the official set),
-// Golden Core = the Golden Core robe, which later realms keep until their robes exist (NS/SF/VB later).
+// Golden Core = the Golden Core robe; Nascent Soul, Soul Formation and Void Breaking = their own robes
+// (`hero_<m|f>_<ns|sf|vb>_<pose>`, v1.0), which fall back to the Golden Core robe until they are drawn.
 // When a robe has no art for a pose yet, the nearest lower robe that has it is drawn, else the nearest
 // higher one (so the Qi Condensation hero meditates in Mortal clothes until the QC robe is made).
 // The sprites that exist come from the asset manifest (tool/build_assets.py ships a hero sprite only
@@ -20,15 +21,18 @@ import '../../../core/data.dart';
 import '../../../core/sim.dart';
 import '../kit/kit.dart';
 
-enum Robe { mortal, qc, qs, fe, gc }
+enum Robe { mortal, qc, qs, fe, gc, ns, sf, vb }
 
-/// The realm robe of a major realm index (Balance.realmNames: 0 MO, 1 QC, 2 QS, 3 FE, 4 GC, 5+ later).
+/// The realm robe of a major realm index (Balance.realmNames: 0 MO ... 7 VB; later realms keep VB's).
 Robe robeOfRealm(int realm) => switch (realm) {
       <= 0 => Robe.mortal,
       1 => Robe.qc,
       2 => Robe.qs,
       3 => Robe.fe,
-      _ => Robe.gc,
+      4 => Robe.gc,
+      5 => Robe.ns,
+      6 => Robe.sf,
+      _ => Robe.vb,
     };
 
 /// The sprite id of [robe] in [pose] ('stand', 'meditate', 'battle', 'train', 'portrait').

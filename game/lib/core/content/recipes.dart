@@ -54,6 +54,7 @@ const alchemyRecipes = <String, AlchemyRecipe>{
   'medicinal_bath': AlchemyRecipe('medicinal_bath', 'body', 8, 2 * _m, 0.85, 80, {'spirit_grass': 5, 'fire_lotus': 1}),
   'purple_cloud_bath': AlchemyRecipe('purple_cloud_bath', 'body', 26, 8 * _m, 0.75, 650, {'purple_cloud_grass': 5, 'spirit_crystal': 1}),
   'marrow_pill': AlchemyRecipe('marrow_pill', 'body', 25, 10 * _m, 0.70, 600, {'spirit_crystal': 2, 'purple_cloud_grass': 3}),
+  ...ascentRecipes, // realms 6-8 (content/ascent.dart)
 };
 
 /// Success cap 95%; 100% once the Alchemy level is 30+ over the recipe (07-Alchemy "Success rate").
@@ -232,4 +233,5 @@ const pillBuffs = <String, PillBuff>{
   'strength_pill': PillBuff('strength_pill', 'atk', 0.15, 60 * _m),
   'iron_skin_pill': PillBuff('iron_skin_pill', 'def', 0.15, 60 * _m),
   'swift_wind_pill': PillBuff('swift_wind_pill', 'spd', 0.10, 60 * _m),
+  'profound_qi_pill': PillBuff('profound_qi_pill', 'qi', 1.00, 60 * _m),
 };

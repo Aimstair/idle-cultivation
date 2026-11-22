@@ -1,5 +1,6 @@
-// Heavenly Tribulations (content/01-Realms "Heavenly Tribulations", boards F21/F22). M1 ships
-// Tribulation I (FE -> GC); II-IV are M2.
+// Heavenly Tribulations (content/01-Realms "Heavenly Tribulations", boards F21/F22). M1 shipped
+// Tribulation I (FE -> GC); v1.0 (M2) adds II (GC -> NS), III (NS -> SF, Paralysis) and IV (SF -> VB, the
+// Heart Demon Trial: a mirror fight, no lightning). V-VI and the Final Judgement are M3.
 part of '../data.dart';
 
 class TribulationDef {
@@ -22,10 +23,23 @@ class TribulationDef {
   final double recGearDef;
   final int essence, jade; // first-clear rewards: Thunder Essence xN, Jade
   final String? title;
+  /// Tribulation III: from strike [paralysisFrom] on (1-based; 0 = none) every strike leaves Paralysis,
+  /// x[paralysisHeal] healing (pills and base regen) until the end of the fight.
+  final int paralysisFrom;
+  final double paralysisHeal;
+  /// Tribulation IV, the Heart Demon Trial: no lightning; the cultivator fights a mirror copy of
+  /// themselves at [mirrorShare] of their stats (same gear, arts, and the current HP / Qi they enter
+  /// with), whose HP shows as [phases] bars (01-Realms "Tribulation list", decided 90%).
+  final bool mirror;
+  final double mirrorShare;
+  final int phases;
   const TribulationDef({required this.id, required this.numeral, required this.name, required this.intoRealm,
-      required this.strikes, this.lastStrikeMult = 1, required this.recHp, required this.recResist, required this.strikeShare,
-      required this.intendedStage, required this.intendedLayer, this.recGearDef = 0, required this.essence,
-      required this.jade, this.title});
+      this.strikes = 0, this.lastStrikeMult = 1, this.recHp = 0, this.recResist = 0, this.strikeShare = 0,
+      this.intendedStage = 0, this.intendedLayer = 1, this.recGearDef = 0, required this.essence,
+      required this.jade, this.title, this.paralysisFrom = 0, this.paralysisHeal = 1, this.mirror = false,
+      this.mirrorShare = 0.9, this.phases = 1});
+
+  bool get lightning => !mirror;
 
   /// The recommended DEF: the intended body's DEF (×1.06 per layer, ×stage multipliers) plus its robe.
   double get recDef {
@@ -53,7 +67,27 @@ const tribulations = <String, TribulationDef>{
   'trib1': TribulationDef(id: 'trib1', numeral: 'I', name: 'Three-Strike Lightning', intoRealm: 4, strikes: 3,
       recHp: 9000 * Balance.unit, recResist: 0.05, strikeShare: 0.435, intendedStage: 1, intendedLayer: 3, recGearDef: 18 * Balance.unit,
       essence: 3, jade: 50, title: 'Thunder-Touched'),
+  // II-IV (v1.0) tuned with the full-playthrough bot to VB (test/playthrough/): each "Heaven asks" is about
+  // the typical player's Max HP at the gate (÷ ~1.12, as F21 shows for I), so from full HP with Healing
+  // Pills it is Good and from the HP left after the roll only Fair.
+  'trib2': TribulationDef(id: 'trib2', numeral: 'II', name: 'Six-Strike Lightning', intoRealm: 5, strikes: 6, lastStrikeMult: 2,
+      recHp: tribRecHp2, recResist: 0.10, strikeShare: tribShare2, intendedStage: 2, intendedLayer: 3, recGearDef: 90 * Balance.unit,
+      essence: 6, jade: 80),
+  'trib3': TribulationDef(id: 'trib3', numeral: 'III', name: 'Nine-Strike Lightning', intoRealm: 6, strikes: 9,
+      recHp: tribRecHp3, recResist: 0.15, strikeShare: tribShare3, intendedStage: 3, intendedLayer: 1, recGearDef: 300 * Balance.unit,
+      paralysisFrom: 4, paralysisHeal: 0.8, essence: 10, jade: 100, title: 'Nine-Strike Survivor'),
+  'trib4': TribulationDef(id: 'trib4', numeral: 'IV', name: 'Heart Demon Trial', intoRealm: 7, mirror: true, mirrorShare: 0.9, phases: 3,
+      essence: 12, jade: 120, title: 'Heart Unshaken'),
 };
+
+/// Tuned numbers of Tribulations II and III (see above), in game units.
+const tribRecHp2 = 1.2e8, tribShare2 = 0.25;
+const tribRecHp3 = 1.5e9, tribShare3 = 0.27;
+
+/// Heart Demon Ward Pill: the Heart Demon Trial's mirror -25% HP (07-Alchemy).
+const heartDemonWardPill = 'heart_demon_ward_pill', heartDemonWardHp = 0.25;
+/// The mirror (not a map monster, so not in [monsters]): the app draws the hero's own sprite, tinted dark.
+const heartDemon = MonsterDef('heart_demon', 'Heart Demon', 'hero', 'Boss', Elem.none, rank: 'boss');
 
 /// Each completed body stage: -5% lightning damage (01-Realms, 02-Body).
 const tribStageResist = 0.05;

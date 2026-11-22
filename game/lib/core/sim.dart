@@ -46,7 +46,7 @@ class SimEvent {
 
 /// Vessel v2 has no `growing` state: a breakthrough is either affordable (ready) or short.
 /// [tribulation]: the roll succeeded and the realm is pending until the tribulation is cleared (F21).
-/// [nextMilestone]: the M1 ceiling (GC 9 / Silver Marrow 9); `qiBlockedReason` / `bodyBlockedReason` say why.
+/// [nextMilestone]: the v1.0 ceiling (VB 9 / Golden Body 9); `qiBlockedReason` / `bodyBlockedReason` say why.
 enum BtStatus { locked, ready, short, needPill, nextMilestone, tribulation }
 
 class Sim {
@@ -124,7 +124,8 @@ class Sim {
 
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
-    return gearAtk(base) * masteryMult('atk') * buffMult('atk') * perkCombatMult * petMult('atk') * honourAtkMult * (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
+    return gearAtk(base) * masteryMult('atk') * buffMult('atk') * perkCombatMult * petMult('atk') * honourAtkMult * bodyAtkMult * // Jade Flesh (sim/body.dart)
+        (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
   }
 
   double get def {
@@ -140,10 +141,10 @@ class Sim {
   }
 
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
-  double get spd => gearSpd(playerBaseSpd) * buffMult('spd') * petMult('spd');
+  double get spd => gearSpd(playerBaseSpd + masteryBonus('spd')) * buffMult('spd') * petMult('spd'); // Shadow Footwork +0.5/level
   double get crit => gearCrit(playerBaseCrit + petBonus('crit'));
   double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg'));
-  double get dodge => math.min(0.60, gearDodge() + petBonus('dodge')); // A3 cap 60%
+  double get dodge => math.min(0.60, gearDodge() + petBonus('dodge') + masteryBonus('dodge')); // A3 cap 60%; Shadow Footwork
   double get swordMult => gearSwordMult();
 
   bool get battleUnlocked => s.realm > 0 || s.level >= 5;
@@ -179,9 +180,9 @@ class Sim {
     if (!offline) _btRunTick(dt); // a breakthrough run drains its pool (sim/bt_run.dart)
     _systemsTick(dt); // pill buffs, Qi Surge, worker jobs (sim/economy.dart, sim/workers.dart)
     if (trib != null) {
-      // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms).
+      // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms); Paralysis (III) x0.8.
       _vesselQi(qiRateNow * baseRegen, false, dt);
-      _vesselHp(temperNow * baseRegen, false, dt);
+      _vesselHp(temperNow * baseRegen * trib!.healFactor, false, dt);
       _tribulationStep(dt);
       return;
     }

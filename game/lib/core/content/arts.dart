@@ -1,4 +1,4 @@
-// Techniques: the combat arts tagged M1, art slots, Comprehension and the methods' combat stat bias
+// Techniques: the combat arts tagged M1 and M2 (v1.0), art slots, Comprehension and the methods' combat stat bias
 // (content/06-Techniques, content/00-Registry §1, 03-Combat-Maps A5).
 // Icons: assets/m1/ui/items/techniques/<icon>; VFX: art/vfx/recipes/<id>.json.
 part of '../data.dart';
@@ -16,11 +16,13 @@ class ArtDef {
   /// arts on Auto drain the pool to the floor and a Meditate step refills it. (The 2026-10-22 costs were
   /// the old 3-10% / 200.)
   final double qiCost, cooldown;
-  /// root | stun | freeze | burn | poison | heal | shield | defBuff (null = damage only)
+  /// root | stun | freeze | burn | poison | heal | shield | defBuff (null = damage only), and the v1.0 arts'
+  /// pushback (enemy action bar -[value]) | bleed (enemy Bleed, [value] x ATK per second) | refund ([value] of
+  /// Max Qi back) | hpCost ([value] of current HP paid on cast) | pierce (ignores [value] of DEF)
   final String? effect;
   final double chance, duration, value; // effect chance, seconds, strength (heal/shield share, DEF buff, poison ATK/s)
   final String source, desc;
-  final bool m2; // shown on the board as locked, not obtainable in M1
+  final bool m2; // M2 art (v1.0): its source boss or dungeon is in the M2 world content
   const ArtDef(this.id, this.name, this.element, this.tier, this.mult, this.qiCost, this.cooldown,
       {this.hits = 1, this.effect, this.chance = 1, this.duration = 0, this.value = 0, required this.source, required this.desc, this.m2 = false})
       : icon = 'items/techniques/art_$id';
@@ -55,11 +57,27 @@ const arts = <String, ArtDef>{
   // Earth
   'mountain_fist': ArtDef('mountain_fist', 'Mountain Fist', Elem.earth, 2, 2.0, 0.03, 7, effect: 'stun', chance: 0.15, duration: 1,
       source: 'Fallen Elder', desc: '200% ATK, 15% chance to Stun 1 s'),
-  // Shown locked on F33 (M2 sources)
+  // M2 (v1.0, 06-Techniques): sources are maps 9-17 bosses and D2. Qi costs as the doc table (T4+ follow
+  // the T3 step: old cost x 200). Multi-hit arts deal mult x hits as one blow (A1 has one target; "to all"
+  // also reaches a boss's adds and summons first, sim/combat.dart _hurtEnemy).
   'thousand_blades': ArtDef('thousand_blades', 'Thousand Blades', Elem.metal, 3, 0.8, 0.05, 8, hits: 3,
       source: 'Sword Saints D2', desc: '80% ATK × 3, all enemies', m2: true),
-  'tidal_wave': ArtDef('tidal_wave', 'Tidal Wave', Elem.water, 4, 2.0, 0.06, 10,
+  'thorn_storm': ArtDef('thorn_storm', 'Thorn Storm', Elem.wood, 5, 1.3, 0.06, 10, hits: 2, effect: 'bleed', duration: 5, value: 0.04,
+      source: 'Ancient Ape Sovereign', desc: '130% ATK × 2 to all, applies Bleed', m2: true),
+  'tidal_wave': ArtDef('tidal_wave', 'Tidal Wave', Elem.water, 4, 2.0, 0.06, 10, effect: 'pushback', value: 0.20,
       source: 'Kraken Matriarch', desc: '200% ATK to all, pushes back enemy action bars 20%', m2: true),
+  'star_sea_torrent': ArtDef('star_sea_torrent', 'Star Sea Torrent', Elem.water, 6, 0.7, 0.06, 12, hits: 6, effect: 'refund', value: 0.03,
+      source: 'Star-Eater Leviathan', desc: '70% ATK × 6 hits, refunds 3% Max Qi', m2: true),
+  'fire_crow_strike': ArtDef('fire_crow_strike', 'Fire Crow Strike', Elem.fire, 4, 1.1, 0.04, 7, hits: 3, effect: 'burn', chance: 0.657,
+      duration: 4, value: 0.03, source: 'Sand Wyrm', desc: '3 crows × 110% ATK, each 30% chance to Burn', m2: true),
+  'lava_eruption': ArtDef('lava_eruption', 'Lava Eruption', Elem.fire, 5, 2.8, 0.07, 12, effect: 'burn', duration: 4, value: 0.03,
+      source: 'Lava Salamander Lord', desc: '280% ATK to all + Burn', m2: true),
+  'demon_flame': ArtDef('demon_flame', 'Demon Flame', Elem.fire, 6, 4.0, 0.06, 10, effect: 'hpCost', value: 0.10,
+      source: 'Demon General', desc: '400% ATK single target, also costs 10% of current HP', m2: true),
+  'earth_wall': ArtDef('earth_wall', 'Earth Wall', Elem.earth, 4, 0, 0.05, 14, effect: 'shield', duration: 8, value: 0.35,
+      source: 'Corpse King', desc: 'Shield 35% HP + Taunt (protects your pet)', m2: true),
+  'void_collapse': ArtDef('void_collapse', 'Void Collapse', Elem.earth, 6, 3.0, 0.08, 12, effect: 'pierce', value: 0.50,
+      source: 'Void Golem', desc: '300% ATK to all, ignores 50% DEF', m2: true),
 };
 
 /// Combat stat bias of the cultivation methods (06-Techniques "Stat bias"; the methods themselves are
@@ -70,6 +88,13 @@ const methodStatBias = <String, Map<String, double>>{
   'golden_bell': {'defPct': 0.15},
   'nine_suns': {'atkPct': 0.10},
   'thunder_sovereign': {'critPct': 0.04},
+  // M2 (v1.0): '+20% Max Qi' (Endless Sea) raises the pool (sim/gear.dart gearQiMaxMult), '+20% pet stats'
+  // (Ten-Thousand Beast) the pet passives and assist, '+4% Dodge' (Void Heart) Dodge.
+  'yellow_springs_yin': {'hpPct': 0.15},
+  'endless_sea': {'maxQiPct': 0.20},
+  'golden_roc_wing': {'spdPct': 0.10},
+  'ten_thousand_beast': {'petPct': 0.20},
+  'void_heart': {'dodgePct': 0.04},
 };
 
 /// Totals named on board F33 ("7 of 26 learned").
