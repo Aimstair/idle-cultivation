@@ -90,6 +90,13 @@
       },
       "description": "Length of the running event in days (1-60; Mountain Gate = 14)",
       "valueType": "NUMBER"
+    },
+    "heart_demon_fury": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "Tribulation IV: the Heart Demon's extra damage per HP bar it has lost (1 = +100% at bar 2, +200% at bar 3)",
+      "valueType": "NUMBER"
     }
   }
 }

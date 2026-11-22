@@ -210,6 +210,14 @@ const mainRoll = [[0.8, 1.0], [1.0, 1.2], [1.2, 1.5], [1.5, 1.9], [2.0, 2.5]];
 /// are in game units (× Balance.unit); SPD, crit and dodge are not amounts and stay as they are.
 const robeBaseHp = 60.0 * Balance.unit, robeBaseDef = 6.0 * Balance.unit, bracerBaseAtk = 5.0 * Balance.unit, bracerBaseCrit = 0.01, bootBaseSpd = 3.0, bootBaseDodge = 0.01;
 const tierStatGrowth = 2.5;
+/// Boots SPD per tier past T3 (balance pass 2026-11-23): SPD is not a realm-scaled stat (the base SPD of 100
+/// and every monster's SPD never grow), so ×2.5 a tier took T6 boots to +293 SPD (+550 enhanced): ×5-6
+/// actions a second at Void Breaking against ×1.7 at Golden Core. T1-T3 keep ×2.5 (3 · 7.5 · 18.75 SPD), then
+/// ×1.2 a tier (T4 22.5 · T5 27 · T6 32.4).
+const bootSpdTierGrowthPastT3 = 1.2;
+/// Tier factor of the boots' SPD (see [bootSpdTierGrowthPastT3]).
+double bootSpdTierScale(int tier) =>
+    math.pow(tierStatGrowth, math.min(tier, 3) - 1).toDouble() * math.pow(bootSpdTierGrowthPastT3, math.max(0, tier - 3));
 const itemLevelStep = 0.10; // each item level (zone 1 -> 1 ... boss/dungeon -> 4) adds +10% main stat
 /// Affix count by rarity (gear); the Jian adds one (max 5).
 const affixCount = [0, 1, 2, 3, 4];

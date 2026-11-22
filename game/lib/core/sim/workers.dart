@@ -251,7 +251,7 @@ extension SimWorkers on Sim {
     final speed = math.max(0.01, gearLifeMult * petMult(j.skill)); // pet passives: +Mining / Alchemy / Fishing speed
     switch (j.skill) {
       case 'mining':
-        return miningActionSeconds(miningNode(j.id)) / (speed * (1 + mealBonus('gather'))); // Fire Lotus Tea (sim/cooking.dart)
+        return miningActionSeconds(miningNode(j.id)) / (speed * gatherSpeedMult('mining')); // Miner achievements, Fire Lotus Tea
       case 'alchemy':
         return alchemyCraftSeconds(alchemyRecipes[j.id]!) / speed;
       case 'forging':

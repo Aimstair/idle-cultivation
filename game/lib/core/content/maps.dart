@@ -348,7 +348,7 @@ MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1, 
   final a = archetypes[m.statArchetype]!;
   final two = usesM2Ladder(m); // maps 9-17 and D3 follow the real ladder past GC 9 (content/maps_m2.dart)
   final atkRef = two ? refAtk2(g) : refAtk(g);
-  final hp = monHpK * atkRef * a.hp * hpF;
+  final hp = monHpK * atkRef * a.hp * hpF * (two && field ? m2KitHp(g) : 1);
   final def = monDefK * atkRef * a.def * (m.mech?.defScale ?? 1);
   final d = monDmgK * (two ? refHp2(g) : refHp(g)) * a.atk * dmgF * (m.mech?.atkScale ?? 1);
   final dp = two ? refDef2(g) : refDef(g);
@@ -356,8 +356,15 @@ MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1, 
   return MonStats(hp, atk, def, playerBaseSpd * a.spd, hitScale: field ? (two ? fieldHitScale2(g) : fieldHitScale(g)) : 1);
 }
 
-/// [fieldHitScale] on the M2 ladder.
-double fieldHitScale2(double g) => monFieldK * refTemper2(g) / (monDmgK * refHp2(g));
+/// [fieldHitScale] on the M2 ladder (maps 9-17): frozen at its Golden Core 9 value, so a field hit is the
+/// same share of the reference Max HP as on Frozen Abyss (balance pass 2026-11-23). Past GC 9 the body
+/// stages' Max HP grows far faster than their Tempering (02-Body: Silver Marrow, Jade Flesh and Golden Body
+/// bases ×88, ×26, ×10 against ×4 a stage), so hits sized to the Tempering rate shrank to a sliver of the
+/// pool: Battle steps of the reference ran from ~50 min on map 9 to ~80 h on map 17, and a geared player's
+/// base regen covered every hit (no retreat, no Train step, a body falling behind its tribulations). Sized to
+/// Max HP, the reference's Battle step stays about an hour on every M2 map and a body that lags its realm
+/// feels it.
+double fieldHitScale2(double g) => fieldHitScale(math.min(g, 44));
 
 /// [regenCompPerSecond] for [m] at [g]: the M2 ladder's reference body past GC 9 for M2 monsters.
 double regenCompFor(MonsterDef m, double g) =>

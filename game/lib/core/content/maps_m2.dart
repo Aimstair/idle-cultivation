@@ -48,18 +48,35 @@ double refAtk2(double g) {
   return math.exp(math.log(a) + (math.log(b) - math.log(a)) * (g - g.floor()));
 }
 
-/// Reference Max HP on the M2 ladder: stage peaks at their anchors, log-linear between them.
+/// Reference Max HP on the M2 ladder: the Max HP of the reference body ([refBody2]) at [g]. Within a stage it
+/// climbs log-linearly from the stage's starting Max (02-Body: "Max HP jumps to the new stage's base",
+/// cap(S, 1) / 1.15) to its peak cap(S, 9); a new stage starts at its own base. (Before 2026-11-23 it ran
+/// log-linear from one stage peak to the next, so at NS 1 it said 6.7M while a Silver Marrow 1 body holds
+/// 73M+: M2 hits were sized for a body ~10x smaller than the one the realm asks for.)
 double refHp2(double g) {
   if (g <= 44) return refHp(g);
-  final pts = [for (final e in _refStageDone.entries) (e.value, refHpCap2(e.key, 9))];
-  for (var i = 0; i < pts.length - 1; i++) {
-    final (a, fa) = pts[i];
-    final (b, fb) = pts[i + 1];
-    if (g <= b) return math.exp(math.log(fa) + (math.log(fb) - math.log(fa)) * (g - a) / (b - a));
+  final ks = _refStageDone.keys.toList();
+  for (var i = 0; i < ks.length - 1; i++) {
+    final a = _refStageDone[ks[i]]!, b = _refStageDone[ks[i + 1]]!;
+    if (g <= b) {
+      final st = ks[i + 1];
+      final lo = refHpCap2(st, 1) / Balance.costGrowth, hi = refHpCap2(st, 9);
+      return math.exp(math.log(lo) + (math.log(hi) - math.log(lo)) * (g - a) / (b - a));
+    }
   }
-  final (a, fa) = pts.last;
-  return fa * math.pow(1.15, g - a);
+  return refHpCap2(ks.last, 9) * math.pow(1.15, g - _refStageDone[ks.last]!);
 }
+
+/// The kit a cultivator brings past Golden Core 9 (balance pass 2026-11-23). The reference has no gear, but
+/// M2 content is only reached in later lives, whose T4-T6 swords and ×Damage pendants (enhanced to +11..+15),
+/// boots and crit deal about 3× the M1 reference's share of damage at NS 1 and ~4.5× at VB 1 (measured with
+/// the playthrough bot: a zone-1 monster of the realm's first map fell to 0.4-0.7 basic hits, against ~2.2 on
+/// Thunder Peak at GC 1 in life 1; fights ended before the monster's first action, so nothing threatened).
+/// M2 zone monsters carry this much more HP: ×[m2KitHpNs] at NS 1, ×[m2KitHpGrowth] every two realms. Their
+/// DEF and hits are unchanged; bosses, their adds and D3 keep the reference's HP (their mechanics are
+/// calibrated to ~60% for the reference, like M1's, and they gate the body and Qi materials).
+const m2KitHpNs = 3.0, m2KitHpGrowth = 1.5;
+double m2KitHp(double g) => g <= 44 ? 1.0 : m2KitHpNs * math.pow(m2KitHpGrowth, (g - 45) / 18);
 
 /// Reference body (stage, layer) on the M2 ladder.
 (int, int) refBody2(double g) {

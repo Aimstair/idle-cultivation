@@ -11,7 +11,7 @@ Pets are kept through Rebirth.
 | Passive slot 2 | SF 1 | Passive bonus only |
 | Passive slot 3 | VB 1 | Passive bonus only |
 
-- The active pet can be targeted by enemies (it has HP = 30% of yours). If it's knocked out, it returns next fight. Taunt arts protect it.
+- The active pet can be targeted by enemies (it has HP = 30% of yours). If it's knocked out, it returns next fight. Taunt arts protect it. **As built (balance pass 2026-11-23):** each enemy action strikes the pet instead of you with a **20%** chance (assumption) while it stands, isn't swallowed (Star-Eater Leviathan) and you aren't taunting; a knocked-out pet gives no assist for the rest of that fight. **Earth Wall** taunts for 4 s (03-Combat-Maps A6): every enemy action goes to you, which keeps the pet up through a boss's burst. Pets are never hit in tribulations (they don't take part). Code: `petTargetChance`, `tauntArts` (content/pets.dart), `_enemyAct` (sim/combat.dart).
 - **Assist power** = your ATK × (0.2 + 0.005 × pet level) × stage multiplier. It fires on its own cooldown.
 - **Stage multipliers** (assist and passive): Stage 1 ×1.0 · Stage 2 ×1.5 · Stage 3 ×2.25.
 - **Shared pools ([02-Systems §0](../02-Systems.md)):** the pet's own HP is separate and resets each fight. **Your** HP and Qi are the shared Vessel pools, so:

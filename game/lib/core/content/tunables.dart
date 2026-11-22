@@ -29,6 +29,9 @@ abstract final class Tunables {
     // Mountain Gate: 2 weeks from launch day, 13-Sect-Events §2)
     'event_start_yyyymmdd': 0,
     'event_days': 14,
+    // Tribulation IV (content/tribulations.dart heartDemonFuryStep): the Heart Demon's extra damage per HP bar it
+    // has lost (balance pass 2026-11-23); the F21 estimate follows it
+    'heart_demon_fury': 1.0,
   };
 
   static final Map<String, num> _over = {};

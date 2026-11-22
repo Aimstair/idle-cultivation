@@ -78,9 +78,14 @@ extension SimGathering on Sim {
   /// Seasoned Wood (Woodcutting 50): +1% alchemy success when wood burns as fuel (sim/alchemy.dart).
   double get seasonedWoodBonus => skillLevel('woodcutting') >= woodSeasonedLevel ? woodSeasonedFuel : 0;
 
-  /// Speed of a gathering job from meals ("gathering speed") and achievements (Woodcutter / Angler).
+  /// Speed of a gathering job from meals ("gathering speed") and achievements (Miner / Woodcutter / Angler).
   double gatherSpeedMult(String skill) {
-    final honour = switch (skill) { 'woodcutting' => honourBonus('woodSpeed'), 'fishing' => honourBonus('fishSpeed'), _ => 0.0 };
+    final honour = switch (skill) {
+      'mining' => honourBonus('mineSpeed'), // Miner I-IV (balance pass 2026-11-23: was recorded but not applied)
+      'woodcutting' => honourBonus('woodSpeed'),
+      'fishing' => honourBonus('fishSpeed'),
+      _ => 0.0,
+    };
     return (1 + honour) * (1 + mealBonus('gather'));
   }
 

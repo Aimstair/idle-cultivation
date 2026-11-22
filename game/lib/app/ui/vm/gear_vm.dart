@@ -168,12 +168,13 @@ class GearVm {
       return (lo: rg[0] + (rg[1] - rg[0]) * floor, hi: rg[1]);
     }
     final scale = math.pow(tierStatGrowth, tier - 1) * (1 + itemLevelStep * (it.ilvl - 1));
+    final spdScale = bootSpdTierScale(tier) * (1 + itemLevelStep * (it.ilvl - 1));
     final mr = mainRoll[r];
     return switch (key) {
       'dmg' => (lo: swordDamage[r][0] + swordTierBonus * (tier - 1), hi: swordDamage[r][1] + swordTierBonus * (tier - 1)),
       'hp' when d.kind == ItemKind.robe => (lo: robeBaseHp * scale * mr[0], hi: robeBaseHp * scale * mr[1]),
       'atk' when d.kind == ItemKind.bracers => (lo: bracerBaseAtk * scale * mr[0], hi: bracerBaseAtk * scale * mr[1]),
-      'spd' when d.kind == ItemKind.boots => (lo: bootBaseSpd * scale * mr[0], hi: bootBaseSpd * scale * mr[1]),
+      'spd' when d.kind == ItemKind.boots => (lo: bootBaseSpd * spdScale * mr[0], hi: bootBaseSpd * spdScale * mr[1]),
       _ => null,
     };
   }

@@ -123,6 +123,21 @@ class Sim {
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
+  /// The Max Qi % bonus (balance pass 2026-11-23; before it was carried but never applied): the equipped
+  /// methods' bias (Endless Sea +20%, the second slot half of it), the Talisman's Max Qi %, the Kraken pet's
+  /// passive and the Brimming Vessel achievement.
+  double get qiMaxBonusMult => (1 + gearMaxQiPct) * petMult('maxQi') * (1 + honourBonus('maxQi'));
+
+  /// Keeps [GameState.qiMax] at the raw pool × [qiMaxBonusMult]: when the bonus changes, Max Qi moves with it
+  /// (current Qi stays, clamped to the new Max). Called every step and before an offline return.
+  void _syncQiMaxBonus() {
+    final m = qiMaxBonusMult, a = s.qiMaxMult;
+    if ((m - a).abs() < 1e-12 || a <= 0) return;
+    s.qiMax *= m / a;
+    if (s.qi > s.qiMax) s.qi = s.qiMax;
+    s.qiMaxMult = m;
+  }
+
   double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')) * petMult('hp') * honourHpMult * buffMult('hp'); // + the meal's Max HP (sim/cooking.dart) // pet passives, robe HP, +HP % (sim/gear.dart)
 
   double get atk {
@@ -164,6 +179,7 @@ class Sim {
   }
 
   void step(double dt) {
+    _syncQiMaxBonus();
     s.playSeconds += dt;
     _questTick(dt); // quest timers, kills, daily/weekly resets, Path and achievement checks (sim/quests.dart)
     _loadoutTick(); // Prepared Mind: the loadout follows the activity (sim/loadouts.dart)
@@ -256,7 +272,7 @@ class Sim {
     final fill = math.min(amount, math.max(0.0, s.qiMax - s.qi));
     s.qi += fill;
     if (grow && amount > fill) {
-      s.qiMax += growthEfficiency * (amount - fill);
+      s.qiMax += growthEfficiency * (amount - fill) * s.qiMaxMult; // the Max Qi % bonus grows the pool too (as Max HP %)
       s.qi = s.qiMax;
     }
   }

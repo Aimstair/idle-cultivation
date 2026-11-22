@@ -104,7 +104,7 @@ Boss kills roll rarity with weights ×3 for Earth and above. Dungeon final chest
 ## Item Tier, Level & Requirements
 - **Item tier (T1–T9)** = the tier of the map or dungeon that dropped it (see the registry's map table). It sets the **required realm**: T1 MO, T2 FE, T3 GC, T4 NS, T5 SF, T6 VB, T7 MA, T8 GA 1, T9 GA 5.
 - **Item level within a tier (1–4):** zone 1 → 1, zone 2 → 2, zone 3 → 3, boss/dungeon → 4. Each item level adds +10% main stat.
-- **Main stat** = slot base × 2.5^(tier − 1) × (1 + 0.1 × (itemLevel − 1)) × rarity roll. The ×2.5 matches the realm stat multiplier, so on-tier gear stays at about +40–60% of base stats.
+- **Main stat** = slot base × 2.5^(tier − 1) × (1 + 0.1 × (itemLevel − 1)) × rarity roll. The ×2.5 matches the realm stat multiplier, so on-tier gear stays at about +40–60% of base stats. **Boots SPD is the exception (balance pass 2026-11-23):** SPD is not realm-scaled (base SPD 100 and monster SPD never grow), so it grows ×2.5 only through T3 (3 · 7.5 · 18.75) and ×1.2 a tier after (T4 22.5 · T5 27 · T6 32.4); at ×2.5 the T6 boots gave +293 SPD (+550 enhanced), 5–6 actions a second at Void Breaking against 1.7 at Golden Core. Code: `bootSpdTierScale` (content/items.dart).
 
 | Slot | T1 base main stat | T1 base secondary |
 |---|---|---|
