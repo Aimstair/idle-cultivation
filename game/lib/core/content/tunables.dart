@@ -19,6 +19,11 @@ abstract final class Tunables {
     'offer_quiet_days': 3,
     // breakthrough run length multiplier (content/bt_run.dart): 1 = about 3 s at MO 1 up to ~3 min at the GC gate
     'bt_time_mult': 1,
+    // the running event (content/cosmetics.dart): its first day as a date number (20270115 = 15 Jan 2027,
+    // from the daily reset), 0 = each player's install day; and its length in days (Opening of the
+    // Mountain Gate: 2 weeks from launch day, 13-Sect-Events §2)
+    'event_start_yyyymmdd': 0,
+    'event_days': 14,
   };
 
   static final Map<String, num> _over = {};

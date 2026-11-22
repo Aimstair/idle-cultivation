@@ -33,6 +33,12 @@ const dyeTones = <String, DyeTone>{
   'sunset_gold': DyeTone(41, keep: .4, sat: .98, val: .52, lift: .45),
   'moon_white': DyeTone(220, keep: .3, sat: .10, val: .40, lift: .56),
   'thunder_violet': DyeTone(266, sat: .9, val: .95),
+  // Robe sets have no art yet (art/character_manifest: hero_<m|f>_set_<id>_<pose>): until it lands, a
+  // worn set shows as its colours on the realm robe (vm/hero_look.dart heroDye), so wearing one is visible.
+  'scholar_azure': DyeTone(196, keep: .4, sat: .78, val: .96, lift: .06),
+  'crimson_phoenix': DyeTone(350, sat: 1, val: .8),
+  'ink_wash_hermit': DyeTone(215, keep: .2, sat: .08, val: .5, lift: .18),
+  'opening_ceremony': DyeTone(22, keep: .4, sat: .95, val: .9, lift: .04),
 };
 
 /// The painted blue's hue (tool/dye_mask.py PROFILES): the Mortal clothes are a faded slate blue.

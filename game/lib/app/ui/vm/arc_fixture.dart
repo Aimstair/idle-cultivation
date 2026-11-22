@@ -6,6 +6,7 @@
 //        the Fortune branch with Disciplined Routine selected.
 //   F62  F62 / F62A = frame 1, F62B = frame 2, F62C = frame 3, F62D = frame 4 (the title card).
 //   F65  Golden Core reached: fragments I-IV remembered, IV open.
+//   F65V Void Breaking reached: fragments I-VII remembered, VII open (the v1.0 story's last fragment).
 
 import '../../../core/data.dart';
 import '../../../core/sim.dart';
@@ -14,7 +15,7 @@ import 'life_fixture.dart';
 
 abstract final class ArcFixture {
   static const demos = {
-    'F19': 'arc:F19', 'F24': 'arc:F24', 'F65': 'arc:F65',
+    'F19': 'arc:F19', 'F24': 'arc:F24', 'F65': 'arc:F65', 'F65V': 'arc:F65V',
     'F62': 'arc:F62A', 'F62A': 'arc:F62A', 'F62B': 'arc:F62B', 'F62C': 'arc:F62C', 'F62D': 'arc:F62D',
   };
 
@@ -41,6 +42,13 @@ abstract final class ArcFixture {
         g.initialRoute = '/karma?branch=fortune&sel=disciplined_routine';
       case 'F65':
         st.km.memSeen = 4;
+        g.initialRoute = '/memory';
+      case 'F65V':
+        st
+          ..realm = 7
+          ..level = 2
+          ..bestLadder = ladderPos(7, 2);
+        st.km.memSeen = 7;
         g.initialRoute = '/memory';
       default: // F62A-D
         st.realm = 0;

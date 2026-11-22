@@ -53,9 +53,11 @@ void main() {
     expect(dyeOfPath(look.path), 'vermilion');
     s.cosm.owned.add('scholar_azure');
     sim.equipCosmetic('scholar_azure');
-    expect(heroLook(sim, 'stand').dye, isNull); // dyes don't apply while a set is worn
+    // dyes don't apply while a set is worn; a set without art yet shows its own colours on the realm robe
+    expect(heroLook(sim, 'stand').dye, 'scholar_azure');
     expect(dyedPath('a.webp', defaultDye), 'a.webp');
-    expect(dyeTones.keys.toSet(), {for (final c in cosmeticsOf(CosmeticType.dye)) c.id}.difference({defaultDye}));
+    expect(dyeTones.keys.toSet(),
+        {for (final c in cosmetics) if (c.type == CosmeticType.dye || c.type == CosmeticType.robeSet) c.id}.difference({defaultDye}));
   });
 
   test('recolour moves masked robe blue to the dye and leaves skin, hair and unmasked pixels', () {

@@ -42,7 +42,7 @@ const unlocks = <UnlockDef>[
   UnlockDef('pavilion_rotating', 'Sword Pavilion rotating stock', 2, 1, 'M1', board: 'F53'),
   // FE 1
   UnlockDef('routines', 'Routines', 3, 1, 'M1', card: true, board: 'F60'),
-  UnlockDef('loadouts', 'Loadouts (3 slots)', 3, 1, 'M2', board: 'F30'),
+  UnlockDef('loadouts', 'Loadouts (3 slots)', 3, 1, 'M2', board: 'F30', live: true),
   UnlockDef('forging', 'Forging', 3, 1, 'M1', card: true, board: 'F43'),
   UnlockDef('woodcutting', 'Woodcutting', 3, 1, 'M2', card: true),
   UnlockDef('worker_slot_2', '2nd worker slot', 3, 1, 'M1', board: 'F40'),

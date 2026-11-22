@@ -249,6 +249,10 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     'F35': 'cosm:F35', 'F58': 'cosm:F58', 'F59': 'cosm:F59', 'F57L': 'cosm:F57L',
     // M2 quests, honours, ranks and mail (ui/vm/quests_fixture.dart)
     'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
+    // the Path tab mid chapter 3 (its story beat), and at Void Breaking with chapter 6 done (its closing beat)
+    'F54P': 'q:F54P', 'F54V': 'q:F54V',
+    // F30 Loadouts: the Battle set worn, the Tribulation set renamed (ui/vm/gear_fixture.dart)
+    'F30L': 'equipment:L',
   };
 
   /// Tests only: load the board fixture `?board=[board]` loads (test/app/board_layout_test.dart).
@@ -329,7 +333,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       case 'character':
         st.activity = Activity.meditate;
         initialRoute = '/gear';
-      case 'equipment' || 'overview' || 'compare' || 'techniques' || 'bag' || 'pavilion':
+      case 'equipment' || 'equipment:L' || 'overview' || 'compare' || 'techniques' || 'bag' || 'pavilion':
         _boardSample(st);
         initialRoute = gearBoardDemo(this, which); // ui/vm/gear_fixture.dart
       default:

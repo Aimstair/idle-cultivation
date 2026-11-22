@@ -91,8 +91,12 @@ extension SimHonours on Sim {
         return n(s.kills.toDouble(), 1e6);
       case 'boss_hunter':
         return n(maps.take(8).where((m) => s.firstClears.contains(m.id)).length.toDouble(), 8);
-      case 'bane_of_beasts' || 'heavens_executioner':
-        return (0, 9);
+      // maps 9-17 (v1.0) and 18-26 (M3): only maps in this build count, so the row finishes once all nine
+      // exist and their bosses have fallen
+      case 'bane_of_beasts':
+        return n(maps.skip(8).take(9).where((m) => s.firstClears.contains(m.id)).length.toDouble(), 9);
+      case 'heavens_executioner':
+        return n(maps.skip(17).take(9).where((m) => s.firstClears.contains(m.id)).length.toDouble(), 9);
       case 'vipers_bane':
         return n(c('boss.map01'), 100);
       case 'five_phases':
@@ -123,9 +127,9 @@ extension SimHonours on Sim {
       case 'jack_of_all':
         return n(const ['mining', 'woodcutting', 'fishing', 'farming', 'alchemy', 'cooking', 'forging'].where((k) => skill(k) >= 50).length.toDouble(), 7);
       case 'beast_tamer':
-        return n(c('pets'), 5);
+        return n(s.pets.owned.length.toDouble(), 5);
       case 'menagerie':
-        return (0, 1);
+        return n(s.pets.owned.length.toDouble(), pets.length.toDouble());
       case 'scholar':
         return n((s.knownArts.length + s.knownMethods.length).toDouble(), 10);
       case 'library_dao':

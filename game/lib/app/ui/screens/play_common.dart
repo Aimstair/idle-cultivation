@@ -16,6 +16,7 @@ import '../sheets.dart';
 import '../kit/kit.dart';
 import '../vm/hero_look.dart';
 import '../vm/play_vm.dart';
+import 'cosm_common.dart' show frameFilter;
 
 /// The boards place the hero by the untrimmed cutout's box; the M1 sprites are trimmed to alpha.
 /// These are the alpha boxes of the masters (art/masters/hero_official, alpha > 20) as fractions.
@@ -180,7 +181,8 @@ List<Widget> topBar(BuildContext context, GameController g, PlayVm vm) {
   final t = vm.t;
   return hubTopBar(
     TopBarData(portrait: vm.portrait, nameHanzi: vm.nameHanzi, name: vm.name, realm: vm.realm, realmSeal: vm.realmSeal,
-        stones: vm.stones, jade: vm.jade, stonesN: g.state.stones, jadeN: g.state.jade.toDouble()),
+        stones: vm.stones, jade: vm.jade, stonesN: g.state.stones, jadeN: g.state.jade.toDouble(),
+        frame: frameFilter(g.sim.wornFrame)), // the worn portrait frame + name plate (F35)
     onProfile: () => g.openOverlay('overview'),
     onJade: () => openShop(g, 'jade'),
     onMenu: () => openMenu(g),

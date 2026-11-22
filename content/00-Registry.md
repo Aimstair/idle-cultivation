@@ -23,7 +23,7 @@ Later Planes (Immortal, God, Chaos, ...) are in [16-Planes-Ascension](16-Planes-
 | QC 1 | Body Cultivation, **Train** activity | M1 |
 | QC 5 | Alchemy (first big recipe: Foundation Pill) | M1 |
 | QS 1 | **Pendant** accessory slot, Sword Pavilion **rotating stock** | M1 |
-| FE 1 | Routines, **Loadouts (3 slots)**, Forging, Woodcutting, 2nd worker slot, Dungeon 1, Daily Quests, combat art slot 2 | M1 (Woodcutting, Daily Quests M2) |
+| FE 1 | Routines, **Loadouts (3 slots)**, Forging, Woodcutting, 2nd worker slot, Dungeon 1, Daily Quests, combat art slot 2 | M1 (Loadouts, Woodcutting, Daily Quests: M2 v1.0) |
 | GC 1 | Rebirth, Heavenly Tribulations (from here on), Trial Tower, Fishing, Cooking, **Spirit Fields + Farming**, Dungeon 2, Achievements | M1 (Fishing/Cooking/Fields/Tower/Achievements M2) |
 | NS 1 | Pets, 3rd worker slot, Dungeon 3 | M2 |
 | SF 1 | Sect, combat art slot 3, Dungeon 4 | M2 (Sect M3) |

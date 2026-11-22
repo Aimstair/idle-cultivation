@@ -4772,12 +4772,73 @@ class L10nEn extends L10n {
   }
 
   @override
-  String chLoadoutLocked(String name) {
-    return '$name loadout, locked: Loadouts arrive in a later update';
+  String chLoadoutLocked(String name, String at) {
+    return '$name loadout, locked until $at';
   }
 
   @override
-  String get chLoadoutsLater => 'Loadouts: coming soon';
+  String chLoadoutLabel(String name) {
+    return '$name loadout, tap to wear, long-press to rename or overwrite';
+  }
+
+  @override
+  String chLoadoutWorn(String name) {
+    return '$name loadout';
+  }
+
+  @override
+  String chLoadoutNew(String name) {
+    return '$name set · Auto-equip fills it';
+  }
+
+  @override
+  String chLoadoutSheetTitle(String name) {
+    return '$name loadout';
+  }
+
+  @override
+  String get chLoadoutName => 'Name';
+
+  @override
+  String chLoadoutNameHint(String name) {
+    return '$name';
+  }
+
+  @override
+  String get chLoadoutWornNote => 'Worn now: it holds whatever you equip.';
+
+  @override
+  String chLoadoutHolds(String n, String prio) {
+    return 'Holds $n of 7 pieces · Prioritise $prio';
+  }
+
+  @override
+  String get chLoadoutEmpty =>
+      'Not used yet: the first tap copies what you wear.';
+
+  @override
+  String get chLoadoutOverwrite => 'Save what I wear here';
+
+  @override
+  String get chLoadoutSaved => 'Loadout saved';
+
+  @override
+  String get chLoadoutWear => 'Wear this set';
+
+  @override
+  String get chLoadoutAuto => 'Prepared Mind · wear it while';
+
+  @override
+  String get chLoadoutAutoOff =>
+      'The Karma perk Prepared Mind swaps sets by activity.';
+
+  @override
+  String get chLoadoutDone => 'Done';
+
+  @override
+  String chLoadoutsLater(String at) {
+    return 'Loadouts open at $at';
+  }
 
   @override
   String get chDamageCaps => 'DAMAGE';

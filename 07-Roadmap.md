@@ -54,15 +54,15 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] Karma and Past-Life perk tree
 - [ ] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added)
 - [ ] Dungeons 2–3, Sweep
-- [ ] Daily quests, weekly chest, achievements
+- [x] Daily quests, weekly chest, achievements (rows for Woodcutting, Fishing, Cooking, maps 9–17 and D2–D5 appear once that content is in the build; checked 2026-11-23)
 - [ ] Cloud save + backend (accounts, server-validated saves)
 - [ ] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events)
-- [ ] Story: opening cutscene, Memory Fragments journal, main-quest story text (realms 1–8)
-- [ ] Cosmetics shop: robe dyes, robe sets, auras, sword trails, portrait frames + name plates (see 05-Monetization); pet skins and Hub themes later in M2
-- [ ] **Launch event "Opening of the Mountain Gate"** (开山大典), 2 weeks from launch: Lanterns, event shop, four "Never returns" cosmetics (see content/13-Sect-Events)
-- [ ] **Fortune Wheel** (events): odds on the wheel + odds sheet, milestone track (chase item at spin 50), Jade top-up 20/spin max 30/day, no Jade spins in BE/NL; declare random items in the Play listing and IARC questionnaire
-- [ ] Loadouts (3 one-tap gear sets)
-- [ ] Character appearance presets
+- [x] Story: opening cutscene, Memory Fragments journal, main-quest story text (realms 1–8; Fragments VI–VII and the Path chapters' story beats written 2026-11-23, for review)
+- [x] Cosmetics shop: robe dyes, robe sets, auras, sword trails, portrait frames + name plates (see 05-Monetization; robe sets show as colours until their art exists); pet skins and Hub themes later in M2 (no spec yet)
+- [x] **Launch event "Opening of the Mountain Gate"** (开山大典), 2 weeks from launch: Lanterns, event shop, four "Never returns" cosmetics (see content/13-Sect-Events); launch day set by Remote Config `event_start_yyyymmdd`
+- [x] **Fortune Wheel** (events): odds on the wheel + odds sheet, milestone track (chase item at spin 50), Jade top-up 20/spin max 30/day, no Jade spins in BE/NL (Play storefront, else device locales); declare random items in the Play listing and IARC questionnaire (store task, still to do)
+- [x] Loadouts (3 one-tap gear sets; built 2026-11-23, with Prepared Mind's auto-swap)
+- [x] Character appearance presets (= the decided look: Male / Female body preset + robe dye at creation F63 and in Cosmetics F35 "Your look"; no face or hair presets, decided 2026-10-19)
 - [ ] Localization (5 languages)
 - [ ] Google Play store page, trailer, ASO (App Store page later)
 - [ ] **Closed beta (2–4 weeks before launch):** the full v1.0 build via Google Play closed testing (TestFlight only once the iOS build exists), about 100–500 players. Checks retention, the economy, and crashes, then a final tuning pass. It's private, not a public soft launch

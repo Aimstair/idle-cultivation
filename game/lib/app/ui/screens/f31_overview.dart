@@ -14,6 +14,7 @@ import '../modals/f32_item_compare.dart';
 import '../vm/gear_vm.dart';
 import '../vm/play_vm.dart';
 import 'character_common.dart';
+import 'cosm_common.dart' show frameFilter;
 import '../modals/titles_sheet.dart';
 
 class F31Overview extends StatelessWidget {
@@ -24,6 +25,12 @@ class F31Overview extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     return CharacterPage(g: g, tab: CharTab.overview, title: t.chCharacterTitle, seal: '修士', dim: .66, body: (c, vm) => _body(c, vm, t));
+  }
+
+  /// The worn portrait frame + name plate cosmetic's tint (cosm_common.dart frameFilter).
+  Widget _framed(Widget art) {
+    final f = frameFilter(g.sim.wornFrame);
+    return f == null ? art : ColorFiltered(colorFilter: f, child: art);
   }
 
   List<Widget> _body(BuildContext context, GearVm vm, L10n t) {
@@ -39,12 +46,13 @@ class F31Overview extends StatelessWidget {
             Positioned(left: -46, top: -14, width: 150, height: 225, child: KitImage(pv.portrait, width: 150, height: 225)),
           ]),
         ))),
-        Positioned.fill(child: KitImage(Art.ui('hub/frame_portrait'))),
+        // the worn portrait frame + name plate cosmetic (F35) tints the frame and the plate
+        Positioned.fill(child: _framed(KitImage(Art.ui('hub/frame_portrait')))),
         Positioned(left: 2, top: 55, child: MiniSeal(realms[s.realm].hanzi)),
       ])),
       // name plate
       Positioned(left: 88, top: 70, width: 128, height: 32, child: Stack(children: [
-        Positioned.fill(child: KitImage(Art.ui('hub/plate_name'))),
+        Positioned.fill(child: _framed(KitImage(Art.ui('hub/plate_name')))),
         Positioned(left: 10, top: 0, bottom: 0, child: Row(children: [
           if (pv.nameHanzi.isNotEmpty) ...[
             Text(pv.nameHanzi, style: brush(16, color: K.goldEdge).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)])),

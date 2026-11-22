@@ -97,8 +97,11 @@ The rush comes from **how often** something good happens, not from racing throug
     - III: "They knelt as I passed. I never learned their names."
     - IV "The one at my left": "Someone stood at my left for a hundred years. I trusted them with my back. In the dream their face is turned away, and the sky over the sect is the colour of blood."
     - V: "A soul does not forget the one who betrayed it."
+    - VI "The vow" (written 2026-11-23, v1.0 story pass): "Two cups of wine under one sky. "To the top, together," we swore. I kept my half of that vow."
+    - VII "The blade from the left" (2026-11-23): "No enemy ever stood at my left. So when the blade came from there, I knew the hand before I felt the pain."
+    - Card titles (2026-11-23): I "Above all under heaven", II "The sword of light", III "Nameless faces", IV "The one at my left", V "What the soul keeps". VIII–IX are written with Mahayana (M3). Data: `game/lib/core/content/memories.dart`.
     - Opening cutscene lines: "Once, I stood above all under heaven…" / "…until the one I trusted most struck from behind." / "This body… so weak." / "But I remember everything."
-- **The Main Quest ("Path of Cultivation")** follows the story: reclaiming your old techniques, meeting people who knew your past self, and hints about who betrayed you.
+- **The Main Quest ("Path of Cultivation")** follows the story: reclaiming your old techniques, meeting people who knew your past self, and hints about who betrayed you. Each chapter has an opening and a closing story beat on the Path tab (realms 1–8, chapters 1–6, written 2026-11-23: [11-Quests §3](content/11-Quests-Achievements.md)). The thread so far: an old smith knows your sword grip from a sect that burned; a wandering elder knows your breathing; a Corpse King speaks your old name; Golden Roc feathers bear your old sect's mark (the betrayer did not act alone); at Void Breaking the one you trusted speaks: "So. You came back." The betrayer stays faceless until Mahayana or later.
 - **Rebirth fits the lore:** you've reincarnated before, so each rebirth deepens your past-life memories. That's why the perk tree is called *Past-Life* perks and the currency is Karma.
 - **Long arc (Planes):** each Plane reveals more of your past life. Reaching **Primordial** in the Origin Plane means finally surpassing your past self, the true ending.
 

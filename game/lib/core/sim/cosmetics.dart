@@ -128,18 +128,29 @@ extension SimCosmetics on Sim {
   EventState get ev => s.ev;
   EventDef get eventDef => currentEvent;
 
-  /// Fixes this player's event window the first time it is seen (a new event starts a fresh state).
+  /// Fixes this player's event window the first time it is seen (a new event starts a fresh state). A
+  /// launch day from Remote Config (content/cosmetics.dart configuredEventStartDay) wins over the install
+  /// day, also for a window fixed earlier (progress is kept; an ended window that reopens converts again).
   void _ensureEvent() {
-    if (ev.id == eventDef.id && ev.startDay >= 0) return;
-    s.ev = EventState(id: eventDef.id, startDay: eventDef.startDay ?? (s.installDay >= 0 ? s.installDay : today));
+    final cfg = configuredEventStartDay(eventDef);
+    if (ev.id == eventDef.id && ev.startDay >= 0) {
+      if (cfg == null || ev.startDay == cfg) return;
+      ev.startDay = cfg;
+      if (ev.converted && clock() < eventEndMs) ev.converted = false;
+      return;
+    }
+    s.ev = EventState(id: eventDef.id, startDay: cfg ?? (s.installDay >= 0 ? s.installDay : today));
   }
+
+  /// The event's length in days (Remote Config `event_days`, default 14).
+  int get eventDays => configuredEventDays(eventDef);
 
   int get eventStartMs {
     _ensureEvent();
     return ev.startDay * 86400000 + dailyResetHourUtc * 3600000;
   }
 
-  int get eventEndMs => eventStartMs + eventDef.days * 86400000;
+  int get eventEndMs => eventStartMs + eventDays * 86400000;
   bool get eventActive {
     final now = clock();
     return now >= eventStartMs && now < eventEndMs;

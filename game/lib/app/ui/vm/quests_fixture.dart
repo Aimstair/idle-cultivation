@@ -49,6 +49,17 @@ abstract final class QuestsFixture {
     q.pathDone = done;
     q.pathClaimed = [for (final k in done) if (k != 'c3.3') k];
     q.chapClaimed = [1, 2];
+    if (board == 'F54V') {
+      // Void Breaking 9: chapters 1-5 claimed, chapter 6 done with its reward to claim (the closing beat)
+      st
+        ..realm = 7
+        ..level = 9
+        ..bestLadder = ladderPos(7, 9);
+      final all = [for (final c in pathChapters) for (final (k, _) in sim.pathSteps(c)) k];
+      q.pathDone = all;
+      q.pathClaimed = all;
+      q.chapClaimed = [1, 2, 3, 4, 5];
+    }
     // honours: the Cultivation row states of F55 (Golden Core ready, Closed-Door Hermit 17.4 h, Stubborn Heart 4/10)
     q.c = {'medSec': 17.4 * 3600, 'trainSec': 9.2 * 3600, 'btFail': 4, 'injuriesSurvived': 1, 'medTaps': 1000, 'boss.map01': 31, 'baths': 12,
       'salvaged': 140, 'dungeonWon': 9, 'kill.map01': 1200, 'mined.copper_ore': 400, 'brew.foundation_pill': 3, 'brew.golden_core_pill': 1,
@@ -84,6 +95,7 @@ abstract final class QuestsFixture {
       'F55' => '/achievements',
       'F56' => '/ranks',
       'F68' => '/mail',
+      'F54P' || 'F54V' => '/quests?tab=path',
       _ => '/quests?tab=${Uri.base.queryParameters['tab'] ?? 'daily'}', // &tab=weekly|path|honours for the other tabs
     };
     st.activity = Activity.meditate;

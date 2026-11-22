@@ -103,10 +103,30 @@ class EventDef {
   const EventDef(this.id, this.name, this.hanzi, {this.startDay, required this.days});
 }
 
-/// The launch event: Opening of the Mountain Gate 开山大典, 2 weeks from launch day. Set [startDay] to
-/// the launch day for the store release.
+/// The launch event: Opening of the Mountain Gate 开山大典, 2 weeks from launch day. The launch day comes
+/// from Remote Config (`event_start_yyyymmdd`, content/tunables.dart), so the event can start on the real
+/// launch day without a new build; 0 (the default) = each player's install day (test builds).
 const mountainGate = EventDef('mountain_gate', 'Opening of the Mountain Gate', '开山大典', days: 14);
 const currentEvent = mountainGate;
+
+/// The running event's first day (UTC day index, dayIndex()): Remote Config `event_start_yyyymmdd`
+/// (e.g. 20270115 = 15 January 2027, from the daily reset); null = [EventDef.startDay], and failing that
+/// the player's install day. A malformed date is ignored.
+int? configuredEventStartDay([EventDef ev = currentEvent]) {
+  final v = Tunables.get('event_start_yyyymmdd').toInt();
+  if (v <= 0) return ev.startDay;
+  final y = v ~/ 10000, m = (v ~/ 100) % 100, d = v % 100;
+  if (y < 2024 || m < 1 || m > 12 || d < 1 || d > 31) return ev.startDay;
+  final day = DateTime.utc(y, m, d);
+  if (day.month != m) return ev.startDay; // 31 February and the like
+  return day.millisecondsSinceEpoch ~/ 86400000;
+}
+
+/// The running event's length in days: Remote Config `event_days` (1-60), else [EventDef.days].
+int configuredEventDays([EventDef ev = currentEvent]) {
+  final v = Tunables.get('event_days').toInt();
+  return v <= 0 ? ev.days : v.clamp(1, 60);
+}
 
 /// Lanterns from play (13-Sect-Events: battle, dailies, offline; ~300 a day for a daily player).
 /// The battle chance and amounts are tuning defaults (assumption): a 2% chance on a map win for 10

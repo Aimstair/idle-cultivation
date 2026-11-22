@@ -70,6 +70,18 @@ A permanent guided chain, always shown on the Hub as **one** next objective (the
 | **10. Ascension** (M3+) | Survive Heavenly Dao Judgement | Title "Immortal", ascension cosmetic |
 
 - **v1.0 (built 2026-11-23):** chapters 4–6 are in the game. Chapter 4 as above ("Hatch your first pet" counts any pet you own, a capture too). Chapter 5 skips "Join a Sect" (M3). Chapter 6 "Breaking the Void": survive Tribulation IV, defeat the bosses of maps 15–17, clear D5 once, complete Jade Flesh; reward Jade ×150, a Heaven-rarity item, Karma ×1 (its "craft the next gate pill" step waits for the Mahayana Pill, M3). Boss and dungeon steps whose map or dungeon isn't in a build are skipped.
+- **Story beats (written 2026-11-23, for review):** each chapter shows a short opening line on the Path tab's chapter parchment while it runs, and a closing line once its steps are done (board F54 Path tab; data in `game/lib/core/content/quests.dart`). They follow [01-GDD § Story](../01-GDD.md) and the Memory Fragments of the same realms.
+
+| Chapter | Opening | Closing |
+|---|---|---|
+| 1 | A weak body and a broom in the outer court. Fine. I have opened these meridians before. | The outer disciples whisper about the new one who breathes like an elder. Let them. |
+| 2 | The old smith stares at how I hold a sword. "Only one sect held a blade like that. It burned long ago." | My foundation holds. And someone out there still remembers the sect that burned. |
+| 3 | A wandering elder hears me breathe and goes pale. "I heard that breath once, a hundred years ago." | My core is gold. And the old soul stirs: I have walked this road more than once. |
+| 4 | The Nascent Soul opens my inner eye. A spirit beast follows me home as if it knew me once. | The Corpse King spoke my old name as it fell. The dead remember what the living were told to forget. |
+| 5 | The dreams come sharper now: a sect hall, two cups of wine, a hand on my left shoulder. | The Golden Roc's feathers bear my old sect's mark. Whoever struck me down did not act alone. |
+| 6 | The void is thin here. Through it I glimpse the sky over my old sect, still the colour of blood. | The void parts, and a voice I trusted for a hundred years says: "So. You came back." |
+
+- When every chapter in the build is done, the Path card reads "The path goes on beyond the Void" (Mahayana, M3).
 - **Rebirth behavior:** the main quest **does not reset** on rebirth. Completed chapters stay completed, and each new life instead shows the "Reincarnation Journey" side line: reach your previous highest realm → +Karma ×1 (M2).
 
 ## 4. Achievements (unlock: GC 1 · Milestone: M2)

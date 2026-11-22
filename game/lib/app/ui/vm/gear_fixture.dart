@@ -138,6 +138,16 @@ String gearBoardDemo(GameController g, String which) {
   sim.invalidateGear();
   s.hp = sim.hpMaxEff * 0.85;
 
+  if (which == 'equipment:L') {
+    // F30 Loadouts: the board's gear is the Meditate set; the Battle set (the Thunder Hawk greatsword) is
+    // worn; the Tribulation set holds the board's gear under the longest name (16 letters)
+    sim.overwriteLoadout(2);
+    sim.renameLoadout(2, 'Heaven Thunder G');
+    sim.switchLoadout(1);
+    sim.equip(s.bag.firstWhere((i) => i.defId == 'thunder_hawk_greatsword').uid);
+    sim.invalidateGear();
+    s.hp = sim.hpMaxEff * 0.85;
+  }
   return switch (which) {
     'overview' => '/character/overview',
     'compare' => '/character/equipment?item=${s.bag.firstWhere((i) => i.defId == 'ring_t3' && i.isNew).uid}',

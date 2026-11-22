@@ -11,6 +11,8 @@ import 'state/karma_state.dart';
 export 'state/karma_state.dart';
 import 'state/quests_state.dart';
 export 'state/quests_state.dart';
+import 'state/loadouts_state.dart';
+export 'state/loadouts_state.dart';
 
 /// The F30 Prioritise choices, in chip order (GameState.gearPriority, Sim.autoEquipBest).
 const gearPriorities = ['qi', 'body', 'damage', 'stones'];
@@ -272,6 +274,8 @@ class GameState {
   int towerFloor = 0;
   // M2 quests, achievements, titles and mail (state/quests_state.dart, sim/quests.dart, honours.dart, mail.dart): eternal
   QuestState qst = QuestState();
+  // M2 Loadouts: 3 one-tap gear sets (state/loadouts_state.dart, sim/loadouts.dart): eternal, like the gear
+  LoadoutsState lo = LoadoutsState();
 
   int get realmIndexForAtk => realm * 8 + (level - 1);
 
@@ -309,6 +313,7 @@ class GameState {
         'cosm': cosm.toJson(), 'ev': ev.toJson(),
         'km': km.toJson(), 'tw': tw.toJson(), 'twF': towerFloor,
         'qst': qst.toJson(),
+        'lo': lo.toJson(),
       };
 
   static GameState fromJson(Map<String, dynamic> j) => GameState()..loadJson(j);
@@ -451,5 +456,6 @@ class GameState {
     s.tw = j['tw'] is Map ? TowerState.fromJson(Map<String, dynamic>.from(j['tw'] as Map)) : TowerState();
     s.towerFloor = (j['twF'] as num?)?.toInt() ?? 0;
     s.qst = j['qst'] is Map ? QuestState.fromJson(Map<String, dynamic>.from(j['qst'] as Map)) : QuestState();
+    s.lo = j['lo'] is Map ? LoadoutsState.fromJson(Map<String, dynamic>.from(j['lo'] as Map)) : LoadoutsState();
   }
 }

@@ -103,6 +103,39 @@ void main() {
       expect(sim.topUpBlock(), 'capped');
     });
 
+    test('the launch day and length come from Remote Config (event_start_yyyymmdd, event_days)', () {
+      addTearDown(Tunables.reset);
+      int ymd(int d) {
+        final x = DateTime.fromMillisecondsSinceEpoch(d * day, isUtc: true);
+        return x.year * 10000 + x.month * 100 + x.day;
+      }
+
+      // launch two days after this player installed: no event yet, then day 1 on launch day
+      Tunables.apply({'event_start_yyyymmdd': ymd(20002), 'event_days': 14});
+      final sim = player();
+      expect(sim.s.ev.startDay, 20002);
+      expect(sim.eventActive, false);
+      now = t0 + 2 * day;
+      sim.step(0.1);
+      expect(sim.eventActive, true);
+      expect(sim.eventDay, 1);
+      expect(sim.eventMsLeft, 14 * day - 3600000);
+      // a window fixed from the install day moves to the configured launch day, progress kept
+      Tunables.reset();
+      final early = player();
+      early.s.ev.lanterns = 300;
+      expect(early.s.ev.startDay, 20000);
+      Tunables.apply({'event_start_yyyymmdd': ymd(19999), 'event_days': 7});
+      expect(early.eventDay, 2);
+      expect(early.s.ev.startDay, 19999);
+      expect(early.s.ev.lanterns, 300);
+      expect(early.eventEndMs, (19999 + 7) * day);
+      // a malformed date is ignored
+      Tunables.apply({'event_start_yyyymmdd': 20270231});
+      expect(configuredEventStartDay(), isNull);
+      expect(configuredEventDays(), 14);
+    });
+
     test('Lanterns from battle (boss always), dailies (+20, all five +50 and a token) and offline hours', () {
       final sim = player();
       sim.eventOnDailyQuest();

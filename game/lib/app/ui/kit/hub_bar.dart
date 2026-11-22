@@ -17,8 +17,10 @@ class ProfilePlate extends StatelessWidget {
   final String nameHanzi, name, realm, realmSeal;
   final VoidCallback? onTap;
   final String semantics;
+  /// The worn portrait frame + name plate cosmetic's tint over the plate (null = Ink Scroll, as drawn).
+  final ColorFilter? frame;
   const ProfilePlate({super.key, required this.portrait, required this.nameHanzi, required this.name, required this.realm,
-      required this.realmSeal, this.onTap, this.semantics = ''});
+      required this.realmSeal, this.onTap, this.semantics = '', this.frame});
 
   @override
   Widget build(BuildContext context) => Pressable(
@@ -38,7 +40,9 @@ class ProfilePlate extends StatelessWidget {
                 ]),
               ),
             )),
-            Positioned.fill(child: KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72)),
+            Positioned.fill(child: frame == null
+                ? KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72)
+                : ColorFiltered(colorFilter: frame!, child: KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72))),
             // a long name (16 letters, F63) shrinks to the plate's scroll (its right rim sits near x 204)
             Positioned(left: 76, top: 17, width: 126, height: 21, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -105,15 +109,17 @@ class TopBarData {
   final String portrait, nameHanzi, name, realm, realmSeal, stones, jade;
   /// The raw amounts, when given the bars count up to changes.
   final double? stonesN, jadeN;
+  /// The worn frame cosmetic's tint (ProfilePlate.frame).
+  final ColorFilter? frame;
   const TopBarData({required this.portrait, required this.nameHanzi, required this.name, required this.realm, required this.realmSeal,
-      required this.stones, required this.jade, this.stonesN, this.jadeN});
+      required this.stones, required this.jade, this.stonesN, this.jadeN, this.frame});
 }
 
 /// The whole Hub top bar, positioned for a 390-wide Stack. Returns a list of Positioned children.
 List<Widget> hubTopBar(TopBarData d, {VoidCallback? onProfile, VoidCallback? onJade, VoidCallback? onMenu,
     required String menuLabel, required String buyJadeLabel, required String profileLabel}) => [
       Positioned(left: 14, top: 12, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
-          realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel)),
+          realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel, frame: d.frame)),
       Positioned(left: 228, top: 17, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN, width: 96)),
       Positioned(left: 228, top: 49, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade,
           plusLabel: buyJadeLabel, width: 96)),

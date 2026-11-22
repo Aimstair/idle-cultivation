@@ -578,6 +578,7 @@ class GameAudio {
     'eventShopBuy': ('ui_purchase', 1, 300), 'jadeSpent': ('ui_jade', 1, 300), 'jadeGranted': ('ui_jade', 1, 300),
     'adGranted': ('ui_claim', 1, 500), 'eventToken': ('gain_arrive', 1, 400), 'lanterns': ('gain_arrive', 1, 400),
     'equip': ('ui_equip', 1, 150), 'cosmeticEquipped': ('ui_equip', 1, 150), 'titleEquipped': ('ui_equip', 1, 150),
+    'loadoutSwitched': ('ui_equip', 1, 150), 'loadoutSaved': ('ui_claim', 1, 150), // F30 Loadouts (sim/loadouts.dart)
     'method2': ('ui_equip', 1, 150), // the second cultivation-method slot (VB 1)
     'tribPhase': ('boss_phase2', 1, 800), // the Heart Demon Trial: one of its three bars breaks
     'cosmeticOwned': ('ui_unlock', 1, 500), 'titleEarned': ('ui_unlock', 1, 800), 'artLearned': ('ui_unlock', 1, 500),
