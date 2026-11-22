@@ -4222,7 +4222,7 @@ class L10nEn extends L10n {
   String get rkTitle => 'Ranks';
 
   @override
-  String get rkLocal => 'Local';
+  String get rkGlobal => 'Global';
 
   @override
   String get rkTabRealm => 'Realm';
@@ -4234,10 +4234,31 @@ class L10nEn extends L10n {
   String get rkTabTower => 'Trial Tower';
 
   @override
-  String get rkSampleLine => 'Offline sample';
+  String rkSeason(String n) {
+    return 'Season $n';
+  }
 
   @override
-  String get rkSampleWhen => '· online ranks soon';
+  String rkEndsIn(String time) {
+    return '· ends in $time';
+  }
+
+  @override
+  String get rkThisWeek => 'This week';
+
+  @override
+  String rkResetsIn(String time) {
+    return '· resets in $time';
+  }
+
+  @override
+  String get rkAllTime => 'All-time';
+
+  @override
+  String get rkAllTimeSub => '· highest realm reached';
+
+  @override
+  String get rkOfflineTag => '· offline';
 
   @override
   String rkRewards(String a, String b) {
@@ -4245,7 +4266,11 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get rkSample => 'SAMPLE';
+  String get rkRewardsRealm => 'Top 100: title frame';
+
+  @override
+  String get rkRewardsTower =>
+      'Top 10: <j>Tower Lord frame</j> · Top 100: Tower Lord title';
 
   @override
   String get rkYou => 'YOU';
@@ -4260,14 +4285,70 @@ class L10nEn extends L10n {
 
   @override
   String get rkFooter =>
-      'Sample ranks: online ranks come from cloud-validated saves and arrive with cloud save. Friends filter arrives with Sects.';
+      'Ranks come from cloud-validated saves only. Friends filter arrives with Sects.';
 
   @override
-  String get rkTowerEmpty => 'No Trial Tower ranks yet';
+  String get rkLoading => 'Reading the Heavenly Ranks…';
 
   @override
-  String get rkTowerEmptySub =>
-      'Your best floor is shown below; online tower ranks arrive with cloud save.';
+  String get rkLoadingSub => 'Your own score is below.';
+
+  @override
+  String get rkOffline => 'Ranks need a connection';
+
+  @override
+  String get rkOfflineSub =>
+      'Your own score is below. The boards load when you are online.';
+
+  @override
+  String get rkEmpty => 'No one is ranked yet';
+
+  @override
+  String get rkEmptySub => 'Your next cloud save puts you on this board.';
+
+  @override
+  String get rkEmptyTowerSub =>
+      'Clear a floor this week; your next cloud save ranks you.';
+
+  @override
+  String get rkPending => 'Checking your latest progress';
+
+  @override
+  String get rkNameHidden => 'Name hidden · tap to change';
+
+  @override
+  String rkYouLabel(String rank, String score) {
+    return 'Your rank: $rank, $score. Tap to change your name on the ranks.';
+  }
+
+  @override
+  String get rkNameTitle => 'Your name on the ranks';
+
+  @override
+  String get rkNameSub =>
+      'Your cultivator\'s name, shown on every board: 2 to 16 letters (spaces, \' and - allowed).';
+
+  @override
+  String get rkNameField => 'Name';
+
+  @override
+  String get rkNameSave => 'Save';
+
+  @override
+  String get rkNameCancel => 'Cancel';
+
+  @override
+  String get rkNameErrLength => '2 to 16 letters, please';
+
+  @override
+  String get rkNameErrChars => 'Letters, spaces, \' and - only';
+
+  @override
+  String get rkNameErrBlocked => 'That name can\'t be shown on the ranks';
+
+  @override
+  String get rkNameErrOffline =>
+      'The Heavens can\'t be reached. Try again later.';
 
   @override
   String rkFloor(String n) {

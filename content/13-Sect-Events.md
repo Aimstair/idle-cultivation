@@ -165,8 +165,24 @@ Later events reuse the wheel with their own chase item, prizes and odds sheet.
 - **Seasonal rewards (Power board, 6-week seasons):** Top 100 → title frame + 200 Jade · Top 1,000 → 50 Jade. Rewards are cosmetic or Jade only (board F56).
 - **Board layout** (board F56; the **Ranks** icon on the Hub's right rail): a scope chip (Global), tabs Realm · Power · Trial Tower, the season line with its rewards; a top-3 podium with portraits, rows #4 onward with title, realm chip and score, and the player's own row pinned at the bottom with today's change ("▲36 today").
 - Leaderboard submissions only come from a **cloud-validated save**. The server checks time progression against its own clock and rejects impossible growth (for example, more Qi than the max rate × elapsed time).
-- Trial Tower and Sect Boss fights are **re-simulated on the server** from the seeded RNG and stats (deterministic sim; see [06-Tech](../06-Tech.md)).
+- Trial Tower and Sect Boss fights are **re-simulated on the server** from the seeded RNG and stats (deterministic sim; see [06-Tech](../06-Tech.md)). *Not in the first build: see "As built" below.*
 - Suspicious accounts are shadow-banned from boards. Their single-player game is unaffected.
+
+**As built (2026-11-23, `game/tool/supabase/002_leaderboards.sql`, client `services/leaderboard.dart`):**
+- **Boards:**
+  - Realm: all-time, the lifetime best realm + level; ties go to whoever got there first. The seasonal Realm board comes later.
+  - Power: 6-week seasons counted from `rankSeasonEpochWeek`; a season's best counts.
+  - Trial Tower: weekly from Monday 00:00 UTC; the week's best floor, as on F19.
+  - Sect and Rebirths boards come later. All boards are global only.
+  - Each board shows the top 50 (podium + scrolling rows) and the player's own rank.
+- **Validation** runs on every cloud upload (`submit_save`). The save is always stored. Its summary must follow the last accepted one, within limits taken from the balance (`lib/core/rules/leaderboard_rules.dart`):
+  - a new best realm no sooner than the fastest route (`realmTargetDayFastest`) run at 2.5× speed;
+  - play time no faster than the server clock;
+  - combat power at most 8× a reference for the realm (measured honest play stays under 1.6×);
+  - no tower floor before GC 1, and no floor whose power needs more than 3× the player's power.
+- **When a check fails:** the upload is flagged. The boards keep the player's last good score, and the player sees "Checking your latest progress". The next upload is checked again against the same baseline, so a player who only played offline before signing in clears once the server clock catches up. After 3 flagged episodes the player is shadow-banned: hidden from others, but still sees a rank. Review and unban with `admin_queries.sql`.
+- **Names:** the hero's name is the public name (2–16 characters: letters, spaces, ' and -, as on F63). The server checks it against a word list. A refused name shows as "Cultivator XXXX", and the player's row says "Name hidden · tap to change". Tapping your own row on F56 opens the name sheet, which renames the hero.
+- **Rewards** for the Top 10 / 100 / 1,000 are not paid out automatically yet. Past weeks and seasons stay in the table; `admin_queries.sql` has the top-10 query.
 
 **Scope at launch:** **global** boards with a friends filter (once friends exist). Regional seasonal boards come later, only if the global ones feel too crowded.
 

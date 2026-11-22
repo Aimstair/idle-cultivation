@@ -2,7 +2,7 @@
 // (tower battle layers), header (试炼 seal, the weekly reset pill), the FLOOR plaque with the week's
 // best, the checkpoint and the floor power; the next floor as a live preview on the hall floor (the
 // hero and the floor's foes with nameplates, VS); recommended power vs yours with the risk tag and the
-// next boss floor; the weekly chest track; the leaderboard row (M3: no ranks yet); the pools panel;
+// next boss floor; the weekly chest track; the leaderboard row (your cached Trial Tower rank, services/leaderboard.dart); the pools panel;
 // Challenge (one floor) and Climb (until a loss); the footer rules. Rules in content/04-Dungeons; the
 // core is sim/tower.dart. Route /tower, from the region 3 map's tower island.
 
@@ -11,8 +11,9 @@ import '../../../core/data.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../../services/leaderboard.dart';
 import '../kit/kit.dart';
-import '../vm/modal_vm.dart' show modalHero;
+import '../vm/modal_vm.dart' show fmtInt, modalHero;
 import '../vm/battle_vm.dart' show elemDisc;
 import 'life_common.dart';
 import 'play_common.dart';
@@ -53,6 +54,12 @@ class _F19TrialTowerState extends State<F19TrialTower> {
       if (res.lostOn != null) t.twLost('${res.lostOn}'),
     ];
     lifeToast(g, parts.join(' · '), sfx: res.lostOn == null ? 'ui_claim' : 'ui_error');
+  }
+
+  /// Your Trial Tower rank this week as last fetched by F56 ("#—" before that or offline).
+  String get _towerRank {
+    final r = Leaderboards.i.view('tower').data?.me?.rank;
+    return r == null ? '#—' : '#${fmtInt(r.toDouble())}';
   }
 
   String _span(double s) {
@@ -145,7 +152,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             )),
             // weekly chest track
             Positioned(left: 10, top: 408, width: 370, height: 140, child: Semantics(label: t.twChestLabel, child: KitCard(child: _chests(t)))),
-            // leaderboard (M3: ranks come with the server)
+            // leaderboard (your last fetched Trial Tower rank; F56 at the tower tab)
             Positioned(left: 10, top: 556, width: 370, height: 66, child: Pressable(
               sink: 2,
               semantics: t.twBoardLabel(realm),
@@ -157,7 +164,8 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 Container(width: 44, height: 44, alignment: Alignment.center,
                     decoration: BoxDecoration(shape: BoxShape.circle, gradient: KGrad.medGold, border: Border.all(color: K.rose, width: 2.5),
                         boxShadow: const [BoxShadow(color: K.shadow, offset: Offset(0, 3))]),
-                    child: const St('#—', size: 13)),
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: St(_towerRank, size: 13))),
                 const SizedBox(width: 8),
                 Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                   St.thin(t.twBoard(realm), size: 12.5, color: K.goldEdge),

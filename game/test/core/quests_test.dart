@@ -354,14 +354,16 @@ void main() {
     expect(sim.inbox, isEmpty, reason: 'claimed letters fade out after 30 days');
   });
 
-  test('ranks: local only, your row among the labelled sample; ties go to the sample', () {
+  test('ranks: your own scores (the boards are on the server)', () {
     final (sim, _) = player(realm: 4, level: 9);
-    final rows = sim.ranks('realm');
-    expect(rows.where((r) => r.you).length, 1);
-    expect(rows.where((r) => !r.you).every((r) => r.sample), true);
-    expect(rows.map((r) => r.rank).toList(), [for (var i = 1; i <= rows.length; i++) i]);
-    expect(sim.myRank('realm').rank, 9, reason: 'GC 9 ties Han Mingxi (GC 9) and ranks below');
-    expect(sim.ranks('tower').length, 1, reason: 'no sample tower floors: only you');
+    expect(sim.rankScore('realm'), ladderPos(4, 9), reason: 'the lifetime best ladder position');
+    expect(sim.rankScore('power'), sim.combatPower);
+    sim.s.tw
+      ..week = weekIndex(sim.clock())
+      ..weekBest = 7;
+    expect(sim.rankScore('tower'), 7);
+    sim.s.tw.week -= 1;
+    expect(sim.rankScore('tower'), 0, reason: "last week's floor is not this week's score");
   });
 
   test('free Jade from quests fits the ~1,300 / month budget (05-Monetization)', () {

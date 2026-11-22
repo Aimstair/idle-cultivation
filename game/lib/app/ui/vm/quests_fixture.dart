@@ -1,13 +1,18 @@
 // Board fixtures for F54 Quests, F55 Honours, F56 Ranks and F68 Mail (dev builds only, `?board=F54` ...).
+// F56 shows the boards as if fetched from the server (services/leaderboard.dart): the board's sample
+// cultivators on the podium and rows, you at #1,284 ▲36 on Power; F56R / F56T the Realm and Trial Tower
+// tabs, F56O a build without a server (only your own score), F56N the name sheet.
 // The controller loads the boards' sample save (Lin Yue, Golden Core 4); this sets the quest state the
 // boards show (the five dailies with their progress, 3/5 merit, 4/7 weekly points, Path chapter 3 at
 // "Defeat the Thunder Hawk", the Cultivation honours, the four letters) and opens the route. Numbers
 // the sim derives (rewards, power, ranks) stay live. The sim is frozen (`&live=1` lets it run).
 
+import 'dart:math' as math;
 import '../../../core/data.dart';
 import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
+import '../../services/leaderboard.dart';
 
 abstract final class QuestsFixture {
   static void apply(GameController g, String board) {
@@ -82,10 +87,44 @@ abstract final class QuestsFixture {
     sim.events.clear();
     g.initialRoute = switch (board) {
       'F55' => '/achievements',
-      'F56' => '/ranks',
+      'F56' || 'F56O' => '/ranks',
+      'F56R' => '/ranks?tab=realm',
+      'F56T' => '/ranks?tab=tower',
+      'F56N' => '/ranks?name=1',
       'F68' => '/mail',
       _ => '/quests?tab=${Uri.base.queryParameters['tab'] ?? 'daily'}', // &tab=weekly|path|honours for the other tabs
     };
     st.activity = Activity.meditate;
+    if (board.startsWith('F56')) _ranks(g, board);
+  }
+
+  /// The three boards with the sample cultivators (content/quests.dart rankSamples) and your own rank.
+  static void _ranks(GameController g, String board) {
+    final lb = Leaderboards.i..debugReset();
+    if (board == 'F56O') return; // no server in this build
+    final sim = g.sim, st = g.state;
+    final now = lb.clock();
+    if (board == 'F56T') {
+      st.tw
+        ..week = weekIndex(now)
+        ..weekBest = 12
+        ..bestEver = 18;
+    }
+    int floorAt(double power) => 1 + (math.log(power / sim.towerRecommended(1)) / math.log(towerFloorMult)).floor();
+    List<LbRow> rows(double Function(RankSample) score) {
+      final xs = [...rankSamples]..sort((a, b) => score(b).compareTo(score(a)));
+      return [for (final (i, x) in xs.indexed) LbRow(i + 1, x.name, x.title, x.sprite.startsWith('hero_f'), x.realm, x.level, score(x), art: x.sprite)];
+    }
+    const h = 3600000;
+    final (week, weekEnds) = lbPeriodAt('tower', now);
+    lb.debugFixture([
+      // "Season 3 · ends in 12d 4h", you #1,284 (▲36 today)
+      LbBoard('power', 2, rows((x) => x.power), endsMs: now + (12 * 24 + 4) * h + h ~/ 2, total: 5210,
+          me: LbMe(rank: 1284, score: 12480 * Balance.unit), fetchedMs: now),
+      LbBoard('realm', 0, rows((x) => ladderPos(x.realm, x.level).toDouble()), total: 8930,
+          me: LbMe(rank: 2310, score: ladderPos(st.realm, st.level).toDouble()), fetchedMs: now),
+      LbBoard('tower', week, rows((x) => floorAt(x.power).toDouble()), endsMs: weekEnds, total: 1460,
+          me: board == 'F56T' ? LbMe(rank: 412, score: st.tw.weekBest.toDouble()) : null, fetchedMs: now),
+    ], dayStart: {'power': 1320, 'realm': 2322, 'tower': 431});
   }
 }

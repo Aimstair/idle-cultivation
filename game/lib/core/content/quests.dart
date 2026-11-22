@@ -405,8 +405,8 @@ const mailTemplates = <String, MailTemplate>{
 const welcomeMailGifts = [QReward('stones', 500), QReward('qi_gathering_pill', 1)];
 
 // ------------------------------------------------------------------ ranks (13-Sect-Events §3, board F56)
-/// Ranks are local in this build: your own realm / power / tower against an offline sample, clearly
-/// labelled as a sample; online ranks arrive with cloud save (13-Sect-Events: only cloud-validated saves).
+/// The F56 board fixture's cultivators (dev builds, `?board=F56`). Real ranks come from the server
+/// (app/services/leaderboard.dart, tool/supabase/002_leaderboards.sql).
 class RankSample {
   final String name, title, sprite;
   final int realm, level;
@@ -428,3 +428,7 @@ const rankSamples = <RankSample>[
 
 /// Power-board seasons: 6 weeks; Top 100: title frame + Jade ×200 · Top 1,000: Jade ×50 (13-Sect-Events §3).
 const rankSeasonWeeks = 6, rankTop100Jade = 200, rankTop1000Jade = 50;
+/// Season 1 of the Power board starts on this Monday (00:00 UTC); later seasons follow every
+/// [rankSeasonWeeks]. Set it to the launch week before release (then regenerate the server rules:
+/// `dart run tool/gen_leaderboard_rules.dart`, and run 003 in Supabase).
+final rankSeasonEpochWeek = weekIndex(DateTime.utc(2026, 11, 23).millisecondsSinceEpoch);
