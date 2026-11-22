@@ -16,8 +16,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(os.path.dirname(__file__), "cutouts")
 # Only f_meditate has baked checker gaps (its hair). On the other poses this heuristic also catches eye
 # whites and white collars rimmed by blue, so they are used as they are (checked at full size in the frames).
+# (source, smallest region keyed): the battle poses (set 3, promo.html) have big checker gaps between the
+# sword, the arm and the hair; a 400 px floor keeps their eye whites and white cloth specks untouched.
 SOURCES = [
-    "art/masters/hero_official/f_meditate_cutout.png",
+    ("art/masters/hero_official/f_meditate_cutout.png", 25),
+    ("art/masters/hero_official/f_battle_cutout.png", 400, [(90, 670), (390, 795), (240, 875)]),
+    ("art/masters/hero_official/m_battle_cutout.png", 400),
 ]
 
 
@@ -30,7 +34,9 @@ def grey_mix(pts, px):
     return sum(1 for x, y in pts if min(px[x, y][:3]) >= 247) / len(pts)
 
 
-def process(rel, report):
+def process(rel, report, min_px=25, seeds=()):
+    """seeds: points inside checker gaps rimmed by neutral fur/cloth, which the rim test misses; their light
+    region is keyed as well."""
     im = Image.open(os.path.join(ROOT, rel)).convert("RGBA")
     w, h = im.size
     px = im.load()
@@ -62,7 +68,7 @@ def process(rel, report):
                             q.append((nx, ny))
                         elif c[3] > 200:
                             border.append(c)
-            if len(comp) < 25 or not border:
+            if len(comp) < min_px or not border:
                 continue
             sat = sum((max(c[:3]) - min(c[:3])) / max(1, max(c[:3])) for c in border) / len(border)
             mix = grey_mix(comp, px)
@@ -71,6 +77,16 @@ def process(rel, report):
             if sat >= .15 and .25 <= mix <= .75:
                 kill.append(comp)
                 found.append((len(comp), round(sat, 2), round(mix, 2), comp[0]))
+    for sx, sy in seeds:
+        if not light(px[sx, sy]):
+            print("  seed not light:", (sx, sy), px[sx, sy]); continue
+        comp, q, seen2 = [], deque([(sx, sy)]), {(sx, sy)}
+        while q:
+            x, y = q.popleft(); comp.append((x, y))
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in seen2 and light(px[nx, ny]):
+                    seen2.add((nx, ny)); q.append((nx, ny))
+        kill.append(comp); found.append((len(comp), "seed", (sx, sy)))
     print(rel, "checker regions:", len(found), sum(f[0] for f in found), "px", found[:8])
     if report:  # a lime map of what would be keyed, for review
         dbg = im.convert("RGB")
@@ -97,5 +113,5 @@ def process(rel, report):
 
 if __name__ == "__main__":
     rep = "--report" in sys.argv
-    for s in SOURCES:
-        process(s, rep)
+    for src in SOURCES:
+        process(src[0], rep, src[1], src[2] if len(src) > 2 else ())

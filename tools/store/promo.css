@@ -1,0 +1,18 @@
+/* Play store screenshots, set 3 ("framed gameplay", landscape 1920 x 1080, tools/store/promo.html).
+   Fonts, palette and the kit seal come from store.css; this file adds the stage, the lacquer phone frame
+   and the layer helpers. */
+html,body{width:1920px;height:1080px}
+#c{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#140A14}
+#c > *{position:absolute}
+/* a full-size SVG layer (its parent's size) */
+.L{position:absolute;left:0;top:0;pointer-events:none}
+.L svg{position:absolute;left:0;top:0;overflow:visible}
+/* a cutout placed by its anchor (default: bottom centre) */
+.put{position:absolute;max-width:none;transform-origin:50% 100%}
+/* a background picture at its display size */
+.bgimg{position:absolute;max-width:none}
+/* the lacquer "phone" frame: bezel SVG, the clipped screen, the ornament overlay */
+.ph{position:absolute;transform-origin:50% 50%}
+.ph > *{position:absolute}
+.scr{overflow:hidden;isolation:isolate;background:#0E070B}
+.scr > *{position:absolute}

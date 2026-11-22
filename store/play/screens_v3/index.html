@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Play screenshots, set 3 ("framed gameplay", landscape 1920 x 1080). Rebuild: node tools/store/render.js screens_v3
+     Top: the Play-thumbnail strip (about 480 px wide each) to judge legibility; below: each shot at large size. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screens v3</title>
+<style>
+  :root{--bg:#120810;--fg:#F4E6CC;--muted:#B49A86;--line:#3A2430}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+  header{padding:20px 24px 8px}
+  h1{margin:0 0 4px;font-size:22px} h2{margin:28px 24px 10px;font-size:16px;color:var(--muted);font-weight:600}
+  p{margin:0;color:var(--muted)}
+  .strip{display:flex;flex-wrap:wrap;gap:12px;padding:0 24px}
+  .strip img{width:480px;height:270px;border-radius:10px;display:block}
+  .strip figure{margin:0}
+  .big{display:grid;gap:24px;padding:0 24px 40px}
+  .big img{width:100%;max-width:1920px;border-radius:8px;display:block;border:1px solid var(--line)}
+  figcaption{color:var(--muted);font-size:13px;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Google Play screenshots · set 3</h1>
+  <p>1920 × 1080, opaque PNG. Sources: <code>tools/store/promo.html?n=1..8</code>, rendered by <code>node tools/store/render.js screens_v3</code>.</p>
+</header>
+<h2>At Play-thumbnail size (480 px)</h2>
+<div class="strip" id="strip"></div>
+<h2>Full size</h2>
+<div class="big" id="big"></div>
+<script>
+const caps = ['Key art · IDLE CULTIVATION', 'Betrayed & Reborn! / Take it ALL back!', 'Unleash forbidden arts! / Slay legendary beasts!',
+  'Grow while you sleep! / Wake up to endless loot!', 'Shatter the heavens! / Break through 10 realms!', 'Tame spirit beasts! / Evolve them into legends!',
+  'Fish, brew & forge! / 7 life skills to master!', 'Found your own sect! / Raid world bosses together!'];
+caps.forEach((c, i) => {
+  const f = `0${i + 1}.png`;
+  document.getElementById('strip').insertAdjacentHTML('beforeend', `<figure><img src="${f}" alt="${c}"><figcaption>${i + 1}. ${c}</figcaption></figure>`);
+  document.getElementById('big').insertAdjacentHTML('beforeend', `<figure><img src="${f}" alt="${c}"><figcaption>${i + 1}. ${c}</figcaption></figure>`);
+});
+</script>
+</body>
+</html>

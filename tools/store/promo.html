@@ -1,0 +1,604 @@
+<!doctype html>
+<!-- Play store screenshots, SET 3 "framed gameplay", landscape 1920 x 1080, ?n=1..8 (&grid=1 draws a 100 px grid).
+     Structure of a classic idle-RPG store set, in our ink & gold language:
+       1      key art: Lin Yue between two bosses, the chunky logo with the 修仙 seal, pets on a cloud sea
+       2..8   a gold-lacquer "phone" frame (vermilion inner band, ruyi corner scrolls, crest) holding a packed,
+              exaggerated in-game scene with the game's HUD; a big character breaking out of the frame on one
+              side (in front of the bezel, soft shadow, ink-brush ensō behind); a pet mascot on the other
+              corner; a two-line chunky headline (cream line + accent line, plum outline, 3D extrusion,
+              a seal) over a cloud-sea ground; the backdrop outside the frame is a themed stage of ours.
+       Frames alternate side (odd: frame left / character right; even: mirrored) and tilt.
+     Built only from the game's art: official GPT hero cutouts, monster/boss/pet masters, the vector battle
+     stages and Cultivation Grounds, combat-art VFX sprites, UI kit and item icons.
+     Rendered by tools/store/render.js -> store/play/screens_v3/0n.png. Copy exaggerates on purpose (pets, sects,
+     fishing, world bosses), as the user allowed for this set. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<div id="c"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const N = Math.min(8, Math.max(1, +(q.get('n') || 1)));
+const HERO = '../../art/masters/hero_official/', CUT = 'cutouts/', MON = '../../art/monsters/', PET = '../../art/pets/',
+  BG = '../../art/bg/', VFX = '../../art/vfx/arts/', UI = '../../art/ui/', MAPS = '../../game/assets/art/bg/maps/2.0x/';
+const W = 1920, H = 1080;
+const root = document.getElementById('c');
+const waits = [];
+
+// ---------------------------------------------------------------- helpers (as scene.html, parent-aware)
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let uid = 0; const id = (p) => `${p}${++uid}`;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function el(P, tag, cls, z) { const e = document.createElement(tag); if (cls) e.className = cls; if (z != null) e.style.zIndex = z; P.appendChild(e); return e; }
+/** An SVG layer the size of its parent P (pw x ph). */
+function svg(P, html, z, { blend = '', opacity = 1, filter = '', w = P.__w || W, h = P.__h || H } = {}) {
+  const d = el(P, 'div', 'L', z); d.style.width = w + 'px'; d.style.height = h + 'px';
+  if (blend) d.style.mixBlendMode = blend; d.style.opacity = opacity; if (filter) d.style.filter = filter;
+  d.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${html}</svg>`; return d;
+}
+function load(i) { waits.push(i.decode().catch(() => console.error('missing', i.src))); return i; }
+function pic(P, src, { x = 0, y = 0, w, h, z = 0, flip = false, filter = '', opacity = 1, blend = '' }) {
+  const i = load(Object.assign(new Image(), { src })); i.className = 'bgimg';
+  Object.assign(i.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transform: flip ? 'scaleX(-1)' : '' });
+  P.appendChild(i); return i;
+}
+/** A cutout: (x, y) is its anchor (ax, ay fractions; default bottom centre), h its height (or w its width). */
+function put(P, src, { x, y, h, w, ax = .5, ay = 1, rot = 0, flip = false, z = 30, filter = '', opacity = 1, blend = '' }) {
+  const i = load(Object.assign(new Image(), { src })); i.className = 'put';
+  Object.assign(i.style, { left: x + 'px', top: y + 'px', zIndex: z, filter, opacity, mixBlendMode: blend, transformOrigin: `${ax * 100}% ${ay * 100}%`,
+    transform: `translate(${-ax * 100}%, ${-ay * 100}%) rotate(${rot}deg)${flip ? ' scaleX(-1)' : ''}` });
+  if (h) i.style.height = h + 'px'; if (w) i.style.width = w + 'px';
+  P.appendChild(i); return i;
+}
+const glow = (cx, cy, r, col, op, sy = 1) => { const g = id('gl'); return `<defs><radialGradient id="${g}" cx="${cx}" cy="${cy / sy}" r="${r}" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="${col}" stop-opacity="${op}"/><stop offset=".42" stop-color="${col}" stop-opacity="${op * .42}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="${cx}" cy="${cy / sy}" rx="${r}" ry="${r}" fill="url(#${g})" transform="scale(1 ${sy})"/>`; };
+const rays = (cx, cy, n, R, col, op, seed = 1, wide = .05) => { const g = id('ry'), f = id('rb'), r = rng(seed); return `<defs><radialGradient id="${g}" cx="${cx}" cy="${cy}" r="${R}" gradientUnits="userSpaceOnUse">
+  <stop offset=".04" stop-color="${col}" stop-opacity="${op}"/><stop offset=".5" stop-color="${col}" stop-opacity="${op * .35}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>
+  <filter id="${f}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <g fill="url(#${g})" filter="url(#${f})">${Array.from({ length: n }, (_, i) => { const a = (i + r() * .6) / n * Math.PI * 2, w = wide * (.4 + r() * 1.1);
+    return `<path d="M${cx} ${cy} L${cx + R * Math.cos(a - w)} ${cy + R * Math.sin(a - w)} L${cx + R * Math.cos(a + w)} ${cy + R * Math.sin(a + w)}Z"/>`; }).join('')}</g>`; };
+function motes(n, x0, y0, x1, y1, seed, col = '#FFD45A', core = '#FFF6C8', size = 1) {
+  const g = id('mo'), r = rng(seed); let s = `<defs><radialGradient id="${g}"><stop offset="0" stop-color="${core}"/><stop offset=".28" stop-color="${col}" stop-opacity=".9"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
+  for (let i = 0; i < n; i++) { const rad = (3 + r() * r() * 12) * size; s += `<circle cx="${(x0 + r() * (x1 - x0)).toFixed(0)}" cy="${(y0 + r() * (y1 - y0)).toFixed(0)}" r="${(rad * 2.6).toFixed(1)}" fill="url(#${g})" opacity="${(.45 + r() * .55).toFixed(2)}"/>`; }
+  return s;
+}
+function bolt(x1, y1, x2, y2, seed, { jag = 60, steps = 14, glowCol = '#A87CFF', body = '#D9C8FF', core = '#FFFFFF', w = 10, forks = 3 } = {}) {
+  const r = rng(seed);
+  const path = (ax, ay, bx, by, n, j) => { let d = `M${ax.toFixed(1)} ${ay.toFixed(1)}`; const pts = [[ax, ay]];
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+    for (let i = 1; i < n; i++) { const t = i / n, o = (r() - .5) * 2 * j * Math.sin(t * Math.PI) ** .5; const px = ax + dx * t + nx * o, py = ay + dy * t + ny * o; pts.push([px, py]); d += ` L${px.toFixed(1)} ${py.toFixed(1)}`; }
+    d += ` L${bx} ${by}`; pts.push([bx, by]); return { d, pts }; };
+  const main = path(x1, y1, x2, y2, steps, jag); const ds = [[main.d, w]];
+  for (let k = 0; k < forks; k++) { const p = main.pts[2 + Math.floor(r() * (main.pts.length - 5))]; const a = Math.atan2(y2 - y1, x2 - x1) + (r() > .5 ? 1 : -1) * (.4 + r() * .6), L = 80 + r() * 160;
+    ds.push([path(p[0], p[1], p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L, 6, jag * .45).d, w * .5]); }
+  const f1 = id('bf'), f2 = id('bf');
+  return `<defs><filter id="${f1}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${w * 1.8}"/></filter>
+    <filter id="${f2}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${w * .45}"/></filter></defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${glowCol}" stroke-width="${ww * 4}" opacity=".75" filter="url(#${f1})"/>`).join('')}
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${body}" stroke-width="${ww * 1.5}" filter="url(#${f2})"/>`).join('')}
+    ${ds.map(([d, ww]) => `<path d="${d}" stroke="${core}" stroke-width="${ww * .55}"/>`).join('')}</g>`;
+}
+function speed(cx, cy, n, r0, col, op, seed, R1 = 1700) { const r = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, w = .004 + r() * .01, R0 = r0 * (.8 + r() * .6);
+    s += `<path d="M${cx + R0 * Math.cos(a)} ${cy + R0 * Math.sin(a)} L${cx + R1 * Math.cos(a - w)} ${cy + R1 * Math.sin(a - w)} L${cx + R1 * Math.cos(a + w)} ${cy + R1 * Math.sin(a + w)}Z" opacity="${(op * (.4 + r() * .6)).toFixed(2)}"/>`; }
+  return `<g fill="${col}">${s}</g>`; }
+/** Outlined game text (Baloo 2 / Nunito): rosewood stroke under the fill, optional drop. */
+function T(x, y, text, size, { fill = '#FFF3D6', anchor = 'start', stroke = '#2A1008', sw = .16, font = "'Baloo 2'", weight = 800, drop = true, ls = 0 } = {}) {
+  const base = `x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="${size}" letter-spacing="${ls}" stroke-linejoin="round"`;
+  return (drop ? `<text ${base} dy="${size * .07}" fill="rgba(10,4,6,.55)" stroke="rgba(10,4,6,.55)" stroke-width="${size * sw}">${esc(text)}</text>` : '')
+    + `<text ${base} fill="${fill}" stroke="${stroke}" stroke-width="${size * sw}" paint-order="stroke">${esc(text)}</text>`;
+}
+/** Battle number (battle_game.dart _Float look). */
+const dmg = (P, text, x, y, size, col, rot = 0, z = 70) => svg(P, `<g transform="translate(${x} ${y}) rotate(${rot})">${T(0, 0, text, size, { fill: col, anchor: 'middle', sw: .18 })}</g>`, z);
+/** The kit seal (store.css .seal). */
+function seal(P, hz, x, y, s, rot, z, { glowCol = '', dim = false } = {}) {
+  const d = el(P, 'div', 'seal', z); const two = hz.length > 1;
+  Object.assign(d.style, { left: x - s / 2 + 'px', top: y - s / 2 + 'px', width: s + 'px', height: s + 'px', fontSize: s * (two ? .4 : .66) + 'px', lineHeight: .95,
+    borderWidth: Math.max(2, s * .035) + 'px', transform: `rotate(${rot}deg)`, paddingTop: s * .03 + 'px',
+    boxShadow: `0 0 0 ${Math.max(2, s * .025)}px #2A1008, 0 ${s * .05}px 0 rgba(10,4,6,.6)${glowCol ? `, 0 0 ${s * .45}px ${s * .1}px ${glowCol}` : ''}`,
+    filter: dim ? 'saturate(.15) brightness(.55)' : '' });
+  d.innerHTML = two ? hz[0] + '<br>' + hz[1] : hz; return d;
+}
+const GOLD = (g, y0, y1) => `<linearGradient id="${g}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".3" stop-color="#FFD45A"/><stop offset=".65" stop-color="#D69A2A"/><stop offset=".85" stop-color="#9A5E14"/><stop offset="1" stop-color="#E8B657"/></linearGradient>`;
+/** A rosewood plate with a gold rim (RegionBanner language) and text. */
+function plate(cx, cy, w, h, text, fs, { col = '#FFF3D6', cords = false, font = "'Baloo 2'", r = .14 } = {}) {
+  const g = id('bw'), rr = id('br'); return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4A22"/><stop offset=".18" stop-color="#6A3414"/><stop offset=".34" stop-color="#7A3E1A"/><stop offset=".55" stop-color="#4E2410"/><stop offset=".72" stop-color="#5A2A12"/><stop offset="1" stop-color="#2A1008"/></linearGradient>
+  <linearGradient id="${rr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".35" stop-color="#FFD45A"/><stop offset="1" stop-color="#B8812A"/></linearGradient></defs>
+  <g transform="translate(${cx - w / 2} ${cy - h / 2})">
+  ${cords ? [w * .1, w * .9].map((x) => `<path d="M${x} ${-h * .55} V${h * .1}" stroke="#2A1008" stroke-width="${h * .16}" stroke-linecap="round"/><path d="M${x} ${-h * .55} V${h * .1}" stroke="#C21E10" stroke-width="${h * .08}" stroke-linecap="round"/>`).join('') : ''}
+  <rect x="${h * .04}" y="${h * .1}" width="${w}" height="${h}" rx="${h * r}" fill="#0A0406" opacity=".45"/>
+  <rect width="${w}" height="${h}" rx="${h * r}" fill="url(#${g})" stroke="#2A1008" stroke-width="${Math.max(3, h * .07)}"/>
+  <rect x="${h * .1}" y="${h * .1}" width="${w - h * .2}" height="${h - h * .2}" rx="${h * r * .65}" fill="none" stroke="url(#${rr})" stroke-width="${Math.max(2, h * .045)}"/>
+  ${text ? T(w / 2, h * .5 + fs * .36, text, fs, { fill: col, anchor: 'middle', font, drop: false }) : ''}</g>`;
+}
+/** A dark glass pill (HUD / popups). */
+const pill = (x, y, w, h, op = .62, stroke = '#FFE7A0') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#140810" opacity="${op}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="none" stroke="${stroke}" stroke-width="2" opacity=".55"/>`;
+/** An image inside an SVG. */
+const img = (href, x, y, w, h, extra = '') => `<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" ${extra}/>`;
+const lift = (rim = 'rgba(255,220,140,.35)', sh = 'rgba(0,0,0,.55)') => `drop-shadow(0 0 10px ${rim}) drop-shadow(0 18px 20px ${sh})`;
+/** A battle stage (far, mid, near SVG layers, 780 x 560) covering a box. */
+function stage(P, map, { x = 0, y = 0, w, z = 0, filter = '', layers = ['far', 'mid', 'near'] }) {
+  const h = w * 560 / 780; layers.forEach((l, i) => pic(P, BG + `battle/${map}_${l}.svg`, { x, y, w, h, z: z + i, filter })); return h;
+}
+/** A Cultivation Ground (390 x 844 SVG). */
+const ground = (P, g, { x = 0, y = 0, w, z = 0, filter = '' }) => pic(P, BG + `grounds/${g}.svg`, { x, y, w, h: w * 844 / 390, z, filter });
+
+// ---------------------------------------------------------------- the lacquer phone frame
+const FW = 1200, FH = 690, B = 22, SW = FW - 2 * B, SH = FH - 2 * B;
+/** Builds the frame at (x, y) rotated rot; returns the screen element (local coords SW x SH). */
+function phone(x, y, rot, { z = 20 } = {}) {
+  const ph = el(root, 'div', 'ph', z); ph.__w = FW; ph.__h = FH;
+  Object.assign(ph.style, { left: x + 'px', top: y + 'px', width: FW + 'px', height: FH + 'px', transform: `rotate(${rot}deg)`, filter: 'drop-shadow(0 26px 26px rgba(8,3,6,.55))' });
+  const gb = id('bz'), gr = id('lq');
+  svg(ph, `<defs><linearGradient id="${gb}" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#FFF3C0"/><stop offset=".18" stop-color="#FFD45A"/><stop offset=".5" stop-color="#C98A24"/><stop offset=".78" stop-color="#8E5212"/><stop offset="1" stop-color="#E9B551"/></linearGradient>
+      <linearGradient id="${gr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E1E14"/><stop offset=".5" stop-color="#5E0E0A"/><stop offset="1" stop-color="#3A0806"/></linearGradient></defs>
+    <rect x="3" y="3" width="${FW - 6}" height="${FH - 6}" rx="56" fill="url(#${gb})" stroke="#2A1008" stroke-width="7"/>
+    <rect x="10" y="9" width="${FW - 20}" height="${FH * .45}" rx="50" fill="#FFFFFF" opacity=".12"/>
+    <rect x="12" y="12" width="${FW - 24}" height="${FH - 24}" rx="46" fill="url(#${gr})" stroke="#2A1008" stroke-width="4"/>
+    <rect x="16.5" y="16.5" width="${FW - 33}" height="${FH - 33}" rx="42" fill="none" stroke="#FFB070" stroke-width="1.5" opacity=".45"/>`, 1);
+  const scr = el(ph, 'div', 'scr', 2); scr.__w = SW; scr.__h = SH;
+  Object.assign(scr.style, { left: B + 'px', top: B + 'px', width: SW + 'px', height: SH + 'px', borderRadius: '34px' });
+  // ornaments over the screen edge: ruyi corner scrolls, the crest, an inner gold line
+  const go = id('go');
+  const corner = `<g><path d="M10 120 L10 46 Q10 10 46 10 L120 10" fill="none" stroke="#2A1008" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 120 L10 46 Q10 10 46 10 L120 10" fill="none" stroke="url(#${go})" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 112 L10 46 Q10 13 44 12" fill="none" stroke="#FFF8D8" stroke-width="3" opacity=".8" stroke-linecap="round"/>
+      ${[[120, 10, 0], [10, 120, 1]].map(([cx, cy, v]) => `<g transform="translate(${cx} ${cy}) ${v ? 'rotate(90) scale(1 -1)' : ''}">
+        <path d="M0 0 C14 -20 46 -18 48 4 C50 22 28 28 20 16 C14 6 26 -2 32 6" fill="none" stroke="#2A1008" stroke-width="14" stroke-linecap="round"/>
+        <path d="M0 0 C14 -20 46 -18 48 4 C50 22 28 28 20 16 C14 6 26 -2 32 6" fill="none" stroke="url(#${go})" stroke-width="7" stroke-linecap="round"/></g>`).join('')}
+      <circle cx="30" cy="30" r="21" fill="url(#${go})" stroke="#2A1008" stroke-width="5"/><circle cx="30" cy="30" r="9" fill="#C21E10" stroke="#2A1008" stroke-width="2.5"/><circle cx="27" cy="27" r="3" fill="#FF9A80"/></g>`;
+  svg(ph, `<defs>${GOLD(go, 0, 130).replace('userSpaceOnUse', 'objectBoundingBox').replace(/y1="0" x2="0" y2="130"/, 'y1="0" x2="0" y2="1"')}</defs>
+    <rect x="${B + 1}" y="${B + 1}" width="${SW - 2}" height="${SH - 2}" rx="33" fill="none" stroke="#FFE7A0" stroke-width="2.5" opacity=".7"/>
+    <rect x="${B + 1}" y="${B + 1}" width="${SW - 2}" height="${SH - 2}" rx="33" fill="none" stroke="#000" stroke-width="10" opacity=".18"/>
+    ${[[0, 0, 1, 1], [FW, 0, -1, 1], [0, FH, 1, -1], [FW, FH, -1, -1]].map(([x0, y0, sx, sy]) => `<g transform="translate(${x0} ${y0}) scale(${sx} ${sy}) translate(-6 -6)">${corner}</g>`).join('')}
+    <g transform="translate(${FW / 2} 8)"><path d="M-92 6 Q-52 -40 0 -58 Q52 -40 92 6 Z" fill="url(#${go})" stroke="#2A1008" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-44 0 Q-22 -26 0 -36 Q22 -26 44 0Z" fill="#FFF6C8" opacity=".5"/>
+      <path d="M0 -48 L15 -26 L0 -4 L-15 -26Z" fill="#C21E10" stroke="#2A1008" stroke-width="4" stroke-linejoin="round"/><path d="M-4 -38 L3 -31" stroke="#FF8A6A" stroke-width="3" stroke-linecap="round"/></g>`, 3);
+  return scr;
+}
+
+// ---------------------------------------------------------------- the in-game HUD (top of the screen)
+function hud(S, { lv = 218, power = '8.64M', qi = '8.6B', stones = '2.54M', jade = '3,254', region = 'region3_thunder_spine', realm = '金丹', name = 'Lin Yue', male = false, my = .42 } = {}) {
+  const cp = id('av'), cm = id('mm'), ga = id('ga'), gq = id('gq');
+  const face = HERO + (male ? 'm' : 'f') + '_expressions_cutout.png';
+  const s = .4, fx = 64 - (male ? 285 : 320) * s, fy = 64 - 372 * s;
+  const cur = [['hub/cap_qi', qi, 404], ['hub/cur_stone', stones, 604], ['hub/cur_jade', jade, 804]];
+  svg(S, `<defs><clipPath id="${cp}"><circle cx="64" cy="64" r="44"/></clipPath><clipPath id="${cm}"><circle cx="1080" cy="70" r="50"/></clipPath>
+      ${GOLD(ga, 14, 114)}<radialGradient id="${gq}" cx="64" cy="50" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B6FB0"/><stop offset="1" stop-color="#14203A"/></radialGradient>
+      <linearGradient id="${gq}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5AE0FF"/><stop offset="1" stop-color="#3A7CFF"/></linearGradient></defs>
+    <rect width="${SW}" height="150" fill="url(#${gq}v)" opacity="0"/>
+    <path d="M0 0 H${SW} V96 Q${SW / 2} 150 0 96Z" fill="#0A0406" opacity=".28"/>
+    ${pill(84, 30, 300, 72, .66)}
+    <circle cx="64" cy="64" r="48" fill="url(#${gq})"/>
+    <g clip-path="url(#${cp})">${img(face, fx, fy, 1536 * s, 1024 * s, 'preserveAspectRatio="none"')}</g>
+    <circle cx="64" cy="64" r="47" fill="none" stroke="#2A1008" stroke-width="10"/><circle cx="64" cy="64" r="47" fill="none" stroke="url(#${ga})" stroke-width="6"/>
+    ${plate(64, 120, 92, 32, 'Lv.' + lv, 21, { col: '#FFE58A', r: .5 })}
+    ${T(124, 60, name, 26, { font: 'Nunito', fill: '#FFF3D6' })}
+    ${img(UI + 'kit/rarity/stat_atk.svg', 122, 68, 28, 28)}${T(154, 91, power, 25, { fill: '#FFD45A' })}
+    <rect x="262" y="78" width="104" height="10" rx="5" fill="#000" opacity=".5"/><rect x="262" y="78" width="${104 * my}" height="10" rx="5" fill="url(#${gq}h)"/>
+    ${cur.map(([ic, v, x]) => `${pill(x, 38, 176, 46)}${img(UI + ic + '.svg', x - 14, 30, 60, 60)}${T(x + 112, 71, v, 26, { anchor: 'middle', fill: '#FFFFFF' })}
+      ${img(UI + 'hub/btn_plus.svg', x + 152, 47, 28, 28)}`).join('')}
+    <circle cx="1080" cy="70" r="54" fill="#1A1020"/>
+    <g clip-path="url(#${cm})"><image href="${MAPS + region}.png" x="995" y="-330" width="170" height="736" preserveAspectRatio="none"/></g>
+    <circle cx="1080" cy="70" r="51" fill="none" stroke="#2A1008" stroke-width="10"/><circle cx="1080" cy="70" r="51" fill="none" stroke="url(#${ga})" stroke-width="6"/>
+    ${img(UI + 'kit/map/marker_player.svg', 1064, 34, 32, 40)}`, 80);
+  seal(S, realm, 1028, 122, 50, -8, 82, {});
+}
+
+// ---------------------------------------------------------------- outside the frame
+/** Themed backdrop: a stage (or ground) blurred and tinted behind everything. */
+function backdrop({ map, groundName, y = -200, blur = 2.5, tint = '#000', tintOp = .25, sat = 1 }) {
+  const f = `blur(${blur}px) saturate(${sat})`;
+  if (map) stage(root, map, { x: -60, y, w: 2040, z: 0, filter: f });
+  else ground(root, groundName, { x: -60, y, w: 2040, z: 0, filter: f });
+  svg(root, `<rect width="${W}" height="${H}" fill="${tint}" opacity="${tintOp}"/>`, 3);
+}
+/** Cloud-sea ground along the bottom edge (instead of the refs' pixel ground). */
+function cloudGround(c1, c2, seed, { y0 = 900, z = 8, op = 1 } = {}) {
+  const r = rng(seed); let cl = '', hi = '';
+  for (let i = 0; i < 60; i++) { const x = r() * 2100 - 90, y = y0 + r() * (H - y0 + 60), w = 150 + r() * 260;
+    cl += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(w * .32).toFixed(0)}" fill="${r() > .5 ? c1 : c2}" opacity="${(.6 + r() * .4).toFixed(2)}"/>`;
+    if (r() > .55) hi += `<ellipse cx="${(x - w * .15).toFixed(0)}" cy="${(y - w * .14).toFixed(0)}" rx="${(w * .55).toFixed(0)}" ry="${(w * .13).toFixed(0)}" fill="#FFFFFF" opacity=".55"/>`; }
+  const g = id('cg'), f = id('cb');
+  return svg(root, `<defs><linearGradient id="${g}" x1="0" y1="${y0 - 160}" x2="0" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c2}" stop-opacity="0"/><stop offset=".45" stop-color="${c2}" stop-opacity=".55"/><stop offset="1" stop-color="${c1}" stop-opacity=".9"/></linearGradient>
+    <filter id="${f}"><feGaussianBlur stdDeviation="9"/></filter></defs><rect y="${y0 - 160}" width="${W}" height="${H - y0 + 160}" fill="url(#${g})"/><g filter="url(#${f})">${cl}${hi}</g>`, z, { opacity: op });
+}
+/** An ink-brush ensō behind a breakout character (three tapering strokes + dry-brush flecks). */
+function enso(cx, cy, r, col, seed, z = 12, op = .9) {
+  const R = rng(seed), a0 = -2.2 + R() * .3, arc = (rr, s, e) => { const p = (a) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; const [x0, y0] = p(s), [x1, y1] = p(e);
+    return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${rr} ${rr} 0 ${e - s > Math.PI ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  let fl = ''; for (let i = 0; i < 40; i++) { const a = a0 + R() * 5.4, rr = r + (R() - .5) * 70; fl += `<circle cx="${(cx + rr * Math.cos(a)).toFixed(0)}" cy="${(cy + rr * Math.sin(a)).toFixed(0)}" r="${(1.5 + R() * 5).toFixed(1)}" fill="${col}" opacity="${(.3 + R() * .6).toFixed(2)}"/>`; }
+  const f = id('eb');
+  return svg(root, `<defs><filter id="${f}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter></defs><g fill="none" stroke="${col}" stroke-linecap="round" filter="url(#${f})">
+    <path d="${arc(r, a0, a0 + 5.5)}" stroke-width="54" opacity=".85"/><path d="${arc(r + 18, a0 + .3, a0 + 4.7)}" stroke-width="22" opacity=".7"/>
+    <path d="${arc(r - 22, a0 + .9, a0 + 5.3)}" stroke-width="12" opacity=".6"/><path d="${arc(r + 34, a0 + 1.4, a0 + 3.6)}" stroke-width="5" opacity=".6"/></g>${fl}`, z, { opacity: op });
+}
+
+// ---------------------------------------------------------------- the headline
+const THEMES = {
+  rose:   { a: ['#FFF2EC', '#FFB7A0', '#FF6A4A', '#C42418'], x: '#4A0A12' },
+  gold:   { a: ['#FFFBE0', '#FFE58A', '#FFC93A', '#D9861E'], x: '#4A1E08' },
+  jade:   { a: ['#F0FFF8', '#A8F4D8', '#3FD0A6', '#13806E'], x: '#08302C' },
+  violet: { a: ['#FFF6FF', '#E4C8FF', '#B27CFF', '#6A34C8'], x: '#26103E' },
+  leaf:   { a: ['#FAFFE8', '#D6F59A', '#8CD84A', '#3E9024'], x: '#14300C' },
+  azure:  { a: ['#F2FBFF', '#B8E4FF', '#5CB4FF', '#2462C8'], x: '#0C2244' },
+  flame:  { a: ['#FFF8E0', '#FFD08A', '#FF8A30', '#C8400E'], x: '#4A1606' },
+};
+function measure(t, fs) {
+  const m = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); m.setAttribute('width', 3000); m.setAttribute('height', 300); document.body.appendChild(m);
+  const e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.setAttribute('font-family', "'Baloo 2'"); e.setAttribute('font-weight', '800'); e.setAttribute('font-size', fs); e.textContent = t; m.appendChild(e);
+  const w = e.getComputedTextLength(); m.remove(); return w;
+}
+/** Big outlined text with a gradient face and a 3D extrusion. */
+function bigText(x, y, text, fs, stops, ext, { anchor = 'middle', depth = 9, outline = '#2A0E1E', sw = .19, skew = 0 } = {}) {
+  const g = id('hl');
+  const base = `x="${x}" text-anchor="${anchor}" font-family="'Baloo 2'" font-weight="800" font-size="${fs}" stroke-linejoin="round"`;
+  let s = `<defs><linearGradient id="${g}" x1="0" y1="${y - fs * .74}" x2="0" y2="${y + fs * .06}" gradientUnits="userSpaceOnUse">${stops.map((c, i) => `<stop offset="${[0, .38, .66, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`;
+  s += `<text ${base} y="${y + depth + 10}" fill="rgba(6,2,4,.45)" stroke="rgba(6,2,4,.45)" stroke-width="${fs * sw}" filter="url(#hsh)">${esc(text)}</text>`;
+  for (let i = depth; i >= 1; i--) s += `<text ${base} y="${y + i}" fill="${ext}" stroke="${ext}" stroke-width="${fs * sw}">${esc(text)}</text>`;
+  s += `<text ${base} y="${y}" fill="url(#${g})" stroke="${outline}" stroke-width="${fs * sw}" paint-order="stroke">${esc(text)}</text>`;
+  return skew ? `<g transform="skewX(${skew})">${s}</g>` : s;
+}
+function headline(cx, l1, l2, theme, hz, { limit = 1000, max = 104, y1 = 852, gap = 118, sealSide = 'left' } = {}) {
+  const th = THEMES[theme];
+  const w1 = measure(l1, 100), w2 = measure(l2, 100); const fs = Math.min(max, Math.floor(100 * limit / Math.max(w1, w2)));
+  const y2 = y1 + Math.max(gap, fs * 1.08);
+  svg(root, `<defs><filter id="hsh" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    ${bigText(cx, y1, l1, fs, ['#FFFFFF', '#FFF6DC', '#FFE6A8', '#E9BE6A'], '#3A1408')}${bigText(cx, y2, l2, fs, th.a, th.x)}`, 60);
+  if (hz) { const sx = sealSide === 'left' ? cx - w1 * fs / 200 - 58 : cx + w1 * fs / 200 + 58; seal(root, hz, sx, y1 - fs * .42, 104, sealSide === 'left' ? -9 : 8, 62, { glowCol: 'rgba(0,0,0,.35)' }); }
+  return { fs, y2, w1: w1 * fs / 100, w2: w2 * fs / 100 };
+}
+
+// ---------------------------------------------------------------- layout of a framed shot
+/** side 'L': frame left, breakout right; 'R': mirrored. Returns the screen and key x positions. */
+function layout(side, rot) {
+  const fx = side === 'L' ? 78 : W - 78 - FW, fy = 30;
+  const S = phone(fx, fy, rot);
+  return { S, side, fx, hx: side === 'L' ? 740 : W - 740, bx: side === 'L' ? 1530 : W - 1530, mx: side === 'L' ? 150 : W - 150 };
+}
+/** The breakout character: in front of the bezel, with a shadow cast to the frame side. */
+function breakout(src, { x, y = 1080, h, flip = false, dir = 1, rim = 'rgba(255,225,150,.55)', z = 40, ax = .5 }) {
+  return put(root, src, { x, y, h, flip, z, ax, filter: `drop-shadow(0 0 12px ${rim}) drop-shadow(${-26 * dir}px 22px 22px rgba(6,2,4,.6))` });
+}
+function mascot(src, { x, y = 1052, h = 195, flip = false, rot = 0 }) {
+  return put(root, src, { x, y, h, flip, rot, z: 45, filter: 'drop-shadow(0 0 10px rgba(255,240,200,.6)) drop-shadow(0 14px 12px rgba(6,2,4,.5))' });
+}
+
+// ================================================================ the eight shots
+const FR = {
+  // 1 ------------------------------------------------------------ KEY ART
+  1() {
+    svg(root, `<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A6A"/><stop offset=".35" stop-color="#5A4AA8"/><stop offset=".62" stop-color="#E08AA0"/><stop offset=".85" stop-color="#FFC98A"/><stop offset="1" stop-color="#FFE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#dusk)"/>` + motes(70, 0, 0, 1920, 420, 3, '#E8E0FF', '#FFFFFF', .35), 0);
+    stage(root, 'map12', { x: -40, y: -300, w: 2000, z: 1, layers: ['mid'], filter: 'saturate(1.2) brightness(.92)' });
+    svg(root, `<rect width="${W}" height="${H}" fill="#3A2A70" opacity=".22"/>`, 2);
+    svg(root, glow(960, 360, 900, '#FFE7A0', .6) + rays(960, 330, 34, 1500, '#FFF2C0', .45, 3, .045), 3, { blend: 'screen' });
+    // the two bosses, then Lin Yue
+    put(root, MON + 'm08_qilin.png', { x: 430, y: 870, h: 860, z: 10, flip: true, filter: 'drop-shadow(0 0 40px rgba(150,210,255,.55)) drop-shadow(0 20px 30px rgba(0,0,0,.45))' });
+    put(root, MON + 'm06_hawk.png', { x: 1500, y: 880, h: 900, z: 10, filter: 'drop-shadow(0 0 40px rgba(130,150,255,.55)) drop-shadow(0 20px 30px rgba(0,0,0,.45))' });
+    svg(root, bolt(1500, -20, 1640, 300, 4, { jag: 40, w: 7, forks: 2 }) + bolt(1380, -20, 1300, 240, 9, { jag: 30, w: 5, forks: 1 }) + motes(50, 0, 0, 1920, 800, 5, '#CFE8FF', '#FFFFFF', .9), 11, { blend: 'screen' });
+    svg(root, glow(960, 520, 520, '#FFD45A', .55) + [[330, 70, .8], [470, 104, .6]].map(([rx, ry, o]) => `<ellipse cx="960" cy="560" rx="${rx}" ry="${ry}" fill="none" stroke="#FFD45A" stroke-width="6" opacity="${o}" transform="rotate(-5 960 560)"/>`).join(''), 18, { blend: 'screen' });
+    put(root, HERO + 'f_golden_core_cutout.png', { x: 960, y: 1120, h: 1120, z: 20, filter: lift('rgba(255,215,120,.6)') });
+    svg(root, glow(955, 300, 90, '#FFF2B0', .8) + motes(60, 500, 100, 1420, 800, 6), 21, { blend: 'screen' });
+    // cloud sea + the pets and little monsters along it
+    cloudGround('#FBE6F0', '#C8B0E4', 11, { y0: 870, z: 30 });
+    const row = [['p03_s1', PET, 165, 180, 0], ['p02_s1', PET, 395, 170, 0], ['B3', MON, 620, 160, 1], ['p01_s1', PET, 850, 170, 0], ['p08_s1', PET, 1080, 172, 1], ['p04_s1', PET, 1310, 180, 1], ['p07_s1', PET, 1530, 160, 1], ['m01_mistfox', MON, 1760, 150, 0]];
+    svg(root, row.map(([, , x, h], i) => `<ellipse cx="${x}" cy="${1036 - (i % 2) * 14}" rx="${h * .5}" ry="${h * .09}" fill="#5A3A70" opacity=".35"/>`).join(''), 49, { filter: 'blur(4px)' });
+    row.forEach(([f, dir, x, h, fl], i) => put(root, dir + f + '.png', { x, y: 1040 - (i % 2) * 14, h, flip: !!fl, z: 50 + i, filter: 'drop-shadow(0 0 8px rgba(255,255,255,.7)) drop-shadow(0 10px 8px rgba(40,20,60,.35))' }));
+    // the logo
+    const fs = Math.min(180, Math.floor(180 * 1460 / measure('IDLE CULTIVATION', 180)));
+    svg(root, `<defs><filter id="hsh" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>`
+      + glow(960, 700, 760, '#1A0820', .5, .28)
+      + bigText(960, 735, 'IDLE CULTIVATION', fs, ['#FFFFFF', '#FFE58A', '#FFB52E', '#C2650E'], '#4A1606', { depth: 14, sw: .17 })
+      + plate(960, 806, 520, 76, 'Xianxia Idle RPG', 44, { col: '#FFE58A' }), 60);
+    seal(root, '修仙', 960 + measure('IDLE CULTIVATION', fs) / 2 + 30, 600, 128, 10, 62, { glowCol: 'rgba(255,200,90,.6)' });
+  },
+
+  // 2 ------------------------------------------------------------ STORY
+  2() {
+    backdrop({ groundName: 'ground00a_humble_hut', y: -900, blur: 3, tint: '#200810', tintOp: .3 });
+    svg(root, glow(400, 400, 700, '#FF6A4A', .3), 4, { blend: 'screen' });
+    const L = layout('R', 1.3), S = L.S;
+    // panel A (left, the betrayal): crimson night, the betrayer behind her, the soul shattering
+    const A = el(S, 'div', '', 1); A.__w = SW; A.__h = SH; Object.assign(A.style, { left: 0, top: 0, width: SW + 'px', height: SH + 'px', clipPath: `polygon(0 0, ${SW * .6}px 0, ${SW * .48}px ${SH}px, 0 ${SH}px)` });
+    stage(A, 'map10', { x: -80, y: -160, w: 1000, filter: 'saturate(.3) brightness(.55) sepia(.6) hue-rotate(-40deg)' });
+    svg(A, `<rect width="${SW}" height="${SH}" fill="#5A0A0A" opacity=".45"/>` + glow(330, 250, 420, '#FF2A10', .55) + speed(330, 300, 90, 160, '#FFB0A0', .22, 4), 5, { blend: 'screen' });
+    put(A, MON + 'm11_tidepriest.png', { x: 470, y: 650, h: 600, z: 10, filter: 'brightness(0) drop-shadow(0 0 3px #FF3A20) drop-shadow(0 0 18px rgba(255,40,20,.8))' });
+    svg(A, `<defs><filter id="eyb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>` + [[493, 137, 14], [521, 135, -14]].map(([x, y, r]) => `<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#FF1A0A" filter="url(#eyb)"/><path d="M${x - 11} ${y} Q${x} ${y - 7} ${x + 11} ${y} Q${x} ${y + 4} ${x - 11} ${y}Z" fill="#FF3A1A"/><path d="M${x - 6} ${y} Q${x} ${y - 3} ${x + 6} ${y}" stroke="#FFE8C0" stroke-width="2.5" fill="none"/></g>`).join(''), 11);
+    put(A, HERO + 'f_stand_cutout.png', { x: 250, y: 690, h: 600, z: 20, filter: 'saturate(.55) brightness(.9) drop-shadow(0 0 14px rgba(255,60,40,.6))' });
+    // vermilion cracks over her, shards flying off
+    const r = rng(7); let cr = '', sh = '';
+    for (let k = 0; k < 7; k++) { let x = 260, y = 330, d = `M${x} ${y}`; const a0 = k / 7 * Math.PI * 2;
+      for (let i = 0; i < 6; i++) { x += Math.cos(a0 + (r() - .5)) * 32; y += Math.sin(a0 + (r() - .5)) * 32; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } cr += `<path d="${d}"/>`; }
+    for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = 140 + r() * 260, x = 260 + Math.cos(a) * d, y = 330 + Math.sin(a) * d * .8, s = 6 + r() * 16;
+      sh += `<path d="M${x} ${y - s} L${x + s * .6} ${y} L${x} ${y + s * .9} L${x - s * .5} ${y}Z" fill="${r() > .5 ? '#FFD2C0' : '#FF6A4A'}" opacity="${(.6 + r() * .4).toFixed(2)}" transform="rotate(${(r() * 90).toFixed(0)} ${x} ${y})"/>`; }
+    svg(A, `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#FF3A1A" stroke-width="12" opacity=".6" filter="url(#crb)">${cr}</g><g stroke="#FFE0C8" stroke-width="3.5">${cr}</g></g>
+      <defs><filter id="crb"><feGaussianBlur stdDeviation="5"/></filter></defs>` + glow(260, 330, 90, '#FFFFFF', .9) + sh, 25, { blend: 'screen' });
+    // the betrayer's blade: a red slash through her
+    put(A, '../../art/ui/kit/vfx/fx_slash.svg', { x: 330, y: 360, w: 520, ax: .5, ay: .5, rot: -32, z: 26, filter: 'hue-rotate(150deg) saturate(3) drop-shadow(0 0 16px #FF2A10)' });
+    // panel B (right, reborn): dawn at the humble hut, the mortal girl who remembers
+    const Bp = el(S, 'div', '', 2); Bp.__w = SW; Bp.__h = SH; Object.assign(Bp.style, { left: 0, top: 0, width: SW + 'px', height: SH + 'px', clipPath: `polygon(${SW * .6 + 14}px 0, ${SW}px 0, ${SW}px ${SH}px, ${SW * .48 + 14}px ${SH}px)` });
+    ground(Bp, 'ground00a_humble_hut', { x: 500, y: -380, w: 700 });
+    svg(Bp, glow(980, 180, 420, '#FFE2A0', .55) + rays(1000, 120, 18, 700, '#FFF2C8', .35, 2), 3, { blend: 'screen' });
+    put(Bp, HERO + 'f_mortal_meditate_cutout.png', { x: 905, y: 640, h: 380, z: 10, filter: lift('rgba(255,230,170,.6)') });
+    // the dividing brush line + captions
+    svg(S, `<path d="M${SW * .6 + 7} -10 L${SW * .48 + 7} ${SH + 10}" stroke="#2A1008" stroke-width="18"/><path d="M${SW * .6 + 7} -10 L${SW * .48 + 7} ${SH + 10}" stroke="#FFD45A" stroke-width="8"/>`
+      + `<rect width="${SW}" height="54" fill="#000" opacity=".85"/><rect y="${SH - 54}" width="${SW}" height="54" fill="#000" opacity=".85"/>`
+      + plate(220, 100, 330, 56, 'Prologue · Betrayal', 30, { col: '#FFB7A0' }) + plate(960, 100, 300, 56, 'Day 1 · Reborn', 30, { col: '#FFE58A' })
+      + `<rect x="${SW - 150}" y="12" width="120" height="32" rx="16" fill="#FFFFFF" opacity=".15"/>` + T(SW - 90, 36, 'SKIP ▸', 20, { anchor: 'middle', font: 'Nunito', drop: false, fill: '#FFF3D6', sw: 0 })
+      + `<g>${pill(30, 455, 460, 74, .78, '#FF6A4A')}${T(260, 502, '"You trusted me. That was your mistake."', 21, { anchor: 'middle', font: 'Nunito', fill: '#FFD2C8', sw: .1 })}</g>`
+      + `<g>${pill(640, 470, 480, 74, .78)}${T(880, 517, '"...I remember EVERYTHING."', 26, { anchor: 'middle', font: 'Nunito', fill: '#FFF3D6', sw: .1 })}</g>`, 60);
+    // outside
+    cloudGround('#F4E0E6', '#C8A0B4', 21);
+    enso(L.bx, 560, 330, '#C2180C', 2);
+    breakout(HERO + 'f_mortal_battle_cutout.png', { x: L.bx + 20, y: 1060, h: 900, dir: -1, rim: 'rgba(255,200,170,.6)' });
+    mascot(PET + 'p02_s1.png', { x: L.mx - 20, flip: true, rot: 4 });
+    headline(L.hx, 'Betrayed & Reborn!', 'Take it ALL back!', 'rose', '重生', { limit: 880, max: 112, sealSide: 'right' });
+  },
+
+  // 3 ------------------------------------------------------------ BATTLE
+  3() {
+    backdrop({ map: 'map06', y: -260, blur: 3, tint: '#1A0A30', tintOp: .25 });
+    svg(root, bolt(1500, -30, 1900, 520, 3, { jag: 70, w: 9 }) + bolt(1250, -30, 1200, 300, 6, { jag: 40, w: 6, forks: 1 }), 4, { blend: 'screen' });
+    const L = layout('L', -1.2), S = L.S;
+    stage(S, 'map06', { x: -40, y: -230, w: 1240, filter: 'saturate(1.35) contrast(1.08)' });
+    svg(S, `<rect width="${SW}" height="${SH}" fill="#140828" opacity=".12"/>` + speed(860, 360, 100, 230, '#FFFFFF', .16, 5) + glow(860, 360, 340, '#8A7AFF', .32), 5, { blend: 'screen' });
+    svg(S, bolt(900, -10, 880, 170, 4, { jag: 40, w: 7, forks: 1 }) + bolt(1120, -10, 1000, 250, 8, { jag: 40, w: 5, forks: 1 }), 6, { blend: 'screen' });
+    put(S, MON + 'm06_hawk.png', { x: 880, y: 640, h: 560, z: 10, filter: 'drop-shadow(0 0 22px rgba(140,160,255,.55)) drop-shadow(0 20px 20px rgba(0,0,0,.5))' });
+    put(S, MON + 'm06_fledglings.png', { x: 1085, y: 625, h: 150, z: 11, filter: lift() });
+    put(S, HERO + 'f_train_cutout.png', { x: 230, y: 625, h: 380, z: 20, filter: lift('rgba(190,230,255,.5)') });
+    put(S, PET + 'p01_s1.png', { x: 405, y: 622, h: 100, z: 21, flip: true, filter: lift() });
+    put(S, VFX + 'vfx_lightning_spear_proj.svg', { x: 395, y: 395, w: 420, ax: .05, ay: .5, rot: -4, z: 30, filter: 'drop-shadow(0 0 18px rgba(200,220,255,.95))' });
+    put(S, VFX + 'vfx_lightning_spear_impact.svg', { x: 830, y: 372, w: 260, ax: .5, ay: .5, z: 31, blend: 'screen' });
+    put(S, VFX + 'vfx_thousand_blades_impact.svg', { x: 960, y: 500, w: 200, ax: .5, ay: .5, z: 31, blend: 'screen' });
+    svg(S, motes(40, 400, 150, 1150, 600, 7, '#CFE0FF', '#FFFFFF'), 35, { blend: 'screen' });
+    // loot flying out
+    [['items/drops/drop_thunder_hawk_blood', 700, 560, 64, -12], ['hub/cur_stone', 620, 520, 52, 10], ['hub/cur_stone', 760, 600, 44, -6], ['hub/cur_stone', 1100, 420, 46, 12], ['items/swords/leg_thunder_hawks_talon', 1075, 285, 92, 14]].forEach(([p, x, y, w, rot], i) => {
+      if (i === 4) put(S, UI + 'kit/rarity/rarity_immortal.svg', { x, y, w: 112, ax: .5, ay: .5, rot, z: 40, filter: 'drop-shadow(0 0 22px #FFB030)' });
+      put(S, UI + p + '.svg', { x, y, w, ax: .5, ay: .5, rot, z: 41, filter: 'drop-shadow(0 0 14px rgba(255,220,120,.9))' }); });
+    dmg(S, '1.28M', 640, 372, 104, '#FFD45A', -8, 70); dmg(S, 'CRIT!', 505, 292, 56, '#FF6A3A', -12, 71);
+    dmg(S, '842K', 1020, 470, 58, '#FFFFFF', 6); dmg(S, '596K', 760, 478, 44, '#FFFFFF', -4);
+    // boss bar
+    const bxc = 480;
+    svg(S, plate(bxc, 168, 380, 50, 'Thunder Hawk', 30, { col: '#FFD45A' })
+      + `<rect x="${bxc - 230}" y="200" width="460" height="24" rx="12" fill="#1A0808" stroke="#2A1008" stroke-width="4"/><rect x="${bxc - 226}" y="204" width="${452 * .37}" height="16" rx="8" fill="#E83A24"/><rect x="${bxc - 226}" y="204" width="${452 * .37}" height="6" rx="3" fill="#FF9A80" opacity=".7"/>`
+      + T(bxc + 210, 219, '37%', 18, { anchor: 'end', font: 'Nunito', fill: '#FFFFFF', drop: false, sw: .2 }), 78);
+    seal(S, '首领', bxc - 210, 170, 52, -8, 79, { glowCol: 'rgba(255,60,30,.6)' });
+    // combat-art medallions
+    const arts = ['art_lightning_spear', 'art_thousand_blades', 'art_flying_sword', 'art_frost_needle'];
+    svg(S, `<rect x="470" y="520" width="510" height="104" rx="52" fill="#140810" opacity=".55"/>` + arts.map((a, i) => { const x = 530 + i * 108, y = 572; return `<circle cx="${x}" cy="${y}" r="42" fill="#1A0A10" opacity=".85"/>${img(UI + 'items/techniques/' + a + '.svg', x - 38, y - 38, 76, 76)}
+      ${i > 1 ? `<circle cx="${x}" cy="${y}" r="40" fill="#000" opacity=".5"/>${T(x, y + 11, i === 2 ? '2s' : '5s', 30, { anchor: 'middle' })}` : `<circle cx="${x}" cy="${y}" r="48" fill="none" stroke="#FFE58A" stroke-width="3" opacity=".8"/>`}
+      <circle cx="${x}" cy="${y}" r="42" fill="none" stroke="#2A1008" stroke-width="8"/><circle cx="${x}" cy="${y}" r="42" fill="none" stroke="#FFD45A" stroke-width="4"/>`; }).join('')
+      + img(UI + 'hub/act_auto.svg', 880, 532, 80, 80) + T(920, 628, 'AUTO', 20, { anchor: 'middle', fill: '#9BE07C' }), 78);
+    hud(S, { lv: 218, power: '12.8M', region: 'region3_thunder_spine' });
+    // outside
+    cloudGround('#E8E0FF', '#B8A8E0', 31);
+    enso(L.bx, 520, 340, '#FFD45A', 5, 12, .85);
+    breakout(CUT + 'f_battle_cutout.png', { x: L.bx + 20, y: 1070, h: 1010, dir: 1, rim: 'rgba(200,230,255,.6)' });
+    mascot(PET + 'p08_s1.png', { x: L.mx, rot: -2 });
+    headline(L.hx, 'Unleash forbidden arts!', 'Slay legendary beasts!', 'gold', '战斗', { limit: 900 });
+  },
+
+  // 4 ------------------------------------------------------------ IDLE / OFFLINE
+  4() {
+    backdrop({ map: 'map03', y: -120, blur: 3, tint: '#081028', tintOp: .2 });
+    const L = layout('R', 1.2), S = L.S;
+    ground(S, 'ground03_moonlit_lake_pavilion', { x: 0, y: -330, w: SW });
+    svg(S, `<rect width="${SW}" height="${SH}" fill="#06081A" opacity=".45"/>`, 4);
+    svg(S, glow(165, 430, 150, '#FFE7A0', .5), 6, { blend: 'screen' });
+    put(S, UI + 'hub/act_auto.svg', { x: 165, y: 420, w: 170, ax: .5, ay: .5, z: 7, filter: 'drop-shadow(0 0 18px rgba(255,220,120,.8))' });
+    svg(S, plate(165, 530, 190, 52, '8h 00m', 32, { col: '#FFE58A' }) + T(165, 585, 'AFK · still cultivating', 18, { anchor: 'middle', font: 'Nunito', fill: '#E8D6B8', sw: .14 }), 8);
+    // the Welcome back panel
+    const px = 330, py = 150, pw = 640, ph = 460, gp = id('pp');
+    svg(S, glow(SW / 2 + 70, 380, 520, '#FFD45A', .5) + rays(SW / 2 + 70, 380, 26, 700, '#FFE7A0', .3, 4), 7, { blend: 'screen' });
+    const cells = [['items/pills/pill_golden_core', 'immortal', '×12'], ['items/swords/great_t3_thunder_hawk', 'heaven', ''], ['items/armor/robe_t4', 'earth', ''], ['items/pills/pill_qi_gathering', 'spirit', '×99'],
+      ['items/armor/ring_t5', 'immortal', ''], ['items/materials/beast_egg', 'heaven', '×3'], ['items/pills/pill_foundation', 'earth', '×40'], ['items/materials/ore_spirit_crystal', 'spirit', '×250']];
+    svg(S, `<defs>${GOLD(gp, py, py + ph)}<linearGradient id="${gp}w" x1="0" y1="${py}" x2="0" y2="${py + ph}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4A2210"/><stop offset="1" stop-color="#1E0A06"/></linearGradient></defs>
+      <rect x="${px + 6}" y="${py + 12}" width="${pw}" height="${ph}" rx="30" fill="#000" opacity=".5"/>
+      <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="30" fill="url(#${gp})" stroke="#2A1008" stroke-width="6"/>
+      <rect x="${px + 12}" y="${py + 12}" width="${pw - 24}" height="${ph - 24}" rx="22" fill="url(#${gp}w)" stroke="#2A1008" stroke-width="3"/>
+      ${plate(px + pw / 2, py + 8, 420, 70, 'Welcome back!', 42, { col: '#FFE58A' })}
+      ${T(px + pw / 2, py + 82, 'You cultivated 8h 00m while away', 22, { anchor: 'middle', font: 'Nunito', fill: '#E8D6B8', sw: .1 })}
+      ${[['hub/cap_qi', '+8.6B', 'Qi', '#9AE8FF'], ['hub/cur_stone', '+12.4M', 'Stones', '#FFFFFF'], ['hub/cur_jade', '+3,280', 'Jade', '#9BE8C4']].map(([ic, v, n, c], i) => { const x = px + 40 + i * 196;
+        return `${pill(x, py + 102, 180, 64, .5)}${img(UI + ic + '.svg', x - 8, py + 96, 74, 74)}${T(x + 120, py + 145, v, 30, { anchor: 'middle', fill: c })}`; }).join('')}
+      ${cells.map(([ic, r, n], i) => { const x = px + 50 + (i % 4) * 140, y = py + 190 + Math.floor(i / 4) * 118;
+        return `${img(UI + 'kit/rarity/rarity_' + r + '.svg', x, y, 106, 106)}${img(UI + ic + '.svg', x + 11, y + 9, 84, 84)}${n ? T(x + 100, y + 100, n, 22, { anchor: 'end', fill: '#FFFFFF' }) : ''}`; }).join('')}
+      ${img(UI + 'kit/controls/btn_secondary.svg', px + 92, py + 418, 200, 66, 'preserveAspectRatio="none"')}${T(px + 192, py + 461, 'Claim', 30, { anchor: 'middle' })}
+      ${img(UI + 'kit/controls/btn_gold.svg', px + 348, py + 412, 230, 76, 'preserveAspectRatio="none"')}${T(px + 463, py + 462, 'Claim ×2', 34, { anchor: 'middle', fill: '#FFFFFF' })}`, 20);
+    // the loot overflowing the panel
+    [['kit/rewards/chest_gold_open', 1070, 470, 190, 8], ['kit/rewards/chest_jade_open', 1050, 270, 130, -10], ['hub/cur_stone', 1010, 180, 70, 14], ['hub/cur_stone', 1100, 590, 60, -8], ['hub/cur_stone', 300, 150, 62, -12],
+      ['items/pills/pill_heaven_earth_qi', 285, 360, 76, 10], ['items/swords/leg_frost_qilin_horn_blade', 1000, 380, 110, 20], ['hub/cur_jade', 990, 610, 58, 6], ['items/pills/pill_profound_qi', 330, 560, 64, -6]].forEach(([p, x, y, w, rot]) =>
+      put(S, UI + p + '.svg', { x, y, w, ax: .5, ay: .5, rot, z: 30, filter: 'drop-shadow(0 0 16px rgba(255,220,120,.85)) drop-shadow(0 6px 6px rgba(0,0,0,.4))' }));
+    svg(S, motes(70, 260, 120, 1150, 640, 9), 32, { blend: 'screen' });
+    dmg(S, '+8.6B Qi!', 175, 250, 46, '#9AE8FF', -6, 40);
+    hud(S, { lv: 186, power: '6.02M', qi: '8.6B', stones: '12.4M', region: 'region2_azure_lake', realm: '筑基' });
+    // outside
+    cloudGround('#E0ECFF', '#9AB0E0', 41);
+    enso(L.bx, 520, 320, '#FFD45A', 9, 12, .8);
+    svg(root, glow(L.bx, 600, 380, '#FFE7A0', .45), 13, { blend: 'screen' });
+    breakout(CUT + 'f_meditate_cutout.png', { x: L.bx + 10, y: 1050, h: 940, dir: -1, rim: 'rgba(255,230,160,.65)' });
+    mascot(PET + 'p04_s1.png', { x: L.mx + 10, flip: true, rot: 3 });
+    headline(L.hx, 'Grow while you sleep!', 'Wake up to endless loot!', 'jade', '闭关', { limit: 900, sealSide: 'right' });
+  },
+
+  // 5 ------------------------------------------------------------ BREAKTHROUGH
+  5() {
+    backdrop({ groundName: 'ground06_thunderstruck_summit', y: -700, blur: 3, tint: '#1A0A2E', tintOp: .25 });
+    svg(root, bolt(1500, -30, 1680, 600, 13, { jag: 80, w: 10 }) + bolt(1850, -30, 1700, 400, 17, { jag: 50, w: 7 }), 4, { blend: 'screen' });
+    const L = layout('L', -1.1), S = L.S;
+    stage(S, 'map15', { x: -30, y: -170, w: 1220 });
+    svg(S, `<rect width="${SW}" height="${SH}" fill="#1A0A2E" opacity=".35"/>`, 4);
+    const vx = 580, vy = 150;
+    svg(S, glow(vx, vy, 420, '#8A5AE8', .7, .45) + [420, 320, 230, 150].map((rx, i) => `<ellipse cx="${vx}" cy="${vy}" rx="${rx}" ry="${rx * .25}" fill="none" stroke="${i % 2 ? '#C8A8FF' : '#7A4AE0'}" stroke-width="${8 - i}" opacity="${.45 + i * .1}" stroke-dasharray="${rx * .9} ${rx * .35}" transform="rotate(${i * 20 - 8} ${vx} ${vy})"/>`).join('')
+      + `<defs><linearGradient id="bm" x1="0" y1="${vy}" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset="1" stop-color="#FFB030" stop-opacity=".1"/></linearGradient><filter id="bmb"><feGaussianBlur stdDeviation="16"/></filter></defs>
+      <path d="M${vx - 50} ${vy} L${vx + 50} ${vy} L${vx + 200} 560 L${vx - 200} 560Z" fill="url(#bm)" filter="url(#bmb)"/>`
+      + bolt(vx - 60, vy, 180, 560, 3, { jag: 60, w: 8 }) + bolt(vx + 60, vy, 1000, 540, 5, { jag: 60, w: 8 }) + bolt(vx, vy + 20, vx + 6, 330, 8, { jag: 20, w: 12, forks: 2, glowCol: '#FFC850', body: '#FFF2B0' })
+      + glow(vx, 400, 220, '#FFD45A', .42) + rays(vx, 380, 30, 700, '#FFE7A0', .26, 6), 6, { blend: 'screen' });
+    put(S, CUT + 'f_meditate_cutout.png', { x: vx, y: 500, h: 320, z: 10, filter: lift('rgba(255,215,120,.8)') });
+    svg(S, glow(vx, 430, 70, '#FFFFFF', .9) + motes(60, 100, 120, 1100, 600, 21), 12, { blend: 'screen' });
+    // the realm plate
+    svg(S, glow(SW / 2, 228, 300, '#FFC850', .5, .3), 20, { blend: 'screen' });
+    svg(S, `<defs><filter id="hsh" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs>` + bigText(SW / 2, 250, 'GOLDEN CORE', 92, ['#FFFFFF', '#FFE58A', '#FFC93A', '#C2650E'], '#4A1606', { depth: 7, sw: .17 })
+      + plate(SW / 2, 290, 300, 46, 'BREAKTHROUGH!', 28, { col: '#FFE58A' }), 30);
+    [['Qi ×3.5', 210, 360, '#9AE8FF', -6], ['Lifespan +500 yrs', 960, 380, '#FFE58A', 5], ['ATK +180%', 930, 470, '#FF9A70', -4]].forEach(([t, x, y, c, r]) => dmg(S, t, x, y, 34, c, r, 31));
+    // the realm seal row
+    const HZ = ['开脉', '凝气', '气海', '筑基', '金丹', '元婴', '化神', '破虚', '大乘', '飞升'];
+    const rowY = 560, xs = HZ.map((_, i) => 150 + i * 92 + (i >= 4 ? 24 : 0) + (i >= 5 ? 24 : 0));
+    svg(S, `<rect x="80" y="${rowY - 64}" width="${SW - 160}" height="128" rx="64" fill="#0A0410" opacity=".6"/><path d="M${xs[0]} ${rowY} H${xs[9]}" stroke="#2A1008" stroke-width="12"/><path d="M${xs[0]} ${rowY} H${xs[4]}" stroke="#FFD45A" stroke-width="6"/><path d="M${xs[4]} ${rowY} H${xs[9]}" stroke="#5A4A60" stroke-width="5"/>`
+      + glow(xs[4], rowY, 170, '#FFD45A', .9), 40, { blend: '' });
+    HZ.forEach((hz, i) => { const big = i === 4; seal(S, hz, xs[i], rowY, big ? 124 : 74, big ? -6 : (i % 2 ? 4 : -4), big ? 46 : 44, { glowCol: big ? 'rgba(255,210,90,.95)' : '', dim: i > 4 }); });
+    svg(S, [5, 6, 7, 8, 9].map((i) => img(UI + 'kit/map/lock_badge.svg', xs[i] + 14, rowY + 8, 30, 30)).join(''), 47);
+    hud(S, { lv: 240, power: '18.9M', region: 'region3_thunder_spine', realm: '金丹', my: .98 });
+    // outside
+    cloudGround('#E6DAFF', '#9A80D0', 51);
+    enso(L.bx, 520, 350, '#FFD45A', 13, 12, .85);
+    svg(root, glow(L.bx, 420, 420, '#FFD45A', .45), 13, { blend: 'screen' });
+    breakout(HERO + 'f_golden_core_cutout.png', { x: L.bx, y: 1070, h: 1010, dir: 1, rim: 'rgba(255,215,120,.7)' });
+    mascot(PET + 'p07_s1.png', { x: L.mx, rot: -5 });
+    headline(L.hx, 'Shatter the heavens!', 'Break through 10 realms!', 'violet', '突破', { limit: 900 });
+  },
+
+  // 6 ------------------------------------------------------------ PETS
+  6() {
+    backdrop({ map: 'map14', y: -260, blur: 3, tint: '#0A2010', tintOp: .12 });
+    const L = layout('R', 1.3), S = L.S;
+    stage(S, 'map14', { x: -40, y: -230, w: 1240 });
+    svg(S, `<rect width="${SW}" height="${SH}" fill="#0A1A10" opacity=".35"/>`, 4);
+    // roster (left): 3 x 3 cards
+    const roster = [['p01_s1', 'heaven', 5], ['p02_s1', 'earth', 4], ['p03_s1', 'spirit', 3], ['p04_s1', 'immortal', 5], ['p07_s1', 'heaven', 4], ['p08_s1', 'immortal', 6], ['B1', 'earth', 3], ['B3', 'spirit', 4], ['m01_mistfox', 'heaven', 5]];
+    const gx = 40, gy = 160;
+    svg(S, `<rect x="${gx - 16}" y="${gy - 16}" width="${3 * 132 + 22}" height="${3 * 140 + 22}" rx="24" fill="#140810" opacity=".72"/><rect x="${gx - 16}" y="${gy - 16}" width="${3 * 132 + 22}" height="${3 * 140 + 22}" rx="24" fill="none" stroke="#FFD45A" stroke-width="2.5" opacity=".6"/>`
+      + roster.map(([p, r, st], i) => { const x = gx + (i % 3) * 132, y = gy + Math.floor(i / 3) * 140;
+        return `${img(UI + 'kit/rarity/rarity_' + r + '.svg', x, y, 118, 118)}${img((p[0] === 'p' ? PET : MON) + p + '.png', x + 10, y + 12, 98, 90)}
+          ${Array.from({ length: Math.min(st, 6) }, (_, k) => img(UI + 'kit/map/star_full.svg', x + 59 - st * 8.5 + k * 17, y + 104, 18, 18)).join('')}`; }).join(''), 20);
+    // evolution showcase (right)
+    const ex = 780;
+    svg(S, glow(ex + 120, 380, 330, '#FFB030', .7) + rays(ex + 120, 380, 28, 520, '#FFE7A0', .35, 8) + motes(50, 480, 150, 1150, 620, 61, '#FF9A30', '#FFF2A0'), 22, { blend: 'screen' });
+    put(S, PET + 'p01_s1.png', { x: 545, y: 470, h: 150, z: 25, filter: lift() });
+    svg(S, [0, 1, 2].map((k) => `<path d="M${640 + k * 34} 360 l26 28 l-26 28" fill="none" stroke="#2A1008" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M${640 + k * 34} 360 l26 28 l-26 28" fill="none" stroke="#FFD45A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="${.5 + k * .25}"/>`).join(''), 26);
+    put(S, MON + 'B2.png', { x: ex + 150, y: 520, h: 330, z: 27, filter: 'drop-shadow(0 0 26px rgba(255,140,40,.9)) drop-shadow(0 16px 16px rgba(0,0,0,.5))' });
+    svg(S, plate(545, 505, 190, 44, 'Spirit Fox', 24) + Array.from({ length: 3 }, (_, k) => img(UI + 'kit/map/star_full.svg', 515 + k * 22, 532, 22, 22)).join('')
+      + plate(ex + 150, 556, 330, 54, 'Blazing Fox Lord', 30, { col: '#FFD45A' }) + Array.from({ length: 6 }, (_, k) => img(UI + 'kit/map/star_full.svg', ex + 150 - 84 + k * 28, 588, 28, 28)).join('')
+      + plate(ex + 40, 170, 240, 50, 'EVOLVE!', 34, { col: '#FFE58A', cords: true }), 40);
+    dmg(S, 'ATK ×8!', 1050, 270, 40, '#FF9A70', 8, 41); dmg(S, 'NEW SKILL', 610, 250, 30, '#9BE07C', -6, 41);
+    hud(S, { lv: 205, power: '9.75M', region: 'region2_azure_lake', realm: '金丹' });
+    // outside
+    cloudGround('#F0FFE8', '#A8D8A0', 61);
+    svg(root, glow(L.bx + 60, 640, 420, '#FFB030', .5) + rays(L.bx + 60, 600, 24, 600, '#FFE7A0', .28, 6), 13, { blend: 'screen' });
+    breakout(PET + 'p01_s1.png', { x: L.bx + 90, y: 1000, h: 680, dir: -1, rim: 'rgba(255,190,110,.7)' });
+    mascot(PET + 'p02_s1.png', { x: L.mx + 10, flip: true, rot: 4 });
+    headline(L.hx, 'Tame spirit beasts!', 'Evolve them into legends!', 'flame', '灵兽', { limit: 900, sealSide: 'right' });
+  },
+
+  // 7 ------------------------------------------------------------ LIFE SKILLS
+  7() {
+    backdrop({ map: 'map11', y: -300, blur: 3, tint: '#081830', tintOp: .1 });
+    const L = layout('L', -1.2), S = L.S;
+    const cut = [[0, .38, .30], [.38, .30, .70, .62], [.70, .62, 1]];
+    const panel = (poly, z) => { const P = el(S, 'div', '', z); P.__w = SW; P.__h = SH; Object.assign(P.style, { left: 0, top: 0, width: SW + 'px', height: SH + 'px', clipPath: `polygon(${poly})` }); return P; };
+    const A = panel(`0 0, ${SW * .40}px 0, ${SW * .32}px ${SH}px, 0 ${SH}px`, 1);
+    const Bm = panel(`${SW * .40}px 0, ${SW * .71}px 0, ${SW * .63}px ${SH}px, ${SW * .32}px ${SH}px`, 2);
+    const C = panel(`${SW * .71}px 0, ${SW}px 0, ${SW}px ${SH}px, ${SW * .63}px ${SH}px`, 3);
+    // A fishing
+    stage(A, 'map11', { x: -300, y: -260, w: 1200 });
+    put(A, HERO + 'f_mortal_meditate_cutout.png', { x: 120, y: 600, h: 250, z: 10, filter: lift() });
+    put(A, UI + 'items/pills/rod_spirit_crystal.svg', { x: 172, y: 548, w: 210, ax: .12, ay: .88, rot: -4, z: 11, filter: 'drop-shadow(0 4px 4px rgba(0,0,0,.4))' });
+    svg(A, `<path d="M336 372 Q346 420 340 486" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".95"/>`, 12);
+    const sr = rng(5); let spl = ''; for (let i = 0; i < 16; i++) { const a = -Math.PI * (.1 + sr() * .8), d = 30 + sr() * 60; spl += `<circle cx="${(330 + Math.cos(a) * d * .8).toFixed(0)}" cy="${(500 + Math.sin(a) * d * .8).toFixed(0)}" r="${(3 + sr() * 6).toFixed(1)}" fill="#FFFFFF" opacity=".85"/>`; }
+    svg(A, glow(330, 495, 100, '#FFFFFF', .55) + `<ellipse cx="330" cy="505" rx="62" ry="13" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".8"/>` + spl, 12, { blend: 'screen' });
+    put(A, UI + 'items/materials/fish_jade_koi.svg', { x: 285, y: 432, w: 130, ax: .5, ay: .5, rot: -28, z: 13, filter: 'drop-shadow(0 0 16px rgba(160,255,220,.9))' });
+    svg(A, `<g>${pill(40, 170, 330, 96, .82)}${img(UI + 'items/materials/fish_jade_koi.svg', 46, 168, 100, 100)}${T(150, 210, 'Jade Koi', 30, { fill: '#9BE8C4' })}${T(150, 248, '124 cm!', 32, { fill: '#FFD45A' })}</g>`
+      + plate(205, 160, 200, 40, 'NEW RECORD', 22, { col: '#FF9A70' }), 30);
+    // B alchemy
+    stage(Bm, 'dun04', { x: 230, y: -250, w: 1000, filter: 'brightness(.75)' });
+    svg(Bm, glow(600, 420, 260, '#FF9A30', .7) + rays(600, 400, 20, 420, '#FFE7A0', .3, 3), 5, { blend: 'screen' });
+    put(Bm, UI + 'hub/alchemy.svg', { x: 600, y: 590, w: 300, z: 10, filter: 'drop-shadow(0 0 24px rgba(255,170,60,.8))' });
+    [['pill_golden_core', 545, 290, 70, -12], ['pill_dragon_pulse', 675, 265, 64, 14], ['pill_surging_qi', 610, 235, 54, 0], ['pill_heaven_earth_qi', 715, 345, 54, 8]].forEach(([p, x, y, w, r]) =>
+      put(Bm, UI + 'items/pills/' + p + '.svg', { x, y, w, ax: .5, ay: .5, rot: r, z: 12, filter: 'drop-shadow(0 0 14px rgba(255,230,140,.95))' }));
+    svg(Bm, motes(30, 450, 150, 780, 480, 71, '#FFB030', '#FFF2A0'), 14, { blend: 'screen' });
+    svg(Bm, plate(615, 178, 250, 44, 'Perfect brew!', 26, { col: '#FFE58A' }), 30);
+    // C forging
+    ground(C, 'ground13_volcano_crater_forge', { x: 700, y: -560, w: 500 });
+    svg(C, glow(960, 420, 300, '#FF6A20', .8), 5, { blend: 'screen' });
+    put(C, UI + 'screens/skill_forging.svg', { x: 975, y: 535, w: 230, z: 10, filter: 'drop-shadow(0 0 20px rgba(255,140,40,.8))' });
+    put(C, UI + 'items/swords/jian_t5_starsilver.svg', { x: 990, y: 285, w: 190, ax: .5, ay: .5, rot: -35, z: 12, filter: 'drop-shadow(0 0 22px rgba(190,220,255,.95))' });
+    const r = rng(77); let sp = ''; for (let i = 0; i < 40; i++) { const a = -Math.PI * (.1 + r() * .8), r0 = 20 + r() * 60, Ln = 30 + r() * 90, x0 = 960 + r0 * Math.cos(a), y0 = 470 + r0 * Math.sin(a);
+      sp += `<path d="M${x0.toFixed(0)} ${y0.toFixed(0)} l${(Ln * Math.cos(a)).toFixed(0)} ${(Ln * Math.sin(a)).toFixed(0)}" stroke="#FFD890" stroke-width="${(1.5 + r() * 3).toFixed(1)}" stroke-linecap="round" opacity="${(.5 + r() * .5).toFixed(2)}"/>`; }
+    svg(C, sp, 13, { blend: 'screen' });
+    svg(C, plate(985, 178, 220, 44, '+10 Heaven', 26, { col: '#D6BEFF' }), 30);
+    // dividers
+    svg(S, [[.40, .32], [.71, .63]].map(([a, b]) => `<path d="M${SW * a} -10 L${SW * b} ${SH + 10}" stroke="#2A1008" stroke-width="16"/><path d="M${SW * a} -10 L${SW * b} ${SH + 10}" stroke="#FFD45A" stroke-width="7"/>`).join(''), 50);
+    // the skill bar
+    const sk = [['items/pills/rod_spirit_crystal', 'Fishing', 87], ['hub/alchemy', 'Alchemy', 64], ['screens/skill_forging', 'Forging', 72], ['screens/skill_cooking', 'Cooking', 55], ['items/drops/pickaxe_starsilver', 'Mining', 90], ['items/drops/axe_spirit_crystal', 'Woodcut', 48], ['items/materials/herb_spirit_grass', 'Farming', 61]];
+    const bx0 = 450;
+    svg(S, `<rect x="${bx0 - 18}" y="${SH - 118}" width="${sk.length * 92 + 36}" height="104" rx="26" fill="#140810" opacity=".82"/><rect x="${bx0 - 18}" y="${SH - 118}" width="${sk.length * 92 + 36}" height="104" rx="26" fill="none" stroke="#FFD45A" stroke-width="3" opacity=".7"/>`
+      + sk.map(([ic, n, lv], i) => { const x = bx0 + i * 92, y = SH - 108, on = i === 0;
+        return `<rect x="${x}" y="${y}" width="84" height="84" rx="16" fill="${on ? '#6A4A10' : '#2A1418'}" stroke="${on ? '#FFE58A' : '#5A3A2A'}" stroke-width="${on ? 4 : 2.5}"/>${img(UI + ic + '.svg', x + 8, y + 6, 68, 68)}
+          ${pill(x + 34, y + 60, 54, 26, .9)}${T(x + 61, y + 80, String(lv), 19, { anchor: 'middle', fill: '#FFE58A', drop: false })}`; }).join(''), 60);
+    hud(S, { lv: 197, power: '7.31M', region: 'region2_azure_lake', realm: '筑基', name: 'Lin Feng', male: true });
+    // outside
+    cloudGround('#E8F6FF', '#90C4E8', 71);
+    enso(L.bx - 40, 540, 330, '#FFD45A', 23, 12, .8);
+    breakout(HERO + 'm_stand_cutout.png', { x: L.bx - 80, y: 1070, h: 1000, dir: 1, rim: 'rgba(200,230,255,.6)' });
+    mascot(PET + 'p03_s1.png', { x: L.mx, rot: -4 });
+    headline(L.hx, 'Fish, brew & forge!', '7 life skills to master!', 'azure', '百艺', { limit: 900 });
+  },
+
+  // 8 ------------------------------------------------------------ SECTS / WORLD BOSS
+  8() {
+    backdrop({ map: 'map16', y: -260, blur: 3, tint: '#060A20', tintOp: .2 });
+    const L = layout('R', 1.2), S = L.S;
+    stage(S, 'map16', { x: -40, y: -230, w: 1240 });
+    svg(S, `<rect width="${SW}" height="${SH}" fill="#0A0620" opacity=".3"/>` + glow(860, 380, 420, '#6A4AE0', .45) + speed(860, 400, 80, 260, '#FFFFFF', .15, 8), 4, { blend: 'screen' });
+    put(S, MON + 'm16_leviathan.png', { x: 880, y: 620, h: 470, z: 10, filter: 'drop-shadow(0 0 40px rgba(120,90,255,.7)) drop-shadow(0 20px 20px rgba(0,0,0,.5))' });
+    // the sect, facing the boss
+    const crew = [['m02_swordsman', 210, 600, 190, 'Bo Feng'], ['m11_tidepriest', 80, 560, 210, 'Elder Shen'], ['m08_witch', 330, 548, 200, 'Mei Xue'], ['m12_monk', 450, 610, 180, 'Kong Ming'], ['m02_archer', 120, 650, 160, '']];
+    crew.forEach(([m, x, y, h], i) => put(S, MON + m + '.png', { x, y, h, flip: true, z: 20 + i, filter: lift('rgba(200,220,255,.4)') }));
+    put(S, HERO + 'f_battle_empty_cutout.png', { x: 570, y: 640, h: 250, z: 26, filter: lift('rgba(255,225,150,.6)') });
+    // everything converging on it
+    put(S, VFX + 'vfx_flying_sword_proj.svg', { x: 400, y: 440, w: 300, ax: .1, ay: .5, rot: -14, z: 30, filter: 'drop-shadow(0 0 14px rgba(200,235,255,.9))' });
+    put(S, VFX + 'vfx_frost_needle_proj.svg', { x: 330, y: 400, w: 320, ax: .05, ay: .5, rot: -6, z: 30, filter: 'drop-shadow(0 0 14px rgba(160,220,255,.9))' });
+    put(S, VFX + 'vfx_lightning_spear_proj.svg', { x: 560, y: 450, w: 260, ax: .05, ay: .5, rot: -22, z: 30, filter: 'drop-shadow(0 0 14px rgba(200,200,255,.9))' });
+    put(S, VFX + 'vfx_star_sea_torrent_impact.svg', { x: 760, y: 420, w: 260, ax: .5, ay: .5, z: 31, blend: 'screen' });
+    put(S, VFX + 'vfx_demon_flame_impact.svg', { x: 930, y: 500, w: 200, ax: .5, ay: .5, z: 31, blend: 'screen' });
+    dmg(S, '4.62B', 790, 345, 92, '#FFD45A', -6, 70); dmg(S, '918M', 1010, 440, 50, '#FFFFFF', 6); dmg(S, '1.2B', 640, 460, 46, '#FFFFFF', -4);
+    // sect banner, chat bubbles
+    const gb = id('sb');
+    svg(S, `<defs><linearGradient id="${gb}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8301C"/><stop offset="1" stop-color="#8A1008"/></linearGradient></defs>
+      <g transform="translate(36 150)"><rect x="-8" y="-8" width="132" height="16" rx="8" fill="#FFD45A" stroke="#2A1008" stroke-width="4"/>
+      <path d="M8 6 H108 V230 L58 200 L8 230Z" fill="url(#${gb})" stroke="#2A1008" stroke-width="5" stroke-linejoin="round"/><path d="M18 14 H98 V214 L58 190 L18 214Z" fill="none" stroke="#FFD45A" stroke-width="2.5" opacity=".8"/>
+      <text x="58" y="96" text-anchor="middle" font-family="'Ma Shan Zheng'" font-size="70" fill="#FFE7A0">青</text><text x="58" y="168" text-anchor="middle" font-family="'Ma Shan Zheng'" font-size="70" fill="#FFE7A0">云</text></g>`
+      + plate(260, 172, 220, 40, 'Azure Cloud Sect', 22, { col: '#FFE58A' })
+      + `<g transform="translate(250 312)"><rect x="-120" y="-34" width="240" height="56" rx="22" fill="#FFF8E8" stroke="#2A1008" stroke-width="4"/><path d="M-10 20 L4 42 L14 20Z" fill="#FFF8E8" stroke="#2A1008" stroke-width="4" stroke-linejoin="round"/><rect x="-14" y="16" width="32" height="8" fill="#FFF8E8"/>${T(0, 3, 'All in, sect!', 26, { anchor: 'middle', fill: '#2A1008', stroke: '#FFF8E8', sw: 0, drop: false, font: 'Nunito' })}</g>`
+      + `<g transform="translate(520 360)"><rect x="-100" y="-34" width="200" height="56" rx="22" fill="#FFF8E8" stroke="#2A1008" stroke-width="4"/><path d="M0 20 L10 42 L22 20Z" fill="#FFF8E8" stroke="#2A1008" stroke-width="4" stroke-linejoin="round"/><rect x="-4" y="16" width="32" height="8" fill="#FFF8E8"/>${T(0, 3, 'Heal up! ♥', 26, { anchor: 'middle', fill: '#C21E10', stroke: '#FFF8E8', sw: 0, drop: false, font: 'Nunito' })}</g>`, 60);
+    // world boss bar + ranking
+    svg(S, plate(SW / 2 + 140, 160, 520, 50, 'Star-Eater Leviathan', 28, { col: '#D6BEFF' })
+      + `<rect x="${SW / 2 - 120}" y="192" width="520" height="24" rx="12" fill="#1A0808" stroke="#2A1008" stroke-width="4"/><rect x="${SW / 2 - 116}" y="196" width="${512 * .41}" height="16" rx="8" fill="#9A5AFF"/><rect x="${SW / 2 - 116}" y="196" width="${512 * .41}" height="6" rx="3" fill="#E0C8FF" opacity=".7"/>`
+      + T(SW / 2 + 140, 244, '2,846 cultivators fighting', 22, { anchor: 'middle', font: 'Nunito', fill: '#FFFFFF', sw: .14 })
+      + `${pill(SW - 300, 470, 270, 150, .78)}` + T(SW - 165, 505, 'Sect damage', 22, { anchor: 'middle', font: 'Nunito', fill: '#FFE58A', sw: .1 })
+      + [['1', 'Azure Cloud', '84.2B', '#FFD45A'], ['2', 'Crimson Lotus', '61.7B', '#E8E8F0'], ['3', 'Iron Mountain', '40.3B', '#E8A870']].map(([n, s, v, c], i) => T(SW - 280, 540 + i * 30, `${n}. ${s}`, 20, { font: 'Nunito', fill: c, sw: .1 }) + T(SW - 50, 540 + i * 30, v, 20, { anchor: 'end', fill: '#FFFFFF', sw: .1 })).join(''), 78);
+    seal(S, '世界', SW / 2 - 150, 162, 56, -8, 79, { glowCol: 'rgba(150,90,255,.6)' });
+    hud(S, { lv: 342, power: '96.4M', qi: '1.2T', stones: '88.1M', jade: '24,610', region: 'region6_shattered_void', realm: '破虚', name: 'Lin Feng', male: true });
+    // outside
+    cloudGround('#E0E4FF', '#8A90D0', 81);
+    enso(L.bx, 540, 340, '#FFD45A', 31, 12, .8);
+    breakout(CUT + 'm_battle_cutout.png', { x: L.bx + 10, y: 1070, h: 1010, dir: -1, rim: 'rgba(200,220,255,.6)' });
+    mascot(PET + 'p01_s1.png', { x: L.mx + 10, flip: true, rot: 4 });
+    headline(L.hx, 'Found your own sect!', 'Raid world bosses together!', 'gold', '宗门', { limit: 900, sealSide: 'right' });
+  },
+};
+
+const HZALL = '修仙重生战斗闭关突破灵兽百艺宗门开脉凝气海筑基金丹元婴化神破虚大乘飞升首领世界青云';
+Promise.all([document.fonts.load('800 100px "Baloo 2"'), document.fonts.load('800 30px "Nunito"'), document.fonts.load('50px "Ma Shan Zheng"', HZALL)]).then(() => {
+  FR[N]();
+  if (q.get('grid')) svg(root, Array.from({ length: 20 }, (_, i) => `<path d="M0 ${i * 100}H1920M${i * 100} 0V1080" stroke="#0F0" stroke-width="1" opacity=".5"/><text x="${i * 100 + 4}" y="14" fill="#0F0" font-size="14">${i * 100}</text><text x="4" y="${i * 100 + 14}" fill="#0F0" font-size="14">${i * 100}</text>`).join(''), 999);
+  return Promise.all(waits);
+}).then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>
