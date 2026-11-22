@@ -124,7 +124,7 @@ GoRouter buildRouter(GameController g) {
                 tab: QuestTab.values.firstWhere((x) => x.name == s.uri.queryParameters['tab'], orElse: () => QuestTab.daily)))),
             GoRoute(path: '/achievements', pageBuilder: (c, s) => FadeRisePage(child: F54Quests(g, tab: QuestTab.honours))),
             GoRoute(path: '/ranks', pageBuilder: (c, s) => FadeRisePage(child: F56Leaderboards(g, key: ValueKey(s.uri.toString()),
-                tab: s.uri.queryParameters['tab']))), // ?tab=realm|power|tower
+                tab: s.uri.queryParameters['tab'], naming: s.uri.queryParameters['name'] == '1'))), // ?tab=realm|power|tower, &name=1 the name sheet
             GoRoute(path: '/mail', pageBuilder: (c, s) => FadeRisePage(child: F68Mail(g))),
             GoRoute(path: '/routine', pageBuilder: (c, s) => FadeRisePage(child: F60Routine(g))),
             // Shell (F50-F67): shop tabs, settings, character creation on a fresh save

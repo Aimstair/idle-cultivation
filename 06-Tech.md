@@ -56,7 +56,8 @@
 - **Migrations:** each version bump has a migration step. Never break old saves.
 - **Cloud save (v1.0):** Supabase Auth (Google sign-in at the Play launch, Apple sign-in added with the iOS release, or guest upgraded later). Saves are uploaded periodically. On conflict, a "choose save" prompt.
 - **Server validation:**
-  - **Leaderboard** submissions go through an Edge Function. It checks progression against the server clock and the maximum possible rates, and rejects impossible growth.
+  - **Leaderboard** submissions ride on the cloud save (built 2026-11-23, `game/tool/supabase/002_leaderboards.sql`, no Edge Function). Every upload calls the Postgres function `submit_save`. It always stores the save, then checks the save's summary (realm, best realm, combat power, Trial Tower floor, play time) against the player's last accepted summary and the server clock. The limits come from the game's balance: `lib/core/rules/leaderboard_rules.dart` generates `003_leaderboard_rules.g.sql`, and a test fails when the two drift apart. An implausible summary is flagged and never reaches a board. After 3 flagged episodes the player is shadow-banned from the boards. Setup: `game/tool/supabase/USER-STEPS.md`.
+  - Not built yet: re-running Trial Tower fights on the server, which needs the Dart sim on the server. Until then the tower check is a power bound (floor power ×1.08 per floor).
   - Offline time is validated against server time when online.
 - **Marketplace (future):** trades are Postgres transactions with row-level security. Traded items live server-side.
 

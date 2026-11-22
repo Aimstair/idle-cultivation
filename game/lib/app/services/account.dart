@@ -1,7 +1,8 @@
 // Account + cloud save (M1-PLAN §4): Supabase anonymous auth on first launch, optional Google link,
-// one `saves` row per player (schema: tool/supabase/schema.sql, RLS = own row only), in-app account
-// deletion (Play policy). Keys arrive through --dart-define-from-file=env/<flavor>.json (git-ignored);
-// without them (web captures, tests, a build made without the file) everything here is a no-op and the
+// one `saves` row per player (tool/supabase/001_cloud_save.sql, RLS = own row only), in-app account
+// deletion (Play policy). Uploads go through `submit_save` (002_leaderboards.sql), which stores the save
+// and checks its summary for the leaderboards (services/leaderboard.dart). Keys arrive through
+// --dart-define-from-file=env/<flavor>.json (git-ignored); without them (web captures, tests, a build made without the file) everything here is a no-op and the
 // game plays local-only exactly as before.
 //
 // Sync rules:
@@ -14,6 +15,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'leaderboard.dart';
 import 'telemetry.dart';
 
 const _url = String.fromEnvironment('SUPABASE_URL');
@@ -37,7 +39,10 @@ class CloudSave {
 class SaveMeta {
   final int version, realm, level, rebirths;
   final double playSeconds;
-  const SaveMeta({required this.version, required this.realm, required this.level, required this.rebirths, required this.playSeconds});
+  /// The leaderboard summary ([lbSummary]): checked by the server before it reaches a board.
+  final Map<String, Object?> summary;
+  const SaveMeta({required this.version, required this.realm, required this.level, required this.rebirths, required this.playSeconds,
+      this.summary = const {}});
 }
 
 class Account extends ChangeNotifier {
@@ -64,6 +69,7 @@ class Account extends ChangeNotifier {
     try {
       await Supabase.initialize(url: _url, publishableKey: _key);
       _on = true;
+      Leaderboards.i.backend = SupabaseLbBackend();
     } catch (e, st) {
       Telemetry.nonFatal(e, st, 'supabase init');
       return;
@@ -112,6 +118,32 @@ class Account extends ChangeNotifier {
     if (!await ensureSignedIn()) return;
     _sending = true;
     try {
+      await _upload(data, m);
+      if (identical(_pending, data)) _pending = null;
+      lastSyncMs = DateTime.now().millisecondsSinceEpoch;
+      syncError = false;
+    } catch (e, st) {
+      syncError = true;
+      Telemetry.nonFatal(e, st, 'cloud save upload');
+    } finally {
+      _sending = false;
+      notifyListeners();
+    }
+  }
+
+  /// `submit_save` stores the save and checks the summary for the boards; before 002_leaderboards.sql is
+  /// applied (no such function: PGRST202) the save goes straight into the table as in M1.
+  Future<void> _upload(String data, SaveMeta m) async {
+    final summary = {
+      'realm': m.realm, 'level': m.level, 'rebirths': m.rebirths, 'play': m.playSeconds, // the save's columns
+      ...m.summary,
+    };
+    try {
+      final res = await _db.rpc('submit_save',
+          params: {'p_data': data, 'p_version': m.version, 'p_device': defaultTargetPlatform.name, 'p_summary': summary});
+      Leaderboards.i.onSubmitted(res);
+    } on PostgrestException catch (e) {
+      if (e.code != 'PGRST202') rethrow;
       await _db.from('saves').upsert({
         'user_id': user!.id,
         'data': data,
@@ -123,15 +155,7 @@ class Account extends ChangeNotifier {
         'device': defaultTargetPlatform.name,
         'updated_at': DateTime.now().toUtc().toIso8601String(),
       });
-      if (identical(_pending, data)) _pending = null;
-      lastSyncMs = DateTime.now().millisecondsSinceEpoch;
-      syncError = false;
-    } catch (e, st) {
-      syncError = true;
-      Telemetry.nonFatal(e, st, 'cloud save upload');
-    } finally {
-      _sending = false;
-      notifyListeners();
+      Leaderboards.i.onSubmitted({'status': 'unranked'});
     }
   }
 
@@ -188,6 +212,7 @@ class Account extends ChangeNotifier {
       if (e.code == 'identity_already_exists' || e.message.toLowerCase().contains('already')) {
         try {
           await _db.auth.signInWithIdToken(provider: OAuthProvider.google, idToken: token);
+          unawaited(Leaderboards.i.clear()); // another player's boards from here on
           existing = await fetch();
           notifyListeners();
           return existing == null ? LinkResult.linked : LinkResult.existingSave;
@@ -219,6 +244,7 @@ class Account extends ChangeNotifier {
         if (_gInit) await GoogleSignIn.instance.signOut();
       } catch (_) {}
       lastSyncMs = 0;
+      unawaited(Leaderboards.i.clear());
       notifyListeners();
       unawaited(ensureSignedIn()); // a fresh guest account for the fresh start
       return true;

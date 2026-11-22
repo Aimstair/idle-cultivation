@@ -1,8 +1,9 @@
--- Idle Cultivation: cloud save + account deletion (M1-PLAN §4).
--- Paste into Supabase -> SQL Editor -> Run. Safe to run again (idempotent).
+-- Idle Cultivation: cloud save + account deletion (M1-PLAN §4). Formerly schema.sql.
+-- Paste into Supabase -> SQL Editor -> Run. Safe to run again (idempotent). Then 002 and 003 (USER-STEPS.md).
 --
 -- One row per player (anonymous or Google-linked auth user). Row Level Security: a player can only
--- read and write their own row. Deleting the auth user deletes the save (on delete cascade).
+-- read and write their own row (002_leaderboards.sql then closes direct writes: uploads go through
+-- submit_save). Deleting the auth user deletes the save (on delete cascade).
 
 create table if not exists public.saves (
   user_id      uuid primary key references auth.users (id) on delete cascade,

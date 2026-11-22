@@ -6555,11 +6555,11 @@ abstract class L10n {
   /// **'Ranks'**
   String get rkTitle;
 
-  /// F56 scope chip (no online ranks yet)
+  /// F56 scope chip
   ///
   /// In en, this message translates to:
-  /// **'Local'**
-  String get rkLocal;
+  /// **'Global'**
+  String get rkGlobal;
 
   /// F56 tab
   ///
@@ -6579,17 +6579,47 @@ abstract class L10n {
   /// **'Trial Tower'**
   String get rkTabTower;
 
-  /// F56 season strip, first part
+  /// F56 season strip (Power), first part
   ///
   /// In en, this message translates to:
-  /// **'Offline sample'**
-  String get rkSampleLine;
+  /// **'Season {n}'**
+  String rkSeason(String n);
 
-  /// F56 season strip, second part
+  /// F56 season strip (Power), second part
   ///
   /// In en, this message translates to:
-  /// **'· online ranks soon'**
-  String get rkSampleWhen;
+  /// **'· ends in {time}'**
+  String rkEndsIn(String time);
+
+  /// F56 season strip (Trial Tower), first part
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rkThisWeek;
+
+  /// F56 season strip (Trial Tower), second part
+  ///
+  /// In en, this message translates to:
+  /// **'· resets in {time}'**
+  String rkResetsIn(String time);
+
+  /// F56 season strip (Realm)
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get rkAllTime;
+
+  /// F56 season strip (Realm), second part
+  ///
+  /// In en, this message translates to:
+  /// **'· highest realm reached'**
+  String get rkAllTimeSub;
+
+  /// F56 season strip: showing the last ranks fetched, the server can't be reached
+  ///
+  /// In en, this message translates to:
+  /// **'· offline'**
+  String get rkOfflineTag;
 
   /// F56 season rewards
   ///
@@ -6597,11 +6627,17 @@ abstract class L10n {
   /// **'Top 100: title frame + <j>Jade ×{a}</j> · Top 1,000: <j>Jade ×{b}</j>'**
   String rkRewards(String a, String b);
 
-  /// F56 label on sample rows
+  /// F56 rewards (Realm board)
   ///
   /// In en, this message translates to:
-  /// **'SAMPLE'**
-  String get rkSample;
+  /// **'Top 100: title frame'**
+  String get rkRewardsRealm;
+
+  /// F56 rewards (Trial Tower board)
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10: <j>Tower Lord frame</j> · Top 100: Tower Lord title'**
+  String get rkRewardsTower;
 
   /// F56 own row
   ///
@@ -6624,20 +6660,122 @@ abstract class L10n {
   /// F56 footer
   ///
   /// In en, this message translates to:
-  /// **'Sample ranks: online ranks come from cloud-validated saves and arrive with cloud save. Friends filter arrives with Sects.'**
+  /// **'Ranks come from cloud-validated saves only. Friends filter arrives with Sects.'**
   String get rkFooter;
 
-  /// F56 tower tab empty state
+  /// F56 while the first ranks load
   ///
   /// In en, this message translates to:
-  /// **'No Trial Tower ranks yet'**
-  String get rkTowerEmpty;
+  /// **'Reading the Heavenly Ranks…'**
+  String get rkLoading;
 
-  /// F56 tower tab empty state
+  /// F56 while the first ranks load
   ///
   /// In en, this message translates to:
-  /// **'Your best floor is shown below; online tower ranks arrive with cloud save.'**
-  String get rkTowerEmptySub;
+  /// **'Your own score is below.'**
+  String get rkLoadingSub;
+
+  /// F56 without a server or network
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks need a connection'**
+  String get rkOffline;
+
+  /// F56 without a server or network
+  ///
+  /// In en, this message translates to:
+  /// **'Your own score is below. The boards load when you are online.'**
+  String get rkOfflineSub;
+
+  /// F56 empty board
+  ///
+  /// In en, this message translates to:
+  /// **'No one is ranked yet'**
+  String get rkEmpty;
+
+  /// F56 empty board
+  ///
+  /// In en, this message translates to:
+  /// **'Your next cloud save puts you on this board.'**
+  String get rkEmptySub;
+
+  /// F56 empty Trial Tower board
+  ///
+  /// In en, this message translates to:
+  /// **'Clear a floor this week; your next cloud save ranks you.'**
+  String get rkEmptyTowerSub;
+
+  /// F56 own row: the last upload was flagged by the server's plausibility check and is re-checked on the next one
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your latest progress'**
+  String get rkPending;
+
+  /// F56 own row: the server refused the name (others see Cultivator XXXX)
+  ///
+  /// In en, this message translates to:
+  /// **'Name hidden · tap to change'**
+  String get rkNameHidden;
+
+  /// Accessibility, F56 own row
+  ///
+  /// In en, this message translates to:
+  /// **'Your rank: {rank}, {score}. Tap to change your name on the ranks.'**
+  String rkYouLabel(String rank, String score);
+
+  /// F56 name sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Your name on the ranks'**
+  String get rkNameTitle;
+
+  /// F56 name sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Your cultivator\'s name, shown on every board: 2 to 16 letters (spaces, \' and - allowed).'**
+  String get rkNameSub;
+
+  /// F56 name sheet, accessibility label of the field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get rkNameField;
+
+  /// F56 name sheet button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get rkNameSave;
+
+  /// F56 name sheet button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rkNameCancel;
+
+  /// F56 name sheet error
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 16 letters, please'**
+  String get rkNameErrLength;
+
+  /// F56 name sheet error
+  ///
+  /// In en, this message translates to:
+  /// **'Letters, spaces, \' and - only'**
+  String get rkNameErrChars;
+
+  /// F56 name sheet error (server word list)
+  ///
+  /// In en, this message translates to:
+  /// **'That name can\'t be shown on the ranks'**
+  String get rkNameErrBlocked;
+
+  /// F56 name sheet error (no connection)
+  ///
+  /// In en, this message translates to:
+  /// **'The Heavens can\'t be reached. Try again later.'**
+  String get rkNameErrOffline;
 
   /// F56 tower score
   ///

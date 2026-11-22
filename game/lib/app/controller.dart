@@ -36,6 +36,7 @@ import 'ui/screens/f09_breakthrough.dart' show btRunOwnedEvents;
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
 import 'services/account.dart';
+import 'services/leaderboard.dart' show lbSummary;
 import 'services/rewarded_ad.dart' as rewarded;
 import 'services/store.dart';
 import 'services/notifications.dart';
@@ -254,6 +255,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     'F35': 'cosm:F35', 'F58': 'cosm:F58', 'F59': 'cosm:F59', 'F57L': 'cosm:F57L',
     // M2 quests, honours, ranks and mail (ui/vm/quests_fixture.dart)
     'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
+    // F56 Ranks: the Realm and Trial Tower tabs, the offline state and the name sheet (vm/quests_fixture.dart)
+    'F56R': 'q:F56R', 'F56T': 'q:F56T', 'F56O': 'q:F56O', 'F56N': 'q:F56N',
   };
 
   /// Tests only: load the board fixture `?board=[board]` loads (test/app/board_layout_test.dart).
@@ -644,7 +647,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
     // cloud copy, at most once a minute (services/account.dart)
     Account.i.queueUpload(text, SaveMeta(version: SaveCodec.version, realm: state.realm, level: state.level,
-        rebirths: state.rebirths, playSeconds: state.playSeconds));
+        rebirths: state.rebirths, playSeconds: state.playSeconds, summary: Account.i.enabled ? lbSummary(sim) : const {}));
   }
 
   /// Mirrors what the store says the player owns into the save (launch, resume); no-op offline / dev fake.

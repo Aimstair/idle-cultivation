@@ -55,8 +55,8 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [ ] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added)
 - [ ] Dungeons 2–3, Sweep
 - [ ] Daily quests, weekly chest, achievements
-- [ ] Cloud save + backend (accounts, server-validated saves)
-- [ ] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events)
+- [x] Cloud save + backend (accounts, server-validated saves). Built 2026-11-23: `submit_save` stores every upload and validates its summary. The user applies `game/tool/supabase/USER-STEPS.md`
+- [x] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events "As built"). Built 2026-11-23. Later: server re-sim of tower fights, automatic reward payout
 - [ ] Story: opening cutscene, Memory Fragments journal, main-quest story text (realms 1–8)
 - [ ] Cosmetics shop: robe dyes, robe sets, auras, sword trails, portrait frames + name plates (see 05-Monetization); pet skins and Hub themes later in M2
 - [ ] **Launch event "Opening of the Mountain Gate"** (开山大典), 2 weeks from launch: Lanterns, event shop, four "Never returns" cosmetics (see content/13-Sect-Events)
