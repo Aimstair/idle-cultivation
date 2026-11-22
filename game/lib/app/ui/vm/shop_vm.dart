@@ -63,7 +63,10 @@ abstract final class ShopActions {
       return false;
     }
     final earned = g.sim.adsInstant || await Ads.current.show(placement);
-    if (!earned) return false;
+    if (!earned) {
+      if (Ads.current.lastUnavailable) _row(g, t.shAdNone, icon: 'error');
+      return false;
+    }
     late GrantResult r;
     g.act((s) => r = s.grantAd(placement), sfx: 'ui_claim');
     if (r.ok) {

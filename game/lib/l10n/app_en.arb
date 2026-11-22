@@ -4411,5 +4411,7 @@
   "seDeleteFailed": "Could not reach the server. Try again when online.",
   "@seDeleteFailed": {"description": "F67 account (cloud save, delete account)"},
   "seCancel": "Cancel",
-  "@seCancel": {"description": "F67 account (cloud save, delete account)"}
+  "@seCancel": {"description": "F67 account (cloud save, delete account)"},
+  "shAdNone": "No ad available right now. Try again soon.",
+  "@shAdNone": {"description": "Lane row when a rewarded ad could not load (no fill, offline, no consent)"}
 }

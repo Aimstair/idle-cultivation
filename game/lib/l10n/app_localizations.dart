@@ -13376,6 +13376,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get seCancel;
+
+  /// Lane row when a rewarded ad could not load (no fill, offline, no consent)
+  ///
+  /// In en, this message translates to:
+  /// **'No ad available right now. Try again soon.'**
+  String get shAdNone;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -8696,4 +8696,7 @@ class L10nEn extends L10n {
 
   @override
   String get seCancel => 'Cancel';
+
+  @override
+  String get shAdNone => 'No ad available right now. Try again soon.';
 }

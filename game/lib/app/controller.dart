@@ -32,6 +32,7 @@ import 'ui/vm/arc_fixture.dart';
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
 import 'services/account.dart';
+import 'services/rewarded_ad.dart' as rewarded;
 import 'services/store.dart';
 import 'services/telemetry.dart';
 
@@ -113,6 +114,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     _ticker = vsync.createTicker(_onTick)..start();
     _autosave = Timer.periodic(const Duration(seconds: 30), (_) => save());
     unawaited(syncStore());
+    rewarded.instant = () => sim.adsInstant; // Remove Ads: rewarded placements grant with no video
     syncAudioScene();
     notifyListeners();
   }

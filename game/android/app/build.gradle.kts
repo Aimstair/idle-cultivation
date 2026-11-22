@@ -48,11 +48,13 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713" // Google's test app
             resValue("string", "app_name", "Idle Cultivation Dev")
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "Idle Cultivation")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-8621446085621887~2579648910"
         }
     }
 
