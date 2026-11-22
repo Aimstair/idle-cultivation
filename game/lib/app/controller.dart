@@ -29,6 +29,7 @@ import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
 import 'ui/vm/onboarding.dart';
 import 'ui/vm/arc_fixture.dart';
+import 'ui/screens/f09_breakthrough.dart' show btRunOwnedEvents;
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
 import 'services/account.dart';
@@ -202,7 +203,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // the retreat, the way back, the boss entrance and Battle's toasts, held at &fxAt= (vm/m1_fixture.dart)
     'F10R': 'm1:F10R', 'F10W': 'm1:F10W', 'F02R': 'm1:F02R', 'F02K': 'm1:F02K', 'F01R': 'm1:F01R', 'F10B': 'm1:F10B', 'F10T': 'm1:F10T',
     // the modal boards (ui/vm/modal_fixtures.dart)
-    'F03': 'm:F03', 'F03Q': 'm:F03Q', 'F04': 'm:F04', 'F05': 'm:F05', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
+    'F03': 'm:F03', 'F03Q': 'm:F03Q', 'F05': 'm:F05', 'F09': 'm:F09', 'F09H': 'm:F09H', 'F09W': 'm:F09W', 'F09F': 'm:F09F', 'F09R': 'm:F09R', 'F09B': 'm:F09B', 'F06': 'm:F06', 'F07': 'm:F07', 'F08': 'm:F08', 'F21': 'm:F21', 'F22': 'm:F22',
     'F69': 'm:F69', 'F70': 'm:F70', 'F71': 'm:F71', 'F71B': 'm:F71B', 'F71C': 'm:F71C', 'F71D': 'm:F71D',
     'F30': 'equipment',
     // life skills, Rebirth, Routine, Offline return (ui/vm/life_fixture.dart)
@@ -341,6 +342,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   GoRouter? router;
   /// A route to open once init finishes (board demos).
   String? initialRoute;
+  /// F09 is showing (the run pauses when it is not; the app going away pauses it too).
+  bool btScreen = false;
+  int _awayAtMs = 0;
 
   /// Opens a full-screen view by name ('character' = Gear), or closes the current one with null.
   void openOverlay(String? o) {
@@ -431,7 +435,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     var defeated = false; // a lost fight's 敗 strip already says why the hero leaves
     for (final e in evs) {
       Telemetry.onSimEvent(e); // analytics (services/telemetry.dart)
-      modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
+      // a breakthrough run shows its own result (F09); its cards go to the queue on Continue
+      if (!(sim.btRun != null && btRunOwnedEvents.contains(e.type))) modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
       if (_saveAfter.contains(e.type)) saveSoon();
       switch (e.type) {
         case 'notice':
@@ -656,9 +661,27 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
     // nothing plays while the app is away (11-Audio §6); a pulled-down shade (inactive) keeps the music
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) audio.suspend();
+    if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) {
+      final r = sim.btRun;
+      if (r != null && r.running) {
+        r.paused = true; // F09: the app away pauses the run (sim/bt_run.dart grace)
+        _awayAtMs = DateTime.now().millisecondsSinceEpoch;
+      }
+    }
     if (s == AppLifecycleState.resumed) {
       audio.resumeAll();
       syncStore();
+      final r = sim.btRun;
+      if (r != null && r.running && r.paused && _awayAtMs > 0) {
+        final away = (DateTime.now().millisecondsSinceEpoch - _awayAtMs) / 1000;
+        _awayAtMs = 0;
+        if (away >= btGraceSeconds) {
+          act((sm) => sm.cancelBreakthrough());
+        } else if (btScreen) {
+          r.paused = false;
+          r.away = 0;
+        }
+      }
     }
   }
 

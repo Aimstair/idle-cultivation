@@ -144,6 +144,9 @@ flutter:
     - assets/m1/ui/items/pills/bath_medicinal.webp
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
     - assets/m1/ui/items/pills/pill_clear_mind.webp
+    - assets/m1/ui/items/pills/pill_swift_breath.webp
+    - assets/m1/ui/items/pills/pill_surging_qi.webp
+    - assets/m1/ui/items/pills/pill_dragon_pulse.webp
     - assets/m1/ui/items/pills/pill_foundation.webp
     - assets/m1/ui/items/pills/pill_beast_growth.webp
     - assets/m1/ui/items/pills/pill_greater_beast_growth.webp

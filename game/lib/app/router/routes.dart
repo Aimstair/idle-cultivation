@@ -11,6 +11,7 @@ import '../controller.dart';
 import '../play_view.dart';
 import '../services/boot.dart';
 import '../ui/kit/ink_wipe.dart';
+import '../ui/screens/f09_breakthrough.dart';
 import '../ui/screens/f00_launch.dart';
 import '../ui/screens/f01_hub.dart';
 import '../ui/screens/f02_train.dart';
@@ -125,6 +126,8 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/shop/:tab', pageBuilder: (c, s) => FadeRisePage(child: F50Shop(g, key: ValueKey(s.uri.toString()),
                 tab: const {'jade': ShopTab.jade, 'noads': ShopTab.noAds, 'jadeshop': ShopTab.jadeShop}[s.pathParameters['tab']] ?? ShopTab.featured))),
             GoRoute(path: '/settings', pageBuilder: (c, s) => FadeRisePage(child: F67Settings(g))),
+            // F09: the full-screen breakthrough run (sim/bt_run.dart)
+            GoRoute(path: '/breakthrough', pageBuilder: (c, s) => FadeRisePage(child: F09Breakthrough(g))),
             GoRoute(path: '/create', pageBuilder: (c, s) => FadeRisePage(child: F63Create(g))),
             // M2 cosmetics and the event (F35, F58, F59); /cosmetics?tab=auras, /wheel?odds=1 opens the Odds sheet
             GoRoute(path: '/cosmetics', pageBuilder: (c, s) => FadeRisePage(child: F35Cosmetics(g, key: ValueKey(s.uri.toString()),

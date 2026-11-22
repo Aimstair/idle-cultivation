@@ -2641,7 +2641,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get btStep1Vessel => 'Step 1 · Vessel check';
+  String get btStep1Vessel => 'Step 1 · Gate pill';
 
   @override
   String btQiCovers(String cost) {
@@ -2685,7 +2685,7 @@ class L10nEn extends L10n {
   String get btStep2Roll => 'Step 2 · Heaven\'s roll';
 
   @override
-  String get btSuccess => 'success';
+  String get btSuccess => 'Breakthrough!';
 
   @override
   String get btNoRoll =>
@@ -2698,9 +2698,8 @@ class L10nEn extends L10n {
   String get btWatchAd => 'Watch an ad';
 
   @override
-  String btIfFails(String lost) {
-    return '<b>If the roll fails:</b> half the Qi is lost ($lost), <j>+1 Insight</j> for next time. The pill is kept. No injury.';
-  }
+  String get btIfFails =>
+      '<b>If the roll fails:</b> half of the Qi you put in is lost, <j>+1 Insight</j> for next time. The pill is kept. No injury.';
 
   @override
   String btIfSucceedsRealm(String target) {
@@ -2957,10 +2956,10 @@ class L10nEn extends L10n {
   String get bsPill => 'Pill';
 
   @override
-  String get bsStep2 => 'Step 2 · Breakthrough materials';
+  String get bsStep2 => 'Step 1 · Breakthrough materials';
 
   @override
-  String get bsStep3 => 'Step 3 · What changes';
+  String get bsStep3 => 'Step 2 · What changes';
 
   @override
   String bsDefMult(String m) {
@@ -2979,15 +2978,15 @@ class L10nEn extends L10n {
 
   @override
   String bsNoRoll(String rate, String def, String min) {
-    return '<b>No roll.</b> With the HP cost covered and the materials it always succeeds. Too little HP: <r>HP drops to 1 and +1 Internal Injury</r> ($rate Tempering, $def DEF, $min min). Materials are kept.';
+    return '<b>No roll.</b> With the materials it always succeeds, if your HP lasts the whole breakthrough. Run dry: <r>HP drops to 1 and +1 Internal Injury</r> ($rate Tempering, $def DEF, $min min). Materials are kept.';
   }
 
   @override
-  String get bsTemper => 'Temper';
+  String get bsTemper => 'Breakthrough';
 
   @override
   String bsTemperNotReady(String reasons) {
-    return 'Temper: not ready. $reasons';
+    return 'Breakthrough: not ready. $reasons';
   }
 
   @override
@@ -3766,7 +3765,7 @@ class L10nEn extends L10n {
 
   @override
   String toastTemperDetail(String m) {
-    return 'Temper Through · DEF $m';
+    return 'Breakthrough · DEF $m';
   }
 
   @override
@@ -4401,7 +4400,7 @@ class L10nEn extends L10n {
   String get breakthrough => 'Breakthrough';
 
   @override
-  String get temperThrough => 'Temper Through';
+  String get temperThrough => 'Breakthrough';
 
   @override
   String toDestination(String target) {
@@ -4604,7 +4603,7 @@ class L10nEn extends L10n {
 
   @override
   String temperLabel(String target) {
-    return 'Temper Through to $target';
+    return 'Breakthrough to $target';
   }
 
   @override
@@ -8712,4 +8711,128 @@ class L10nEn extends L10n {
 
   @override
   String get seOpenFailed => 'Could not open the page';
+
+  @override
+  String get btBreaking => 'Breaking through';
+
+  @override
+  String get btHalfway => 'Halfway!';
+
+  @override
+  String get btFlavor1 => 'Qi gathers in the dantian…';
+
+  @override
+  String get btFlavor2 => 'Meridians strain…';
+
+  @override
+  String get btFlavor3 => 'The barrier thins…';
+
+  @override
+  String get btFlavor4 => 'The barrier trembles!';
+
+  @override
+  String get btFlavor5 => 'NOW!';
+
+  @override
+  String get btFlavorB1 => 'Blood surges through the body…';
+
+  @override
+  String get btFlavorB2 => 'Bones and sinews strain…';
+
+  @override
+  String get btYourQi => 'Your Qi';
+
+  @override
+  String get btYourHp => 'Your HP';
+
+  @override
+  String get btHoldStop => 'hold to stop';
+
+  @override
+  String get btContinue => 'Continue';
+
+  @override
+  String get btAgain => 'Again';
+
+  @override
+  String get btRecover => 'Recover';
+
+  @override
+  String get btGainAtk => 'ATK';
+
+  @override
+  String get btGainQi => 'Qi rate';
+
+  @override
+  String get btGainHp => 'HP';
+
+  @override
+  String get btGainDef => 'DEF';
+
+  @override
+  String get btGainTemper => 'Temper';
+
+  @override
+  String get btFailQiLbl => 'The Qi ran dry';
+
+  @override
+  String get btFailQiTitle => 'Qi Deviation';
+
+  @override
+  String get btFailQiLine =>
+      'The barrier held. Your Qi is spent and your meridians ache.';
+
+  @override
+  String get btFailHpLbl => 'The body gave out';
+
+  @override
+  String get btFailHpTitle => 'Internal Injury';
+
+  @override
+  String get btFailHpLine => 'The body gave out before the barrier did.';
+
+  @override
+  String get btRollLbl => 'The barrier is broken';
+
+  @override
+  String get btRollTitle => 'Heaven\'s judgement…';
+
+  @override
+  String get btRollFailLbl => 'Heaven\'s judgement';
+
+  @override
+  String get btRollFailTitle => 'The Heavens refused';
+
+  @override
+  String get btRollFailLine =>
+      'Half of the Qi was lost. Insight makes the next roll likelier.';
+
+  @override
+  String get btRollFailChip => '+1 Insight · chance pills spent';
+
+  @override
+  String get btPillSwift => 'Swift Breath\n×2 speed';
+
+  @override
+  String get btPillSurge => 'Surging Qi\n+1 node';
+
+  @override
+  String get btPillDragon => 'Dragon Pulse\n×3 speed';
+
+  @override
+  String get btPillMinorQi => 'Minor Qi\n+25% Qi';
+
+  @override
+  String get btPillQi => 'Qi Recovery\n+50% Qi';
+
+  @override
+  String get btPillHeal => 'Healing\n+30% HP';
+
+  @override
+  String get btPillGreaterHeal => 'Greater Heal\n+60% HP';
+
+  @override
+  String btFailChip(String name, String n) {
+    return '$name ×$n · lasts 5 min';
+  }
 }

@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import '../controller.dart';
 import '../services/boot.dart';
 import '../ui/modals/f03_breakthrough.dart';
-import '../ui/modals/f04_not_enough.dart';
 import '../ui/modals/f05_body_stage.dart';
 import '../ui/modals/f06_realm_up.dart';
 import '../ui/modals/f07_qi_deviation.dart';
@@ -53,7 +52,6 @@ class OverlayHost extends StatelessWidget {
 /// The widget of a queued modal (`boardId` = the entry's board).
 Widget modalFor(GameController g, ModalEntry e) => switch (e.board) {
       'F03' => F03Breakthrough(g, e),
-      'F04' => F04NotEnough(g, e),
       'F05' => F05BodyStage(g, e),
       'F06' => F06RealmUp(g, e),
       'F07' => F07QiDeviation(g, e),

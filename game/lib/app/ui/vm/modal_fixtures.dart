@@ -33,12 +33,48 @@ void applyModalFixture(GameController g, GameState st, String board) {
         ..level = 9
         ..qi = 11.6e3 * Balance.unit;
       q.open('F03');
-    case 'F04':
+    // F09 breakthrough run states (the run is slowed 1000x so a capture holds still): F09 charging at
+    // 45%, F09H hot at 93%, F09W success, F09F running dry, F09R a gate's roll, F09B body track
+    case 'F09' || 'F09H' || 'F09W' || 'F09F' || 'F09R' || 'F09B':
       _gc4(st);
-      st.qi = 290e3 * Balance.unit;
-      st.injuries.add(Injury(InjuryType.qiDeviation, 161));
-      sim.addItem('qi_recovery_pill', count: 4);
-      q.open('F04', d: {'track': 'qi'});
+      st.realm = 1;
+      st.level = 4;
+      st.qiMax = qiCap(1, 4) * 2.4;
+      st.qi = st.qiMax * .9;
+      sim.addItem('swift_breath_pill', count: 3);
+      sim.addItem('surging_qi_pill');
+      sim.addItem('minor_qi_recovery_pill', count: 2);
+      sim.addItem('healing_pill', count: 5);
+      if (board == 'F09R') {
+        _feGate(st, sim, qiCover: 1.4);
+        sim.addItem('golden_core_pill', stats: {'grade': 2});
+      }
+      if (board == 'F09B') {
+        st.bodyStage = 0;
+        st.bodyLayer = 3;
+        st.hpMax = hpCap(0, 3) * 2.4;
+        st.hp = st.hpMax * .9;
+      }
+      if (board == 'F09F') {
+        st.activity = Activity.battle; // base regen only, so the run really runs dry
+        st.qi = qiCap(1, 4) * .05;
+      }
+      Tunables.apply({'bt_time_mult': board == 'F09W' || board == 'F09F' || board == 'F09R' ? 1 : 1000});
+      sim.startBreakthrough(body: board == 'F09B');
+      final r = sim.btRun!;
+      if (board == 'F09W' || board == 'F09R') {
+        r.p = 1 - 1e-6;
+        r.paid = r.cost * r.p;
+        if (board == 'F09W') st.qi -= r.paid;
+        sim.step(combatTick);
+      } else if (board == 'F09F') {
+        sim.advance(btDuration(body: false, tier: 1, level: 4));
+      } else {
+        r.p = board == 'F09H' ? .93 : .45;
+        r.paid = r.cost * r.p;
+        if (board == 'F09H') sim.useBtPill('swift_breath_pill');
+      }
+      g.initialRoute = '/breakthrough';
     case 'F05':
       st
         ..realm = 4

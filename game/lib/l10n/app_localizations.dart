@@ -4230,7 +4230,7 @@ abstract class L10n {
   /// F03 step (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Step 1 · Vessel check'**
+  /// **'Step 1 · Gate pill'**
   String get btStep1Vessel;
 
   /// F03 vessel row (markup: <b> bold, <s> small muted) (modals F03-F71)
@@ -4287,10 +4287,10 @@ abstract class L10n {
   /// **'Step 2 · Heaven\'s roll'**
   String get btStep2Roll;
 
-  /// Under the dial % (modals F03-F71)
+  /// F09 breakthrough run
   ///
   /// In en, this message translates to:
-  /// **'success'**
+  /// **'Breakthrough!'**
   String get btSuccess;
 
   /// Tutorial gates (modals F03-F71)
@@ -4311,11 +4311,11 @@ abstract class L10n {
   /// **'Watch an ad'**
   String get btWatchAd;
 
-  /// F03 consequence (modals F03-F71)
+  /// F03 consequence line
   ///
   /// In en, this message translates to:
-  /// **'<b>If the roll fails:</b> half the Qi is lost ({lost}), <j>+1 Insight</j> for next time. The pill is kept. No injury.'**
-  String btIfFails(String lost);
+  /// **'<b>If the roll fails:</b> half of the Qi you put in is lost, <j>+1 Insight</j> for next time. The pill is kept. No injury.'**
+  String get btIfFails;
 
   /// F03 consequence without tribulation (modals F03-F71)
   ///
@@ -4686,13 +4686,13 @@ abstract class L10n {
   /// F05 step (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Step 2 · Breakthrough materials'**
+  /// **'Step 1 · Breakthrough materials'**
   String get bsStep2;
 
   /// F05 step (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Step 3 · What changes'**
+  /// **'Step 2 · What changes'**
   String get bsStep3;
 
   /// F05 chip (modals F03-F71)
@@ -4722,19 +4722,19 @@ abstract class L10n {
   /// F05 rule (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'<b>No roll.</b> With the HP cost covered and the materials it always succeeds. Too little HP: <r>HP drops to 1 and +1 Internal Injury</r> ({rate} Tempering, {def} DEF, {min} min). Materials are kept.'**
+  /// **'<b>No roll.</b> With the materials it always succeeds, if your HP lasts the whole breakthrough. Run dry: <r>HP drops to 1 and +1 Internal Injury</r> ({rate} Tempering, {def} DEF, {min} min). Materials are kept.'**
   String bsNoRoll(String rate, String def, String min);
 
   /// F05 plaque (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Temper'**
+  /// **'Breakthrough'**
   String get bsTemper;
 
   /// Plaque label (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Temper: not ready. {reasons}'**
+  /// **'Breakthrough: not ready. {reasons}'**
   String bsTemperNotReady(String reasons);
 
   /// Helper label (modals F03-F71)
@@ -5868,7 +5868,7 @@ abstract class L10n {
   /// Level-up banner (body) (modals F03-F71)
   ///
   /// In en, this message translates to:
-  /// **'Temper Through · DEF {m}'**
+  /// **'Breakthrough · DEF {m}'**
   String toastTemperDetail(String m);
 
   /// Level-up banner (modals F03-F71)
@@ -6828,7 +6828,7 @@ abstract class L10n {
   /// Train plaque title (F02)
   ///
   /// In en, this message translates to:
-  /// **'Temper Through'**
+  /// **'Breakthrough'**
   String get temperThrough;
 
   /// Plaque subtitle: only the destination, never affordability
@@ -7140,7 +7140,7 @@ abstract class L10n {
   /// Temper plaque accessibility label
   ///
   /// In en, this message translates to:
-  /// **'Temper Through to {target}'**
+  /// **'Breakthrough to {target}'**
   String temperLabel(String target);
 
   /// Body layer label beside the pips (F02)
@@ -13406,6 +13406,246 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Could not open the page'**
   String get seOpenFailed;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Breaking through'**
+  String get btBreaking;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Halfway!'**
+  String get btHalfway;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Qi gathers in the dantian…'**
+  String get btFlavor1;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Meridians strain…'**
+  String get btFlavor2;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The barrier thins…'**
+  String get btFlavor3;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The barrier trembles!'**
+  String get btFlavor4;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'NOW!'**
+  String get btFlavor5;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Blood surges through the body…'**
+  String get btFlavorB1;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Bones and sinews strain…'**
+  String get btFlavorB2;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Your Qi'**
+  String get btYourQi;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Your HP'**
+  String get btYourHp;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'hold to stop'**
+  String get btHoldStop;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get btContinue;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get btAgain;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Recover'**
+  String get btRecover;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'ATK'**
+  String get btGainAtk;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Qi rate'**
+  String get btGainQi;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get btGainHp;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'DEF'**
+  String get btGainDef;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Temper'**
+  String get btGainTemper;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The Qi ran dry'**
+  String get btFailQiLbl;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Qi Deviation'**
+  String get btFailQiTitle;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The barrier held. Your Qi is spent and your meridians ache.'**
+  String get btFailQiLine;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The body gave out'**
+  String get btFailHpLbl;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Injury'**
+  String get btFailHpTitle;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The body gave out before the barrier did.'**
+  String get btFailHpLine;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The barrier is broken'**
+  String get btRollLbl;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Heaven\'s judgement…'**
+  String get btRollTitle;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Heaven\'s judgement'**
+  String get btRollFailLbl;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'The Heavens refused'**
+  String get btRollFailTitle;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Half of the Qi was lost. Insight makes the next roll likelier.'**
+  String get btRollFailLine;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Insight · chance pills spent'**
+  String get btRollFailChip;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Swift Breath\n×2 speed'**
+  String get btPillSwift;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Surging Qi\n+1 node'**
+  String get btPillSurge;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon Pulse\n×3 speed'**
+  String get btPillDragon;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Minor Qi\n+25% Qi'**
+  String get btPillMinorQi;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Qi Recovery\n+50% Qi'**
+  String get btPillQi;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Healing\n+30% HP'**
+  String get btPillHeal;
+
+  /// F09 breakthrough run
+  ///
+  /// In en, this message translates to:
+  /// **'Greater Heal\n+60% HP'**
+  String get btPillGreaterHeal;
+
+  /// F09 burnt talisman
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ×{n} · lasts 5 min'**
+  String btFailChip(String name, String n);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

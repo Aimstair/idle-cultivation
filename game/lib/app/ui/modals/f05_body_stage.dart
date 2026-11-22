@@ -10,6 +10,7 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import 'breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
 import '../vm/modal_vm.dart';
@@ -27,15 +28,12 @@ class F05BodyStage extends StatelessWidget {
     final sim = g.sim, s = g.state;
     final sealed = sim.bodyStatus == BtStatus.nextMilestone;
     final cur = bodyStageAt(s.bodyStage), next = bodyStageAt(s.bodyStage + 1);
-    final cost = sim.bodyCost;
-    final covers = s.hp >= cost - 1e-6;
     final mats = sealed ? const <String, int>{} : sim.bodyGateMaterials;
     final missing = sim.bodyGateMissing;
     final hpMax = sim.hpMaxEff;
     final hpAfter = s.hpMax <= 0 ? hpMax : hpMax * math.max(s.hpMax, hpStartMax(math.min(s.bodyStage + 1, bodyStages.length - 1))) / s.hpMax;
-    final ready = !sealed && covers && missing.isEmpty;
+    final ready = !sealed && missing.isEmpty; // no HP check: the run on F09 finds out
     final reasons = <String>[
-      if (!covers) t.bsHpPct(pct(cost <= 0 ? 1 : s.hp / cost)),
       for (final m in missing.keys) '${_short(t, m)} ${sim.count(m)}/${mats[m]}',
     ];
     // the first missing boss material: its map for the third helper
@@ -44,7 +42,7 @@ class F05BodyStage extends StatelessWidget {
       bossMapFor ??= bossMap(m);
     }
     final healN = sim.count(healingPill);
-    final trainWait = waitParts(sim.secondsToHp(cost));
+    final trainWait = waitParts(sim.secondsToHp(hpMax)); // to full HP, not to the (hidden) cost
 
     return SizedBox(
       width: 390,
@@ -64,7 +62,7 @@ class F05BodyStage extends StatelessWidget {
               }),
           ]);
         }))),
-        ...hangingScroll(),
+        ...hangingScroll(paper: 620),
         closeAt(322, 76, () => closeModal(g, e), t.mClose),
 
         // the stage gate charging behind its seal, in the Train violet (kit/ambient.dart)
@@ -78,29 +76,16 @@ class F05BodyStage extends StatelessWidget {
           Text(t.btFromTo('${cur.name} 9', '${next.name} 1'), style: inkStyle(12, color: K.ink2, height: 1.05)),
         ])),
 
-        // STEP 1 · HP check
-        Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 82, children: [
-          Positioned(left: 12, top: 8, child: Lbl(t.bsStep1(fmtNum(cost)), color: K.ink2, drop: false)),
-          Positioned(left: 12, right: 12, top: 28, child: Row(children: [
-            CheckDot(covers, glyph: 10),
-            const SizedBox(width: 8),
-            Expanded(child: RichLine(covers ? t.bsHpCovers(fmtNum(cost)) : t.bsHpShort(fmtNum(cost)), style: inkStyle(12.5),
-                strong: covers ? K.ink : K.sealPaper, colors: RichLine.inkColors)),
-            Text(t.bsHave(fmtNum(s.hp)), style: baloo(13, color: covers ? K.jade3 : K.sealPaper, height: 1.25)),
-          ])),
-          Positioned(left: 40, right: 12, top: 54, child: KitBar(cost <= 0 ? 1 : s.hp / cost, tone: BarTone.hp, height: 10)),
-        ])),
-
-        // STEP 2 · materials
-        Positioned(left: 40, top: 246, child: ParchBox(width: 310, height: 154, children: [
+        // STEP 1 · materials (the HP check is gone: F09)
+        Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 154, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.bsStep2, color: K.ink2, drop: false)),
           if (sealed) Positioned(left: 12, right: 12, top: 30, child: Text(sim.bodyBlockedReason ?? '', style: inkStyle(12))),
           for (final (i, m) in mats.entries.indexed)
             Positioned(left: 10, right: 10, top: 28.0 + 42 * i, height: 36, child: _material(t, m.key, m.value)),
         ])),
 
-        // STEP 3 · what changes
-        Positioned(left: 40, top: 408, child: ParchBox(width: 310, height: 94, children: [
+        // STEP 2 · what changes
+        Positioned(left: 40, top: 318, child: ParchBox(width: 310, height: 94, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.bsStep3, color: K.ink2, drop: false)),
           Positioned(left: 10, right: 10, top: 27, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             _pchip('kit/rarity/stat_def', t.bsDefMult(cur.defMult.toStringAsFixed(1))),
@@ -113,7 +98,7 @@ class F05BodyStage extends StatelessWidget {
         ])),
 
         // the rule
-        Positioned(left: 44, right: 44, top: 512, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Positioned(left: 44, right: 44, top: 422, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           KitImage(Art.ui('kit/status/st_injury'), width: 22, height: 22),
           const SizedBox(width: 8),
           Expanded(child: RichLine(t.bsNoRoll(injuryEffect(InjuryType.internalInjury, 1).rate, injuryEffect(InjuryType.internalInjury, 1).stat,
@@ -121,7 +106,7 @@ class F05BodyStage extends StatelessWidget {
         ])),
 
         // the action
-        Positioned(left: 44, top: 584, child: ActionPlaque(
+        Positioned(left: 44, top: 494, child: ActionPlaque(
           width: 302,
           height: 62,
           glyph: t.temperGlyph,
@@ -133,7 +118,7 @@ class F05BodyStage extends StatelessWidget {
         )),
 
         // helpers
-        Positioned(left: 44, right: 44, top: 666, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
+        Positioned(left: 44, right: 44, top: 576, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               HelperButton(
                 semantics: t.bsHealLabel('$healN'),
@@ -167,7 +152,7 @@ class F05BodyStage extends StatelessWidget {
                 ),
               ],
             ])),
-        Positioned(left: 0, right: 0, top: 750, child: Center(child: Text((ready ? t.bsAllReady : t.bsFixFooter(reasons.length)).toUpperCase(),
+        Positioned(left: 0, right: 0, top: 660, child: Center(child: Text((ready ? t.bsAllReady : t.bsFixFooter(reasons.length)).toUpperCase(),
             style: lbl(color: K.ink2, size: 9.5)))),
       ]),
     );
@@ -253,15 +238,10 @@ class F05BodyStage extends StatelessWidget {
   void _temper() {
     final sim = g.sim;
     final st = sim.bodyStatus;
-    if (st == BtStatus.ready) {
+    // every material in the bag: the run decides (no HP check, F09); materials missing: blocked
+    if ((st == BtStatus.ready || st == BtStatus.short) && sim.bodyGateMissing.isEmpty) {
       g.modals.close(e);
-      g.act((sm) => sm.attemptBody());
-      return;
-    }
-    // HP short but every material in the bag: warn first (F04, HP), the player may still try
-    if (st == BtStatus.short && sim.bodyGateMissing.isEmpty) {
-      g.modals.open('F04', d: {'track': 'hp', 'from': 'F05'});
-      g.act((_) {}, sfx: 'ui_tap');
+      startBreakthroughRun(g, body: true);
       return;
     }
     g.audio.sfx('ui_error');

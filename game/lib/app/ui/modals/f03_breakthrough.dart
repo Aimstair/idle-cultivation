@@ -1,7 +1,7 @@
 // F03 Realm Breakthrough: a 1:1 port of design/screens/F03_Breakthrough.dc.html. The hanging scroll
-// over the dimmed Hub: Step 1 the vessel check (Qi vs the gate cost, the gate pill), Step 2 Heaven's
+// over the dimmed Hub: Step 1 the gate pill (no Qi check: the run on F09 finds out), Step 2 Heaven's
 // roll (bagua dial + breakdown, the ad +10%), what happens on a fail / a success, the Attempt plaque,
-// and the helpers (ad, two chance-pill slots). A short attempt goes through F04 first.
+// and the helpers (ad, two chance-pill slots). Attempting starts the breakthrough run (F09).
 
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
@@ -10,6 +10,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../services/rewarded_ad.dart';
+import 'breakthrough_flow.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
 import '../vm/modal_vm.dart';
@@ -29,8 +30,6 @@ class F03Breakthrough extends StatelessWidget {
     final sim = g.sim, s = g.state;
     final target = sim.gateRealm ?? realmAt(s.realm + 1);
     final sealed = sim.qiStatus == BtStatus.nextMilestone;
-    final cost = sim.qiCost;
-    final covers = s.qi >= cost - 1e-6;
     final pill = target.gatePill;
     final grade = sealed ? -1 : sim.gatePillGrade;
     final pillOwned = pill != null && sim.count(pill) > 0;
@@ -45,9 +44,10 @@ class F03Breakthrough extends StatelessWidget {
     final from = realmLevel(s.realm, s.level);
     // without a roll (tutorial gates) there is no fail line, no helpers and no chance footer: the action
     // follows the consequences and the scroll unrolls only that far
-    final top2 = pill == null ? 404.0 : 446.0;
-    final plaqueTop = roll != null ? 598.0 : top2 + 52 + (tribLabel != null ? 48 : 0);
-    final paper = roll != null ? 710.0 : plaqueTop + 62 + 30 - 66;
+    final step2Top = pill == null ? 156.0 : 232.0;
+    final top2 = step2Top + 168;
+    final plaqueTop = roll != null ? top2 + 152 : top2 + 52 + (tribLabel != null ? 48 : 0);
+    final paper = roll != null ? plaqueTop + 112 : plaqueTop + 26;
 
     return SizedBox(
       width: 390,
@@ -71,20 +71,11 @@ class F03Breakthrough extends StatelessWidget {
               child: Text(t.btFromTo(from, '${target.name} 1'), maxLines: 1, style: inkStyle(12, color: K.ink2, height: 1.05)))),
         ])),
 
-        // STEP 1 · vessel check
-        Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: pill == null ? 70 : 112, children: [
-          Positioned(left: 12, top: 8, child: Lbl(t.btStep1Vessel, color: K.ink2, drop: false)),
-          Positioned(left: 12, right: 12, top: 28, child: Row(children: [
-            CheckDot(covers),
-            const SizedBox(width: 8),
-            Expanded(child: RichLine(covers ? t.btQiCovers(fmtNum(cost)) : t.btQiShort(fmtNum(cost)),
-                style: inkStyle(12.5), strong: covers ? K.ink : K.sealPaper, colors: RichLine.inkColors)),
-            Text(covers ? t.btQiHaveOk(fmtNum(s.qi)) : t.btQiHave(fmtNum(s.qi)),
-                style: baloo(13, color: covers ? K.jade3 : K.sealPaper, height: 1.25)),
-          ])),
-          Positioned(left: 40, right: 12, top: 52, child: KitBar(cost <= 0 ? 1 : s.qi / cost, tone: BarTone.qi, height: 10)),
-          if (pill != null)
-            Positioned(left: 12, right: 12, top: 74, child: Row(children: [
+        // STEP 1 · the gate pill (no Qi check: the cost is never shown, F09)
+        if (pill != null)
+          Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 66, children: [
+            Positioned(left: 12, top: 8, child: Lbl(t.btStep1Vessel, color: K.ink2, drop: false)),
+            Positioned(left: 12, right: 12, top: 28, child: Row(children: [
               CheckDot(pillOwned),
               const SizedBox(width: 8),
               SizedBox(width: 26, height: 26, child: Stack(children: [
@@ -96,10 +87,10 @@ class F03Breakthrough extends StatelessWidget {
                   style: inkStyle(12.5, height: 1.15), strong: K.ink, colors: RichLine.inkColors, maxLines: 2)),
               Text(t.btOwned('${sim.count(pill)}'), style: baloo(13, color: pillOwned ? K.jade3 : K.sealPaper, height: 1.25)),
             ])),
-        ])),
+          ])),
 
         // STEP 2 · Heaven's roll
-        Positioned(left: 40, top: pill == null ? 236 : 278, child: ParchBox(width: 310, height: 158, children: [
+        Positioned(left: 40, top: step2Top, child: ParchBox(width: 310, height: 158, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.btStep2Roll, color: K.ink2, drop: false)),
           Positioned(left: 8, top: 22, child: BaguaDial(value: roll == null ? 1 : (_ad ? rollAd! : roll), label: t.btSuccess)),
           Positioned(left: 138, right: 12, top: 28, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -126,7 +117,7 @@ class F03Breakthrough extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               KitImage(Art.ui('kit/rarity/stat_breakthrough'), width: 22, height: 22),
               const SizedBox(width: 8),
-              Expanded(child: RichLine(t.btIfFails(fmtNum(rollFailSpend * cost)), style: inkStyle(12), strong: K.ink, colors: RichLine.inkColors)),
+              Expanded(child: RichLine(t.btIfFails, style: inkStyle(12), strong: K.ink, colors: RichLine.inkColors)),
             ]),
           if (roll != null) const SizedBox(height: 7),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -175,7 +166,7 @@ class F03Breakthrough extends StatelessWidget {
 
         // helpers: ad +10%, two chance-pill slots
         if (roll != null)
-          Positioned(left: 44, right: 44, top: 674, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
+          Positioned(left: 44, right: 44, top: plaqueTop + 76, height: 70, child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HelperButton(
                   semantics: t.btAdLabel,
@@ -190,7 +181,7 @@ class F03Breakthrough extends StatelessWidget {
                 _chanceSlot(t, 1),
               ])),
         if (roll != null)
-          Positioned(left: 0, right: 0, top: 750, child: Center(child: Text(t.btChanceFooter.toUpperCase(),
+          Positioned(left: 0, right: 0, top: plaqueTop + 152, child: Center(child: Text(t.btChanceFooter.toUpperCase(),
               style: lbl(color: K.ink2, size: 9.5)))),
       ]),
     );
@@ -277,14 +268,8 @@ class F03Breakthrough extends StatelessWidget {
       g.act((_) {}, sfx: 'ui_tap');
       return;
     }
-    if (st == BtStatus.short) {
-      g.modals.open('F04', d: {'track': 'qi', 'from': 'F03'});
-      g.act((_) {}, sfx: 'ui_tap');
-      return;
-    }
     g.modals.close(e);
-    final ad = _ad;
-    g.act((sm) => sm.attemptQi(ad: ad));
+    startBreakthroughRun(g, body: false, ad: _ad); // F09: the drain, then Heaven's roll
   }
 }
 

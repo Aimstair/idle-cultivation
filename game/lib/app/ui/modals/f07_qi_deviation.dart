@@ -13,7 +13,6 @@ import '../../controller.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
 import '../vm/modal_vm.dart';
-import 'f04_not_enough.dart';
 import 'modal_common.dart';
 import 'modal_queue.dart';
 
@@ -253,4 +252,46 @@ class _BigOrbPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BigOrbPainter o) => o.t != t;
+}
+
+/// The cracked Qi orb of a Qi Deviation stack (F04 30 px, F07 48 px): a 32 x 32 viewBox drawing.
+class CrackedOrb extends StatelessWidget {
+  final bool cold;
+  const CrackedOrb({super.key, this.cold = false});
+  @override
+  Widget build(BuildContext context) => CustomPaint(painter: _OrbPainter(cold));
+}
+
+class _OrbPainter extends CustomPainter {
+  final bool cold;
+  _OrbPainter(this.cold);
+  @override
+  void paint(Canvas c, Size s) {
+    c.save();
+    c.scale(s.width / 32, s.height / 32);
+    const ctr = Offset(16, 16);
+    final ink = cold ? const Color(0xFF0A2A33) : K.rose;
+    final grad = cold
+        ? const RadialGradient(center: Alignment(-.2, -.3), radius: .75, colors: [Color(0xFFE8FDFF), Color(0xFF8FE8F0), Color(0xFF2FAAB8), Color(0xFF0F4F5A)], stops: [0, .3, .7, 1])
+        : const RadialGradient(center: Alignment(-.28, -.4), radius: .8, colors: [K.qi1, K.qi2, K.qi3], stops: [0, .55, 1]);
+    c.drawCircle(ctr, 13, Paint()..shader = grad.createShader(Rect.fromCircle(center: ctr, radius: 13)));
+    c.drawCircle(ctr, 13, Paint()..color = ink..style = PaintingStyle.stroke..strokeWidth = cold ? 2 : 2.2);
+    Paint pen(double w) => Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    c.drawPath(Path()..moveTo(16, 3.5)..lineTo(13, 11)..lineTo(18, 15)..lineTo(12, 21)..lineTo(16, 28.5), pen(2.2));
+    c.drawPath(Path()..moveTo(18, 15)..lineTo(24, 13)..moveTo(12, 21)..lineTo(7, 23), pen(1.8));
+    c.save();
+    c.translate(11, 9);
+    c.rotate(-30 * math.pi / 180);
+    c.drawOval(Rect.fromCenter(center: Offset.zero, width: 6, height: 3.6), Paint()..color = const Color(0xCCFFFFFF));
+    c.restore();
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_OrbPainter o) => o.cold != cold;
 }
