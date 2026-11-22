@@ -2706,7 +2706,7 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'for 30 days'**
+  /// **'per month'**
   String get shForDays;
 
   /// Shell boards F50-F67
@@ -2724,7 +2724,7 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'{n} Jade on every login day, 30 days.\n{total} Jade in all, plus <c>+10% Qi</c> while active.'**
+  /// **'{n} Jade on every login day, renews monthly.\nAbout {total} Jade a month, plus <c>+10% Qi</c> while active.'**
   String shMonthlyDesc(String n, String total);
 
   /// Shell boards F50-F67
@@ -13250,6 +13250,132 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{boss} appears. {title}'**
   String biLabel(String boss, String title);
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Guest · link to keep your progress'**
+  String get seCloudGuest;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'offline'**
+  String get seCloudOffline;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Linked · Google · {ago}'**
+  String seCloudLinked(String ago);
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get seCloudNow;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String seCloudMin(int n);
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'saving soon'**
+  String get seCloudWaiting;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get seLinked;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to Google'**
+  String get seLinkDone;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed'**
+  String get seLinkFailed;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud save found'**
+  String get seCloudFoundTitle;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account already has a cultivator: {realm} · {hours} h played. Load it? It replaces the progress on this device.'**
+  String seCloudFoundBody(String realm, String hours);
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Load cloud save'**
+  String get seLoadCloud;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this device'**
+  String get seKeepDevice;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping this device\'s progress overwrites the cloud save.'**
+  String get seKeepDeviceNote;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get seDelete;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'permanent'**
+  String get seDeleteSub;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get seDeleteTitle;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Your cultivator, your cloud save and your account are deleted for good. Purchases stay with your Google Play account and can be restored. This cannot be undone.'**
+  String get seDeleteBody;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get seDeleteConfirm;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Try again when online.'**
+  String get seDeleteFailed;
+
+  /// F67 account (cloud save, delete account)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get seCancel;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

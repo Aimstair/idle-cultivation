@@ -2,9 +2,11 @@
 // (music, effects, ambience), Notifications (offline cap, Routine stopped, quiet hours; stored for the
 // local-notification service), Cultivation (the Auto-Breakthrough toggle once owned; a link to the Jade
 // Shop before), Display & comfort (Language, Reduce motion, Hold to auto-tap · 5/s) and Account (cloud
-// save placeholder until S5, Export save code = base64(gzip(save json)), Restore purchases, the legal
+// save: guest / Link to Google / Linked · synced, Delete account (services/account.dart), Export save code = base64(gzip(save json)), Restore purchases, the legal
 // links and the version). The board's other display rows (number format, text size, colour-blind aid,
-// low-power, dim while idle, damage numbers) and Delete account wait for their systems.
+// low-power, dim while idle, damage numbers) wait for their systems. Not on the board: deletion is
+// immediate (the board's "30-day grace" needs a server job), and a linked account shows "Linked", not
+// Unlink (a Google-linked player has no other way back in).
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -13,6 +15,7 @@ import '../../../core/sim.dart';
 import '../../../core/state/save_codec.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../../services/account.dart';
 import '../../services/prefs.dart';
 import '../../services/save_code.dart';
 import '../kit/kit.dart';
@@ -30,7 +33,69 @@ class F67Settings extends StatefulWidget {
 
 class _F67SettingsState extends State<F67Settings> {
   String? exportCode;
+  CloudSave? found; // a Google sign-in found an existing save: load it?
+  bool confirmDelete = false, busy = false;
   GameController get g => widget.g;
+  Account get acc => Account.i;
+
+  void _note(String text) => g.modals.addRow(LaneRow('notice', text, icon: 'gift'));
+
+  Future<void> _linkGoogle(L10n t) async {
+    if (busy || !acc.enabled) return;
+    setState(() => busy = true);
+    g.audio.sfx('ui_tap');
+    final r = await acc.linkGoogle();
+    if (!mounted) return;
+    setState(() => busy = false);
+    switch (r) {
+      case LinkResult.linked:
+        _note(t.seLinkDone);
+        await g.save();
+        await acc.flush();
+      case LinkResult.existingSave:
+        setState(() => found = acc.existing);
+      case LinkResult.failed:
+        _note(t.seLinkFailed);
+      case LinkResult.cancelled:
+        break;
+    }
+  }
+
+  Future<void> _keepDevice() async {
+    setState(() => found = null);
+    await g.save();
+    await acc.flush(); // this device's progress becomes the cloud save
+  }
+
+  Future<void> _loadCloud(CloudSave c) async {
+    setState(() => found = null);
+    await g.loadCloudSave(c);
+  }
+
+  Future<void> _delete(L10n t) async {
+    if (busy) return;
+    setState(() => busy = true);
+    final ok = await acc.deleteAccount();
+    if (!mounted) return;
+    setState(() {
+      busy = false;
+      confirmDelete = false;
+    });
+    if (!ok) {
+      _note(t.seDeleteFailed);
+      return;
+    }
+    await g.resetSave(newPlayer: true);
+  }
+
+  String _cloudSub(L10n t) {
+    if (!acc.enabled || !acc.signedIn) return t.seCloudOffline;
+    if (!acc.googleLinked) return t.seCloudGuest;
+    final ms = acc.lastSyncMs;
+    if (ms == 0) return t.seCloudLinked(t.seCloudWaiting);
+    final min = (DateTime.now().millisecondsSinceEpoch - ms) ~/ 60000;
+    return t.seCloudLinked(min < 1 ? t.seCloudNow : t.seCloudMin(min));
+  }
   AppPrefs get p => AppPrefs.i;
 
   void _set(void Function(AppPrefs p) f) {
@@ -48,7 +113,7 @@ class _F67SettingsState extends State<F67Settings> {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([g, p]),
+      listenable: Listenable.merge([g, p, Account.i]),
       builder: (context, _) {
         final s = g.state;
         final capH = (g.sim.offlineCapNow / 3600).round();
@@ -75,9 +140,14 @@ class _F67SettingsState extends State<F67Settings> {
             _row(null, t.seReduceMotion, _toggle(p.reduceMotion, t.seReduceMotion, () => _set((p) => p.reduceMotion = !p.reduceMotion))),
             _row(null, t.seHoldTap, _toggle(p.holdAutoTap, t.seHoldTap, () => _set((p) => p.holdAutoTap = !p.holdAutoTap))),
           ], t.seDisplay, null),
-          (148, [
-            _row(const Glyph(_cloud, size: 15, color: K.dim), t.seCloud, BtnBox(tone: BtnTone.off, width: 64, height: 26, side: 12,
-                child: St.thin(t.seLink, size: 10.5, color: K.muted)), sub: t.seCloudSoon),
+          (168, [
+            _row(Glyph(acc.googleLinked ? _cloudOk : _cloud, size: 15, color: acc.googleLinked ? K.jade1 : K.dim), t.seCloud,
+                acc.googleLinked
+                    ? BtnBox(tone: BtnTone.off, width: 64, height: 26, side: 12, child: St.thin(t.seLinked, size: 10.5, color: K.muted))
+                    : BtnBox(tone: acc.enabled && !busy ? BtnTone.primary : BtnTone.off, width: 64, height: 26, side: 12,
+                        onTap: acc.enabled && !busy ? () => _linkGoogle(t) : null, semantics: t.seLink,
+                        child: St.thin(t.seLink, size: 10.5, color: acc.enabled ? K.cream : K.muted)),
+                sub: _cloudSub(t), subColor: acc.googleLinked ? K.jade1 : null),
             _row(null, t.seExport, _value(s.playerId, () => setState(() {
                   exportCode = exportSaveCode(SaveCodec.encode(s, savedAt: DateTime.now().millisecondsSinceEpoch));
                   g.audio.sfx('ui_tap');
@@ -91,6 +161,15 @@ class _F67SettingsState extends State<F67Settings> {
               _link(t.seCredits, () => soon(context, g, t.seCredits)),
               const Spacer(),
               Text(t.muVersion(appVersion, '$appBuild'), style: nunito(10.5, color: K.dim, weight: FontWeight.w800)),
+            ])),
+            SizedBox(height: 22, child: Row(children: [
+              Pressable(onTap: () => setState(() => confirmDelete = true), semantics: t.seDelete, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Glyph(_bin, size: 14, color: _red),
+                const SizedBox(width: 7),
+                Text(t.seDelete, style: nunito(12, color: _red, weight: FontWeight.w800, height: 1)),
+              ])),
+              const Spacer(),
+              Text(t.seDeleteSub, style: nunito(10.5, color: K.dim, weight: FontWeight.w800)),
             ])),
           ], t.seAccount, null),
         ];
@@ -125,6 +204,21 @@ class _F67SettingsState extends State<F67Settings> {
                 g.modals.addRow(LaneRow('notice', t.seCopied, icon: 'gift'));
                 g.act((_) {}, sfx: 'ui_claim');
               })),
+          if (found != null) Positioned.fill(child: _Sheet(seal: '云', title: t.seCloudFoundTitle,
+              body: t.seCloudFoundBody('${realms[found!.realm.clamp(0, realms.length - 1)].name} ${found!.level}',
+                  (found!.playSeconds / 3600).toStringAsFixed(1)),
+              note: t.seKeepDeviceNote, t: t, onClose: _keepDevice, actions: [
+                BtnBox(tone: BtnTone.dark, width: 150, height: 44, onTap: _keepDevice, semantics: t.seKeepDevice, child: St(t.seKeepDevice, size: 13.5)),
+                BtnBox(tone: BtnTone.primary, width: 150, height: 44, onTap: () => _loadCloud(found!), semantics: t.seLoadCloud,
+                    child: St(t.seLoadCloud, size: 13.5)),
+              ])),
+          if (confirmDelete) Positioned.fill(child: _Sheet(seal: '删', title: t.seDeleteTitle, body: t.seDeleteBody, t: t,
+              onClose: () => setState(() => confirmDelete = false), actions: [
+                BtnBox(tone: BtnTone.dark, width: 140, height: 44, onTap: () => setState(() => confirmDelete = false), semantics: t.seCancel,
+                    child: St(t.seCancel, size: 14)),
+                BtnBox(tone: busy ? BtnTone.off : BtnTone.red, width: 150, height: 44, onTap: busy ? null : () => _delete(t),
+                    semantics: t.seDeleteConfirm, child: St(t.seDeleteConfirm, size: 14)),
+              ])),
           toastLane(g, top: 120),
         ]));
       },
@@ -148,7 +242,7 @@ class _F67SettingsState extends State<F67Settings> {
         if (hint != null) ...[const SizedBox(width: 8), Text(hint, style: nunito(10, color: K.dim, weight: FontWeight.w800, height: 1))],
       ]));
 
-  Widget _row(Widget? icon, String label, Widget trailing, {String? chip, String? sub, double h = 26}) => SizedBox(height: h, child: Row(children: [
+  Widget _row(Widget? icon, String label, Widget trailing, {String? chip, String? sub, Color? subColor, double h = 26}) => SizedBox(height: h, child: Row(children: [
         if (icon != null) ...[icon, const SizedBox(width: 7)],
         Text(label, maxLines: 1, style: nunito(12, color: K.cream, weight: FontWeight.w800, height: 1)),
         if (chip != null) ...[
@@ -161,7 +255,7 @@ class _F67SettingsState extends State<F67Settings> {
           ),
         ],
         if (sub != null) ...[const SizedBox(width: 7), Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: nunito(10.5, color: K.dim, weight: FontWeight.w800, height: 1)))],
+            style: nunito(10.5, color: subColor ?? K.dim, weight: FontWeight.w800, height: 1)))],
         const Spacer(),
         trailing,
       ]));
@@ -272,5 +366,36 @@ const _ambience = GlyphDef(strokes: ['M3 8h10a3 3 0 1 0-3-3M3 13h14a3 3 0 1 1-3 
 const _bell = GlyphDef(strokes: ['M6 16V11a6 6 0 0 1 12 0v5l2 2H4z', 'M10 21h4'], width: 2.6);
 const _moon = GlyphDef(strokes: ['M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'], width: 2.6);
 const _up = GlyphDef(strokes: ['M12 20V6', 'M6 12l6-6 6 6', 'M5 20h14'], width: 2.6);
+const _cloudOk = GlyphDef(strokes: ['M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z', 'M9 14l2 2 4-4'], width: 2.6);
+const _bin = GlyphDef(strokes: ['M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'], width: 2.6);
+const _red = Color(0xFFFF9A86);
 const _cloud = GlyphDef(strokes: ['M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z'], width: 2.6);
 const _chevron = GlyphDef(strokes: ['M9 5l7 7-7 7'], width: 3.2);
+
+/// A confirm sheet in the export sheet's style: dim, kit window, seal, title, body, a row of buttons.
+class _Sheet extends StatelessWidget {
+  final String seal, title, body;
+  final String? note;
+  final L10n t;
+  final VoidCallback onClose;
+  final List<Widget> actions;
+  const _Sheet({required this.seal, required this.title, required this.body, this.note, required this.t, required this.onClose,
+      required this.actions});
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        Positioned.fill(child: GestureDetector(onTap: onClose, child: const ColoredBox(color: K.modalDim))),
+        Positioned(left: 20, top: 260, width: 350, child: Stack(clipBehavior: Clip.none, children: [
+          KitWindow(width: 350, padding: const EdgeInsets.fromLTRB(6, 8, 6, 6), child: Column(mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(padding: const EdgeInsets.only(left: 36), child: St(title, size: 19)),
+            const SizedBox(height: 10),
+            Text(body, style: nunito(12, color: K.muted, height: 1.35)),
+            if (note != null) ...[const SizedBox(height: 8), Text(note!, style: nunito(10.5, color: K.dim, height: 1.3))],
+            const SizedBox(height: 14),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: actions),
+          ])),
+          Positioned(left: -8, top: -8, child: Seal(seal, size: 40, fontSize: 15.5)),
+          Positioned(right: -10, top: -10, child: RoundButton(RoundKind.close, onTap: onClose, semantics: t.mClose)),
+        ])),
+      ]);
+}

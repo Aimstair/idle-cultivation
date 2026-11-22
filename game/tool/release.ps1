@@ -26,7 +26,9 @@ Write-Host "Version $name+$code"
 
 Push-Location $game
 try {
-  & $flutter build appbundle --flavor prod -t lib/main_prod.dart --release --obfuscate --split-debug-info=build/symbols
+  # service keys (Supabase URL + publishable key, Google web client id; RevenueCat/AdMob later): env/prod.json, git-ignored
+  $defines = @(); if (Test-Path 'env\prod.json') { $defines = @('--dart-define-from-file=env/prod.json') } else { Write-Warning 'env/prod.json missing: no cloud save in this build' }
+  & $flutter build appbundle --flavor prod -t lib/main_prod.dart --release --obfuscate --split-debug-info=build/symbols @defines
   if ($LASTEXITCODE) { throw 'flutter build appbundle failed' }
 } finally { Pop-Location }
 Write-Host "`nAAB: $game\build\app\outputs\bundle\prodRelease\app-prod-release.aab"

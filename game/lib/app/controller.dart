@@ -31,6 +31,7 @@ import 'ui/vm/onboarding.dart';
 import 'ui/vm/arc_fixture.dart';
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
+import 'services/account.dart';
 import 'services/telemetry.dart';
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
@@ -586,17 +587,41 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> save() async {
     if (demoMode) return;
     state.lastSaveMs = DateTime.now().millisecondsSinceEpoch;
+    final text = SaveCodec.encode(state, savedAt: state.lastSaveMs);
     try {
-      await store.write(SaveCodec.encode(state, savedAt: state.lastSaveMs));
-    } catch (e) {
+      await store.write(text);
+    } catch (e, st) {
       storageError = '$e';
+      Telemetry.nonFatal(e, st, 'save write');
+    }
+    // cloud copy, at most once a minute (services/account.dart)
+    Account.i.queueUpload(text, SaveMeta(version: SaveCodec.version, realm: state.realm, level: state.level,
+        rebirths: state.rebirths, playSeconds: state.playSeconds));
+  }
+
+  /// Replaces this device's progress with a cloud save the player chose (F67, after a Google sign-in).
+  Future<bool> loadCloudSave(CloudSave c) async {
+    try {
+      final next = SaveCodec.decode(c.data);
+      state = next;
+      sim = Sim(state);
+      modals.clear();
+      await store.write(c.data);
+      router?.go('/');
+      syncAudioScene();
+      notifyListeners();
+      return true;
+    } catch (e, st) {
+      Telemetry.nonFatal(e, st, 'cloud save load');
+      return false;
     }
   }
 
-  Future<void> resetSave() async {
+  /// [newPlayer]: account deletion (a new player id too); otherwise the debug reset keeps the id.
+  Future<void> resetSave({bool newPlayer = false}) async {
     await store.clear();
-    final id = state.playerId;
-    state = GameState()..playerId = id; // a fresh start: creation (F63) and the tutorial again, same player id
+    final id = newPlayer ? AppPrefs.newPlayerId() : state.playerId;
+    state = GameState()..playerId = id; // a fresh start: creation (F63) and the tutorial again
     sim = Sim(state);
     modals.clear();
     router?.go('/intro');
@@ -612,7 +637,11 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.hidden || s == AppLifecycleState.detached) save();
+    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.hidden || s == AppLifecycleState.detached) {
+      save().then((_) {
+        if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) Account.i.flush(); // cloud copy on the way out
+      });
+    }
     // nothing plays while the app is away (11-Audio §6); a pulled-down shade (inactive) keeps the music
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) audio.suspend();
     if (s == AppLifecycleState.resumed) audio.resumeAll();

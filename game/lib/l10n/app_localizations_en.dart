@@ -1766,7 +1766,7 @@ class L10nEn extends L10n {
   String get shPerDay => ' / day';
 
   @override
-  String get shForDays => 'for 30 days';
+  String get shForDays => 'per month';
 
   @override
   String get shMostPopular => 'MOST POPULAR';
@@ -1776,7 +1776,7 @@ class L10nEn extends L10n {
 
   @override
   String shMonthlyDesc(String n, String total) {
-    return '$n Jade on every login day, 30 days.\n$total Jade in all, plus <c>+10% Qi</c> while active.';
+    return '$n Jade on every login day, renews monthly.\nAbout $total Jade a month, plus <c>+10% Qi</c> while active.';
   }
 
   @override
@@ -8624,4 +8624,76 @@ class L10nEn extends L10n {
   String biLabel(String boss, String title) {
     return '$boss appears. $title';
   }
+
+  @override
+  String get seCloudGuest => 'Guest · link to keep your progress';
+
+  @override
+  String get seCloudOffline => 'offline';
+
+  @override
+  String seCloudLinked(String ago) {
+    return 'Linked · Google · $ago';
+  }
+
+  @override
+  String get seCloudNow => 'just now';
+
+  @override
+  String seCloudMin(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String get seCloudWaiting => 'saving soon';
+
+  @override
+  String get seLinked => 'Linked';
+
+  @override
+  String get seLinkDone => 'Linked to Google';
+
+  @override
+  String get seLinkFailed => 'Google sign-in failed';
+
+  @override
+  String get seCloudFoundTitle => 'Cloud save found';
+
+  @override
+  String seCloudFoundBody(String realm, String hours) {
+    return 'This Google account already has a cultivator: $realm · $hours h played. Load it? It replaces the progress on this device.';
+  }
+
+  @override
+  String get seLoadCloud => 'Load cloud save';
+
+  @override
+  String get seKeepDevice => 'Keep this device';
+
+  @override
+  String get seKeepDeviceNote =>
+      'Keeping this device\'s progress overwrites the cloud save.';
+
+  @override
+  String get seDelete => 'Delete account';
+
+  @override
+  String get seDeleteSub => 'permanent';
+
+  @override
+  String get seDeleteTitle => 'Delete account?';
+
+  @override
+  String get seDeleteBody =>
+      'Your cultivator, your cloud save and your account are deleted for good. Purchases stay with your Google Play account and can be restored. This cannot be undone.';
+
+  @override
+  String get seDeleteConfirm => 'Delete forever';
+
+  @override
+  String get seDeleteFailed =>
+      'Could not reach the server. Try again when online.';
+
+  @override
+  String get seCancel => 'Cancel';
 }
