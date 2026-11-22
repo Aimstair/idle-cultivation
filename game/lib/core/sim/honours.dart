@@ -143,8 +143,9 @@ extension SimHonours on Sim {
       case 'legend_bearer':
         return (s.bag.any((i) => i.def.swordType == 'legendary') ? 1 : 0, 1);
       case 'sword_saint':
-        final all = [for (final d in items.values) if (d.swordType == 'legendary') d.id];
-        return n(all.where((id) => s.bag.any((i) => i.defId == id)).length.toDouble(), all.length.toDouble());
+        // by name: a legendary that scales with its source tier (Sword Saint's Last Intent) is one sword
+        final all = {for (final d in items.values) if (d.swordType == 'legendary') d.name};
+        return n(all.where((nm) => s.bag.any((i) => i.def.swordType == 'legendary' && i.def.name == nm)).length.toDouble(), all.length.toDouble());
       case 'wanderer_grounds':
         return n(s.unlockedGrounds.length.toDouble(), 5);
       case 'master_grounds':

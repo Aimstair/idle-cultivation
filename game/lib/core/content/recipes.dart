@@ -98,13 +98,15 @@ const alchemySageLevel = 99, alchemySagePerfect = 0.03;
 
 // ---------------------------------------------------------------- Forging
 /// Per-tier materials (08-Life-Skills "Gear recipes"); T3 weapons use Thunder Crystal.
-const forgeOre = ['copper_ore', 'iron_ore', 'spirit_crystal'];
-const forgeWeaponOre = ['copper_ore', 'iron_ore', 'thunder_crystal'];
-const forgeWood = ['spirit_wood', 'ironwood', 'phoenix_parasol_wood'];
-const forgeCore = ['beast_core_t1', 'beast_core_t2', 'beast_core_t3'];
-/// The Greatsword's boss material per tier (T1 Viper Fang ×2 · T2 Flame Ape Blood · T3 Thunder Hawk Blood).
-const forgeGreatBoss = [MapEntry('viper_fang', 2), MapEntry('flame_ape_blood', 1), MapEntry('thunder_hawk_blood', 1)];
-const forgeLevel = [1, 15, 30];
+const forgeOre = ['copper_ore', 'iron_ore', 'spirit_crystal', 'ice_jade', 'starsilver', 'void_stone'];
+const forgeWeaponOre = ['copper_ore', 'iron_ore', 'thunder_crystal', 'ice_jade', 'starsilver', 'void_stone'];
+const forgeWood = ['spirit_wood', 'ironwood', 'phoenix_parasol_wood', 'moon_cassia_wood', 'thunderstruck_peach_wood', 'void_willow'];
+const forgeCore = ['beast_core_t1', 'beast_core_t2', 'beast_core_t3', 'beast_core_t4', 'beast_core_t5', 'beast_core_t6'];
+/// The Greatsword's boss material per tier (T1 Viper Fang ×2 · T2 Flame Ape Blood · T3 Thunder Hawk Blood ·
+/// T4 Wyrm Blood · T5 Salamander Heart · T6 Void Core).
+const forgeGreatBoss = [MapEntry('viper_fang', 2), MapEntry('flame_ape_blood', 1), MapEntry('thunder_hawk_blood', 1), MapEntry('wyrm_blood', 1),
+  MapEntry('salamander_heart', 1), MapEntry('void_core', 1)];
+const forgeLevel = [1, 15, 30, 45, 55, 65];
 const forgeSeconds = <double>[30.0, 60, 120];
 const forgeXp = <double>[20.0, 60, 180];
 /// Spirit Stones per craft: 300 at T1 (a Spirit sword's Pavilion price before 2026-10-22: forging

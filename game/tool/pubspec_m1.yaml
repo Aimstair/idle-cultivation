@@ -46,33 +46,60 @@ flutter:
     - assets/m1/ui/items/armor/boots_t1.webp
     - assets/m1/ui/items/armor/boots_t2.webp
     - assets/m1/ui/items/armor/boots_t3.webp
+    - assets/m1/ui/items/armor/boots_t4.webp
+    - assets/m1/ui/items/armor/boots_t5.webp
+    - assets/m1/ui/items/armor/boots_t6.webp
     - assets/m1/ui/items/armor/bracers_t1.webp
     - assets/m1/ui/items/armor/bracers_t2.webp
     - assets/m1/ui/items/armor/bracers_t3.webp
+    - assets/m1/ui/items/armor/bracers_t4.webp
+    - assets/m1/ui/items/armor/bracers_t5.webp
+    - assets/m1/ui/items/armor/bracers_t6.webp
     - assets/m1/ui/items/armor/pendant_t1.webp
     - assets/m1/ui/items/armor/pendant_t2.webp
     - assets/m1/ui/items/armor/pendant_t3.webp
+    - assets/m1/ui/items/armor/pendant_t4.webp
+    - assets/m1/ui/items/armor/pendant_t5.webp
+    - assets/m1/ui/items/armor/pendant_t6.webp
     - assets/m1/ui/items/armor/ring_t1.webp
     - assets/m1/ui/items/armor/ring_t2.webp
     - assets/m1/ui/items/armor/ring_t3.webp
+    - assets/m1/ui/items/armor/ring_t4.webp
+    - assets/m1/ui/items/armor/ring_t5.webp
+    - assets/m1/ui/items/armor/ring_t6.webp
     - assets/m1/ui/items/armor/robe_t1.webp
     - assets/m1/ui/items/armor/robe_t2.webp
     - assets/m1/ui/items/armor/robe_t3.webp
+    - assets/m1/ui/items/armor/robe_t4.webp
     - assets/m1/ui/items/armor/robe_t5.webp
+    - assets/m1/ui/items/armor/robe_t6.webp
     - assets/m1/ui/items/armor/talisman_t1.webp
     - assets/m1/ui/items/armor/talisman_t2.webp
     - assets/m1/ui/items/armor/talisman_t3.webp
+    - assets/m1/ui/items/armor/talisman_t4.webp
+    - assets/m1/ui/items/armor/talisman_t5.webp
+    - assets/m1/ui/items/armor/talisman_t6.webp
     - assets/m1/ui/items/drops/axe_iron.webp
     - assets/m1/ui/items/drops/drop_bandit_treasure_map.webp
+    - assets/m1/ui/items/drops/drop_demon_seal.webp
     - assets/m1/ui/items/drops/drop_elders_manual_fragment.webp
     - assets/m1/ui/items/drops/drop_flame_ape_blood.webp
     - assets/m1/ui/items/drops/drop_frost_qilin_horn.webp
+    - assets/m1/ui/items/drops/drop_kraken_ink.webp
+    - assets/m1/ui/items/drops/drop_leviathan_blood.webp
     - assets/m1/ui/items/drops/drop_qilin_blood.webp
+    - assets/m1/ui/items/drops/drop_roc_blood.webp
+    - assets/m1/ui/items/drops/drop_roc_feather.webp
+    - assets/m1/ui/items/drops/drop_salamander_heart.webp
     - assets/m1/ui/items/drops/drop_serpent_scale.webp
+    - assets/m1/ui/items/drops/drop_sovereign_blood.webp
     - assets/m1/ui/items/drops/drop_thunder_hawk_blood.webp
     - assets/m1/ui/items/drops/drop_toad_venom_sac.webp
     - assets/m1/ui/items/drops/drop_viper_blood.webp
     - assets/m1/ui/items/drops/drop_viper_fang.webp
+    - assets/m1/ui/items/drops/drop_void_core.webp
+    - assets/m1/ui/items/drops/drop_wyrm_blood.webp
+    - assets/m1/ui/items/drops/drop_yin_soul_jade.webp
     - assets/m1/ui/items/drops/furnace_bronze.webp
     - assets/m1/ui/items/drops/furnace_clay.webp
     - assets/m1/ui/items/drops/furnace_spirit.webp
@@ -82,6 +109,10 @@ flutter:
     - assets/m1/ui/items/materials/beast_core.webp
     - assets/m1/ui/items/materials/beast_egg.webp
     - assets/m1/ui/items/materials/dao_pattern_stone.webp
+    - assets/m1/ui/items/materials/fish_lava_crab.webp
+    - assets/m1/ui/items/materials/fish_silver_carp.webp
+    - assets/m1/ui/items/materials/fish_star_shrimp.webp
+    - assets/m1/ui/items/materials/fish_void_angler.webp
     - assets/m1/ui/items/materials/herb_blood_ginseng.webp
     - assets/m1/ui/items/materials/herb_fire_lotus.webp
     - assets/m1/ui/items/materials/herb_purple_cloud_grass.webp
@@ -98,13 +129,18 @@ flutter:
     - assets/m1/ui/items/materials/ore_starsilver.webp
     - assets/m1/ui/items/materials/ore_thunder_crystal.webp
     - assets/m1/ui/items/materials/ore_void_stone.webp
+    - assets/m1/ui/items/materials/pearl_moon.webp
     - assets/m1/ui/items/materials/pearl_spirit.webp
+    - assets/m1/ui/items/materials/pearl_star.webp
     - assets/m1/ui/items/materials/refining_stone.webp
     - assets/m1/ui/items/materials/seed_pouch.webp
     - assets/m1/ui/items/materials/thunder_essence.webp
     - assets/m1/ui/items/materials/wood_ironwood.webp
+    - assets/m1/ui/items/materials/wood_moon_cassia.webp
     - assets/m1/ui/items/materials/wood_phoenix_parasol.webp
     - assets/m1/ui/items/materials/wood_spirit.webp
+    - assets/m1/ui/items/materials/wood_thunderstruck_peach.webp
+    - assets/m1/ui/items/materials/wood_void_willow.webp
     - assets/m1/ui/items/pills/bath_medicinal.webp
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
     - assets/m1/ui/items/pills/pill_beast_growth.webp
@@ -131,23 +167,38 @@ flutter:
     - assets/m1/ui/items/pills/pill_swift_breath.webp
     - assets/m1/ui/items/pills/pill_swift_wind.webp
     - assets/m1/ui/items/pills/rod_iron.webp
+    - assets/m1/ui/items/swords/flying_t3_sword_saint.webp
     - assets/m1/ui/items/swords/flying_t4_ghost_light.webp
+    - assets/m1/ui/items/swords/flying_t5_starfall.webp
+    - assets/m1/ui/items/swords/flying_t6_void_weaver.webp
     - assets/m1/ui/items/swords/great_t1_copper.webp
     - assets/m1/ui/items/swords/great_t2_ember.webp
     - assets/m1/ui/items/swords/great_t3_thunder_hawk.webp
+    - assets/m1/ui/items/swords/great_t4_wyrm_bone.webp
+    - assets/m1/ui/items/swords/great_t5_salamander.webp
+    - assets/m1/ui/items/swords/great_t6_void_golem.webp
     - assets/m1/ui/items/swords/jian_t1_iron.webp
     - assets/m1/ui/items/swords/jian_t2_spirit_steel.webp
     - assets/m1/ui/items/swords/jian_t3_thunder_crystal.webp
+    - assets/m1/ui/items/swords/jian_t4_ice_jade.webp
+    - assets/m1/ui/items/swords/jian_t5_starsilver.webp
+    - assets/m1/ui/items/swords/jian_t6_void_stone.webp
     - assets/m1/ui/items/swords/leg_frost_qilin_horn_blade.webp
     - assets/m1/ui/items/swords/leg_sword_saints_last_intent.webp
     - assets/m1/ui/items/swords/leg_thunder_hawks_talon.webp
     - assets/m1/ui/items/swords/saber_t1_bamboo_cutter.webp
     - assets/m1/ui/items/swords/saber_t2_moonlit.webp
     - assets/m1/ui/items/swords/saber_t3_frostbite.webp
+    - assets/m1/ui/items/swords/saber_t4_desert_wind.webp
+    - assets/m1/ui/items/swords/saber_t5_roc_wing.webp
+    - assets/m1/ui/items/swords/saber_t6_starsea.webp
     - assets/m1/ui/items/swords/twin_t1_viper_fangs.webp
     - assets/m1/ui/items/swords/twin_t2_bandit_hooks.webp
     - assets/m1/ui/items/swords/twin_t2_serpent_blades.webp
     - assets/m1/ui/items/swords/twin_t3_toad_venom.webp
+    - assets/m1/ui/items/swords/twin_t4_kraken_fangs.webp
+    - assets/m1/ui/items/swords/twin_t5_sovereign.webp
+    - assets/m1/ui/items/swords/twin_t6_leviathan_fins.webp
     - assets/m1/ui/items/techniques/art_flame_palm.webp
     - assets/m1/ui/items/techniques/art_flying_sword.webp
     - assets/m1/ui/items/techniques/art_frost_needle.webp

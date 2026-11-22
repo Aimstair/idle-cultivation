@@ -114,7 +114,10 @@ void main() {
     final a = bot.actTime.first;
     final tot = a.values.fold(0.0, (x, y) => x + y);
     expect((a[Activity.meditate] ?? 0) / tot, inInclusiveRange(0.25, 0.50));
-    expect((a[Activity.battle] ?? 0) / tot, inInclusiveRange(0.25, 0.55));
+    // v1.0 world (M2, 2026-11): "Heaven and Earth Are My Home" (+33% Qi and Tempering) now needs all 19 grounds,
+    // so an M1-range life no longer gets it at GC with the 10 grounds of maps 1-8: life 1 trains longer (seeds
+    // 1 / 3 / 5: Train 29 / 43 / 15%, Battle 36 / 25 / 46%; before 15 / 40 / 12%, Battle 45 / 27 / 47%)
+    expect((a[Activity.battle] ?? 0) / tot, inInclusiveRange(0.24, 0.55));
     // Spirit Stones keep mattering (user, 2026-10-22): a finished life spends most of its income (seeds 1-12:
     // 91-99%, with the spend-down before the rebirth), life 2 stopped right at its GC 9 still spends a good
     // part (72-95%; the bot checks in the morning after a GC 9 reached overnight, so a night of income isn't

@@ -144,7 +144,7 @@ EventShopItem eventShopItem(String id) => eventShop.firstWhere((e) => e.id == id
 
 /// "Materials (current tier)": 5 of the best ore of your tier (assumption: the wheel's ×5; T1 Copper,
 /// T2 Iron, T3 Thunder Crystal as the boards show).
-const eventMaterialByTier = ['copper_ore', 'iron_ore', 'thunder_crystal'];
+const eventMaterialByTier = ['copper_ore', 'iron_ore', 'thunder_crystal', 'ice_jade', 'starsilver', 'void_stone']; // T4-T6: v1.0 world tiers
 const eventMaterialCount = 5;
 
 /// Spirit Stones ×S: 10 minutes of the intended Spirit Stone flow at your realm (03-Economy; GC

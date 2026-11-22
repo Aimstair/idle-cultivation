@@ -124,7 +124,7 @@ extension SimZones on Sim {
     // pools bucketed in workbook units (÷ the unit), so the cache refreshes at the same points as before the rescale
     return [i, zone, s.realm, s.level, s.bodyStage, s.bodyLayer, (math.log(math.max(1, s.hpMax / Balance.unit)) * 40).round(),
         (math.log(math.max(1, s.qiMax / qiUnit(s.realm, s.level))) * 40).round(), eq, s.artSlots.join(','), s.artModes.join(','), s.qiFloor, s.healPillPct,
-        s.equippedMethod, s.injuries.length, cr.calibBossDmg].join('|');
+        s.equippedMethod, s.injuries.length, cr.calibBossDmg, cr.calibPower].join('|');
   }
 
   /// Headless fights against zone [zone] (0-2) or the boss (3) of map [i], from full HP.
@@ -145,7 +145,7 @@ extension SimZones on Sim {
     var time = 0.0, dmg = 0.0;
     for (var f = 0; f < n; f++) {
       final id = boss ? m.boss : m.zones[zone].roster[f % m.zones[zone].roster.length];
-      final power = boss ? m.bossPower : m.zones[zone].power;
+      final power = cr.calibPower ?? (boss ? m.bossPower : m.zones[zone].power);
       c.s.hp = c.hpMaxEff;
       if (boss) c.s.qi = c.s.qiMax;
       c._clearFightStatus();
@@ -184,13 +184,39 @@ extension SimZones on Sim {
     // regen of the 1 s respawn gap (boosted x4: HP is below Max in the band), less the refill-boost
     // compensation the next enemy charges for that gap (content/maps.dart regenCompPerSecond); in a zone
     // you over-power it can reach 0 (A11: never retreats)
-    final gapRegen = temperNow * baseRegen * refillBoost - regenCompPerSecond(boss ? m.bossPower : m.zones[zi].power);
+    final gapRegen = temperNow * baseRegen * refillBoost - regenCompFor(monsters[boss ? m.boss : m.zones[zi].roster.first]!, cr.calibPower ?? (boss ? m.bossPower : m.zones[zi].power));
     final net = dpf - gapRegen * respawnDelay;
     final retreat = net <= poolEpsFine ? double.infinity : band / net * (ft + respawnDelay);
     final est = CombatEstimate(winRate, ft, dpf, kpm, kpm * 60 * spk, kpm * 60 * drops, retreat);
     if (cr.est.length > 64) cr.est.clear();
     cr.est[key] = est;
     return est;
+  }
+
+  /// Headless win rate against monster [id] at [power] from full HP and Qi (dungeon bosses, tests).
+  double duelWinRate(String id, double power, {int fights = 20, double hpF = 1, double dmgF = 1}) {
+    final c = Sim(GameState.fromJson(s.toJson()))
+      ..offline = true
+      ..clock = clock;
+    c.s.rng = Rng(s.rng.s ^ 0x2545f491 ^ id.hashCode);
+    var wins = 0;
+    for (var f = 0; f < fights; f++) {
+      c.s.hp = c.hpMaxEff;
+      c.s.qi = c.s.qiMax;
+      c._clearFightStatus();
+      c.s.artCd.clear();
+      final e = c.makeEnemy(id, power, hpF: hpF, dmgF: dmgF);
+      c._startFight(e, power);
+      var r = FightResult.none;
+      while (r == FightResult.none && c.fightTime < bossTimeoutSeconds + 1) {
+        c._vesselHp(c.temperNow * baseRegen, false, combatTick);
+        c._vesselQi(c.qiRateNow * baseRegen, false, combatTick);
+        r = c._fightTick(e, combatTick);
+      }
+      if (r == FightResult.won) wins++;
+      c.enemy = null;
+    }
+    return wins / fights;
   }
 
   /// Power Check (A8): simulated boss win rate of map [i] from full HP.

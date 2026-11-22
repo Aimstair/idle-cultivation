@@ -97,6 +97,14 @@ def hero_pending(name, manifest):
     return row is not None and row.get("where") == "Hero" and row.get("status") != "done"
 
 
+def monster_pending(name, manifest):
+    """An M2 monster image whose manifest row is not approved yet (todo / review / redo) stays out of the
+    game: the app draws the row's stand-in (lib/core/content/monsters_m2.dart m2SpriteStandIn) until then."""
+    row = manifest.get(name)
+    return row is not None and row.get("milestone") == "M2" and row.get("where", "").split(" ")[0] in ("Map", "D2", "D3") \
+        and row.get("status") != "done"
+
+
 def image_jobs(sets, manifest, force):
     jobs, made = [], {"ui": [], "bg": [], "char": []}
     for rel in sets["ui"]:
@@ -108,7 +116,7 @@ def image_jobs(sets, manifest, force):
         jobs.append(("bg", os.path.join(PNG, d, "2.0x", n + ".png"), os.path.join(M1, d, n + ".webp"), None))
     for rel, h in sets["char"].items():
         name = char_name(rel)
-        if hero_pending(name, manifest):
+        if hero_pending(name, manifest) or monster_pending(name, manifest):
             print(f"  i {name}: manifest row is '{manifest[name]['status']}', not shipped until approved")
             continue
         if h is None:

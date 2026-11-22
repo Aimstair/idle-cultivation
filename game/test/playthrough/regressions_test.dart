@@ -19,7 +19,7 @@ void main() {
     // 7.0 / 5.2 / 5.0; without the compensation it was 6.6-44x). The check keeps Battle from shrinking back
     // to a starved step, catches a zone where fights stop costing HP at all, and one where the boosted
     // regen makes Battle steps balloon again.
-    for (var i = 0; i < maps.length; i++) {
+    for (var i = 0; i < 8; i++) { // maps 9-17: scale-free, checked at GC 9 (test/core/calibrate_m2_test.dart)
       for (var z = 0; z < 3; z++) {
         final g = maps[i].zones[z].power;
         final sim = Sim(refState(g))..s.mapIdx = i;
@@ -33,7 +33,7 @@ void main() {
   });
 
   test('bosses and dungeons keep their 1.5%-of-Max-HP hits (Power Check calibration unchanged)', () {
-    for (final m in maps) {
+    for (final m in maps.take(8)) { // M2 maps: hits shrink with the body ladder (fieldHitScale2), same Battle/Train ratio
       final id = m.zones[0].roster.first;
       final f = monsterStats(monsters[id]!, m.zones[0].power, field: true);
       final plain = monsterStats(monsters[id]!, m.zones[0].power);

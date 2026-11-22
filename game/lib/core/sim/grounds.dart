@@ -58,6 +58,7 @@ extension SimGrounds on Sim {
     GroundDef? best;
     for (final g in groundsOfKind(kind)) {
       if (!groundUsable(g.id)) continue;
+      if (g.upkeep > 0 && s.stones < g.upkeep) continue; // can't pay an hour of upkeep: not the default
       if (best == null || groundEffMult(g) > groundEffMult(best)) best = g;
     }
     return best ?? groundsOfKind(kind).firstWhere((g) => g.starting);
@@ -101,6 +102,38 @@ extension SimGrounds on Sim {
   bool unlockGroundForMap(int map) {
     final g = groundForMap(map);
     return g != null && unlockGround(g.id);
+  }
+
+  /// The best usable ground of [kind] with no upkeep (where an unpaid upkeep moves you).
+  GroundDef bestFreeGround(String kind) {
+    GroundDef? best;
+    for (final g in groundsOfKind(kind)) {
+      if (g.upkeep > 0 || !groundUsable(g.id)) continue;
+      if (best == null || groundEffMult(g) > groundEffMult(best)) best = g;
+    }
+    return best ?? groundsOfKind(kind).firstWhere((g) => g.starting);
+  }
+
+  /// Upkeep (15-Cultivation-Grounds, from SF): a ground with upkeep costs its Spirit Stones per hour while
+  /// you Meditate or Train there, offline too. If you can't pay you're moved to your best free ground.
+  void _groundUpkeepTick(double dt) {
+    final kind = switch (s.activity) { Activity.meditate => 'meditate', Activity.train => 'train', _ => null };
+    if (kind == null) return;
+    final g = activeGround(kind);
+    if (g.upkeep <= 0) return;
+    final cost = g.upkeep * dt / 3600;
+    if (s.stones >= cost) {
+      s.stones -= cost;
+      return;
+    }
+    final free = bestFreeGround(kind);
+    if (kind == 'meditate') {
+      s.meditateGround = free.id;
+    } else {
+      s.trainGround = free.id;
+    }
+    emit('groundUpkeepUnpaid', {'from': g.id, 'to': free.id});
+    notice('upkeep', 'Upkeep unpaid', {'detail': '${g.name} · moved to ${free.name}'});
   }
 
   /// Qi/s while meditating at [groundId] (F70 "Humble Hut 12.0/s -> Bamboo Grove 13.2/s").

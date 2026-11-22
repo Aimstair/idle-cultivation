@@ -54,6 +54,32 @@ class BossMech {
   final double shieldStartPct; // Overseer Golem: Shield 20% HP
   final double shieldPierce; // Crystal Vein Wyrm: Armor Pierce bonus vs its shield
   final double atkScale; // calibrated ATK factor (60% win at the intended realm)
+  // ---- M2 bosses (maps 9-17, D2, D3; content/maps_m2.dart, monsters_m2.dart)
+  final double burrowEvery, burrowSeconds; // Sand Wyrm: burrows (untargetable) every 15 s for 3 s
+  final String? emergeStatus; // what surfacing applies (null = Freeze, the Lake Serpent's)
+  final double p2Dodge; // Sand Wyrm's sandstorm: +Dodge vs you in phase 2
+  final double reviveAt; // Corpse King: revives once at this share of Max HP
+  final bool summonP2Only; // summons start in phase 2 (Corpse King, Ape Sovereign)
+  final double startAddsPct; // Kraken: tentacles standing from the start, each this share of Max HP
+  final int startAddsCount;
+  final double addsDrEach; // damage reduction per add still standing (Kraken: 25% each)
+  final double p2FlySeconds; // Golden Roc: in phase 2 only combat arts can hit it for 5 s
+  final double shieldEvery, shieldEveryPct; // Salamander Lord: Molten Shell every 20 s
+  final String auraStatus; // the aura's stacks: poison (Toad) | burn (Salamander Lord)
+  final double stackEvery, stackAtk; // Ape Sovereign: Chest Beat, +ATK per stack
+  final int stackMax;
+  final bool stacksClearOnSummonsDown; // killing the summons removes the stacks
+  final double defScale; // Void Golem: very high DEF
+  final double p2SplitHp; // Void Golem: splits; the second golem is this share of Max HP and strikes too
+  final double specialHeal; // Leviathan: Devour heals this share of Max HP
+  final double pulseEvery, pulseMult; // Leviathan Starfall / the Shade's Sword Domain: a periodic hit
+  final String? pulseStatus;
+  final bool pulseP2Only;
+  final double p2PetSwallow; // Leviathan: swallows your pet for 6 s
+  final double healCut; // Demon General's Demonic Aura: −20% your healing
+  final double p2AtkGrowEvery, p2AtkGrowPct; // Demon General's Blood Pact
+  final double summonAtkEach; // Beast Mother's Maternal Fury (phase 2): +ATK per summon alive
+  final double copyArtAt; // Sword Saint's Shade: copies your highest-damage art once, at this second
   const BossMech({
     this.poisonEveryHits = 0, this.dotPct = 0, this.dotSeconds = 0, this.dotMaxStacks = 0,
     this.specialEvery = 0, this.specialMult = 0, this.specialName, this.specialStatus,
@@ -66,6 +92,12 @@ class BossMech {
     this.summon, this.summonCount = 0, this.summonEvery = 0,
     this.auraEvery = 0, this.chillFreezeAt = 0, this.burstAt = 0, this.burstStacks = 0,
     this.shieldStartPct = 0, this.shieldPierce = 0, this.atkScale = 1,
+    this.burrowEvery = 0, this.burrowSeconds = 0, this.emergeStatus, this.p2Dodge = 0, this.reviveAt = 0, this.summonP2Only = false,
+    this.startAddsPct = 0, this.startAddsCount = 0, this.addsDrEach = 0, this.p2FlySeconds = 0, this.shieldEvery = 0,
+    this.shieldEveryPct = 0, this.auraStatus = 'poison', this.stackEvery = 0, this.stackAtk = 0, this.stackMax = 0,
+    this.stacksClearOnSummonsDown = false, this.defScale = 1, this.p2SplitHp = 0, this.specialHeal = 0, this.pulseEvery = 0,
+    this.pulseMult = 0, this.pulseStatus, this.pulseP2Only = false, this.p2PetSwallow = 0, this.healCut = 0, this.p2AtkGrowEvery = 0,
+    this.p2AtkGrowPct = 0, this.summonAtkEach = 0, this.copyArtAt = 0,
   });
 }
 
@@ -166,4 +198,5 @@ const monsters = <String, MonsterDef>{
       mech: BossMech(shieldStartPct: 0.20)),
   'crystal_vein_wyrm': MonsterDef('crystal_vein_wyrm', 'Crystal Vein Wyrm', 'd1_wyrm', 'Brute', Elem.earth, rank: 'boss',
       mech: BossMech(specialEvery: 8, specialMult: 2.0, specialName: 'Crystal Spikes', specialStatus: 'bleed', p2ShieldPct: 0.30, shieldPierce: 0.5, atkScale: 0.8)),
+  ...monstersM2, // maps 9-17, D2, D3 (content/monsters_m2.dart)
 };

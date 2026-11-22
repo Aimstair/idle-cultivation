@@ -55,6 +55,32 @@ const grounds = <GroundDef>[
   GroundDef(id: 'glacial_cave_of_stillness', name: 'Glacial Cave of Stillness', kind: 'meditate', mult: 1.50, minRealm: 4, minLevel: 8,
       image: 'ground_humble_hut', art: 'bg/grounds/ground08_glacial_cave_of_stillness', element: Elem.water,
       map: 8, mapName: 'Frozen Abyss', bossName: 'Frost Qilin'),
+  // ---- M2 (v1.0): the grounds of maps 9-17. Upkeep from SF (Spirit Stones per hour while in use); the
+  // exercise focus ids shadow_footwork and golden_bell_cover come with the M2 body work.
+  GroundDef(id: 'sunscorch_dunes', name: 'Sunscorch Dunes', kind: 'train', mult: 1.60, minRealm: 5,
+      art: 'bg/grounds/ground09_sunscorch_dunes', focus: 'shadow_footwork', map: 9, mapName: 'Crimson Desert', bossName: 'Sand Wyrm'),
+  GroundDef(id: 'yin_spirit_altar', name: 'Yin Spirit Altar', kind: 'meditate', mult: 1.65, minRealm: 5, minLevel: 4,
+      art: 'bg/grounds/ground10_yin_spirit_altar', element: Elem.earth, map: 10, mapName: 'Ghost Mist Forest', bossName: 'Corpse King'),
+  GroundDef(id: 'tidal_reef_platform', name: 'Tidal Reef Platform', kind: 'train', mult: 1.75, minRealm: 5, minLevel: 7,
+      art: 'bg/grounds/ground11_tidal_reef_platform', focus: 'stone_lifting', map: 11, mapName: 'Azure Sea Isles', bossName: 'Kraken Matriarch'),
+  GroundDef(id: 'cloud_sea_peak', name: 'Cloud Sea Peak', kind: 'meditate', mult: 1.90, minRealm: 6,
+      art: 'bg/grounds/ground12_cloud_sea_peak', element: Elem.metal, map: 12, mapName: 'Sky Bridge Peaks', bossName: 'Golden Roc',
+      upkeep: 70000),
+  GroundDef(id: 'volcano_crater_forge', name: 'Volcano Crater Forge', kind: 'train', mult: 1.95, minRealm: 6, minLevel: 4,
+      art: 'bg/grounds/ground13_volcano_crater_forge', focus: 'iron_sand_palm', map: 13, mapName: 'Scorched Volcano',
+      bossName: 'Lava Salamander Lord', upkeep: 84000),
+  GroundDef(id: 'primal_spirit_spring', name: 'Primal Spirit Spring', kind: 'meditate', mult: 2.05, minRealm: 6, minLevel: 7,
+      art: 'bg/grounds/ground14_primal_spirit_spring', element: Elem.wood, map: 14, mapName: 'Spirit Beast Plains',
+      bossName: 'Ancient Ape Sovereign', upkeep: 98000),
+  GroundDef(id: 'void_rift_edge', name: 'Void Rift Edge', kind: 'train', mult: 2.20, minRealm: 7,
+      art: 'bg/grounds/ground15_void_rift_edge', focus: 'shadow_footwork', map: 15, mapName: 'Shattered Realm', bossName: 'Void Golem',
+      upkeep: 500000),
+  GroundDef(id: 'starlight_observatory', name: 'Starlight Observatory', kind: 'meditate', mult: 2.30, minRealm: 7, minLevel: 4,
+      art: 'bg/grounds/ground16_starlight_observatory', element: Elem.water, map: 16, mapName: 'Star Sea Ruins',
+      bossName: 'Star-Eater Leviathan', upkeep: 590000),
+  GroundDef(id: 'demon_slaying_wall', name: 'Demon-Slaying Wall', kind: 'train', mult: 2.45, minRealm: 7, minLevel: 7,
+      art: 'bg/grounds/ground17_demon_slaying_wall', focus: 'golden_bell_cover', map: 17, mapName: 'Demon Border', bossName: 'Demon General',
+      upkeep: 690000),
 ];
 
 GroundDef groundById(String id) => grounds.firstWhere((g) => g.id == id);

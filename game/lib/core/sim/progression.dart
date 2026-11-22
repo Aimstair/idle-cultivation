@@ -7,6 +7,7 @@ extension SimProgression on Sim {
   /// Real-time timers (they run offline too).
   void _progressionTick(double dt) {
     if (s.tribCooldown > 0) s.tribCooldown = math.max(0, s.tribCooldown - dt);
+    _groundUpkeepTick(dt); // SF+ grounds cost Spirit Stones per hour while in use (sim/grounds.dart)
     if (s.bath != null) {
       s.bathLeft -= dt;
       if (s.bathLeft <= 0) {

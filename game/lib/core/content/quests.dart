@@ -24,7 +24,7 @@ double questS(int realm) => questStonesPerTier * (realm + 1);
 
 /// The ore a quest pays at tier T# (F54 shows Thunder Crystal at GC: the Mining table's T1 Copper,
 /// T2 Iron, T3 Thunder Crystal).
-const questOreByTier = ['copper_ore', 'copper_ore', 'iron_ore', 'thunder_crystal'];
+const questOreByTier = ['copper_ore', 'copper_ore', 'iron_ore', 'thunder_crystal', 'ice_jade', 'starsilver', 'void_stone']; // T4-T6: v1.0
 
 // ------------------------------------------------------------------ daily quests (11-Quests §1)
 class DailyQuestDef {

@@ -44,10 +44,44 @@ extension SimDungeon on Sim {
   void _dinc(String k) => daily[k] = _dn(k) + 1;
 
   // ------------------------------------------------------------------ entries
-  /// False for ids that are not M1 dungeons (the M2 cards on F17 have no content yet).
+  /// A dungeon opens at its realm once the gating tier of the dungeon before it is cleared (D2: GC 1 and D1
+  /// Tier II; D3: NS 1 and D2 Tier II). False for ids with no dungeon (D4+ are not built).
   bool dungeonUnlocked(String id) {
     final d = dungeons.where((d) => d.id == id).firstOrNull;
-    return d != null && s.realm >= d.unlockRealm;
+    if (d == null || s.realm < d.unlockRealm) return false;
+    final gate = d.gateDungeon;
+    return gate == null || dungeonGateCleared(d);
+  }
+
+  /// The gate tier of the dungeon before [d] is cleared (it stays sweepable after a Rebirth only with stars).
+  bool dungeonGateCleared(DungeonDef d) {
+    final gate = d.gateDungeon;
+    if (gate == null) return true;
+    final st = dungeonStars(gate);
+    return d.gateTier < st.length && st[d.gateTier] > 0;
+  }
+
+  /// What still seals a built dungeon ("Reach Nascent Soul 1", "Clear Tier II of Ancient Tomb of Sword Saints").
+  String? dungeonLockReason(String id) {
+    final d = dungeons.where((d) => d.id == id).firstOrNull;
+    if (d == null || dungeonUnlocked(id)) return null;
+    if (s.realm < d.unlockRealm) return 'Reach ${realmNameOf(d.unlockRealm)} 1';
+    return 'Clear Tier ${d.tiers[d.gateTier].roman} of ${dungeonById(d.gateDungeon!).name}';
+  }
+
+  /// Sweep All (from SF): every entry left of every dungeon on its highest cleared tier. Returns the sweeps.
+  List<DungeonResult> sweepAll() {
+    final out = <DungeonResult>[];
+    if (s.realm < sweepAllRealm || cr.run != null) return out;
+    for (final d in dungeons) {
+      if (!dungeonUnlocked(d.id) || highestClearedTier(d.id) < 0) continue;
+      while (dungeonEntriesLeft(d.id) > 0) {
+        final r = sweepDungeon(d.id);
+        if (r == null) break;
+        out.add(r);
+      }
+    }
+    return out;
   }
 
   /// A tier opens at its realm/level once the previous tier has been cleared.
@@ -199,6 +233,22 @@ extension SimDungeon on Sim {
 
     final stones = d.stones * mult * mod.stones * gearStonesMult;
     double roll(int a, int b) => (a + s.rng.nextInt() % (b - a + 1)).toDouble();
+    if (d.tabled) {
+      // D2 / D3 tables (04-Dungeons): a loss pays its share of the stacks; chance lines need a full clear
+      final last = tier == d.tiers.length - 1;
+      for (final r in d.drops) {
+        final p = last ? r.chanceV : r.chance;
+        if (p < 1 && (!full || !s.rng.chance(p))) continue;
+        final n = roll(r.min, r.max) * (r.scaled ? mult * mod.materials * (r.id.startsWith('beast_core') ? mod.cores : 1) : 1);
+        final id = switch (r.id) {
+          '@egg' => dungeonEggId(d, tier),
+          '@food' => s.rng.pick(r.pool),
+          _ => r.id,
+        };
+        put(id, n);
+      }
+      return (stones, items);
+    }
     put(s.rng.pick(d.ores), roll(d.oreMin, d.oreMax) * mult * mod.materials);
     put('spirit_crystal', roll(d.crystalMin, d.crystalMax) * mult * mod.materials);
     put('refining_stone', roll(d.refiningMin, d.refiningMax) * mult);
@@ -228,27 +278,85 @@ extension SimDungeon on Sim {
     var first = false;
     if (won) {
       stars = 1 + (hpShare >= dungeonStar2Hp ? 1 : 0) + (run.time < dungeonStar3Seconds ? 1 : 0);
-      for (var i = 0; i < 1 + run.mod.bossRolls; i++) {
-        final g = _dungeonGear(d);
-        if (g != null) gear.add(g.uid);
-      }
+      _dungeonClearGear(d, run.tier, run.mod, items, gear);
       final st = dungeonStars(run.id);
       first = st[run.tier] == 0;
       if (first) {
         jade = d.tiers[run.tier].firstClearJade;
-        items['spirit_pearl'] = (items['spirit_pearl'] ?? 0) + 1; // guaranteed rare from the exclusive table
+        _dungeonFirstClear(d, run.tier, items, gear); // guaranteed rare from the exclusive table
       }
       st[run.tier] = math.max(st[run.tier], stars);
     }
     s.stones += stones;
     s.jade += jade;
-    items.forEach((id, n) => addItem(id, count: n));
+    _grantDungeonItems(items);
     final res = DungeonResult(id: run.id, tier: run.tier, won: won, firstClear: first, sweep: false, waves: run.cleared, stars: stars,
         seconds: run.time, hpShare: hpShare, qiShare: qiShare, items: items, stones: stones, jade: jade, gear: gear);
     cr.lastRun = res;
     s.activity = run.before == Activity.battle ? Activity.train : run.before;
     if (run.before == Activity.battle) s.routineReturnToBattle = s.autoRoutine;
     emit('dungeonEnd', {'result': res, 'why': why});
+  }
+
+  /// The gear of a clear (and of a sweep): D1 one roll of its table; D2 its guaranteed sword (50% a
+  /// Flying Sword), the legendary roll (0.5%, pity 150) and the random manual; D3 none. Frenzy adds a roll.
+  void _dungeonClearGear(DungeonDef d, int tier, DungeonModifier mod, Map<String, int> items, List<int> gear) {
+    for (var i = 0; i < 1 + mod.bossRolls; i++) {
+      final g = d.swordTiers.isNotEmpty ? _dungeonSword(d, tier) : d.tabled ? null : _dungeonGear(d);
+      if (g != null) gear.add(g.uid);
+    }
+    if (d.legendary && _pityRoll('leg:${d.id}', dungeonLegendaryChance, dungeonLegendaryPity)) {
+      final t = d.swordTiers[tier];
+      final g = addGear(sswLegendaryByTier[t] ?? sswLegendary, Rarity.immortal, ilvl: 4, src: d.name);
+      if (g != null) gear.add(g.uid);
+      emit('legendary', {'id': g?.defId ?? sswLegendary});
+    }
+    final pool = d.manuals.where(isTechnique).toList();
+    final p = tier == d.tiers.length - 1 ? d.manualChanceV : d.manualChance;
+    if (pool.isNotEmpty && s.rng.chance(p)) {
+      // Metal-weighted (06-Techniques Sources): Metal ids twice in the draw
+      final draw = [for (final id in pool) ...((arts[id]?.element ?? cultivationMethods[id]?.element) == Elem.metal ? [id, id] : [id])];
+      final id = s.rng.pick(draw);
+      learnTechnique(id);
+      items['@manual:$id'] = 1; // shown on F18; never added to the bag (see _grantDungeonItems)
+      emit('manual', {'id': id});
+    }
+  }
+
+  /// A tier's first-clear rare: D1 a Spirit Pearl, D2 the tier's Flying Sword (Earth), D3 an egg (Tier V:
+  /// one tier up, the "Rare-rarity egg"); D2's Tier V also teaches Thousand Blades.
+  void _dungeonFirstClear(DungeonDef d, int tier, Map<String, int> items, List<int> gear) {
+    switch (d.firstClearItem) {
+      case '@flying':
+        final id = flyingByTier[math.min(5, d.swordTiers[tier]) - 1] ?? flyingByTier[2]!;
+        final g = addGear(id, Rarity.earth, ilvl: 4, src: '${d.name} · First clear');
+        if (g != null) gear.add(g.uid);
+      case '@egg':
+        final id = dungeonEggId(d, tier, rare: tier == d.tiers.length - 1);
+        items[id] = (items[id] ?? 0) + 1;
+      default:
+        items[d.firstClearItem] = (items[d.firstClearItem] ?? 0) + 1;
+    }
+    if (tier == d.tiers.length - 1 && d.tierVArt != null && isTechnique(d.tierVArt!)) {
+      learnTechnique(d.tierVArt!);
+      items['@manual:${d.tierVArt}'] = 1;
+    }
+  }
+
+  /// The Spirit Beast Egg of a D3 clear: the tier of your realm (00-Registry: NS T4), one up at Tier V.
+  String dungeonEggId(DungeonDef d, int tier, {bool rare = false}) {
+    final t = (tierOfRealm(math.max(s.realm, d.unlockRealm)) + (rare || tier == d.tiers.length - 1 ? 1 : 0)).clamp(1, 9);
+    return 'beast_egg_t$t';
+  }
+
+  /// D2's guaranteed sword at its tier's sword tier: half Flying Swords, else a Jian or Saber; Earth+ ×2
+  /// weight (dungeon gear rolls at least Spirit).
+  Item? _dungeonSword(DungeonDef d, int tier) {
+    final r = Rarity.values[s.rng.weighted(dungeonRarityWeights)];
+    final t = math.min(maxGearTier, d.swordTiers[tier]);
+    final fly = flyingByTier[math.min(5, t) - 1];
+    final id = fly != null && s.rng.chance(d.flyingShare) ? fly : (s.rng.chance(0.5) ? jianByTier : saberByTier)[t - 1];
+    return addGear(id, r, ilvl: 4, src: d.name, drop: true);
   }
 
   Item? _dungeonGear(DungeonDef d) {
@@ -268,17 +376,34 @@ extension SimDungeon on Sim {
     final mod = weeklyModifier;
     final (stones, items) = _dungeonLoot(d, t, 1.0, mod, true);
     final gear = <int>[];
-    for (var i = 0; i < 1 + mod.bossRolls; i++) {
-      final g = _dungeonGear(d);
-      if (g != null) gear.add(g.uid);
-    }
+    _dungeonClearGear(d, t, mod, items, gear);
     s.stones += stones;
-    items.forEach((k, n) => addItem(k, count: n));
+    _grantDungeonItems(items);
     final res = DungeonResult(id: id, tier: t, won: true, firstClear: false, sweep: true, waves: dungeonWaves + 1, stars: dungeonStars(id)[t],
         seconds: 0, hpShare: s.hp / hpMaxEff, qiShare: s.qi / s.qiMax, items: items, stones: stones, jade: 0, gear: gear);
     cr.lastRun = res;
     emit('dungeonEnd', {'result': res, 'why': 'sweep'});
     return res;
+  }
+
+  /// Adds a clear's items to the bag ('@manual:' + id marks a technique already learned, shown on F18).
+  void _grantDungeonItems(Map<String, int> items) {
+    items.forEach((id, n) {
+      if (!id.startsWith('@')) addItem(id, count: n);
+    });
+  }
+
+  /// What a tier of an M2 dungeon pays (F17 loot strip): (item or '@sword'/'@flying'/'@egg', amount text
+  /// base, chance) rows, the stones and the multiplier.
+  List<({String id, int min, int max, double chance})> dungeonTable(String id, int tier) {
+    final d = dungeonById(id);
+    final last = tier == d.tiers.length - 1;
+    final m = d.tiers[tier].rewardMult;
+    return [
+      for (final r in d.drops)
+        (id: r.id == '@egg' ? dungeonEggId(d, tier) : r.id == '@food' ? r.pool.first : r.id,
+            min: r.scaled ? (r.min * m).round() : r.min, max: r.scaled ? (r.max * m).round() : r.max, chance: last ? r.chanceV : r.chance),
+    ];
   }
 
   /// Loot preview for the F17 card at [tier] (stones and item ranges, first-clear Jade).

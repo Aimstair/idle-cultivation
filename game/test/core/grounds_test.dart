@@ -6,7 +6,7 @@ import 'package:idle_cultivation/core/sim.dart';
 
 void main() {
   test('the table: Humble Hut, Village Courtyard and the grounds of maps 1-8 (15-Cultivation-Grounds)', () {
-    expect(grounds.length, 10);
+    expect(grounds.where((g) => g.map <= 8).length, 10);
     final rows = {for (final g in grounds) g.name: (g.kind, g.mult, g.minRealm, g.minLevel, g.map)};
     expect(rows['Humble Hut'], ('meditate', 1.00, 0, 1, 0));
     expect(rows['Village Courtyard'], ('train', 1.00, 1, 1, 0));
@@ -21,7 +21,7 @@ void main() {
     expect(groundById('glacial_cave_of_stillness').element, Elem.water);
     expect(groundById('ember_hot_springs').focus, 'waterfall_endurance');
     expect(groundForMap(6)!.id, 'thunderstruck_summit');
-    expect(grounds.every((g) => g.upkeep == 0), true, reason: 'upkeep starts at SF');
+    expect(grounds.where((g) => g.map <= 8).every((g) => g.upkeep == 0), true, reason: 'upkeep starts at SF');
   });
 
   test('unlock by boss + min realm; lock reasons for F14', () {

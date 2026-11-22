@@ -349,7 +349,7 @@ extension SimGear on Sim {
   String? equipBlockReason(Item it) {
     final d = it.def;
     if (!d.isGear) return 'Not gear';
-    if (s.realm < d.reqRealm && !(d.kind == ItemKind.sword && bondedWeapon)) return 'Requires ${realms[d.reqRealm].name}';
+    if (s.realm < d.reqRealm && !(d.kind == ItemKind.sword && bondedWeapon)) return 'Requires ${realmNameOf(d.reqRealm)}';
     if (d.kind == ItemKind.pendant && s.realm < pendantRealm) return 'Pendant slot opens at Qi Sea 1';
     return null;
   }
@@ -637,7 +637,7 @@ extension SimGear on Sim {
   }
 
   /// Healing received: +Healing received % (Ring), −30% while Poisoned (A6).
-  double get healFactor => (1 + gearHealPct) * (poison.isNotEmpty ? 0.7 : 1.0);
+  double get healFactor => (1 + gearHealPct) * (poison.isNotEmpty ? 0.7 : 1.0) * (1 - cr.healCut); // Demonic Aura (Demon General)
 
   /// Usable materials: the Bandit Treasure Map opens for 50× map stone value (map 2's T2 zone pays 5/kill).
   bool useItem(String defId) {

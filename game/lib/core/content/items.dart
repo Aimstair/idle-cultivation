@@ -23,14 +23,15 @@ class ItemDef {
   bool get isGear => gearSlots.contains(kind);
   bool get stacks => kind == ItemKind.material || kind == ItemKind.pill;
   bool get isAccessory => kind == ItemKind.talisman || kind == ItemKind.ring || kind == ItemKind.pendant;
-  /// Required realm index (05-Equipment: T1 MO, T2 FE, T3 GC).
-  int get reqRealm => tier <= 1 ? 0 : tier == 2 ? 3 : 4;
+  /// Required realm index (05-Equipment: T1 MO, T2 FE, T3 GC, T4 NS, T5 SF, T6 VB).
+  int get reqRealm => tier <= 1 ? 0 : tier + 1;
 }
 
 const _sw = 'items/swords/', _ar = 'items/armor/', _ma = 'items/materials/', _dr = 'items/drops/', _pi = 'items/pills/';
 
 const items = <String, ItemDef>{
   ...petItems, ...fieldItems, // M2: eggs, pet food and pills (content/pets.dart), seeds, herbs, Pill Residue (content/fields.dart)
+  ...itemsM2, // M2 world: gear T4-T6, Flying Swords, the D2 legendary, maps 9-17 materials and drops (content/items_m2.dart)
   // ---- swords (05-Equipment "Sword list by tier"; M1 = T1-T3)
   'iron_jian': ItemDef('iron_jian', 'Iron Jian', '${_sw}jian_t1_iron', ItemKind.sword, tier: 1, swordType: 'jian'),
   'bamboo_saber': ItemDef('bamboo_saber', 'Bamboo-Cutter Saber', '${_sw}saber_t1_bamboo_cutter', ItemKind.sword, tier: 1, swordType: 'saber'),
@@ -159,13 +160,15 @@ const gearKindNames = {
   ItemKind.sword: 'Sword', ItemKind.robe: 'Robe', ItemKind.bracers: 'Bracers', ItemKind.boots: 'Boots',
   ItemKind.talisman: 'Talisman', ItemKind.ring: 'Ring', ItemKind.pendant: 'Pendant',
 };
-const swordTypeNames = {'jian': 'Jian', 'saber': 'Saber', 'great': 'Greatsword', 'twin': 'Twin Swords', 'legendary': 'Legendary'};
+const swordTypeNames = {'jian': 'Jian', 'saber': 'Saber', 'great': 'Greatsword', 'twin': 'Twin Swords', 'flying': 'Flying Sword',
+  'legendary': 'Legendary'};
 /// Type traits (05-Equipment "Types"; the Saber's grows +5% per tier: "+30% Crit Dmg" at T3 on F53).
 String swordTrait(String type, int tier) => switch (type) {
       'jian' => '+1 affix slot',
       'saber' => '+${20 + 5 * (tier - 1)}% Crit Dmg',
       'great' => '+15% Damage, −10% SPD',
       'twin' => '25% chance of an extra hit for 50% damage, +5% SPD',
+      'flying' => '+2% of Max Qi per hit · Flying Sword art +30%',
       _ => '',
     };
 
@@ -174,23 +177,26 @@ const pendantRealm = 2;
 
 /// Gear of a slot by tier (index = tier - 1): what map drops and the Pavilion pick from.
 const armorByTier = {
-  ItemKind.robe: ['hemp_robe', 'robe_t2', 'robe_t3'],
-  ItemKind.bracers: ['leather_bracers', 'bracers_t2', 'bracers_t3'],
-  ItemKind.boots: ['cloth_boots', 'boots_t2', 'boots_t3'],
-  ItemKind.talisman: ['talisman_t1', 'talisman_t2', 'talisman_t3'],
-  ItemKind.ring: ['ring_t1', 'ring_t2', 'ring_t3'],
-  ItemKind.pendant: ['pendant_t1', 'pendant_t2', 'pendant_t3'],
+  ItemKind.robe: ['hemp_robe', 'robe_t2', 'robe_t3', 'robe_t4', 'robe_t5', 'robe_t6'],
+  ItemKind.bracers: ['leather_bracers', 'bracers_t2', 'bracers_t3', 'bracers_t4', 'bracers_t5', 'bracers_t6'],
+  ItemKind.boots: ['cloth_boots', 'boots_t2', 'boots_t3', 'boots_t4', 'boots_t5', 'boots_t6'],
+  ItemKind.talisman: ['talisman_t1', 'talisman_t2', 'talisman_t3', 'talisman_t4', 'talisman_t5', 'talisman_t6'],
+  ItemKind.ring: ['ring_t1', 'ring_t2', 'ring_t3', 'ring_t4', 'ring_t5', 'ring_t6'],
+  ItemKind.pendant: ['pendant_t1', 'pendant_t2', 'pendant_t3', 'pendant_t4', 'pendant_t5', 'pendant_t6'],
 };
-const jianByTier = ['iron_jian', 'spirit_steel_jian', 'thunder_crystal_jian'];
-const saberByTier = ['bamboo_saber', 'moonlit_saber', 'frostbite_saber'];
-const greatswordByTier = ['copper_greatsword', 'ember_greatsword', 'thunder_hawk_greatsword'];
-const beastCoreByTier = ['beast_core_t1', 'beast_core_t1', 'beast_core_t2', 'beast_core_t3'];
+const jianByTier = ['iron_jian', 'spirit_steel_jian', 'thunder_crystal_jian', 'ice_jade_jian', 'starsilver_jian', 'void_stone_jian'];
+const saberByTier = ['bamboo_saber', 'moonlit_saber', 'frostbite_saber', 'desert_wind_saber', 'roc_wing_saber', 'starsea_saber'];
+const greatswordByTier = ['copper_greatsword', 'ember_greatsword', 'thunder_hawk_greatsword', 'wyrm_bone_greatsword', 'salamander_greatsword',
+  'void_golem_greatsword'];
+/// Flying Swords by tier (index = tier - 1; none at T1-T2): D2 and D5 drops (05-Equipment).
+const flyingByTier = <String?>[null, null, 'sword_saints_flying_sword', 'ghost_light_flying_sword', 'starfall_flying_sword', 'void_weavers_needle'];
+const beastCoreByTier = ['beast_core_t1', 'beast_core_t1', 'beast_core_t2', 'beast_core_t3', 'beast_core_t4', 'beast_core_t5', 'beast_core_t6'];
 /// The ore of an item's tier, returned by Earth salvage (Mining table: T1 Copper, T2 Iron, T3 Spirit Crystal).
-const oreByTier = ['copper_ore', 'copper_ore', 'iron_ore', 'spirit_crystal'];
-const maxGearTier = 3; // M1 ships T1-T3
+const oreByTier = ['copper_ore', 'copper_ore', 'iron_ore', 'spirit_crystal', 'ice_jade', 'starsilver', 'void_stone'];
+const maxGearTier = 6; // v1.0 ships T1-T6 (M1: T1-T3; M2: T4-T6 for NS, SF and VB)
 
-/// Content tier of a realm (00-Registry: T1 MO-QS, T2 FE, T3 GC).
-int tierOfRealm(int realm) => realm <= 2 ? 1 : realm == 3 ? 2 : 3;
+/// Content tier of a realm (00-Registry: T1 MO-QS, T2 FE, T3 GC, T4 NS, T5 SF, T6 VB; MA and up stay T6 until M3).
+int tierOfRealm(int realm) => realm <= 2 ? 1 : math.min(maxGearTier, realm - 1);
 
 // ---- main stats (05-Equipment)
 /// Sword × Damage by rarity at T1, plus 0.05 per tier above T1.

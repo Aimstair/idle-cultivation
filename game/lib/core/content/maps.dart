@@ -65,7 +65,7 @@ class MapDef {
 }
 
 /// Spirit Stones per normal kill by tier (A12; index = tier).
-const tierStones = <double>[0, 0.5, 5, 40, 280];
+const tierStones = <double>[0, 0.5, 5, 40, 280, 2000, 14000];
 const bossStonesMult = 20.0;
 const winsToClear = 20; // A9: 20 wins clears a zone; clearing zone 3 opens the boss
 const bossRespawnSeconds = 600.0; // A10
@@ -209,6 +209,7 @@ const maps = <MapDef>[
     firstClear: FirstClear(jade: 150, gear: 'talisman_t3', gearRarity: Rarity.earth, manuals: ['frost_needle']),
     unlockGround: 'glacial_cave_of_stillness', heavenWeight: 2,
   ),
+  ...mapsM2, // maps 9-17 (M2 · v1.0, content/maps_m2.dart)
 ];
 
 /// M0 compatibility: the first map.
@@ -229,7 +230,11 @@ class RegionDef {
 const regions = <RegionDef>[
   RegionDef(1, 'Mortal Valley', '开脉', 'MO–QS', 0, [0, 1], null, 'region1_mortal_valley'),
   RegionDef(2, 'Azure Lake Province', '筑基', 'FE', 3, [2, 3, 4], 'd1', 'region2_azure_lake'),
-  RegionDef(3, 'Thunder Spine Mountains', '金丹', 'GC', 4, [5, 6, 7], null, 'region3_thunder_spine'),
+  RegionDef(3, 'Thunder Spine Mountains', '金丹', 'GC', 4, [5, 6, 7], 'd2', 'region3_thunder_spine'),
+  // M2 (00-Registry §3b): D4 Herb King's Garden and D5 Void Labyrinth are not built yet
+  RegionDef(4, 'Ghost Mist Wilds', '元婴', 'NS', 5, [8, 9, 10], 'd3', 'region4_ghost_mist'),
+  RegionDef(5, 'Sky Bridge Heights', '化神', 'SF', 6, [11, 12, 13], null, 'region5_sky_bridge'),
+  RegionDef(6, 'Shattered Void Expanse', '破虚', 'VB', 7, [14, 15, 16], null, 'region6_shattered_void'),
 ];
 
 // ------------------------------------------------------------------ the reference cultivator
@@ -341,13 +346,21 @@ double refBodyTemper(double g) {
 /// [field]: a zone monster on a map (its hits scaled by [fieldHitScale]).
 MonStats monsterStats(MonsterDef m, double g, {double hpF = 1, double dmgF = 1, bool field = false}) {
   final a = archetypes[m.statArchetype]!;
-  final atkRef = refAtk(g);
+  final two = usesM2Ladder(m); // maps 9-17 and D3 follow the real ladder past GC 9 (content/maps_m2.dart)
+  final atkRef = two ? refAtk2(g) : refAtk(g);
   final hp = monHpK * atkRef * a.hp * hpF;
-  final def = monDefK * atkRef * a.def;
-  final d = monDmgK * refHp(g) * a.atk * dmgF * (m.mech?.atkScale ?? 1);
-  final dp = refDef(g);
+  final def = monDefK * atkRef * a.def * (m.mech?.defScale ?? 1);
+  final d = monDmgK * (two ? refHp2(g) : refHp(g)) * a.atk * dmgF * (m.mech?.atkScale ?? 1);
+  final dp = two ? refDef2(g) : refDef(g);
   final atk = (d + math.sqrt(d * d + 4 * d * dp)) / 2; // A2: dmg = ATK²/(ATK + DEF) solved for ATK
-  return MonStats(hp, atk, def, playerBaseSpd * a.spd, hitScale: field ? fieldHitScale(g) : 1);
+  return MonStats(hp, atk, def, playerBaseSpd * a.spd, hitScale: field ? (two ? fieldHitScale2(g) : fieldHitScale(g)) : 1);
 }
+
+/// [fieldHitScale] on the M2 ladder.
+double fieldHitScale2(double g) => monFieldK * refTemper2(g) / (monDmgK * refHp2(g));
+
+/// [regenCompPerSecond] for [m] at [g]: the M2 ladder's reference body past GC 9 for M2 monsters.
+double regenCompFor(MonsterDef m, double g) =>
+    usesM2Ladder(m) ? (refillBoost - 1) * baseRegen * refBodyTemper2(g) : regenCompPerSecond(g);
 
 String zoneGlyph(int z) => z >= 3 ? '首' : _z[z];

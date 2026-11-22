@@ -28,6 +28,11 @@ class CombatRt {
   double lastFightDmg = 0, lastFightTime = 0;
   /// Tuning hook for test/core/calibrate_test.dart: scales boss damage in estimates (1 = as shipped).
   double calibBossDmg = 1;
+  /// Tuning hook for test/core/calibrate_m2_test.dart: estimates fight at this power point instead of the
+  /// zone's or boss's own (the reference fights are scale-free, so M2 bosses calibrate at GC 9).
+  double? calibPower;
+  /// The current foe's cut to your healing (Demon General's Demonic Aura, BossMech.healCut).
+  double healCut = 0;
 }
 
 enum FightResult { none, won, lost, timeout }
@@ -48,10 +53,37 @@ extension SimCombat on Sim {
     }
     final e = Enemy(m, m.isBoss, st.hp, atk, def, spd)
       ..hitScale = st.hitScale
-      ..regenComp = regenCompPerSecond(power); // flat, not scaled by dungeon factors or modifiers
+      ..regenComp = regenCompFor(m, power); // flat, not scaled by dungeon factors or modifiers
     final mech = m.mech;
     if (mech != null && mech.shieldStartPct > 0) e.shield = mech.shieldStartPct * e.hpMax;
+    if (mech != null && mech.startAddsCount > 0) {
+      // Kraken Matriarch's tentacles: they stand from the start and each blocks a share of the damage
+      e.v['addHp1'] = mech.startAddsPct * e.hpMax;
+      e.v['adds'] = e.v['addHp1']! * mech.startAddsCount;
+    }
     return e;
+  }
+
+  /// Adds still standing (Kraken tentacles: pool HP ÷ one tentacle's HP).
+  int _addsAlive(Enemy e) {
+    final one = e.v['addHp1'] ?? 0, hp = e.v['adds'] ?? 0;
+    return one > 0 && hp > 0 ? (hp / one).ceil() : (hp > 0 ? 1 : 0);
+  }
+
+  /// Summons still standing (Skeleton Disciples, Hopping Corpses, Ape Warriors, cubs).
+  int _summonsAlive(Enemy e) => (e.v['sum'] ?? 0) > 0 ? (e.v['sum']! / (e.v['sumHp1'] ?? 1)).ceil() : 0;
+
+  /// True once [e] is down; a boss with a revive (Corpse King) gets back up once at its revive share.
+  bool _dead(Enemy e) {
+    if (e.hp > 0) return false;
+    final m = e.def.mech;
+    if (m != null && m.reviveAt > 0 && e.v['revived'] == null) {
+      e.v['revived'] = 1;
+      e.hp = m.reviveAt * e.hpMax;
+      emit('bossSkill', {'name': 'Revive'});
+      return false;
+    }
+    return true;
   }
 
   void _clearFightStatus() {
@@ -61,11 +93,13 @@ extension SimCombat on Sim {
     cr.pst.clear();
     cr.shield = 0;
     cr.chill = 0;
+    cr.healCut = 0;
   }
 
   void _startFight(Enemy e, double power) {
     enemy = e;
     cr.power = power;
+    cr.healCut = e.def.mech?.healCut ?? 0;
     fightTime = 0;
     enraged = false;
     cr.lastFightDmg = 0;
@@ -151,14 +185,14 @@ extension SimCombat on Sim {
     // damage over time on both sides
     _playerDots(dt);
     _enemyDots(e, dt);
-    if (e.hp <= 0) return FightResult.won;
+    if (_dead(e)) return FightResult.won;
     if (s.hp <= 0) return FightResult.lost;
     _tickStatus(e, dt);
     if (mech != null) _bossTick(e, mech, dt);
     if (s.hp <= 0) return FightResult.lost;
     _autoPill();
-    _petTick(e, dt); // the active pet's assist and statuses (sim/pets.dart)
-    if (e.hp <= 0) return FightResult.won;
+    if ((cr.pst['petGone'] ?? 0) <= 0) _petTick(e, dt); // the active pet's assist (sim/pets.dart); the Leviathan can swallow it
+    if (_dead(e)) return FightResult.won;
 
     // A1 gauges: Stun/Freeze pause, Slow halves, Root −25%
     if (!_paused(cr.pst)) playerGauge += spd * ((cr.pst['slow'] ?? 0) > 0 ? 0.5 : 1);
@@ -168,7 +202,7 @@ extension SimCombat on Sim {
     if (playerGauge >= gaugeFull) {
       playerGauge -= gaugeFull;
       _playerAct(e);
-      if (e.hp <= 0) return FightResult.won;
+      if (_dead(e)) return FightResult.won;
     }
     if (e.gauge >= gaugeFull) {
       e.gauge -= gaugeFull;
@@ -290,18 +324,20 @@ extension SimCombat on Sim {
       emit('hit', {'byPlayer': true, 'amount': 0.0, 'crit': false, 'art': art.id, 'elem': 1.0, 'status': 'poison'});
       return;
     }
-    if ((e.v['sub'] ?? 0) > 0) {
-      // Lake Serpent submerged: untargetable
+    if ((e.v['sub'] ?? 0) > 0 || (art == null && (e.v['fly'] ?? 0) > 0)) {
+      // Lake Serpent submerged / Sand Wyrm burrowed: untargetable; Golden Roc in flight: only arts reach it
       emit('hit', {'byPlayer': true, 'amount': 0.0, 'miss': true, 'art': art?.id});
       return;
     }
     final mech = e.def.mech;
-    if (mech != null && mech.dodge > 0 && (e.st['root'] ?? 0) <= 0 && s.rng.chance(mech.dodge)) {
+    final eDodge = mech == null ? 0.0 : mech.dodge + (e.phase2 ? mech.p2Dodge : 0); // Sand Wyrm's sandstorm in phase 2
+    if (eDodge > 0 && (e.st['root'] ?? 0) <= 0 && s.rng.chance(eDodge)) {
       emit('hit', {'byPlayer': true, 'amount': 0.0, 'dodged': true, 'art': art?.id});
       return;
     }
     final element = art?.element ?? methodElement;
     var mult = (art == null ? 1.0 : art.mult * artPower(art)) * damageMult;
+    if (art?.id == 'flying_sword' && t.swordType == 'flying') mult *= 1 + flyingArtBonus; // 05-Equipment: Flying Sword art +30%
     var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
     if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
     mult *= petAtkMult; // War Roar (sim/pets.dart)
@@ -313,7 +349,14 @@ extension SimCombat on Sim {
     final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0));
     var dmg = _damage(atk, mult, defNow, elem, isCrit, critDmg, pierce: pierce);
     if (t.swordType == 'twin' && s.rng.chance(0.25)) dmg *= 1.5; // Twin Swords: extra hit for 50%
+    if (t.swordType == 'flying') dmg += math.min(flyingQiShare * s.qiMax, flyingBonusCap * dmg); // Flying Sword: +2% Max Qi (capped)
     _hurtEnemy(e, dmg);
+    if (art != null && isSwordSaintsIntent(t.legendary) && e.hp > 0) {
+      // Sword Saint's Last Intent: every combat art cast also fires a sword strike for 100% ATK
+      final strike = _damage(atk, damageMult, defNow, elem, false, 1.0, pierce: pierce);
+      _hurtEnemy(e, strike);
+      dmg += strike;
+    }
     String? status;
     if (art != null && art.effect != null && s.rng.chance(art.chance)) status = _applyArtStatus(e, art);
     if (t.legendary == 'frost_qilin_horn_blade' && s.rng.chance(0.10)) {
@@ -330,11 +373,19 @@ extension SimCombat on Sim {
     for (final pool in const ['adds', 'sum']) {
       final hp = e.v[pool] ?? 0;
       if (hp > 0) {
+        // the damage reduction counts the adds standing when the blow lands (Kraken: 25% per tentacle)
+        final dr = pool == 'adds' ? math.min(0.9, (mech?.addsDr ?? 0) + (mech?.addsDrEach ?? 0) * _addsAlive(e)) : 0.0;
         final took = math.min(hp, dmg);
         e.v[pool] = hp - took;
         dmg -= took;
-        if (e.v[pool]! <= 0) emit(pool == 'adds' ? 'addsDown' : 'summonsDown');
-        if (pool == 'adds' && dmg > 0) dmg *= 1 - (mech?.addsDr ?? 0);
+        if (e.v[pool]! <= 0) {
+          emit(pool == 'adds' ? 'addsDown' : 'summonsDown');
+          if (pool == 'sum' && (mech?.stacksClearOnSummonsDown ?? false) && (e.v['stk'] ?? 0) > 0) {
+            e.v['stk'] = 0; // Ape Sovereign: killing the Ape Warriors removes the Chest Beat stacks
+            emit('bossSkill', {'name': 'Stacks broken'});
+          }
+        }
+        if (pool == 'adds' && dmg > 0) dmg *= 1 - dr;
       }
     }
     if (e.shield > 0) {
@@ -376,8 +427,17 @@ extension SimCombat on Sim {
   }
 
   // ------------------------------------------------------------------ the enemy's turn
+  /// M2 boss ATK factors: Chest Beat stacks, Blood Pact growth, Maternal Fury per cub alive (phase 2).
+  double _bossAtkMult(Enemy e) {
+    final m = e.def.mech;
+    if (m == null) return 1;
+    var f = 1 + m.stackAtk * (e.v['stk'] ?? 0) + (e.v['grow'] ?? 0);
+    if (m.summonAtkEach > 0 && e.phase2) f += m.summonAtkEach * _summonsAlive(e);
+    return f;
+  }
+
   double _enemyHit(Enemy e, double mult) {
-    final atkNow = e.atk * (enraged ? 1.5 : 1);
+    final atkNow = e.atk * (enraged ? 1.5 : 1) * _bossAtkMult(e);
     var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
     if (e.hitScale != 1) d = math.max(minDamage, d * e.hitScale); // field monsters (A2: minimum damage 1, x the unit)
     if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
@@ -405,8 +465,10 @@ extension SimCombat on Sim {
     var dmg = _enemyHit(e, 1.0) + e.regenComp * e.compOwed;
     e.compOwed = 0;
     // Fallen Elder's Skeleton Disciples strike alongside him
-    final sumN = (e.v['sum'] ?? 0) > 0 ? ((e.v['sum']! / (e.v['sumHp1'] ?? 1)).ceil()) : 0;
+    final sumN = _summonsAlive(e);
     if (sumN > 0) dmg += sumN * (e.v['sumDmg'] ?? 0);
+    // Void Golem split: the second golem strikes alongside while it stands
+    if (mech != null && mech.p2SplitHp > 0 && (e.v['adds'] ?? 0) > 0) dmg += _enemyHit(e, 1.0);
     _takeDamage(dmg);
     e.hits++;
     String? status;
@@ -454,11 +516,20 @@ extension SimCombat on Sim {
           case 'bleed':
             if (cr.bleed.length < 5) cr.bleed.add(5);
             cr.bleedDps = 0.04 * e.atk; // A6 Bleed: 4% of the attacker's ATK per second
+          case 'armorBreak':
+            cr.pst['armorBreak'] = 4;
+          case 'burn':
+            if (cr.burn.length < m.dotMaxStacks) {
+              cr.burnPct = m.dotPct;
+              cr.burn.add(m.dotSeconds);
+            }
         }
+        if (m.specialHeal > 0) e.hp = math.min(e.hpMax, e.hp + m.specialHeal * e.hpMax); // Leviathan's Devour
         emit('bossSkill', {'name': m.specialName, 'status': m.specialStatus});
       }
     }
-    if (m.summon != null && m.summonEvery > 0) {
+    _bossTickM2(e, m, dt);
+    if (m.summon != null && m.summonEvery > 0 && (!m.summonP2Only || e.phase2)) {
       e.v['sumT'] = (e.v['sumT'] ?? 0) + dt;
       if (e.v['sumT']! >= m.summonEvery) {
         e.v['sumT'] = 0;
@@ -474,7 +545,12 @@ extension SimCombat on Sim {
       e.v['aura'] = (e.v['aura'] ?? 0) + dt;
       if (e.v['aura']! >= m.auraEvery) {
         e.v['aura'] = 0;
-        if (poison.length < m.dotMaxStacks) {
+        if (m.auraStatus == 'burn') {
+          if (cr.burn.length < m.dotMaxStacks) {
+            cr.burnPct = m.dotPct; // Salamander Lord's Burn aura
+            cr.burn.add(m.dotSeconds);
+          }
+        } else if (poison.length < m.dotMaxStacks) {
           cr.poisonPct = m.dotPct;
           poison.add(m.dotSeconds);
         }
@@ -483,8 +559,10 @@ extension SimCombat on Sim {
     if ((e.v['sub'] ?? 0) > 0) {
       e.v['sub'] = e.v['sub']! - dt;
       if (e.v['sub']! <= 0) {
-        cr.pst['freeze'] = 1.5; // emerges with Freeze
-        emit('bossSkill', {'name': 'Emerge', 'status': 'freeze'});
+        // emerges with Freeze (Lake Serpent) or an AoE Stun (Sand Wyrm)
+        final st = m.emergeStatus ?? 'freeze';
+        cr.pst[st] = st == 'stun' ? 1.0 : 1.5;
+        emit('bossSkill', {'name': 'Emerge', 'status': st});
       }
     }
     if (m.channelSeconds > 0 && e.phase2) {
@@ -505,9 +583,66 @@ extension SimCombat on Sim {
     }
   }
 
+  /// The timed mechanics of the M2 bosses (content/monsters_m2.dart).
+  void _bossTickM2(Enemy e, BossMech m, double dt) {
+    double tick(String k) => e.v[k] = (e.v[k] ?? 0) + dt;
+    if (m.burrowEvery > 0 && (e.v['sub'] ?? 0) <= 0 && tick('bur') >= m.burrowEvery) {
+      e.v['bur'] = 0; // Sand Wyrm burrows: untargetable, then surfaces with an AoE Stun
+      e.v['sub'] = m.burrowSeconds;
+      emit('bossSkill', {'name': 'Burrow'});
+    }
+    if ((e.v['fly'] ?? 0) > 0) e.v['fly'] = math.max(0, e.v['fly']! - dt);
+    if (m.shieldEvery > 0 && tick('shT') >= m.shieldEvery) {
+      e.v['shT'] = 0; // Molten Shell
+      e.shield = math.max(e.shield, m.shieldEveryPct * e.hpMax);
+      emit('bossSkill', {'name': 'Molten Shell', 'status': 'shield'});
+    }
+    if (m.stackEvery > 0 && tick('stkT') >= m.stackEvery) {
+      e.v['stkT'] = 0; // Chest Beat
+      if ((e.v['stk'] ?? 0) < m.stackMax) {
+        e.v['stk'] = (e.v['stk'] ?? 0) + 1;
+        emit('bossSkill', {'name': 'Chest Beat', 'stacks': e.v['stk']});
+      }
+    }
+    if (m.pulseEvery > 0 && (!m.pulseP2Only || e.phase2) && !_paused(e.st) && tick('pulse') >= m.pulseEvery) {
+      e.v['pulse'] = 0; // Starfall / Sword Domain
+      _takeDamage(_enemyHit(e, m.pulseMult));
+      if (m.pulseStatus == 'bleed') {
+        if (cr.bleed.length < 5) cr.bleed.add(5);
+        cr.bleedDps = 0.04 * e.atk;
+      }
+      if (m.pulseEvery >= 3) emit('bossSkill', {'name': m.pulseP2Only ? 'Sword Domain' : 'Starfall', 'status': m.pulseStatus});
+    }
+    if (m.p2AtkGrowEvery > 0 && e.phase2 && tick('growT') >= m.p2AtkGrowEvery) {
+      e.v['growT'] = 0; // Blood Pact: a DPS race
+      e.v['grow'] = (e.v['grow'] ?? 0) + m.p2AtkGrowPct;
+      emit('bossSkill', {'name': 'Blood Pact'});
+    }
+    if (m.copyArtAt > 0 && e.v['copied'] == null && fightTime >= m.copyArtAt && !_paused(e.st)) {
+      // Sword Saint's Shade copies your highest-damage combat art once
+      e.v['copied'] = 1;
+      var best = 1.5;
+      String? id;
+      for (final a in s.artSlots.whereType<String>()) {
+        final d = arts[a];
+        if (d == null || d.support) continue;
+        final v = d.mult * d.hits;
+        if (v > best) {
+          best = v;
+          id = a;
+        }
+      }
+      _takeDamage(_enemyHit(e, best));
+      emit('bossSkill', {'name': 'Mirrored Art', 'art': id});
+    }
+  }
+
   void _bossHpTriggers(Enemy e, BossMech m) {
     if (e.boss && !e.phase2 && e.hp > 0 && e.hp < e.hpMax * 0.5) {
       e.phase2 = true;
+      if (m.p2FlySeconds > 0) e.v['fly'] = m.p2FlySeconds; // Golden Roc takes to the air
+      if (m.p2SplitHp > 0) e.v['adds'] = m.p2SplitHp * e.hpMax; // Void Golem splits in two
+      if (m.p2PetSwallow > 0) cr.pst['petGone'] = m.p2PetSwallow; // Leviathan swallows your pet
       if (m.p2ShieldPct > 0) e.shield += m.p2ShieldPct * e.hpMax;
       e.spd *= m.p2SpdMult;
       if (m.p2Enrage && !enraged) _enrage(e);
@@ -615,7 +750,9 @@ extension SimCombat on Sim {
     final up = gearTotals.dropRarity;
     if (up > 0 && r < 3 && s.rng.chance(up)) r++; // Pendant +Drop rarity: one step up
     final rarity = Rarity.values[r];
-    final tier = math.min(maxGearTier, boss ? m.bossTier : m.zones[zoneOrBoss].tier);
+    // T4+ drops need Nascent Soul+ (assumption, v1.0): up to Golden Core the cap stays T3 as in M1 (Frozen Abyss zone 3
+    // and its boss drop T4 from NS on, 05-Equipment "T3-T4"), so Golden Core farming and salvage stay as tuned
+    final tier = math.min(math.min(maxGearTier, math.max(3, tierOfRealm(s.realm))), boss ? m.bossTier : m.zones[zoneOrBoss].tier);
     final ilvl = boss ? 4 : zoneOrBoss + 1;
     final src = boss ? '${m.name} · Boss' : '${m.name} · Zone ${zoneOrBoss + 1}';
     String id;
@@ -657,8 +794,9 @@ extension SimCombat on Sim {
     if (s.realm >= 3 && s.rng.chance(bossDaoChance)) give('dao_pattern_stone');
     if (s.rng.chance(bossFragmentChance)) give('manual_fragment');
     final first = !s.firstClears.contains(m.id);
-    if (!first && m.bossManuals.isNotEmpty && s.rng.chance(bossManualChance)) {
-      final id = s.rng.pick(m.bossManuals);
+    final manuals = m.bossManuals.where(isTechnique).toList(); // M2 techniques not in this build yet are skipped
+    if (!first && manuals.isNotEmpty && s.rng.chance(bossManualChance)) {
+      final id = s.rng.pick(manuals);
       learnTechnique(id);
       emit('manual', {'id': id});
     }

@@ -92,13 +92,14 @@ void main() {
       if (m.twinSword != null) expect(items[m.twinSword]!.swordType, 'twin');
       if (m.legendary != null) expect(items[m.legendary]!.swordType, 'legendary');
       for (final id in [...m.firstClear.manuals, ...m.bossManuals]) {
-        expect(isTechnique(id), true, reason: '${m.name}: technique $id');
+        // the M2 maps' manuals come with the M2 techniques (content/maps_m2.dart m2BossTechniques)
+        expect(isTechnique(id) || (m.n >= 9 && m2BossTechniques.contains(id)), true, reason: '${m.name}: technique $id');
       }
       expect(grounds.any((g) => g.id == m.unlockGround), true, reason: '${m.name}: ground ${m.unlockGround}');
       expect(groundForMap(m.n)?.id, m.unlockGround, reason: 'grounds.dart and maps.dart agree');
       expect(regions[m.region - 1].mapIdx, contains(m.n - 1));
       for (final z in m.zones) {
-        expect(z.tier, inInclusiveRange(1, 4));
+        expect(z.tier, inInclusiveRange(1, maxGearTier));
       }
     }
     for (final d in dungeons) {
@@ -106,9 +107,23 @@ void main() {
         expect(monsters.containsKey(id), true, reason: '${d.name}: $id');
         ids.add(id);
       }
-      for (final id in [...d.ores, 'spirit_crystal', 'refining_stone', 'spirit_pearl', ...dungeonExclusive.keys]) {
+      final drops = d.tabled
+          ? [for (final r in d.drops) ...(r.pool.isNotEmpty ? r.pool : [r.id]), for (final f in flyingByTier) ?f]
+          : [...d.ores, 'spirit_crystal', 'refining_stone', 'spirit_pearl', ...dungeonExclusive.keys];
+      for (final id in drops.where((x) => !x.startsWith('@'))) {
         expect(items.containsKey(id), true, reason: '${d.name}: $id');
       }
+      if (d.gateDungeon != null) expect(dungeons.any((x) => x.id == d.gateDungeon), true);
+      if (d.tierVArt != null) expect(isTechnique(d.tierVArt!), true, reason: '${d.name}: ${d.tierVArt}');
+      for (final id in d.manuals) {
+        expect(isTechnique(id), true, reason: '${d.name}: manual $id');
+      }
+      for (final t in d.swordTiers) {
+        expect(t, inInclusiveRange(1, maxGearTier));
+      }
+    }
+    for (final id in sswLegendaryByTier.values) {
+      expect(items[id]?.swordType, 'legendary', reason: id);
     }
     for (final m in monsters.values) {
       final mech = m.mech;
@@ -162,13 +177,26 @@ void main() {
     for (final m in monsters.values) {
       final row = rows[m.sprite];
       expect(row, isNotNull, reason: '${m.name}: sprite ${m.sprite} is not a manifest row');
-      expect(row!.$2, 'M1', reason: '${m.name}: ${m.sprite} is not an M1 row');
-      expect(File('$repo/art/monsters/${m.sprite}.png').existsSync(), true, reason: '${m.sprite}.png missing');
+      final m2 = monstersM2.containsKey(m.id);
+      expect(row!.$2, m2 ? 'M2' : 'M1', reason: '${m.name}: ${m.sprite} is not an ${m2 ? 'M2' : 'M1'} row');
+      // the final path is always listed, so a delivered image drops in with build_assets.py
       expect(listed(globs, 'char', 'art/monsters/${m.sprite}.png'), true, reason: '${m.sprite} not in tool/assets_m1.txt');
+      if (!m2) {
+        expect(File('$repo/art/monsters/${m.sprite}.png').existsSync(), true, reason: '${m.sprite}.png missing');
+      } else {
+        // an M2 sprite still to come (or not approved) draws its stand-in: that one must ship
+        var id = m.sprite;
+        for (var i = 0; i < 4 && (rows[id]?.$3 != 'done' || !File('$repo/art/monsters/$id.png').existsSync()); i++) {
+          id = m2SpriteStandIn[id] ?? id;
+        }
+        expect(rows[id]?.$3 == 'done' && File('$repo/art/monsters/$id.png').existsSync(), true, reason: '${m.sprite}: stand-in chain ends at $id');
+        expect(listed(globs, 'char', 'art/monsters/$id.png'), true, reason: '${m.sprite}: stand-in $id not in tool/assets_m1.txt');
+      }
       used.add(m.sprite);
     }
     for (final e in rows.entries) {
-      if (e.value.$2 != 'M1' || e.value.$1 == 'Hero') continue;
+      final world = e.value.$1.startsWith('Map ') || e.value.$1.startsWith('D2') || e.value.$1.startsWith('D3');
+      if (e.value.$1 == 'Hero' || !(e.value.$2 == 'M1' || (e.value.$2 == 'M2' && world))) continue;
       expect(used, contains(e.key), reason: 'manifest row ${e.key} (${e.value.$1}) has no monster');
     }
   });

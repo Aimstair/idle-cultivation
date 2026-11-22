@@ -149,7 +149,7 @@ void main() {
   });
 
   test('enemy damage carries the boosted part of base regen back: x(K-1) x 10% x the reference body Tempering', () {
-    for (final m in maps) {
+    for (final m in maps.take(8)) { // maps 9-17: the M2 ladder (regenCompFor, test/core/calibrate_m2_test.dart)
       for (final g in [for (final z in m.zones) z.power, m.bossPower]) {
         final ref = Sim(refState(g));
         // the reference cultivator (bosses are calibrated with it) heals exactly what the enemies charge back
@@ -205,7 +205,7 @@ void main() {
     // Measured 2026-10-25, 400 fights per boss: maps 1-8 65 / 64 / 50 / 49 / 63 / 57 / 57 / 68% (before the
     // boost 60 / 62 / 52 / 52 / 61 / 55 / 56 / 65%; with the boost and no compensation 98 / 99 / 96 / 68 / 89 /
     // 60 / 68 / 72%). 60 fights here: sampling noise about +-6%.
-    for (var i = 0; i < maps.length; i++) {
+    for (var i = 0; i < 8; i++) { // maps 1-8; maps 9-17 are checked on the M2 ladder (test/core/calibrate_m2_test.dart)
       final sim = Sim(refState(maps[i].bossPower))..s.mapIdx = i;
       final w = sim.combatEstimate(i, 3, fights: 60).winRate;
       expect(w, inInclusiveRange(0.30, 0.82), reason: '${maps[i].name}: ${(w * 100).round()}%');

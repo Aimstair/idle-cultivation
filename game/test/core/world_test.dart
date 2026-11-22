@@ -31,19 +31,22 @@ Sim strongHero(int i, {double over = 3}) {
   return sim;
 }
 
+/// The M1 maps (maps 9-17 are M2: test/core/calibrate_m2_test.dart, world_m2_test.dart).
+final maps1to8 = maps.take(8).toList();
+
 void main() {
   test('Maps 1-8: data matches the Registry (names, elements, bosses, 24 zones)', () {
-    expect(maps.length, 8);
-    expect([for (final m in maps) m.name], [
+    expect(maps.length, 17, reason: 'v1.0: maps 1-8 (M1) and 9-17 (M2)');
+    expect([for (final m in maps1to8) m.name], [
       'Misty Bamboo Grove', 'Bandit Pass', 'Moonlit Lake', 'Ember Hills', 'Old Sect Ruins', 'Thunder Peak', 'Poison Marsh', 'Frozen Abyss',
     ]);
-    expect([for (final m in maps) monsters[m.boss]!.name], [
+    expect([for (final m in maps1to8) monsters[m.boss]!.name], [
       'Bamboo Viper King', 'Bandit Chief Zhao', 'Lake Serpent', 'Flame Ape', 'Fallen Elder', 'Thunder Hawk', 'Thousand-Year Toad', 'Frost Qilin',
     ]);
-    expect([for (final m in maps) m.element],
+    expect([for (final m in maps1to8) m.element],
         [Elem.wood, Elem.metal, Elem.water, Elem.fire, Elem.earth, Elem.metal, Elem.wood, Elem.water]);
-    expect(maps.fold<int>(0, (a, m) => a + m.zones.length), 24);
-    for (final m in maps) {
+    expect(maps1to8.fold<int>(0, (a, m) => a + m.zones.length), 24);
+    for (final m in maps1to8) {
       // zones get harder along the map; the boss sits past zone 3
       expect(m.zones[0].power < m.zones[1].power && m.zones[1].power < m.zones[2].power && m.zones[2].power < m.bossPower, true, reason: m.name);
     }
@@ -88,7 +91,7 @@ void main() {
   });
 
   test('Every map 1-8 can be cleared by a hero above its boss, and each boss opens the next map', () {
-    for (var i = 0; i < maps.length; i++) {
+    for (var i = 0; i < 8; i++) {
       final sim = strongHero(i);
       final s = sim.s;
       // previous bosses cleared (the chain)
