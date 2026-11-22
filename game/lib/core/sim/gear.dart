@@ -35,6 +35,7 @@ class GearTotals {
   double hpPct = 0, defPct = 0, atkPct = 0, spdPct = 0;
   double sword = 1, dmgMult = 1, qiMult = 1, temperMult = 1, stonesMult = 1, lifeMult = 1;
   double btChance = 0, artCostPct = 0, injuryPct = 0, healPct = 0, dropRarity = 0, maxQiPct = 0;
+  double petPct = 0; // Ten-Thousand Beast Scripture: +20% pet stats (sim/pets.dart)
   final Map<Elem, double> elemPct = {};
   String? swordType, legendary;
 }
@@ -224,7 +225,8 @@ extension SimGear on Sim {
   void invalidateGear() => _gearChanged();
 
   int get _gearKey {
-    var h = Object.hash(s.realm, s.equippedMethod, s.techLevels[s.equippedMethod], cr.gearVersion, s.bag.length);
+    var h = Object.hash(s.realm, s.equippedMethod, s.techLevels[s.equippedMethod], cr.gearVersion, s.bag.length, s.method2,
+        s.techLevels[s.method2]);
     s.equipped.forEach((k, v) => h = Object.hash(h, k, v));
     return h;
   }
@@ -278,16 +280,25 @@ extension SimGear on Sim {
         if (it.def.swordType == 'legendary') t.legendary = it.defId;
       }
     }
-    // the equipped method's stat bias (06-Techniques), +10% of it per Comprehension level
-    final bias = methodStatBias[s.equippedMethod];
-    if (bias != null) {
-      final lv = 1 + methodLevelStep * (techLevel(s.equippedMethod) - 1);
-      t.hpPct += (bias['hpPct'] ?? 0) * lv;
-      t.spdPct += (bias['spdPct'] ?? 0) * lv;
-      t.defPct += (bias['defPct'] ?? 0) * lv;
-      t.atkPct += (bias['atkPct'] ?? 0) * lv;
-      t.crit += (bias['critPct'] ?? 0) * lv;
+    // the equipped method's stat bias (06-Techniques), +10% of it per Comprehension level; the second
+    // method slot (VB 1) adds half of its own
+    void bias(String? id, double share) {
+      final b = methodStatBias[id];
+      if (b == null) return;
+      final lv = share * (1 + methodLevelStep * (techLevel(id!) - 1));
+      t.hpPct += (b['hpPct'] ?? 0) * lv;
+      t.spdPct += (b['spdPct'] ?? 0) * lv;
+      t.defPct += (b['defPct'] ?? 0) * lv;
+      t.atkPct += (b['atkPct'] ?? 0) * lv;
+      t.crit += (b['critPct'] ?? 0) * lv;
+      t.dodge += (b['dodgePct'] ?? 0) * lv;
+      t.maxQiPct += (b['maxQiPct'] ?? 0) * lv;
+      t.petPct += (b['petPct'] ?? 0) * lv;
     }
+
+    bias(s.equippedMethod, 1);
+    final m2 = method2Def;
+    if (m2 != null) bias(m2.id, method2Share);
     cr.gearTotals = t;
     cr.gearTotalsKey = key;
     return t;
@@ -727,9 +738,10 @@ extension SimGear on Sim {
     removeItem('manual_fragment', plain);
     need -= plain;
     if (need > 0) removeItem('elders_manual_fragment', (need / 3).ceil());
-    final tier = tierOfRealm(s.realm);
+    // the realm's tier (00-Registry: NS T4, SF T5, VB T6), so v1.0 arts come from fragments too
+    final tier = math.max(tierOfRealm(s.realm), s.realm - 1);
     final pool = <String>[
-      for (final a in arts.values) if (!a.m2 && a.tier <= tier) a.id,
+      for (final a in arts.values) if (a.tier <= tier) a.id,
       for (final m in cultivationMethods.values) if (m.id != 'basic_breathing' && m.tier <= tier) m.id,
     ];
     final id = pool[s.rng.nextInt() % pool.length];

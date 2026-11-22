@@ -1,0 +1,24 @@
+{
+  "art": "lava_eruption", "name": "Lava Eruption", "element": "Fire", "target": "all",
+  "parts": {
+    "ground": { "file": "vfx_lava_eruption_ground.svg", "display": [160, 80],  "anchor": [0.5, 1.0] },
+    "field":  { "file": "vfx_lava_eruption_field.svg",  "display": [260, 150], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 220, "part": "kit:fx_glow",  "at": "hero.feet",        "tint": "#FFA020", "scale": [0.3, 1.4], "opacity": [0, 0.9], "ease": "easeOut" },
+    { "t": 80,  "dur": 260, "part": "ground",       "at": "enemy.feet",       "scale": [0.85, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 200, "dur": 160, "part": "kit:fx_ring",  "at": "enemy.feet",       "tint": "#F2643B", "scale": [0.2, 1.6], "opacity": [0.9, 0], "ease": "easeOut" },
+    { "t": 340, "dur": 140, "part": "field",        "at": "enemySide.center", "scale": [1.0, 1.0], "opacity": [1, 1], "ease": "easeOut" },
+    { "t": 480, "dur": 420, "part": "field",        "at": "enemySide.center", "scale": [1.0, 1.06], "opacity": [1, 0], "ease": "easeIn" },
+    { "t": 340, "dur": 760, "part": "ground",       "at": "enemy.feet",       "scale": [1.0, 1.0],  "opacity": [1, 0], "ease": "easeIn" },
+    { "t": 520, "dur": 560, "part": "kit:fx_smoke", "at": "enemySide.center", "tint": "#5A3A48", "scale": [0.6, 1.6], "opacity": [0.5, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 480, "hitStopMs": 60, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_ember", "count": 14, "at": "enemySide.center", "spread": 120, "dur": 640 },
+    { "kit": "fx_shard", "count": 6,  "tint": "#4A2838", "at": "enemySide.center", "spread": 110, "dur": 520 },
+    { "kit": "fx_spark", "count": 4,  "tint": "#FFF2A0", "at": "enemySide.center", "spread": 90, "dur": 300 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_fire", "hit_fire", "hit_earth", "st_burn"],
+  "notes": "Cracks glow first (ground fades in 80-340), then the geysers erupt: grow the field from the ground line with a vertical scale 0.1->1.0 over 340-480 (keep the bottom edge anchored at y 406; anchor 0.5,0.5 at enemySide.center puts the bottom on the ground), hold, then fade. Embers arc up and fall; shards are rock, tinted. Ground cracks dim over 760 ms as they cool."
+}

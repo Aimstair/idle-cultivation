@@ -122,6 +122,52 @@ ui art/vfx/arts/vfx_lightning_spear_*.svg
 ui art/vfx/arts/vfx_poison_mist_*.svg
 ui art/vfx/arts/vfx_frost_needle_*.svg
 
+# --- v1.0 cultivation, realms 6-8 (content/ascent.dart, body.dart, arts.dart, methods.dart): gate, tribulation,
+#     restoration and buff pills, baths, the gates' materials, the M2 exercises, the M2 techniques and their VFX ---
+ui art/ui/items/pills/pill_soul_nurturing.svg
+ui art/ui/items/pills/pill_void.svg
+ui art/ui/items/pills/pill_dao_heart.svg
+ui art/ui/items/pills/pill_heart_demon_ward.svg
+ui art/ui/items/pills/pill_profound_qi.svg
+ui art/ui/items/pills/pill_greater_qi_recovery.svg
+ui art/ui/items/pills/pill_supreme_healing.svg
+ui art/ui/items/pills/bath_snow_lotus_cold.svg
+ui art/ui/items/pills/bath_blood_ginseng.svg
+ui art/ui/items/materials/ore_starsilver.svg
+ui art/ui/items/drops/drop_wyrm_blood.svg
+ui art/ui/items/drops/drop_yin_soul_jade.svg
+ui art/ui/items/drops/drop_roc_feather.svg
+ui art/ui/items/drops/drop_roc_blood.svg
+ui art/ui/items/drops/drop_salamander_heart.svg
+ui art/ui/items/drops/drop_sovereign_blood.svg
+ui art/ui/items/drops/drop_leviathan_blood.svg
+ui art/ui/screens/ex_shadow_footwork.svg
+ui art/ui/screens/ex_golden_bell_cover.svg
+ui art/ui/screens/ex_lightning_tempering.svg
+ui art/ui/items/techniques/method_yellow_springs_yin.svg
+ui art/ui/items/techniques/method_endless_sea.svg
+ui art/ui/items/techniques/method_golden_roc_wing.svg
+ui art/ui/items/techniques/method_ten_thousand_beast.svg
+ui art/ui/items/techniques/method_void_heart.svg
+ui art/ui/items/techniques/art_thousand_blades.svg
+ui art/ui/items/techniques/art_thorn_storm.svg
+ui art/ui/items/techniques/art_tidal_wave.svg
+ui art/ui/items/techniques/art_star_sea_torrent.svg
+ui art/ui/items/techniques/art_fire_crow_strike.svg
+ui art/ui/items/techniques/art_lava_eruption.svg
+ui art/ui/items/techniques/art_demon_flame.svg
+ui art/ui/items/techniques/art_earth_wall.svg
+ui art/ui/items/techniques/art_void_collapse.svg
+ui art/vfx/arts/vfx_thousand_blades_*.svg
+ui art/vfx/arts/vfx_thorn_storm_*.svg
+ui art/vfx/arts/vfx_tidal_wave_*.svg
+ui art/vfx/arts/vfx_star_sea_torrent_*.svg
+ui art/vfx/arts/vfx_fire_crow_strike_*.svg
+ui art/vfx/arts/vfx_lava_eruption_*.svg
+ui art/vfx/arts/vfx_demon_flame_*.svg
+ui art/vfx/arts/vfx_earth_wall_*.svg
+ui art/vfx/arts/vfx_void_collapse_*.svg
+
 # --- Battle backgrounds: maps 1-8 + D1, 3 layers each ---
 bg art/bg/battle/map0[1-8]_*.svg
 bg art/bg/battle/dun01_*.svg
@@ -245,6 +291,19 @@ char art/masters/hero_official/[mf]_qs_train_cutout.png 640
 char art/masters/hero_official/[mf]_gc_meditate_cutout.png 640
 char art/masters/hero_official/[mf]_gc_battle_cutout.png 340
 char art/masters/hero_official/[mf]_gc_train_cutout.png 640
+# v1.0 robes Nascent Soul / Soul Formation / Void Breaking (one per realm): drop in from the drop folder
+char art/masters/hero_official/[mf]_ns_stand_cutout.png 520
+char art/masters/hero_official/[mf]_ns_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_ns_battle_cutout.png 340
+char art/masters/hero_official/[mf]_ns_train_cutout.png 640
+char art/masters/hero_official/[mf]_sf_stand_cutout.png 520
+char art/masters/hero_official/[mf]_sf_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_sf_battle_cutout.png 340
+char art/masters/hero_official/[mf]_sf_train_cutout.png 640
+char art/masters/hero_official/[mf]_vb_stand_cutout.png 520
+char art/masters/hero_official/[mf]_vb_meditate_cutout.png 640
+char art/masters/hero_official/[mf]_vb_battle_cutout.png 340
+char art/masters/hero_official/[mf]_vb_train_cutout.png 640
 char art/monsters/B[1-4].png
 char art/monsters/m0[1-8]_*.png
 char art/monsters/d1_*.png

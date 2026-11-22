@@ -40,6 +40,9 @@ class F06RealmUp extends StatelessWidget {
       seal = bodyHanzi(st);
       sub = t.btFromTo('${prev.name} 9', '${now.name} 1');
       chips.add(('kit/rarity/stat_def', 'DEF', '×${((d['defMult'] as num?)?.toDouble() ?? prev.defMult).toStringAsFixed(1)}'));
+      // the stage just completed: Jade Flesh +10% Physical ATK, Golden Body +15% element resist (02-Body)
+      if (prev.atkBonus > 0) chips.add(('kit/rarity/stat_atk', 'ATK', pctPlus(prev.atkBonus)));
+      if (prev.elemResist > 0) chips.add(('kit/status/st_shield', t.ruResist, pctPlus(prev.elemResist)));
       chips.add(('kit/rarity/stat_hp', t.ruMaxHp, fmtNum((d['hpMaxTo'] as num?)?.toDouble() ?? sim.hpMaxEff)));
       if (now.temperBonus > 0) chips.add(('kit/rarity/stat_tempering', t.ruTempering, pctPlus(now.temperBonus)));
       paths = [
@@ -135,9 +138,9 @@ class F06RealmUp extends StatelessWidget {
         ])),
 
         // stat jumps
-        Positioned(left: 0, right: 0, top: 548, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Positioned(left: 8, right: 8, top: 548, child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           for (final (i, c) in chips.indexed) ...[if (i > 0) const SizedBox(width: 6), _statChip(c.$1, c.$2, c.$3)],
-        ])),
+        ]))),
         if (essence > 0 || jade > 0)
           Positioned(left: 0, right: 0, top: 582, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Text(t.ruTribRewards, style: nunito(11.5, color: K.muted, height: 1.25)),
@@ -155,7 +158,7 @@ class F06RealmUp extends StatelessWidget {
         if (paths.isNotEmpty) ...[
           Positioned(left: 0, right: 0, top: 608, child: Center(child: Text(t.ruNewPaths.toUpperCase(), style: lbl(color: K.goldEdge)
               .copyWith(letterSpacing: 2, shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])))),
-          for (final (i, p) in paths.indexed) Positioned(left: _pathLeft(i, paths.length), top: 626, child: _path(p)),
+          for (final (i, p) in paths.indexed) Positioned(left: _pathLeft(i, paths.length), top: 626, child: _path(p, pad: (_pathW(paths.length) - 88) / 2 + 2)),
         ],
 
         // memory fragment (this block sits 8 px above the board: off the bottom edge on phones)
@@ -224,9 +227,12 @@ class F06RealmUp extends StatelessWidget {
 
   double _pathLeft(int i, int n) {
     if (n == 4) return const <double>[14, 102, 198, 288][i];
-    const w = 92.0;
-    return (390 - n * w) / 2 + i * w + 2;
+    final w = _pathW(n);
+    return (390 - n * w) / 2 + i * w + (w - 88) / 2;
   }
+
+  /// Room per path: wider when there are fewer, so long names (Golden Bell Cover, Snow Lotus Cold Bath) fit.
+  double _pathW(int n) => n <= 2 ? 128 : n == 3 ? 116 : 92;
 
   Widget _statChip(String icon, String label, String value) => Container(
         height: 26,
@@ -247,7 +253,7 @@ class F06RealmUp extends StatelessWidget {
         ]),
       );
 
-  Widget _path(({String icon, String name, String? sub, String? badge, bool isNew}) p) => SizedBox(
+  Widget _path(({String icon, String name, String? sub, String? badge, bool isNew}) p, {double pad = 2}) => SizedBox(
         width: 88,
         height: 86,
         child: Stack(clipBehavior: Clip.none, children: [
@@ -269,7 +275,7 @@ class F06RealmUp extends StatelessWidget {
           )),
           if (p.isNew) Positioned(right: 2, top: -6, child: KitImage(Art.ui('kit/rewards/tag_new'), width: 30, height: 16)),
           if (p.badge != null) Positioned(right: 4, top: -4, child: KitChip(p.badge!, size: 10, thin: true)),
-          Positioned(left: -4, right: -4, top: 62, child: Column(children: [
+          Positioned(left: -pad, right: -pad, top: 62, child: Column(children: [
             FittedBox(fit: BoxFit.scaleDown, child: St(p.name, size: 11, align: TextAlign.center)),
             if (p.sub != null) St(p.sub!, size: 9.5, color: K.vioText, align: TextAlign.center),
           ])),

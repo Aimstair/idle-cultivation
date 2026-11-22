@@ -188,8 +188,8 @@ class PlayVm {
   StageVm stage(int i) {
     if (i < 0) return StageVm(t.mortalBody, '凡体');
     if (i < bodyStages.length) return StageVm(bodyStages[i].name, bodyStages[i].hanzi);
-    // past the M1 ceiling: Jade Flesh (00-Registry hanzi 玉肌; the core has none yet)
-    return StageVm(bodyStageBeyond.name, bodyStageBeyond.hanzi.isEmpty ? '玉肌' : bodyStageBeyond.hanzi);
+    // past the v1.0 ceiling (Golden Body 9): the sealed Diamond Vajra Body
+    return StageVm(bodyStageBeyond.name, bodyStageBeyond.hanzi);
   }
 
   int get bodyStage => s.bodyStage;

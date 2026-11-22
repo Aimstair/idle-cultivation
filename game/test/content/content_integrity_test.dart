@@ -141,8 +141,8 @@ void main() {
     for (final id in chancePillBonus.keys) {
       expect(items.containsKey(id), true, reason: id);
     }
-    // M1 body gates: Copper -> Iron, Iron -> Silver Marrow (Silver Marrow 9 -> Jade Flesh is M2)
-    for (final st in bodyStages.take(2)) {
+    // body gates up to Jade Flesh -> Golden Body (Golden Body 9 -> Diamond Vajra is M3, no materials yet)
+    for (final st in bodyStages) {
       for (final id in st.materials.keys) {
         expect(items.containsKey(id), true, reason: '${st.name}: $id');
       }
@@ -163,7 +163,7 @@ void main() {
       expect(items.containsKey(id), true, reason: id);
     }
     for (final a in arts.values) {
-      expect(a.qiCost, inInclusiveRange(0.02, 0.06), reason: 'A5: 2-6% of Max Qi (retuned 2026-10-25: T1 2%, T2 3%, T3 4%)');
+      expect(a.qiCost, inInclusiveRange(0.02, 0.08), reason: 'A5: 2-8% of Max Qi (retuned 2026-10-25: T1 2%, T2 3%, T3 4%; T4+ to 8%)');
       expect(a.cooldown, inInclusiveRange(4, 15), reason: 'A5: 4-15 s');
     }
     for (final id in methodStatBias.keys) {

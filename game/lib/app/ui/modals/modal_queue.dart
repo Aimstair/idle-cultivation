@@ -148,6 +148,36 @@ class ModalQueue {
         if (!isOpen('F21')) open('F21', d: d);
         final p = sim.tribulationPreview();
         if (p != null && p.bodyWeak) open('tip', d: {'kind': 'bodyWeak'}, pri: ModalPri.tip);
+      // Tribulation IV, the Heart Demon Trial (F22 draws the duel from these): the mirror's bar, the
+      // hits of both sides (sim fight time, for the floating numbers) and the phase beat
+      case 'tribStart':
+        final f = find('F22');
+        if (f != null && d['mirror'] == true) {
+          f.d['mirrorHp'] = d['mirrorHp'];
+          f.d['mirrorHpMax'] = d['mirrorHpMax'];
+          f.d['heartWard'] = d['heartWard'];
+          f.d['hits'] = <Map<String, dynamic>>[];
+          f.d['phase'] = 1;
+        }
+      case 'hit':
+        final f = sim.trib?.def.mirror == true ? find('F22') : null;
+        if (f != null) {
+          final hits = (f.d['hits'] as List?) ?? (f.d['hits'] = <Map<String, dynamic>>[]);
+          final n = (f.d['hitN'] as int? ?? 0) + 1;
+          f.d['hitN'] = n;
+          hits.add({'amount': d['amount'], 'mirror': d['mirror'] == true, 'crit': d['crit'] == true, 'dodged': d['dodged'] == true || d['miss'] == true,
+            'at': sim.fightTime, 'k': n});
+          while (hits.length > 10) {
+            hits.removeAt(0);
+          }
+          f.d['mirrorHp'] = sim.trib?.mirror?.hp;
+        }
+      case 'tribPhase':
+        final f = find('F22');
+        if (f != null) {
+          f.d['phase'] = d['phase'];
+          f.d['phaseAt'] = sim.fightTime;
+        }
       case 'tribStrike':
         final f = find('F22');
         if (f != null) {

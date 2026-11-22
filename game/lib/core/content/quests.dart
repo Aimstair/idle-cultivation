@@ -101,7 +101,9 @@ const weeklyChestMax = 7;
 /// One step of the main quest. [kind] / [arg] / [n] are read by sim/quests.dart `pathProgress`:
 ///   reach (arg = 'MO' / realm index, n = level) · killsOn (arg map id, n kills) · equipSword · exercise (arg id) ·
 ///   mine (arg ore id, n) · boss (arg map id) · craft (arg item id) · forge · dungeon (arg id) · body (n = stages done) ·
-///   trib (arg id) · skill (arg skill id, n level) · tower (n floor) · viewRebirth
+///   trib (arg id) · skill (arg skill id, n level) · tower (n floor) · viewRebirth · pet (own a pet) · plant (plant a
+///   Spirit Field) · arts (n combat arts equipped). Boss and dungeon steps on a map or dungeon this build doesn't
+///   have are skipped like steps on a system that isn't live.
 class PathStep {
   final String kind, arg;
   final int n;
@@ -154,6 +156,30 @@ const pathChapters = <PathChapter>[
     PathStep('viewRebirth'),
     PathStep('craft', arg: 'nascent_pill'),
   ], [QReward('jade', 100), QReward('insight', 3)]),
+  // v1.0 (M2): chapters 4-6 (11-Quests §3). Chapter 6 follows "the same pattern": survive the tribulation,
+  // clear the realm's 3 maps and its dungeon, a body milestone (Jade Flesh done); the next gate pill
+  // (Mahayana Pill) is M3, so its step waits for that build.
+  PathChapter(4, 'Birth of the Nascent Soul', 'NS', '元婴', 5, [
+    PathStep('trib', arg: 'trib2'),
+    PathStep('pet', requires: 'pets'),
+    PathStep('plant', requires: 'spirit_fields'),
+    PathStep('boss', arg: 'map10'),
+    PathStep('body', n: 3),
+  ], [QReward('beast_egg_t4', 1), QReward('jade', 100)]),
+  PathChapter(5, 'Forging the Soul', 'SF', '化神', 6, [
+    PathStep('trib', arg: 'trib3'),
+    PathStep('sect', requires: 'sect'),
+    PathStep('boss', arg: 'map12'),
+    PathStep('arts', n: 3),
+  ], [QReward('gear_heaven', 1)]),
+  PathChapter(6, 'Breaking the Void', 'VB', '破虚', 7, [
+    PathStep('trib', arg: 'trib4'),
+    PathStep('boss', arg: 'map15'),
+    PathStep('boss', arg: 'map16'),
+    PathStep('boss', arg: 'map17'),
+    PathStep('dungeon', arg: 'd5', requires: 'dungeon_5'),
+    PathStep('body', n: 4),
+  ], [QReward('jade', 150), QReward('gear_heaven', 1), QReward('karma', 1)]),
 ];
 
 // ------------------------------------------------------------------ achievements (11-Quests §4)
@@ -192,7 +218,7 @@ final achievements = <AchDef>[
   AchDef('nascent_soul', 'Nascent Soul', 'Reach Nascent Soul', 'cultivation', '+13% Qi', _perm, {'qi': .13}, 13, '${_sq}06_ns', hanzi: '元婴',
       needs: 'Nascent Pill + Tribulation II'),
   AchDef('soul_forged', 'Soul Forged', 'Reach Soul Formation', 'cultivation', '+20% Qi', _perm, {'qi': .20}, 20, '${_sq}07_sf', hanzi: '化神',
-      needs: 'Soul Pill + Tribulation III'),
+      needs: 'Soul Nurturing Pill + Tribulation III'),
   AchDef('beyond_void', 'Beyond the Void', 'Reach Void Breaking', 'cultivation', '+20% Qi', _perm, {'qi': .20}, 20, '${_sq}08_vb', hanzi: '破虚'),
   AchDef('mahayana', 'Mahayana', 'Reach Mahayana', 'cultivation', '+20% Qi', _perm, {'qi': .20}, 20, '${_sq}09_ma', hanzi: '大乘'),
   AchDef('on_the_brink', 'On the Brink', 'Reach Great Ascension', 'cultivation', '+25% Qi', _perm, {'qi': .25}, 25, '${_sq}10_ga', hanzi: '飞升'),

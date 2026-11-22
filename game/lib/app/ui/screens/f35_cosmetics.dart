@@ -56,7 +56,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
           if (i > 0) const SizedBox(width: 3),
           Pressable(
             sink: 0,
-            semantics: i == 2 && !_petsOpen ? t.lockedUntil(t.cosTabPets, '${realmBeyond.name} 1') : l,
+            semantics: i == 2 && !_petsOpen ? t.lockedUntil(t.cosTabPets, '${realms[unlockById('pets').realm].name} 1') : l,
             onTap: () {
               if (i == 2) {
                 g.audio.sfx('ui_error');

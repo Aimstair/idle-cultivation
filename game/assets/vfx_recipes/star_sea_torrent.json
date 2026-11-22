@@ -1,0 +1,33 @@
+{
+  "art": "star_sea_torrent", "name": "Star Sea Torrent", "element": "Water", "target": "single",
+  "parts": {
+    "proj":   { "file": "vfx_star_sea_torrent_proj.svg",   "display": [100, 50],  "anchor": [0.88, 0.5] },
+    "impact": { "file": "vfx_star_sea_torrent_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 200, "part": "kit:fx_glow", "at": "hero.hand", "tint": "#8FDCFF", "scale": [0.3, 1.3], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 0,   "dur": 200, "part": "kit:fx_ring", "at": "hero.hand", "tint": "#3FA7D6", "scale": [1.6, 0.4], "opacity": [0, 0.9], "ease": "easeIn" },
+    { "t": 200, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [0, -70],  "to": "enemy.center", "toOffset": [-8, -16], "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 295, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [10, -40], "to": "enemy.center", "toOffset": [10, 6],   "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 390, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [-6, -90], "to": "enemy.center", "toOffset": [-14, 14], "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 485, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [4, -56],  "to": "enemy.center", "toOffset": [12, -10], "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 580, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [-2, -80], "to": "enemy.center", "toOffset": [-4, -4],  "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 675, "dur": 190, "part": "proj", "from": "hero.hand", "fromOffset": [8, -48],  "to": "enemy.center", "toOffset": [6, 16],   "ease": "easeIn", "alignToPath": true, "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 390, "dur": 260, "part": "impact", "at": "enemy.center", "offset": [-8, -16], "scale": [0.4, 0.9],  "opacity": [1, 0], "ease": "easeOut", "rotate": [0, 20] },
+    { "t": 485, "dur": 260, "part": "impact", "at": "enemy.center", "offset": [10, 6],   "scale": [0.4, 0.85], "opacity": [1, 0], "ease": "easeOut", "rotate": [30, 50] },
+    { "t": 580, "dur": 260, "part": "impact", "at": "enemy.center", "offset": [-14, 14], "scale": [0.4, 0.9],  "opacity": [1, 0], "ease": "easeOut", "rotate": [-20, 0] },
+    { "t": 675, "dur": 260, "part": "impact", "at": "enemy.center", "offset": [12, -10], "scale": [0.4, 0.85], "opacity": [1, 0], "ease": "easeOut", "rotate": [15, 35] },
+    { "t": 770, "dur": 260, "part": "impact", "at": "enemy.center", "offset": [-4, -4],  "scale": [0.4, 0.95], "opacity": [1, 0], "ease": "easeOut", "rotate": [-35, -15] },
+    { "t": 865, "dur": 300, "part": "impact", "at": "enemy.center", "offset": [6, 16],   "scale": [0.5, 1.1],  "opacity": [1, 0], "ease": "easeOut", "rotate": [0, 25] },
+    { "t": 900, "dur": 300, "part": "kit:fx_glow", "at": "hero.center", "tint": "#8FDCFF", "scale": [0.5, 1.3], "opacity": [0.9, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 390, "hitTimes": [390, 485, 580, 675, 770, 865], "hitStopMs": 30, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_spark",   "count": 6,  "tint": "#FFFFFF", "at": "hero.hand", "spread": 34, "dur": 260, "converge": true },
+    { "kit": "fx_droplet", "count": 10, "at": "enemy.center", "spread": 56, "dur": 420 },
+    { "kit": "fx_spark",   "count": 12, "tint": "#FFFFFF", "at": "enemy.center", "spread": 64, "dur": 520 },
+    { "kit": "fx_spark",   "count": 4,  "tint": "#8FDCFF", "at": "hero.center", "spread": 40, "dur": 300, "when": "t=900", "converge": true }
+  ],
+  "heroPose": "cast", "sfx": ["cast_water", "hit_water"],
+  "notes": "Six streaks arc down from above the hero's hand onto the target (alignToPath rotates the sprite to its travel direction); each lands as a small star splash (impact at <= 0.95 scale), hit-stop 30 ms per hit, one 2 px shake on the last. The hero glow at t=900 is the 3% Qi refund."
+}

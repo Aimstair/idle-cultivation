@@ -81,7 +81,6 @@ const itemsM2 = <String, ItemDef>{
   'beast_core_t5': ItemDef('beast_core_t5', 'Beast Core (T5)', '${_ma2}beast_core', ItemKind.material),
   'beast_core_t6': ItemDef('beast_core_t6', 'Beast Core (T6)', '${_ma2}beast_core', ItemKind.material),
   // ---- ores, woods, catches and pearls that maps 9-17 drop (00-Registry §5)
-  'starsilver': ItemDef('starsilver', 'Starsilver', '${_ma2}ore_starsilver', ItemKind.material),
   'void_stone': ItemDef('void_stone', 'Void Stone', '${_ma2}ore_void_stone', ItemKind.material),
   'moon_cassia_wood': ItemDef('moon_cassia_wood', 'Moon Cassia Wood', '${_ma2}wood_moon_cassia', ItemKind.material),
   'thunderstruck_peach_wood': ItemDef('thunderstruck_peach_wood', 'Thunderstruck Peach Wood', '${_ma2}wood_thunderstruck_peach', ItemKind.material),
@@ -92,15 +91,9 @@ const itemsM2 = <String, ItemDef>{
   'void_angler': ItemDef('void_angler', 'Void Angler', '${_ma2}fish_void_angler', ItemKind.material),
   'moon_pearl': ItemDef('moon_pearl', 'Moon Pearl', '${_ma2}pearl_moon', ItemKind.material),
   'star_pearl': ItemDef('star_pearl', 'Star Pearl', '${_ma2}pearl_star', ItemKind.material),
-  // ---- boss signature drops, maps 9-17
-  'wyrm_blood': ItemDef('wyrm_blood', 'Wyrm Blood', '${_dr2}drop_wyrm_blood', ItemKind.material),
-  'yin_soul_jade': ItemDef('yin_soul_jade', 'Yin Soul Jade', '${_dr2}drop_yin_soul_jade', ItemKind.material),
+  // ---- boss signature drops, maps 9-17 (Wyrm Blood, Yin Soul Jade, Roc Feather/Blood, Salamander Heart, Sovereign Blood,
+  // Leviathan Blood and Starsilver are body-gate materials, defined in content/ascent.dart)
   'kraken_ink': ItemDef('kraken_ink', 'Kraken Ink', '${_dr2}drop_kraken_ink', ItemKind.material),
-  'roc_feather': ItemDef('roc_feather', 'Roc Feather', '${_dr2}drop_roc_feather', ItemKind.material),
-  'roc_blood': ItemDef('roc_blood', 'Roc Blood', '${_dr2}drop_roc_blood', ItemKind.material),
-  'salamander_heart': ItemDef('salamander_heart', 'Salamander Heart', '${_dr2}drop_salamander_heart', ItemKind.material),
-  'sovereign_blood': ItemDef('sovereign_blood', 'Sovereign Blood', '${_dr2}drop_sovereign_blood', ItemKind.material),
   'void_core': ItemDef('void_core', 'Void Core', '${_dr2}drop_void_core', ItemKind.material),
-  'leviathan_blood': ItemDef('leviathan_blood', 'Leviathan Blood', '${_dr2}drop_leviathan_blood', ItemKind.material),
   'demon_seal': ItemDef('demon_seal', 'Demon Seal', '${_dr2}drop_demon_seal', ItemKind.material),
 };

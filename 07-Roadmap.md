@@ -48,9 +48,9 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 
 ## M2: v1.0 Launch, the first public release (8–12 weeks after M1)
 **Everything in M1 plus the list below ships together as the first launch.**
-- [ ] Realms 6–8 (Nascent Soul → Void Breaking), Tribulations II–IV
+- [x] Realms 6–8 (Nascent Soul → Void Breaking), Tribulations II–IV (built 2026-11-23; VB 9 is the ceiling: "Mahayana opens in a coming update")
 - [ ] Pets (5+), Spirit Fields
-- [ ] Body stages Jade Flesh → Golden Body, Shadow Footwork, Lightning Tempering
+- [x] Body stages Jade Flesh → Golden Body, Shadow Footwork, Lightning Tempering (+ Golden Bell Cover, Snow Lotus / Blood Ginseng baths; built 2026-11-23)
 - [ ] Karma and Past-Life perk tree
 - [ ] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added)
 - [ ] Dungeons 2–3, Sweep

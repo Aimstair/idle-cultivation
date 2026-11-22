@@ -30,6 +30,7 @@ import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
 import 'ui/vm/onboarding.dart';
 import 'ui/vm/arc_fixture.dart';
+import 'ui/vm/ascent_fixture.dart';
 import 'ui/vm/world_fixture.dart';
 import 'ui/screens/f09_breakthrough.dart' show btRunOwnedEvents;
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
@@ -246,6 +247,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     ...PetsFixture.demos,
     // M2 Trial Tower, Past-Life Perks, opening cutscene (F62A-D = frames 1-4), Memory Fragments (ui/vm/arc_fixture.dart)
     ...ArcFixture.demos,
+    ...AscentFixture.demos, // v1.0 ascent NS-VB, Tribulations II-IV (ui/vm/ascent_fixture.dart)
     // M2 world: maps 9-17, regions 4-6, D2 and D3 (ui/vm/world_fixture.dart)
     ...WorldFixture.demos,
     // M2 cosmetics and the Mountain Gate event (ui/vm/cosm_fixture.dart)
@@ -262,6 +264,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (which.startsWith('life:')) return LifeFixture.apply(this, which);
     if (which.startsWith('pets:')) return PetsFixture.apply(this, which);
     if (which.startsWith('arc:')) return ArcFixture.apply(this, which);
+    if (which.startsWith('asc:')) return AscentFixture.apply(this, which);
     if (which.startsWith('w:')) return WorldFixture.apply(this, which); // M2 world: maps 9-17, regions 4-6, D2, D3
     demoMode = true;
     final st = GameState()

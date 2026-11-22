@@ -19,7 +19,8 @@ const seed = int.fromEnvironment('SEED', defaultValue: 3);
 
 /// 03-Economy "Resulting milestones" (typical, recommended route), calendar day (0-based: 1.1 = early day 2).
 /// Moved 2026-10-25 with the x4 refill boost (was GC 1 1.1, rebirth 4.2, life 2's GC 9 7.0).
-const targets = {'L1 GC 1': 0.7, 'L1 rebirth': 2.2, 'L2 GC 9': 3.7};
+const targets = {'L1 GC 1': 0.7, 'L1 rebirth': 2.2, 'L2 GC 9': 3.7, 'L2 NS 1': 4.5, 'L2 rebirth': 6.5, 'L3 rebirth': 10.5, 'L4 SF 1': 14.6,
+  'L4 VB 1': 23.0};
 
 void report(PlayBot bot) {
   // ignore: avoid_print
@@ -54,7 +55,14 @@ void report(PlayBot bot) {
   bot.extSeen.forEach((k, v) => p('$k: ×${(v[0] / v[1]).toStringAsFixed(2)}'));
   p('--- gate waits (simulated hours at check-ins) ---');
   bot.waits.forEach((k, v) => p('${v.toStringAsFixed(1).padLeft(6)} h  $k'));
-  p('--- Tribulation I ---');
+  if (bot.standInGranted.isNotEmpty) {
+    p('--- stand-in sources (M2 world maps missing from this build) ---');
+    bot.standInGranted.forEach((k, v) => p('$k: ${v.round()}'));
+  }
+  p('--- Tribulations ---');
+  for (final t in bot.tribs) {
+    p(t);
+  }
   for (final l in bot.log.where((l) => l.contains('Tribulation'))) {
     p(l);
   }
@@ -131,6 +139,30 @@ void main() {
     expect(bot.stonesAtRebirth, hasLength(1));
     expect(bot.stonesAtRebirth.first[2], greaterThan(0));
   }, timeout: const Timeout(Duration(minutes: 10)));
+
+  test('the recommended route to Void Breaking (12-Rebirth: GC 9 -> NS 5 -> NS 9, then SF and VB), no blockers', () {
+    // v1.0 (M2): the typical player claims quest and achievement rewards (their Qi bonuses are in the EXT
+    // budget) and faces Tribulations II-IV; 03-Economy "Resulting milestones": NS ~4.5, SF ~14.6, VB ~23.
+    final bot = PlayBot(seed: seed, qiFloor: qiFloorDefault, maxLives: 4, rebirthAt: const [(4, 9), (5, 5), (5, 9)], claimRewards: true);
+    bot.play(days: 70, done: () => bot.mile.containsKey('L4 VB 1'));
+    report(bot);
+    final m = bot.mile;
+    expect(m.containsKey('L4 VB 1'), true, reason: bot.log.reversed.take(60).join('\n'));
+    expect(bot.anomalies, isEmpty);
+    for (final id in ['trib2', 'trib3', 'trib4']) {
+      expect(bot.tribs.any((t) => t.id == id && t.won), true, reason: id);
+    }
+    // measured 2026-11-23 (seeds 3 / 1 / 5; M2 world maps stood in, see the bot): NS 1 at 5.28 / 6.06 / 6.00,
+    // SF 1 at 15.14 / 16.09 / 15.14, VB 1 at 24.21 / 29.28 / 25.07 against the workbook route's 4.5 / 14.6 / 23.0:
+    // ~1.05-1.27x (the M1 milestones run ~1.5x behind: check-in gaps and Battle's share). Bounds: a few days past
+    // the slowest seed.
+    expect(m['L2 NS 1']!, lessThan(7.5));
+    expect(m['L4 SF 1']!, lessThan(19));
+    expect(m['L4 VB 1']!, lessThan(33));
+    for (final e in bot.waits.entries) {
+      expect(e.value, lessThan(48), reason: e.key);
+    }
+  }, timeout: const Timeout(Duration(minutes: 40)));
 
   test('Qi floor 100% (the 6:00 tip): arts never spend Qi, for comparison (reported)', () {
     // Not a pacing pass/fail: arts never cast, so kills are slower and boss materials come later, while

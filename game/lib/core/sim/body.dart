@@ -17,8 +17,8 @@ extension SimBody on Sim {
     return s.hp >= bodyCost - poolEps ? BtStatus.ready : BtStatus.short;
   }
 
-  /// Why the body plaque is blocked at the M1 ceiling (Silver Marrow 9 -> Jade Flesh), else null.
-  String? get bodyBlockedReason => bodyUnlocked && s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length ? beyondCeilingText : null;
+  /// Why the body plaque is blocked at the v1.0 ceiling (Golden Body 9 -> Diamond Vajra Body), else null.
+  String? get bodyBlockedReason => bodyUnlocked && s.bodyLayer >= 9 && s.bodyStage + 1 >= bodyStages.length ? bodyBeyondCeilingText : null;
 
   /// The stage a layer-9 breakthrough leads into (null below layer 9 or at the ceiling).
   BodyStageDef? get nextBodyStage => bodyUnlocked && s.bodyLayer >= 9 && s.bodyStage + 1 < bodyStages.length ? bodyStages[s.bodyStage + 1] : null;
@@ -100,14 +100,40 @@ extension SimBody on Sim {
   double masteryProgress(String id) =>
       masteryLevel(id) >= masteryMaxLevel ? 1 : ((s.masteryXp[id] ?? 0) / masteryXpToNext(masteryLevel(id))).clamp(0.0, 1.0);
 
-  /// The mastery bonus of the exercise feeding [stat] (def | hp | atk): 1 + 1% per level.
-  double masteryMult(String stat) {
-    var m = 1.0;
+  /// The mastery bonus of the exercises feeding [stat] (def | hp | atk): 1 + their % per level.
+  double masteryMult(String stat) => 1 + masteryBonus(stat);
+
+  /// The summed mastery bonus on [stat]: shares for def / hp / atk / dodge / dr / lightningRes, flat
+  /// points for spd (Shadow Footwork +0.5 SPD per level). Golden Bell Cover's 'dr' is capped at 30%.
+  double masteryBonus(String stat) {
+    var m = 0.0;
     for (final e in exercises.values) {
-      if (e.stat == stat) m += e.perLevel * masteryLevel(e.id);
+      final p = e.per(stat);
+      if (p != 0) m += p * masteryLevel(e.id);
+    }
+    return stat == 'dr' ? math.min(masteryDrCap, m) : m;
+  }
+
+  /// Completed-stage bonuses (02-Body "On completion"): Jade Flesh +10% Physical ATK (multiplier).
+  double get bodyAtkMult {
+    var m = 1.0;
+    for (var i = 0; i < completedBodyStages && i < bodyStages.length; i++) {
+      m *= 1 + bodyStages[i].atkBonus;
     }
     return m;
   }
+
+  /// Golden Body done: +15% element resist, the share taken off monster hits.
+  double get bodyElemResist {
+    var r = 0.0;
+    for (var i = 0; i < completedBodyStages && i < bodyStages.length; i++) {
+      r += bodyStages[i].elemResist;
+    }
+    return r;
+  }
+
+  /// Damage taken x this in combat and tribulations: Golden Bell Cover's damage reduction (cap 30%).
+  double get damageTakenMult => 1 - masteryBonus('dr');
 
   /// Mastery XP per second while Training: 1 XP/s, +50% on the ground's focus exercise, x2 in a
   /// Purple Cloud Bath.

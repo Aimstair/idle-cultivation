@@ -69,6 +69,7 @@ A permanent guided chain, always shown on the Hub as **one** next objective (the
 | **6–9.** Void Breaking → Great Ascension (VB, MA, GA early, GA late) | Same pattern: survive tribulation, clear the realm's 3 maps and dungeon, a body milestone, craft the next gate pill | Jade, gear, Karma ×1 per chapter |
 | **10. Ascension** (M3+) | Survive Heavenly Dao Judgement | Title "Immortal", ascension cosmetic |
 
+- **v1.0 (built 2026-11-23):** chapters 4–6 are in the game. Chapter 4 as above ("Hatch your first pet" counts any pet you own, a capture too). Chapter 5 skips "Join a Sect" (M3). Chapter 6 "Breaking the Void": survive Tribulation IV, defeat the bosses of maps 15–17, clear D5 once, complete Jade Flesh; reward Jade ×150, a Heaven-rarity item, Karma ×1 (its "craft the next gate pill" step waits for the Mahayana Pill, M3). Boss and dungeon steps whose map or dungeon isn't in a build are skipped.
 - **Rebirth behavior:** the main quest **does not reset** on rebirth. Completed chapters stay completed, and each new life instead shows the "Reincarnation Journey" side line: reach your previous highest realm → +Karma ×1 (M2).
 
 ## 4. Achievements (unlock: GC 1 · Milestone: M2)

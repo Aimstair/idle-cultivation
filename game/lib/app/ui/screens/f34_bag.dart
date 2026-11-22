@@ -110,7 +110,7 @@ class _F34BagState extends State<F34Bag> {
       // grid
       Positioned(left: 10, right: 10, top: 104, height: 434, child: Semantics(label: t.chGridLabel('${list.length}'), child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -2), child: _tab == 3
-            ? Center(child: bodyText(t.chEggsEmpty('${realmBeyond.name} 1'), size: 12, align: TextAlign.center))
+            ? Center(child: bodyText(t.chEggsEmpty('${realms[unlockById('pets').realm].name} 1'), size: 12, align: TextAlign.center))
             // the top padding keeps the first row's E / NEW / lock badges (they sit above their slots) inside the clip
             : SingleChildScrollView(physics: const ClampingScrollPhysics(), padding: const EdgeInsets.only(top: 8, bottom: 4),
                 child: _grid(vm, t, list, sel, used, cap))),

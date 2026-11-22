@@ -9,8 +9,26 @@ extension SimGrounds on Sim {
   /// The equipped method's element: the attack element and the Meditation Site affinity.
   Elem get methodElement => methodDef.element;
 
-  /// The method's Qi bonus (part of EXT, 06-Techniques).
-  double get methodQiMult => 1 + methodDef.qiBonus;
+  /// The method's Qi bonus (part of EXT, 06-Techniques), x the second slot's at 50% (VB 1).
+  double get methodQiMult => (1 + methodDef.qiBonus) * (1 + method2Share * (method2Def?.qiBonus ?? 0));
+
+  /// The second cultivation-method slot is open (VB 1, by the realm now: it comes with the realm).
+  bool get method2Open => s.realm >= methodSlot2Realm;
+
+  /// The method in the second slot while it is open (never the same as the first).
+  CultivationMethodDef? get method2Def =>
+      method2Open && s.method2 != null && s.method2 != s.equippedMethod ? cultivationMethods[s.method2] : null;
+
+  /// Puts a known method in the second slot (null empties it). The first slot's method can't go there.
+  bool equipMethod2(String? id) {
+    if (id != null && (!method2Open || !s.knownMethods.contains(id) || id == s.equippedMethod || !cultivationMethods.containsKey(id))) {
+      return false;
+    }
+    s.method2 = id;
+    invalidateGear();
+    emit('method2', {'id': id});
+    return true;
+  }
 
   /// Learns a method (boss drops, D1); returns false if already known.
   bool learnMethod(String id) {
@@ -22,6 +40,7 @@ extension SimGrounds on Sim {
 
   bool equipMethod(String id) {
     if (!s.knownMethods.contains(id) || !cultivationMethods.containsKey(id)) return false;
+    if (s.method2 == id) s.method2 = s.equippedMethod == 'basic_breathing' ? null : s.equippedMethod; // swap slots
     s.equippedMethod = id;
     return true;
   }

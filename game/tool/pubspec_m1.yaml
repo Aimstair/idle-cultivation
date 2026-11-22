@@ -141,18 +141,23 @@ flutter:
     - assets/m1/ui/items/materials/wood_spirit.webp
     - assets/m1/ui/items/materials/wood_thunderstruck_peach.webp
     - assets/m1/ui/items/materials/wood_void_willow.webp
+    - assets/m1/ui/items/pills/bath_blood_ginseng.webp
     - assets/m1/ui/items/pills/bath_medicinal.webp
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
+    - assets/m1/ui/items/pills/bath_snow_lotus_cold.webp
     - assets/m1/ui/items/pills/pill_beast_growth.webp
     - assets/m1/ui/items/pills/pill_clear_mind.webp
+    - assets/m1/ui/items/pills/pill_dao_heart.webp
     - assets/m1/ui/items/pills/pill_dragon_pulse.webp
     - assets/m1/ui/items/pills/pill_foundation.webp
     - assets/m1/ui/items/pills/pill_golden_core.webp
     - assets/m1/ui/items/pills/pill_greater_beast_growth.webp
     - assets/m1/ui/items/pills/pill_greater_healing.webp
     - assets/m1/ui/items/pills/pill_greater_qi_gathering.webp
+    - assets/m1/ui/items/pills/pill_greater_qi_recovery.webp
     - assets/m1/ui/items/pills/pill_healing.webp
     - assets/m1/ui/items/pills/pill_heart_calming.webp
+    - assets/m1/ui/items/pills/pill_heart_demon_ward.webp
     - assets/m1/ui/items/pills/pill_insight.webp
     - assets/m1/ui/items/pills/pill_iron_skin.webp
     - assets/m1/ui/items/pills/pill_lightning_ward.webp
@@ -160,12 +165,16 @@ flutter:
     - assets/m1/ui/items/pills/pill_meridian_mending.webp
     - assets/m1/ui/items/pills/pill_minor_qi_recovery.webp
     - assets/m1/ui/items/pills/pill_nascent.webp
+    - assets/m1/ui/items/pills/pill_profound_qi.webp
     - assets/m1/ui/items/pills/pill_qi_gathering.webp
     - assets/m1/ui/items/pills/pill_qi_recovery.webp
+    - assets/m1/ui/items/pills/pill_soul_nurturing.webp
     - assets/m1/ui/items/pills/pill_strength.webp
+    - assets/m1/ui/items/pills/pill_supreme_healing.webp
     - assets/m1/ui/items/pills/pill_surging_qi.webp
     - assets/m1/ui/items/pills/pill_swift_breath.webp
     - assets/m1/ui/items/pills/pill_swift_wind.webp
+    - assets/m1/ui/items/pills/pill_void.webp
     - assets/m1/ui/items/pills/rod_iron.webp
     - assets/m1/ui/items/swords/flying_t3_sword_saint.webp
     - assets/m1/ui/items/swords/flying_t4_ghost_light.webp
@@ -199,24 +208,36 @@ flutter:
     - assets/m1/ui/items/swords/twin_t4_kraken_fangs.webp
     - assets/m1/ui/items/swords/twin_t5_sovereign.webp
     - assets/m1/ui/items/swords/twin_t6_leviathan_fins.webp
+    - assets/m1/ui/items/techniques/art_demon_flame.webp
+    - assets/m1/ui/items/techniques/art_earth_wall.webp
+    - assets/m1/ui/items/techniques/art_fire_crow_strike.webp
     - assets/m1/ui/items/techniques/art_flame_palm.webp
     - assets/m1/ui/items/techniques/art_flying_sword.webp
     - assets/m1/ui/items/techniques/art_frost_needle.webp
     - assets/m1/ui/items/techniques/art_golden_bell_guard.webp
+    - assets/m1/ui/items/techniques/art_lava_eruption.webp
     - assets/m1/ui/items/techniques/art_lightning_spear.webp
     - assets/m1/ui/items/techniques/art_mountain_fist.webp
     - assets/m1/ui/items/techniques/art_poison_mist.webp
+    - assets/m1/ui/items/techniques/art_star_sea_torrent.webp
+    - assets/m1/ui/items/techniques/art_thorn_storm.webp
     - assets/m1/ui/items/techniques/art_thousand_blades.webp
     - assets/m1/ui/items/techniques/art_tidal_wave.webp
     - assets/m1/ui/items/techniques/art_verdant_heal.webp
     - assets/m1/ui/items/techniques/art_vine_bind.webp
+    - assets/m1/ui/items/techniques/art_void_collapse.webp
     - assets/m1/ui/items/techniques/art_water_mirror_shield.webp
     - assets/m1/ui/items/techniques/method_azure_cloud.webp
     - assets/m1/ui/items/techniques/method_basic_breathing.webp
+    - assets/m1/ui/items/techniques/method_endless_sea.webp
     - assets/m1/ui/items/techniques/method_golden_bell.webp
+    - assets/m1/ui/items/techniques/method_golden_roc_wing.webp
     - assets/m1/ui/items/techniques/method_nine_suns.webp
+    - assets/m1/ui/items/techniques/method_ten_thousand_beast.webp
     - assets/m1/ui/items/techniques/method_thunder_sovereign.webp
     - assets/m1/ui/items/techniques/method_verdant_spring.webp
+    - assets/m1/ui/items/techniques/method_void_heart.webp
+    - assets/m1/ui/items/techniques/method_yellow_springs_yin.webp
     - assets/m1/ui/items/techniques/res_comprehension.webp
     - assets/m1/ui/items/techniques/res_insight.webp
     - assets/m1/ui/items/techniques/res_karma.webp
@@ -348,7 +369,10 @@ flutter:
     - assets/m1/ui/kit/vfx/fx_swirl.webp
     - assets/m1/ui/screens/aura_dawn.webp
     - assets/m1/ui/screens/cur_lantern.webp
+    - assets/m1/ui/screens/ex_golden_bell_cover.webp
     - assets/m1/ui/screens/ex_iron_sand_palm.webp
+    - assets/m1/ui/screens/ex_lightning_tempering.webp
+    - assets/m1/ui/screens/ex_shadow_footwork.webp
     - assets/m1/ui/screens/ex_stone_lifting.webp
     - assets/m1/ui/screens/ex_waterfall_endurance.webp
     - assets/m1/ui/screens/offer_immortal_cave.webp
@@ -357,6 +381,13 @@ flutter:
     - assets/m1/ui/screens/skill_forging.webp
     - assets/m1/ui/screens/token_wheel.webp
     - assets/m1/ui/screens/trail_firework.webp
+    - assets/m1/vfx/arts/vfx_demon_flame_cast.webp
+    - assets/m1/vfx/arts/vfx_demon_flame_impact.webp
+    - assets/m1/vfx/arts/vfx_demon_flame_proj.webp
+    - assets/m1/vfx/arts/vfx_earth_wall_aura.webp
+    - assets/m1/vfx/arts/vfx_earth_wall_ground.webp
+    - assets/m1/vfx/arts/vfx_fire_crow_strike_impact.webp
+    - assets/m1/vfx/arts/vfx_fire_crow_strike_proj.webp
     - assets/m1/vfx/arts/vfx_flame_palm_impact.webp
     - assets/m1/vfx/arts/vfx_flame_palm_strike.webp
     - assets/m1/vfx/arts/vfx_flying_sword_impact.webp
@@ -366,15 +397,26 @@ flutter:
     - assets/m1/vfx/arts/vfx_frost_needle_proj.webp
     - assets/m1/vfx/arts/vfx_golden_bell_guard_aura.webp
     - assets/m1/vfx/arts/vfx_golden_bell_guard_cast.webp
+    - assets/m1/vfx/arts/vfx_lava_eruption_field.webp
+    - assets/m1/vfx/arts/vfx_lava_eruption_ground.webp
     - assets/m1/vfx/arts/vfx_lightning_spear_impact.webp
     - assets/m1/vfx/arts/vfx_lightning_spear_proj.webp
     - assets/m1/vfx/arts/vfx_mountain_fist_impact.webp
     - assets/m1/vfx/arts/vfx_mountain_fist_strike.webp
     - assets/m1/vfx/arts/vfx_poison_mist_field.webp
+    - assets/m1/vfx/arts/vfx_star_sea_torrent_impact.webp
+    - assets/m1/vfx/arts/vfx_star_sea_torrent_proj.webp
+    - assets/m1/vfx/arts/vfx_thorn_storm_field.webp
+    - assets/m1/vfx/arts/vfx_thorn_storm_impact.webp
+    - assets/m1/vfx/arts/vfx_thousand_blades_field.webp
+    - assets/m1/vfx/arts/vfx_thousand_blades_impact.webp
+    - assets/m1/vfx/arts/vfx_tidal_wave_field.webp
     - assets/m1/vfx/arts/vfx_verdant_heal_aura.webp
     - assets/m1/vfx/arts/vfx_verdant_heal_cast.webp
     - assets/m1/vfx/arts/vfx_vine_bind_ground.webp
     - assets/m1/vfx/arts/vfx_vine_bind_impact.webp
+    - assets/m1/vfx/arts/vfx_void_collapse_field.webp
+    - assets/m1/vfx/arts/vfx_void_collapse_impact.webp
     - assets/m1/vfx/arts/vfx_water_mirror_shield_aura.webp
     - assets/m1/vfx/arts/vfx_water_mirror_shield_impact.webp
   fonts:

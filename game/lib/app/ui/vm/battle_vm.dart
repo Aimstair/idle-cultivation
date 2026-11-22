@@ -271,7 +271,7 @@ class BattleVm {
     return out;
   }
 
-  static String realmBeyondName(int r) => const {5: 'Nascent Soul', 6: 'Soul Formation'}[r] ?? '';
+  static String realmBeyondName(int r) => r < realms.length ? realms[r].name : realmBeyond.name;
 
   // ------------------------------------------------------------------ boss button
   BossBtn get bossBtn {
