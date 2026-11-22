@@ -12,7 +12,8 @@
 //   * battles the frontier map (Auto-Advance, the boss when the Power Check is green), farms the map
 //     or boss that drops what the next gate needs (the F42 "ingredient source" hint), runs D1;
 //   * keeps a Mining worker on the ore it needs and an Alchemy worker on the gate pills (healing pills
-//     and XP crafts from the surplus otherwise), builds the next furnace;
+//     and XP crafts from the surplus otherwise), builds the next furnace; when the Alchemy worker has
+//     nothing to brew it gathers (v1.0: Fishing from GC, Woodcutting from FE) until a brew comes up;
 //   * equips the best gear, salvages the rest, spends Spirit Stones about once per check-in: the cheapest
 //     enhancement strike among the 7 equipped slots, Reforge I on its weakest affix (Dao Pattern Stones),
 //     Comprehension levels, a better Pavilion sword, the next furnace (saved for), keeping ~30% in reserve
@@ -136,7 +137,8 @@ class PlayBot {
       }
       daily.add({
         'day': d + 1, 'life': life, 'realm': realmLabel, 'body': bodyLabel, 'stones': s.stones.round(), 'jade': s.jade,
-        'alch': sim.skillLevel('alchemy'), 'mine': sim.skillLevel('mining'), 'maps': s.bossesCleared.length,
+        'alch': sim.skillLevel('alchemy'), 'mine': sim.skillLevel('mining'), 'wood': sim.skillLevel('woodcutting'),
+        'fish': sim.skillLevel('fishing'), 'maps': s.bossesCleared.length,
         'qiMax': s.qiMax.round(), 'hpMax': sim.hpMaxEff.round(),
       });
       if (done != null && done()) {
@@ -606,11 +608,19 @@ class PlayBot {
     const alch = 1;
     final w = s.workers[alch];
     final job = _pickAlchemy();
-    // a gate pill or the Marrow Pill jumps the queue; anything else lets the running batch finish
+    // a gate pill or the Marrow Pill jumps the queue; anything else lets the running batch finish (a
+    // gathering stopgap always yields to a brew)
     final urgent = job != null && (alchemyRecipes[job.$1]!.kind == 'gate' || job.$1 == 'marrow_pill');
-    if (w.queue.isNotEmpty && !(urgent && w.job?.id != job.$1)) return;
+    final gathering = w.job != null && isGatherSkill(w.job!.skill);
+    if (w.queue.isNotEmpty && !gathering && !(urgent && w.job?.id != job.$1)) return;
     if (job != null) {
       sim.startAlchemy(alch, job.$1, count: job.$2);
+    } else if (w.queue.isEmpty) {
+      // nothing to brew: the worker gathers (v1.0 skills) until the next check-in finds a brew
+      final skill = sim.skillUnlocked('fishing') ? 'fishing' : sim.skillUnlocked('woodcutting') ? 'woodcutting' : null;
+      if (skill != null && sim.startGathering(alch, sim.bestGatherNode(skill).id)) {
+        note('Worker 2: ${lifeSkill(skill).name} at ${sim.bestGatherNode(skill).name}');
+      }
     }
   }
 

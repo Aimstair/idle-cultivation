@@ -302,7 +302,7 @@ extension SimCombat on Sim {
     }
     final element = art?.element ?? methodElement;
     var mult = (art == null ? 1.0 : art.mult * artPower(art)) * damageMult;
-    var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
+    var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0) + (element == Elem.fire ? mealBonus('fire') : 0); // Lava Crab Hotpot
     if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
     mult *= petAtkMult; // War Roar (sim/pets.dart)
     if (schoolActive) mult *= 1 + schoolBonus;

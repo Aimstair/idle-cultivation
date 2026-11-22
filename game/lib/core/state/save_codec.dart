@@ -36,6 +36,8 @@ class SaveCodec {
     // (jobs, furnace, pickaxe), saved Routines, IAP perks, first-buy flags, granted transactions.
     'rebirths', 'rbQi', 'rbBody', 'skillLv', 'skillXp', 'workers', 'furnace', 'pickaxe', 'autoFuel', 'firstFP', 'wrng',
     'routine', 'removeAds', 'cave', 'starter', 'monthlyUntil', 'monthlyDay', 'installDay', 'firstBuy', 'grantedTx', 'jadeLog',
+    // M2 axes and rods (tools are kept through Rebirth, 08-Life-Skills "Tools")
+    'axe', 'rod',
     // identity and onboarding (F63 brush name and robe dye, player id, F64 tutorial progress, tips seen):
     // carried by cloud saves and kept through Rebirth (no second tutorial)
     'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips',

@@ -136,10 +136,14 @@ const forgeShapes = <String, ForgeShape>{
   'pendant': ForgeShape(3, 0, 2, pearl: 1),
 };
 
-/// Until Fishing (v1.0) T1-T2 accessories pay Spirit Stones instead of the pearl: one more recipe's
-/// worth of stones per pearl (assumption). T3 accessories need Moon Pearl, so they are v1.0.
+/// T1-T2 accessories pay Spirit Stones instead of the pearl (08-Life-Skills: "until Fishing unlocks"; Fishing
+/// opens at GC, after the T1-T2 band, so they keep the stones): one more recipe's worth of stones per pearl
+/// (assumption). From T3 the recipe takes the tier's pearl from Fishing (Moon Pearl T3-T4).
 const forgePearlStonesMult = 1.0;
 const forgeAccessoryMaxTierM1 = 2;
+
+/// The pearl of an accessory recipe (08-Life-Skills: Spirit Pearl T1-T2, Moon T3-T4, Star T5-T6, Dragon T7+).
+String forgePearlOfTier(int t) => t <= 2 ? 'spirit_pearl' : t <= 4 ? 'moon_pearl' : t <= 6 ? 'star_pearl' : 'dragon_pearl';
 
 /// Crafted rarity odds (base + per Forging level above the recipe). Immortal never crafts.
 const forgeRarityBase = [0.50, 0.35, 0.13, 0.02];
@@ -170,7 +174,7 @@ class ForgeRecipe {
   final double stones;
   final bool m2;
   const ForgeRecipe(this.id, this.slot, this.tier, this.inputs, this.stones, {this.anyOf = const [], this.m2 = false});
-  int get level => slot == 'tool' ? pickaxes.firstWhere((p) => p.id == id).forging : forgeLevel[tier - 1];
+  int get level => slot == 'tool' ? toolById(id)!.forging : forgeLevel[tier - 1];
   double get seconds => forgeSeconds[math.min(tier, 3) - 1];
   double get xp => forgeXp[math.min(tier, 3) - 1];
   bool get isTool => slot == 'tool';
@@ -199,15 +203,17 @@ final List<ForgeRecipe> forgeRecipes = () {
       final slot = k.name;
       final sh = forgeShapes[slot]!;
       final acc = sh.pearl > 0;
+      final pearl = acc && t > forgeAccessoryMaxTierM1; // the pearl itself (Fishing), else its worth in stones
       out.add(ForgeRecipe(armorByTier[k]![t - 1], slot, t, {
         if (sh.ore > 0) forgeOre[t - 1]: _q(sh.ore, t),
         if (sh.wood > 0) forgeWood[t - 1]: _q(sh.wood, t),
         if (sh.core > 0) forgeCore[t - 1]: _q(sh.core, t),
-      }, stones * (acc ? 1 + forgePearlStonesMult * sh.pearl : 1),
-          anyOf: sh.sigDrop ? bossSigOfTier(t) : const [], m2: acc && t > forgeAccessoryMaxTierM1));
+        if (pearl) forgePearlOfTier(t): sh.pearl,
+      }, stones * (acc && !pearl ? 1 + forgePearlStonesMult * sh.pearl : 1),
+          anyOf: sh.sigDrop ? bossSigOfTier(t) : const []));
     }
   }
-  for (final p in pickaxes.skip(1)) {
+  for (final p in [...pickaxes.skip(1), ...axes.skip(1), ...rods.skip(1)]) {
     out.add(ForgeRecipe(p.id, 'tool', p.itemTier, p.materials, toolStonesT1 * math.pow(7, p.itemTier - 1), m2: p.m2));
   }
   return out;

@@ -41,6 +41,8 @@ import '../ui/screens/f40_workers.dart';
 import '../ui/screens/f41_mining.dart';
 import '../ui/screens/f42_alchemy.dart';
 import '../ui/screens/f43_forge.dart';
+import '../ui/screens/skill_cooking.dart';
+import '../ui/screens/skill_gather.dart';
 import '../ui/screens/f60_routine.dart';
 import '../../core/data.dart' show PerkBranch;
 import '../ui/screens/f19_trial_tower.dart';
@@ -111,6 +113,10 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/pets/:id', pageBuilder: (c, s) => FadeRisePage(child: F38PetDetail(g, key: ValueKey(s.uri.toString()),
                 id: s.pathParameters['id'] ?? ''))),
             GoRoute(path: '/life/fields', pageBuilder: (c, s) => FadeRisePage(child: F44Fields(g))),
+            // M2 Woodcutting, Fishing, Cooking (F41's layout, 14-UI-Tutorial "Skill detail")
+            GoRoute(path: '/life/woodcutting', pageBuilder: (c, s) => FadeRisePage(child: GatherScreen(g, skill: 'woodcutting'))),
+            GoRoute(path: '/life/fishing', pageBuilder: (c, s) => FadeRisePage(child: GatherScreen(g, skill: 'fishing'))),
+            GoRoute(path: '/life/cooking', pageBuilder: (c, s) => FadeRisePage(child: CookingScreen(g))),
             // M2: Past-Life Perks (?branch=dao|body|fortune&sel=<perk>), Trial Tower, Memory Fragments (?f=N), opening (?frame=1-4, ?replay=1)
             GoRoute(path: '/karma', pageBuilder: (c, s) => FadeRisePage(child: F24Karma(g, key: ValueKey(s.uri.toString()),
                 branch: PerkBranch.values.where((b) => b.name == s.uri.queryParameters['branch']).firstOrNull, select: s.uri.queryParameters['sel']))),

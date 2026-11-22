@@ -36,7 +36,8 @@ class DailyQuestDef {
   final String? requires;
   final List<QReward> reward;
   final String icon; // under assets/m1/ui/
-  /// Where › goes: battle | boss | meditate | train | mining | alchemy | forge | salvage | dungeons | tower | none
+  /// Where › goes: battle | boss | meditate | train | mining | woodcutting | fishing | cooking | alchemy | forge | salvage |
+  /// dungeons | tower | none
   final String go;
   const DailyQuestDef(this.id, this.track, this.target, this.requires, this.reward, this.icon, this.go);
 }
@@ -53,10 +54,10 @@ const dailyQuests = <DailyQuestDef>[
   DailyQuestDef('dq_bath', 'bath', 1, 'body', [QReward('temper10m', 1)], 'items/pills/bath_medicinal', 'train'),
   DailyQuestDef('dq_enhance', 'enhance', 3, 'forging', [QReward('refining_stone', 3)], 'screens/skill_forging', 'forge'),
   DailyQuestDef('dq_salvage', 'salvage', 10, 'forging', [QReward('S', 1)], 'screens/skill_forging', 'salvage'),
-  DailyQuestDef('dq_wood', 'wood', 50, 'woodcutting', [QReward('wood', 10)], 'items/materials/wood_spirit', 'none'),
+  DailyQuestDef('dq_wood', 'wood', 50, 'woodcutting', [QReward('wood', 10)], 'items/materials/wood_spirit', 'woodcutting'),
   DailyQuestDef('dq_dungeon', 'dungeon', 2, 'dungeon_1', [QReward('refining_stone', 5)], 'kit/map/node_dungeon', 'dungeons'),
-  DailyQuestDef('dq_fish', 'fish', 30, 'fishing', [QReward('fish', 5)], 'items/materials/pearl_spirit', 'none'),
-  DailyQuestDef('dq_cook', 'cook', 3, 'cooking', [QReward('spirit_rice', 10)], 'screens/skill_cooking', 'none'),
+  DailyQuestDef('dq_fish', 'fish', 30, 'fishing', [QReward('fish', 5)], 'items/materials/fish_silver_carp', 'fishing'),
+  DailyQuestDef('dq_cook', 'cook', 3, 'cooking', [QReward('spirit_rice', 10)], 'screens/skill_cooking', 'cooking'),
   DailyQuestDef('dq_tower', 'tower', 3, 'trial_tower', [QReward('S', 2)], 'kit/map/node_tower', 'tower'),
   DailyQuestDef('dq_pet', 'petFeed', 3, 'pets', [QReward('core', 5)], 'hub/pets', 'none'),
   DailyQuestDef('dq_field', 'harvest', 3, 'spirit_fields', [QReward('seed', 1)], 'items/materials/seed_pouch', 'none'),

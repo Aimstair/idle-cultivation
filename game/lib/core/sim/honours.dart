@@ -134,7 +134,7 @@ extension SimHonours on Sim {
         final pills = alchemyRecipes.keys.toList();
         return n(pills.where((p) => c('brew.$p') > 0).length.toDouble(), pills.length.toDouble());
       case 'gourmet':
-        return (0, 1);
+        return n(meals.where((m) => c('meal.${m.id}') > 0).length.toDouble(), meals.length.toDouble()); // sim/cooking.dart
       case 'sword_collector':
         final types = {for (final i in s.bag) if (i.def.kind == ItemKind.sword) i.def.swordType};
         return n(const ['jian', 'saber', 'great', 'twin', 'flying'].where(types.contains).length.toDouble(), 5);

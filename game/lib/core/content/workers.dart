@@ -11,14 +11,15 @@ class LifeSkillDef {
   const LifeSkillDef(this.id, this.name, this.hanzi, this.unlock, this.board, {this.title, this.m2 = false});
 }
 
-/// The M1 skills run on worker slots; the others are listed for F40 (Idle, unlocks in v1.0).
+/// Every skill but Farming runs on worker slots (Woodcutting, Fishing and Cooking are v1.0: their screens
+/// follow F41, 14-UI-Tutorial "Skill detail"; `board` names the board they follow).
 const lifeSkills = <LifeSkillDef>[
   LifeSkillDef('mining', 'Mining', '采矿', 'mining', 'F41', title: 'Earth Vein Master'),
   LifeSkillDef('alchemy', 'Alchemy', '炼丹', 'alchemy', 'F42', title: 'Pill Sage'),
   LifeSkillDef('forging', 'Forging', '锻造', 'forging', 'F43', title: 'Divine Smith'),
-  LifeSkillDef('woodcutting', 'Woodcutting', '伐木', 'woodcutting', 'F40', title: 'Forest Sage', m2: true),
-  LifeSkillDef('fishing', 'Fishing', '垂钓', 'fishing', 'F40', title: 'Dragon Gate Angler', m2: true),
-  LifeSkillDef('cooking', 'Cooking', '烹饪', 'cooking', 'F40', title: 'Imperial Chef', m2: true),
+  LifeSkillDef('woodcutting', 'Woodcutting', '伐木', 'woodcutting', 'F41', title: 'Forest Sage'),
+  LifeSkillDef('fishing', 'Fishing', '垂钓', 'fishing', 'F41', title: 'Dragon Gate Angler'),
+  LifeSkillDef('cooking', 'Cooking', '烹饪', 'cooking', 'F41', title: 'Imperial Chef'),
   LifeSkillDef('farming', 'Farming', '灵田', 'spirit_fields', 'F44', title: 'Herb King'), // Spirit Fields: no worker slot
 ];
 

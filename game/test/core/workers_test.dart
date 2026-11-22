@@ -34,7 +34,7 @@ void main() {
     expect(at(1, 5).skillUnlocked('alchemy'), true);
     expect(at(2, 9).skillUnlocked('forging'), false);
     expect(at(3, 1).skillUnlocked('forging'), true);
-    expect(at(4, 1).skillUnlocked('woodcutting'), false, reason: 'v1.0');
+    expect(at(2, 9).skillUnlocked('woodcutting'), false, reason: 'FE 1');
     expect(lifeXpToNext(42).round(), 2738, reason: 'F41: Lv 42 · 2,110 / 2,740 XP');
     // cumulative ~1,600 XP to Lv 15 (08-Life-Skills)
     var xp = 0.0;

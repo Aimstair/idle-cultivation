@@ -104,7 +104,10 @@ flutter:
     - assets/m1/ui/items/armor/talisman_t1.webp
     - assets/m1/ui/items/armor/talisman_t2.webp
     - assets/m1/ui/items/armor/talisman_t3.webp
+    - assets/m1/ui/items/drops/axe_copper.webp
+    - assets/m1/ui/items/drops/axe_ice_jade.webp
     - assets/m1/ui/items/drops/axe_iron.webp
+    - assets/m1/ui/items/drops/axe_spirit_crystal.webp
     - assets/m1/ui/items/drops/drop_bandit_treasure_map.webp
     - assets/m1/ui/items/drops/drop_elders_manual_fragment.webp
     - assets/m1/ui/items/drops/drop_flame_ape_blood.webp
@@ -119,11 +122,18 @@ flutter:
     - assets/m1/ui/items/drops/furnace_clay.webp
     - assets/m1/ui/items/drops/furnace_spirit.webp
     - assets/m1/ui/items/drops/pickaxe_copper.webp
+    - assets/m1/ui/items/drops/pickaxe_ice_jade.webp
     - assets/m1/ui/items/drops/pickaxe_iron.webp
     - assets/m1/ui/items/drops/pickaxe_spirit_crystal.webp
     - assets/m1/ui/items/materials/beast_core.webp
     - assets/m1/ui/items/materials/beast_egg.webp
     - assets/m1/ui/items/materials/dao_pattern_stone.webp
+    - assets/m1/ui/items/materials/fish_jade_koi.webp
+    - assets/m1/ui/items/materials/fish_lava_crab.webp
+    - assets/m1/ui/items/materials/fish_silver_carp.webp
+    - assets/m1/ui/items/materials/fish_spirit_eel.webp
+    - assets/m1/ui/items/materials/fish_star_shrimp.webp
+    - assets/m1/ui/items/materials/fish_void_angler.webp
     - assets/m1/ui/items/materials/herb_fire_lotus.webp
     - assets/m1/ui/items/materials/herb_purple_cloud_grass.webp
     - assets/m1/ui/items/materials/herb_snow_lotus.webp
@@ -137,12 +147,17 @@ flutter:
     - assets/m1/ui/items/materials/ore_starsilver.webp
     - assets/m1/ui/items/materials/ore_thunder_crystal.webp
     - assets/m1/ui/items/materials/ore_void_stone.webp
+    - assets/m1/ui/items/materials/pearl_moon.webp
     - assets/m1/ui/items/materials/pearl_spirit.webp
+    - assets/m1/ui/items/materials/pearl_star.webp
     - assets/m1/ui/items/materials/refining_stone.webp
     - assets/m1/ui/items/materials/seed_pouch.webp
     - assets/m1/ui/items/materials/thunder_essence.webp
     - assets/m1/ui/items/materials/wood_ironwood.webp
+    - assets/m1/ui/items/materials/wood_moon_cassia.webp
     - assets/m1/ui/items/materials/wood_spirit.webp
+    - assets/m1/ui/items/materials/wood_thunderstruck_peach.webp
+    - assets/m1/ui/items/materials/wood_void_willow.webp
     - assets/m1/ui/items/pills/bath_medicinal.webp
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
     - assets/m1/ui/items/pills/pill_clear_mind.webp
@@ -171,7 +186,10 @@ flutter:
     - assets/m1/ui/items/pills/pill_qi_recovery.webp
     - assets/m1/ui/items/pills/pill_strength.webp
     - assets/m1/ui/items/pills/pill_swift_wind.webp
+    - assets/m1/ui/items/pills/rod_copper.webp
+    - assets/m1/ui/items/pills/rod_ice_jade.webp
     - assets/m1/ui/items/pills/rod_iron.webp
+    - assets/m1/ui/items/pills/rod_spirit_crystal.webp
     - assets/m1/ui/items/swords/flying_t4_ghost_light.webp
     - assets/m1/ui/items/swords/great_t1_copper.webp
     - assets/m1/ui/items/swords/great_t2_ember.webp
@@ -201,12 +219,22 @@ flutter:
     - assets/m1/ui/items/techniques/art_verdant_heal.webp
     - assets/m1/ui/items/techniques/art_vine_bind.webp
     - assets/m1/ui/items/techniques/art_water_mirror_shield.webp
+    - assets/m1/ui/items/techniques/meal_eel_soup.webp
+    - assets/m1/ui/items/techniques/meal_fire_lotus_tea.webp
+    - assets/m1/ui/items/techniques/meal_grilled_silver_carp.webp
+    - assets/m1/ui/items/techniques/meal_lava_crab_hotpot.webp
+    - assets/m1/ui/items/techniques/meal_spirit_rice_porridge.webp
+    - assets/m1/ui/items/techniques/meal_star_shrimp_dumplings.webp
+    - assets/m1/ui/items/techniques/meal_steamed_jade_koi.webp
     - assets/m1/ui/items/techniques/method_azure_cloud.webp
     - assets/m1/ui/items/techniques/method_basic_breathing.webp
     - assets/m1/ui/items/techniques/method_golden_bell.webp
     - assets/m1/ui/items/techniques/method_nine_suns.webp
     - assets/m1/ui/items/techniques/method_thunder_sovereign.webp
     - assets/m1/ui/items/techniques/method_verdant_spring.webp
+    - assets/m1/ui/items/techniques/petfood_beast_chow.webp
+    - assets/m1/ui/items/techniques/petfood_spirit_beast_feast.webp
+    - assets/m1/ui/items/techniques/petfood_star_grade_feast.webp
     - assets/m1/ui/items/techniques/res_comprehension.webp
     - assets/m1/ui/items/techniques/res_insight.webp
     - assets/m1/ui/items/techniques/res_karma.webp

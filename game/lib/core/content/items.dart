@@ -31,6 +31,7 @@ const _sw = 'items/swords/', _ar = 'items/armor/', _ma = 'items/materials/', _dr
 
 const items = <String, ItemDef>{
   ...petItems, ...fieldItems, // M2: eggs, pet food and pills (content/pets.dart), seeds, herbs, Pill Residue (content/fields.dart)
+  ...lifeItems, // M2: wood T4-T7, fish, pearls and meals (content/life_skills.dart)
   // ---- swords (05-Equipment "Sword list by tier"; M1 = T1-T3)
   'iron_jian': ItemDef('iron_jian', 'Iron Jian', '${_sw}jian_t1_iron', ItemKind.sword, tier: 1, swordType: 'jian'),
   'bamboo_saber': ItemDef('bamboo_saber', 'Bamboo-Cutter Saber', '${_sw}saber_t1_bamboo_cutter', ItemKind.sword, tier: 1, swordType: 'saber'),

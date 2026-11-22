@@ -80,7 +80,7 @@ Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens ·
 | F70 | Ground unlocked | §3.5 |
 | F71A | Toasts (seal stamp; F71 is the older layout) | §3.6 |
 
-**Not drawn yet** (spec below stays the reference until a board exists): the Events screen, Sect (M3), Help, Support, Codes, the Ascension modal (M3+), the other skill-detail screens (Woodcutting, Fishing, Cooking: same layout as Mining F41), the Forge's Craft / Reforge / Salvage tabs, a Hub with active buffs or injuries, and the island preview for a dungeon or a ground.
+**Not drawn yet** (spec below stays the reference until a board exists): the Events screen, Sect (M3), Help, Support, Codes, the Ascension modal (M3+), the other skill-detail screens (Woodcutting, Fishing, Cooking: same layout as Mining F41; built 2026-11-23 from F41, dev fixtures `?board=F41W|F41F|F41C`: Woodcutting and Fishing swap the place, tool and nodes; Cooking keeps the active card with F42's ingredient pills, a text-only Meals · Pet food switch over a scrolling recipe list, and **Eat** in place of Focus), the Forge's Craft / Reforge / Salvage tabs, a Hub with active buffs or injuries, and the island preview for a dungeon or a ground.
 
 ### 0.2 Design system
 The look is a premium mobile RPG menu set in Chinese martial-sect materials, not a web app. Full rules: `design/screens/SCREENS-BRIEF.md` §3; classes: `design/screens/_base.css`; palette and kit art: `art/ui/UI-STYLE-SPEC.md` and [08-Art-Bible §6](../08-Art-Bible.md). Don't copy values into other docs; point to those files.

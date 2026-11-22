@@ -2,17 +2,18 @@
 // 07-Alchemy, boards F40-F45) and the Routine (02-Systems §0b, board F60). Plain data with JSON
 // round-trips; the rules live in sim/workers.dart, sim/routines.dart. Pure Dart.
 
-/// One life-skill job on a worker slot: a Mining node, an Alchemy recipe or a Forge recipe.
+/// One life-skill job on a worker slot: a Mining node, a tree or a fishing spot, an Alchemy, Forge or
+/// Cooking recipe.
 class Job {
-  /// mining | alchemy | forging
+  /// mining | woodcutting | fishing | alchemy | forging | cooking
   final String skill;
-  /// Node id (content/mining.dart) or recipe id (content/recipes.dart).
+  /// Node id (content/mining.dart, content/life_skills.dart) or recipe id (content/recipes.dart, cookRecipes).
   final String id;
   /// Stop after this many actions/crafts; null = forever (gathering) or until the ingredients run out.
   int? target;
   /// Actions/crafts finished so far.
   int done;
-  /// Mining focus: rare yield (×2 rare drop chance, −40% ore).
+  /// Gathering focus (Mining, Woodcutting, Fishing): rare yield (×2 rare drop chance, −40% main yield).
   bool rare;
   /// Alchemy batch size (1 up to the furnace maximum).
   int batch;

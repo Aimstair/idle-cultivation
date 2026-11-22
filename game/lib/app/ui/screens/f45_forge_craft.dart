@@ -98,18 +98,22 @@ class _F45ForgeCraftState extends State<F45ForgeCraft> {
     return (same.isNotEmpty ? same : open).last;
   }
 
-  String _icon(ForgeRecipe r) => r.isTool ? pickaxeIcon(pickaxes.firstWhere((p) => p.id == r.id).tier) : items[r.id]?.icon ?? '';
-  String _name(ForgeRecipe r) => r.isTool ? pickaxes.firstWhere((p) => p.id == r.id).name : itemName(r.id);
+  String _icon(ForgeRecipe r) => r.isTool ? toolIconOf(toolById(r.id)!.skill, toolById(r.id)!.tier) : items[r.id]?.icon ?? '';
+  String _name(ForgeRecipe r) => r.isTool ? toolById(r.id)!.name : itemName(r.id);
 
   String _typeName(L10n t, ForgeRecipe r) => switch (r.slot) {
         'jian' || 'saber' || 'great' => swordTypeNames[r.slot] ?? '',
-        'tool' => t.lfPickaxe,
+        'tool' => switch (toolById(r.id)!.skill) { 'woodcutting' => t.lfAxe, 'fishing' => t.lfRod, _ => t.lfPickaxe },
         _ => gearKindNames[ItemKind.values.byName(r.slot)] ?? r.slot,
       };
 
   String _trait(L10n t, ForgeRecipe r) => switch (r.slot) {
         'jian' || 'saber' || 'great' => swordTrait(r.slot, r.tier),
-        'tool' => t.lfToolTrait('${(toolTimeStep * 100).round()}'),
+        'tool' => switch (toolById(r.id)!.skill) {
+            'woodcutting' => t.lfToolTraitChop('${(toolTimeStep * 100).round()}'),
+            'fishing' => t.lfToolTraitCast('${(toolTimeStep * 100).round()}'),
+            _ => t.lfToolTrait('${(toolTimeStep * 100).round()}'),
+          },
         _ => t.lfArmorTrait,
       };
 

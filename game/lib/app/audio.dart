@@ -590,6 +590,7 @@ class GameAudio {
     'jobQueued': ('ui_confirm', 1, 200), 'jobSet': ('ui_confirm', 1, 200), 'jobDone': ('ui_badge', 1, 1500),
     'workerIdle': ('ui_badge', .8, 3000), 'workerSpedUp': ('ui_jade', 1, 300),
     'brewed': ('alc_success', 1, 400), 'brewFailed': ('alc_fail', 1, 400), 'forged': ('forge_success', 1, 400),
+    'cooked': ('cook_sizzle', .8, 1500), 'cookBurnt': ('alc_fail', .7, 1500), 'mealEaten': ('prg_qi_full', 1, 400), // v1.0 Cooking
     'reforge': ('forge_hammer', 1, 200), 'enhanceTransfer': ('forge_success', 1, 400), 'salvage': ('forge_fail', .8, 150),
     'salvagedPile': ('ui_coin', 1, 300), 'autoSalvaged': ('ui_coin', .7, 1500),
     'pillUsed': ('prg_qi_full', 1, 400), 'buffStarted': ('prg_qi_full', 1, 600), 'buffEnded': ('ui_badge', .7, 2000),
@@ -646,6 +647,11 @@ class GameAudio {
       case 'dungeonWave':
         final kind = d['kind'] as String?;
         if (kind != null && kind != 'wave') return sfx('boss_roar_beast', vol: .7, minGapMs: 2000);
+      case 'gatherRare': // a pearl reeled in, a rare herb under the bark (v1.0 Fishing / Woodcutting)
+        return sfx(d['skill'] == 'fishing' ? 'fish_reel' : d['skill'] == 'woodcutting' ? 'wood_chop' : 'mine_pick', minGapMs: 800);
+      case 'jobSet': // putting a worker on a gathering node or the stove sounds like the work itself
+        final s = switch (d['skill']) { 'fishing' => 'fish_cast', 'woodcutting' => 'wood_chop', 'cooking' => 'cook_sizzle', _ => null };
+        if (s != null) return sfx(s, vol: .8, minGapMs: 200);
     }
     final e = _eventSfx[type];
     if (e == null) return;

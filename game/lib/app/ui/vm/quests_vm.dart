@@ -212,6 +212,8 @@ class QuestsVm {
         g.router?.push('/life/mining');
       case 'alchemy':
         g.router?.push('/life/alchemy');
+      case 'woodcutting' || 'fishing' || 'cooking': // v1.0 life skills (screens/skill_gather.dart, skill_cooking.dart)
+        g.router?.push('/life/$where');
       case 'forge':
         g.router?.push('/life/forge?tab=enhance');
       case 'salvage':

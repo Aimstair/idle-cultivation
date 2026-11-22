@@ -759,6 +759,378 @@ abstract class L10n {
   /// **'{lv} · {perk}'**
   String lfPerkReached(String lv, String perk);
 
+  /// Cooking header chip, before the time left (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Meal'**
+  String get lfMealChip;
+
+  /// Woodcutting screen title (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Woodcutting'**
+  String get lfWoodcuttingTitle;
+
+  /// Fishing screen title (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get lfFishingTitle;
+
+  /// Cooking screen title (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get lfCookingTitle;
+
+  /// Woodcutting header (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} / chop'**
+  String lfXpPerChop(String xp);
+
+  /// Fishing header (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} / cast'**
+  String lfXpPerCast(String xp);
+
+  /// Cooking header (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} / dish'**
+  String lfXpPerDish(String xp);
+
+  /// Woodcutting big action (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Chop'**
+  String get lfChop;
+
+  /// Woodcutting big action, running (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Chopping…'**
+  String get lfChopping;
+
+  /// Fishing big action (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get lfFish;
+
+  /// Fishing big action, running (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing…'**
+  String get lfFishingNow;
+
+  /// Woodcutting/Fishing big action, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'{node} with Worker {n}. Tap to stop'**
+  String lfGatherOnLabel(String node, String n);
+
+  /// Woodcutting/Fishing big action, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Start on {node}'**
+  String lfGatherStartLabel(String node);
+
+  /// Woodcutting active card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {n} tree'**
+  String lfTreeLevel(String n);
+
+  /// Fishing active card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {n} spot'**
+  String lfSpotLevel(String n);
+
+  /// Woodcutting active card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Chop {base} → <b>{now}</b> with the {tool}'**
+  String lfChopLine(String base, String now, String tool);
+
+  /// Fishing active card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cast {base} → <b>{now}</b> with the {tool}'**
+  String lfCastLine(String base, String now, String tool);
+
+  /// Woodcutting/Fishing focus switch, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Rare yield: ×2 rare drops, −40% main yield'**
+  String get lfRareSwitchLabelAny;
+
+  /// Woodcutting focus line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'rare ×{mult} · logs −{cut}%'**
+  String lfFocusRuleWood(String mult, String cut);
+
+  /// Fishing focus line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'rare ×{mult} · fish −{cut}%'**
+  String lfFocusRuleFish(String mult, String cut);
+
+  /// Woodcutting node chip (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Chopping now'**
+  String get lfChoppingNowChip;
+
+  /// Fishing node chip (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing now'**
+  String get lfFishingNowChip;
+
+  /// Woodcutting locked node (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Woodcutting {n}'**
+  String lfWoodcuttingLevel(String n);
+
+  /// Fishing locked node (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing {n}'**
+  String lfFishingLevel(String n);
+
+  /// Cooking locked recipe (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking {n}'**
+  String lfCookingLevel(String n);
+
+  /// Woodcutting/Fishing locked node, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'{node}, locked, needs {skill} {lv}'**
+  String lfNodeLockedSkillLabel(String node, String skill, String lv);
+
+  /// Woodcutting mastery 25 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Double logs {pct}%'**
+  String lfPerkDoubleLogs(String pct);
+
+  /// Woodcutting mastery 50 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Seasoned Wood +{pct}% fuel'**
+  String lfPerkSeasoned(String pct);
+
+  /// Woodcutting/Fishing mastery 75 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'−{pct}% action time'**
+  String lfPerkFastAction(String pct);
+
+  /// Fishing mastery 25 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% pearls'**
+  String lfPerkPearls(String pct);
+
+  /// Fishing mastery 50 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Double catch {pct}%'**
+  String lfPerkDoubleCatch(String pct);
+
+  /// Cooking mastery 25 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cook 2 · {pct}%'**
+  String lfPerkCookTwo(String pct);
+
+  /// Cooking mastery 50 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Meals +{pct}% time'**
+  String lfPerkMealTime(String pct);
+
+  /// Cooking mastery 75 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'−{pct}% cook time'**
+  String lfPerkCookFast(String pct);
+
+  /// F45 tool type (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Axe'**
+  String get lfAxe;
+
+  /// F45 tool type (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Rod'**
+  String get lfRod;
+
+  /// F45 axe trait (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'−{pct}% chop time'**
+  String lfToolTraitChop(String pct);
+
+  /// F45 rod trait (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'−{pct}% cast time'**
+  String lfToolTraitCast(String pct);
+
+  /// F40 cooking worker card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'burn {pct}'**
+  String lfBurnShort(String pct);
+
+  /// F40 locked skill row toast (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {when}'**
+  String lfSkillOpensAt(String name, String when);
+
+  /// Cooking switch (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Meals'**
+  String get lfMeals;
+
+  /// Cooking switch (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Pet food'**
+  String get lfPetFood;
+
+  /// Cooking header chip (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'No meal'**
+  String get lfNoMeal;
+
+  /// Cooking header chip, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'No meal active'**
+  String get lfNoMealLabel;
+
+  /// Cooking header chip, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Active meal: {name}, {left} left'**
+  String lfMealNowLabel(String name, String left);
+
+  /// Cooking action (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Eat'**
+  String get lfEat;
+
+  /// Cooking action, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Eat {name}'**
+  String lfEatLabel(String name);
+
+  /// Cooking action toast (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'No meal in the bag · cook one'**
+  String get lfNoMealToEat;
+
+  /// Cooking big action (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get lfCook;
+
+  /// Cooking big action, running (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking…'**
+  String get lfCookingNow;
+
+  /// Cooking big action, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking {name} with Worker {n}. Tap to stop'**
+  String lfCookOnLabel(String name, String n);
+
+  /// Cooking big action, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cook {name} until the ingredients run out'**
+  String lfCookStartLabel(String name);
+
+  /// Cooking toast (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Missing {n} {item}'**
+  String lfCookMissing(String n, String item);
+
+  /// Cooking pet food line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} pet XP'**
+  String lfPetXp(String n);
+
+  /// Cooking card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {n} recipe'**
+  String lfRecipeLevel(String n);
+
+  /// Cooking card (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cook {base} → <b>{now}</b> · burn {burn}'**
+  String lfCookLine(String base, String now, String burn);
+
+  /// Cooking recipe row (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {lv} · {secs} · {gives}'**
+  String lfCookMeta(String lv, String secs, String gives);
+
+  /// Cooking sealed recipe (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Opens later'**
+  String get lfOpensLaterShort;
+
+  /// Cooking recipe row: dishes owned (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'×{n}'**
+  String lfOwnedN(String n);
+
+  /// Cooking recipe chip (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking now'**
+  String get lfCookingNowChip;
+
+  /// Cooking recipe row, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, level {lv}, {gives}, {n} owned'**
+  String lfCookRowLabel(String name, String lv, String gives, String n);
+
+  /// Cooking recipe row, accessibility (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, locked, needs Cooking {lv}'**
+  String lfCookRowLockedLabel(String name, String lv);
+
   /// F42 title
   ///
   /// In en, this message translates to:
@@ -5654,6 +6026,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'It comes after a successful roll at a realm gate.'**
   String get unFindTribulations;
+
+  /// F69 line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fell spirit trees for wood: alchemy fuel, Forge recipes and rare herbs.'**
+  String get unDescWoodcutting;
+
+  /// F69 line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Fish spirit waters for fish to cook and rare pearls for accessories.'**
+  String get unDescFishing;
+
+  /// F69 line (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Cook fish and grain into meals that strengthen you, and food for your pets.'**
+  String get unDescCooking;
+
+  /// F69 (v1.0 life skills)
+  ///
+  /// In en, this message translates to:
+  /// **'Find it later on the Alchemy icon → Workers.'**
+  String get unFindWorkers;
 
   /// F69 preset (modals F03-F71)
   ///

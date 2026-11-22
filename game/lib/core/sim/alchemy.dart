@@ -65,7 +65,8 @@ extension SimAlchemy on Sim {
   /// Success: base + 1%/level over the recipe + furnace + fuel; cap 95% (100% at 30+ levels over).
   double alchemySuccess(AlchemyRecipe r, {int fuelTier = 0}) {
     final over = skillLevel('alchemy') - r.level;
-    final c = r.success + alchemyLevelStep * over + furnaceDef.success + fuelSuccessStep * math.min(fuelTier, r.tier);
+    final c = r.success + alchemyLevelStep * over + furnaceDef.success + fuelSuccessStep * math.min(fuelTier, r.tier) +
+        (fuelTier > 0 ? seasonedWoodBonus : 0); // Seasoned Wood (Woodcutting 50, sim/gathering.dart)
     return c.clamp(0.0, over >= alchemyFullCapLevels ? 1.0 : alchemySuccessCap);
   }
 
@@ -203,10 +204,11 @@ extension SimAlchemy on Sim {
   /// Seconds left on a buff (pill buff id or 'qi_surge'), 0 when off.
   double buffLeft(String id) => s.buffs[id] ?? 0;
 
-  /// Multiplier of the timed buffs on [stat] (qi | atk | def | spd): pill buffs, Qi Surge.
+  /// Multiplier of the timed buffs on [stat] (qi | atk | def | spd | hp): pill buffs, Qi Surge, the meal
+  /// (sim/cooking.dart; meals stack with pills).
   double buffMult(String stat) {
     if (s.buffs.isEmpty) return 1;
-    var m = 1.0;
+    var m = 1 + mealBonus(stat);
     s.buffs.forEach((id, left) {
       if (left <= 0) return;
       final b = pillBuffs[id];
@@ -248,6 +250,7 @@ extension SimAlchemy on Sim {
   /// the treasure map.
   bool useConsumable(String id) {
     if (pillBuffs.containsKey(id)) return useBuffPill(id);
+    if (isMeal(id)) return eatMeal(id); // meals (sim/cooking.dart)
     if (baths.containsKey(id)) return useBath(id);
     return useItem(id);
   }
@@ -263,6 +266,7 @@ extension SimAlchemy on Sim {
       s.buffPow.remove(k);
       return true;
     });
+    if (ended != null && ended!.startsWith(mealBuffPrefix)) s.hp = math.min(s.hp, hpMaxEff); // a Max HP meal ran out (sim/cooking.dart)
     if (ended != null) emit('buffEnded', {'id': ended});
   }
 }
