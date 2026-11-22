@@ -404,14 +404,14 @@ class _F54QuestsState extends State<F54Quests> {
         if (story.isNotEmpty)
           Positioned(left: 0, top: 12, right: 46, child: Text(story, maxLines: 2, overflow: TextOverflow.ellipsis,
               style: nunito(11, color: K.ink, height: 1.3).copyWith(fontStyle: FontStyle.italic))),
-        Positioned(left: 0, top: 44, width: 250, child: Text(t.qsStepReward('$pathStepJade'), style: baloo(12.5, color: K.ink2))),
-        Positioned(left: 0, top: 64, child: Text(t.qsChapterReward.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-        Positioned(left: 110, top: 58, child: Row(children: [
+        Positioned(left: 0, top: 48, width: 250, child: Text(t.qsStepReward('$pathStepJade'), style: baloo(12.5, color: K.ink2))),
+        Positioned(left: 0, top: 68, child: Text(t.qsChapterReward.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
+        Positioned(left: 110, top: 62, child: Row(children: [
           for (final (k, sl) in rewards.indexed) ...[if (k > 0) const SizedBox(width: 6), rewardSlot(sl, 30)],
         ])),
         Positioned(right: 0, top: -8, child: PaperSeal(c.seal, size: 40)),
         if (ready)
-          Positioned(right: 0, top: 50, child: actButton(true, () => vm.claimed(_act((sm) => sm.claimChapter(c.n))), t.qsClaim)),
+          Positioned(right: 0, top: 54, child: actButton(true, () => vm.claimed(_act((sm) => sm.claimChapter(c.n))), t.qsClaim)),
       ]))),
       Positioned(left: 0, top: 260, width: 390, height: 512, child: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 12),

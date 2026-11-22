@@ -2216,6 +2216,8 @@
   "@mlTemper": {"description": "Attachment name"},
   "mlEarthGear": "Earth gear piece",
   "@mlEarthGear": {"description": "Attachment name"},
+  "mlHeavenGear": "Heaven gear piece",
+  "@mlHeavenGear": {"description": "Attachment / reward name: a Heaven-rarity gear piece (Path chapters 5-6)"},
   "mlSpiritSword": "Spirit sword",
   "@mlSpiritSword": {"description": "Attachment name"},
   "mlEarthTalisman": "Earth Talisman",

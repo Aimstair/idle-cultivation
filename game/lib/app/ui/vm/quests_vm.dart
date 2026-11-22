@@ -170,6 +170,8 @@ class QuestsVm {
         return RewardSlot(SlotRarity.heaven, 'hub/rebirth', n, t.mlKarma(n));
       case 'gear_earth':
         return RewardSlot(SlotRarity.earth, 'items/armor/robe_t$tier', n, t.mlEarthGear);
+      case 'gear_heaven': // Path chapters 5-6: a Heaven-rarity item in a random slot of your tier
+        return RewardSlot(SlotRarity.heaven, 'items/armor/robe_t$tier', n, t.mlHeavenGear);
       case 'weapon_spirit':
         return RewardSlot(SlotRarity.spirit, items[jianByTier[tier - 1]]!.icon, n, t.mlSpiritSword);
       case 'talisman_earth':

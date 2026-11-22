@@ -2188,12 +2188,6 @@ class L10nEn extends L10n {
   String get muCosmeticsSub => 'Robes & dyes';
 
   @override
-  String get muCodes => 'Codes';
-
-  @override
-  String get muCodesSub => 'Redeem a gift code';
-
-  @override
   String get muPavilion => 'Sword Pavilion';
 
   @override
@@ -2216,7 +2210,7 @@ class L10nEn extends L10n {
   String get muEvents => 'Events';
 
   @override
-  String get muEventsSub => 'Coming soon';
+  String get muEventsSub => 'No event right now';
 
   @override
   String get muId => 'ID';
@@ -3915,7 +3909,7 @@ class L10nEn extends L10n {
   String get qsPathDone => 'Path · all chapters done';
 
   @override
-  String get qsPathDoneLine => 'The path beyond opens soon';
+  String get qsPathDoneLine => 'The path goes on beyond the Void';
 
   @override
   String qsChapter(String n, String name) {
@@ -4367,6 +4361,9 @@ class L10nEn extends L10n {
 
   @override
   String get mlEarthGear => 'Earth gear piece';
+
+  @override
+  String get mlHeavenGear => 'Heaven gear piece';
 
   @override
   String get mlSpiritSword => 'Spirit sword';

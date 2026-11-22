@@ -82,7 +82,7 @@ A permanent guided chain, always shown on the Hub as **one** next objective (the
 | 6 | The void is thin here. Through it I glimpse the sky over my old sect, still the colour of blood. | The void parts, and a voice I trusted for a hundred years says: "So. You came back." |
 
 - When every chapter in the build is done, the Path card reads "The path goes on beyond the Void" (Mahayana, M3).
-- **Rebirth behavior:** the main quest **does not reset** on rebirth. Completed chapters stay completed, and each new life instead shows the "Reincarnation Journey" side line: reach your previous highest realm → +Karma ×1 (M2).
+- **Rebirth behavior:** the main quest **does not reset** on rebirth. Completed chapters stay completed, and each new life instead shows the "Reincarnation Journey" side line: reach your previous highest realm → +Karma ×1 (M2). *Built 2026-11-23 in the core:* the target is the realm and level of the life you just left; regaining it pays +1 Karma once and shows a "Journey · +1 Karma" toast. It has no row on the Path tab yet (no board).
 
 ## 4. Achievements (unlock: GC 1 · Milestone: M2)
 Permanent goals with small **permanent bonuses** that persist through rebirth (they're stored in "eternal" data). Bonuses are additive and add up to **+300% Qi in total** (×4 Qi with every achievement), a long-term chase. Individual Qi bonuses range from +3% to +33%. The balancing spreadsheet counts the expected achievement bonus at each realm inside `EXT`.

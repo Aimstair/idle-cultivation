@@ -401,4 +401,28 @@ void main() {
     expect(s2.q.daily.length, dailyQuestCount);
     expect(s2.q.mail.single.tpl, 'welcome');
   });
+
+  test('Karma rewards reach the ledger; the Reincarnation Journey pays +1 Karma once per life', () {
+    final (sim, _) = player(realm: 4, level: 3);
+    final k0 = sim.s.km.karma;
+    // Deep Root's one-time Karma x2 (and Path chapter 6's Karma x1) go straight to the Past-Life ledger
+    sim.q.achDone.add('deep_root');
+    sim.claimAchievement('deep_root');
+    expect(sim.s.km.karma, k0 + 2);
+    expect(sim.s.km.earned, greaterThanOrEqualTo(2));
+    // the life left was GC 3: regaining GC 3 in the next life pays +1 Karma, once
+    sim.emit('rebirth', {'realm': 4, 'level': 3});
+    expect(sim.journeyTarget, ladderPos(4, 3));
+    sim.s
+      ..realm = 4
+      ..level = 2;
+    sim.step(2.1);
+    expect(sim.s.km.karma, k0 + 2);
+    sim.s.level = 3;
+    sim.step(2.1);
+    expect(sim.s.km.karma, k0 + 3);
+    expect(sim.journeyTarget, 0);
+    sim.step(2.1);
+    expect(sim.s.km.karma, k0 + 3, reason: 'once');
+  });
 }

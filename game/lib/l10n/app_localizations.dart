@@ -3450,18 +3450,6 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Codes'**
-  String get muCodes;
-
-  /// Shell boards F50-F67
-  ///
-  /// In en, this message translates to:
-  /// **'Redeem a gift code'**
-  String get muCodesSub;
-
-  /// Shell boards F50-F67
-  ///
-  /// In en, this message translates to:
   /// **'Sword Pavilion'**
   String get muPavilion;
 
@@ -3495,10 +3483,10 @@ abstract class L10n {
   /// **'Events'**
   String get muEvents;
 
-  /// Shell boards F50-F67
+  /// Menu: the Events tile between events (no event running)
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
+  /// **'No event right now'**
   String get muEventsSub;
 
   /// Shell boards F50-F67
@@ -6111,10 +6099,10 @@ abstract class L10n {
   /// **'Path · all chapters done'**
   String get qsPathDone;
 
-  /// F54 path card title when complete
+  /// F54 Path card when every chapter in this build is done (Mahayana comes in a later update)
   ///
   /// In en, this message translates to:
-  /// **'The path beyond opens soon'**
+  /// **'The path goes on beyond the Void'**
   String get qsPathDoneLine;
 
   /// Path tab chapter header
@@ -6782,6 +6770,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Earth gear piece'**
   String get mlEarthGear;
+
+  /// Attachment / reward name: a Heaven-rarity gear piece (Path chapters 5-6)
+  ///
+  /// In en, this message translates to:
+  /// **'Heaven gear piece'**
+  String get mlHeavenGear;
 
   /// Attachment name
   ///
