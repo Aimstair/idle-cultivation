@@ -135,12 +135,7 @@ class _F33TechniquesState extends State<F33Techniques> {
               St.thin(mCost == null ? t.chMaxLevel : t.chToNextLevel('$mHave', '${mCost.$1}', '${mLv + 1}'), size: 10, color: K.muted),
             ]),
           ])),
-          const SizedBox(width: 6),
-          SizedBox(width: 60, height: 52, child: Column(children: [
-            Medallion(size: 40, locked: true, child: Glyph(Glyphs.lock, size: 18, color: K.tanDim2)),
-            const SizedBox(height: 2),
-            FittedBox(fit: BoxFit.scaleDown, child: St.thin(t.chMethodSlot2(methodSlot2.at), size: 9, color: K.dim)),
-          ])),
+          _method2Slot(t, methodSlot2),
         ])),
       )),
       // combat-art slots
@@ -166,14 +161,55 @@ class _F33TechniquesState extends State<F33Techniques> {
       Positioned(left: 10, right: 10, top: 338, height: 282, child: Semantics(label: t.chLibraryLabel, child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -4), child: SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
-          clipBehavior: Clip.none,
-          padding: const EdgeInsets.symmetric(horizontal: 9),
+          clipBehavior: Clip.hardEdge, // the v1.0 library (26 manuals) scrolls: keep its rows and labels inside the window
+          padding: const EdgeInsets.fromLTRB(9, 10, 9, 16),
           child: _grid(sel, t),
         )),
       ))),
       // selected card
       if (sel != null) Positioned(left: 10, right: 10, top: 622, height: 120, child: _tab == 0 ? _artCard(sel, t) : _methodCard(sel, t)),
     ];
+  }
+
+  // ------------------------------------------------------------------ method slot 2 (VB 1)
+  /// The second cultivation-method slot (06-Techniques: VB 1, the second method at 50% effect, never the
+  /// same as the first): locked "Slot 2 · VB 1" until Void Breaking, then its method (or empty). Tap: the
+  /// Methods tab with the slot's method selected; its card puts a method in slot 2.
+  Widget _method2Slot(L10n t, UnlockDef u) {
+    final open = sim.method2Open;
+    final m2 = sim.method2Def;
+    final share = fmtPct(method2Share).replaceFirst('+', '');
+    return Pressable(
+      sink: 2,
+      semantics: !open ? t.chMethod2Locked(realms[u.realm].name, share) : m2 == null ? t.chMethod2Empty(share) : t.chMethod2Label(m2.name, share),
+      onTap: () {
+        if (!open) {
+          toast(g, t.chMethod2Locked(realms[u.realm].name, share));
+          return;
+        }
+        g.audio.sfx('ui_tab');
+        final pick = m2?.id ?? g.state.knownMethods.where((id) => id != g.state.equippedMethod && cultivationMethods.containsKey(id)).firstOrNull;
+        setState(() {
+          _tab = 1;
+          _sel = pick;
+        });
+        if (pick == null) toast(g, t.chMethod2NoneKnown);
+      },
+      child: SizedBox(width: 56, height: 56, child: Column(children: [
+        SizedBox(width: 40, height: 40, child: Stack(clipBehavior: Clip.none, children: [
+          if (!open)
+            Medallion(size: 40, locked: true, child: Glyph(Glyphs.lock, size: 18, color: K.tanDim2))
+          else
+            Medallion(size: 40, tone: m2 == null ? MedTone.dark : MedTone.jade,
+                child: m2 == null
+                    ? St('+', size: 20, color: K.goldEdge, align: TextAlign.center)
+                    : Padding(padding: const EdgeInsets.all(5), child: KitImage(Art.ui('items/techniques/${m2.icon}')))),
+          if (open) Positioned(right: -9, top: -7, child: _chip(share, const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose)),
+        ])),
+        const SizedBox(height: 2),
+        FittedBox(fit: BoxFit.scaleDown, child: St.thin(open ? t.chMethodSlot2(share) : t.chMethodSlot2(u.at), size: 9, color: open ? K.muted : K.dim)),
+      ])),
+    );
   }
 
   // ------------------------------------------------------------------ slots
@@ -362,7 +398,7 @@ class _F33TechniquesState extends State<F33Techniques> {
         setState(() => _sel = m.id);
       },
       child: GearSlot(size: 64, rarity: _artFrame(m.tier, lv), icon: 'items/techniques/${m.icon}', chip: t.chLevelShort('$lv'),
-          equipped: g.state.equippedMethod == m.id, equippedLabel: t.chEquippedShort),
+          equipped: g.state.equippedMethod == m.id || (sim.method2Def?.id == m.id), equippedLabel: t.chEquippedShort),
     );
   }
 
@@ -463,6 +499,7 @@ class _F33TechniquesState extends State<F33Techniques> {
     final m = cultivationMethods[id]!;
     final lv = sim.techLevel(id);
     final on = g.state.equippedMethod == id;
+    final in2 = sim.method2Def?.id == id;
     return Semantics(label: t.chSelectedLabel(m.name), child: _cardFrame(
       SizedBox(width: 48, height: 48, child: GearSlot(size: 48, rarity: _artFrame(m.tier, lv), icon: 'items/techniques/${m.icon}', iconInset: 8 / 48)),
       Row(children: [
@@ -479,6 +516,14 @@ class _F33TechniquesState extends State<F33Techniques> {
           onTap: on ? null : () => g.act((sm) => sm.equipMethod(id), sfx: 'ui_equip'),
           child: on ? Tag.jade(t.chMethodEquipped) : Tag.gold(t.chEquipMethod, height: 22),
         ),
+        // the second slot (VB 1): put this method there at 50%, or take it out
+        if (sim.method2Open && !on)
+          Pressable(
+            sink: 2,
+            semantics: in2 ? t.chMethod2Remove : t.chMethod2Put(fmtPct(method2Share).replaceFirst('+', '')),
+            onTap: () => g.act((sm) => sm.equipMethod2(in2 ? null : id), sfx: 'ui_equip'),
+            child: in2 ? Tag.jade(t.chMethod2In) : Tag.gold(t.chMethod2Put(fmtPct(method2Share).replaceFirst('+', '')), height: 22),
+          ),
       ],
       _levelRow(id, t),
     ));

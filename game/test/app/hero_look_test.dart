@@ -10,9 +10,12 @@ import 'package:idle_cultivation/core/model.dart';
 import 'package:idle_cultivation/core/sim.dart';
 
 void main() {
-  test('one robe per realm: MO mortal, QC, QS, FE fur, GC golden core and later realms', () {
+  test('one robe per realm: MO mortal, QC, QS, FE fur, GC golden core, NS, SF, VB (later realms keep VB)', () {
     expect([for (var r = 0; r < 9; r++) robeOfRealm(r)],
-        [Robe.mortal, Robe.qc, Robe.qs, Robe.fe, Robe.gc, Robe.gc, Robe.gc, Robe.gc, Robe.gc]);
+        [Robe.mortal, Robe.qc, Robe.qs, Robe.fe, Robe.gc, Robe.ns, Robe.sf, Robe.vb, Robe.vb]);
+    expect(robeSprite(false, Robe.ns, 'meditate'), 'hero_m_ns_meditate');
+    // until the NS robe is drawn, the Golden Core robe stands in
+    expect(HeroArt.sprite(false, 5, 'stand'), 'hero_m_golden_core');
     expect(robeSprite(false, Robe.gc, 'stand'), 'hero_m_golden_core');
     expect(robeSprite(true, Robe.gc, 'meditate'), 'hero_f_gc_meditate');
     expect(robeSprite(false, Robe.qc, 'portrait'), 'hero_m_qc_portrait');

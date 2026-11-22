@@ -24,7 +24,7 @@ class SaveCodec {
   static const eternalKeys = {'name', 'female', 'jade', 'autoRoutine', 'retreat', 'resume', 'qiFloor',
     // M1 progression: methods and exercise mastery are kept (06-Techniques, 02-Body), Auto-Breakthrough
     // is a permanent Jade-shop toggle (05-Monetization), titles and first clears are one-time.
-    'method', 'methods', 'mastery', 'masteryXp', 'autoBtOwned', 'autoBtOn', 'titles', 'tribCleared', 'unlocksSeen',
+    'method', 'method2', 'methods', 'mastery', 'masteryXp', 'autoBtOwned', 'autoBtOn', 'titles', 'tribCleared', 'unlocksSeen',
     // M1 world/gear (12-Rebirth: gear and inventory, techniques and comprehension are kept; first-kill
     // rewards don't repeat; bag expansions, combat settings and the daily caps carry over)
     'bag', 'equipped', 'nextUid', 'knownArts', 'artSlots', 'artModes', 'techLv', 'compre', 'firstClears',

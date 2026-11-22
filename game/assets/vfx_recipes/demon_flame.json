@@ -1,0 +1,25 @@
+{
+  "art": "demon_flame", "name": "Demon Flame", "element": "Fire", "target": "single",
+  "parts": {
+    "cast":   { "file": "vfx_demon_flame_cast.svg",   "display": [80, 80],   "anchor": [0.5, 0.6] },
+    "proj":   { "file": "vfx_demon_flame_proj.svg",   "display": [100, 50],  "anchor": [0.9, 0.5] },
+    "impact": { "file": "vfx_demon_flame_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 260, "part": "cast",         "at": "hero.hand",    "scale": [0.4, 1.0],  "opacity": [0, 1],   "ease": "easeOut" },
+    { "t": 40,  "dur": 220, "part": "kit:fx_ring",  "at": "hero.hand",    "tint": "#B0102A", "scale": [1.6, 0.5], "opacity": [0, 0.9], "ease": "easeIn" },
+    { "t": 120, "dur": 180, "part": "kit:fx_glow",  "at": "hero.center",  "tint": "#FF2A3A", "scale": [1.2, 1.5], "opacity": [0.5, 0], "ease": "easeOut" },
+    { "t": 260, "dur": 120, "part": "cast",         "at": "hero.hand",    "scale": [1.0, 1.35], "opacity": [1, 0],   "ease": "easeOut" },
+    { "t": 300, "dur": 220, "part": "proj",         "from": "hero.hand",  "to": "enemy.center", "scale": [0.8, 1.1], "ease": "easeIn", "trail": { "count": 4, "gapMs": 28 } },
+    { "t": 520, "dur": 380, "part": "impact",       "at": "enemy.center", "scale": [0.6, 1.3],  "opacity": [1, 0],   "ease": "easeOut" },
+    { "t": 560, "dur": 520, "part": "kit:fx_smoke", "at": "enemy.center", "tint": "#1A0410", "scale": [0.5, 1.4], "opacity": [0.6, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 520, "hitStopMs": 80, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_spark", "count": 6, "tint": "#C890FF", "at": "enemy.center", "spread": 56, "dur": 360 },
+    { "kit": "fx_ember", "count": 6, "tint": "#B0102A", "at": "enemy.center", "spread": 60, "dur": 520 },
+    { "kit": "fx_ink",   "count": 3, "tint": "#1A0410", "at": "enemy.center", "spread": 50, "dur": 600 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_fire", "hit_crit", "hit_fire"],
+  "notes": "Costs 10% HP: during 120-300 ms flash the hero sprite red twice (tint #FF2A3A at ~40%, 60 ms on / 60 off) and show the HP loss number in Vermilion. The lance is one big hit, so 4 px shake and the longest hit-stop in the fire set. Smoke here is black-plum, not grey; tint fx_ember crimson so nothing reads as ordinary orange fire."
+}

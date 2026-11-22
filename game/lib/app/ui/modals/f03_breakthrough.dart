@@ -36,15 +36,17 @@ class F03Breakthrough extends StatelessWidget {
     final roll = sealed ? null : sim.gateChanceWith();
     final rollAd = sealed ? null : sim.gateChanceWith(ad: true);
     final parts = sealed ? const <ChancePart>[] : sim.gateChanceBreakdown();
-    final trib = target.tribulation == null ? null : tribulations[target.tribulation];
-    final tribName = trib == null ? null : '${trib.numeral} · ${trib.name}';
-    // the sealed gate past the M1 ceiling still names its tribulation (Tribulation II, content/01-Realms)
-    final tribLabel = tribName ?? (target.tribulation == 'trib2' ? 'II · Six-Strike Lightning' : null);
+    // the sealed gate past the v1.0 ceiling (VB 9 -> Mahayana) names no pill and no tribulation
+    final trib = sealed || target.tribulation == null ? null : tribulations[target.tribulation];
+    final tribLabel = trib == null ? null : '${trib.numeral} · ${trib.name}';
+    // NS -> SF: Soul Lotus x3 beside the gate pill (checked and spent with it)
+    final gateItems = sealed ? const <String, int>{} : sim.gateItems;
+    final itemsH = 30.0 * gateItems.length;
     final hpMax = sim.hpMaxEff;
     final from = realmLevel(s.realm, s.level);
     // without a roll (tutorial gates) there is no fail line, no helpers and no chance footer: the action
     // follows the consequences and the scroll unrolls only that far
-    final step2Top = pill == null ? 156.0 : 232.0;
+    final step2Top = pill == null ? 156.0 : 232.0 + itemsH;
     final top2 = step2Top + 168;
     final plaqueTop = roll != null ? top2 + 152 : top2 + 52 + (tribLabel != null ? 48 : 0);
     final paper = roll != null ? plaqueTop + 112 : plaqueTop + 26;
@@ -73,7 +75,7 @@ class F03Breakthrough extends StatelessWidget {
 
         // STEP 1 · the gate pill (no Qi check: the cost is never shown, F09)
         if (pill != null)
-          Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 66, children: [
+          Positioned(left: 40, top: 156, child: ParchBox(width: 310, height: 66 + itemsH, children: [
             Positioned(left: 12, top: 8, child: Lbl(t.btStep1Vessel, color: K.ink2, drop: false)),
             Positioned(left: 12, right: 12, top: 28, child: Row(children: [
               CheckDot(pillOwned),
@@ -87,12 +89,15 @@ class F03Breakthrough extends StatelessWidget {
                   style: inkStyle(12.5, height: 1.15), strong: K.ink, colors: RichLine.inkColors, maxLines: 2)),
               Text(t.btOwned('${sim.count(pill)}'), style: baloo(13, color: pillOwned ? K.jade3 : K.sealPaper, height: 1.25)),
             ])),
+            for (final (i, m) in gateItems.entries.indexed)
+              Positioned(left: 12, right: 12, top: 58.0 + 30 * i, child: _gateItem(t, m.key, m.value)),
           ])),
 
         // STEP 2 · Heaven's roll
         Positioned(left: 40, top: step2Top, child: ParchBox(width: 310, height: 158, children: [
           Positioned(left: 12, top: 8, child: Lbl(t.btStep2Roll, color: K.ink2, drop: false)),
-          Positioned(left: 8, top: 22, child: BaguaDial(value: roll == null ? 1 : (_ad ? rollAd! : roll), label: t.btSuccess)),
+          Positioned(left: 8, top: 22, child: BaguaDial(value: sealed ? 0 : roll == null ? 1 : (_ad ? rollAd! : roll),
+              label: sealed ? t.btSealed : t.btSuccess, glyph: sealed ? '封' : null)),
           Positioned(left: 138, right: 12, top: 28, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (sealed)
               Text(sim.qiBlockedReason ?? '', style: inkStyle(12))
@@ -112,6 +117,14 @@ class F03Breakthrough extends StatelessWidget {
         ])),
 
         // consequences
+        if (sealed)
+          Positioned(left: 44, right: 44, top: top2, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22),
+            const SizedBox(width: 8),
+            Expanded(child: RichLine(t.btSealedLine(target.name, from), style: inkStyle(12), strong: K.ink,
+                colors: RichLine.inkColors)),
+          ]))
+        else
         Positioned(left: 44, right: 44, top: top2, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (roll != null)
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -132,11 +145,15 @@ class F03Breakthrough extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               RichLine(
-                  tribLabel == null
+                  trib == null || tribLabel == null
                       ? t.btIfSucceedsRealm('${target.name} 1')
-                      : t.btIfSucceedsTrib(tribLabel, (trib?.lastStrikeMult ?? 2) > 1
-                          ? t.btLastStrike('${trib?.strikes ?? 6}', '×${((trib?.lastStrikeMult ?? 2)).toStringAsFixed(0)}')
-                          : ''),
+                      : trib.mirror
+                          ? t.btIfSucceedsMirror(tribLabel, pct(trib.mirrorShare))
+                          : t.btIfSucceedsTrib(tribLabel, trib.lastStrikeMult > 1
+                              ? t.btLastStrike('${trib.strikes}', '×${trib.lastStrikeMult.toStringAsFixed(0)}')
+                              : trib.paralysisFrom > 0
+                                  ? t.btParalysisFrom('${trib.paralysisFrom}', pct(1 - trib.paralysisHeal))
+                                  : ''),
                   style: inkStyle(12),
                   strong: K.ink,
                   colors: RichLine.inkColors),
@@ -186,6 +203,24 @@ class F03Breakthrough extends StatelessWidget {
               child: Text(t.btChanceFooter.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))))),
       ]),
     );
+  }
+
+  /// A raw item the gate needs beside its pill (NS -> SF: Soul Lotus x3): owned / needed, its source.
+  Widget _gateItem(L10n t, String id, int need) {
+    final have = g.sim.count(id);
+    final ok = have >= need;
+    return Row(children: [
+      CheckDot(ok),
+      const SizedBox(width: 8),
+      SizedBox(width: 26, height: 26, child: Stack(children: [
+        Positioned.fill(child: KitImage(ok ? itemFrame(id) : Art.ui('kit/rarity/slot_empty'))),
+        Positioned(left: 26 * .17, top: 26 * .17, width: 26 * .66, height: 26 * .66, child: KitImage(itemIcon(id))),
+      ])),
+      const SizedBox(width: 8),
+      Expanded(child: RichLine(t.btGateItem(itemName(id), '$need', materialSourceFallback[id] ?? ''), style: inkStyle(12, height: 1.15), strong: K.ink,
+          colors: RichLine.inkColors, maxLines: 1)),
+      Text('$have / $need', style: baloo(13, color: ok ? K.jade3 : K.sealPaper, height: 1.25)),
+    ]);
   }
 
   Widget _kv(String k, String v, Color vc, {bool muted = false}) => Row(children: [
@@ -278,7 +313,9 @@ class F03Breakthrough extends StatelessWidget {
 class BaguaDial extends StatelessWidget {
   final double value;
   final String label;
-  const BaguaDial({super.key, required this.value, required this.label});
+  /// A brush glyph in place of the percentage (the sealed gate: 封).
+  final String? glyph;
+  const BaguaDial({super.key, required this.value, required this.label, this.glyph});
   @override
   Widget build(BuildContext context) => SizedBox(
         width: 122,
@@ -287,7 +324,7 @@ class BaguaDial extends StatelessWidget {
           Positioned.fill(child: CustomPaint(painter: _DialPainter(value))),
           Positioned.fill(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             const SizedBox(height: 2),
-            SizedBox(width: 68, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(pct(value), style: baloo(30, color: K.jade3))))),
+            glyph != null ? Text(glyph!, style: brush(30, color: K.sealPaper, height: 1.1)) : SizedBox(width: 68, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(pct(value), style: baloo(30, color: K.jade3))))),
             const SizedBox(height: 1),
             // the inner disc is ~66 px across at the label's height
             SizedBox(width: 62, child: Center(child: FittedBox(fit: BoxFit.scaleDown,

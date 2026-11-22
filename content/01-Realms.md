@@ -34,12 +34,12 @@ All levels follow the **Vessel Model** ([02-Systems §0](../02-Systems.md)):
 | 1 | Meridian Opening | 0.6 | 1 | — | Start | Start | M0 |
 | 2 | Qi Condensation | 1 | 1.35 | — (no roll) | First session, ~4 min of meditation | First session | M0 |
 | 3 | Qi Sea | 2 | 1.85 | — (no roll) | First session, ~12 min of meditation | First session | M0 |
-| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~32 min of meditation (~1–2 h of play) | Day 1 | M0 |
-| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~4.3 h of meditation) | Day 1 (~0.6) | M1 |
-| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~8 (life 2) | Day ~4 | M2 |
-| 7 | Soul Formation | 625 | 39 | 50% | Day ~27 (life 4) | Day ~15 | M2 |
-| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~40** (life 4) | **Day ~22** | M2 (top of v1.0) |
-| 9 | Mahayana | 15,625 | 244 | 40% | Day ~54 | Day ~29 | M3 |
+| 4 | Foundation Establishment | 5 | 2.5 | 80% | Day 1, ~19 min of meditation (~1–2 h of play) | Day 1 | M0 |
+| 5 | Golden Core | 25 | 6.25 | 65% | Day 1 (~0.7; ~2.7 h of meditation) | Day 1 (~0.4) | M1 |
+| 6 | Nascent Soul | 125 | 15.6 | 55% | Day ~4.5 (life 2) | Day ~2.5 | M2 (v1.0) |
+| 7 | Soul Formation | 625 | 39 | 50% | Day ~14.6 (life 4) | Day ~8 | M2 (v1.0) |
+| 8 | Void Breaking | 3,125 | 98 | 45% | **Day ~23** (life 4) | **Day ~12.5** | M2 (top of v1.0) |
+| 9 | Mahayana | 15,625 | 244 | 40% | Day ~31 | Day ~17 | M3 |
 | 10 | Great Ascension | 78,125 | 610 | 35% | Day ~110 (target) | Day ~60 (target) | M3 |
 | → | **Ascension** (Immortal Plane) | new Plane ladder | — | 30% | Day ~180 (target) | Day ~100 (target) | M3+ |
 
@@ -195,6 +195,12 @@ Normal levels (1→8) use only step 1, against the level cost (`0.8 × cap`). Th
 | Final | Heavenly Dao Judgement | GA peak → Ascension | 3 phases | Phase 1: lightning. Phase 2: heart demon. Phase 3: Heavenly Dao Avatar fight | Everything | Immortal title, **Ascension** (M3+) |
 
 **Tribulation I numbers (set in M1 playtests, 2026-10-22):** "Heaven asks" Max HP **9,000** (the median typical player at GC entry, ~10K HP at Iron Bone ~3, ÷ 1.12 as F21 shows); each strike deals about **43.5%** of that (strike power ≈ 4,100, damage = power × (1 − resist) × power/(power + DEF), variance **±30%**); recommended DEF ≈ 21 (Iron Bone 3 + a T2 robe). Healing Pills fire at most twice between the 3 strikes. Results: full HP + 3 pills ≈ 84% (Good); 82% HP + 3 pills ≈ 65% (Fair, the F21 sample); full HP, no pills ≈ 7% (Low). Training to full and more Max HP are the intended answers.
+
+**Tribulations II–IV numbers (v1.0, built and tuned with the playthrough bot on the recommended route, 2026-11-23; game units, ×100 the board numbers):**
+- **II · Six-Strike Lightning:** "Heaven asks" Max HP **90M** (the typical player reaches GC 9 in life 2 at Silver Marrow ~1 with ~100M Max HP); each strike ≈ **25%** of that, the 6th ×2 (≈ 1.75× the asked HP in all), recommended DEF = Silver Marrow 3 + a robe, resist 10%. With a Healing Pill stock (the typical player keeps ~12) it's Good from full HP, Fair after the roll; without pills it's Low.
+- **III · Nine-Strike Lightning:** "Heaven asks" **180M** (Silver Marrow 9 at NS 9 in life 4); each strike ≈ **27%**, Paralysis from strike 4 (Healing Pills and base regen ×0.8 until the end), resist 10%. Nine strikes test healing: with 12 pills at what Heaven asks it's a real risk, with 3 it's Low; growing the body (the bot waits for Silver Marrow 8–9) makes it Good.
+- **IV · Heart Demon Trial:** no lightning and no strike count. The mirror is built from you when you face it: 90% of your Max HP / ATK / DEF / SPD, 90% of your **current** HP and Qi, your slotted arts in your order (cast from its own Qi, same costs and cooldowns), basic hits and crits; its HP shows as **3 bars** (the phases are beats in the fight, no new mechanics). Enrage after 60 s like a boss, a stalemate after 240 s counts as a loss. Healing Pills work for you, never for it; pets wait below; Golden Bell Cover's damage reduction counts. The Heart Demon Ward Pill takes 25% off its HP. The F21 estimate compares how long each side lasts (your damage per second vs its). Because the mirror scales with you and has no pills, a prepared cultivator is usually Certain: it checks that you come in healthy with arts slotted rather than gating progress (to revisit in the beta if it should bite harder).
+- Lightning resist now also adds **Lightning Tempering** mastery (+1% per level); Golden Bell Cover's damage reduction (≤ 30%) cuts every strike.
 
 *The Fire & Wind Calamity (Fire waves apply Burn, Wind waves remove buffs) has moved to the Immortal Plane ([16-Planes-Ascension](16-Planes-Ascension.md)).*
 

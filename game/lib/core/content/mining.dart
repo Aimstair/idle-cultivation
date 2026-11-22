@@ -26,7 +26,8 @@ const miningNodes = <MiningNode>[
   MiningNode('spirit_crystal_vein', 'Spirit Crystal Vein', 25, 20, 35, 'spirit_crystal', 3, rareItem: 'refining_stone', rareChance: 0.01),
   MiningNode('thunder_rock', 'Thunder Rock', 40, 30, 75, 'thunder_crystal', 3, rareItem: 'refining_stone', rareChance: 0.015),
   MiningNode('glacial_vein', 'Glacial Vein', 50, 35, 120, 'ice_jade', 4, rareItem: 'refining_stone', rareChance: 0.02),
-  MiningNode('starsilver_lode', 'Starsilver Lode', 60, 45, 220, 'Starsilver', 5, rareItem: 'dao_pattern_stone', rareChance: 0.002, m2: true),
+  // v1.0: Starsilver feeds the Jade Flesh -> Golden Body gate and the Void Pill (content/ascent.dart)
+  MiningNode('starsilver_lode', 'Starsilver Lode', 60, 45, 220, 'starsilver', 5, rareItem: 'dao_pattern_stone', rareChance: 0.002),
   MiningNode('void_fissure', 'Void Fissure', 75, 60, 420, 'Void Stone', 6, rareItem: 'dao_pattern_stone', rareChance: 0.003, m2: true),
   MiningNode('dragon_vein', 'Dragon Vein', 90, 75, 750, 'Dragon-Vein Jade', 7, rareItem: 'dao_pattern_stone', rareChance: 0.005, m2: true),
 ];

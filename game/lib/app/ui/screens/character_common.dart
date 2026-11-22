@@ -113,7 +113,7 @@ Widget characterNav(BuildContext context, GameController g, L10n t, CharTab acti
     NavTab(t.chNavTechniques, Glyphs.navTechniques, onTap: () => go(CharTab.techniques)),
     NavTab(t.chNavBag, Glyphs.navBag, onTap: () => go(CharTab.bag)),
     NavTab(t.chNavPets, Glyphs.navPets, locked: petsLocked, onTap: () => go(CharTab.pets),
-        semantics: petsLocked ? t.lockedUntil(t.chNavPets, '${realmBeyond.name} 1') : t.chNavPets),
+        semantics: petsLocked ? t.lockedUntil(t.chNavPets, '${realms[unlockById('pets').realm].name} 1') : t.chNavPets),
     NavTab(t.chNavCosmetics, Glyphs.navCosmetics, onTap: () => go(CharTab.cosmetics)),
   ]);
 }

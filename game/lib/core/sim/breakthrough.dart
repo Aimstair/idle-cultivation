@@ -1,6 +1,7 @@
 // Qi breakthroughs (content/01-Realms "Breaking through", 02-Systems §2, VESSEL-V2, boards F03-F08):
 // level costs paid from current Qi (chained), gate pills with quality, the success roll with Insight
-// pity and up to 2 chance pills, the tribulation hand-off (FE -> GC) and the GC 9 ceiling.
+// pity and up to 2 chance pills, the tribulation hand-off (from FE -> GC on), the NS -> SF gate's extra
+// Soul Lotus x3 and the v1.0 ceiling at VB 9.
 part of '../sim.dart';
 
 /// One line of the F03 chance breakdown ("Base chance 55%", "Nascent Pill · High +10%", ...).
@@ -20,11 +21,12 @@ extension SimBreakthrough on Sim {
       if (s.realm + 1 >= realms.length) return BtStatus.nextMilestone;
       final pill = realms[s.realm + 1].gatePill;
       if (pill != null && count(pill) == 0) return BtStatus.needPill;
+      if (gateItemsMissing.isNotEmpty) return BtStatus.needPill;
     }
     return s.qi >= qiCost - poolEps ? BtStatus.ready : BtStatus.short;
   }
 
-  /// Why the Qi plaque is blocked at the M1 ceiling (GC 9 -> NS), else null.
+  /// Why the Qi plaque is blocked at the v1.0 ceiling (VB 9 -> MA), else null.
   String? get qiBlockedReason => s.level >= 9 && s.realm + 1 >= realms.length ? beyondCeilingText : null;
 
   /// Cost paid from current Qi: 0.8 x cap(R,L) for levels 1->8, cap(R,9) at the gate.
@@ -33,8 +35,21 @@ extension SimBreakthrough on Sim {
   /// The realm a level-9 breakthrough leads into (null below level 9 or at the ceiling).
   RealmDef? get nextRealm => s.level >= 9 && s.realm + 1 < realms.length ? realms[s.realm + 1] : null;
 
-  /// The realm shown on the gate, including the sealed one past the ceiling (F03 at GC 9).
+  /// The realm shown on the gate, including the sealed one past the ceiling (F03 at VB 9).
   RealmDef? get gateRealm => s.level < 9 ? null : (nextRealm ?? (s.realm == realmCeiling ? realmBeyond : null));
+
+  /// The raw items the next gate needs on top of its pill (NS -> SF: Soul Lotus x3): {item: needed}.
+  Map<String, int> get gateItems => nextRealm?.gateItems ?? const {};
+
+  /// The gate's raw items still missing: {item: how many more}.
+  Map<String, int> get gateItemsMissing {
+    final out = <String, int>{};
+    gateItems.forEach((k, v) {
+      final have = count(k);
+      if (have < v) out[k] = v - have;
+    });
+    return out;
+  }
 
   /// Best gate pill grade owned (0 Low ... 3 Perfect), or -1 when none is owned.
   int get gatePillGrade {
@@ -121,7 +136,7 @@ extension SimBreakthrough on Sim {
   ///   'tribulation' the roll succeeded and a tribulation follows (F21): realm pending
   ///   'failPool'    current < cost: Qi drained to 0, +1 Qi Deviation, pills kept (F07)
   ///   'failRoll'    the roll failed: half the cost lost, +1 Insight, chance pills spent, gate pill kept (F08)
-  ///   'blocked'     no gate pill, the M1 ceiling, or a tribulation already pending
+  ///   'blocked'     no gate pill (or the gate's raw items), the v1.0 ceiling, or a tribulation already pending
   /// [ad]: the rewarded-ad +10% for this attempt. [auto]: made by Auto-Breakthrough (levels only).
   String attemptQi({bool ad = false, bool auto = false}) {
     final st = qiStatus;
@@ -163,6 +178,7 @@ extension SimBreakthrough on Sim {
       }
     }
     if (next.gatePill != null) _takeBestGatePill(next.gatePill!);
+    next.gateItems.forEach((k, v) => removeItem(k, v)); // spent with the pill (a failed roll keeps both)
     s.qi = math.max(0, s.qi - cost);
     s.insight = 0; // Insight is spent on success
     if (next.tribulation != null) {

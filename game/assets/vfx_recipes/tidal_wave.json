@@ -1,0 +1,21 @@
+{
+  "art": "tidal_wave", "name": "Tidal Wave", "element": "Water", "target": "all",
+  "parts": {
+    "field": { "file": "vfx_tidal_wave_field.svg", "display": [260, 150], "anchor": [0.5, 1.0] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 200, "part": "kit:fx_glow",  "at": "hero.hand", "tint": "#3FA7D6", "scale": [0.3, 1.2], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 0,   "dur": 260, "part": "kit:fx_swirl", "at": "hero.feet", "tint": "#8FDCFF", "scale": [0.4, 1.6], "opacity": [0.9, 0], "ease": "easeOut", "squashY": 0.35 },
+    { "t": 160, "dur": 460, "part": "field", "from": "hero.feet", "fromOffset": [60, 0], "to": "enemy.feet", "toOffset": [40, 0], "scale": [0.6, 1.0], "opacity": [0.85, 1], "ease": "easeInOut" },
+    { "t": 620, "dur": 380, "part": "field", "from": "enemy.feet", "fromOffset": [40, 0], "to": "enemy.feet", "toOffset": [110, 0], "scale": [1.0, 1.12], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 440, "dur": 360, "part": "kit:fx_ring",  "at": "enemy.feet", "tint": "#8FDCFF", "scale": [0.5, 2.2], "opacity": [0.9, 0], "ease": "easeOut", "squashY": 0.3 }
+  ],
+  "hitAt": 440, "hitStopMs": 60, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_droplet", "count": 12, "at": "enemySide.center", "spread": 100, "dur": 460 },
+    { "kit": "fx_smoke",   "count": 4,  "tint": "#C8F4FF", "at": "enemy.feet", "spread": 90, "dur": 640 },
+    { "kit": "fx_spark",   "count": 6,  "tint": "#FFFFFF", "at": "enemySide.center", "spread": 80, "dur": 360 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_water", "hit_water"],
+  "notes": "The wave is drawn breaking to the right; slide it left->right across the enemy side (body is 78% opaque so enemies show through), slow it with easeInOut so the crest 'hangs' before it crashes at hitAt. On hit, nudge every enemy +12 px right over 200 ms and ease back (the push-back); squashY flattens a kit sprite into a ground ellipse."
+}

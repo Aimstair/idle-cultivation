@@ -159,7 +159,7 @@ class _F12WorldState extends State<F12World> {
 
   /// "Golden Core" for the band "GC"; "Meridian Opening to Qi Sea" for "MO–QS".
   static String realmName(String band) {
-    String one(String id) => id == 'NS' ? realmBeyond.name : realms.firstWhere((r) => r.id == id, orElse: () => realms.first).name;
+    String one(String id) => [...realms, realmBeyond].firstWhere((r) => r.id == id, orElse: () => realms.first).name;
     final parts = band.split('–');
     return parts.length == 2 ? '${one(parts[0])} to ${one(parts[1])}' : one(band);
   }

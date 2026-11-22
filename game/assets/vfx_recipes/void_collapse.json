@@ -1,0 +1,24 @@
+{
+  "art": "void_collapse", "name": "Void Collapse", "element": "Earth", "target": "all",
+  "parts": {
+    "field":  { "file": "vfx_void_collapse_field.svg",  "display": [260, 150], "anchor": [0.5, 0.5] },
+    "impact": { "file": "vfx_void_collapse_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 240, "part": "kit:fx_glow",  "at": "hero.hand",        "tint": "#8C6BE0", "scale": [0.3, 1.0], "opacity": [0, 1],   "ease": "easeOut" },
+    { "t": 40,  "dur": 200, "part": "kit:fx_ring",  "at": "hero.hand",        "tint": "#8C6BE0", "scale": [1.6, 0.3], "opacity": [0, 0.9], "ease": "easeIn" },
+    { "t": 240, "dur": 200, "part": "field",        "at": "enemySide.center", "scale": [0.15, 1.0], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 440, "dur": 320, "part": "field",        "at": "enemySide.center", "scale": [1.0, 0.82], "opacity": [1, 1], "ease": "easeIn" },
+    { "t": 760, "dur": 90,  "part": "field",        "at": "enemySide.center", "scale": [0.82, 0.05], "opacity": [1, 0], "ease": "easeIn" },
+    { "t": 800, "dur": 320, "part": "impact",       "at": "enemySide.center", "scale": [0.4, 1.4], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 820, "dur": 200, "part": "kit:fx_ring",  "at": "enemySide.center", "tint": "#EAD8FF", "scale": [0.3, 2.0], "opacity": [0.9, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 800, "hitStopMs": 70, "shakePx": 4,
+  "particles": [
+    { "kit": "fx_shard", "count": 8, "tint": "#A69EB8", "at": "enemySide.center", "spread": 120, "dur": 500 },
+    { "kit": "fx_spark", "count": 8, "tint": "#EAD8FF", "at": "enemySide.center", "spread": 100, "dur": 380 },
+    { "kit": "fx_smoke", "count": 3, "tint": "#2C2A6B", "at": "enemySide.center", "spread": 90, "dur": 600 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_earth", "hit_earth", "hit_crit"],
+  "notes": "The rift tears open horizontally (scale x first, then y), pulls inward for 320 ms (scale down slightly while the shards move TOWARD enemySide.center, spawning them at the spread radius), then snaps shut and the implosion flash fires at 800. Enemies can be nudged 6 px toward the centre during the pull and released on the hit. Starry indigo, never brown: this is the one Earth art that should feel wrong."
+}

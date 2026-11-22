@@ -1,0 +1,26 @@
+{
+  "art": "fire_crow_strike", "name": "Fire Crow Strike", "element": "Fire", "target": "single",
+  "parts": {
+    "proj":   { "file": "vfx_fire_crow_strike_proj.svg",   "display": [100, 50],  "anchor": [0.86, 0.5] },
+    "impact": { "file": "vfx_fire_crow_strike_impact.svg", "display": [120, 120], "anchor": [0.5, 0.5] }
+  },
+  "timeline": [
+    { "t": 0,   "dur": 180, "part": "kit:fx_glow",  "at": "hero.hand",   "tint": "#FFA020", "scale": [0.3, 1.1], "opacity": [0, 1], "ease": "easeOut" },
+    { "t": 120, "dur": 200, "part": "proj",         "from": "hero.hand", "to": "enemy.center", "scale": [0.9, 1.0], "ease": "easeIn", "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 320, "dur": 260, "part": "impact",       "at": "enemy.center", "scale": [0.5, 1.0],  "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 300, "dur": 200, "part": "proj",         "from": "hero.hand", "to": "enemy.top",    "scale": [0.9, 1.0], "ease": "easeIn", "trail": { "count": 2, "gapMs": 30 } },
+    { "t": 500, "dur": 260, "part": "impact",       "at": "enemy.top",    "scale": [0.5, 1.0],  "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 480, "dur": 200, "part": "proj",         "from": "hero.hand", "to": "enemy.center", "scale": [1.0, 1.15], "ease": "easeIn", "trail": { "count": 3, "gapMs": 30 } },
+    { "t": 680, "dur": 320, "part": "impact",       "at": "enemy.center", "scale": [0.6, 1.25], "opacity": [1, 0], "ease": "easeOut" },
+    { "t": 720, "dur": 420, "part": "kit:fx_smoke", "at": "enemy.center", "tint": "#B41A10", "scale": [0.4, 1.0], "opacity": [0.4, 0], "ease": "easeOut" }
+  ],
+  "hitAt": 320, "hitStopMs": 30, "shakePx": 2,
+  "particles": [
+    { "kit": "fx_ember", "count": 5, "at": "enemy.center", "spread": 44, "dur": 420 },
+    { "kit": "fx_ember", "count": 5, "at": "enemy.top",    "spread": 44, "dur": 420 },
+    { "kit": "fx_ember", "count": 8, "at": "enemy.center", "spread": 60, "dur": 520 },
+    { "kit": "fx_spark", "count": 3, "tint": "#FFF2A0", "at": "enemy.center", "spread": 30, "dur": 240 }
+  ],
+  "heroPose": "cast", "sfx": ["cast_fire", "hit_fire", "hit_fire", "hit_fire"],
+  "notes": "Three crows, hits at 320 / 500 / 680 ms (damage ticks on each; the three particle bursts match them in order). Fly each proj along a shallow downward arc (start ~30 px above the hand, dive into the target) and rotate it to its velocity. Third crow is the biggest; stagger hit-stop 30 ms per hit."
+}

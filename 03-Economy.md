@@ -176,6 +176,8 @@ Day = Qi h on the route × 1.25 ÷ (4.8 or 8.8). Checked with pycel (`tools/bala
 
 The headless playthrough bot (`game/test/playthrough/full_playthrough_test.dart`, real sim with check-ins, offline gaps, Battle drain and combat arts) runs about 1.5× behind this route on the early milestones: life 1's GC 1 at day 1.2–2.2, the first rebirth at day 3.0–4.1, life 2's GC 9 at day 5.3–6.5 (seeds 1–6, 2026-10-25).
 
+**v1.0 check (2026-11-23):** with realms 6–8, Tribulations II–IV, Jade Flesh / Golden Body and the second method slot in the game, the bot plays the whole recommended route (`full_playthrough_test.dart`, "recommended route to Void Breaking": rebirths at GC 9 → NS 5 → NS 9, claims quest and achievement rewards). Seeds 3 / 1 / 5: Nascent Soul at day 5.3 / 6.1 / 6.0, Soul Formation 15.1 / 16.1 / 15.1, **Void Breaking 24.2 / 29.3 / 25.1** (route: 4.5 / 14.6 / 23), i.e. ~1.05–1.27× the workbook, closer than the early milestones because life 4's EXT runs above the budget (measured ×11–13 at NS–VB vs 4.3 / 7.8 / 13.8). The materials of the M2 world maps 9–17 came from a stand-in source in that run (the maps were built in parallel); re-run once they are merged. Workbook unchanged (BASE, rates and gains already covered realms 6–8; `verify.py`: VB 23.0 / 12.54, all checks OK).
+
 Without any rebirth, the typical player would need ~54 days (~87 before the boost) to reach VB: rebirths are the intended path, and the Rebirth screen's advice tag nudges the route above.
 
 ### Pacing philosophy: fast start, steady later (decided)

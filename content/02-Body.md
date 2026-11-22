@@ -128,6 +128,7 @@ A higher-tier blood used at a lower stage gives more (up to 60 min). Karma perk 
 | Qi realm breakthrough | Spends Qi, not HP, so the two tracks can be pushed back to back. Their failure injuries are separate (Qi Deviation vs Internal Injury) |
 
 ## Decisions
+- **v1.0 (built 2026-11-23):** Jade Flesh and Golden Body ship; **Golden Body 9 is the v1.0 body ceiling** (Diamond Vajra Body is M3: the gate shows "Diamond Vajra Body opens in a coming update"). Brush names used on the seals: Jade Flesh 玉肌, Golden Body 金身, Diamond Vajra Body 金刚 (assumption: this doc names none). Jade Flesh's +10% Physical ATK multiplies ATK; Golden Body's +15% element resist cuts monster hits by 15% (it only applies once Golden Body is complete, i.e. from M3). Golden Bell Cover's damage reduction (cap 30%) applies to monster hits and tribulation strikes; Lightning Tempering adds its resist to the tribulation resist line. Shadow Footwork's +0.5 SPD per level is flat SPD before gear.
 - **Golden Bell Cover:** its 30% damage-reduction cap also applies in tribulations.
 - **Blood burst 60-min cap:** keep, and check in the balancing spreadsheet.
 - **Switching exercises:** no warm-up penalty.

@@ -18,7 +18,13 @@
 //     Comprehension levels, a better Pavilion sword, the next furnace (saved for), keeping ~30% in reserve
 //     and spending down before a rebirth (which keeps 10%);
 //   * leaves a hopeless Tribulation I pending (under 50% even at full HP) and grows the body first;
-//   * rebirths at Golden Core 9 and plays the next life the same way.
+//   * rebirths at Golden Core 9 and plays the next life the same way; with [PlayBot.rebirthAt] it follows the
+//     recommended route to Void Breaking (12-Rebirth: GC 9 -> NS 5 -> NS 9, then push through SF into VB),
+//     claims quest and achievement rewards ([PlayBot.claimRewards]) and faces Tribulations II-IV.
+// Realm 6-8 materials whose maps are M2 world content missing from this build (Wyrm Blood, Yin Soul Jade,
+// Roc Feather / Blood, Salamander Heart, Soul Lotus, Blood Ginseng) come from a stand-in source: the
+// registry map's boss or zone farmed for part of the Battle time once the map's realm is reached
+// ([worldStandIns]); the report lists what came from it. With the world maps merged the real drops win.
 // Everything it does goes through the public Sim API. It records milestone days and every wait that
 // looks like a blocker, for the report printed by full_playthrough_test.dart.
 import 'dart:math' as math;
@@ -32,12 +38,12 @@ const botStartMs = 1792656000000;
 
 class TribAttempt {
   final double day, survival, hp, hpMax, def;
-  final String body;
+  final String body, id;
   final bool won;
   final int pills;
-  TribAttempt(this.day, this.survival, this.hp, this.hpMax, this.def, this.body, this.won, this.pills);
+  TribAttempt(this.day, this.survival, this.hp, this.hpMax, this.def, this.body, this.won, this.pills, {this.id = 'trib1'});
   @override
-  String toString() => 'day ${day.toStringAsFixed(2)} · ${won ? 'WON' : 'lost'} · est ${(survival * 100).round()}% · '
+  String toString() => '$id day ${day.toStringAsFixed(2)} · ${won ? 'WON' : 'lost'} · est ${(survival * 100).round()}% · '
       'HP ${hp.round()}/${hpMax.round()} · DEF ${def.toStringAsFixed(1)} · $body · ${pills}x Healing Pill';
 }
 
@@ -86,10 +92,16 @@ class PlayBot {
 
   /// Buy the Jade-shop Auto-Breakthrough (300 Jade, F57) as soon as the free Jade allows it.
   final bool buyAutoBt;
-  /// Lives to play: the bot rebirths at GC 9 until this life.
+  /// Lives to play: the bot rebirths until this life.
   final int maxLives;
+  /// Where each life rebirths (realm, level); the last entry repeats. Default: Golden Core 9 (M1).
+  final List<(int, int)> rebirthAt;
+  /// Claim finished Path steps, chapters, dailies and achievements at each check-in (their Qi bonuses are
+  /// part of the EXT budget from GC on).
+  final bool claimRewards;
 
-  PlayBot({int seed = 7, this.verbose = false, this.bodyPresetMix = true, this.qiFloor = qiFloorDefault, this.buyAutoBt = true, this.maxLives = 2})
+  PlayBot({int seed = 7, this.verbose = false, this.bodyPresetMix = true, this.qiFloor = qiFloorDefault, this.buyAutoBt = true, this.maxLives = 2,
+      this.rebirthAt = const [(4, 9)], this.claimRewards = false})
       : sim = Sim(GameState()),
         rng = Rng(seed) {
     sim.clock = () => now;
@@ -210,7 +222,7 @@ class PlayBot {
     for (var r = 1; r <= s.realm; r++) {
       _mark('${realms[r].id} 1');
     }
-    if (s.realm == 4) _mark('GC ${s.level}');
+    if (s.realm >= 4) _mark('${realms[s.realm].id} ${s.level}');
     if (s.realm == 3 && s.level == 9) _mark('FE 9');
     for (var st = 0; st <= s.bodyStage; st++) {
       _mark('${bodyStages[st].name} 1');
@@ -260,7 +272,7 @@ class PlayBot {
       final r = sim.attemptQi();
       if (r == 'failRoll') note('gate roll failed (insight ${s.insight})');
       if (r == 'tribulation') {
-        note('Tribulation I pending');
+        note('Tribulation ${sim.pendingTribulation?.numeral} pending');
         pendingAt.add({'life': life, 'day': day, 'hp': s.hp, 'hpMax': sim.hpMaxEff, 'def': sim.def, 'body': bodyLabel,
             'pills': sim.count(healingPill), 'resist': sim.bodyLightningResist});
       }
@@ -297,6 +309,8 @@ class PlayBot {
       note('Jade shop: Auto-Breakthrough');
       _mark('Auto-Breakthrough bought');
     }
+    if (claimRewards) _claim();
+    _standIn();
     _breakthroughs();
     _rebirthIfDone();
     _tribulation();
@@ -310,8 +324,58 @@ class PlayBot {
     _afterProgress();
   }
 
+  void _claim() {
+    sim.claimAllQuests();
+    for (final k in List.of(sim.pathClaimable)) {
+      sim.claimPathStep(k);
+    }
+    for (final c in pathChapters) {
+      if (sim.chapterReady(c)) sim.claimChapter(c.n);
+    }
+    if (sim.achievementsUnlocked) {
+      for (final a in List.of(sim.achClaimable)) {
+        sim.claimAchievement(a.id);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ stand-in sources (M2 world content)
+  /// Material -> (realm, level of its registry map, units per hour of Battle while it is needed).
+  static const worldStandIns = <String, (int, int, double)>{
+    'wyrm_blood': (5, 1, 1.0), // map 9 Crimson Desert, Sand Wyrm
+    'yin_soul_jade': (5, 4, 1.0), // map 10 Ghost Mist Forest, Corpse King
+    'soul_lotus': (5, 4, 2.0), // map 10 herb (Farming 55 later)
+    'roc_feather': (6, 1, 1.0), // map 12 Sky Bridge Peaks, Golden Roc
+    'roc_blood': (6, 1, 1.0),
+    'salamander_heart': (6, 4, 1.0), // map 13 Scorched Volcano
+    'blood_ginseng': (6, 4, 2.0), // map 13 herb (Farming 60 later)
+  };
+  final Map<String, double> standInAcc = {}, standInGranted = {};
+  double _battleSeen = 0;
+
+  bool _hasSource(String id) => maps.any((m) => m.bossSig.containsKey(id) || m.materials.containsKey(id) || m.rareMaterials.containsKey(id));
+
+  void _standIn() {
+    final battle = actTime.fold(0.0, (a, m) => a + (m[Activity.battle] ?? 0));
+    final dh = math.max(0.0, battle - _battleSeen) / 3600;
+    _battleSeen = battle;
+    if (dh <= 0) return;
+    final nd = needs;
+    worldStandIns.forEach((id, src) {
+      if (!nd.containsKey(id) || _hasSource(id) || ladderPos(s.realm, s.level) < ladderPos(src.$1, src.$2)) return;
+      final a = (standInAcc[id] ?? 0) + dh * src.$3;
+      final n = a.floor();
+      standInAcc[id] = a - n;
+      if (n > 0) {
+        sim.addItem(id, count: n);
+        standInGranted[id] = (standInGranted[id] ?? 0) + n;
+      }
+    });
+  }
+
   void _rebirthIfDone() {
-    if (life < maxLives && s.realm == 4 && s.level == 9 && sim.rebirthBlocked == null && s.tribPending == null) {
+    final at = rebirthAt[math.min(life - 1, rebirthAt.length - 1)];
+    if (life < maxLives && ladderPos(s.realm, s.level) >= ladderPos(at.$1, at.$2) && sim.rebirthBlocked == null && s.tribPending == null) {
       final st0 = s.stones;
       _gear(lastCall: true); // the stones a rebirth would take: spend them first
       final below = [for (final k in gearSlots) if ((sim.equippedItem(k)?.enh ?? 99) < enhanceCap(s.realm)) k].length;
@@ -371,15 +435,17 @@ class PlayBot {
       return;
     }
     final hp = s.hp, hpMax = sim.hpMaxEff, d = sim.def, pills = sim.count(healingPill);
+    final id = p.def.id;
     sim.pauseRoutine();
     sim.startTribulation();
     var guard = 0;
-    while (sim.trib != null && guard++ < 2000) {
+    while (sim.trib != null && guard++ < 6000) {
       sim.step(combatTick);
+      simSeconds += combatTick;
     }
     final won = s.tribPending == null;
-    tribs.add(TribAttempt(day, p.survival, hp, hpMax, d, bodyLabel, won, pills));
-    note('Tribulation I ${won ? 'cleared' : 'LOST'} (est ${(p.survival * 100).round()}%, ${tribRatingNames[p.rating]})');
+    tribs.add(TribAttempt(day, p.survival, hp, hpMax, d, bodyLabel, won, pills, id: id));
+    note('Tribulation ${p.def.numeral} ${won ? 'cleared' : 'LOST'} (est ${(p.survival * 100).round()}%, ${tribRatingNames[p.rating]})');
     if (!won) sim.postponeTribulation();
   }
 
@@ -529,13 +595,19 @@ class PlayBot {
     }
 
     // Alchemy XP: herbs to level Alchemy up to the next gate pill's level (healing pills, mending...)
-    if (s.realm >= 2 && s.realm <= 3 && sim.skillLevel('alchemy') < alchemyRecipes['golden_core_pill']!.level) {
+    final gp = _nextGatePill;
+    if (s.realm >= 2 && gp != null && sim.skillLevel('alchemy') < alchemyRecipes[gp]!.level) {
       need('spirit_grass', 20 + 40);
+      if (s.realm >= 4) need('purple_cloud_grass', 20);
+      if (s.realm >= 5) need('snow_lotus', 10);
     }
-    // Qi: the Golden Core Pill from FE on (the Foundation Pill comes as the Elder's gift once)
-    if (s.realm == 3 || (s.realm == 2 && s.level >= 5 && sim.count('foundation_pill') == 0 && s.giftedFoundationPill)) {
-      final pill = s.realm == 3 ? 'golden_core_pill' : 'foundation_pill';
-      if (sim.count(pill) == 0) alchemyRecipes[pill]!.inputs.forEach(need);
+    // Healing Pills for the tribulations (II six strikes, III nine): Spirit Grass drops on maps 1-3 only
+    if (s.realm >= 4 && sim.count(healingPill) < 12) need('spirit_grass', 2 * (12 - sim.count(healingPill)));
+    // Qi: the next gate pill from FE on (the Foundation Pill comes as the Elder's gift once), and the gate's
+    // raw items (NS -> SF: Soul Lotus x3)
+    if (s.realm >= 3 || (s.realm == 2 && s.level >= 5 && sim.count('foundation_pill') == 0 && s.giftedFoundationPill)) {
+      if (gp != null && sim.count(gp) == 0) alchemyRecipes[gp]!.inputs.forEach(need);
+      if (s.realm + 1 < realms.length) realms[s.realm + 1].gateItems.forEach(need);
     }
     // body: the current stage's gate materials and the Marrow Pill's inputs
     if (sim.bodyUnlocked && s.bodyStage + 1 < bodyStages.length) {
@@ -549,6 +621,9 @@ class PlayBot {
     }
     return out;
   }
+
+  /// The gate pill of the next realm (null at the ceiling and before QS).
+  String? get _nextGatePill => s.realm + 1 < realms.length ? realms[s.realm + 1].gatePill : null;
 
   Map<String, int> _missingFor(String pill) {
     final out = <String, int>{};
@@ -566,7 +641,9 @@ class PlayBot {
   Map<String, int> get reserve {
     final out = <String, int>{};
     void add(Map<String, int> m) => m.forEach((k, v) => out[k] = (out[k] ?? 0) + v);
-    if (s.realm == 3 && sim.count('golden_core_pill') == 0) add(alchemyRecipes['golden_core_pill']!.inputs);
+    final gp = _nextGatePill;
+    if (s.realm >= 3 && gp != null && sim.count(gp) == 0) add(alchemyRecipes[gp]!.inputs);
+    if (s.realm + 1 < realms.length) add(realms[s.realm + 1].gateItems);
     if (sim.bodyUnlocked && s.bodyStage + 1 < bodyStages.length) {
       add(bodyStages[s.bodyStage].materials);
       if (bodyStages[s.bodyStage].materials.containsKey('marrow_pill') && sim.count('marrow_pill') == 0) {
@@ -587,8 +664,9 @@ class PlayBot {
     for (final n in open) {
       if (nd.containsKey(n.ore)) node = n;
     }
-    // the first lives' Thunder Rock / Glacial Vein outputs have no M1 use beyond furnaces: prefer crystal
-    if (!nd.containsKey(node.ore) && (node.ore == 'thunder_crystal' || node.ore == 'ice_jade')) {
+    // the first lives' Thunder Rock / Glacial Vein outputs have no M1 use beyond furnaces: prefer crystal (until
+    // Nascent Soul, where the Starsilver Lode at Mining 60 waits: then the highest node, for XP)
+    if (!nd.containsKey(node.ore) && (node.ore == 'thunder_crystal' || node.ore == 'ice_jade') && s.realm < 5) {
       node = open.lastWhere((n) => n.ore != 'thunder_crystal' && n.ore != 'ice_jade');
       if (sim.nextFurnace?.materials.containsKey('thunder_crystal') == true &&
           sim.count('thunder_crystal') < 10 &&
@@ -624,7 +702,12 @@ class PlayBot {
       return r.inputs.entries.every((e) => sim.count(e.key) >= e.value * n);
     }
 
-    if (s.realm == 3 && sim.count('golden_core_pill') == 0 && can('golden_core_pill', 1)) return ('golden_core_pill', 1);
+    final gp = _nextGatePill;
+    if (s.realm >= 3 && gp != null && sim.count(gp) == 0 && can(gp, 1)) return (gp, 1);
+    // a ward for the pending tribulation (I-III: Lightning Ward, IV: Heart Demon Ward)
+    final tp = s.tribPending;
+    if (tp == 'trib4' && sim.count(heartDemonWardPill) == 0 && can(heartDemonWardPill, 1)) return (heartDemonWardPill, 1);
+    if (tp != null && tp != 'trib4' && sim.count(lightningWardPill) == 0 && can(lightningWardPill, 1)) return (lightningWardPill, 1);
     if (s.realm == 2 && sim.count('foundation_pill') == 0 && s.giftedFoundationPill && can('foundation_pill', 1)) return ('foundation_pill', 1);
     if (sim.bodyUnlocked && s.bodyStage == 1 && sim.count('marrow_pill') == 0 && can('marrow_pill', 1)) return ('marrow_pill', 1);
     final res = reserve;
@@ -639,8 +722,9 @@ class PlayBot {
       return math.max(0, n);
     }
 
-    final heal = sim.count(healingPill) + sim.count('greater_healing_pill');
-    if (heal < 8 && crafts(healingPill) > 0) return (healingPill, math.min(8 - heal, crafts(healingPill)));
+    final stock = s.realm >= 4 ? 12 : 8; // Tribulations II-III have six and nine strikes (only Healing Pills fire there)
+    final heal = s.realm >= 4 ? sim.count(healingPill) : sim.count(healingPill) + sim.count('greater_healing_pill');
+    if (heal < stock && crafts(healingPill) > 0) return (healingPill, math.min(stock - heal, crafts(healingPill)));
     (String, int)? best;
     var bestXp = 0.0;
     for (final r in alchemyRecipes.values) {

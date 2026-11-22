@@ -378,7 +378,7 @@ void main() {
     // one-off Jade: the Path (×25 per step + chapter Jade) and Faithful
     final pathJade = pathChapters.fold<double>(0, (a, c) => a + c.steps.length * pathStepJade +
         c.reward.where((r) => r.id == 'jade').fold(0.0, (b, r) => b + r.n));
-    expect(pathJade, 23 * 25 + 150);
+    expect(pathJade, 38 * 25 + 150 + 100 + 150, reason: 'chapters 1-6 (v1.0): 38 steps, chapter Jade 50 + 100 + 100 + 150');
   });
 
   test('save round-trip keeps quests, honours, titles and mail; older saves load with an empty quest state', () {
