@@ -22,8 +22,8 @@ extension SimZones on Sim {
 
   String? mapLockReason(int i) {
     if (mapUnlocked(i)) return null;
-    if (i == 0) return 'Reach Meridian Opening 5';
-    return 'Defeat ${monsters[maps[i - 1].boss]!.name}';
+    if (i == 0) return ct('why.reach', 'Reach {realm} {lv}', {'realm': realmNameOf(0), 'lv': 5});
+    return ct('why.defeat', 'Defeat {boss}', {'boss': monsters[maps[i - 1].boss]!.name});
   }
 
   List<int> winsOn(int i) => s.winsOf(maps[i].id);

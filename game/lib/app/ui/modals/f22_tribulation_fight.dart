@@ -194,10 +194,10 @@ class F22TribulationFight extends StatelessWidget {
                               style: nunito(10, color: K.muted, height: 1.2)),
                       ]),
                       _survBar(hp / hpMax, end / hpMax, [for (final r in rest) r / hpMax]),
-                      Row(children: [
-                        Text(falls ? t.f22Falls : t.f22Ends(fmtNum(end)), style: nunito(10, color: falls ? K.hp1 : K.jadeBar1, height: 1.2)),
-                        const Spacer(),
-                        if (healN > 0) Text(t.f22HealFires(pct(thr), fmtNum(heal)), style: nunito(10, color: K.tanDim2, height: 1.2)),
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Shrink(Text(falls ? t.f22Falls : t.f22Ends(fmtNum(end)), style: nunito(10, color: falls ? K.hp1 : K.jadeBar1, height: 1.2))),
+                        const SizedBox(width: 8),
+                        if (healN > 0) Shrink(Text(t.f22HealFires(pct(thr), fmtNum(heal)), style: nunito(10, color: K.tanDim2, height: 1.2)), alignment: Alignment.centerRight),
                       ]),
                     ]),
         )),
@@ -430,7 +430,7 @@ class F22TribulationFight extends StatelessWidget {
                       ]),
                       _survBar(hp / hpMax, end / hpMax, const []),
                       Row(children: [
-                        Text(falls ? t.f22Falls : t.f22Ends(fmtNum(end)), style: nunito(10, color: falls ? K.hp1 : K.jadeBar1, height: 1.2)),
+                        Shrink(Text(falls ? t.f22Falls : t.f22Ends(fmtNum(end)), style: nunito(10, color: falls ? K.hp1 : K.jadeBar1, height: 1.2)), flex: 3),
                         const Spacer(),
                         if (healN > 0) Text(t.f22HealFires(pct(thr), fmtNum(heal)), style: nunito(10, color: K.tanDim2, height: 1.2)),
                       ]),

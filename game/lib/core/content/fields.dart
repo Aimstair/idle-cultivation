@@ -18,12 +18,13 @@ const fieldGridSize = 3;
 
 /// Soil quality (10-Spirit-Fields "Soil Quality").
 class SoilDef {
-  final String id, name;
+  final String id, nameEn;
   final int level;
   final double stones;
   final Map<String, int> items;
   final double yield, grow, cross;
-  const SoilDef(this.id, this.name, this.level, this.stones, this.items, this.yield, this.grow, this.cross);
+  const SoilDef(this.id, this.nameEn, this.level, this.stones, this.items, this.yield, this.grow, this.cross);
+  String get name => ContentText.t('soil.$id.name', nameEn);
 }
 
 const soils = <SoilDef>[

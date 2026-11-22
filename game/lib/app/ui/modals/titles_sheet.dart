@@ -29,10 +29,10 @@ Future<void> showTitles(BuildContext context, GameController g) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Pressable(
-              semantics: name ?? t.hnTitleNone,
+              semantics: name == null ? t.hnTitleNone : titleText(name),
               onTap: () => g.act((sm) => sm.equipTitle(name), sfx: 'ui_tap'),
               child: FrameBox(on ? Frame.cardSel : Frame.card, height: 48, child: Row(children: [
-                Expanded(child: St(name ?? t.hnTitleNone, size: 13.5, color: on ? K.jade1 : K.white)),
+                Expanded(child: St(name == null ? t.hnTitleNone : titleText(name), size: 13.5, color: on ? K.jade1 : K.white)),
                 if (bonus.isNotEmpty) Text(bonus, style: baloo(11, color: K.qiText)),
                 if (on) ...[const SizedBox(width: 8), St.thin(t.hnTitleOn, size: 10, color: K.jade1)],
               ])),

@@ -107,11 +107,11 @@ const groundPinOffset = <int, Offset>{
 };
 
 /// Region dungeons not built yet (00-Registry §4: D4, D5 are M2 but not in this build): shown locked.
-const unbuiltDungeons = <String, String>{'d4': "Herb King's Garden", 'd5': 'Void Labyrinth'};
+Map<String, String> get unbuiltDungeons => {'d4': ct('dungeon.d4.name', "Herb King's Garden"), 'd5': ct('dungeon.d5.name', 'Void Labyrinth')};
 
 /// A dungeon place's name ("Tomb of Sword Saints" short on the plates).
 String dungeonPlaceName(String id, {bool short = false}) {
-  if (id == 'd2') return short ? M2Place.tombShort : M2Place.tombName;
+  if (id == 'd2') return short ? ct('place.tombShort', 'Tomb of Sword Saints') : dungeonById('d2').name;
   return dungeons.where((d) => d.id == id).firstOrNull?.name ?? unbuiltDungeons[id] ?? id;
 }
 
@@ -125,7 +125,7 @@ List<Offset> beadsBetween(Offset a, Offset b) {
 
 /// Static facts of the M2 places shown on the region-3 boards (00-Registry §4).
 class M2Place {
-  static const tombName = 'Ancient Tomb of Sword Saints', tombShort = 'Tomb of Sword Saints', towerName = 'Trial Tower';
+  static String get towerName => ct('place.tower', 'Trial Tower');
 }
 
 // ------------------------------------------------------------------ stage (F15)

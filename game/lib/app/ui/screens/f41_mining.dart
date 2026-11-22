@@ -161,14 +161,14 @@ class F41Mining extends StatelessWidget {
           ])),
           const SizedBox(width: 9),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [St(n.name, size: 15), const SizedBox(width: 6), mini(t.lfNodeLevel('${n.level}'))]),
+            FitRow(children: [St(n.name, size: 15), const SizedBox(width: 6), mini(t.lfNodeLevel('${n.level}'))]),
             const SizedBox(height: 1),
             RichLineLite(t.lfSwingLine(fmtSecs(n.seconds), fmtSecs(sim.miningActionSeconds(n)), sim.pickaxeDef.name),
                 style: nunito(9.5, color: K.muted, height: 1.25), maxLines: 1),
             const SizedBox(height: 1),
             St.thin(t.lfOrePerHour(fmtNum(r.perHour), itemName(n.ore)), size: 12.5, color: K.jadeBar1),
             const SizedBox(height: 2),
-            Row(children: [
+            FitRow(children: [
               mini(t.lfRareChance(rareName, fmtPct1(rare)), kind: MiniKind.cyan,
                   icon: n.rareIsStones ? KitImage(Art.ui('hub/cur_stone'), width: 12, height: 12)
                       : KitImage(Art.ui(itemIcon(n.rareItem!) ?? 'items/materials/refining_stone'), width: 12, height: 12)),
@@ -192,7 +192,7 @@ class F41Mining extends StatelessWidget {
             ]),
           ),
           const SizedBox(width: 6),
-          Text(t.lfFocusRule('${rareFocusChanceMult.round()}', '${((1 - rareFocusYield) * 100).round()}'), style: nunito(9.5, color: K.dim, height: 1.2)),
+          Shrink(Text(t.lfFocusRule('${rareFocusChanceMult.round()}', '${((1 - rareFocusYield) * 100).round()}'), style: nunito(9.5, color: K.dim, height: 1.2)), flex: 4),
           const Spacer(),
           if (np != null) mini(t.lfNextTool('${np.forging}'), icon: KitImage(Art.ui(pickaxeIcon(np.tier)), width: 12, height: 12)),
         ]),
@@ -223,7 +223,7 @@ class F41Mining extends StatelessWidget {
       const SizedBox(width: 8),
       Expanded(child: OverflowBox(maxHeight: 40, alignment: Alignment.center, child: Column(mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SizedBox(height: 16, child: Row(children: [
+        SizedBox(height: 16, child: FitRow(children: [
           St(n.name, size: 12.5, color: open ? K.white : K.tanDim2),
           if (now) ...[const SizedBox(width: 5), mini(t.lfMiningNowChip, kind: MiniKind.jade, height: 15, padding: const EdgeInsets.fromLTRB(6, 0, 6, 0))],
           if (!now && queued != null) ...[
@@ -263,7 +263,7 @@ class F41Mining extends StatelessWidget {
       (miningDoubleLevel, t.lfPerkDouble('${(miningDoubleChance * 100).round()}')),
       (miningBonusLevel, t.lfPerkBonus('${(miningBonusChance * 100).round()}')),
       (miningFastLevel, t.lfPerkFast('${((1 - miningFastMult) * 100).round()}')),
-      (miningMasterLevel, lifeSkill('mining').title ?? ''),
+      (miningMasterLevel, titleText(lifeSkill('mining').title)),
     ];
     const xs = [14.0, 108.0, 210.0, 306.0]; // board 8 / 104 / 212 / 312: the end labels stay 12 px inside the screen
     final nextIdx = perks.indexWhere((p) => lvl < p.$1);

@@ -132,7 +132,7 @@ class _F30EquipmentState extends State<F30Equipment> {
         _accessory(vm, t, ItemKind.pendant),
       ]))),
       // prioritise
-      Positioned(left: 14, right: 14, top: 654, child: Row(children: [
+      Positioned(left: 14, right: 14, top: 654, child: FitRow(children: [
         lblSt(t.chPrioritise, color: K.muted),
         const SizedBox(width: 8),
         for (final (id, label, icon) in [

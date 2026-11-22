@@ -96,14 +96,14 @@ class F31Overview extends StatelessWidget {
       // title row
       Positioned(left: 10, right: 10, top: 148, height: 44, child: Pressable(
         sink: 0,
-        semantics: t.chTitleRowLabel(vm.fx?.title ?? sim.equippedTitleName ?? t.chNoTitle),
+        semantics: t.chTitleRowLabel(vm.fx?.title ?? sim.equippedTitleLabel ?? t.chNoTitle),
         onTap: () => showTitles(context, g), // the title picker (modals/titles_sheet.dart; titles: sim/honours.dart)
         child: FrameBox(Frame.field, padding: const EdgeInsets.symmetric(horizontal: 4), child: Row(children: [
           const PaperSeal('称号', size: 24),
           const SizedBox(width: 8),
           Text(t.chTitleCaps.toUpperCase(), style: lbl(color: K.ink2, size: 9.5)),
           const SizedBox(width: 8),
-          Expanded(child: Text(vm.fx?.title ?? sim.equippedTitleName ?? t.chNoTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
+          Expanded(child: Text(vm.fx?.title ?? sim.equippedTitleLabel ?? t.chNoTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: baloo(14, color: K.ink))),
           if ((vm.fx?.titleBonus ?? sim.equippedTitle?.bonus ?? '').isNotEmpty)
             Text(vm.fx?.titleBonus ?? sim.equippedTitle!.bonus, style: baloo(11, color: K.jade3)),

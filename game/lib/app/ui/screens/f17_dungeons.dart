@@ -112,11 +112,11 @@ class _F17State extends State<F17Dungeons> {
         child: Row(children: [
           KitImage(Art.ui('kit/rarity/el_${m.id == 'surge' ? vm.surge.name : 'metal'}'), width: 26, height: 26),
           const SizedBox(width: 8),
-          Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: ShrinkBox(alignment: Alignment.centerLeft, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
               Flexible(child: St.thin(vm.modTitle, size: 12, color: K.goldEdge)),
               const SizedBox(width: 6),
-              Text(t.dnThisWeek, style: nunito(10, color: K.muted, height: 1)),
+              Flexible(child: Text(t.dnThisWeek, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.muted, height: 1))),
             ]),
             const SizedBox(height: 2),
             Text.rich(TextSpan(style: nunito(10.5, color: K.muted, height: 1.1), children: m.id == 'surge'
@@ -128,7 +128,7 @@ class _F17State extends State<F17Dungeons> {
                     TextSpan(text: ' ${t.dnSweepsToo}'),
                   ]
                 : [TextSpan(text: '${m.effect} · '), TextSpan(text: m.bonus, style: const TextStyle(color: K.jadeBar1, fontWeight: FontWeight.w800))])),
-          ])),
+          ]))),
           const SizedBox(width: 8),
           Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
             KitMini(vm.adsText, tone: MiniTone.gold, icon: const PictIcon(Pict.adOutline, size: 10, color: K.goldEdge)),

@@ -46,7 +46,7 @@ extension SimBody on Sim {
       s.hp = hpLeftOnFail;
       s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
       emit('btFail', {'kind': 'body', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.internalInjury)});
-      notice('injury', 'Internal Injury', {'detail': 'Internal Injury · not enough HP'});
+      notice('injury', ct('n.internalInjury', 'Internal Injury'), {'detail': ct('n.internalInjuryHp', 'Internal Injury · not enough HP')});
       return 'failPool';
     }
     if (s.bodyLayer < 9) {

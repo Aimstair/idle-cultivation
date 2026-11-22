@@ -122,7 +122,7 @@ class PlayVm {
     void battle() => g.setActivity(Activity.battle);
     void meditate() => g.setActivity(Activity.meditate);
     if (fx?.goalBoss != null) {
-      return GoalVm(t.goalDefeatBoss(fx!.goalBoss!), fx!.goalDone! / fx!.goalOf!, '${fx!.goalDone}/${fx!.goalOf}', fx!.goalReward, battle);
+      return GoalVm(t.goalDefeatBoss(monsters[fx!.goalBoss!]?.name ?? fx!.goalBoss!), fx!.goalDone! / fx!.goalOf!, '${fx!.goalDone}/${fx!.goalOf}', fx!.goalReward, battle);
     }
     final cur = ladderPos(s.realm, s.level);
     if (cur == 0) return GoalVm(t.goalOpenMeridians, 0, '0/1', null, meditate);
@@ -172,7 +172,8 @@ class PlayVm {
   String get meditateArt => Art.bg(meditateGround.art.replaceFirst('bg/', ''));
   /// The ribbon's short name: the board writes "Moonlit Lake" for Moonlit Lake Pavilion; longer
   /// names shrink to fit.
-  String get meditateRibbonName => const {'moonlit_lake_pavilion': 'Moonlit Lake'}[meditateGround.id] ?? meditateGround.name;
+  String get meditateRibbonName =>
+      (ContentText.lang == 'en' ? const {'moonlit_lake_pavilion': 'Moonlit Lake'}[meditateGround.id] : null) ?? meditateGround.name;
   /// The site's element glyph (水 Water); grounds without an element show 静 (stillness).
   String get meditateGlyph => elemHanzi[meditateGround.element]?.isNotEmpty == true ? elemHanzi[meditateGround.element]! : '静';
 
@@ -251,8 +252,9 @@ class PlayVm {
   /// The current combat map's short name + zone ("Grove Z2"; the board's "Peak Z2" is Thunder Peak).
   MapDef get _map => maps[s.mapIdx.clamp(0, maps.length - 1)];
   String get battleChip {
-    if (!sim.battleUnlocked) return t.realmShort(realms[0].id, '5');
-    if (fx?.battleChip != null) return fx!.battleChip!;
+    if (!sim.battleUnlocked) return t.realmShort(realmAbbr(0), '5');
+    // the board's "Peak Z2" (English short form; other languages name the map: Thunder Peak, zone 2)
+    if (fx?.battleChip != null) return ContentText.lang == 'en' ? fx!.battleChip! : t.zoneChip(maps[5].name, '2');
     final short = _map.name.split(' ').last;
     return s.zone >= 3 ? t.bossChip(short) : t.zoneChip(short, '${s.zone + 1}');
   }
@@ -260,5 +262,5 @@ class PlayVm {
   String get battleWhere => '${_map.name} ${s.zone >= 3 ? '' : 'Z${s.zone + 1}'}'.trim();
   bool get battleLocked => !sim.battleUnlocked;
   bool get trainLocked => !sim.bodyUnlocked;
-  String get trainLockChip => t.realmShort(realms[1].id, '1');
+  String get trainLockChip => t.realmShort(realmAbbr(1), '1');
 }

@@ -27,7 +27,7 @@ class BoardFixture {
     qiRate: 96 * Balance.unit,
     temperRate: 9.7 * Balance.unit,
     battleChip: 'Peak Z2',
-    goalBoss: 'Bamboo Viper King',
+    goalBoss: 'viper_king', // monster id (the name shows in the player's language)
     goalDone: 2,
     goalOf: 3,
     goalReward: 25,

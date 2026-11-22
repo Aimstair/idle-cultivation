@@ -507,7 +507,7 @@ class _F33TechniquesState extends State<F33Techniques> {
         const SizedBox(width: 6),
         Tag.gold(t.chLevelShort('$lv')),
       ]),
-      [if (m.qiBonus > 0) t.chQiBonusChip(fmtPct(m.qiBonus)), if (m.bias != '—') m.bias, elemNames[m.element]!].join(' · '),
+      [if (m.qiBonus > 0) t.chQiBonusChip(fmtPct(m.qiBonus)), if (m.biasEn != '—') m.bias, elemNames[m.element]!].join(' · '),
       [
         if (m.element != Elem.none) Tag(text: elemNames[m.element]!, icon: KitImage(Art.ui('kit/rarity/el_${m.element.name}'), width: 12, height: 12)),
         Pressable(

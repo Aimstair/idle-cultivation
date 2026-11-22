@@ -22,6 +22,9 @@ const archetypes = <String, Archetype>{
 
 /// On-stage height in px at the 390-wide stage: half the 2x sprite height that
 /// tool/build_assets.py uses per archetype (HEIGHT table).
+/// The archetypes as shown on cards (MonsterDef.archetypeLabel).
+const archetypeNames = TrMap('archetype', {'Swift': 'Swift', 'Brute': 'Brute', 'Swarm': 'Swarm', 'Caster': 'Caster', 'Tank': 'Tank', 'Boss': 'Boss', 'Mini-boss': 'Mini-boss'});
+
 const archetypeHeight = <String, double>{
   'Swift': 95, 'Brute': 120, 'Swarm': 90, 'Caster': 100, 'Tank': 110, 'Boss': 190, 'Mini-boss': 150,
 };
@@ -34,7 +37,7 @@ class BossMech {
   final double dotPct, dotSeconds; // the boss's Poison/Burn: % of your Max HP per second per stack
   final int dotMaxStacks;
   final double specialEvery, specialMult; // timed special attack (s, × ATK)
-  final String? specialName, specialStatus; // status: slow | stun | bleed
+  final String? specialNameEn, specialStatus; // status: slow | stun | bleed
   final bool openingArmorBreak; // Zhao: Armor Break on the opening strike
   final double dodge; // Thunder Hawk: 30% Dodge
   final double p2ShieldPct, p2SpdMult, p2DefMult;
@@ -82,7 +85,7 @@ class BossMech {
   final double copyArtAt; // Sword Saint's Shade: copies your highest-damage art once, at this second
   const BossMech({
     this.poisonEveryHits = 0, this.dotPct = 0, this.dotSeconds = 0, this.dotMaxStacks = 0,
-    this.specialEvery = 0, this.specialMult = 0, this.specialName, this.specialStatus,
+    this.specialEvery = 0, this.specialMult = 0, String? specialName, this.specialStatus,
     this.openingArmorBreak = false, this.dodge = 0,
     this.p2ShieldPct = 0, this.p2SpdMult = 1, this.p2DefMult = 1,
     this.p2Enrage = false, this.p2BurnOnHit = false, this.p2Submerge = false, this.p2LifeDrain = false,
@@ -98,16 +101,21 @@ class BossMech {
     this.stacksClearOnSummonsDown = false, this.defScale = 1, this.p2SplitHp = 0, this.specialHeal = 0, this.pulseEvery = 0,
     this.pulseMult = 0, this.pulseStatus, this.pulseP2Only = false, this.p2PetSwallow = 0, this.healCut = 0, this.p2AtkGrowEvery = 0,
     this.p2AtkGrowPct = 0, this.summonAtkEach = 0, this.copyArtAt = 0,
-  });
+  }) : specialNameEn = specialName;
+  /// The timed special's name as shown (bosses have no mech id; the English name is the key).
+  String? get specialName => specialNameEn == null ? null : ContentText.t('mech.$specialNameEn', specialNameEn!);
 }
 
 class MonsterDef {
-  final String id, name, sprite, archetype; // archetype = the type shown on cards (Swift, Brute...)
+  final String id, nameEn, sprite, archetype; // archetype = the type shown on cards (Swift, Brute...); English, read by logic
   final Elem element;
   final String rank; // normal | miniboss | boss
   final BossMech? mech;
   final bool standIn; // M0 only: art not generated yet
-  const MonsterDef(this.id, this.name, this.sprite, this.archetype, this.element, {this.rank = 'normal', this.mech, this.standIn = false});
+  const MonsterDef(this.id, this.nameEn, this.sprite, this.archetype, this.element, {this.rank = 'normal', this.mech, this.standIn = false});
+  String get name => ContentText.t('monster.$id.name', nameEn);
+  /// The archetype as shown on cards (Swift, Brute...).
+  String get archetypeLabel => archetypeNames[archetype] ?? archetype;
   bool get isBoss => rank == 'boss';
   /// The stat profile: bosses use Boss, mini-bosses Mini-boss, others their archetype.
   String get statArchetype => rank == 'boss' ? 'Boss' : rank == 'miniboss' ? 'Mini-boss' : archetype;
@@ -200,3 +208,11 @@ const monsters = <String, MonsterDef>{
       mech: BossMech(specialEvery: 8, specialMult: 2.0, specialName: 'Crystal Spikes', specialStatus: 'bleed', p2ShieldPct: 0.30, shieldPierce: 0.5, atkScale: 0.8)),
   ...monstersM2, // maps 9-17, D2, D3 (content/monsters_m2.dart)
 };
+
+/// Boss moves the sim names itself (sim/combat.dart `bossSkill` / `bossChannel` events), besides the
+/// mechs' own special names; the app shows them through [bossSkillLabel].
+const fixedBossSkills = ['Revive', 'Stacks broken', 'Summon', 'Emerge', 'Absolute Zero', 'Burrow', 'Molten Shell', 'Chest Beat',
+  'Blood Pact', 'Mirrored Art', 'Burst', 'Sword Domain', 'Starfall'];
+
+/// A boss move's name as shown (key `mech.<English>`).
+String bossSkillLabel(String en) => ContentText.t('mech.$en', en);

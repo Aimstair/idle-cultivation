@@ -19,6 +19,9 @@ flutter pub get
 ## Launch (F00)
 Every start opens on `/launch` (`lib/app/ui/screens/f00_launch.dart`, loading in `lib/app/services/boot.dart`): splash → loading (real progress) → ready (web always, phone only on the first launch after install) → Hub or `/intro`. `?board=`/`?demo=` states skip it. The native Android splash (seal on ink) comes from `flutter_native_splash.yaml`; to change the seal edit `art/ui/brand/seal.html`, then `node tools/export/brand.js` and `dart run flutter_native_splash:create` (in `game/`). The web's HTML splash is in `web/index.html`.
 
+## Languages
+English and Simplified Chinese ship; Vietnamese, Indonesian and Spanish follow. Strings, tools and checks: [L10N.md](L10N.md).
+
 ## Test
 `flutter test` runs the core tests (Vessel Model, breakthroughs, injuries, pacing, combat, zone rule, boss, save, offline).
 

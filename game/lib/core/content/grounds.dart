@@ -3,7 +3,7 @@
 part of '../data.dart';
 
 class GroundDef {
-  final String id, name, kind; // kind: meditate | train
+  final String id, nameEn, kind; // kind: meditate | train
   final double mult; // x Qi rate (meditate) or x Tempering rate (train)
   final int minRealm, minLevel; // usable from this realm and level (where its combat map starts)
   /// Legacy M0 picture under assets/img (kept so the M0 screens never miss an image).
@@ -13,11 +13,14 @@ class GroundDef {
   final Elem element; // Meditation Sites: +10% with a cultivation method of the same element
   final String? focus; // Training Grounds: exercise id with +50% mastery XP
   final int map; // combat map whose boss first clear unlocks it; 0 = starting ground
-  final String? mapName, bossName; // for "Defeat Frost Qilin in Frozen Abyss" (00-Registry §3)
+  final String? mapNameEn, bossNameEn; // for "Defeat Frost Qilin in Frozen Abyss" (00-Registry §3)
   final double upkeep; // Spirit Stones per hour (from SF; none in M1)
-  const GroundDef({required this.id, required this.name, required this.kind, required this.mult, required this.minRealm,
-      this.minLevel = 1, this.image, required this.art, this.element = Elem.none, this.focus, this.map = 0, this.mapName,
-      this.bossName, this.upkeep = 0});
+  const GroundDef({required this.id, required String name, required this.kind, required this.mult, required this.minRealm,
+      this.minLevel = 1, this.image, required this.art, this.element = Elem.none, this.focus, this.map = 0, String? mapName,
+      String? bossName, this.upkeep = 0}) : nameEn = name, mapNameEn = mapName, bossNameEn = bossName;
+  String get name => ContentText.t('ground.$id.name', nameEn);
+  String? get mapName => mapNameEn == null ? null : ContentText.t('ground.$id.mapName', mapNameEn!);
+  String? get bossName => bossNameEn == null ? null : ContentText.t('ground.$id.bossName', bossNameEn!);
 
   bool get starting => map == 0;
   bool get meditate => kind == 'meditate';

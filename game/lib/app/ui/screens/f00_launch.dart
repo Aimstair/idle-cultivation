@@ -337,7 +337,7 @@ class _F00LaunchState extends State<F00Launch> with TickerProviderStateMixin {
       Positioned(left: 105, top: 598, child: FrameBox(Frame.banner, width: 180, height: 44,
           // `.st.thin`; its hanzi fall back to the bundled brush font (the web would wait for a CJK download)
           child: Center(child: Text(t.lcBanner, maxLines: 1, softWrap: false,
-              style: baloo(14, color: K.goldEdge).copyWith(shadows: KOutline.thin, fontFamilyFallback: const [KFont.brush]))))),
+              style: baloo(14, color: K.goldEdge).copyWith(shadows: KOutline.thin, fontFamilyFallback: const [KFont.brush, ...KFont.headFallback]))))),
       // the qi bar with its cap
       Positioned(left: 64, top: 662, width: 282, child: ValueListenableBuilder<double>(valueListenable: shown,
           builder: (c, v, _) => Semantics(label: t.lcLoadingLabel('${(v * 100).round()}'), child: _QiBar(v)))),

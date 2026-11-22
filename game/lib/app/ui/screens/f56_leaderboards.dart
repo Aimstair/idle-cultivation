@@ -275,7 +275,7 @@ class _F56State extends State<F56Leaderboards> {
   }
 
   String get _hanzi => g.state.nameHanzi.isNotEmpty ? g.state.nameHanzi : (g.state.name == 'Lin Yue' ? '林月' : '');
-  String get _title => sim.equippedTitleName ?? '';
+  String get _title => sim.equippedTitleLabel ?? '';
 
   /// A note in place of the podium (the first load, an empty board).
   Widget _note(String title, String sub) => FrameBox(Frame.card, height: 80, child: Row(children: [
@@ -396,7 +396,7 @@ class _F56State extends State<F56Leaderboards> {
   Widget _pod(L10n t, LbRow r, double left, double top, double w, double pf, String ring, double ringSize, double rl, double rt,
       {bool first = false}) {
     final chip = _realmChip(r.realm, r.level);
-    final sub = r.title.isEmpty ? chip : '${r.title.toUpperCase()} · $chip';
+    final sub = r.title.isEmpty ? chip : '${titleText(r.title).toUpperCase()} · $chip';
     return Positioned(left: left, top: top, width: w, child: Semantics(
       label: t.rkRowLabel('${r.rank}', r.name, _score(t, board, r.score)),
       child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [

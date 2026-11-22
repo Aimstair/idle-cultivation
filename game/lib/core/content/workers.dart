@@ -3,12 +3,13 @@
 part of '../data.dart';
 
 class LifeSkillDef {
-  final String id, name, hanzi;
+  final String id, nameEn, hanzi;
   final String unlock; // unlock id in content/unlocks.dart
   final String board;
-  final String? title; // the level-99 title
+  final String? title; // the level-99 title (English: the save keeps it; show it with titleText())
   final bool m2;
-  const LifeSkillDef(this.id, this.name, this.hanzi, this.unlock, this.board, {this.title, this.m2 = false});
+  const LifeSkillDef(this.id, this.nameEn, this.hanzi, this.unlock, this.board, {this.title, this.m2 = false});
+  String get name => ContentText.t('skill.$id.name', nameEn);
 }
 
 /// Every skill but Farming runs on worker slots (Woodcutting, Fishing and Cooking are v1.0: their screens

@@ -67,9 +67,9 @@ extension SimRebirth on Sim {
   bool get rebirthUnlocked => s.bestLadder >= ladderPos(rebirthRealm, 1);
 
   String? get rebirthBlocked {
-    if (s.realm < rebirthRealm) return 'Reach ${realms[rebirthRealm].name}';
-    if (trib != null) return 'The Heavens are striking';
-    if (cr.run != null) return 'Leave the dungeon first';
+    if (s.realm < rebirthRealm) return ct('why.reachRealm', 'Reach {realm}', {'realm': realms[rebirthRealm].name});
+    if (trib != null) return ct('why.heavensStriking', 'The Heavens are striking');
+    if (cr.run != null) return ct('why.leaveDungeon', 'Leave the dungeon first');
     return null;
   }
 
@@ -79,7 +79,7 @@ extension SimRebirth on Sim {
     return math.max(0, s.playSeconds - s.lifePlay0);
   }
 
-  String _peakLabel(String name, int level) => level >= 9 ? '$name peak' : '$name $level';
+  String _peakLabel(String name, int level) => level >= 9 ? ct('label.peak', '{name} peak', {'name': name}) : '$name $level';
 
   RebirthPreview get rebirthPreview {
     final qiG = rebirthQiGain, bodyG = rebirthBodyGain;
@@ -93,8 +93,8 @@ extension SimRebirth on Sim {
     final qiNew = qiNow + qiG;
     // projection: this life's length scaled by the Qi multiplier (meditation time scales 1/×)
     final nextLife = qiNew <= 0 ? 0.0 : life * qiNow / qiNew;
-    final tease = s.realm + 1 < Balance.realmNames.length ? Balance.realmNames[s.realm + 1] : null;
-    final warnings = <String>[if (s.tribPending != null) 'A breakthrough is pending'];
+    final tease = s.realm + 1 < realmNames.length ? realmNames[s.realm + 1] : null;
+    final warnings = <String>[if (s.tribPending != null) ct('why.btPending', 'A breakthrough is pending')];
     return RebirthPreview(
       available: rebirthBlocked == null,
       blocked: rebirthBlocked,
@@ -107,7 +107,7 @@ extension SimRebirth on Sim {
       bodyNew: bodyNow + bodyG,
       bodyGain: bodyG,
       qiFrom: _peakLabel(realms[s.realm].name, s.level),
-      bodyFrom: bodyUnlocked ? _peakLabel(bodyStages[s.bodyStage].name, s.bodyLayer) : 'Mortal Body',
+      bodyFrom: bodyUnlocked ? _peakLabel(bodyStages[s.bodyStage].name, s.bodyLayer) : ct('label.mortalBody', 'Mortal Body'),
       advice: advice,
       nextLevelSeconds: next,
       nextLifeDays: nextLife / 86400,

@@ -28,11 +28,11 @@ extension SimAlchemy on Sim {
   /// Why the next furnace can't be built ('Needs Alchemy 15', 'Not enough Spirit Stones', ...), or null.
   String? furnaceUpgradeBlock() {
     final f = nextFurnace;
-    if (f == null) return 'The best furnace in this version';
-    if (skillLevel('alchemy') < f.level) return 'Needs Alchemy ${f.level}';
-    if (s.stones < f.stones) return 'Not enough Spirit Stones';
+    if (f == null) return ct('why.bestFurnace', 'The best furnace in this version');
+    if (skillLevel('alchemy') < f.level) return ct('why.needsAlchemy', 'Needs Alchemy {lv}', {'lv': f.level});
+    if (s.stones < f.stones) return ct('why.noStones', 'Not enough Spirit Stones');
     for (final e in f.materials.entries) {
-      if (count(e.key) < e.value) return 'Needs ${items[e.key]!.name} ×${e.value}';
+      if (count(e.key) < e.value) return ct('why.needsItem', 'Needs {item} ×{n}', {'item': items[e.key]!.name, 'n': e.value});
     }
     return null;
   }
@@ -171,20 +171,21 @@ extension SimAlchemy on Sim {
   /// Abyss, Region 3 (GC 8)"): the first boss, map or Mining node that yields it.
   String? ingredientSource(String id) {
     final herb = herbDef(id);
-    if (herb != null && herb.id == id && fieldsUnlocked) return 'Spirit Fields · Farming ${herb.level}';
+    if (herb != null && herb.id == id && fieldsUnlocked) return ct('src.fields', 'Spirit Fields · Farming {lv}', {'lv': herb.level});
     for (final m in maps) {
       if (m.bossSig.containsKey(id)) {
-        return 'defeat the ${monsters[m.boss]!.name} · ${m.name}, Region ${m.region} (${realmAbbr(m.minRealm)} ${m.minLevel})';
+        return ct('src.boss', 'defeat the {boss} · {map}, Region {region} ({realm} {lv})',
+            {'boss': monsters[m.boss]!.name, 'map': m.name, 'region': m.region, 'realm': realmAbbr(m.minRealm), 'lv': m.minLevel});
       }
     }
     for (final m in maps) {
       if (m.materials.containsKey(id) || m.rareMaterials.containsKey(id)) {
-        return '${m.name} drops (${realmAbbr(m.minRealm)} ${m.minLevel})';
+        return ct('src.mapDrops', '{map} drops ({realm} {lv})', {'map': m.name, 'realm': realmAbbr(m.minRealm), 'lv': m.minLevel});
       }
     }
     final n = miningNodes.where((x) => x.ore == id && !x.m2).firstOrNull;
-    if (n != null) return 'Mining ${n.level} · ${n.name}';
-    if (alchemyRecipes.containsKey(id)) return 'Alchemy ${alchemyRecipes[id]!.level}';
+    if (n != null) return ct('src.mining', 'Mining {lv} · {node}', {'lv': n.level, 'node': n.name});
+    if (alchemyRecipes.containsKey(id)) return ct('src.alchemy', 'Alchemy {lv}', {'lv': alchemyRecipes[id]!.level});
     return null;
   }
 

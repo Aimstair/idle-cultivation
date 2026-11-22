@@ -69,24 +69,29 @@ abstract final class KGrad {
       colors: [Color.fromRGBO(255, 255, 255, a), const Color(0x00FFFFFF)]);
 }
 
-/// Font families (pubspec `fonts:`).
+/// Font families (pubspec `fonts:`). Latin and Vietnamese come from Baloo 2 / Nunito; Simplified Chinese
+/// falls back to ZCOOL KuaiLe (headings, Baloo's role) and Noto Sans SC (body, Nunito's role), 08-Art-Bible §5.
+/// The fallbacks hold only the hanzi of the strings (tool/build_assets.py --fonts, game/L10N.md).
 abstract final class KFont {
-  static const baloo = 'Baloo2', nunito = 'Nunito', brush = 'MaShanZheng';
+  static const baloo = 'Baloo2', nunito = 'Nunito', brush = 'MaShanZheng', zcool = 'ZcoolKuaiLe', notoSc = 'NotoSansSC';
+  /// Fallbacks of the heading face (Baloo 2) and of the body face (Nunito).
+  static const headFallback = [zcool, notoSc], bodyFallback = [notoSc, zcool];
 }
 
 /// `.disp` / `.st` face: Baloo 2 800, CSS line-height 1.
 TextStyle baloo(double size, {Color color = K.white, FontWeight weight = FontWeight.w800, double height = 1, double? spacing}) => TextStyle(
-    fontFamily: KFont.baloo, fontSize: size, fontWeight: weight, color: color, height: height, letterSpacing: spacing,
-    leadingDistribution: TextLeadingDistribution.even);
+    fontFamily: KFont.baloo, fontFamilyFallback: KFont.headFallback, fontSize: size, fontWeight: weight, color: color, height: height,
+    letterSpacing: spacing, leadingDistribution: TextLeadingDistribution.even);
 
 /// `.ic` body copy: Nunito 700/800.
 TextStyle nunito(double size, {Color color = K.cream, FontWeight weight = FontWeight.w700, double height = 1.3}) => TextStyle(
-    fontFamily: KFont.nunito, fontSize: size, fontWeight: weight, color: color, height: height,
+    fontFamily: KFont.nunito, fontFamilyFallback: KFont.bodyFallback, fontSize: size, fontWeight: weight, color: color, height: height,
     leadingDistribution: TextLeadingDistribution.even);
 
 /// `.brush`: Ma Shan Zheng (hanzi seals, glyphs).
 TextStyle brush(double size, {Color color = K.goldEdge, double height = 1}) => TextStyle(
-    fontFamily: KFont.brush, fontSize: size, color: color, height: height, leadingDistribution: TextLeadingDistribution.even);
+    fontFamily: KFont.brush, fontFamilyFallback: KFont.headFallback, fontSize: size, color: color, height: height,
+    leadingDistribution: TextLeadingDistribution.even);
 
 /// `.lbl`: small caps section label (Baloo 2 800, 10.5 px, letter-spacing 1, uppercase).
 TextStyle lbl({Color color = K.goldEdge, double size = 10.5}) => baloo(size, color: color, spacing: 1);

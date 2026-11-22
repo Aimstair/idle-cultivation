@@ -4,7 +4,7 @@
 part of '../data.dart';
 
 class MiningNode {
-  final String id, name;
+  final String id, nameEn;
   final int level; // Mining level needed
   final double seconds; // action time before tools
   final double xp; // XP per action
@@ -15,8 +15,9 @@ class MiningNode {
   final int rareCount;
   final double rareChance;
   final bool m2;
-  const MiningNode(this.id, this.name, this.level, this.seconds, this.xp, this.ore, this.tier,
+  const MiningNode(this.id, this.nameEn, this.level, this.seconds, this.xp, this.ore, this.tier,
       {this.rareItem, this.rareCount = 1, required this.rareChance, this.m2 = false});
+  String get name => ContentText.t('mine.$id.name', nameEn);
   bool get rareIsStones => rareItem == null;
 }
 
@@ -49,14 +50,15 @@ int miningBonusStones(MiningNode n) => (miningBonusMult * (n.rareIsStones ? n.ra
 
 /// Pickaxes (08-Life-Skills "Tools"): each tier −8% action time, cumulative along the ladder.
 class ToolDef {
-  final String id, name;
+  final String id, nameEn;
   final int tier; // 0 = Copper (starter); the ladder step
   final int forging; // Forging level to forge it
   final Map<String, int> materials;
   final int itemTier; // gear tier of the recipe (stones, craft time, XP)
   final bool m2;
   final String skill; // mining | woodcutting | fishing (axes and rods: content/life_skills.dart)
-  const ToolDef(this.id, this.name, this.tier, this.forging, this.materials, this.itemTier, {this.m2 = false, this.skill = 'mining'});
+  const ToolDef(this.id, this.nameEn, this.tier, this.forging, this.materials, this.itemTier, {this.m2 = false, this.skill = 'mining'});
+  String get name => ContentText.t('tool.$id.name', nameEn);
 }
 
 const pickaxes = <ToolDef>[

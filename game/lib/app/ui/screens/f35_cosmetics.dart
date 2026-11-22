@@ -111,11 +111,11 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
 
   Widget _head(double top, String title, String note, {bool chip = false, VoidCallback? seeAll}) => Positioned(
       left: 14, right: 14, top: top, child: Row(children: [
-        St(title, size: 14, color: K.goldEdge),
+        Shrink(St(title, size: 14, color: K.goldEdge), flex: 3),
         const SizedBox(width: 8),
         if (chip)
-          Container(padding: const EdgeInsets.fromLTRB(8, 2, 8, 2), decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8)),
-              child: Text(note, maxLines: 1, style: nunito(10.5, color: K.muted)))
+          Shrink(Container(padding: const EdgeInsets.fromLTRB(8, 2, 8, 2), decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8)),
+              child: Text(note, maxLines: 1, style: nunito(10.5, color: K.muted))), flex: 4)
         else
           Expanded(child: Text(note, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10.5, color: K.tanDim2))),
         if (seeAll != null) Pressable(onTap: () {
@@ -290,7 +290,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
       padding: EdgeInsets.symmetric(horizontal: small ? 4 : 7),
       decoration: BoxDecoration(gradient: grad, borderRadius: BorderRadius.circular(10), border: Border.all(color: dark ? K.roseRim : K.rose, width: 1.5),
           boxShadow: const [BoxShadow(color: K.shadow, offset: Offset(0, 2))]),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
+      child: FitRow(children: [
         if (icon != null) ...[icon, const SizedBox(width: 3)],
         Text(text, maxLines: 1, style: baloo(small ? 8.5 : 10.5, color: dark ? K.muted : jade ? K.white : K.rose, height: 1)
             .copyWith(letterSpacing: small ? -.1 : 0)),

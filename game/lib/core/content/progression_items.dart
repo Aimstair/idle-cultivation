@@ -10,5 +10,5 @@ const maxChancePills = 2;
 /// Gate-pill quality bonus to the roll: Low +0, Mid +5, High +10, Perfect +15. The grade is the
 /// pill item's `stats['grade']` (0-3), set by Alchemy; an ungraded pill counts as Low, so the base
 /// chance is exactly the doc's ("Gate pill (required): included in base", 01-Realms).
-const pillGradeNames = ['Low', 'Mid', 'High', 'Perfect'];
+const pillGradeNames = TrList('pillGrade', ['Low', 'Mid', 'High', 'Perfect']);
 const pillGradeBonus = [0.0, 0.05, 0.10, 0.15];

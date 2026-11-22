@@ -209,14 +209,15 @@ class _F67SettingsState extends State<F67Settings> {
         var top = 66.0;
         final positioned = <Widget>[];
         for (final c in cards) {
-          positioned.add(Positioned(left: 12, top: top, child: FrameBox(Frame.card, width: 366, height: c.$1, child: Column(
+          positioned.add(Positioned(left: 12, top: top, child: FrameBox(Frame.card, width: 366, height: c.$1, child: ShrinkBox(child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Transform.translate(offset: const Offset(0, -2), child: _head(c.$3, c.$4)),
               const SizedBox(height: 4),
               ...c.$2,
             ],
-          ))));
+          )))));
           top += c.$1 + 7;
         }
         return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [

@@ -274,6 +274,8 @@ extension SimHonours on Sim {
   }
 
   String? get equippedTitleName => equippedTitle?.name;
+  /// The worn title as shown (translated; [equippedTitleName] is the English the save keeps).
+  String? get equippedTitleLabel => equippedTitleName == null ? null : titleText(equippedTitleName);
 
   bool equipTitle(String? name) {
     if (name != null && !titlesOwned.contains(name)) return false;

@@ -3,6 +3,7 @@
 # resolves variants per listed file; a directory entry would not see them).
 flutter:
   assets:
+    - assets/l10n/
     - assets/m1/audio/
     - assets/m1/bg/battle/
     - assets/m1/bg/grounds/
@@ -454,3 +455,10 @@ flutter:
     - family: MaShanZheng
       fonts:
         - asset: assets/fonts/MaShanZheng-M1.ttf
+    - family: ZcoolKuaiLe # Simplified Chinese headings (Baloo 2's role), subset by tool/build_assets.py --fonts
+      fonts:
+        - asset: assets/fonts/ZCOOLKuaiLe-M1.ttf
+    - family: NotoSansSC # Simplified Chinese body (Nunito's role), Bold, subset by tool/build_assets.py --fonts
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Bold-M1.ttf
+          weight: 700

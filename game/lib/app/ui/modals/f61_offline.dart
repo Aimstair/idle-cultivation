@@ -59,7 +59,7 @@ class _F61OfflineState extends State<F61Offline> {
       // the report
       Positioned(left: 12, top: 150, width: 366, height: footTop + 30 + 44, child: KitWindow(child: Stack(clipBehavior: Clip.none, children: [
         // seal + title as one group, centred on the chest's axis (the window's centre)
-        Positioned(left: 0, right: 0, top: -8, child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Positioned(left: 0, right: 0, top: -8, child: Center(child: FitRow(alignment: Alignment.center, children: [
           const Seal('闭关', size: 46, fontSize: 18),
           const SizedBox(width: 10),
           Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -83,7 +83,7 @@ class _F61OfflineState extends State<F61Offline> {
             style: lbl().copyWith(fontSize: 10.5))),
         Positioned(left: 0, top: 216, width: 322, child: _spoils(t)),
         // the Qi pool ribbon
-        Positioned(left: -6, top: 300, width: 334, height: 46, child: FrameBox(Frame.ribbon, child: Center(child: Row(mainAxisSize: MainAxisSize.min,
+        Positioned(left: -6, top: 300, width: 334, height: 46, child: FrameBox(Frame.ribbon, child: Center(child: FitRow(alignment: Alignment.center,
             children: [
           KitImage(Art.ui('kit/rarity/stat_qi'), width: 26, height: 26, dropShadow: const Offset(0, 1), dropColor: K.shadow50),
           const SizedBox(width: 8),
@@ -188,7 +188,7 @@ class _F61OfflineState extends State<F61Offline> {
           dropShadow: const Offset(0, 1), dropColor: K.shadow50));
       skills.add(RichLineLite('<w>$name</w> +${fmtNum(it.value)} $what', style: nunito(11, color: K.muted, height: 1.2)));
     }
-    if (skills.isNotEmpty) out.add(Row(children: [for (final (i, w) in skills.indexed) ...[if (i > 0) const SizedBox(width: 7), w]]));
+    if (skills.isNotEmpty) out.add(FitRow(children: [for (final (i, w) in skills.indexed) ...[if (i > 0) const SizedBox(width: 7), w]]));
     if (sum.healed.isNotEmpty) {
       final h = sum.healed.first;
       final type = h['type'] == 'internalInjury' ? t.lfInternalInjury : t.lfQiDeviation;
@@ -210,7 +210,8 @@ class _F61OfflineState extends State<F61Offline> {
   }
 
   /// Pills and cores read in the plural ("6 Healing Pills", "42 Beast Cores"); ores and essences stay as they are.
-  String _plural(String name, double n) => n != 1 && (name.endsWith('Pill') || name.endsWith('Core')) ? '${name}s' : name;
+  String _plural(String name, double n) =>
+      n != 1 && ContentText.lang == 'en' && (name.endsWith('Pill') || name.endsWith('Core')) ? '${name}s' : name; // English only
 
   /// "Beast Core (T3)" -> "Beast Core".
   String _bare(String name) => name.replaceFirst(RegExp(r'\s*\(.*\)$'), '');

@@ -120,7 +120,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             ])))),
             Positioned(left: 51, top: 66, child: KitImage(Art.ui('kit/map/node_tower'), width: 54, height: 54, dropShadow: const Offset(0, 3),
                 dropColor: K.shadow50)),
-            Positioned(left: 0, right: 0, top: 124, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Positioned(left: 0, right: 0, top: 124, child: FitRow(alignment: Alignment.center, children: [
               mini('${t.twBestWeek} ${s.tw.weekBest}', kind: MiniKind.gold),
               const SizedBox(width: 6),
               mini('${t.twCheckpoint} ${s.tw.checkpoint}'),
@@ -345,7 +345,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
         ]),
       )),
       for (final (i, c) in towerChests.indexed) Positioned(left: xs[i] - 30, top: 32, width: 60, child: _chest(t, c, i, nextIdx)),
-      Positioned(left: 32 + 282 * f - 13, top: 42, child: Semantics(label: 'You, floor $best',
+      Positioned(left: 32 + 282 * f - 13, top: 42, child: Semantics(label: t.twYouFloor('$best'),
           child: KitImage(Art.ui('kit/map/marker_player'), width: 26, height: 26))),
     ]);
   }

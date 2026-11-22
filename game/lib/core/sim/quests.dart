@@ -115,7 +115,7 @@ extension SimQuests on Sim {
     for (final x in q.weekly) {
       if (x.claimable) add(x.reward);
     }
-    if (gifts.isNotEmpty) sendMail('weekly_chest', gifts: gifts, title: 'Weekly Chest · ${q.weekPts} / $weeklyChestMax merit');
+    if (gifts.isNotEmpty) sendMail('weekly_chest', gifts: gifts, title: ct('mail.weeklyChestTitle', 'Weekly Chest · {pts} / {max} merit', {'pts': q.weekPts, 'max': weeklyChestMax}));
   }
 
   List<DailyQuestDef> get _dailyPool => [for (final d in dailyQuests) if (questReqMet(d.requires) && questSystemLive(d.requires)) d];
@@ -188,10 +188,10 @@ extension SimQuests on Sim {
           final k = kinds[s.rng.nextInt() % kinds.length];
           final tier = tierOfRealm(s.realm);
           final id = k == ItemKind.sword ? jianByTier[tier - 1] : armorByTier[k]![tier - 1];
-          final it = addGear(id, Rarity.earth, src: 'Weekly Chest');
+          final it = addGear(id, Rarity.earth, src: ct('src.weeklyChest', 'Weekly Chest'));
           if (it != null) gear.add(it.uid);
         case 'weapon_spirit':
-          final it = addGear(jianByTier[tierOfRealm(s.realm) - 1], Rarity.spirit, src: 'Path of Cultivation');
+          final it = addGear(jianByTier[tierOfRealm(s.realm) - 1], Rarity.spirit, src: ct('src.path', 'Path of Cultivation'));
           if (it != null) gear.add(it.uid);
         case 'gear_heaven':
           // 11-Quests §3 chapter 5: a Heaven-rarity item in a random slot of your tier
@@ -199,10 +199,10 @@ extension SimQuests on Sim {
           final k = kinds[s.rng.nextInt() % kinds.length];
           final tier = tierOfRealm(s.realm);
           final id = k == ItemKind.sword ? jianByTier[tier - 1] : armorByTier[k]![tier - 1];
-          final it = addGear(id, Rarity.heaven, src: 'Path of Cultivation');
+          final it = addGear(id, Rarity.heaven, src: ct('src.path', 'Path of Cultivation'));
           if (it != null) gear.add(it.uid);
         case 'talisman_earth':
-          final it = addGear(armorByTier[ItemKind.talisman]![tierOfRealm(s.realm) - 1], Rarity.earth, src: 'Path of Cultivation');
+          final it = addGear(armorByTier[ItemKind.talisman]![tierOfRealm(s.realm) - 1], Rarity.earth, src: ct('src.path', 'Path of Cultivation'));
           if (it != null) gear.add(it.uid);
         default:
           final def = items[k];
@@ -687,7 +687,7 @@ extension SimQuests on Sim {
     if (target <= 0 || ladderPos(s.realm, s.level) < target) return;
     q.c['journey'] = 0;
     _grant({'karma': 1}, 'journey');
-    notice('progress', 'Journey · +1 Karma', {'detail': 'Reincarnation Journey: your past life\'s realm regained · +1 Karma'});
+    notice('progress', ct('n.journey', 'Journey · +1 Karma'), {'detail': ct('n.journeyDetail', "Reincarnation Journey: your past life's realm regained · +1 Karma")});
   }
 
   /// The app calls this when the player collects an offline return (Daily quest "Collect offline gains

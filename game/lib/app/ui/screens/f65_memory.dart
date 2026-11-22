@@ -26,7 +26,7 @@ class F65Memory extends StatefulWidget {
 
 const _cn = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 
-String realmName(int n) => Balance.realmNames[n.clamp(0, Balance.realmNames.length - 1)];
+String realmName(int n) => realmNames[n.clamp(0, realmNames.length - 1)];
 String _seal(int n) => 'kit/status/seal_${(n + 1).toString().padLeft(2, '0')}_${Balance.realmIds[n].toLowerCase()}';
 
 class _F65MemoryState extends State<F65Memory> {

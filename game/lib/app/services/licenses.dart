@@ -8,6 +8,9 @@ void registerFontLicenses() {
         const LicenseEntryWithLineBreaks(['Baloo 2'], 'Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)\n\n$_ofl'),
         const LicenseEntryWithLineBreaks(['Nunito'], 'Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)\n\n$_ofl'),
         const LicenseEntryWithLineBreaks(['Ma Shan Zheng'], 'Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)\n\n$_ofl'),
+        // Simplified Chinese (subsets made by tool/build_assets.py --fonts; a Modified Version under OFL 1.1)
+        const LicenseEntryWithLineBreaks(['Noto Sans SC'], "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'\n\n$_ofl"),
+        const LicenseEntryWithLineBreaks(['ZCOOL KuaiLe'], 'Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)\n\n$_ofl'),
       ]));
 }
 

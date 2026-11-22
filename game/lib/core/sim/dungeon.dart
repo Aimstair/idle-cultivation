@@ -65,8 +65,8 @@ extension SimDungeon on Sim {
   String? dungeonLockReason(String id) {
     final d = dungeons.where((d) => d.id == id).firstOrNull;
     if (d == null || dungeonUnlocked(id)) return null;
-    if (s.realm < d.unlockRealm) return 'Reach ${realmNameOf(d.unlockRealm)} 1';
-    return 'Clear Tier ${d.tiers[d.gateTier].roman} of ${dungeonById(d.gateDungeon!).name}';
+    if (s.realm < d.unlockRealm) return ct('why.reach', 'Reach {realm} {lv}', {'realm': realmNameOf(d.unlockRealm), 'lv': 1});
+    return ct('why.clearTier', 'Clear Tier {tier} of {dungeon}', {'tier': d.tiers[d.gateTier].roman, 'dungeon': dungeonById(d.gateDungeon!).name});
   }
 
   /// Sweep All (from SF): every entry left of every dungeon on its highest cleared tier. Returns the sweeps.
@@ -329,7 +329,7 @@ extension SimDungeon on Sim {
     switch (d.firstClearItem) {
       case '@flying':
         final id = flyingByTier[math.min(5, d.swordTiers[tier]) - 1] ?? flyingByTier[2]!;
-        final g = addGear(id, Rarity.earth, ilvl: 4, src: '${d.name} · First clear');
+        final g = addGear(id, Rarity.earth, ilvl: 4, src: ct('src.firstClear', '{place} · First clear', {'place': d.name}));
         if (g != null) gear.add(g.uid);
       case '@egg':
         final id = dungeonEggId(d, tier, rare: tier == d.tiers.length - 1);

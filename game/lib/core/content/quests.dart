@@ -115,7 +115,7 @@ class PathStep {
 
 class PathChapter {
   final int n;
-  final String name, realms, seal; // seal: the realm hanzi on the Path card (F54 金丹)
+  final String nameEn, realmsEn, seal; // seal: the realm hanzi on the Path card (F54 金丹)
   /// The chapter's last realm (index): once you have been past it, its one-off steps count as done
   /// (a save older than the quest system has no counters for them).
   final int topRealm;
@@ -124,9 +124,13 @@ class PathChapter {
   /// The chapter's story beats (01-GDD "Story": reclaiming old techniques, people who knew your past
   /// self, hints about the betrayal): [intro] while the chapter runs, [outro] once its steps are done.
   /// Shown on the Path tab's chapter parchment (F54), two short lines at most.
-  final String intro, outro;
-  const PathChapter(this.n, this.name, this.realms, this.seal, this.topRealm, this.steps, this.reward,
-      {this.intro = '', this.outro = ''});
+  final String introEn, outroEn;
+  const PathChapter(this.n, this.nameEn, this.realmsEn, this.seal, this.topRealm, this.steps, this.reward,
+      {String intro = '', String outro = ''}) : introEn = intro, outroEn = outro;
+  String get name => ContentText.t('chapter.$n.name', nameEn);
+  String get realms => ContentText.t('chapter.$n.realms', realmsEn);
+  String get intro => introEn.isEmpty ? '' : ContentText.t('chapter.$n.intro', introEn);
+  String get outro => outroEn.isEmpty ? '' : ContentText.t('chapter.$n.outro', outroEn);
 }
 
 /// Each step's reward: ×25 Jade (the Next Goal bubble on F01 / F69 boards, 14-UI-Tutorial §1.2).
@@ -205,9 +209,9 @@ const pathChapters = <PathChapter>[
 const achCategories = ['cultivation', 'body', 'rebirth', 'combat', 'gear', 'skills', 'collection', 'social'];
 
 class AchDef {
-  final String id, name, goal, cat;
+  final String id, nameEn, goalEn, cat;
   /// The bonus as the doc writes it ("+13% Qi") and its kind line (F55: PERMANENT, BREAKTHROUGH).
-  final String bonus, kind;
+  final String bonusEn, kind;
   /// Applied effects once claimed: qi, temper, hp, def, atk, maxQi, btChance, ... (shares: .13 = +13%).
   final Map<String, double> fx;
   /// One-time grants on claim (Faithful: Jade ×200, Deep Root: Karma ×2).
@@ -217,9 +221,13 @@ class AchDef {
   final String icon; // under assets/m1/ui/; realm achievements use the realm seal + hanzi
   final String? hanzi;
   /// What a locked row says it needs (F55 "Nascent Pill + Tribulation II").
-  final String? needs;
-  const AchDef(this.id, this.name, this.goal, this.cat, this.bonus, this.kind, this.fx, this.size, this.icon,
-      {this.grant = const [], this.hanzi, this.needs});
+  final String? needsEn;
+  const AchDef(this.id, this.nameEn, this.goalEn, this.cat, this.bonusEn, this.kind, this.fx, this.size, this.icon,
+      {this.grant = const [], this.hanzi, String? needs}) : needsEn = needs;
+  String? get needs => needsEn == null ? null : ContentText.t('ach.$id.needs', needsEn!);
+  String get name => ContentText.t('ach.$id.name', nameEn);
+  String get goal => ContentText.t('ach.$id.goal', goalEn);
+  String get bonus => bonusEn.isEmpty ? '' : ContentText.t('ach.$id.bonus', bonusEn);
   String get ring => size >= 20 ? 'ach_jade' : size >= 10 ? 'ach_gold' : size >= 4 ? 'ach_silver' : 'ach_bronze';
 }
 
@@ -359,12 +367,14 @@ const honourAppliedKeys = {'qi', 'temper', 'hp', 'def', 'atk'};
 
 // ------------------------------------------------------------------ titles (11-Quests §5)
 class TitleDef {
-  final String id, name;
+  final String id, name; // name: English, the save keeps it (s.titles, q.title); show [label]
   final Map<String, double> fx;
-  final String bonus; // "+1% Qi · +1% HP" (F31)
+  final String bonusEn; // "+1% Qi · +1% HP" (F31)
   /// Earned at a realm (index), or by a rule in sim/honours.dart (`titleEarned`).
   final int? realm;
-  const TitleDef(this.id, this.name, this.fx, this.bonus, {this.realm});
+  const TitleDef(this.id, this.name, this.fx, this.bonusEn, {this.realm});
+  String get label => titleText(name);
+  String get bonus => bonusEn.isEmpty ? '' : ContentText.t('titleBonus.$id', bonusEn);
 }
 
 const titles = <TitleDef>[
@@ -391,12 +401,16 @@ const mailExpiryDays = 30;
 const mailKeepClaimedDays = 30;
 
 class MailTemplate {
-  final String id, title, from, sender, body, seal, sign;
+  final String id, titleEn, fromEn, senderEn, bodyEn, seal, sign;
   /// Sender icon: a brush glyph on a disc, or an image under assets/m1/ui/.
   final String? glyph, icon;
   final int c1, c2; // disc gradient
-  const MailTemplate(this.id, this.title, this.from, this.sender, this.body, this.seal, this.sign,
+  const MailTemplate(this.id, this.titleEn, this.fromEn, this.senderEn, this.bodyEn, this.seal, this.sign,
       {this.glyph, this.icon, this.c1 = 0xFFC9A96A, this.c2 = 0xFF5A3A1E});
+  String get title => ContentText.t('mail.$id.title', titleEn);
+  String get from => ContentText.t('mail.$id.from', fromEn);
+  String get sender => ContentText.t('mail.$id.sender', senderEn);
+  String get body => ContentText.t('mail.$id.body', bodyEn);
 }
 
 const mailTemplates = <String, MailTemplate>{
@@ -426,10 +440,11 @@ const welcomeMailGifts = [QReward('stones', 500), QReward('qi_gathering_pill', 1
 /// The F56 board fixture's cultivators (dev builds, `?board=F56`). Real ranks come from the server
 /// (app/services/leaderboard.dart, tool/supabase/002_leaderboards.sql).
 class RankSample {
-  final String name, title, sprite;
+  final String nameEn, title, sprite; // title: English (a TitleDef name)
   final int realm, level;
   final double power;
-  const RankSample(this.name, this.title, this.realm, this.level, this.power, this.sprite);
+  const RankSample(this.nameEn, this.title, this.realm, this.level, this.power, this.sprite);
+  String get name => ContentText.t('rankName.$nameEn', nameEn);
 }
 
 /// The F56 sample cultivators (names, titles, realms and power as on the board; power in game units, × Balance.unit).

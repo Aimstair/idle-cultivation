@@ -113,7 +113,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
               )),
               // Confirm Earth+ · Auto-salvage
               Positioned(left: 10, right: 10, top: 582, height: 44, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Pressable(
+                Flexible(child: Pressable(
                   sink: 0,
                   semantics: t.lfConfirmEarthLabel(_confirmEarth ? t.lfOn : t.lfOff),
                   onTap: () {
@@ -125,8 +125,9 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
                     Text(t.lfConfirmEarth, style: baloo(11.5, color: K.cream, height: 1.2)),
                     toggleArt(_confirmEarth, width: 40, height: 20),
                   ]),
-                ),
-                Pressable(
+                )),
+                const SizedBox(width: 6),
+                Flexible(child: Pressable(
                   sink: 0,
                   semantics: sim.autoSalvageUnlocked ? t.lfAutoSalvageLabel(g.state.autoSalvage['on'] == true ? t.lfOn : t.lfOff)
                       : t.lfAutoSalvageLockedLabel('${g.state.manualSalvages}', '$autoSalvageUnlockCount'),
@@ -146,7 +147,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
                           Text(t.lfAutoSalvageCount('${g.state.manualSalvages}', '$autoSalvageUnlockCount'),
                               style: baloo(11.5, color: K.tanDim2, height: 1.2)),
                         ], locked: true),
-                ),
+                )),
               ])),
               Positioned(left: 10, right: 10, top: 634, child: NoteBand(
                 width: 370,
@@ -211,7 +212,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
           border: Border.all(color: locked ? K.roseRim : K.goldRim, width: 1.5),
           boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
         ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
+        child: FitRow(children: [
           for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(width: 6), c],
         ]),
       );

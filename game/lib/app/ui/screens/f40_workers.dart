@@ -65,7 +65,7 @@ class F40Workers extends StatelessWidget {
     if (!v.open) {
       final last = v.slot == workerSlotDefs.length - 1;
       final d = workerSlotDefs[v.slot];
-      final realmName = '${d.realm < realms.length ? realms[d.realm].name : Balance.realmNames[d.realm]} ${d.level}';
+      final realmName = '${realmNameOf(d.realm)} ${d.level}';
       final realm = t.lfReachRealm(realmName);
       return Pressable(
         // the last row also opens with the Immortal Cave (a Shop · Featured offer, F50)
@@ -82,7 +82,7 @@ class F40Workers extends StatelessWidget {
             Text(last ? t.lfWorker4Desc : v.slot == 1 ? t.lfWorker2Desc : t.lfWorker3Desc, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: nunito(9, color: K.dim, height: 1.25)),
             const SizedBox(height: 2),
-            Row(children: [
+            FitRow(children: [
               mini(realm, color: K.goldEdge),
               if (last) ...[const SizedBox(width: 4), mini(t.lfOrImmortalCave, kind: MiniKind.gold)],
             ]),

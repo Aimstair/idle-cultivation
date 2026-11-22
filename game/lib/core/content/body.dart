@@ -4,7 +4,7 @@ part of '../data.dart';
 
 class BodyStageDef {
   final int index;
-  final String id, name, hanzi;
+  final String id, nameEn, hanzi;
   final double defMult; // applied when the stage is COMPLETED (02-Body)
   final double temperBonus; // Tempering bonus once the stage is completed (Silver Marrow on: +10%)
   /// Materials to break OUT of this stage into the next (layer 9 -> next stage 1). Board F05 (the
@@ -15,8 +15,9 @@ class BodyStageDef {
   /// Other bonuses once the stage is completed (02-Body "On completion"): Jade Flesh +10% Physical ATK,
   /// Golden Body +15% element resist (damage taken from monster hits).
   final double atkBonus, elemResist;
-  const BodyStageDef(this.index, this.id, this.name, this.hanzi, this.defMult, this.materials,
+  const BodyStageDef(this.index, this.id, this.nameEn, this.hanzi, this.defMult, this.materials,
       {this.temperBonus = 0, this.atkBonus = 0, this.elemResist = 0});
+  String get name => ContentText.t('body.$id.name', nameEn);
 
   /// BODY_BASE[S]: Tempering work of layer 1.
   double get base => Balance.bodyBase[index];
@@ -62,7 +63,7 @@ double temperRate(int s, int layer) =>
 
 // ---------------------------------------------------------------- exercises (02-Body "Training Exercises")
 class ExerciseDef {
-  final String id, name, icon;
+  final String id, nameEn, icon;
   final int unlockStage; // body stage index needed (-1 = Mortal Body)
   final double rate; // Tempering rate x
   /// Mastery bonus: def | hp | atk | spd (flat SPD) | lightningRes (tribulation lightning resist)
@@ -71,7 +72,8 @@ class ExerciseDef {
   /// A second mastery bonus (Shadow Footwork +0.2% Dodge, Golden Bell Cover +0.5% damage reduction 'dr').
   final String? stat2;
   final double perLevel2;
-  const ExerciseDef(this.id, this.name, this.icon, this.unlockStage, this.rate, this.stat, this.perLevel, {this.stat2, this.perLevel2 = 0});
+  const ExerciseDef(this.id, this.nameEn, this.icon, this.unlockStage, this.rate, this.stat, this.perLevel, {this.stat2, this.perLevel2 = 0});
+  String get name => ContentText.t('exercise.$id.name', nameEn);
 
   /// The bonus per mastery level on [s] (0 if the exercise doesn't train it).
   double per(String s) => (stat == s ? perLevel : 0) + (stat2 == s ? perLevel2 : 0);
@@ -105,10 +107,11 @@ double masteryXpToNext(int level) => 50 * math.pow(1.10, level).toDouble();
 
 // ---------------------------------------------------------------- baths (02-Body "Baths", 07-Alchemy)
 class BathDef {
-  final String id, name; // id = the item id of the bath
+  final String id, nameEn; // id = the item id of the bath
   final int unlockStage; // body stage index reached
   final double temperMult, masteryMult, seconds;
-  const BathDef(this.id, this.name, this.unlockStage, this.temperMult, this.masteryMult, this.seconds);
+  const BathDef(this.id, this.nameEn, this.unlockStage, this.temperMult, this.masteryMult, this.seconds);
+  String get name => ContentText.t('item.$id.name', nameEn); // the bath item's name
 }
 
 const baths = <String, BathDef>{

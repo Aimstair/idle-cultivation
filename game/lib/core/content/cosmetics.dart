@@ -11,21 +11,23 @@ enum CosmeticType { dye, robeSet, aura, trail, frame }
 enum CosmeticSource { free, jade, earned, event }
 
 class CosmeticDef {
-  final String id, name;
+  final String id, nameEn;
   final CosmeticType type;
   final CosmeticSource source;
   /// Jade price (source jade).
   final int jade;
   /// Short unlock line for earned / event items (F35 chips: "7 tribulations", "Lantern Fest.").
-  final String how;
+  final String howEn;
   /// The event-only "Never returns" tag.
   final bool neverReturns;
   /// Shipped in v1.0 (false = shown locked, e.g. the M3 Lantern Festival items).
   final bool live;
   /// Swatch / glow colours (F35 dye swatch and robe-icon filter, aura disc gradient).
   final List<int> colors;
-  const CosmeticDef(this.id, this.name, this.type, this.source,
-      {this.jade = 0, this.how = '', this.neverReturns = false, this.live = true, this.colors = const []});
+  const CosmeticDef(this.id, this.nameEn, this.type, this.source,
+      {this.jade = 0, String how = '', this.neverReturns = false, this.live = true, this.colors = const []}) : howEn = how;
+  String get name => ContentText.t('cosmetic.$id.name', nameEn);
+  String get how => howEn.isEmpty ? '' : ContentText.t('cosmetic.$id.how', howEn);
 }
 
 const cosmetics = <CosmeticDef>[
@@ -95,12 +97,13 @@ const voidBreakingRealm = 7;
 // ---------------------------------------------------------------- events (13-Sect-Events §2)
 
 class EventDef {
-  final String id, name, hanzi;
+  final String id, nameEn, hanzi;
   /// First day (UTC day index, dayIndex()) of the event; null = from the player's install day (test
   /// release: every tester gets the full two weeks).
   final int? startDay;
   final int days;
-  const EventDef(this.id, this.name, this.hanzi, {this.startDay, required this.days});
+  const EventDef(this.id, this.nameEn, this.hanzi, {this.startDay, required this.days});
+  String get name => ContentText.t('event.$id.name', nameEn);
 }
 
 /// The launch event: Opening of the Mountain Gate 开山大典, 2 weeks from launch day. The launch day comes

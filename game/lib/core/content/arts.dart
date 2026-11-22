@@ -4,7 +4,7 @@
 part of '../data.dart';
 
 class ArtDef {
-  final String id, name, icon;
+  final String id, nameEn, icon;
   final Elem element;
   final int tier;
   final double mult; // × ATK per hit (0 = no damage)
@@ -21,11 +21,14 @@ class ArtDef {
   /// Max Qi back) | hpCost ([value] of current HP paid on cast) | pierce (ignores [value] of DEF)
   final String? effect;
   final double chance, duration, value; // effect chance, seconds, strength (heal/shield share, DEF buff, poison ATK/s)
-  final String source, desc;
+  final String sourceEn, descEn;
   final bool m2; // M2 art (v1.0): its source boss or dungeon is in the M2 world content
-  const ArtDef(this.id, this.name, this.element, this.tier, this.mult, this.qiCost, this.cooldown,
-      {this.hits = 1, this.effect, this.chance = 1, this.duration = 0, this.value = 0, required this.source, required this.desc, this.m2 = false})
-      : icon = 'items/techniques/art_$id';
+  const ArtDef(this.id, this.nameEn, this.element, this.tier, this.mult, this.qiCost, this.cooldown,
+      {this.hits = 1, this.effect, this.chance = 1, this.duration = 0, this.value = 0, required String source, required String desc, this.m2 = false})
+      : icon = 'items/techniques/art_$id', sourceEn = source, descEn = desc;
+  String get name => ContentText.t('art.$id.name', nameEn);
+  String get source => ContentText.t('art.$id.source', sourceEn);
+  String get desc => ContentText.t('art.$id.desc', descEn);
   /// M0 field kept for the app.
   double get rootChance => effect == 'root' ? chance : 0;
   bool get support => effect == 'heal' || effect == 'shield' || effect == 'defBuff';

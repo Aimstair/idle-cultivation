@@ -41,7 +41,7 @@ Future<void> showRegionInfo(BuildContext context, GameController g, int region) 
     final t = L10n.of(c);
     final sim = g.sim;
     final vm = MapVm(g);
-    final band = r.band.split('–').map((id) => realms.firstWhere((x) => x.id == id, orElse: () => realms.first).name).join(' – ');
+    final band = r.bandEn.split('–').map((id) => realms.firstWhere((x) => x.id == id, orElse: () => realms.first).name).join(' – ');
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         Seal(r.seal, size: 34, fontSize: 13),
@@ -85,7 +85,7 @@ Future<void> showRegionInfo(BuildContext context, GameController g, int region) 
             const SizedBox(width: 8),
             Expanded(child: St(d.name, size: 13)),
             St.thin(sim.dungeonUnlocked(d.id) ? t.mpDungeonEntries('${sim.dungeonEntriesLeft(d.id)}', '$dungeonFreeEntries')
-                : '${realms[d.unlockRealm].id} 1', size: 10.5, color: K.goldEdge),
+                : '${realmAbbr(d.unlockRealm)} 1', size: 10.5, color: K.goldEdge),
           ]);
         }),
       ],

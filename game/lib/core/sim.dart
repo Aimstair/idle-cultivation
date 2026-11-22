@@ -216,7 +216,7 @@ class Sim {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
-          notice('resume', 'Back to battle');
+          notice('resume', ct('n.backToBattle', 'Back to battle'));
         }
       case Activity.train:
         _vesselHp(temperNow, bodyUnlocked, dt);
@@ -225,7 +225,7 @@ class Sim {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
           respawnTimer = 0.6;
-          notice('resume', 'Back to battle');
+          notice('resume', ct('n.backToBattle', 'Back to battle'));
         }
       case Activity.battle:
         _vesselQi(qiRateNow * baseRegen, false, dt);
@@ -291,7 +291,7 @@ class Sim {
     if (!s.giftedFoundationPill && s.realm == 2 && s.level == 9) {
       s.giftedFoundationPill = true;
       addItem('foundation_pill', count: 1);
-      notice('gift', 'Elder\'s gift', {'gains': {'foundation_pill': 1}, 'detail': 'Elder\'s gift: a Foundation Pill'});
+      notice('gift', ct('n.eldersGift', "Elder's gift"), {'gains': {'foundation_pill': 1}, 'detail': ct('n.eldersGiftDetail', "Elder's gift: a {item}", {'item': items['foundation_pill']!.name})});
     }
   }
 }

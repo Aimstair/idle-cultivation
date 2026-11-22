@@ -4,7 +4,7 @@
 part of '../data.dart';
 
 class TribulationDef {
-  final String id, numeral, name;
+  final String id, numeral, nameEn;
   final int intoRealm; // realm index entered when it is cleared
   final int strikes;
   final double lastStrikeMult; // the last strike's damage multiplier (II: x2)
@@ -22,7 +22,7 @@ class TribulationDef {
   final int intendedStage, intendedLayer;
   final double recGearDef;
   final int essence, jade; // first-clear rewards: Thunder Essence xN, Jade
-  final String? title;
+  final String? title; // English: the save keeps it (s.titles); show it with titleText()
   /// Tribulation III: from strike [paralysisFrom] on (1-based; 0 = none) every strike leaves Paralysis,
   /// x[paralysisHeal] healing (pills and base regen) until the end of the fight.
   final int paralysisFrom;
@@ -33,11 +33,12 @@ class TribulationDef {
   final bool mirror;
   final double mirrorShare;
   final int phases;
-  const TribulationDef({required this.id, required this.numeral, required this.name, required this.intoRealm,
+  const TribulationDef({required this.id, required this.numeral, required String name, required this.intoRealm,
       this.strikes = 0, this.lastStrikeMult = 1, this.recHp = 0, this.recResist = 0, this.strikeShare = 0,
       this.intendedStage = 0, this.intendedLayer = 1, this.recGearDef = 0, required this.essence,
       required this.jade, this.title, this.paralysisFrom = 0, this.paralysisHeal = 1, this.mirror = false,
-      this.mirrorShare = 0.9, this.phases = 1});
+      this.mirrorShare = 0.9, this.phases = 1}) : nameEn = name;
+  String get name => ContentText.t('trib.$id.name', nameEn);
 
   bool get lightning => !mirror;
 

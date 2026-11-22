@@ -66,13 +66,13 @@ class ActionPlaque extends StatelessWidget {
             onTap: onTap,
             sink: 4,
             semantics: semantics,
-            child: FrameBox(off ? Frame.btnOff : Frame.btnRed, width: width, height: height, child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
+            child: FrameBox(off ? Frame.btnOff : Frame.btnRed, width: width, height: height, child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: FitRow(alignment: Alignment.center, children: [
               Opacity(opacity: off ? .85 : 1, child: Text(glyph, style: brush(glyphSize, color: off ? const Color(0xFFE9E2F0) : K.goldEdge)
                   .copyWith(shadows: [const Shadow(blurRadius: 2, color: K.rose), Shadow(offset: const Offset(0, 2), color: off ? K.rose : K.lacInk)]))),
               SizedBox(width: glyphGap + 6),
               label,
               ?extra,
-            ]))),
+            ])))),
           )),
         ]),
       );

@@ -9,17 +9,19 @@ enum ItemKind { sword, robe, bracers, boots, material, pill, talisman, ring, pen
 
 enum Rarity { mortal, spirit, earth, heaven, immortal }
 
-const rarityNames = ['Mortal', 'Spirit', 'Earth', 'Heaven', 'Immortal'];
+const rarityNames = TrList('rarity', ['Mortal', 'Spirit', 'Earth', 'Heaven', 'Immortal']);
 
 class ItemDef {
-  final String id, name, icon;
+  final String id, nameEn, icon;
   final ItemKind kind;
   final int tier; // gear tier T1-T3 (0 for non-gear); sets the realm requirement
   final String? swordType; // jian | saber | great | twin | legendary
-  final String desc; // the doc's effect line (pills, special materials)
+  final String descEn; // the doc's effect line (pills, special materials)
   final double hpPct, qiPct; // restoration pills: share of Max HP / Max Qi restored
-  const ItemDef(this.id, this.name, this.icon, this.kind,
-      {this.tier = 0, this.swordType, this.desc = '', this.hpPct = 0, this.qiPct = 0});
+  const ItemDef(this.id, this.nameEn, this.icon, this.kind,
+      {this.tier = 0, this.swordType, String desc = '', this.hpPct = 0, this.qiPct = 0}) : descEn = desc;
+  String get name => ContentText.t('item.$id.name', nameEn);
+  String get desc => descEn.isEmpty ? '' : ContentText.t('item.$id.desc', descEn);
   bool get isGear => gearSlots.contains(kind);
   bool get stacks => kind == ItemKind.material || kind == ItemKind.pill;
   bool get isAccessory => kind == ItemKind.talisman || kind == ItemKind.ring || kind == ItemKind.pendant;
@@ -158,19 +160,19 @@ const items = <String, ItemDef>{
 const gearSlots = [ItemKind.sword, ItemKind.robe, ItemKind.bracers, ItemKind.boots, ItemKind.talisman, ItemKind.ring, ItemKind.pendant];
 const armorSlots = [ItemKind.robe, ItemKind.bracers, ItemKind.boots];
 const accessorySlots = [ItemKind.talisman, ItemKind.ring, ItemKind.pendant];
-const gearKindNames = {
+const gearKindNames = TrMap('gearKind', {
   ItemKind.sword: 'Sword', ItemKind.robe: 'Robe', ItemKind.bracers: 'Bracers', ItemKind.boots: 'Boots',
   ItemKind.talisman: 'Talisman', ItemKind.ring: 'Ring', ItemKind.pendant: 'Pendant',
-};
-const swordTypeNames = {'jian': 'Jian', 'saber': 'Saber', 'great': 'Greatsword', 'twin': 'Twin Swords', 'flying': 'Flying Sword',
-  'legendary': 'Legendary'};
+});
+const swordTypeNames = TrMap('swordType', {'jian': 'Jian', 'saber': 'Saber', 'great': 'Greatsword', 'twin': 'Twin Swords', 'flying': 'Flying Sword',
+  'legendary': 'Legendary'});
 /// Type traits (05-Equipment "Types"; the Saber's grows +5% per tier: "+30% Crit Dmg" at T3 on F53).
 String swordTrait(String type, int tier) => switch (type) {
-      'jian' => '+1 affix slot',
-      'saber' => '+${20 + 5 * (tier - 1)}% Crit Dmg',
-      'great' => '+15% Damage, −10% SPD',
-      'twin' => '25% chance of an extra hit for 50% damage, +5% SPD',
-      'flying' => '+2% of Max Qi per hit · Flying Sword art +30%',
+      'jian' => ct('trait.jian', '+1 affix slot'),
+      'saber' => ct('trait.saber', '+{pct}% Crit Dmg', {'pct': 20 + 5 * (tier - 1)}),
+      'great' => ct('trait.great', '+15% Damage, −10% SPD'),
+      'twin' => ct('trait.twin', '25% chance of an extra hit for 50% damage, +5% SPD'),
+      'flying' => ct('trait.flying', '+2% of Max Qi per hit · Flying Sword art +30%'),
       _ => '',
     };
 

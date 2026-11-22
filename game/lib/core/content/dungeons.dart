@@ -24,7 +24,7 @@ class DungeonDrop {
 }
 
 class DungeonDef {
-  final String id, name, bg, island;
+  final String id, nameEn, bg, island;
   final int n, region, unlockRealm;
   final List<Elem> elements;
   final List<String> pool; // wave monsters
@@ -54,12 +54,13 @@ class DungeonDef {
   /// Random manuals a clear can teach (D2: Metal-weighted), [manualChance] per clear ([manualChanceV] at Tier V).
   final List<String> manuals;
   final double manualChance, manualChanceV;
-  const DungeonDef({required this.id, required this.name, required this.bg, required this.island, required this.n, required this.region,
+  const DungeonDef({required this.id, required String name, required this.bg, required this.island, required this.n, required this.region,
       required this.unlockRealm, required this.elements, required this.pool, required this.miniBoss, required this.boss, required this.tiers,
       required this.stones, this.ores = const [], this.oreMin = 0, this.oreMax = 0, this.crystalMin = 0, this.crystalMax = 0,
       this.refiningMin = 0, this.refiningMax = 0, this.gearTier = 0, this.gateDungeon, this.gateTier = 1, this.drops = const [],
       this.swordTiers = const [], this.flyingShare = 0, this.firstClearItem = 'spirit_pearl', this.tierVArt, this.legendary = false,
-      this.manuals = const [], this.manualChance = 0, this.manualChanceV = 0});
+      this.manuals = const [], this.manualChance = 0, this.manualChanceV = 0}) : nameEn = name;
+  String get name => ContentText.t('dungeon.$id.name', nameEn);
 
   /// D1 keeps its own table; D2 and D3 read [drops].
   bool get tabled => drops.isNotEmpty;
@@ -158,13 +159,16 @@ const dungeonRarityWeights = [0.0, 28.0, 20.0, 3.8, 0.2];
 
 // ---- weekly modifiers (rotate Monday, all dungeons)
 class DungeonModifier {
-  final String id, name, effect, bonus;
+  final String id, nameEn, effectEn, bonusEn;
   final double atk, def, spd; // monster multipliers
   final int extraMonsters;
   final double materials, stones, cores; // reward bonuses
   final int bossRolls;
-  const DungeonModifier(this.id, this.name, this.effect, this.bonus,
+  const DungeonModifier(this.id, this.nameEn, this.effectEn, this.bonusEn,
       {this.atk = 1, this.def = 1, this.spd = 1, this.extraMonsters = 0, this.materials = 1, this.stones = 1, this.cores = 1, this.bossRolls = 0});
+  String get name => ContentText.t('dmod.$id.name', nameEn);
+  String get effect => ContentText.t('dmod.$id.effect', effectEn);
+  String get bonus => ContentText.t('dmod.$id.bonus', bonusEn);
 }
 
 const dungeonModifiers = <DungeonModifier>[

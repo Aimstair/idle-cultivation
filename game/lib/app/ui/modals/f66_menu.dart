@@ -103,7 +103,7 @@ class F66Menu extends StatelessWidget {
                 if (vm.nameHanzi.isNotEmpty) ...[Text(vm.nameHanzi, style: brush(15)), const SizedBox(width: 6)],
                 Flexible(child: St(s.name, size: 12.5)),
                 const SizedBox(width: 6),
-                St.thin('${Balance.realmIds[s.realm]} ${s.level}', size: 11, color: K.goldEdge),
+                St.thin('${realmAbbr(s.realm)} ${s.level}', size: 11, color: K.goldEdge),
               ]),
               const SizedBox(height: 3),
               Text(t.muLocalSave, maxLines: 1, style: nunito(10.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.1)),

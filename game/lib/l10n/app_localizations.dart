@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -91,7 +92,10 @@ abstract class L10n {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('zh'),
+  ];
 
   /// F00 launch wordmark (the game's name)
   ///
@@ -12369,6 +12373,12 @@ abstract class L10n {
   /// **'Trial Tower'**
   String get twTitle;
 
+  /// F19 Trial Tower progress rail: the player marker (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'You, floor {floor}'**
+  String twYouFloor(String floor);
+
   /// F19 reset pill
   ///
   /// In en, this message translates to:
@@ -14592,7 +14602,7 @@ abstract class L10n {
   /// Credits
   ///
   /// In en, this message translates to:
-  /// **'Fonts: Baloo 2, Nunito and Ma Shan Zheng, under the SIL Open Font License.'**
+  /// **'Fonts: Baloo 2, Nunito, Ma Shan Zheng, Noto Sans SC and ZCOOL KuaiLe, under the SIL Open Font License.'**
   String get crFonts;
 
   /// Credits button: the licences page
@@ -14966,7 +14976,7 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_L10nDelegate old) => false;
@@ -14977,6 +14987,8 @@ L10n lookupL10n(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return L10nEn();
+    case 'zh':
+      return L10nZh();
   }
 
   throw FlutterError(

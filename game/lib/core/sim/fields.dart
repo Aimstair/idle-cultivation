@@ -48,9 +48,9 @@ extension SimFields on Sim {
   /// Why plot [i] can't be bought, or null (the price only shows after a tap: no affordability hint).
   String? buyPlotBlock(int i) {
     final d = fieldPlots[i];
-    if (fields.plots[i].owned) return 'Owned';
-    if (farmingLevel < d.level) return 'Needs Farming ${d.level}';
-    if (s.stones < d.price) return 'Not enough Spirit Stones';
+    if (fields.plots[i].owned) return ct('why.owned', 'Owned');
+    if (farmingLevel < d.level) return ct('why.needsFarming', 'Needs Farming {lv}', {'lv': d.level});
+    if (s.stones < d.price) return ct('why.noStones', 'Not enough Spirit Stones');
     return null;
   }
 
@@ -72,11 +72,11 @@ extension SimFields on Sim {
   String? plantBlock(int i, String herb) {
     final h = herbDef(herb);
     final p = fields.plots[i];
-    if (h == null) return 'Unknown seed';
-    if (!p.owned) return 'Locked';
-    if (!p.empty) return 'Occupied';
-    if (farmingLevel < h.level) return 'Needs Farming ${h.level}';
-    if (count(h.seed) <= 0) return 'No ${items[h.seed]!.name}s left';
+    if (h == null) return ct('why.unknownSeed', 'Unknown seed');
+    if (!p.owned) return ct('why.locked', 'Locked');
+    if (!p.empty) return ct('why.occupied', 'Occupied');
+    if (farmingLevel < h.level) return ct('why.needsFarming', 'Needs Farming {lv}', {'lv': h.level});
+    if (count(h.seed) <= 0) return ct('why.noSeeds', 'No {seed} left', {'seed': items[h.seed]!.name});
     return null;
   }
 
@@ -171,12 +171,12 @@ extension SimFields on Sim {
 
   String? soilBlock(int i) {
     final n = nextSoil(i);
-    if (n == null) return 'Best soil';
-    if (!fields.plots[i].owned) return 'Locked';
-    if (farmingLevel < n.level) return 'Needs Farming ${n.level}';
-    if (s.stones < n.stones) return 'Not enough Spirit Stones';
+    if (n == null) return ct('why.bestSoil', 'Best soil');
+    if (!fields.plots[i].owned) return ct('why.locked', 'Locked');
+    if (farmingLevel < n.level) return ct('why.needsFarming', 'Needs Farming {lv}', {'lv': n.level});
+    if (s.stones < n.stones) return ct('why.noStones', 'Not enough Spirit Stones');
     for (final e in n.items.entries) {
-      if (count(e.key) < e.value) return 'Needs ${petMaterialName(e.key)} ×${e.value}';
+      if (count(e.key) < e.value) return ct('why.needsItem', 'Needs {item} ×{n}', {'item': petMaterialName(e.key), 'n': e.value});
     }
     return null;
   }
@@ -327,7 +327,7 @@ extension SimFields on Sim {
     if (planted.isEmpty || fields.ripeNoticed) return;
     if (planted.every((p) => p.ready)) {
       fields.ripeNoticed = true;
-      notice('fieldsReady', 'Fields are ripe');
+      notice('fieldsReady', ct('n.fieldsRipe', 'Fields are ripe'));
     }
   }
 

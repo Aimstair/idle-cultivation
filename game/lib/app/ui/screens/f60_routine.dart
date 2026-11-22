@@ -130,11 +130,11 @@ class _F60RoutineState extends State<F60Routine> {
                 child: toggleArt(def.loop, width: 58, height: 30),
               ),
               const SizedBox(width: 10),
-              Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Shrink(Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 St.thin(t.lfRepeatFrom1, size: 13),
                 const SizedBox(height: 1),
                 Text(def.loop ? t.lfLoopOn : t.lfLoopOff, style: nunito(10.5, color: K.dim, height: 1.1)),
-              ]),
+              ]), flex: 3),
               const Spacer(),
               _chip(Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.lfUpkeepPerLoop} · '),

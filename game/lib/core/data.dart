@@ -5,6 +5,8 @@
 
 import 'dart:math' as math;
 
+part 'content/text.dart';
+part 'content/strings.dart';
 part 'content/realms.dart';
 part 'content/body.dart';
 part 'balance/vessel.dart';

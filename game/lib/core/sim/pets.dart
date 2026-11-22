@@ -347,7 +347,8 @@ extension SimPets on Sim {
     p.stage++;
     p.xp = 0;
     emit('petEvolved', {'id': id, 'stage': p.stage, 'name': petDef(id)!.name(p.stage)});
-    notice('petEvolved', '${petDef(id)!.name(p.stage)} evolved', {'detail': '${petDef(id)!.name(p.stage - 1)} evolved into ${petDef(id)!.name(p.stage)}'});
+    notice('petEvolved', ct('n.petEvolved', '{pet} evolved', {'pet': petDef(id)!.name(p.stage)}),
+        {'detail': ct('n.petEvolvedDetail', '{from} evolved into {to}', {'from': petDef(id)!.name(p.stage - 1), 'to': petDef(id)!.name(p.stage)})});
     return true;
   }
 
@@ -371,9 +372,9 @@ extension SimPets on Sim {
       r = 'cores';
     }
     emit('petGained', {'id': id, 'how': r});
-    notice('pet', r == 'new' ? 'New pet: ${d.name(1)}' : r == 'bond' ? '${d.name(1)} · Bond ${have!.bond}' : '', {
+    notice('pet', r == 'new' ? ct('n.newPet', 'New pet: {pet}', {'pet': d.name(1)}) : r == 'bond' ? ct('n.petBond', '{pet} · Bond {n}', {'pet': d.name(1), 'n': have!.bond}) : '', {
       if (r == 'cores' && items.containsKey('beast_core_t${d.tier}')) 'gains': {'beast_core_t${d.tier}': petDuplicateCores},
-      if (r == 'cores') 'detail': '${d.name(1)} · +$petDuplicateCores Beast Cores',
+      if (r == 'cores') 'detail': ct('n.petCores', '{pet} · +{n} Beast Cores', {'pet': d.name(1), 'n': petDuplicateCores}),
     });
     return r;
   }

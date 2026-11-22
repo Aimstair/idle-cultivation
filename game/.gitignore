@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Chinese font sources (downloaded by tool/build_assets.py --fonts; the subsets in assets/fonts/ are committed)
+/assets/fonts/src/NotoSansSC*
+/assets/fonts/src/ZCOOLKuaiLe*
+# translators' working files (py tool/l10n.py todo)
+/l10n/todo_*.json

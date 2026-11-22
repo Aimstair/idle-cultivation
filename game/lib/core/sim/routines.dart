@@ -22,17 +22,17 @@ const routineBattleMaxSeconds = 3600.0;
 
 /// The three presets of F60 / 14-UI-Tutorial §2.6. Locations default to where you are / your best ground.
 RoutineDef routinePreset(String id, {double retreat = retreatDefault}) => switch (id) {
-      'grind' => RoutineDef('Grind & Grow', [
+      'grind' => RoutineDef(ct('routine.grind', 'Grind & Grow'), [
           RoutineStep(Activity.battle.index, 'hpBelow', v: retreat),
           RoutineStep(Activity.train.index, 'hpFull'),
           RoutineStep(Activity.meditate.index, 'minutes', v: 60),
         ]),
-      'body' => RoutineDef('Body Focus', [
+      'body' => RoutineDef(ct('routine.body', 'Body Focus'), [
           RoutineStep(Activity.battle.index, 'hpBelow', v: retreat),
           RoutineStep(Activity.train.index, 'hpFull'),
           RoutineStep(Activity.train.index, 'minutes', v: 120),
         ]),
-      'pure' => RoutineDef('Pure Cultivation', [
+      'pure' => RoutineDef(ct('routine.pure', 'Pure Cultivation'), [
           RoutineStep(Activity.meditate.index, 'qiFull'),
           RoutineStep(Activity.train.index, 'hpFull'),
         ]),
@@ -105,18 +105,25 @@ extension SimRoutines on Sim {
     final parts = <String>[];
     for (final st in def.steps) {
       final act = Activity.values[st.act];
-      final verb = switch (act) { Activity.battle => 'fight', Activity.train => 'train', Activity.meditate => 'meditate' };
       final where = routineStepPlace(st);
       final until = switch (st.until) {
-        'hpBelow' => 'until HP < ${(st.v * 100).round()}%',
-        'hpFull' => 'until HP is full',
-        'qiFull' => 'until Qi is full',
-        _ => st.v >= 60 && st.v % 60 == 0 ? 'for ${(st.v / 60).round()} h' : 'for ${st.v.round()} min',
+        'hpBelow' => ct('routine.untilHpBelow', 'until HP < {pct}%', {'pct': (st.v * 100).round()}),
+        'hpFull' => ct('routine.untilHpFull', 'until HP is full'),
+        'qiFull' => ct('routine.untilQiFull', 'until Qi is full'),
+        _ => st.v >= 60 && st.v % 60 == 0
+            ? ct('routine.forHours', 'for {n} h', {'n': (st.v / 60).round()})
+            : ct('routine.forMinutes', 'for {n} min', {'n': st.v.round()}),
       };
-      parts.add('$verb ${act == Activity.battle ? 'in' : 'at'} $where $until');
+      final args = {'where': where, 'until': until};
+      parts.add(switch (act) {
+        Activity.battle => ct('routine.stepFight', 'fight in {where} {until}', args),
+        Activity.train => ct('routine.stepTrain', 'train at {where} {until}', args),
+        Activity.meditate => ct('routine.stepMeditate', 'meditate at {where} {until}', args),
+      });
     }
-    final s0 = parts.join(', then ');
-    return '${s0[0].toUpperCase()}${s0.substring(1)}.${def.loop ? ' Repeat.' : ''}';
+    final s0 = parts.join(ct('routine.then', ', then '));
+    final line = ct('routine.summary', '{steps}.', {'steps': '${s0[0].toUpperCase()}${s0.substring(1)}'});
+    return def.loop ? ct('routine.summaryRepeat', '{line} Repeat.', {'line': line}) : line;
   }
 
   /// "Thunder Peak · Zone 2", "Ember Hot Springs" (the step's location, or where it would go).
@@ -124,7 +131,7 @@ extension SimRoutines on Sim {
     final act = Activity.values[st.act];
     if (act == Activity.battle) {
       final (m, z) = _routineBattleWhere(st);
-      return '${maps[m].name} · Zone ${z + 1}';
+      return ct('place.mapZone', '{map} · Zone {n}', {'map': maps[m].name, 'n': z + 1});
     }
     return groundById(_routineGround(st, act)).name;
   }

@@ -316,7 +316,7 @@ class _F42AlchemyState extends State<F42Alchemy> {
             const SizedBox(height: 2),
             St.thin(t.lfSuccess.toUpperCase(), size: 9, color: K.muted, spacing: 1),
             const SizedBox(height: 2),
-            Text(_twoLines(sources), textAlign: TextAlign.center, style: nunito(8.5, color: K.dim, height: 1.1)),
+            Text(_twoLines(sources), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: nunito(8.5, color: K.dim, height: 1.1)),
           ])),
         ]),
         const SizedBox(height: 4),

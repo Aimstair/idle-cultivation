@@ -339,7 +339,7 @@ class NoteBand extends StatelessWidget {
         height: height,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: ShrinkBox(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (label != null || row.isNotEmpty)
               SizedBox(height: 18, child: Row(children: [
                 if (label != null) ...[St.thin(label!.toUpperCase(), size: 9.5, color: K.muted, spacing: 1), const SizedBox(width: 6)],
@@ -351,7 +351,7 @@ class NoteBand extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(child: RichLineLite(text, style: nunito(11, color: K.muted, height: 13.5 / 11))),
             ]),
-          ]),
+          ])),
         ),
       );
 }
@@ -409,7 +409,7 @@ Widget mini(String text, {MiniKind kind = MiniKind.plain, Widget? icon, Widget? 
       border: Border.all(color: border, width: 1.5),
       boxShadow: glow,
     ),
-    child: Row(mainAxisSize: MainAxisSize.min, children: [
+    child: FitRow(children: [
       if (icon != null) ...[icon, SizedBox(width: gap)],
       Text(text, maxLines: 1, softWrap: false, style: baloo(size, color: color ?? fg, height: 1.2)),
       if (trailing != null) ...[SizedBox(width: gap), trailing],

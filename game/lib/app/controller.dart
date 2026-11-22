@@ -15,6 +15,7 @@ import 'audio.dart';
 import 'env.dart';
 import 'play_view.dart';
 import 'ui/modals/toast_center.dart' show SealToast, ToastTier;
+import 'services/locale.dart' show loadCurrentContentText;
 import 'services/prefs.dart';
 import 'services/save_store.dart';
 import 'ui/kit/monster_art.dart';
@@ -90,6 +91,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       Telemetry.nonFatal(e, st, 'save storage open');
     }
     await AppPrefs.i.load(demo: demo != null); // device settings (services/prefs.dart)
+    await loadCurrentContentText(); // the game data's names in the player's language (services/locale.dart)
     if (demo != null) {
       _demo(demo);
       // `&female=1`: the board state with Lin Yue's female sprites (store screenshots, tools/store/)

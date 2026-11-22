@@ -104,7 +104,7 @@ extension SimForge on Sim {
     // roll with the worker RNG so offline crafting replays exactly
     final main = s.rng;
     s.rng = Rng(rng.nextInt());
-    final g = makeGear(r.id, rarity, ilvl: forgeItemLevel, src: 'Forged');
+    final g = makeGear(r.id, rarity, ilvl: forgeItemLevel, src: ct('src.forged', 'Forged'));
     if (skillLevel('forging') >= forgeSmithLevel && !items[r.id]!.isAccessory && rng.chance(forgeSmithAffixChance)) {
       final extra = rollAffixes(items[r.id]!, Rarity.values[math.min(4, ri + 1)]);
       for (final e in extra.entries) {
@@ -115,7 +115,7 @@ extension SimForge on Sim {
       }
     }
     s.rng = main;
-    final it = addItem(r.id, rarity: rarity, stats: g.stats, affixes: g.affixes, ilvl: forgeItemLevel, src: 'Forged');
+    final it = addItem(r.id, rarity: rarity, stats: g.stats, affixes: g.affixes, ilvl: forgeItemLevel, src: ct('src.forged', 'Forged'));
     _logOut('forging', r.id, 1);
     _gainSkillXp('forging', r.xp);
     emit('forged', {'slot': slot, 'id': r.id, 'uid': it?.uid, 'r': ri});
@@ -170,20 +170,20 @@ extension SimForge on Sim {
 
   ReforgeQuote reforgeQuote(int uid, String key) {
     final it = itemByUid(uid);
-    if (it == null || !it.isGear) return ReforgeQuote(key, 0, const [0, 0], 0, 0, 0, 'Not gear');
+    if (it == null || !it.isGear) return ReforgeQuote(key, 0, const [0, 0], 0, 0, 0, ct('why.notGear', 'Not gear'));
     final t = math.max(1, it.def.tier);
     final stones = reforgeStones(it);
     final xp = forgeXpReforge * t;
     final has = it.def.isAccessory ? it.stats.containsKey(key) : it.affixes.containsKey(key);
     String? blocked;
     if (!reforgeUnlocked) {
-      blocked = 'The Forge opens at Foundation Establishment 1';
+      blocked = ct('why.forgeOpens', 'The Forge opens at {realm} {lv}', {'realm': realmNameOf(3), 'lv': 1});
     } else if (!has) {
-      blocked = 'No such stat';
+      blocked = ct('why.noSuchStat', 'No such stat');
     } else if (count('dao_pattern_stone') < reforgeDao) {
-      blocked = 'Needs a Dao Pattern Stone';
+      blocked = ct('why.needsDaoStone', 'Needs a Dao Pattern Stone');
     } else if (s.stones < stones) {
-      blocked = 'Not enough Spirit Stones';
+      blocked = ct('why.noStones', 'Not enough Spirit Stones');
     }
     final v = (it.def.isAccessory ? it.stats[key] : it.affixes[key]) ?? 0;
     return ReforgeQuote(key, v, has ? reforgeRange(it, key.split('.').first) : const [0, 0], reforgeDao, stones.toDouble(), xp, blocked);

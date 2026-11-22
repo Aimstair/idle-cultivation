@@ -368,7 +368,7 @@ class _F44State extends State<F44Fields> {
           mini(fmtCount(sim.count(h.id).toDouble()), kind: MiniKind.gold, height: 20, icon: KitImage(Art.ui(items[h.id]!.icon), width: 16, height: 16)),
         ],
         const Spacer(),
-        Text(t.fdNeverWither, style: nunito(9, color: K.dim)),
+        Shrink(Text(t.fdNeverWither, style: nunito(9, color: K.dim)), alignment: Alignment.centerRight),
       ]),
     );
   }
