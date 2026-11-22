@@ -17,6 +17,13 @@ const spriteAspect = <String, double>{
   'm07_lizard': 1.495, 'm07_mud': 1.341, 'm07_spore': 0.955, 'm07_toad': 1.442, 'm07_troll': 1.567, 'm07_venomfrog': 1.185,
   'm08_bats': 1.561, 'm08_bear': 0.758, 'm08_frostwolf': 1.5, 'm08_icegolem': 1.345, 'm08_qilin': 0.658, 'm08_snowwraith': 0.665,
   'm08_witch': 0.66,
+  // M2 world (maps 9-17, D2, D3): the sprites delivered so far; the rest draw stand-ins (kit/monster_art.dart)
+  'd2_tombguard': 1.51, 'm09_beetle': 1.48, 'm09_djinn': 0.61, 'm09_raider': 1.33, 'm09_sandflies': 1.52, 'm09_scorpion': 1.36,
+  'm09_sunlizard': 1.43, 'm09_wyrm': 1.37, 'm10_boneprient': 0.665, 'm10_corpse': 0.662, 'm10_ghost': 0.66, 'm10_tombgolem': 1.36,
+  'm10_yinpuppet': 1.5, 'm11_coralgolem': 1.35, 'm11_jelly': 1.43, 'm11_kraken': 1.52, 'm11_pirate': 1.44, 'm11_shark': 1.53,
+  'm11_siren': 0.67, 'm12_crane': 1.51, 'm12_eagles': 1.12, 'm12_griffin': 1.5, 'm12_peakguard': 1.49, 'm12_windblade': 1.11,
+  'm13_magmahound': 1.39, 'm13_salamander': 1.51, 'm14_sovereign': 1.48, 'm14_stag': 1.34, 'm15_crawler': 1.49, 'm15_moths': 1.45,
+  'm15_voidsentinel': 1.17, 'm16_leviathan': 1.49, 'm17_vanguard': 1.22,
 };
 
 /// The sprite's rect inside a round window of [size] (boards: hawk 90 x 137 at -7, -41 in a 32 px disc;

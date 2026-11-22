@@ -320,7 +320,7 @@ class _F15StageState extends State<F15Stage> {
     final dph = vm.fx?.dph ?? (est == null ? '—' : est.dropsPerHour.round().toString());
     final tier = zone.tier;
     final drops = <(String, String, String)>[
-      ('kit/rarity/rarity_earth', 'items/armor/bracers_t${math.min(tier, 3)}', t.mpGearTier('$tier')),
+      ('kit/rarity/rarity_earth', 'items/armor/bracers_t${math.min(tier, maxGearTier)}', t.mpGearTier('$tier')),
       ('kit/rarity/rarity_spirit', items[beastCoreByTier[m.tier]]!.icon, items[beastCoreByTier[m.tier]]!.name),
       for (final id in m.materials.keys.take(2)) ('kit/rarity/rarity_mortal', items[id]!.icon, items[id]!.name),
     ];
@@ -357,12 +357,12 @@ class _F15StageState extends State<F15Stage> {
                     Positioned.fill(child: KitImage(Art.ui(d.$1))),
                     Positioned(left: 6, top: 6, width: 24, height: 24, child: KitImage(Art.ui(d.$2))),
                   ]))),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 4), // 4 px: a 4-digit stone count (SF 2000/kill) still fits
                 ],
                 const Spacer(),
                 KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18),
                 const SizedBox(width: 3),
-                St.thin(fmtNum(stones), size: 11),
+                Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(fmtNum(stones), size: 11))),
               ]),
               const SizedBox(height: 7),
               DefaultTextStyle(

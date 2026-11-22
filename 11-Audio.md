@@ -76,6 +76,8 @@ Played quietly under the hub music at a Cultivation Ground (and under battle on 
 | `amb_ice` | Cold wind, creaking ice, faint chimes | Glacial Cave of Stillness |
 | `amb_eerie` | Low hum, whispers-like wind (no words), distant bells | Ruined Hall, Yin Spirit Altar, Void Rift Edge |
 
+*v1.0 world (2026-11, `GameAudio.groundBeds` / `mapBeds`):* maps 9 Crimson Desert and 13 Scorched Volcano, 17 Demon Border and the Sunscorch Dunes / Demon-Slaying Wall grounds use `amb_fire`; map 10 and 15 `amb_eerie`; maps 11 and 16 and the Tidal Reef Platform `amb_lake_night`; map 12 `amb_storm`; map 14 `amb_bamboo`. The night hub music plays at Yin Spirit Altar and Starlight Observatory. No new beds were made: the desert, sea and war beds reuse the nearest one.
+
 ## 4. Sound effects (~75)
 
 Short, punchy, mono. ElevenLabs prompts: describe the sound plainly, say the length. Generate 3–4, keep the best. Element hits are the most-heard SFX in the game: make them pleasant at 6–12 per minute.

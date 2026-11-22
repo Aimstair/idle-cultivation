@@ -104,6 +104,13 @@ Modifiers are shown on the entry screen. The rewards bonus applies to sweeps too
 | Spirit Stones | ~15 min of T4 income |
 | Exclusive (Tier V) | Rare-rarity egg guaranteed on first clear |
 
+**D2 and D3 as built (v1.0, 2026-11; `game/lib/core/content/dungeons.dart`):**
+- **Tiers** at the realm's levels 1/3/5/7/9 (D2 GC, on the M1 reference; D3 NS, on the M2 ladder), like D1. **Gates:** D2 needs GC 1 and Spirit Vein Cave Tier II; D3 needs NS 1 and Tomb Tier II.
+- **D2 sword tier by dungeon tier:** I–II T3, III T4, IV T5, V T6 (the Flying Swords' table in 05-Equipment; Tier V's Ascendant Flying Sword and T7 are M3, so Tier V drops T6 swords and the Starfall). Half the guaranteed swords are Flying Swords. **First clear of a tier:** that tier's Flying Sword (Earth). Tier V's first clear also teaches *Thousand Blades*. The random manual (5%, V 15%) draws Metal techniques twice as often. **Sword Saint's Last Intent:** 0.5% per clear or sweep, guaranteed by the 150th, at the tier's sword tier. **Not built:** Sword Intent Shard (an M3 material with no icon yet).
+- **D3:** the egg is the Spirit Beast Egg of your realm's tier (T4 at NS); Tier V's "+1 rarity" is read as one egg tier up, and Tier V's first clear guarantees that egg. Pet food: Silver Carp or Spirit Rice. Beast Valley drops no gear.
+- **Sweep All** is in the simulation (from SF: every entry left on the highest cleared tiers); F17 has no button for it yet (no board).
+- F17 shows each open dungeon as a full card and the next sealed one as its locked strip with its conditions; with a third open dungeon the list scrolls.
+
 ## D4. Herb King's Garden · SF 1 · Wood · M2
 **Theme:** the overgrown garden of an ancient alchemist. The plants fight back.
 - **Wave pool:** Thorn Vine (Tank), Pollen Swarm (Swarm), Mandrake Screamer (Caster, Stun), Herb Spirit Deer (Swift), all Wood

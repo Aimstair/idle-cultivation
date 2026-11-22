@@ -42,7 +42,7 @@ import '../ui/screens/f41_mining.dart';
 import '../ui/screens/f42_alchemy.dart';
 import '../ui/screens/f43_forge.dart';
 import '../ui/screens/f60_routine.dart';
-import '../../core/data.dart' show PerkBranch;
+import '../../core/data.dart' show PerkBranch, maps, regions;
 import '../ui/screens/f19_trial_tower.dart';
 import '../ui/screens/f24_karma.dart';
 import '../ui/screens/f62_intro.dart';
@@ -86,15 +86,15 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/map', pageBuilder: (c, s) => FadeRisePage(child: F12World(g))),
             GoRoute(path: '/map/region/:r', pageBuilder: (c, s) => FadeRisePage(child: F13Region(g,
                 key: ValueKey(s.uri.toString()),
-                region: ((int.tryParse(s.pathParameters['r'] ?? '') ?? 1) - 1).clamp(0, 2),
+                region: ((int.tryParse(s.pathParameters['r'] ?? '') ?? 1) - 1).clamp(0, regions.length - 1),
                 filter: MapFilter.values.firstWhere((f) => f.name == s.uri.queryParameters['f'], orElse: () => MapFilter.all),
                 select: s.uri.queryParameters['sel']))),
             GoRoute(path: '/map/stage/:m', pageBuilder: (c, s) => FadeRisePage(child: F15Stage(g,
                 key: ValueKey(s.uri.toString()),
-                map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, 7),
+                map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, maps.length - 1),
                 zone: int.tryParse(s.uri.queryParameters['zone'] ?? '')))),
             GoRoute(path: '/map/unlock/:m', pageBuilder: (c, s) => FadeRisePage(child: F16BossUnlock(g,
-                map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, 7)))),
+                map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, maps.length - 1)))),
             GoRoute(path: '/dungeons', pageBuilder: (c, s) => FadeRisePage(child: F17Dungeons(g))),
             GoRoute(path: '/dungeons/clear', pageBuilder: (c, s) => FadeRisePage(child: F18DungeonClear(g))),
             GoRoute(path: '/pavilion', pageBuilder: (c, s) => FadeRisePage(child: F53SwordPavilion(g))),

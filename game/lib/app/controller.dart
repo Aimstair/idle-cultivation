@@ -17,6 +17,7 @@ import 'play_view.dart';
 import 'ui/modals/toast_center.dart' show SealToast, ToastTier;
 import 'services/prefs.dart';
 import 'services/save_store.dart';
+import 'ui/kit/monster_art.dart';
 import 'ui/kit/sound.dart';
 import 'ui/vm/shell_fixture.dart';
 import 'ui/vm/cosm_fixture.dart';
@@ -73,6 +74,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     modals.toasts.sound = _toastSound;
     _wireAudio();
+    await MonsterArt.load(); // which M2 monster images the build ships (stand-ins for the rest, kit/monster_art.dart)
     final q = Uri.base.queryParameters;
     final demo = Env.current.debugTools ? (q['demo'] ?? boardDemos[q['board']?.toUpperCase()]) : null;
     var saves = const <String>[];

@@ -16,7 +16,7 @@ There are three kinds of map, one per activity ([02-Systems §0b](../02-Systems.
 - **Choosing:** when you pick Meditate or Train (or set a Routine step), you also pick the site. The game defaults to your best unlocked one.
 - **Element affinity (Meditation Sites):** +10% more if the site's element matches your equipped cultivation method's element ([06-Techniques](06-Techniques.md)). A slightly weaker site of your element can beat a stronger one of another element.
 - **Exercise focus (Training Grounds):** each ground gives **+50% mastery XP** to one exercise ([02-Body](02-Body.md)), so the best ground depends on which exercise you're levelling.
-- **Upkeep (from SF):** high-tier grounds cost **Spirit Stones per hour** while in use, including offline. If you can't pay, you're moved to your best free ground. This is a stone sink that scales with the economy.
+- **Upkeep (from SF):** high-tier grounds cost **Spirit Stones per hour** while in use, including offline. If you can't pay, you're moved to your best free ground. This is a stone sink that scales with the economy. *Built (v1.0, 2026-11): charged every step while you Meditate or Train there; the default ("best") ground skips one whose hour of upkeep you can't pay.*
 - **Minimum realm:** each ground can only be used once you reach the realm and level where its combat map starts (column below). This matters most after a rebirth with Map Memory: your old grounds stay unlocked but become usable again as you climb.
 - **No upgrades** for now. Sites are fixed.
 - **Stacking:** the site multiplier multiplies with everything else (Talisman/Ring stats, technique, rebirth). It's part of `EXT` in [03-Economy](../03-Economy.md).

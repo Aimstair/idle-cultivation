@@ -336,7 +336,9 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
                 const SizedBox(height: 4),
                 Text((nx != null ? t.mpNewLand : t.mpGroundUnlocked).toUpperCase(), style: lbl(color: K.ink2)),
                 const SizedBox(height: 7),
-                Text(nx?.name ?? gd?.name ?? '', style: baloo(28, color: K.ink)),
+                // clear of the 新地 seal on the left: long names (Ghost Mist Forest, Spirit Beast Plains) scale down
+                Padding(padding: const EdgeInsets.symmetric(horizontal: 50), child: FittedBox(fit: BoxFit.scaleDown,
+                    child: Text(nx?.name ?? gd?.name ?? '', style: baloo(28, color: K.ink)))),
                 const SizedBox(height: 7),
                 if (nx != null) ...[
                   Transform.translate(offset: const Offset(0, -10), child: KitImage(Art.bg('maps/islands/${nx.island}'), width: 180, height: 162,

@@ -658,26 +658,29 @@ class PlayBot {
 
   // ------------------------------------------------------------------ dungeon D1
   void _dungeon() {
-    if (!sim.dungeonUnlocked('d1') || sim.inDungeon || sim.trib != null || s.tribPending != null) return;
-    if (sim.dungeonEntriesLeft('d1') <= 0 || s.hp < 0.7 * sim.hpMaxEff) return;
+    // v1.0: the deepest open dungeon with entries left (D3 Beast Valley, D2 the Tomb, D1 Spirit Vein Cave)
+    final d = dungeons.reversed.firstWhere((x) => sim.dungeonUnlocked(x.id) && sim.dungeonEntriesLeft(x.id) > 0, orElse: () => d1);
+    final id = d.id;
+    if (!sim.dungeonUnlocked(id) || sim.inDungeon || sim.trib != null || s.tribPending != null) return;
+    if (sim.dungeonEntriesLeft(id) <= 0 || s.hp < 0.7 * sim.hpMaxEff) return;
     // the deepest open tier the bot hasn't failed twice at this realm
     var tier = 0;
-    for (var t = d1.tiers.length - 1; t >= 0; t--) {
-      if (sim.dungeonTierOpen('d1', t) && (_dungeonFails['$t@${s.realm}.${s.level}'] ?? 0) < 2) {
+    for (var t = d.tiers.length - 1; t >= 0; t--) {
+      if (sim.dungeonTierOpen(id, t) && (_dungeonFails['$id$t@${s.realm}.${s.level}'] ?? 0) < 2) {
         tier = t;
         break;
       }
     }
-    final stars = sim.dungeonStars('d1');
-    if (tier < stars.length && stars[tier] > 0 && tier == sim.highestClearedTier('d1') && !sim.dungeonTierOpen('d1', tier + 1)) {
+    final stars = sim.dungeonStars(id);
+    if (tier < stars.length && stars[tier] > 0 && tier == sim.highestClearedTier(id) && !sim.dungeonTierOpen(id, tier + 1)) {
       final st0 = s.stones;
-      sim.sweepDungeon('d1', tier: tier);
+      sim.sweepDungeon(id, tier: tier);
       _st('dungeon', s.stones - st0);
       return;
     }
     final wasRoutine = s.routineOn;
     final st0 = s.stones;
-    if (!sim.startDungeon('d1', tier)) return;
+    if (!sim.startDungeon(id, tier)) return;
     var guard = 0;
     while (sim.inDungeon && guard++ < 4000) {
       sim.step(combatTick);
@@ -687,8 +690,8 @@ class PlayBot {
     }
     _st('dungeon', s.stones - st0);
     final r = sim.lastDungeonResult;
-    if (r != null && !r.won) _dungeonFails['$tier@${s.realm}.${s.level}'] = (_dungeonFails['$tier@${s.realm}.${s.level}'] ?? 0) + 1;
-    note('D1 tier ${tier + 1}: ${r?.won == true ? 'won ${r!.stars}*' : 'lost'}');
+    if (r != null && !r.won) _dungeonFails['$id$tier@${s.realm}.${s.level}'] = (_dungeonFails['$id$tier@${s.realm}.${s.level}'] ?? 0) + 1;
+    note('${id.toUpperCase()} tier ${tier + 1}: ${r?.won == true ? 'won ${r!.stars}*' : 'lost'}');
     if (wasRoutine) sim.startRoutine();
   }
 
