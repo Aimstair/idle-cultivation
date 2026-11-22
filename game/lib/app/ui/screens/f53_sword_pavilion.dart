@@ -157,7 +157,7 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
   }
 
   Widget _rarPill(GearVm vm, Rarity r) => Container(
-        padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+        padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
         decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: GearVm.rarityPill(r)),
           borderRadius: BorderRadius.circular(8),
@@ -167,7 +167,7 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
       );
 
   Widget _typeChip(GearVm vm, Item it) => Container(
-        padding: const EdgeInsets.fromLTRB(4, 2, 6, 1),
+        padding: const EdgeInsets.fromLTRB(4, 1.5, 6, 1.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Glyph(switch (it.def.swordType) { 'saber' => Glyphs.typeSaber, 'great' => Glyphs.typeGreat, _ => Glyphs.typeJian }, size: 12, color: K.cream),
@@ -256,7 +256,7 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
         if (d != null && d.abs() >= 0.005) ...[
           const SizedBox(width: 5),
           Container(
-            padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
             decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0, .6, 1],
                   colors: d > 0 ? const [K.jadeBar1, K.jadeBar2, K.jade3] : const [K.hp1, K.lac2, Color(0xFF6A0C06)]),

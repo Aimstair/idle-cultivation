@@ -62,7 +62,7 @@ class F58Event extends StatelessWidget {
 
           // title ribbon
           Positioned(left: 24, top: 100, child: FrameBox(Frame.ribbon, width: 342, height: 50,
-              child: Center(child: Transform.translate(offset: const Offset(0, -4), child: St(currentEvent.name, size: 15))))),
+              child: Center(child: St(currentEvent.name, size: 15)))),
 
           // the four exclusives
           _ex(context, t, 12, 154, 'opening_ceremony', t.evExSetName, t.evExSetDesc,
@@ -148,7 +148,7 @@ class F58Event extends StatelessWidget {
   }
 
   Widget _neverTag(L10n t) => Container(
-        padding: const EdgeInsets.fromLTRB(7, 3, 7, 2),
+        padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
         decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
             colors: [K.lac1, K.lac2, Color(0xFF8A0E06)], stops: [0, .6, 1]), borderRadius: BorderRadius.circular(9), border: Border.all(color: K.rose, width: 2)),
         child: St(t.cosNeverReturns, size: 9.5, spacing: .5),

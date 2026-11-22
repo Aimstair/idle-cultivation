@@ -196,16 +196,25 @@ enum Frame {
   tabOn('kit/controls/tab_active', EdgeInsets.fromLTRB(14, 14, 14, 0), EdgeInsets.fromLTRB(12, 11, 12, 0)),
   field('kit/controls/field_input', EdgeInsets.all(12), EdgeInsets.all(10)),
   toast('kit/rewards/toast_frame', EdgeInsets.all(24), EdgeInsets.all(18)),
-  banner('kit/controls/header_banner', EdgeInsets.symmetric(horizontal: 40), EdgeInsets.symmetric(horizontal: 30)),
-  ribbon('kit/rewards/ribbon_reward', EdgeInsets.symmetric(horizontal: 50), EdgeInsets.symmetric(horizontal: 38)),
+  // the lacquer bands sit above their cast shadow / folded tails: band 5-37 of 44, 7-41 of 50
+  banner('kit/controls/header_banner', EdgeInsets.symmetric(horizontal: 40), EdgeInsets.symmetric(horizontal: 30), 21 / 44),
+  ribbon('kit/rewards/ribbon_reward', EdgeInsets.symmetric(horizontal: 50), EdgeInsets.symmetric(horizontal: 38), 24 / 50),
   sliderTrack('kit/controls/slider_track', EdgeInsets.all(8), EdgeInsets.all(8));
 
   final String asset;
   final EdgeInsets slice, border;
-  const Frame(this.asset, this.slice, this.border);
+  /// Frames stretched whole vertically whose visible face is not centred in the art: where the face's
+  /// centre is, as a fraction of the height (null = centred).
+  final double? faceCy;
+  const Frame(this.asset, this.slice, this.border, [this.faceCy]);
   String get path => Art.ui(asset);
   bool get isBtn => asset.startsWith('kit/controls/btn_');
 }
+
+/// [child] moved onto the visible face of a frame whose face centre sits at [faceCy] of the height,
+/// less .5 for the `.st` drop (paint only).
+Widget onFrameFace(Widget child, double faceCy) => LayoutBuilder(builder: (c, box) => !box.maxHeight.isFinite ? child
+    : Transform.translate(offset: Offset(0, (faceCy - .5) * box.maxHeight - .5), child: child));
 
 /// The `.btn` plaques' lacquer face is not centred on the plate: it spans 3-39 of the 48 units with the
 /// plinth below it (9-slice 18), so content centred on the box sits [v]/6 low on the face ([v] = the
@@ -225,5 +234,8 @@ class FrameBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => NineSlice(asset: frame.path, slice: frame.slice, border: frame.border,
       padding: padding, width: width, height: height,
-      child: child == null || !frame.isBtn ? child : onBtnFace(child!, frame.border.top));
+      child: child == null ? null
+          : frame.isBtn ? onBtnFace(child!, frame.border.top)
+          : frame.faceCy != null ? onFrameFace(child!, frame.faceCy!)
+          : child);
 }

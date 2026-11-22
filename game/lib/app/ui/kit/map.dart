@@ -28,7 +28,9 @@ class RegionBanner extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Positioned(left: 0, top: 2, child: ColorFiltered(colorFilter: const ColorFilter.mode(K.shadow, BlendMode.srcIn), child: _plate())),
           _plate(),
-          Positioned.fill(child: Center(child: child)),
+          // the cords hang in the top quarter of the art: the board itself spans 9.5-37.5 of its 40 units,
+          // so the label is centred on the board (centre 23.5/40 of the height), less .5 for the `.st` drop
+          Positioned.fill(child: Transform.translate(offset: Offset(0, height * (23.5 / 40 - .5) - .5), child: Center(child: child))),
         ]),
       );
 }
@@ -62,7 +64,7 @@ class MapSub extends StatelessWidget {
   final EdgeInsets padding;
   final double gap;
   const MapSub({super.key, required this.children, this.gradient = KGrad.roseV, this.border = K.goldRim,
-      this.padding = const EdgeInsets.fromLTRB(7, 2, 7, 1), this.gap = 4});
+      this.padding = const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5), this.gap = 4});
   static const red = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac2, Color(0xFF7A0E06)]);
   @override
   Widget build(BuildContext context) => Container(
@@ -220,7 +222,7 @@ class DarkBox extends StatelessWidget {
   final Gradient? gradient;
   final double? width, height;
   final List<BoxShadow> shadow;
-  const DarkBox({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(8, 6, 8, 5), this.radius = 10,
+  const DarkBox({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(8, 5.5, 8, 5.5), this.radius = 10,
       this.border = K.roseRim, this.gradient, this.width, this.height, this.shadow = const []});
   /// `.mod` / `.pools`: rgba(58,25,12,.92) -> rgba(26,8,4,.92), with the outline and drop.
   static const panel = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB3A190C), Color(0xEB1A0804)]);

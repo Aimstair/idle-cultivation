@@ -155,7 +155,7 @@ class _Strip extends StatelessWidget {
         if (s.count > 1) ...[
           const SizedBox(width: 8),
           Container(
-            padding: const EdgeInsets.fromLTRB(7, 2, 7, 1),
+            padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(9), border: Border.all(color: const Color(0xCCE8B657), width: 1.5)),
             child: Text('×${s.count}', style: baloo(13, color: K.goldEdge)),
           ),

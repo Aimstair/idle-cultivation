@@ -399,7 +399,7 @@ class _Medallion extends StatelessWidget {
             if (star) Positioned(right: -5, top: -6, child: KitImage(Art.ui('kit/map/star_full'), width: 20, height: 20, dropShadow: const Offset(0, 1),
                 dropColor: K.shadow50)),
             Positioned(left: -14, right: -14, top: 44, child: Center(child: Container(
-              padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+              padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
               decoration: BoxDecoration(
                 gradient: on ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.vio2, K.vio3]) : KGrad.roseV,
                 borderRadius: BorderRadius.circular(8),

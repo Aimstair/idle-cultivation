@@ -141,7 +141,7 @@ class _F15StageState extends State<F15Stage> {
   }
 
   Widget _dimChip(List<Widget> kids) => Container(
-        padding: const EdgeInsets.fromLTRB(9, 3, 9, 2),
+        padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
         child: Row(mainAxisSize: MainAxisSize.min, children: [for (var k = 0; k < kids.length; k++) ...[if (k > 0) const SizedBox(width: 5), kids[k]]]),
@@ -186,7 +186,7 @@ class _F15StageState extends State<F15Stage> {
           dropShadow: const Offset(0, 2), dropColor: K.shadow50))),
       if (beaten) Positioned(left: c.dx - 16, top: c.dy - 14, child: const IgnorePointer(child: BeatSeal(size: 62))),
       Positioned(left: c.dx - 24, top: c.dy + 38, width: 48, child: IgnorePointer(child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 2, 0, 1),
+        padding: const EdgeInsets.fromLTRB(0, 1.5, 0, 1.5),
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac1, K.lac2, Color(0xFF7A0E06)], stops: [0, .6, 1]),
           borderRadius: BorderRadius.circular(7),

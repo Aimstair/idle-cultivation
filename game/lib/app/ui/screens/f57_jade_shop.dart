@@ -95,7 +95,7 @@ class F57JadeShop extends StatelessWidget {
             onTap: () => g.router?.push('/settings'),
             semantics: t.shOnOffSettings,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(7, 3, 7, 2),
+              padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
               decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
                   boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
               child: St(t.shOnOffSettings, size: 9.5, color: K.jade1),

@@ -389,7 +389,7 @@ enum MiniKind { plain, jade, red, violet, gold, cyan, mortal, grey }
 
 /// `.mini` (15 px line + 1.5 px rim): the boards' small tags, with an optional icon.
 Widget mini(String text, {MiniKind kind = MiniKind.plain, Widget? icon, Widget? trailing, double height = 18, double size = 10, Color? color,
-    EdgeInsets padding = const EdgeInsets.fromLTRB(6, 1, 6, 0), List<BoxShadow>? glow, double gap = 3}) {
+    EdgeInsets padding = const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), List<BoxShadow>? glow, double gap = 3}) {
   final (border, fg) = switch (kind) {
     MiniKind.plain => (K.roseRim, K.tan),
     MiniKind.jade => (K.jade2, K.tileCultivateChip),

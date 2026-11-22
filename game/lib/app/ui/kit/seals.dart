@@ -8,6 +8,11 @@ import 'tokens.dart';
 /// Two hanzi stacked ("金丹" -> 金 over 丹).
 String stack2(String hz) => hz.length >= 2 ? '${hz.characters.first}\n${hz.characters.skip(1).join()}' : hz;
 
+/// Brush hanzi centred by their ink: Ma Shan Zheng's glyphs average 785 / -83 units around the baseline
+/// (ink centre 351 above it) against an 880 / -120 line, so metric-centred hanzi sit .028 em low.
+Widget hanziOnCentre(String text, TextStyle style) => Transform.translate(offset: Offset(0, -.028 * style.fontSize!),
+    child: Text(text, textAlign: TextAlign.center, style: style));
+
 /// `.seal`: radial vermilion, cream-gold border and glyphs, rotated -6deg. Size 40-46 on headers.
 class Seal extends StatelessWidget {
   final String hanzi;
@@ -26,7 +31,7 @@ class Seal extends StatelessWidget {
             border: Border.all(color: K.goldEdge, width: 2),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow, offset: Offset(0, 3))],
           ),
-          child: Text(stack2(hanzi), textAlign: TextAlign.center, style: brush(fontSize, color: K.goldEdge, height: .95)),
+          child: hanziOnCentre(stack2(hanzi), brush(fontSize, color: K.goldEdge, height: .95)),
         ),
       );
 }
@@ -48,7 +53,7 @@ class MiniSeal extends StatelessWidget {
             border: Border.all(color: K.goldEdge, width: 2),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)],
           ),
-          child: Text(stack2(hanzi), textAlign: TextAlign.center, style: brush(12, color: K.goldEdge, height: .85)),
+          child: hanziOnCentre(stack2(hanzi), brush(12, color: K.goldEdge, height: .85)),
         ),
       );
 }
@@ -70,7 +75,7 @@ class PaperSeal extends StatelessWidget {
             margin: const EdgeInsets.all(3.5),
             decoration: BoxDecoration(border: Border.all(color: const Color(0x73B0281A), width: 1)),
             alignment: Alignment.center,
-            child: Text(stack2(hanzi), textAlign: TextAlign.center, style: brush(size * .38, color: K.sealPaper, height: .9)),
+            child: hanziOnCentre(stack2(hanzi), brush(size * .38, color: K.sealPaper, height: .9)),
           ),
         ),
       );

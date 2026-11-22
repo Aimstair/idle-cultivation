@@ -216,7 +216,7 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
       );
 
   Widget _bossBanner(String text) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 5, 16, 4),
+        padding: const EdgeInsets.fromLTRB(16, 4.5, 16, 4.5),
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFF9A7A), K.lac2]),
           borderRadius: BorderRadius.circular(12),
@@ -256,7 +256,7 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
       Positioned(left: hereAt.dx + 170 - 85, top: hereAt.dy - 44, child: Column(children: [
         NamePlate(m.name, width: 170, fontSize: 12.5, elemIcon: vm.elemIcon(m.element)),
         const SizedBox(height: 3),
-        MapSub(padding: const EdgeInsets.fromLTRB(8, 3, 8, 2), children: [const Beads(3), St.thin(t.mpBossDefeated, size: 10.5, color: K.goldEdge)]),
+        MapSub(padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 2.5), children: [const Beads(3), St.thin(t.mpBossDefeated, size: 10.5, color: K.goldEdge)]),
       ])),
       if (gd != null) ...[
         Positioned(left: hereAt.dx + (groundPinOffset[widget.map]!.dx) - 22, top: hereAt.dy + groundPinOffset[widget.map]!.dy - 22, child: DecoratedBox(

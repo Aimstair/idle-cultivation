@@ -139,7 +139,7 @@ class _F60RoutineState extends State<F60Routine> {
               _chip(Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.lfUpkeepPerLoop} · '),
                 TextSpan(text: _upkeep(t, def), style: const TextStyle(color: K.jade1)),
-              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), padding: const EdgeInsets.fromLTRB(8, 4, 8, 3)),
+              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), padding: const EdgeInsets.fromLTRB(8, 3.5, 8, 3.5)),
             ])),
             // reads as
             Positioned(left: 12, top: 578, width: 366, height: 86, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
@@ -225,7 +225,7 @@ class _F60RoutineState extends State<F60Routine> {
       ]), padding: const EdgeInsets.fromLTRB(9, 6, 9, 1));
 
   /// `.chip` with custom padding.
-  Widget _chip(Widget child, {EdgeInsets padding = const EdgeInsets.fromLTRB(6, 2, 6, 1)}) => Container(
+  Widget _chip(Widget child, {EdgeInsets padding = const EdgeInsets.fromLTRB(6, 1.5, 6, 1.5)}) => Container(
         padding: padding,
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),

@@ -267,7 +267,7 @@ class F37Pets extends StatelessWidget {
           if (role == 'passive') Positioned(left: -4, top: -4, child: _violetFlag(t.ptTagPassive)),
           if (sim.petEvolveReady(p)) Positioned(left: 0, right: 0, top: -9, child: Center(child: Transform.rotate(angle: -6 * 3.14159 / 180,
               child: Container(
-                padding: const EdgeInsets.fromLTRB(6, 1, 6, 0),
+                padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(7), border: Border.all(color: K.rose, width: 1.5),
                     gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold2, Color(0xFFF07A1A)])),
                 child: Text(t.ptTagEvolve, style: baloo(9.5, height: 13 / 9.5).copyWith(shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])),

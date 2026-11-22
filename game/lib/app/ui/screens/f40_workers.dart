@@ -197,7 +197,7 @@ class F40Workers extends StatelessWidget {
     final who = slots.isNotEmpty
         ? mini(whoText, kind: MiniKind.gold)
         : fields != null
-            ? mini(whoText, kind: MiniKind.jade, size: 9.5, padding: const EdgeInsets.fromLTRB(5, 1, 5, 0))
+            ? mini(whoText, kind: MiniKind.jade, size: 9.5, padding: const EdgeInsets.fromLTRB(5, 0.5, 5, 0.5))
             : mini(whoText, color: K.dim);
     final route = switch (id) { 'mining' => LifeRoutes.mining, 'alchemy' => LifeRoutes.alchemy, 'forging' => LifeRoutes.forge,
       'farming' => sim.fieldsUnlocked ? LifeRoutes.fields : null, _ => null };
