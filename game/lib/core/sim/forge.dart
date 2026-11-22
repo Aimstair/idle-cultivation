@@ -36,10 +36,10 @@ extension SimForge on Sim {
   /// Recipes of a tab (swords | armor | accessories | tools), M1 rows only.
   List<ForgeRecipe> forgeTab(String tab) => [for (final r in forgeRecipes) if (r.tab == tab) r];
 
-  /// 'open' | 'locked' (Forging level) | 'owned' (a pickaxe you have) | 'm2'.
+  /// 'open' | 'locked' (Forging level) | 'owned' (a tool you have) | 'm2'.
   String forgeRecipeState(ForgeRecipe r) {
     if (r.m2) return 'm2';
-    if (r.isTool && pickaxes.firstWhere((p) => p.id == r.id).tier <= s.pickaxe) return 'owned';
+    if (r.isTool && toolById(r.id)!.tier <= toolTier(toolById(r.id)!.skill)) return 'owned';
     return skillLevel('forging') >= r.level ? 'open' : 'locked';
   }
 
@@ -91,8 +91,8 @@ extension SimForge on Sim {
     final r = forgeRecipe(j.id)!;
     final rng = s.wrng;
     if (r.isTool) {
-      final p = pickaxes.firstWhere((x) => x.id == r.id);
-      if (p.tier > s.pickaxe) s.pickaxe = p.tier;
+      final p = toolById(r.id)!;
+      if (p.tier > toolTier(p.skill)) _setToolTier(p.skill, p.tier); // pickaxe, axe or rod (sim/gathering.dart)
       _logOut('forging', r.id, 1);
       _gainSkillXp('forging', r.xp);
       emit('forged', {'slot': slot, 'id': r.id, 'tool': true});

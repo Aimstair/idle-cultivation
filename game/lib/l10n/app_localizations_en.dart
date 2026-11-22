@@ -466,6 +466,271 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get lfMealChip => 'Meal';
+
+  @override
+  String get lfWoodcuttingTitle => 'Woodcutting';
+
+  @override
+  String get lfFishingTitle => 'Fishing';
+
+  @override
+  String get lfCookingTitle => 'Cooking';
+
+  @override
+  String lfXpPerChop(String xp) {
+    return '+$xp / chop';
+  }
+
+  @override
+  String lfXpPerCast(String xp) {
+    return '+$xp / cast';
+  }
+
+  @override
+  String lfXpPerDish(String xp) {
+    return '+$xp / dish';
+  }
+
+  @override
+  String get lfChop => 'Chop';
+
+  @override
+  String get lfChopping => 'Chopping…';
+
+  @override
+  String get lfFish => 'Fish';
+
+  @override
+  String get lfFishingNow => 'Fishing…';
+
+  @override
+  String lfGatherOnLabel(String node, String n) {
+    return '$node with Worker $n. Tap to stop';
+  }
+
+  @override
+  String lfGatherStartLabel(String node) {
+    return 'Start on $node';
+  }
+
+  @override
+  String lfTreeLevel(String n) {
+    return 'Lv $n tree';
+  }
+
+  @override
+  String lfSpotLevel(String n) {
+    return 'Lv $n spot';
+  }
+
+  @override
+  String lfChopLine(String base, String now, String tool) {
+    return 'Chop $base → <b>$now</b> with the $tool';
+  }
+
+  @override
+  String lfCastLine(String base, String now, String tool) {
+    return 'Cast $base → <b>$now</b> with the $tool';
+  }
+
+  @override
+  String get lfRareSwitchLabelAny =>
+      'Rare yield: ×2 rare drops, −40% main yield';
+
+  @override
+  String lfFocusRuleWood(String mult, String cut) {
+    return 'rare ×$mult · logs −$cut%';
+  }
+
+  @override
+  String lfFocusRuleFish(String mult, String cut) {
+    return 'rare ×$mult · fish −$cut%';
+  }
+
+  @override
+  String get lfChoppingNowChip => 'Chopping now';
+
+  @override
+  String get lfFishingNowChip => 'Fishing now';
+
+  @override
+  String lfWoodcuttingLevel(String n) {
+    return 'Woodcutting $n';
+  }
+
+  @override
+  String lfFishingLevel(String n) {
+    return 'Fishing $n';
+  }
+
+  @override
+  String lfCookingLevel(String n) {
+    return 'Cooking $n';
+  }
+
+  @override
+  String lfNodeLockedSkillLabel(String node, String skill, String lv) {
+    return '$node, locked, needs $skill $lv';
+  }
+
+  @override
+  String lfPerkDoubleLogs(String pct) {
+    return 'Double logs $pct%';
+  }
+
+  @override
+  String lfPerkSeasoned(String pct) {
+    return 'Seasoned Wood +$pct% fuel';
+  }
+
+  @override
+  String lfPerkFastAction(String pct) {
+    return '−$pct% action time';
+  }
+
+  @override
+  String lfPerkPearls(String pct) {
+    return '+$pct% pearls';
+  }
+
+  @override
+  String lfPerkDoubleCatch(String pct) {
+    return 'Double catch $pct%';
+  }
+
+  @override
+  String lfPerkCookTwo(String pct) {
+    return 'Cook 2 · $pct%';
+  }
+
+  @override
+  String lfPerkMealTime(String pct) {
+    return 'Meals +$pct% time';
+  }
+
+  @override
+  String lfPerkCookFast(String pct) {
+    return '−$pct% cook time';
+  }
+
+  @override
+  String get lfAxe => 'Axe';
+
+  @override
+  String get lfRod => 'Rod';
+
+  @override
+  String lfToolTraitChop(String pct) {
+    return '−$pct% chop time';
+  }
+
+  @override
+  String lfToolTraitCast(String pct) {
+    return '−$pct% cast time';
+  }
+
+  @override
+  String lfBurnShort(String pct) {
+    return 'burn $pct';
+  }
+
+  @override
+  String lfSkillOpensAt(String name, String when) {
+    return '$name · $when';
+  }
+
+  @override
+  String get lfMeals => 'Meals';
+
+  @override
+  String get lfPetFood => 'Pet food';
+
+  @override
+  String get lfNoMeal => 'No meal';
+
+  @override
+  String get lfNoMealLabel => 'No meal active';
+
+  @override
+  String lfMealNowLabel(String name, String left) {
+    return 'Active meal: $name, $left left';
+  }
+
+  @override
+  String get lfEat => 'Eat';
+
+  @override
+  String lfEatLabel(String name) {
+    return 'Eat $name';
+  }
+
+  @override
+  String get lfNoMealToEat => 'No meal in the bag · cook one';
+
+  @override
+  String get lfCook => 'Cook';
+
+  @override
+  String get lfCookingNow => 'Cooking…';
+
+  @override
+  String lfCookOnLabel(String name, String n) {
+    return 'Cooking $name with Worker $n. Tap to stop';
+  }
+
+  @override
+  String lfCookStartLabel(String name) {
+    return 'Cook $name until the ingredients run out';
+  }
+
+  @override
+  String lfCookMissing(String n, String item) {
+    return 'Missing $n $item';
+  }
+
+  @override
+  String lfPetXp(String n) {
+    return '+$n pet XP';
+  }
+
+  @override
+  String lfRecipeLevel(String n) {
+    return 'Lv $n recipe';
+  }
+
+  @override
+  String lfCookLine(String base, String now, String burn) {
+    return 'Cook $base → <b>$now</b> · burn $burn';
+  }
+
+  @override
+  String lfCookMeta(String lv, String secs, String gives) {
+    return 'Lv $lv · $secs · $gives';
+  }
+
+  @override
+  String get lfOpensLaterShort => 'Opens later';
+
+  @override
+  String lfOwnedN(String n) {
+    return '×$n';
+  }
+
+  @override
+  String get lfCookingNowChip => 'Cooking now';
+
+  @override
+  String lfCookRowLabel(String name, String lv, String gives, String n) {
+    return '$name, level $lv, $gives, $n owned';
+  }
+
+  @override
+  String lfCookRowLockedLabel(String name, String lv) {
+    return '$name, locked, needs Cooking $lv';
+  }
+
+  @override
   String get lfAlchemyTitle => 'Alchemy';
 
   @override
@@ -3622,6 +3887,21 @@ class L10nEn extends L10n {
   @override
   String get unFindTribulations =>
       'It comes after a successful roll at a realm gate.';
+
+  @override
+  String get unDescWoodcutting =>
+      'Fell spirit trees for wood: alchemy fuel, Forge recipes and rare herbs.';
+
+  @override
+  String get unDescFishing =>
+      'Fish spirit waters for fish to cook and rare pearls for accessories.';
+
+  @override
+  String get unDescCooking =>
+      'Cook fish and grain into meals that strengthen you, and food for your pets.';
+
+  @override
+  String get unFindWorkers => 'Find it later on the Alchemy icon → Workers.';
 
   @override
   String get unPreset => 'Preset · Grind & Grow';

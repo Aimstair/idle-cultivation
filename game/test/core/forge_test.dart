@@ -24,7 +24,7 @@ void main() {
     expect(forgeRecipe('thunder_crystal_jian')!.inputs.containsKey('thunder_crystal'), true);
     expect(forgeRecipe('copper_greatsword')!.inputs['viper_fang'], 2);
     expect(forgeRecipe('hemp_robe')!.anyOf, containsAll(['viper_fang', 'viper_blood']));
-    expect(forgeRecipe('talisman_t3')!.m2, true, reason: 'T3 accessories need Moon Pearl (Fishing, v1.0)');
+    expect(forgeRecipe('talisman_t3')!.inputs['moon_pearl'], 1, reason: 'T3 accessories take the Moon Pearl (Fishing, v1.0)');
     expect(sim.forgeTab('tools').map((x) => x.id), contains('iron_pickaxe'));
   });
 

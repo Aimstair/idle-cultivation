@@ -668,6 +668,7 @@ extension SimGear on Sim {
       notice('loot', '', {'gains': {'stones': v}, 'detail': 'Treasure map · +${v.round()} Spirit Stones'});
       return true;
     }
+    if (isMeal(defId)) return eatMeal(defId); // meals (sim/cooking.dart)
     return usePill(defId);
   }
 

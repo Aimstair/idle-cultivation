@@ -82,15 +82,6 @@ const itemsM2 = <String, ItemDef>{
   'beast_core_t6': ItemDef('beast_core_t6', 'Beast Core (T6)', '${_ma2}beast_core', ItemKind.material),
   // ---- ores, woods, catches and pearls that maps 9-17 drop (00-Registry §5)
   'void_stone': ItemDef('void_stone', 'Void Stone', '${_ma2}ore_void_stone', ItemKind.material),
-  'moon_cassia_wood': ItemDef('moon_cassia_wood', 'Moon Cassia Wood', '${_ma2}wood_moon_cassia', ItemKind.material),
-  'thunderstruck_peach_wood': ItemDef('thunderstruck_peach_wood', 'Thunderstruck Peach Wood', '${_ma2}wood_thunderstruck_peach', ItemKind.material),
-  'void_willow': ItemDef('void_willow', 'Void Willow', '${_ma2}wood_void_willow', ItemKind.material),
-  'silver_carp': ItemDef('silver_carp', 'Silver Carp', '${_ma2}fish_silver_carp', ItemKind.material),
-  'lava_crab': ItemDef('lava_crab', 'Lava Crab', '${_ma2}fish_lava_crab', ItemKind.material),
-  'star_shrimp': ItemDef('star_shrimp', 'Star Shrimp', '${_ma2}fish_star_shrimp', ItemKind.material),
-  'void_angler': ItemDef('void_angler', 'Void Angler', '${_ma2}fish_void_angler', ItemKind.material),
-  'moon_pearl': ItemDef('moon_pearl', 'Moon Pearl', '${_ma2}pearl_moon', ItemKind.material),
-  'star_pearl': ItemDef('star_pearl', 'Star Pearl', '${_ma2}pearl_star', ItemKind.material),
   // ---- boss signature drops, maps 9-17 (Wyrm Blood, Yin Soul Jade, Roc Feather/Blood, Salamander Heart, Sovereign Blood,
   // Leviathan Blood and Starsilver are body-gate materials, defined in content/ascent.dart)
   'kraken_ink': ItemDef('kraken_ink', 'Kraken Ink', '${_dr2}drop_kraken_ink', ItemKind.material),

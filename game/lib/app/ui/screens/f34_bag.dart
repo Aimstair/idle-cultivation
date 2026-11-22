@@ -236,7 +236,8 @@ class _F34BagState extends State<F34Bag> {
         : '${vm.fmtDelta(d.key, d.delta)} ${vm.shortName(d.key)}';
     final sv = gear ? sim.salvageValue(it) : null;
     final block = gear ? sim.equipBlockReason(it) : null;
-    final usable = it.def.hpPct > 0 || it.def.qiPct > 0 || it.defId == 'mending_pill' || it.defId == 'bandit_treasure_map';
+    final usable = it.def.hpPct > 0 || it.def.qiPct > 0 || it.defId == 'mending_pill' || it.defId == 'bandit_treasure_map' ||
+        sim.isMeal(it.defId); // meals: Use = eat (sim/cooking.dart)
     return Semantics(label: t.chSelectedLabel(vm.name(it)), child: KitCard(
       selected: true,
       padding: const EdgeInsets.symmetric(horizontal: 2),

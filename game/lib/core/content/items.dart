@@ -33,6 +33,7 @@ const items = <String, ItemDef>{
   ...petItems, ...fieldItems, // M2: eggs, pet food and pills (content/pets.dart), seeds, herbs, Pill Residue (content/fields.dart)
   ...ascentItems, // v1.0 realms 6-8: gate pills, baths, tribulation pills and their materials (content/ascent.dart)
   ...itemsM2, // M2 world: gear T4-T6, Flying Swords, the D2 legendary, maps 9-17 materials and drops (content/items_m2.dart)
+  ...lifeItems, // M2: wood T4-T7, fish, pearls and meals (content/life_skills.dart)
   // ---- swords (05-Equipment "Sword list by tier"; M1 = T1-T3)
   'iron_jian': ItemDef('iron_jian', 'Iron Jian', '${_sw}jian_t1_iron', ItemKind.sword, tier: 1, swordType: 'jian'),
   'bamboo_saber': ItemDef('bamboo_saber', 'Bamboo-Cutter Saber', '${_sw}saber_t1_bamboo_cutter', ItemKind.sword, tier: 1, swordType: 'saber'),

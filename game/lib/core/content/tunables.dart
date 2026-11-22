@@ -19,6 +19,11 @@ abstract final class Tunables {
     'offer_quiet_days': 3,
     // breakthrough run length multiplier (content/bt_run.dart): 1 = about 3 s at MO 1 up to ~3 min at the GC gate
     'bt_time_mult': 1,
+    // life skills (content/08-Life-Skills): XP per action of every life skill, the Cooking burn chance,
+    // meal durations (1 = the doc's numbers)
+    'life_xp_mult': 1,
+    'cook_burn_mult': 1,
+    'meal_duration_mult': 1,
   };
 
   static final Map<String, num> _over = {};

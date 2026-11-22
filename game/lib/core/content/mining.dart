@@ -55,14 +55,15 @@ class ToolDef {
   final Map<String, int> materials;
   final int itemTier; // gear tier of the recipe (stones, craft time, XP)
   final bool m2;
-  const ToolDef(this.id, this.name, this.tier, this.forging, this.materials, this.itemTier, {this.m2 = false});
+  final String skill; // mining | woodcutting | fishing (axes and rods: content/life_skills.dart)
+  const ToolDef(this.id, this.name, this.tier, this.forging, this.materials, this.itemTier, {this.m2 = false, this.skill = 'mining'});
 }
 
 const pickaxes = <ToolDef>[
   ToolDef('copper_pickaxe', 'Copper Pickaxe', 0, 0, {}, 1),
   ToolDef('iron_pickaxe', 'Iron Pickaxe', 1, 15, {'iron_ore': 20, 'ironwood': 10}, 2),
   ToolDef('spirit_crystal_pickaxe', 'Spirit Crystal Pickaxe', 2, 30, {'spirit_crystal': 20, 'phoenix_parasol_wood': 10}, 3),
-  // Ice Jade (Forging 45) needs Moon Cassia Wood from Woodcutting (v1.0)
-  ToolDef('ice_jade_pickaxe', 'Ice Jade Pickaxe', 3, 45, {'ice_jade': 20}, 4, m2: true),
+  // Ice Jade (Forging 45): Moon Cassia Wood comes from Woodcutting (Moon Cassia Tree, level 45)
+  ToolDef('ice_jade_pickaxe', 'Ice Jade Pickaxe', 3, 45, {'ice_jade': 20, 'moon_cassia_wood': 10}, 4),
 ];
 const toolTimeStep = 0.08;

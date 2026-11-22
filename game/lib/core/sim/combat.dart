@@ -340,7 +340,7 @@ extension SimCombat on Sim {
     final element = art?.element ?? methodElement;
     var mult = (art == null ? 1.0 : art.mult * art.hits * artPower(art)) * damageMult; // multi-hit arts as one blow
     if (art?.id == 'flying_sword' && t.swordType == 'flying') mult *= 1 + flyingArtBonus; // 05-Equipment: Flying Sword art +30%
-    var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0);
+    var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0) + (element == Elem.fire ? mealBonus('fire') : 0); // Lava Crab Hotpot
     if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
     mult *= petAtkMult; // War Roar (sim/pets.dart)
     if (schoolActive) mult *= 1 + schoolBonus;

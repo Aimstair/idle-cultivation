@@ -265,6 +265,25 @@ ui art/ui/items/materials/herb_blood_ginseng.svg
 ui art/ui/items/materials/herb_star_orchid.svg
 bg art/bg/grounds/ground14_*.svg
 
+# M2 Woodcutting, Fishing and Cooking (their screens follow F41): wood T4-T6, fish, pearls, meals, pet food,
+# axes and rods up to Ice Jade and the Ice Jade pickaxe (World Tree Branch, Dragon Carp, Dragon Pearl, two
+# meals and the Dragon-Grade feast are not drawn yet: content/life_skills.dart names their stand-ins)
+ui art/ui/items/materials/wood_moon_cassia.svg
+ui art/ui/items/materials/wood_thunderstruck_peach.svg
+ui art/ui/items/materials/wood_void_willow.svg
+ui art/ui/items/materials/fish_*.svg
+ui art/ui/items/materials/pearl_moon.svg
+ui art/ui/items/materials/pearl_star.svg
+ui art/ui/items/techniques/meal_*.svg
+ui art/ui/items/techniques/petfood_*.svg
+ui art/ui/items/drops/axe_copper.svg
+ui art/ui/items/drops/axe_spirit_crystal.svg
+ui art/ui/items/drops/axe_ice_jade.svg
+ui art/ui/items/pills/rod_copper.svg
+ui art/ui/items/pills/rod_spirit_crystal.svg
+ui art/ui/items/pills/rod_ice_jade.svg
+ui art/ui/items/drops/pickaxe_ice_jade.svg
+
 # --- Characters: the 74 M1 manifest rows (hero M/F, maps 1-8, D1) + the base hero set ---
 char art/masters/hero_official/[mf]_stand_cutout.png 520
 char art/masters/hero_official/[mf]_mortal_stand_cutout.png 520
@@ -308,12 +327,9 @@ char art/monsters/B[1-4].png
 char art/monsters/m0[1-8]_*.png
 char art/monsters/d1_*.png
 
-# --- Audio: all music, stingers and ambience; all SFX except the unused life skills (fishing, cooking, woodcutting) ---
-# (pets and the Spirit Fields' harvest are in: the app has those screens, and every action sounds, 11-Audio §6)
+# --- Audio: all music, stingers, ambience and SFX (the life skills' wood_chop, fish_cast / fish_reel and
+# cook_sizzle are in since v1.0 ships Woodcutting, Fishing and Cooking; every action sounds, 11-Audio §6) ---
 audio audio_ogg/music/*.ogg
 audio audio_ogg/stingers/*.ogg
 audio audio_ogg/ambience/*.ogg
 audio audio_ogg/sfx/*.ogg
--audio audio_ogg/sfx/fish_*.ogg
--audio audio_ogg/sfx/cook_*.ogg
--audio audio_ogg/sfx/wood_chop.ogg

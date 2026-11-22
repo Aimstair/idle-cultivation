@@ -238,6 +238,7 @@ class GameState {
   Map<String, double> skillXp = {}; // XP into the current level
   List<WorkerSlot> workers = [];
   int furnace = 0, pickaxe = 0; // furnace index (content/recipes.dart), pickaxe tier (content/mining.dart)
+  int axe = 0, rod = 0; // M2 axe and rod tiers (content/life_skills.dart), kept through Rebirth like the pickaxe
   bool autoFuel = false;
   bool firstFoundationCrafted = false; // the first Foundation Pill craft always succeeds (Mid)
   Rng wrng = Rng(424242); // worker rolls, separate from combat so offline jobs replay exactly
@@ -298,6 +299,7 @@ class GameState {
         'rebirths': rebirths, 'rbQi': rebirthQiMult, 'rbBody': rebirthBodyMult, 'best': bestLadder,
         'skillLv': skillLv, 'skillXp': skillXp, 'workers': [for (final w in workers) w.toJson()],
         'furnace': furnace, 'pickaxe': pickaxe, 'autoFuel': autoFuel, 'firstFP': firstFoundationCrafted, 'wrng': wrng.s,
+        'axe': axe, 'rod': rod,
         'routine': routine?.toJson(), 'removeAds': removeAds, 'cave': immortalCave, 'starter': starterBought,
         'monthlyUntil': monthlyUntilMs, 'monthlyDay': monthlyClaimDay, 'installDay': installDay, 'firstBuy': firstBuy,
         'grantedTx': grantedTx, 'jadeLog': jadeLog,
@@ -409,6 +411,8 @@ class GameState {
     s.workers = [for (final e in (j['workers'] as List? ?? const [])) WorkerSlot.fromJson(Map<String, dynamic>.from(e as Map))];
     s.furnace = j['furnace'] ?? 0;
     s.pickaxe = j['pickaxe'] ?? 0;
+    s.axe = j['axe'] ?? 0;
+    s.rod = j['rod'] ?? 0;
     s.autoFuel = j['autoFuel'] ?? false;
     s.firstFoundationCrafted = j['firstFP'] ?? false;
     s.wrng = Rng(j['wrng'] ?? 424242);

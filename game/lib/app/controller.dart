@@ -25,6 +25,7 @@ import 'ui/vm/quests_fixture.dart';
 import 'ui/vm/gear_fixture.dart';
 import 'ui/vm/m1_fixture.dart';
 import 'ui/vm/life_fixture.dart';
+import 'ui/vm/skills_fixture.dart';
 import 'ui/vm/pets_fixture.dart';
 import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
@@ -240,6 +241,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // life skills, Rebirth, Routine, Offline return (ui/vm/life_fixture.dart)
     'F23': 'life:F23', 'F40': 'life:F40', 'F41': 'life:F41', 'F42': 'life:F42', 'F43': 'life:F43', 'F45': 'life:F45', 'F46': 'life:F46',
     'F47': 'life:F47', 'F60': 'life:F60', 'F61': 'life:F61',
+    // M2 Woodcutting / Fishing / Cooking (F41's layout) and Workers on them (ui/vm/skills_fixture.dart)
+    ...SkillsFixture.demos,
     'F31': 'overview', 'F32': 'compare', 'F33': 'techniques', 'F34': 'bag', 'F53': 'pavilion',
     // the shell boards (ui/vm/shell_fixture.dart)
     'F50': 'shell:F50', 'F51': 'shell:F51', 'F52': 'shell:F52', 'F57': 'shell:F57', 'F63': 'shell:F63', 'F64': 'shell:F64',
@@ -265,6 +268,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   void _demo(String which) {
     if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
     if (which.startsWith('life:')) return LifeFixture.apply(this, which);
+    if (which.startsWith('sk:')) return SkillsFixture.apply(this, which);
     if (which.startsWith('pets:')) return PetsFixture.apply(this, which);
     if (which.startsWith('arc:')) return ArcFixture.apply(this, which);
     if (which.startsWith('asc:')) return AscentFixture.apply(this, which);

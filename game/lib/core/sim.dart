@@ -22,6 +22,8 @@ part 'sim/dungeon.dart';
 part 'sim/pavilion.dart';
 part 'sim/workers.dart';
 part 'sim/mining.dart';
+part 'sim/gathering.dart';
+part 'sim/cooking.dart';
 part 'sim/alchemy.dart';
 part 'sim/forge.dart';
 part 'sim/routines.dart';
@@ -120,7 +122,7 @@ class Sim {
     return r * math.pow(0.8, stacks(InjuryType.internalInjury));
   }
 
-  double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')) * petMult('hp') * honourHpMult; // pet passives, robe HP, +HP % (sim/gear.dart)
+  double get hpMaxEff => gearHpMax(s.hpMax * masteryMult('hp')) * petMult('hp') * honourHpMult * buffMult('hp'); // + the meal's Max HP (sim/cooking.dart) // pet passives, robe HP, +HP % (sim/gear.dart)
 
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
@@ -143,7 +145,7 @@ class Sim {
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)
   double get spd => gearSpd(playerBaseSpd + masteryBonus('spd')) * buffMult('spd') * petMult('spd'); // Shadow Footwork +0.5/level
   double get crit => gearCrit(playerBaseCrit + petBonus('crit'));
-  double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg'));
+  double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg') + mealBonus('critDmg')); // Void Angler Sashimi (sim/cooking.dart)
   double get dodge => math.min(0.60, gearDodge() + petBonus('dodge') + masteryBonus('dodge')); // A3 cap 60%; Shadow Footwork
   double get swordMult => gearSwordMult();
 

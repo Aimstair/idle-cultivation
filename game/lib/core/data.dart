@@ -29,6 +29,7 @@ part 'content/unlocks.dart';
 part 'content/mining.dart';
 part 'content/recipes.dart';
 part 'content/workers.dart';
+part 'content/life_skills.dart';
 part 'content/iap.dart';
 part 'content/tunables.dart';
 part 'content/bt_run.dart';

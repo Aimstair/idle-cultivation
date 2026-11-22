@@ -104,7 +104,7 @@ void main() {
       for (final n in miningNodes.where((x) => !x.m2)) ...[n.ore, if (n.rareItem != null) n.rareItem!],
     };
     for (final id in ids) {
-      expect(items.containsKey(id) || pickaxes.any((p) => p.id == id), true, reason: id);
+      expect(items.containsKey(id) || toolById(id) != null, true, reason: id); // pickaxes, axes, rods
     }
   });
 

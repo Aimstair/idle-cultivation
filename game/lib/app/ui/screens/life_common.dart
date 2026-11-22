@@ -15,6 +15,13 @@ import '../kit/kit.dart';
 abstract final class LifeRoutes {
   static const workers = '/life/workers', mining = '/life/mining', alchemy = '/life/alchemy', forge = '/life/forge';
   static const fields = '/life/fields', pets = '/pets';
+  // v1.0 Woodcutting, Fishing (screens/skill_gather.dart) and Cooking (screens/skill_cooking.dart)
+  static const woodcutting = '/life/woodcutting', fishing = '/life/fishing', cooking = '/life/cooking';
+  /// The screen of a life skill.
+  static String? of(String skill) => const {
+        'mining': mining, 'alchemy': alchemy, 'forging': forge, 'farming': fields, 'woodcutting': woodcutting, 'fishing': fishing,
+        'cooking': cooking,
+      }[skill];
   static String pet(String id) => '/pets/$id';
   static const rebirth = '/rebirth', routine = '/routine';
   static String forgeTab(String tab) => '$forge?tab=$tab';
@@ -79,6 +86,9 @@ String fmtClock(double s) {
 /// Readouts per hour as the boards write them: "9.8K" from 1,000, "143" below.
 String fmtK(double v) => v.abs() >= 1000 && v.abs() < 1e4 ? '${(v / 1000).toStringAsFixed(1)}K' : fmtNum(v.abs() < 100 ? v.roundToDouble() : v);
 
+/// "20%" (a whole percent).
+String fmtPctWhole(double f) => '${(f * 100).round()}%';
+
 /// "×0.9" (a multiplier without the trailing zero).
 String fmtMultShort(double m) => '×${m.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '')}';
 
@@ -103,21 +113,19 @@ String fmtHoursShort(L10n t, double s) {
   return fmtSpan(t, s);
 }
 
-/// The icon of a life skill's row (F40): the current pickaxe / furnace, the skill art otherwise.
+/// The icon of a life skill's row (F40): the current pickaxe / axe / rod / furnace, the skill art otherwise.
 String skillIcon(Sim sim, String skill) => switch (skill) {
-      'mining' => 'items/drops/${const ['pickaxe_copper', 'pickaxe_iron', 'pickaxe_spirit_crystal', 'pickaxe_spirit_crystal'][sim.s.pickaxe.clamp(0, 3)]}',
+      'mining' || 'woodcutting' || 'fishing' => toolIconOf(skill, sim.toolTier(skill)),
       'alchemy' => 'items/drops/furnace_${sim.furnaceDef.id}',
       'forging' => 'screens/skill_forging',
-      'woodcutting' => 'items/drops/axe_iron',
-      'fishing' => 'items/pills/rod_iron',
       'cooking' => 'screens/skill_cooking',
       _ => 'items/materials/seed_pouch',
     };
 
-String pickaxeIcon(int tier) => 'items/drops/${const ['pickaxe_copper', 'pickaxe_iron', 'pickaxe_spirit_crystal', 'pickaxe_spirit_crystal'][tier.clamp(0, 3)]}';
+String pickaxeIcon(int tier) => toolIconOf('mining', tier);
 
-/// Item display helpers (ids from content/items.dart; the v1.0 ores have only a display name).
-String itemName(String id) => items[id]?.name ?? id;
+/// Item display helpers (ids from content/items.dart; the v1.0 ores have only a display name; tools by name).
+String itemName(String id) => items[id]?.name ?? toolById(id)?.name ?? id;
 String? itemIcon(String id) => items[id]?.icon;
 
 /// The rarity frame of a stackable (ores and pills by tier / kind, as the boards draw them).

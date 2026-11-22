@@ -231,3 +231,16 @@ Other XP: enhancing gives 10 × item tier, reforging gives 50 × item tier, salv
 - Cooking stays **fuel-free**.
 - Level 99 target: **~120–150 h** per skill (tune XP in the spreadsheet).
 - Gathering nodes get a **Focus** toggle (main vs rare yield).
+
+## As built (v1.0, 2026-11-23)
+How the game reads the rules above where they leave room (code: `game/lib/core/content/life_skills.dart`,
+`sim/gathering.dart`, `sim/cooking.dart`; screens follow F41, see [14-UI-Tutorial](14-UI-Tutorial.md) §0.1).
+- **Meal buffs:** "all stats" = Max HP, ATK, DEF and SPD; "gathering speed" = Mining, Woodcutting and Fishing action speed; "+25% Crit Dmg" adds 0.25 to the Crit Damage multiplier; "+10% Fire damage" adds to the Fire element bonus. Meals are eaten from the Cooking screen (**Eat**: the best meal in the bag) or the Bag (**Use**). Eating another meal **replaces** the active one; the same meal **adds** its time. Meals run in real time (offline too) and are left behind by Rebirth like the pill buffs.
+- **Meal effect and time:** Imperial Chef (Cooking 99) ×1.10 and the Gourmet achievement ×1.05 on the effect; Cooking 50 +25% and the Chef I–IV achievements on the time.
+- **Burnt food** uses its ingredients, gives 50% XP and no dish. **Cook 2** (Cooking 25) doubles the dish of a successful cook.
+- **Pet food** that needs Beast Cores T5–T6 (Star-Grade and Dragon-Grade Beast Feasts) shows "Opens later" until those cores exist in the game.
+- **Seasoned Wood** (Woodcutting 50) gives +1% alchemy success on any brew that burns wood as fuel.
+- **Tools:** axes and rods use the pickaxe ladder and recipes (Iron, Spirit Crystal, Ice Jade); Ice Jade tools now take Moon Cassia Wood. Starsilver and up wait for their ores.
+- **Accessory pearls:** T1–T2 Talismans, Rings and Pendants keep paying Spirit Stones in place of the pearl (Fishing opens at GC, past that band); from **T3** they take the tier's pearl (Moon Pearl T3–T4).
+- **Pacing check** (test `life_skills_m2_test.dart`): one slot from 1 to 99 on the best node takes ~149 h (Woodcutting) and ~146 h (Fishing) with the Ice Jade tool and the 75 perk, ~220 h with no tool. Cooking at the table's XP takes ~278 h of cook time (no tool; −20% at 75) and is bounded by the catch: open for tuning.
+- **Remote Config:** `life_xp_mult` (all life-skill XP), `cook_burn_mult`, `meal_duration_mult` (all 1).

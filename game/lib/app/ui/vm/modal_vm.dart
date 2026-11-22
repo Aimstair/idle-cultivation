@@ -173,7 +173,7 @@ String unlockIcon(String id) => Art.ui(const {
       'achievements': 'kit/rewards/ach_gold',
       'trial_tower': 'kit/map/node_tower',
       'spirit_fields': 'items/materials/seed_pouch',
-      'fishing': 'items/drops/rod_iron',
+      'fishing': 'items/pills/rod_iron',
       'cooking': 'screens/skill_cooking',
     }[id] ?? (id.startsWith('dungeon') ? 'kit/map/node_dungeon' : id.startsWith('worker') ? 'hub/alchemy' : 'kit/rewards/tag_new'));
 

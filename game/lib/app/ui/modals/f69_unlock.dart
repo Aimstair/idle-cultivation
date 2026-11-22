@@ -104,6 +104,9 @@ class F69Unlock extends StatelessWidget {
         'dungeon_1' => t.unDescDungeon,
         'rebirth' => t.unDescRebirth,
         'tribulations' => t.unDescTribulations,
+        'woodcutting' => t.unDescWoodcutting,
+        'fishing' => t.unDescFishing,
+        'cooking' => t.unDescCooking,
         _ => unlockById(id).name,
       };
 
@@ -117,6 +120,7 @@ class F69Unlock extends StatelessWidget {
         'dungeon_1' => t.unFindMap,
         'rebirth' => t.unFindRebirth,
         'tribulations' => t.unFindTribulations,
+        'woodcutting' || 'fishing' || 'cooking' => t.unFindWorkers,
         _ => '',
       };
 
@@ -127,9 +131,11 @@ class F69Unlock extends StatelessWidget {
         g.setActivity(Activity.train);
       case 'combat_maps':
         g.setActivity(Activity.battle);
-      case 'routines' || 'alchemy' || 'forging' || 'mining' || 'rebirth' || 'sword_pavilion' || 'dungeon_1':
+      case 'routines' || 'alchemy' || 'forging' || 'mining' || 'rebirth' || 'sword_pavilion' || 'dungeon_1' || 'woodcutting' || 'fishing' ||
+            'cooking':
         g.router?.push(const {'routines': '/routine', 'alchemy': '/life/alchemy', 'forging': '/life/forge?tab=craft', 'mining': '/life/mining',
-          'rebirth': '/rebirth', 'sword_pavilion': '/pavilion', 'dungeon_1': '/dungeons'}[id]!);
+          'rebirth': '/rebirth', 'sword_pavilion': '/pavilion', 'dungeon_1': '/dungeons', 'woodcutting': '/life/woodcutting',
+          'fishing': '/life/fishing', 'cooking': '/life/cooking'}[id]!);
         g.act((_) {}, sfx: 'ui_tap');
       default:
         // Heavenly Tribulations has no screen of its own: it starts after a successful roll at a realm

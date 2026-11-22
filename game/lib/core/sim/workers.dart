@@ -2,7 +2,8 @@
 // 02-Systems §9; boards F40-F45). Each slot runs its first queued job continuously, online and
 // offline (100% efficiency, 08-Life-Skills "Offline"). Jobs advance action by action with their own
 // RNG (GameState.wrng), so a bulk offline advance gives exactly what the fine replay gives.
-// Skill rules per job type: sim/mining.dart, sim/alchemy.dart, sim/forge.dart.
+// Skill rules per job type: sim/mining.dart, sim/alchemy.dart, sim/forge.dart, sim/gathering.dart
+// (Woodcutting, Fishing), sim/cooking.dart.
 part of '../sim.dart';
 
 /// S3 runtime (not saved).
@@ -65,7 +66,7 @@ extension SimWorkers on Sim {
     if (xp <= 0) return;
     var lvl = skillLevel(id);
     if (lvl >= lifeSkillMaxLevel) return;
-    var into = skillXpInto(id) + xp * gearLifeXpMult;
+    var into = skillXpInto(id) + xp * gearLifeXpMult * Tunables.get('life_xp_mult').toDouble();
     while (lvl < lifeSkillMaxLevel && into >= lifeXpToNext(lvl)) {
       into -= lifeXpToNext(lvl);
       lvl++;
@@ -149,7 +150,16 @@ extension SimWorkers on Sim {
         if (r == null) return 'Unknown recipe';
         if (r.m2) return 'Opens in v1.0';
         if (skillLevel('forging') < r.level) return 'Needs Forging ${r.level}';
-        if (r.isTool && pickaxes.firstWhere((p) => p.id == r.id).tier <= s.pickaxe) return 'Already owned';
+        if (r.isTool && toolById(r.id)!.tier <= toolTier(toolById(r.id)!.skill)) return 'Already owned';
+      case 'woodcutting' || 'fishing':
+        final n = gatherNode(j.id);
+        if (n == null || n.skill != j.skill) return 'Unknown node';
+        if (skillLevel(j.skill) < n.level) return 'Needs ${lifeSkill(j.skill).name} ${n.level}';
+      case 'cooking':
+        final r = cookRecipes[j.id];
+        if (r == null) return 'Unknown recipe';
+        if (cookSealed(r)) return 'Opens later';
+        if (skillLevel('cooking') < r.level) return 'Needs Cooking ${r.level}';
       default:
         return 'Unknown skill';
     }
@@ -230,6 +240,8 @@ extension SimWorkers on Sim {
       out['stones'] = r.stones;
       final sig = _forgeSigPick(r);
       if (sig != null) out[sig] = 1;
+    } else if (j.skill == 'cooking') {
+      cookRecipes[j.id]!.inputs.forEach((k, v) => out[k] = v.toDouble());
     }
     return out;
   }
@@ -239,11 +251,15 @@ extension SimWorkers on Sim {
     final speed = math.max(0.01, gearLifeMult * petMult(j.skill)); // pet passives: +Mining / Alchemy / Fishing speed
     switch (j.skill) {
       case 'mining':
-        return miningActionSeconds(miningNode(j.id)) / speed;
+        return miningActionSeconds(miningNode(j.id)) / (speed * (1 + mealBonus('gather'))); // Fire Lotus Tea (sim/cooking.dart)
       case 'alchemy':
         return alchemyCraftSeconds(alchemyRecipes[j.id]!) / speed;
       case 'forging':
         return forgeRecipe(j.id)!.seconds / speed;
+      case 'woodcutting' || 'fishing':
+        return gatherActionSeconds(gatherNode(j.id)!) / (speed * gatherSpeedMult(j.skill));
+      case 'cooking':
+        return cookSeconds(cookRecipes[j.id]!) / speed;
     }
     return double.infinity;
   }
@@ -259,6 +275,7 @@ extension SimWorkers on Sim {
       int? left = j.target == null ? null : j.target! - j.done;
       if (left == null && j.skill == 'alchemy') left = alchemyCraftsPossible(j);
       if (left == null && j.skill == 'forging') left = forgeCraftsPossible(j);
+      if (left == null && j.skill == 'cooking') left = cookCraftsPossible(j);
       if (left == null) return null;
       t += left * jobActionSeconds(j) - (i == 0 ? w.p : 0);
     }
@@ -281,6 +298,14 @@ extension SimWorkers on Sim {
       case 'forging':
         final r = forgeRecipe(j.id)!;
         return JobRates(secs, per, per * r.xp, r.xp, 1, r.id);
+      case 'woodcutting' || 'fishing':
+        final n = gatherNode(j.id)!;
+        return JobRates(secs, per * gatherYieldPerAction(n, rare: j.rare), per * n.xp, n.xp, null, n.out);
+      case 'cooking':
+        final r = cookRecipes[j.id]!;
+        final ok = 1 - cookBurnChance(r);
+        final xp = r.xp * (ok + (1 - ok) * cookBurnXp);
+        return JobRates(secs, per * ok * cookPerCraft, per * xp, xp, ok, r.id);
     }
     return JobRates(secs, 0, 0, 0, null, null);
   }
@@ -318,7 +343,7 @@ extension SimWorkers on Sim {
         _endJob(slot, 'blocked');
         continue;
       }
-      if (j.skill != 'mining' && !w.started) {
+      if (!isGatherSkill(j.skill) && !w.started) {
         if (!_startCraft(w, j)) {
           _endJob(slot, 'ingredients');
           continue;
@@ -338,6 +363,10 @@ extension SimWorkers on Sim {
           _alchemyFinish(slot, w, j);
         case 'forging':
           _forgeFinish(slot, w, j);
+        case 'woodcutting' || 'fishing':
+          _gatherAction(w, j);
+        case 'cooking':
+          _cookFinish(slot, w, j);
       }
       w.started = false;
       w.fuelTier = 0;

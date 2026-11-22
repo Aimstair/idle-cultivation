@@ -121,6 +121,23 @@ class F40Workers extends StatelessWidget {
             if (next != null) t.lfNextJob(_jobName(next))].join(' · ');
           out = t.lfPillsOut(fmtK(r.perHour), fmtK(r.xpPerHour), '${((r.success ?? 1) * 100).round()}');
           icon = 'items/drops/furnace_${sim.furnaceDef.id}';
+        case 'woodcutting' || 'fishing': // v1.0 (sim/gathering.dart): tool, focus and queue, like Mining
+          final node = gatherNode(j.id)!;
+          final tool = sim.toolDefOf(j.skill);
+          title = '${lifeSkill(j.skill).name} · ${node.name}';
+          desc = [tool.name + (tool.tier > 0 ? ' −${(toolTimeStep * tool.tier * 100).round()}%' : ''),
+            j.rare ? t.lfRareYield : t.lfMainYield, if (v.queue.length > 1) q].join(' · ');
+          out = t.lfPerHourOut(fmtK(r.perHour), itemName(node.out), fmtK(r.xpPerHour));
+          icon = toolIconOf(j.skill, tool.tier);
+        case 'cooking': // v1.0 (sim/cooking.dart): count and the next job, like Alchemy
+          final rc = cookRecipes[j.id]!;
+          ringColor = K.lac1;
+          title = '${lifeSkill('cooking').name} · ${rc.name}';
+          final next = v.queue.length > 1 ? v.queue[1] : null;
+          desc = [if (j.target != null) '${j.done}/${j.target}', t.lfBurnShort(fmtPctWhole(sim.cookBurnChance(rc))),
+            if (next != null) t.lfNextJob(_jobName(next))].join(' · ');
+          out = t.lfPerHourOut(fmtK(r.perHour), rc.name, fmtK(r.xpPerHour));
+          icon = items[rc.id]?.icon;
         default:
           final rc = forgeRecipe(j.id)!;
           title = '${lifeSkill('forging').name} · ${itemName(rc.id)}';
@@ -130,7 +147,7 @@ class F40Workers extends StatelessWidget {
       }
     }
     final secs = v.actionSeconds ?? 0, left = v.actionLeft ?? 0;
-    final route = switch (j?.skill) { 'alchemy' => LifeRoutes.alchemy, 'forging' => LifeRoutes.forgeTab('craft'), _ => LifeRoutes.mining };
+    final route = switch (j?.skill) { 'forging' => LifeRoutes.forgeTab('craft'), final k? => LifeRoutes.of(k) ?? LifeRoutes.mining, _ => LifeRoutes.mining };
     final card = Row(children: [
       _ico(icon, n),
       const SizedBox(width: 6),
@@ -146,7 +163,7 @@ class F40Workers extends StatelessWidget {
       if (busy) ...[
         const SizedBox(width: 6),
         ProgressRing(size: 46, disc: 19, r: 17, w: 4, value: secs <= 0 ? 0 : 1 - left / secs, color: ringColor,
-            child: St.thin(fmtClock(left), size: left >= 60 ? 10 : 11, color: j.skill == 'alchemy' ? K.hpText : K.goldEdge)),
+            child: St.thin(fmtClock(left), size: left >= 60 ? 10 : 11, color: j.skill == 'alchemy' || j.skill == 'cooking' ? K.hpText : K.goldEdge)),
       ],
       const SizedBox(width: 6),
       const GoChevron(size: 36),
@@ -162,6 +179,8 @@ class F40Workers extends StatelessWidget {
   String _jobName(Job j) => switch (j.skill) {
         'mining' => miningNode(j.id).name,
         'alchemy' => alchemyRecipes[j.id]!.name,
+        'woodcutting' || 'fishing' => gatherNode(j.id)?.name ?? j.id,
+        'cooking' => cookRecipes[j.id]?.name ?? j.id,
         _ => itemName(j.id),
       };
 
@@ -200,13 +219,15 @@ class F40Workers extends StatelessWidget {
         : fields != null
             ? mini(whoText, kind: MiniKind.jade, size: 9.5, padding: const EdgeInsets.fromLTRB(5, 0.5, 5, 0.5))
             : mini(whoText, color: K.dim);
-    final route = switch (id) { 'mining' => LifeRoutes.mining, 'alchemy' => LifeRoutes.alchemy, 'forging' => LifeRoutes.forge,
-      'farming' => sim.fieldsUnlocked ? LifeRoutes.fields : null, _ => null };
+    // every skill has its screen (v1.0); Farming opens with the Spirit Fields, the others say when they open
+    final route = id == 'farming' ? (sim.fieldsUnlocked ? LifeRoutes.fields : null) : LifeRoutes.of(id);
+    final lock = id == 'farming' ? null : sim.skillLockReason(id);
     return Pressable(
       sink: 0,
       onTap: () {
+        if (lock != null) return lifeToast(g, t.lfSkillOpensAt(name, lock));
         if (route != null) return lifeOpen(context, g, route);
-        lifeToast(g, t.lfOpensLater(name));
+        lifeToast(g, t.lfSkillOpensAt(name, t.lfReachRealm(realms[4].name)));
       },
       semantics: t.lfSkillRowLabel(name, '$lvl', whoText),
       child: KitCard(padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [

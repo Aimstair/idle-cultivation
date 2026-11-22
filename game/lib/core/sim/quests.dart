@@ -146,12 +146,14 @@ extension SimQuests on Sim {
           put(questOreByTier[tier], r.n);
         case 'wood':
           put('spirit_wood', r.n);
+        case 'fish':
+          put(fishByTier[tier], r.n); // the fish of the player's tier (content/life_skills.dart)
         case 'egg':
           put(s.realm >= 7 || !items.containsKey('beast_egg_t$tier') ? 'dao_pattern_stone' : 'beast_egg_t$tier', r.n);
         case 'temper10m':
           put('temper10m', 600 * r.n);
         default:
-          if (r.id == 'fish' || r.id == 'seed' || r.id == 'sect_merit') {
+          if (r.id == 'seed' || r.id == 'sect_merit') {
             put(r.id, r.n); // systems not in this build: kept as a line, granted when they exist
           } else {
             put(r.id, r.n);
