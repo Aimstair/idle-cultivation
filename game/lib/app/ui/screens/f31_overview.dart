@@ -106,7 +106,9 @@ class F31Overview extends StatelessWidget {
       // stats
       Positioned(left: 10, right: 10, top: 212, height: 190, child: _win(t.chStatsTitle, 150, _stats(vm, t))),
       // multipliers
-      Positioned(left: 10, right: 10, top: 416, height: 324, child: _win(t.chMultipliersTitle, 170, _mults(vm, t))),
+      // a save with more sources than the window holds scrolls inside it instead of running off its frame
+      Positioned(left: 10, right: 10, top: 416, height: 324, child: _win(t.chMultipliersTitle, 170,
+          SingleChildScrollView(physics: const ClampingScrollPhysics(), child: _mults(vm, t)))),
     ];
   }
 
@@ -131,7 +133,7 @@ class F31Overview extends StatelessWidget {
             TextSpan(text: ' / ${fmtCount(max)}'),
           ]), maxLines: 1, style: baloo(12).copyWith(shadows: KOutline.thin))))),
         ]);
-    Widget srow(String icon, String k, String v, {Color color = K.cream}) => SizedBox(height: 22, child: Row(children: [
+    Widget srow(String icon, String k, String v, {Color color = K.cream}) => SizedBox(height: 20, child: Row(children: [
           KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
           const SizedBox(width: 6),
           Expanded(child: Text(k, maxLines: 1, style: nunito(11.5, color: K.muted, weight: FontWeight.w800, height: 1))),
@@ -140,7 +142,7 @@ class F31Overview extends StatelessWidget {
     final e = sim.methodElement;
     final beats = elemBeats[e];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: 6),
+      const SizedBox(height: 4),
       pool('stat_hp', t.chStatHp, s.hp, hpMax, BarTone.hp, K.hp1),
       const SizedBox(height: 4),
       pool('stat_qi', t.chStatQi, s.qi, s.qiMax, BarTone.qi, K.qiText),
@@ -160,7 +162,7 @@ class F31Overview extends StatelessWidget {
       ]),
       const SizedBox(height: 3),
       Container(
-        padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
+        padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0x4DE8B657)))),
         child: Row(children: [
           if (e != Elem.none) KitImage(Art.ui('kit/rarity/el_${e.name}'), width: 20, height: 20),
@@ -170,7 +172,7 @@ class F31Overview extends StatelessWidget {
             TextSpan(text: elemNames[e], style: baloo(11.5, color: K.white).copyWith(shadows: KOutline.thin)),
             TextSpan(text: ' · ${sim.methodDef.name}'),
           ]), maxLines: 1, style: nunito(10.5, color: K.muted, height: 1.2)))),
-          if (beats != null) Tag.jade(t.chBeatsElement(elemNames[beats]!)),
+          if (beats != null) ...[const SizedBox(width: 6), Tag.jade(t.chBeatsElement(elemNames[beats]!))],
         ]),
       ),
     ]);
@@ -180,17 +182,17 @@ class F31Overview extends StatelessWidget {
     final rows = vm.multipliers;
     final inj = g.state.injuries.length;
     Tag chip(SourceChip c) => switch (c.tone) {
-          ChipTone.jade => Tag.jade(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
-          ChipTone.red => Tag.red(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
-          ChipTone.violet => Tag.violet(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
-          ChipTone.gold => Tag.gold(c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
-          ChipTone.plain => Tag(text: c.text, height: 18, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.jade => Tag.jade(c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.red => Tag.red(c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.violet => Tag.violet(c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.gold => Tag.gold(c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
+          ChipTone.plain => Tag(text: c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
         };
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 4),
       for (var i = 0; i < rows.length; i++)
         Container(
-          padding: const EdgeInsets.symmetric(vertical: 3),
+          padding: const EdgeInsets.symmetric(vertical: 2),
           decoration: i == rows.length - 1 ? null : rowRule,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
@@ -200,7 +202,7 @@ class F31Overview extends StatelessWidget {
               St(rows[i].total, size: 17, color: rows[i].color),
             ]),
             const SizedBox(height: 2),
-            Padding(padding: const EdgeInsets.only(left: 29), child: Wrap(spacing: 4, runSpacing: 4, children: [
+            Padding(padding: const EdgeInsets.only(left: 29), child: Wrap(spacing: 4, runSpacing: 3, children: [
               for (final c in rows[i].sources) chip(c),
             ])),
           ]),

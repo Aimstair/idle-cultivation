@@ -42,7 +42,8 @@ class HeroPlaque extends StatelessWidget {
           bt
               ? SvgText(glyph, x: 72, y: 64, style: brush(38), fill: KGrad.goldText)
               : SvgText(glyph, x: 72, y: 63, style: brush(34), fill: KGrad.violetText, textLength: 68),
-          SvgText(title, x: 180, y: 50, style: baloo(bt ? 17 : 16), stroke: K.lacInk, textLength: 118),
+          // 112 (the board's 118 ran the title onto the panel's inner bevel; 6 px clear of it now)
+          SvgText(title, x: 180, y: 50, style: baloo(bt ? 17 : 16), stroke: K.lacInk, textLength: 112),
           SvgText(destination, x: 180, y: 67, style: baloo(12, color: K.goldEdge), stroke: K.lacInk, strokeWidth: 3.5, maxWidth: 128),
         ]),
         // the hit area is the lacquer panel, as on the boards

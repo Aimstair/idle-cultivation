@@ -68,7 +68,8 @@ class F40Workers extends StatelessWidget {
       final realmName = '${d.realm < realms.length ? realms[d.realm].name : Balance.realmNames[d.realm]} ${d.level}';
       final realm = t.lfReachRealm(realmName);
       return Pressable(
-        onTap: () => last ? soon(context, g, t.lfImmortalCave) : g.audio.sfx('ui_error'),
+        // the last row also opens with the Immortal Cave (a Shop · Featured offer, F50)
+        onTap: () => last ? openShop(g, 'featured') : g.audio.sfx('ui_error'),
         sink: 0,
         semantics: last ? t.lfWorkerLockedCaveLabel('$n', realmName) : t.lfWorkerLockedLabel('$n', realmName),
         child: Opacity(opacity: .78, child: KitCard(padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
@@ -77,10 +78,10 @@ class F40Workers extends StatelessWidget {
           Expanded(child: Transform.translate(offset: const Offset(0, -2), child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
             St(t.lfWorkerN('$n'), size: 13, color: K.tanDim2),
-            const SizedBox(height: 2),
+            const SizedBox(height: 1),
             Text(last ? t.lfWorker4Desc : v.slot == 1 ? t.lfWorker2Desc : t.lfWorker3Desc, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: nunito(9, color: K.dim, height: 1.25)),
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
             Row(children: [
               mini(realm, color: K.goldEdge),
               if (last) ...[const SizedBox(width: 4), mini(t.lfOrImmortalCave, kind: MiniKind.gold)],

@@ -155,15 +155,18 @@ class _F60RoutineState extends State<F60Routine> {
               _note(t.lfSafety2('${(s.resumePct * 100).round()}')),
             ])),
             // last loop
-            Positioned(left: 14, top: 720, width: 362, child: Row(children: [
+            Positioned(left: 14, top: 724, width: 362, child: Row(children: [
               Text((s.routineLast.isEmpty ? t.lfNoLoopYet : t.lfLastLoop(fmtSpan(t, s.routineLast['t'] ?? 0))).toUpperCase(), style: lbl(color: K.dim)),
+              // the board's 10 px chips; big live numbers shrink the three together to the row's end
               if (s.routineLast.isNotEmpty) ...[
                 const SizedBox(width: 8),
-                _chip(St.thin(t.lfMaxQiPlus(fmtNum(s.routineLast['qiMax'] ?? 0)), size: 11, color: K.qiText)),
-                const SizedBox(width: 8),
-                _chip(St.thin(t.lfMaxHpPlus(fmtNum(s.routineLast['hpMax'] ?? 0)), size: 11, color: K.vioText)),
-                const SizedBox(width: 8),
-                _chip(St.thin(t.lfKillsN(fmtNum(s.routineLast['kills'] ?? 0)), size: 11, color: K.hpText)),
+                Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: Row(children: [
+                  _chip(St.thin(t.lfMaxQiPlus(fmtNum(s.routineLast['qiMax'] ?? 0)), size: 10, color: K.qiText)),
+                  const SizedBox(width: 6),
+                  _chip(St.thin(t.lfMaxHpPlus(fmtNum(s.routineLast['hpMax'] ?? 0)), size: 10, color: K.vioText)),
+                  const SizedBox(width: 6),
+                  _chip(St.thin(t.lfKillsN(fmtNum(s.routineLast['kills'] ?? 0)), size: 10, color: K.hpText)),
+                ])))),
               ],
             ])),
             // actions

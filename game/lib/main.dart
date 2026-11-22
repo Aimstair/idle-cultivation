@@ -9,6 +9,9 @@ import 'app/env.dart';
 import 'app/providers.dart';
 import 'app/router/routes.dart';
 import 'app/services/boot.dart';
+import 'app/services/licenses.dart';
+import 'app/services/locale.dart';
+import 'app/services/notifications.dart';
 import 'app/services/account.dart';
 import 'app/services/ads.dart';
 import 'app/services/store.dart';
@@ -22,10 +25,13 @@ void _immersive() => SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveS
 Future<void> bootstrap(Env env) async {
   Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses(); // Settings › Credits › Licences
+  watchAppLocale();
   await Telemetry.init(); // Firebase on Android (crash handlers, analytics, Remote Config); no-op elsewhere
   await Account.i.init(); // Supabase guest account + cloud save when env keys are built in; no-op elsewhere
   Ads.init(); // AdMob on Android (consent + SDK start wait for the first ad the player asks for)
   await Store.init(); // RevenueCat (Google Play billing) when its key is built in; the dev fake elsewhere
+  await Notifications.i.init(); // local notifications on Android (cancels any left from the last visit); no-op elsewhere
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment);
   // hidden again when the app comes back and a little after a swipe brought them out
@@ -59,12 +65,16 @@ class _IdleCultivationAppState extends ConsumerState<IdleCultivationApp> with Ti
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
-        title: 'Idle Cultivation',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF120806)),
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        routerConfig: router,
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: appLocaleNotifier, // Settings › Language (services/locale.dart): null follows the device
+        builder: (context, locale, _) => MaterialApp.router(
+          title: 'Idle Cultivation',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF120806)),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          locale: locale,
+          routerConfig: router,
+        ),
       );
 }

@@ -3,7 +3,8 @@
 // chip); what the heap is worth over the anvil; the Bag's gear to pick from (equipped pieces stay
 // out, locked ones are shown sealed); "You get back" (items, XP, stones, Refining Stones, ores) with
 // the rules behind an info button; the Confirm Earth+ switch and the Auto-salvage chip (sealed until
-// 200 hand salvages); returns per rarity and the rule; Select all · Salvage ×N · Filters.
+// 200 hand salvages); returns per rarity and the rule; Select all · Salvage ×N · Filters (which rarities
+// Select all picks, info_sheets.dart).
 
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
@@ -11,12 +12,12 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../info_sheets.dart';
 import '../kit/kit.dart';
 import '../vm/gear_vm.dart';
 import '../vm/life_fixture.dart';
 import 'f43_forge.dart';
 import 'life_common.dart';
-import 'play_common.dart';
 
 class F47ForgeSalvage extends StatefulWidget {
   final GameController g;
@@ -28,6 +29,8 @@ class F47ForgeSalvage extends StatefulWidget {
 
 class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
   final List<int> _pick = []; // in pick order
+  /// Filters: the rarities Select all picks (kept for the session; Spirit and below by default).
+  static Set<Rarity> _filter = {Rarity.mortal, Rarity.spirit};
   bool _confirmEarth = true, _armed = false, _seeded = false;
   GameController get g => widget.g;
   Sim get sim => g.sim;
@@ -174,7 +177,9 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
               Positioned(left: 276, top: 734, child: ActButton(
                 label: t.lfFilters,
                 semantics: t.lfFiltersLabel,
-                onTap: () => soon(context, g, t.lfFilters),
+                onTap: () => showSalvageFilters(context, g, _filter, {
+                  for (final r in Rarity.values) r: bag.where((it) => !it.locked && it.rarity == r).length,
+                }, (f) => setState(() => _filter = f)),
                 child: Glyph(CraftGlyphs.filter, size: 24),
               )),
             ],
@@ -266,7 +271,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
   }
 
   void _selectAll(List<Item> bag) {
-    final cands = [for (final it in bag) if (!it.locked && it.rarity.index <= Rarity.spirit.index) it.uid];
+    final cands = [for (final it in bag) if (!it.locked && _filter.contains(it.rarity)) it.uid];
     g.audio.sfx('ui_tap');
     setState(() {
       _armed = false;

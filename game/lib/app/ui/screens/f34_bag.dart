@@ -111,7 +111,9 @@ class _F34BagState extends State<F34Bag> {
       Positioned(left: 10, right: 10, top: 104, height: 434, child: Semantics(label: t.chGridLabel('${list.length}'), child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -2), child: _tab == 3
             ? Center(child: bodyText(t.chEggsEmpty('${realmBeyond.name} 1'), size: 12, align: TextAlign.center))
-            : SingleChildScrollView(physics: const ClampingScrollPhysics(), child: _grid(vm, t, list, sel, used, cap))),
+            // the top padding keeps the first row's E / NEW / lock badges (they sit above their slots) inside the clip
+            : SingleChildScrollView(physics: const ClampingScrollPhysics(), padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: _grid(vm, t, list, sel, used, cap))),
       ))),
       // auto-salvage
       Positioned(left: 10, right: 10, top: 541, height: 52, child: _autoSalvage(vm, t)),
@@ -193,12 +195,11 @@ class _F34BagState extends State<F34Bag> {
             St.thin(t.chAutoSalvage, size: 12),
             const SizedBox(width: 4),
             if (unlocked)
-              on ? Tag.jade(t.chOn, height: 16, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6))
-                  : Tag(text: t.chOff, height: 16, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6))
+              on ? Tag.jade(t.chOn, height: 15, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6))
+                  : Tag(text: t.chOff, height: 15, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6))
             else
-              Tag(text: t.chLockedWord, height: 16, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6), color: K.dim),
+              Tag(text: t.chLockedWord, height: 15, fontSize: 9.5, padding: const EdgeInsets.symmetric(horizontal: 6), color: K.dim),
           ]),
-          const SizedBox(height: 1),
           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: bodyText(rule, size: 10, color: K.tanDim2)),
         ])),
         const Glyph(Glyphs.chevronRight, size: 14),
@@ -255,9 +256,9 @@ class _F34BagState extends State<F34Bag> {
               ],
               if (it.isNew) ...[const SizedBox(width: 6), NewTag(t.chNewTag)],
             ]),
-            const SizedBox(height: 3),
+            const SizedBox(height: 2),
             if (gear)
-              for (final k in keys) ...[_statLine(vm, it, k), const SizedBox(height: 3)]
+              for (final k in keys) ...[_statLine(vm, it, k), const SizedBox(height: 2)]
             else
               bodyText(it.def.desc.isEmpty ? t.chMaterialHint : it.def.desc, size: 10.5, maxLines: 3),
           ])),
@@ -275,10 +276,10 @@ class _F34BagState extends State<F34Bag> {
             ]),
           ],
         ]),
-        const SizedBox(height: 7),
+        const SizedBox(height: 4),
         if (gear)
           Row(children: [
-            Expanded(flex: 72, child: BtnBox(height: 46, side: 12, tone: block != null && !eq ? BtnTone.off : BtnTone.primary,
+            Expanded(flex: 72, child: BtnBox(height: 44, side: 12, tone: block != null && !eq ? BtnTone.off : BtnTone.primary,
                 semantics: eq ? t.chUnequip : t.chEquip,
                 onTap: () {
                   if (eq) {
@@ -291,14 +292,14 @@ class _F34BagState extends State<F34Bag> {
                 },
                 child: St(eq ? t.chUnequip : t.chEquip, size: 14, color: block != null && !eq ? K.muted : K.white))),
             const SizedBox(width: 5),
-            Expanded(flex: 78, child: BtnBox(height: 46, side: 12, tone: BtnTone.dark, semantics: t.chDetails,
+            Expanded(flex: 78, child: BtnBox(height: 44, side: 12, tone: BtnTone.dark, semantics: t.chDetails,
                 onTap: () {
                   g.audio.sfx('ui_open');
                   setState(() => _card = it.uid);
                 },
                 child: gapRow([St(t.chDetails, size: 13), const Glyph(Glyphs.chevronRight, size: 12)]))),
             const SizedBox(width: 5),
-            Expanded(flex: 133, child: BtnBox(height: 46, side: 12, tone: !eq && !it.locked ? BtnTone.red : BtnTone.off,
+            Expanded(flex: 133, child: BtnBox(height: 44, side: 12, tone: !eq && !it.locked ? BtnTone.red : BtnTone.off,
                 semantics: t.chSalvageLabel(fmtInt(sv!.stones)),
                 onTap: () {
                   if (eq || it.locked) {
@@ -323,7 +324,7 @@ class _F34BagState extends State<F34Bag> {
           ])
         else
           Row(children: [
-            Expanded(child: BtnBox(height: 46, side: 12, tone: usable ? BtnTone.primary : BtnTone.off,
+            Expanded(child: BtnBox(height: 44, side: 12, tone: usable ? BtnTone.primary : BtnTone.off,
                 semantics: t.chUseItem,
                 onTap: usable
                     ? () => g.act((sm) {

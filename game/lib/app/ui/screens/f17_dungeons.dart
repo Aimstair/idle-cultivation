@@ -17,7 +17,9 @@ import 'play_common.dart';
 
 class F17Dungeons extends StatefulWidget {
   final GameController g;
-  const F17Dungeons(this.g, {super.key});
+  /// The card to select first ('d1', 'd2'...: the region map's dungeon place, `/dungeons?sel=`).
+  final String? select;
+  const F17Dungeons(this.g, {super.key, this.select});
   @override
   State<F17Dungeons> createState() => _F17State();
 }
@@ -40,8 +42,9 @@ class _F17State extends State<F17Dungeons> {
     return ListenableBuilder(listenable: g, builder: (context, _) {
       final vm = DungeonVm(g, t);
       final cards = vm.cards;
-      // the newest open dungeon is selected first (the board fixture: the Tomb)
-      _sel ??= vm.showM2 ? 'd2' : cards.lastWhere((c) => c.live, orElse: () => cards.first).id;
+      // the dungeon asked for (from the region map), else the newest open one (the board fixture: the Tomb)
+      _sel ??= widget.select != null && cards.any((c) => c.id == widget.select) ? widget.select
+          : vm.showM2 ? 'd2' : cards.lastWhere((c) => c.live, orElse: () => cards.first).id;
       final bg = dungeonById(_sel!).bg;
       // full cards for open dungeons and the first sealed one as a strip (later sealed ones stay hidden);
       // the board's D1 + D2 + Beast Valley strip fills the space exactly, a third open card scrolls
@@ -219,18 +222,19 @@ class _F17State extends State<F17Dungeons> {
               height: 44,
               onTap: !c.live ? (looks ? m2 : null) : entries > 0 ? () => _sweep(c.id, sweepTier) : null,
               semantics: t.dnSweepOnce(_romanOf(c, sweepTier)),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
+              // scales down rather than overflow when every tier is cleared ("Sweep ×1" on a 104 px button)
+              child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [
                 const PictIcon(Pict.sweep, size: 16, color: K.white),
                 const SizedBox(width: 6),
                 St(t.dnSweep, size: 14),
                 const SizedBox(width: 4),
                 St.thin('×1', size: 10.5, color: K.jade1),
-              ]),
+              ])),
             )
           else
             KitButton(
               tone: BtnTone.dark,
-              width: 92,
+              width: 104, // as wide as the sweep-once button: "Sweep" with its icon needs it
               height: 44,
               onTap: !c.live ? (looks ? m2 : null) : hiCleared >= 0 && entries > 0 ? () => _sweep(c.id, hiCleared) : null,
               semantics: hiCleared >= 0 ? t.dnSweepHighest(_romanOf(c, hiCleared)) : t.dnSweep,

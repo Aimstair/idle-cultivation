@@ -15,6 +15,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/data.dart';
+import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../env.dart';
 
@@ -81,6 +82,32 @@ abstract final class Telemetry {
     if (fa == null) return;
     unawaited(fa.setUserProperty(name: name, value: '$v').catchError((_) {}));
   }
+
+  // ------------------------------------------------------------------ sessions and the tutorial
+  // Not SimEvents: the controller reports a play session (launch or return -> leaving), the shell
+  // director (ui/vm/onboarding.dart) the tutorial's steps. Firebase reserves `session_start` and
+  // `tutorial_*` are kept as Google's recommended names.
+
+  /// The game is on screen (launch with a save, or back from the background).
+  static void sessionStart(GameState s) => log('play_session_start', {'realm': s.realm, 'level': s.level, 'life': s.rebirths + 1});
+
+  /// The game left the screen after [seconds] of play.
+  static void sessionEnd(GameState s, double seconds) =>
+      log('play_session_end', {'seconds': seconds.round(), 'realm': s.realm, 'level': s.level, 'activity': s.activity.name});
+
+  /// Tutorial (F64) progress: step [step] reached (0 = the first breath ... 6 = done).
+  static void tutorialStep(int step) {
+    if (step <= 0) {
+      log('tutorial_begin');
+    } else if (step >= 6) {
+      log('tutorial_complete');
+    } else {
+      log('tutorial_step', {'step': step});
+    }
+  }
+
+  /// Skip tutorial at [step].
+  static void tutorialSkip(int step) => log('tutorial_skip', {'step': step});
 
   /// The analytics event list (06-Tech), from the sim's events. Everything else is not logged.
   static void onSimEvent(SimEvent e) {

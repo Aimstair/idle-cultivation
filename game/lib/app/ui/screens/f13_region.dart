@@ -12,11 +12,11 @@ import '../../../core/model.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
+import '../info_sheets.dart';
 import '../kit/kit.dart';
 import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
-import 'play_common.dart';
 
 enum MapFilter { all, battle, meditate, train }
 
@@ -93,14 +93,12 @@ class _F13RegionState extends State<F13Region> {
           selMap = selMap == p.map ? null : p.map;
         });
       case PlaceKind.dungeon:
-        if (_placeOpen(p)) {
-          g.audio.sfx('ui_tap');
-          context.push('/dungeons');
-        } else if (unbuiltDungeons.containsKey(p.dungeon)) {
-          soon(context, g, dungeonPlaceName(p.dungeon!));
+        // F17 with this dungeon's card selected: its tiers and entries, or what it needs to open
+        if (unbuiltDungeons.containsKey(p.dungeon)) {
+          g.act((sm) => sm.notice('info', L10n.of(context).mpComingSoonLabel(dungeonPlaceName(p.dungeon!)), {'tone': 'error'}), sfx: 'ui_error'); // D4 / D5 are not built yet
         } else {
-          // a built dungeon still sealed: its realm and the gate tier of the one before it (F17 conditions)
-          g.act((sm) => sm.notice('info', sm.dungeonLockReason(p.dungeon!) ?? '', {'tone': 'error'}), sfx: 'ui_error');
+          g.audio.sfx('ui_tap');
+          context.push('/dungeons?sel=${p.dungeon}');
         }
       case PlaceKind.tower:
         if (sim.towerUnlocked) {
@@ -174,7 +172,7 @@ class _F13RegionState extends State<F13Region> {
             ]))),
             Positioned(left: -14, top: 2, child: Seal(r.seal, size: 40, fontSize: 15)),
           ])),
-          Positioned(right: 12, top: 12, child: Pressable(onTap: () => soon(context, g, r.name), semantics: t.mpAbout,
+          Positioned(right: 12, top: 12, child: Pressable(onTap: () => showRegionInfo(context, g, widget.region), semantics: t.mpAbout,
               child: Medallion(size: 44, child: KitImage(Art.ui('kit/controls/btn_info'), width: 30, height: 30)))),
           // filters
           Positioned(left: 0, right: 0, top: 54, child: Semantics(label: t.mpShow, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -334,7 +332,7 @@ class _F13RegionState extends State<F13Region> {
         ? at + const Offset(170, -44)
         : p.kind == PlaceKind.tower
             ? at + const Offset(0, -112) // F14: the tower's plate floats above its pagoda
-            : at + Offset(0, p.slot.isOdd ? 76 : 64);
+            : at + Offset(0, (p.slot.isOdd ? 76 : 64) + (_pinAbove(p) ? 14 : 0));
     // the plate keeps 12 px from the screen edges (rounded phone corners); its sub chip follows
     final plateX = plateAt.dx.clamp(12 + w / 2, 378 - w / 2);
     out.add(Positioned(left: plateX - 120, top: plateAt.dy, width: 240, child: IgnorePointer(child: Column(children: [
@@ -435,6 +433,17 @@ class _F13RegionState extends State<F13Region> {
         ]),
       )),
     ];
+  }
+
+  /// F14: the island's own ground is lit (Meditate / Train filter) and its big pin sits just above the
+  /// island, so the pin's name plate and requirement chip come down to the island's plate: that plate drops 14 px
+  /// to stay clear of them (Glacial Cave over Frozen Abyss, as on the board).
+  bool _pinAbove(Place p) {
+    if (p.kind != PlaceKind.map) return false;
+    final gd = vm.groundOf(p.map);
+    final kind = filter == MapFilter.meditate ? 'meditate' : filter == MapFilter.train ? 'train' : null;
+    final dy = groundPinOffset[p.map]?.dy ?? -64;
+    return gd != null && gd.kind == kind && dy < 0 && dy > -40; // a pin 60+ px up clears the plate anyway
   }
 
   List<Widget> _bigPin(L10n t, GroundDef gd) {

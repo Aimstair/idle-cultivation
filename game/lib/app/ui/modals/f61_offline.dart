@@ -305,7 +305,7 @@ class _Incense extends StatelessWidget {
     for (final (k, (i, _)) in shown.indexed) {
       lx.add(shown.length == 3 ? const [4.0, 112.0, 214.0][k] : math.max(4.0, xs[i] - 18));
     }
-    double lw(int k) => (k + 1 < lx.length ? lx[k + 1] : 322) - lx[k] - 4;
+    double lw(int k) => (k + 1 < lx.length ? lx[k + 1] : 322) - lx[k] - 8; // 8 px between legends (4 let them read as one line)
     final battle = bands.where((b) => b.activity == Activity.battle).firstOrNull;
     final act = {Activity.battle: t.lfActBattle, Activity.train: t.lfActTrain, Activity.meditate: t.lfActMeditate};
     return Stack(clipBehavior: Clip.none, children: [

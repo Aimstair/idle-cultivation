@@ -37,6 +37,7 @@ import 'audio_lengths.g.dart';
 import 'services/account.dart';
 import 'services/rewarded_ad.dart' as rewarded;
 import 'services/store.dart';
+import 'services/notifications.dart';
 import 'services/telemetry.dart';
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
@@ -120,7 +121,32 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(syncStore());
     rewarded.instant = () => sim.adsInstant; // Remove Ads: rewarded placements grant with no video
     syncAudioScene();
+    if (demo == null) _sessionStart();
     notifyListeners();
+  }
+
+  // ------------------------------------------------------------------ play sessions (analytics)
+  int _sessionAtMs = 0;
+  bool _away = false;
+  /// When the app left the screen (the return runs the offline catch-up from here).
+  int _leftAtMs = 0;
+  /// The offline catch-up of a return is running in its isolate: the sim waits (like under F61).
+  bool _catchingUp = false;
+  final List<VoidCallback> _afterCatchUp = [];
+
+  /// Runs [f] now, or once a return's offline catch-up has replaced the state (the daily login on
+  /// resume, vm/onboarding.dart, must land on the new state, not the one being replaced).
+  void whenSettled(VoidCallback f) => _catchingUp ? _afterCatchUp.add(f) : f();
+
+  void _sessionStart() {
+    _sessionAtMs = DateTime.now().millisecondsSinceEpoch;
+    Telemetry.sessionStart(state);
+  }
+
+  void _sessionEnd() {
+    if (_sessionAtMs == 0) return;
+    Telemetry.sessionEnd(state, (DateTime.now().millisecondsSinceEpoch - _sessionAtMs) / 1000);
+    _sessionAtMs = 0;
   }
 
   /// Music and ambience for what is on screen (11-Audio §2/§4): the title on the intro, the map theme on
@@ -227,6 +253,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // M2 quests, honours, ranks and mail (ui/vm/quests_fixture.dart)
     'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
   };
+
+  /// Tests only: load the board fixture `?board=[board]` loads (test/app/board_layout_test.dart).
+  void debugBoard(String board) => _demo(boardDemos[board]!);
 
   void _demo(String which) {
     if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
@@ -370,7 +399,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     var dt = (elapsed - _last).inMicroseconds / 1e6;
     _last = elapsed;
     if (dt > 0.25) dt = 0.25;
-    if (pendingOffline != null) return; // paused under the welcome-back screen
+    if (pendingOffline != null || _catchingUp) return; // paused under the welcome-back screen (and while it is worked out)
     final before = state.activity;
     // a boss that stepped in on its own waits under its entrance (a few seconds, play_view.dart BossIntro)
     final intro = bossIntro;
@@ -520,6 +549,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   // ------------------------------------------------------------------ player actions
   void act(void Function(Sim s) f, {String? sfx}) {
+    if (_catchingUp) return whenSettled(() => act(f, sfx: sfx)); // lands on the caught-up state
     f(sim);
     if (sfx != null) audio.sfx(sfx);
     audio.unlock();
@@ -618,8 +648,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> syncStore() async {
     final e = await Store.current.entitlements();
     if (e == null || !ready || demoMode) return;
-    act((s) => s.syncEntitlements(removeAds: e.removeAds ? true : null, immortalCave: e.immortalCave ? true : null,
-        starterPack: e.starterPack ? true : null, monthlyUntilMs: e.monthlyUntilMs));
+    whenSettled(() => act((s) => s.syncEntitlements(removeAds: e.removeAds ? true : null, immortalCave: e.immortalCave ? true : null,
+        starterPack: e.starterPack ? true : null, monthlyUntilMs: e.monthlyUntilMs)));
   }
 
   /// Replaces this device's progress with a cloud save the player chose (F67, after a Google sign-in).
@@ -667,6 +697,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
     // nothing plays while the app is away (11-Audio §6); a pulled-down shade (inactive) keeps the music
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) audio.suspend();
+    // leaving: the session ends and the local notifications are planned (services/notifications.dart)
+    if ((s == AppLifecycleState.paused || s == AppLifecycleState.hidden) && !_away && ready && !demoMode) {
+      _away = true;
+      _leftAtMs = DateTime.now().millisecondsSinceEpoch;
+      _sessionEnd();
+      unawaited(Notifications.i.onLeave(state, sim));
+    }
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) {
       final r = sim.btRun;
       if (r != null && r.running) {
@@ -675,6 +712,11 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
     if (s == AppLifecycleState.resumed) {
+      if (_away) {
+        _away = false;
+        unawaited(Notifications.i.onReturn()); // back: nothing scheduled fires any more
+        _sessionStart();
+      }
       audio.resumeAll();
       syncStore();
       final r = sim.btRun;
@@ -687,6 +729,24 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           r.paused = false;
           r.away = 0;
         }
+      }
+      // a return after more than a minute away (the process kept alive, so no fresh launch ran it):
+      // the same offline catch-up and welcome-back (F61) as a launch, so the away time is not lost. A
+      // dungeon run or a tribulation fight (runtime only, not in the save) just waits, as before.
+      final awayS = _leftAtMs > 0 ? (DateTime.now().millisecondsSinceEpoch - _leftAtMs) / 1000 : 0.0;
+      _leftAtMs = 0;
+      if (awayS > 60 && ready && !demoMode && pendingOffline == null && !_catchingUp && !sim.inDungeon && sim.trib == null) {
+        _catchingUp = true;
+        _offline(awayS).whenComplete(() {
+          _catchingUp = false;
+          _last = Duration.zero;
+          for (final f in List.of(_afterCatchUp)) {
+            f();
+          }
+          _afterCatchUp.clear();
+          syncAudioScene();
+          notifyListeners();
+        });
       }
     }
   }

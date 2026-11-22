@@ -95,7 +95,8 @@ GoRouter buildRouter(GameController g) {
                 zone: int.tryParse(s.uri.queryParameters['zone'] ?? '')))),
             GoRoute(path: '/map/unlock/:m', pageBuilder: (c, s) => FadeRisePage(child: F16BossUnlock(g,
                 map: ((int.tryParse(s.pathParameters['m'] ?? '') ?? 1) - 1).clamp(0, maps.length - 1)))),
-            GoRoute(path: '/dungeons', pageBuilder: (c, s) => FadeRisePage(child: F17Dungeons(g))),
+            GoRoute(path: '/dungeons', pageBuilder: (c, s) => FadeRisePage(child: F17Dungeons(g, key: ValueKey(s.uri.toString()),
+                select: s.uri.queryParameters['sel']))), // ?sel=d1|d2 selects a card
             GoRoute(path: '/dungeons/clear', pageBuilder: (c, s) => FadeRisePage(child: F18DungeonClear(g))),
             GoRoute(path: '/pavilion', pageBuilder: (c, s) => FadeRisePage(child: F53SwordPavilion(g))),
             // life skills (F40-F47), Rebirth (F23), Routine (F60); /life/forge?tab=craft|enhance|reforge|salvage
@@ -122,7 +123,8 @@ GoRouter buildRouter(GameController g) {
             GoRoute(path: '/quests', pageBuilder: (c, s) => FadeRisePage(child: F54Quests(g, key: ValueKey(s.uri.toString()),
                 tab: QuestTab.values.firstWhere((x) => x.name == s.uri.queryParameters['tab'], orElse: () => QuestTab.daily)))),
             GoRoute(path: '/achievements', pageBuilder: (c, s) => FadeRisePage(child: F54Quests(g, tab: QuestTab.honours))),
-            GoRoute(path: '/ranks', pageBuilder: (c, s) => FadeRisePage(child: F56Leaderboards(g))),
+            GoRoute(path: '/ranks', pageBuilder: (c, s) => FadeRisePage(child: F56Leaderboards(g, key: ValueKey(s.uri.toString()),
+                tab: s.uri.queryParameters['tab']))), // ?tab=realm|power|tower
             GoRoute(path: '/mail', pageBuilder: (c, s) => FadeRisePage(child: F68Mail(g))),
             GoRoute(path: '/routine', pageBuilder: (c, s) => FadeRisePage(child: F60Routine(g))),
             // Shell (F50-F67): shop tabs, settings, character creation on a fresh save

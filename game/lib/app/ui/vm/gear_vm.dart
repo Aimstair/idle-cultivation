@@ -343,7 +343,7 @@ class GearVm {
       if (fx?.title != null) SourceChip(t.chSrcTitle('1%'))
       else if ((sim.equippedTitle?.fx['qi'] ?? 0) > 0) SourceChip(t.chSrcTitle(fmtPct(sim.equippedTitle!.fx['qi']!))), // sim/honours.dart
       if (sim.stacks(InjuryType.qiDeviation) > 0) SourceChip(t.chSrcInjury(fmtMult(math.pow(0.8, sim.stacks(InjuryType.qiDeviation)).toDouble())), ChipTone.red),
-      SourceChip(t.chSrcRebirth(fmtMult(1)), ChipTone.violet), // STUB(core): rebirth multipliers
+      SourceChip(t.chSrcRebirth(fmtMult(s.rebirthQiMult)), ChipTone.violet), // 1 + the Qi gains of past lives (sim/rebirth.dart)
     ];
     rows.add(MultRow('kit/rarity/stat_qi', t.chMultQi, fmtMult(qiBase <= 0 ? 1 : sim.qiRateNow / qiBase), K.qiText, qi));
     // Tempering
@@ -362,7 +362,7 @@ class GearVm {
       if ((otherT - 1).abs() > 1e-6) SourceChip('${slotName(ItemKind.robe)} ${fmtMult(otherT)}'),
       if (sim.stacks(InjuryType.internalInjury) > 0)
         SourceChip(t.chSrcInjury(fmtMult(math.pow(0.8, sim.stacks(InjuryType.internalInjury)).toDouble())), ChipTone.red),
-      SourceChip(t.chSrcRebirth(fmtMult(1)), ChipTone.violet),
+      SourceChip(t.chSrcRebirth(fmtMult(s.rebirthBodyMult)), ChipTone.violet), // 1 + the body gains of past lives
     ];
     rows.add(MultRow('kit/rarity/stat_tempering', t.chMultTemper, fmtMult(tBase <= 0 ? 1 : sim.temperNow / tBase), K.vio1, tm));
     // Damage

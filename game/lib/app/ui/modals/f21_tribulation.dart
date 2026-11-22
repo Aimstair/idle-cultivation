@@ -184,7 +184,8 @@ class _F21State extends State<F21Tribulation> {
 
         // postpone & refill, heal first
         Positioned(left: 14, top: 762, width: 362, child: Row(children: [
-          Expanded(child: KitButton(
+          // BtnBox lays the two-line label over the whole plaque (KitButton's 9-slice border leaves it 22 px)
+          Expanded(child: BtnBox(
             height: 50,
             tone: BtnTone.dark,
             semantics: t.tribPostponeLabel,

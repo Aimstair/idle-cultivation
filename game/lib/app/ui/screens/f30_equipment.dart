@@ -29,7 +29,8 @@ class F30Equipment extends StatefulWidget {
 
 class _F30EquipmentState extends State<F30Equipment> {
   late int? _card = widget.initialItem;
-  String _priority = 'qi'; // STUB(core): the Prioritise choice is not saved yet
+  /// The saved Prioritise choice (GameState.gearPriority, kept through Rebirth).
+  String get _priority => g.state.gearPriority;
 
   GameController get g => widget.g;
 
@@ -138,8 +139,8 @@ class _F30EquipmentState extends State<F30Equipment> {
         ]) ...[
           Pressable(
             onTap: () {
-              g.audio.sfx('ui_toggle');
-              setState(() => _priority = id);
+              g.act((sm) => sm.setGearPriority(id), sfx: 'ui_toggle');
+              g.saveSoon();
             },
             sink: 0,
             semantics: t.chPrioritiseLabel(label),
@@ -158,7 +159,7 @@ class _F30EquipmentState extends State<F30Equipment> {
         width: 266,
         height: 52,
         semantics: t.chAutoEquipLabel(_prioName(t)),
-        onTap: () => g.act((sm) => sm.autoEquipBest(_priority), sfx: 'ui_equip'),
+        onTap: () => g.act((sm) => sm.autoEquipBest(), sfx: 'ui_equip'),
         child: gapRow([const Glyph(Glyphs.wand, size: 20, color: goldInk), StInk(t.chAutoEquipBest, size: 17)], gap: 6),
       )),
     ];
@@ -191,7 +192,8 @@ class _F30EquipmentState extends State<F30Equipment> {
   /// never closer than 12 px to the screen edge: a wide line on the [right] column ends at x 378, on
   /// the left one starts at x 12.
   Widget _line(Widget child, double h, {bool right = false}) => SizedBox(width: 84, height: h, child: CustomSingleChildLayout(
-      delegate: _LineLayout(minX: 12 - _leftCol, maxRight: right ? 378 - _rightCol : double.infinity), child: child));
+      // the right column's lines may run left (toward the hero) as far as they need; they stop 12 px from the screen edge
+      delegate: _LineLayout(minX: right ? 12 - _rightCol : 12 - _leftCol, maxRight: right ? 378 - _rightCol : double.infinity), child: child));
 
   Widget _sword(GearVm vm, L10n t) {
     final it = g.sim.equippedItem(ItemKind.sword);

@@ -56,13 +56,15 @@ Widget rankPortrait(String sprite, double size, {Color border = K.goldRim, doubl
 
 class F56Leaderboards extends StatefulWidget {
   final GameController g;
-  const F56Leaderboards(this.g, {super.key});
+  /// The tab to open on: 'realm', 'power' (default) or 'tower' (the Trial Tower's leaderboard card).
+  final String? tab;
+  const F56Leaderboards(this.g, {super.key, this.tab});
   @override
   State<F56Leaderboards> createState() => _F56State();
 }
 
 class _F56State extends State<F56Leaderboards> {
-  String board = 'power';
+  late String board = const ['realm', 'power', 'tower'].contains(widget.tab) ? widget.tab! : 'power';
   GameController get g => widget.g;
   Sim get sim => g.sim;
 
@@ -150,7 +152,7 @@ class _F56State extends State<F56Leaderboards> {
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               if (_hanzi.isNotEmpty) ...[BrushText(_hanzi, size: 14, shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]), const SizedBox(width: 5)],
-              Flexible(child: St(g.state.name, size: 12.5)),
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(g.state.name, size: 12.5))),
               const SizedBox(width: 5),
               St.thin(t.rkYou, size: 10, color: K.jade1),
             ]),
@@ -234,7 +236,8 @@ class _F56State extends State<F56Leaderboards> {
           rankPortrait(r.sprite, 32, borderW: 2),
           const SizedBox(width: 8),
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            St(r.you ? g.state.name : r.name, size: 12.5, color: r.you ? K.jade1 : K.white),
+            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                child: St(r.you ? g.state.name : r.name, size: 12.5, color: r.you ? K.jade1 : K.white)),
             const SizedBox(height: 1),
             Text(r.sample ? '${r.title} · ${t.rkSample}' : (r.title.isEmpty ? t.rkNoTitle : r.title), maxLines: 1,
                 style: nunito(10, color: K.dim, height: 1.2)),

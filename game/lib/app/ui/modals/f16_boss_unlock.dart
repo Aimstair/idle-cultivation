@@ -336,21 +336,22 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
                 const SizedBox(height: 4),
                 Text((nx != null ? t.mpNewLand : t.mpGroundUnlocked).toUpperCase(), style: lbl(color: K.ink2)),
                 const SizedBox(height: 7),
-                // clear of the 新地 seal on the left: long names (Ghost Mist Forest, Spirit Beast Plains) scale down
-                Padding(padding: const EdgeInsets.symmetric(horizontal: 50), child: FittedBox(fit: BoxFit.scaleDown,
-                    child: Text(nx?.name ?? gd?.name ?? '', style: baloo(28, color: K.ink)))),
+                // centred in the paper right of the 新地 seal (52 px at left -2): it ran into the seal
+                Padding(padding: const EdgeInsets.only(left: 60, right: 16),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(nx?.name ?? gd?.name ?? '', maxLines: 1, style: baloo(28, color: K.ink)))),
                 const SizedBox(height: 7),
                 if (nx != null) ...[
-                  Transform.translate(offset: const Offset(0, -10), child: KitImage(Art.bg('maps/islands/${nx.island}'), width: 180, height: 162,
+                  // 166 x 150 (180 x 162 dipped its tip into the range / boss line below)
+                  Transform.translate(offset: const Offset(0, -10), child: KitImage(Art.bg('maps/islands/${nx.island}'), width: 166, height: 150,
                       dropShadow: const Offset(0, 6), dropColor: const Color(0x403A1A0C))),
-                  Transform.translate(offset: const Offset(0, -24), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Transform.translate(offset: const Offset(0, -14), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     KitImage(vm.elemIcon(nx.element), width: 20, height: 20),
                     const SizedBox(width: 5),
                     Flexible(child: Text(t.mpNewLandLine(vm.rangeChip(nx), elemNames[nx.element]!, monsters[nx.boss]!.name),
                         style: nunito(11.5, color: K.ink2, height: 1.2), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ])),
                 ],
-                Transform.translate(offset: Offset(0, nx != null ? -16 : 0), child: Column(children: [
+                Transform.translate(offset: Offset(0, nx != null ? -6 : 0), child: Column(children: [
                   if (gd != null) _prow(KitImage(Art.ui(gd.meditate ? 'kit/map/node_ground_meditate' : 'kit/map/node_ground_train'), width: 28, height: 28),
                       t.mpGroundUnlocked, '${gd.name} · ${gd.meditate ? t.tileCultivate : t.tileTrain} ${fmtMult(sim.groundEffMult(gd))}', valueColor: K.vio3),
                   if (reward.isNotEmpty) ...[

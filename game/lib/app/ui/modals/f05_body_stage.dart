@@ -102,7 +102,7 @@ class F05BodyStage extends StatelessWidget {
           KitImage(Art.ui('kit/status/st_injury'), width: 22, height: 22),
           const SizedBox(width: 8),
           Expanded(child: RichLine(t.bsNoRoll(injuryEffect(InjuryType.internalInjury, 1).rate, injuryEffect(InjuryType.internalInjury, 1).stat,
-              '${(injuryStackSeconds / 60).round()}'), style: inkStyle(12), strong: K.ink, colors: RichLine.inkColors)),
+              '${(injuryStackSeconds / 60).round()}'), style: inkStyle(11.5, height: 1.25), strong: K.ink, colors: RichLine.inkColors)),
         ])),
 
         // the action
@@ -203,8 +203,8 @@ class F05BodyStage extends StatelessWidget {
       const SizedBox(width: 8),
       Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(itemName(id), maxLines: 1, style: inkStyle(12.5, weight: FontWeight.w800, height: 1.1)),
-        Text(ok ? source : t.bsNeedMore('${need - have}', source), maxLines: 2,
-            style: inkStyle(10.5, color: ok ? K.ink2 : K.sealPaper, height: 1.1)),
+        Text(ok ? source : t.bsNeedMore('${need - have}', source), maxLines: 2, overflow: TextOverflow.ellipsis,
+            style: inkStyle(10.5, color: ok ? K.ink2 : K.sealPaper, height: 1.05)),
       ])),
       const SizedBox(width: 8),
       Text('$have / $need', style: baloo(13, color: ok ? K.jade3 : K.sealPaper, height: 1.25)),

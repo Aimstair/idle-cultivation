@@ -117,7 +117,8 @@ class _F54QuestsState extends State<F54Quests> {
             child: Stack(clipBehavior: Clip.none, children: [
               FrameBox(k == tab ? Frame.tabOn : Frame.tab, height: 40, padding: const EdgeInsets.only(bottom: 9),
                   child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(label, size: 13)))),
-              if (badge != null) Positioned(right: 7, top: 1, child: KitBadge(badge)) // .bdg right -5 top -10 inside the 12 / 11 px tab border,
+              // .bdg on the tab's top-right corner, lifted 7 px so a long label ("Honours") is not covered by it
+              if (badge != null) Positioned(right: 3, top: -6, child: KitBadge(badge))
             ]),
           ),
         )),

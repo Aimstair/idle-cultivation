@@ -179,7 +179,9 @@ class _F55HonoursState extends State<F55Honours> {
         Positioned(left: 66, top: 19, width: 192, child: Text(a.goal, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: nunito(11, color: K.muted, height: 1.2))),
         Positioned(left: 66, top: 38, width: 140, child: KitBar(done ? 1 : (tg <= 0 ? 0 : (v / tg).clamp(0.0, 1.0)), tone: bar, height: 9)),
-        Positioned(left: 212, top: 36, child: St.thin(ct, size: 10.5, color: ctColor)),
+        // a long "needs" line ("Nascent Pill + Tribulation II") shrinks to the card's right rim instead of touching it
+        Positioned(left: 212, right: ready ? 54 : 0, top: 36, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+            child: St.thin(ct, size: 10.5, color: ctColor))),
         if (!claimed)
           Positioned(right: ready ? 54 : 0, top: 4, child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             St(a.bonus, size: 15, color: a.kind == 'BREAKTHROUGH' ? K.goldEdge : K.qiText),

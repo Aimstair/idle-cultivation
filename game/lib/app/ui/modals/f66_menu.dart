@@ -11,6 +11,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../env.dart';
+import '../info_sheets.dart';
 import '../sheets.dart';
 import '../kit/kit.dart';
 import '../kit/svg_art.dart';
@@ -48,10 +49,17 @@ class F66Menu extends StatelessWidget {
       soon(context, g, title);
     }
 
+    /// A sheet over the Hub (info_sheets.dart), the menu closing under it.
+    void sheet(Future<void> Function(BuildContext, GameController) open) {
+      g.modals.close(e);
+      g.act((_) {});
+      open(context, g);
+    }
+
     final entries = <_Entry>[
       _Entry(t.muSettings, t.muSettingsSub, const [Color(0xFF6E86B8), Color(0xFF2E3E6A)], art: _cogArt, onTap: () => _go('/settings')),
-      _Entry(t.muHelp, t.muHelpSub, const [Color(0xFFD8B88A), Color(0xFF6A4A26)], art: _helpArt, onTap: () => coming(t.muHelp)),
-      _Entry(t.muSupport, t.muSupportSub, const [K.jade2, Color(0xFF0E4A3A)], art: _supportArt, onTap: () => coming(t.muSupport)),
+      _Entry(t.muHelp, t.muHelpSub, const [Color(0xFFD8B88A), Color(0xFF6A4A26)], art: _helpArt, onTap: () => sheet(showHelp)),
+      _Entry(t.muSupport, t.muSupportSub, const [K.jade2, Color(0xFF0E4A3A)], art: _supportArt, onTap: () => sheet(showSupport)),
       _Entry(t.muJournal, t.muJournalSub, const [Color(0xFFC9A96A), Color(0xFF5A3A1E)], art: _journalArt,
           badge: g.sim.memoriesNew > 0 ? '${g.sim.memoriesNew}' : null, onTap: () => _go('/memory')), // F65, badge = new fragments
       _Entry(t.muCosmetics, t.muCosmeticsSub, const [Color(0xFF9A88E0), Color(0xFF3A2A7A)], art: _robeArt, onTap: () => _go('/cosmetics')),
@@ -59,7 +67,8 @@ class F66Menu extends StatelessWidget {
       _Entry(t.muPavilion, pavOpen ? t.muPavilionSub(_hm(pavLeft)) : t.muOpensAt(unlockById('sword_pavilion').at),
           const [Color(0xFF8A4A26), K.rose2], image: 'items/swords/jian_t1_iron', onTap: pavOpen ? () => _go('/pavilion') : () => g.audio.sfx('ui_error')),
       _Entry(t.muSect, t.muSectSub, const [Color(0xFFC8503A), Color(0xFF5A1A10)], art: _sectArt, locked: true, onTap: () => g.audio.sfx('ui_error')),
-      _Entry(t.muEvents, t.muEventsSub, const [Color(0xFFF07A4A), Color(0xFF7A1E0E)], art: _lanternArt, onTap: () => _go('/event')),
+      // the running event's countdown ("Ends 3d 4h"); between events, the next one is on its way
+      _Entry(t.muEvents, vm.eventChip != null ? t.evEnds(vm.eventChip!) : t.muEventsSub, const [Color(0xFFF07A4A), Color(0xFF7A1E0E)], art: _lanternArt, onTap: () => _go('/event')),
     ];
 
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
@@ -149,7 +158,7 @@ class F66Menu extends StatelessWidget {
           ],
         ])),
         Positioned(left: 24, right: 24, top: 512, child: Pressable(
-          onTap: () => coming(t.muLegal),
+          onTap: () => sheet(showLegal),
           semantics: t.muLegal,
           child: Text(t.muFooter, textAlign: TextAlign.center, style: nunito(10.5, color: K.dim, weight: FontWeight.w800, height: 1.2)),
         )),

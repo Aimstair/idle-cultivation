@@ -193,12 +193,15 @@ class F70GroundUnlocked extends StatelessWidget {
         SizedBox(width: 54, child: St.thin(rate, size: 11.5, color: color, align: TextAlign.right)),
       ]));
 
+  /// Use now (14-UI-Tutorial §5, 10:00): the new ground becomes the one in use and its activity starts,
+  /// then the region map opens with the Meditate (or Train) filter on and the ground's card shown, so
+  /// the player sees its ★ and multiplier (F14).
   void _useNow(GroundDef gr) {
     g.modals.close(e);
-    // STUB: "Use now opens the map with the Meditate filter on" (F14) once the map routes land; until
-    // then it selects the ground and starts its activity.
     g.act((sm) => sm.selectGround(gr.id), sfx: 'ui_tap');
     g.setActivity(gr.meditate ? Activity.meditate : Activity.train);
+    final r = gr.map > 0 ? g.sim.regionOf(gr.map - 1) : -1;
+    if (r >= 0) g.router?.push('/map/region/${r + 1}?f=${gr.kind}&sel=${gr.id}');
   }
 
   void _later(GroundDef gr) {

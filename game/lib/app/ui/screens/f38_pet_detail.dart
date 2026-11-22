@@ -94,7 +94,8 @@ class _F38State extends State<F38PetDetail> {
             Positioned(left: 12, top: 76, width: 64, child: _leftColumn(t, d, p)),
             // the evolution line
             Positioned(right: 16, top: 72, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
-            for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 88 + 64.0 * (st - 1), width: 66, height: 58, child: _stage(t, d, p, st)), // board right 10
+            // 64 tall: room for a two-line stage name ("Lunar Jade Rabbit")
+            for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 84 + 66.0 * (st - 1), width: 66, height: 64, child: _stage(t, d, p, st)), // board right 10
             Positioned(left: 0, right: 0, top: 296, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               mini(t.ptStageOf('${p.stage}'), kind: MiniKind.gold),
               const SizedBox(width: 4),
@@ -164,9 +165,9 @@ class _F38State extends State<F38PetDetail> {
             child: ClipOval(child: Center(child: KitImage(petArt(d), width: 38, height: 38, fit: BoxFit.contain, filter: lock ? silhouette : null))),
           ),
         ]),
-        const SizedBox(height: 3),
+        const SizedBox(height: 2),
         Text(d.name(st), textAlign: TextAlign.center, maxLines: 2,
-            style: baloo(9.5, color: cur ? K.jade1 : lock && st > p.stage + 1 ? K.dim : K.muted, height: 1).copyWith(shadows: KOutline.thin)),
+            style: baloo(9.5, color: cur ? K.jade1 : lock && st > p.stage + 1 ? K.dim : K.muted, height: .95).copyWith(shadows: KOutline.thin)),
       ]),
     );
   }
@@ -228,7 +229,7 @@ class _F38State extends State<F38PetDetail> {
           const SizedBox(width: 6),
           St.thin(atCap ? t.ptAtCap : t.ptXpOf(fmtInt(p.xp), fmtInt(need)), size: 11, color: K.muted),
         ]),
-        const SizedBox(height: 4),
+        const SizedBox(height: 1),
         Row(children: [
           Text(atCap ? t.ptEvolveToGrow : t.ptXpToLv(fmtInt(need - p.xp), '${p.level + 1}'), style: nunito(10.5, color: K.muted)),
           const Spacer(),
@@ -367,11 +368,12 @@ class _F38State extends State<F38PetDetail> {
         if (r.kind == 'item') ...[KitImage(Art.ui(r.item!.startsWith('beast_core') ? 'items/materials/beast_core' : items[r.item!]?.icon ?? 'items/materials/beast_core'),
             width: 18, height: 18), const SizedBox(width: 7)],
         if (r.kind == 'stones') ...[KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18), const SizedBox(width: 7)],
-        Expanded(child: Text(switch (r.kind) {
+        // shrinks (never cut: the amount is the point) beside the Stage 3 chip
+        Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(switch (r.kind) {
           'level' => t.ptReqLevel(fmtInt(r.need)),
           'stones' => t.ptReqStones(fmtInt(r.need)),
           _ => '${petMaterialName(r.item!)} ×${fmtInt(r.need)}',
-        }, maxLines: 1, style: nunito(11, color: K.ink))),
+        }, maxLines: 1, style: nunito(11, color: K.ink)))),
         if (r.kind == 'level') ...[
           SizedBox(width: 80, child: Container(
             height: 12,
@@ -383,6 +385,7 @@ class _F38State extends State<F38PetDetail> {
           const SizedBox(width: 7),
         ],
         if (r.kind == 'stones' && p.stage == 1) ...[
+          const SizedBox(width: 6),
           Container(
             height: 17,
             padding: const EdgeInsets.fromLTRB(6, 0, 6, 0),

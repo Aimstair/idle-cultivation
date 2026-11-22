@@ -12,6 +12,9 @@ export 'state/karma_state.dart';
 import 'state/quests_state.dart';
 export 'state/quests_state.dart';
 
+/// The F30 Prioritise choices, in chip order (GameState.gearPriority, Sim.autoEquipBest).
+const gearPriorities = ['qi', 'body', 'damage', 'stones'];
+
 /// Small seeded RNG (xorshift32) whose state is saved, so loot rolls are reproducible.
 class Rng {
   int s;
@@ -212,6 +215,8 @@ class GameState {
   int nextUid = 1;
   List<Item> bag = [];
   Map<String, int> equipped = {}; // gear slot name -> item uid
+  /// F30 Prioritise (qi | body | damage | stones): what Auto-equip best optimises. Eternal (a preference).
+  String gearPriority = 'qi';
   List<String> knownArts = [];
   List<String?> artSlots = [null, null, null];
   Map<String, double> artCd = {};
@@ -283,7 +288,7 @@ class GameState {
         'artModes': artModes, 'dunStars': dungeonStars, 'daily': daily, 'pavStock': pavStock.map((e) => e.toJson()).toList(),
         'pavSold': pavSold, 'pavPeriod': pavPeriod, 'pavTier': pavTier,
         'stones': stones, 'jade': jade, 'nextUid': nextUid, 'bag': bag.map((e) => e.toJson()).toList(),
-        'equipped': equipped, 'knownArts': knownArts, 'artSlots': artSlots, 'artCd': artCd, 'gifted': giftedFoundationPill,
+        'equipped': equipped, 'gearPrio': gearPriority, 'knownArts': knownArts, 'artSlots': artSlots, 'artCd': artCd, 'gifted': giftedFoundationPill,
         'kills': kills, 'playSeconds': playSeconds, 'lastSaveMs': lastSaveMs, 'rng': rng.s,
         'chancePills': chancePills, 'tribPending': tribPending, 'tribCd': tribCooldown, 'refill': refillPlan,
         'exercise': exercise, 'bath': bath, 'bathLeft': bathLeft, 'method': equippedMethod, 'methods': knownMethods,
@@ -367,6 +372,7 @@ class GameState {
     s.nextUid = j['nextUid'] ?? 1;
     s.bag = (j['bag'] as List? ?? []).map((e) => Item.fromJson(Map<String, dynamic>.from(e))).toList();
     s.equipped = Map<String, int>.from(j['equipped'] ?? {});
+    s.gearPriority = gearPriorities.contains(j['gearPrio']) ? j['gearPrio'] as String : 'qi';
     s.knownArts = List<String>.from(j['knownArts'] ?? []);
     s.artSlots = List<String?>.from(j['artSlots'] ?? [null, null, null]);
     s.artCd = (j['artCd'] as Map? ?? {}).map((k, v) => MapEntry(k as String, (v as num).toDouble()));
