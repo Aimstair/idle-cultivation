@@ -32,6 +32,7 @@ import 'ui/vm/arc_fixture.dart';
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
 import 'services/account.dart';
+import 'services/store.dart';
 import 'services/telemetry.dart';
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
@@ -111,6 +112,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     ready = true;
     _ticker = vsync.createTicker(_onTick)..start();
     _autosave = Timer.periodic(const Duration(seconds: 30), (_) => save());
+    unawaited(syncStore());
     syncAudioScene();
     notifyListeners();
   }
@@ -599,6 +601,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         rebirths: state.rebirths, playSeconds: state.playSeconds));
   }
 
+  /// Mirrors what the store says the player owns into the save (launch, resume); no-op offline / dev fake.
+  Future<void> syncStore() async {
+    final e = await Store.current.entitlements();
+    if (e == null || !ready || demoMode) return;
+    act((s) => s.syncEntitlements(removeAds: e.removeAds ? true : null, immortalCave: e.immortalCave ? true : null,
+        starterPack: e.starterPack ? true : null, monthlyUntilMs: e.monthlyUntilMs));
+  }
+
   /// Replaces this device's progress with a cloud save the player chose (F67, after a Google sign-in).
   Future<bool> loadCloudSave(CloudSave c) async {
     try {
@@ -644,7 +654,10 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
     // nothing plays while the app is away (11-Audio §6); a pulled-down shade (inactive) keeps the music
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) audio.suspend();
-    if (s == AppLifecycleState.resumed) audio.resumeAll();
+    if (s == AppLifecycleState.resumed) {
+      audio.resumeAll();
+      syncStore();
+    }
   }
 
   @override

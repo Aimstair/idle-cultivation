@@ -1,9 +1,22 @@
-// In-app purchases (M1-PLAN §5.1). The shop screens talk to `Store.current` only; S5 swaps in a
-// RevenueCat implementation (`purchases_flutter`: offerings for prices, purchasePackage, CustomerInfo
-// for entitlements, restorePurchases). Until then the dev fake answers at once, and the caller grants
-// through the core (`Sim.grantPurchase(productId, txId)`, deduplicated by transaction id).
+// In-app purchases (M1-PLAN §5.1). The shop screens talk to `Store.current` only. Android builds made
+// with the RevenueCat key (env/<flavor>.json -> REVENUECAT_GOOGLE_KEY) use [RevenueCatStore]; web,
+// tests and builds without the key keep the dev fake. Either way the caller grants through the core
+// (`Sim.grantPurchase(productId, txId)`, deduplicated by transaction id).
+//
+// RevenueCat setup (dashboard): Jade packs are consumables with no entitlement; remove_ads,
+// immortal_cave, starter_pack and monthly_card (base plan p1m) each unlock the entitlement of the same
+// name. The RevenueCat app user id is the Supabase user id (services/account.dart), so purchases follow
+// the player's account after a Google link or on a new phone.
 
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import '../../core/data.dart';
+import 'account.dart';
+import 'telemetry.dart';
+
+const _rcKey = String.fromEnvironment('REVENUECAT_GOOGLE_KEY');
 
 enum PurchaseStatus { ok, cancelled, pending, failed }
 
@@ -30,6 +43,8 @@ abstract class StoreService {
   String price(String productId);
   Future<PurchaseOutcome> buy(String productId);
   Future<Entitlements> restore();
+  /// What the store says the player owns right now (launch, resume), or null when unknown / offline.
+  Future<Entitlements?> entitlements();
 }
 
 /// Dev / test-release fake: every purchase succeeds at once with a unique transaction id.
@@ -50,8 +65,123 @@ class FakeStore implements StoreService {
 
   @override
   Future<Entitlements> restore() async => const Entitlements();
+
+  @override
+  Future<Entitlements?> entitlements() async => null;
 }
 
 abstract final class Store {
   static StoreService current = FakeStore();
+
+  /// Swaps in RevenueCat on Android when the key is built in. Call after Account.init.
+  static Future<void> init() async {
+    if (_rcKey == '' || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final rc = RevenueCatStore();
+      await rc.init();
+      current = rc;
+    } catch (e, st) {
+      Telemetry.nonFatal(e, st, 'revenuecat init');
+    }
+  }
+}
+
+/// Google Play billing through RevenueCat (purchases_flutter).
+class RevenueCatStore implements StoreService {
+  final Map<String, StoreProduct> _products = {};
+  String? _userId;
+
+  Future<void> init() async {
+    final cfg = PurchasesConfiguration(_rcKey);
+    final uid = Account.i.user?.id;
+    if (uid != null) cfg.appUserID = uid;
+    _userId = uid;
+    await Purchases.configure(cfg);
+    // the guest account may arrive after launch (offline first run), and a Google sign-in can switch it
+    Account.i.addListener(_followAccount);
+    unawaited(_loadProducts());
+  }
+
+  void _followAccount() {
+    final uid = Account.i.user?.id;
+    if (uid == null || uid == _userId) return;
+    _userId = uid;
+    unawaited(Purchases.logIn(uid).then((_) {}, onError: (Object e, StackTrace st) => Telemetry.nonFatal(e, st, 'revenuecat logIn')));
+  }
+
+  Future<void> _loadProducts() async {
+    try {
+      final inApp = products.values.where((p) => p.kind != 'subscription').map((p) => p.id).toList();
+      final subs = products.values.where((p) => p.kind == 'subscription').map((p) => p.id).toList();
+      final found = [
+        ...await Purchases.getProducts(inApp, productCategory: ProductCategory.nonSubscription),
+        ...await Purchases.getProducts(subs, productCategory: ProductCategory.subscription),
+      ];
+      // Play subscriptions come back as "monthly_card:p1m"
+      for (final p in found) {
+        _products[p.identifier.split(':').first] = p;
+      }
+    } catch (e, st) {
+      Telemetry.nonFatal(e, st, 'revenuecat products');
+    }
+  }
+
+  @override
+  String get billedThrough => 'Google Play';
+
+  @override
+  String price(String productId) => _products[productId]?.priceString ?? '\$${(products[productId]?.usd ?? 0).toStringAsFixed(2)}';
+
+  @override
+  Future<PurchaseOutcome> buy(String productId) async {
+    if (!_products.containsKey(productId)) await _loadProducts();
+    final p = _products[productId];
+    if (p == null) return const PurchaseOutcome(PurchaseStatus.failed);
+    try {
+      final r = await Purchases.purchase(PurchaseParams.storeProduct(p));
+      final tx = r.storeTransaction.transactionIdentifier;
+      int? expires;
+      if (products[productId]?.kind == 'subscription') {
+        expires = _expiryMs(r.customerInfo.entitlements.all[productId]?.expirationDate);
+      }
+      return PurchaseOutcome(PurchaseStatus.ok, txId: tx.isEmpty ? 'rc-$productId-${r.storeTransaction.purchaseDate}' : tx, expiresMs: expires);
+    } on PlatformException catch (e, st) {
+      final code = PurchasesErrorHelper.getErrorCode(e);
+      if (code == PurchasesErrorCode.purchaseCancelledError) return const PurchaseOutcome(PurchaseStatus.cancelled);
+      if (code == PurchasesErrorCode.paymentPendingError) return const PurchaseOutcome(PurchaseStatus.pending);
+      Telemetry.nonFatal(e, st, 'purchase $productId ($code)');
+      return const PurchaseOutcome(PurchaseStatus.failed);
+    }
+  }
+
+  static int? _expiryMs(String? iso) => iso == null ? null : DateTime.tryParse(iso)?.millisecondsSinceEpoch;
+
+  static Entitlements _from(CustomerInfo c) {
+    final a = c.entitlements.active;
+    return Entitlements(
+      removeAds: a.containsKey('remove_ads'),
+      immortalCave: a.containsKey('immortal_cave'),
+      starterPack: a.containsKey('starter_pack'),
+      monthlyUntilMs: _expiryMs(a['monthly_card']?.expirationDate),
+    );
+  }
+
+  @override
+  Future<Entitlements> restore() async {
+    try {
+      return _from(await Purchases.restorePurchases());
+    } catch (e, st) {
+      Telemetry.nonFatal(e, st, 'restore purchases');
+      return const Entitlements();
+    }
+  }
+
+  @override
+  Future<Entitlements?> entitlements() async {
+    try {
+      return _from(await Purchases.getCustomerInfo());
+    } catch (_) {
+      return null; // offline: the save's mirror stays as it is
+    }
+  }
 }

@@ -10,6 +10,7 @@ import 'app/providers.dart';
 import 'app/router/routes.dart';
 import 'app/services/boot.dart';
 import 'app/services/account.dart';
+import 'app/services/store.dart';
 import 'app/services/telemetry.dart';
 import 'l10n/app_localizations.dart';
 
@@ -22,6 +23,7 @@ Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Telemetry.init(); // Firebase on Android (crash handlers, analytics, Remote Config); no-op elsewhere
   await Account.i.init(); // Supabase guest account + cloud save when env keys are built in; no-op elsewhere
+  await Store.init(); // RevenueCat (Google Play billing) when its key is built in; the dev fake elsewhere
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment);
   // hidden again when the app comes back and a little after a swipe brought them out
