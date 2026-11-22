@@ -111,7 +111,9 @@ class KitButton extends StatelessWidget {
       semantics: semantics ?? label,
       sound: sound,
       child: FrameBox(_frame(t), width: width, height: height,
-          child: Center(child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white))),
+          // the content shrinks to fit rather than overflow (longer translations, game/L10N.md)
+          child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: FittedBox(fit: BoxFit.scaleDown,
+              child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white))))),
     );
   }
 }

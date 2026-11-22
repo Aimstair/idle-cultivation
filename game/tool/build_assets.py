@@ -4,6 +4,11 @@
                                            Ma Shan Zheng subset into assets/fonts/, a size report against the §7.2
                                            budget (exit 1 above it) and game/tool/pubspec_m1.yaml
   --no-svg skips the SVG export, --no-audio skips the OGG encode (both skip up-to-date files anyway).
+  --fonts only rebuilds the fonts (after new translations: game/L10N.md) and prints their size.
+  Fonts: Baloo 2 / Nunito (Latin + Vietnamese, from assets/fonts/src/), the Ma Shan Zheng brush subset (the
+  English strings' and Dart sources' hanzi), and for Simplified Chinese ZCOOL KuaiLe (headings, Baloo's role) and
+  Noto Sans SC Bold (body, Nunito's role), subset to the hanzi of every lib/l10n/app_*.arb and
+  assets/l10n/content_*.json (sources downloaded once from github.com/google/fonts into assets/fonts/src/).
   --m1 is accepted and ignored (the M0 PNG/WAV mode is gone; the app only reads assets/m1/).
 """
 import csv, glob, os, re, shutil, subprocess, sys, tempfile, time
@@ -25,10 +30,26 @@ M1_BOARDS = ["F0[1-8]", "F1[0-8]", "F2[1-3]", "F3[0-4]", "F4[0-3]", "F4[5-7]", "
 HANZI_SAFETY = ("开脉凝气气海筑基金丹元婴化神破虚大乘大飞升凡人凡界仙界 凡体铜皮铁骨银髓玉肌金身金刚仙体炼体 金木水火土雷冰风毒 "
                 "一二三四五六七八九十百千万零 突破天劫轮回闭关走火入魔内伤解锁秘境通关首通战法击败胜败宝阁灵石丹药剑刀功"
                 "道心魂天地人魔妖兽龙凤福寿运层级境关门山林湖峰洞府宗派修炼采矿锻造工匠试任务设置目录")
-FONT_TEXT = ["design/screens/*.dc.html", "game/lib/**/*.dart", "game/lib/**/*.arb", "content/00-Registry.md",
+# the brush font draws decoration (seals, the hero's hanzi name), never translated text: only the English strings
+FONT_TEXT = ["design/screens/*.dc.html", "game/lib/**/*.dart", "game/lib/l10n/app_en.arb", "content/00-Registry.md",
              "content/01-Realms.md", "content/14-UI-Tutorial.md"]
 FONT_SRC, FONT_OUT = "MaShanZheng-Regular.ttf", "MaShanZheng-M1.ttf"
-FONTS_M1 = ["Baloo2-Bold.ttf", "Baloo2-ExtraBold.ttf", "Nunito-Bold.ttf", "Nunito-ExtraBold.ttf", FONT_OUT]
+# gen-l10n output (every language's strings as Dart): read the arb files instead
+GENERATED_L10N = re.compile(r"lib/l10n/app_localizations[_a-z]*.dart$")
+# Latin + Vietnamese UI fonts: subset from assets/fonts/src/ (Devanagari and Cyrillic dropped, no hinting)
+LATIN_FONTS = ["Baloo2-Bold.ttf", "Baloo2-ExtraBold.ttf", "Nunito-Bold.ttf", "Nunito-ExtraBold.ttf"]
+LATIN_DROP = [(0x0400, 0x052F), (0x0900, 0x097F), (0x1CD0, 0x1CFF), (0xA8E0, 0xA8FF)]
+# Simplified Chinese (08-Art-Bible §5): (source in assets/fonts/src/, download url, output, wght instance or None, the
+# Latin face it backs up). Each takes its Latin face's vertical metrics, so a line mixing the two ("金丹 3") is no
+# taller than a Latin line and the boards' fixed boxes hold (the hanzi stay on the baseline).
+CJK_FONTS = [
+    ("NotoSansSC[wght].ttf", "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+     "NotoSansSC-Bold-M1.ttf", 700, "Nunito-Bold.ttf"),
+    ("ZCOOLKuaiLe-Regular.ttf", "https://github.com/google/fonts/raw/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+     "ZCOOLKuaiLe-M1.ttf", None, "Baloo2-Bold.ttf"),
+]
+CJK_TEXT = ["game/lib/l10n/app_*.arb", "game/assets/l10n/content_*.json", "game/lib/**/*.dart"]
+FONTS_M1 = LATIN_FONTS + [FONT_OUT] + [c[2] for c in CJK_FONTS]
 
 
 # ---------- M1 ----------
@@ -184,6 +205,8 @@ def hanzi():
     found = set()
     for g in FONT_TEXT:
         for f in glob.glob(os.path.join(ROOT, g), recursive=True):
+            if GENERATED_L10N.search(f.replace("\\", "/")):
+                continue
             found |= set(pat.findall(open(f, encoding="utf-8", errors="ignore").read()))
     found |= set(pat.findall(HANZI_SAFETY))
     return found
@@ -202,6 +225,73 @@ def subset_font():
         os.remove(t.name)
     cjk = sum(1 for c in chars if "㐀" <= c <= "鿿")
     print(f"  {FONT_OUT}: {cjk} hanzi + ASCII, {os.path.getsize(src) / MB:.2f} MB -> {os.path.getsize(out) / MB:.3f} MB")
+
+
+def _subset(font, opts_text=None, unicodes=None):
+    from fontTools import subset
+    o = subset.Options()
+    o.layout_features, o.name_IDs, o.notdef_outline, o.hinting = ["*"], ["*"], True, False
+    s = subset.Subsetter(o)
+    s.populate(text=opts_text or "", unicodes=unicodes or [])
+    s.subset(font)
+
+
+def subset_latin():
+    from fontTools.ttLib import TTFont
+    for name in LATIN_FONTS:
+        src, out = os.path.join(FONTS, "src", name), os.path.join(FONTS, name)
+        f = TTFont(src)
+        keep = [u for u in f.getBestCmap() if not any(a <= u <= b for a, b in LATIN_DROP)]
+        _subset(f, unicodes=keep)
+        f.save(out)
+        print(f"  {name}: {len(keep)} chars, {os.path.getsize(src) / MB:.3f} MB -> {os.path.getsize(out) / MB:.3f} MB")
+
+
+def cjk_chars():
+    # hanzi and CJK punctuation, plus the symbols the strings use (arrows, ✓, ▲ ...) that the Latin faces lack
+    pat = re.compile(r"[ -⯿　-〿㐀-鿿豈-﫿＀-￯]")
+    found = set()
+    for g in CJK_TEXT:
+        for f in glob.glob(os.path.join(ROOT, g), recursive=True):
+            if GENERATED_L10N.search(f.replace("\\", "/")):
+                continue
+            found |= set(pat.findall(open(f, encoding="utf-8", errors="ignore").read()))
+    found |= set(pat.findall(HANZI_SAFETY))
+    return found | set("·×—–…“”‘’、。，：；！？「」『』（）《》〈〉【】～·")
+
+
+def subset_cjk():
+    import urllib.request
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+    chars = cjk_chars()
+    text = "".join(sorted(chars)) + "".join(chr(c) for c in range(0x20, 0x7f))
+    for src_name, url, out_name, wght, latin in CJK_FONTS:
+        src, out = os.path.join(FONTS, "src", src_name), os.path.join(FONTS, out_name)
+        if not os.path.exists(src):
+            print(f"  downloading {url}")
+            os.makedirs(os.path.dirname(src), exist_ok=True)
+            urllib.request.urlretrieve(url, src)
+        f = TTFont(src)
+        _subset(f, opts_text=text)
+        if wght is not None:
+            f = instancer.instantiateVariableFont(f, {"wght": wght}, updateFontNames=False)
+        ref = TTFont(os.path.join(FONTS, latin))
+        k = f["head"].unitsPerEm / ref["head"].unitsPerEm
+        for tag, names in (("hhea", ("ascent", "descent", "lineGap")),
+                           ("OS/2", ("sTypoAscender", "sTypoDescender", "sTypoLineGap", "usWinAscent", "usWinDescent"))):
+            for n in names:
+                setattr(f[tag], n, round(getattr(ref[tag], n) * k))
+        f["OS/2"].fsSelection = (f["OS/2"].fsSelection & ~128) | (ref["OS/2"].fsSelection & 128)
+        f.save(out)
+        cjk = sum(1 for c in chars if "㐀" <= c <= "鿿")
+        print(f"  {out_name}: {cjk} hanzi, {os.path.getsize(src) / MB:.2f} MB -> {os.path.getsize(out) / MB:.3f} MB")
+
+
+def build_fonts():
+    subset_latin()
+    subset_font()
+    subset_cjk()
 
 
 def check_coverage(sets, manifest, made):
@@ -227,14 +317,16 @@ def pubspec(made):
              "# UI/icon/VFX images have only 2.0x/ and 3.0x/ variants, so each needs its own main entry (Flutter",
              "# resolves variants per listed file; a directory entry would not see them).", "flutter:", "  assets:"]
     # assets/vfx_recipes/: the combat-art VFX timelines (copies of art/vfx/recipes, test/app/vfx_recipes_sync_test.dart)
-    for d in sorted({os.path.dirname(rel(p)) + "/" for k in ("bg", "char", "audio") for p in made[k]} | {"assets/vfx_recipes/"}):
+    for d in sorted({os.path.dirname(rel(p)) + "/" for k in ("bg", "char", "audio") for p in made[k]} | {"assets/l10n/", "assets/vfx_recipes/"}):
         lines.append(f"    - {d}")
     for p in sorted({rel(p).replace("/2.0x/", "/").replace("/3.0x/", "/") for p in made["ui"]}):
         lines.append(f"    - {p}")
     lines += ["  fonts:", "    - family: Baloo2", "      fonts:", "        - asset: assets/fonts/Baloo2-Bold.ttf", "          weight: 700",
               "        - asset: assets/fonts/Baloo2-ExtraBold.ttf", "          weight: 800", "    - family: Nunito", "      fonts:",
               "        - asset: assets/fonts/Nunito-Bold.ttf", "          weight: 700", "        - asset: assets/fonts/Nunito-ExtraBold.ttf",
-              "          weight: 800", "    - family: MaShanZheng", "      fonts:", f"        - asset: assets/fonts/{FONT_OUT}"]
+              "          weight: 800", "    - family: MaShanZheng", "      fonts:", f"        - asset: assets/fonts/{FONT_OUT}",
+              "    - family: ZcoolKuaiLe", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[1][2]}",
+              "    - family: NotoSansSC", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[0][2]}", "          weight: 700"]
     open(os.path.join(GAME, "tool", "pubspec_m1.yaml"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
     print(f"  game/tool/pubspec_m1.yaml: {len(lines)} lines")
 
@@ -294,7 +386,7 @@ def build_m1():
         os.remove(p)
     if stale:
         print(f"  {len(stale)} stale files removed from assets/m1/")
-    subset_font()
+    build_fonts()
     check_coverage(sets, manifest, made)
     pubspec(made)
     ok = report(made)
@@ -303,5 +395,13 @@ def build_m1():
         sys.exit(1)
 
 
+def fonts_only():
+    build_fonts()
+    size = sum(os.path.getsize(os.path.join(FONTS, f)) for f in FONTS_M1) / MB
+    print(f"Fonts {len(FONTS_M1)} files {size:.2f} MB / {BUDGET['fonts']:.1f} MB  {'OVER' if size > BUDGET['fonts'] else 'ok'}")
+    if size > BUDGET["fonts"]:
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    build_m1()
+    fonts_only() if "--fonts" in sys.argv else build_m1()

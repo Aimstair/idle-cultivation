@@ -140,7 +140,7 @@ class _CookingScreenState extends State<CookingScreen> {
               (cookTwoLevel, t.lfPerkCookTwo('${(cookTwoChance * 100).round()}')),
               (cookLongLevel, t.lfPerkMealTime('${(cookLongBonus * 100).round()}')),
               (cookFastLevel, t.lfPerkCookFast('${((1 - cookFastMult) * 100).round()}')),
-              (cookChefLevel, lifeSkill('cooking').title ?? ''),
+              (cookChefLevel, titleText(lifeSkill('cooking').title)),
             ]),
             // actions: Eat · Cook · Queue
             Positioned(left: 62, top: 738, child: _eatButton(t)),
@@ -206,7 +206,7 @@ class _CookingScreenState extends State<CookingScreen> {
 
   /// "+15% ATK, 1 h" (the meal line of the item) or "+100 pet XP".
   String _gives(L10n t, CookRecipe r) {
-    if (r.isMeal) return (items[r.id]?.desc ?? '').replaceFirst('Meal · ', '');
+    if (r.isMeal) return (items[r.id]?.desc ?? '').replaceFirst(RegExp(r'^[^·]+ · '), ''); // "Meal · " in any language
     final xp = petFoods.where((f) => f.id == r.id).firstOrNull?.xp ?? 0;
     return t.lfPetXp(fmtCount(xp));
   }

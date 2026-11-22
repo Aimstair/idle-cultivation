@@ -129,7 +129,7 @@ class _F24KarmaState extends State<F24Karma> {
             Positioned(left: 14, top: 494, width: 362, height: 196, child: Semantics(label: t.kmSelected(p.name), child: KitCard(child: _card(t, p)))),
             // footer chips
             Positioned(left: 14, width: 362, top: 708, child: Row(children: [
-              Pressable(sink: 0, semantics: t.kmRespecConfirm, onTap: () => _respec(t), child: Container(
+              Shrink(Pressable(sink: 0, semantics: t.kmRespecConfirm, onTap: () => _respec(t), child: Container(
                   height: 26,
                   padding: const EdgeInsets.symmetric(horizontal: 9),
                   decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7),
@@ -142,11 +142,12 @@ class _F24KarmaState extends State<F24Karma> {
                       'token' => t.kmRespecToken,
                       _ => t.kmRespecJade('$respecJade'),
                     }, style: baloo(10.5, color: K.tan, height: 1.2)),
-                  ]))),
+                  ]))), flex: 6),
               const Spacer(),
-              Pressable(sink: 0, semantics: t.kmNextRebirth('${rk.qi + rk.body}'), onTap: () => lifeOpen(context, g, LifeRoutes.rebirth),
+              Shrink(Pressable(sink: 0, semantics: t.kmNextRebirth('${rk.qi + rk.body}'), onTap: () => lifeOpen(context, g, LifeRoutes.rebirth),
                   child: mini(t.kmNextRebirth('${rk.qi + rk.body}'), kind: MiniKind.violet, height: 26, size: 10.5, gap: 5,
                       padding: const EdgeInsets.symmetric(horizontal: 9), icon: KitImage(Art.ui('hub/rebirth'), width: 16, height: 16))),
+                  alignment: Alignment.centerRight, flex: 6),
             ])),
             Positioned(left: 14, width: 362, top: 752, child: Text(_footer(t), textAlign: TextAlign.center,
                 style: nunito(10, color: K.tanDim2, height: 1.3))),

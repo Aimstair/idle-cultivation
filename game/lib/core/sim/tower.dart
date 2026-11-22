@@ -71,7 +71,7 @@ extension SimTower on Sim {
       grantJade(chest.jade, 'Trial Tower weekly chest');
       items.forEach((id, n) => addItem(id, count: n));
       g = TowerChestGrant(t.week, chest.floor, chest.jade, items);
-      notice('towerChest', '', {'gains': {'jade': chest.jade, ...items}, 'detail': 'Weekly chest · floor ${chest.floor} · +${chest.jade} Jade'});
+      notice('towerChest', '', {'gains': {'jade': chest.jade, ...items}, 'detail': ct('n.towerChest', 'Weekly chest · floor {floor} · +{n} Jade', {'floor': chest.floor, 'n': chest.jade})});
     }
     t.checkpoint = towerCheckpointFor(t.weekBest);
     t.weekBest = t.checkpoint;
@@ -85,10 +85,10 @@ extension SimTower on Sim {
 
   /// Why you can't climb now (null = you can).
   String? get towerBlocked {
-    if (!towerUnlocked) return 'Reach ${Balance.realmNames[towerRealm]} $towerLevel';
-    if (trib != null) return 'The Heavens are striking';
-    if (cr.run != null) return 'Leave the dungeon first';
-    if (s.hp <= hpLeftOnFail) return 'Train first';
+    if (!towerUnlocked) return ct('why.reach', 'Reach {realm} {lv}', {'realm': realmNames[towerRealm], 'lv': towerLevel});
+    if (trib != null) return ct('why.heavensStriking', 'The Heavens are striking');
+    if (cr.run != null) return ct('why.leaveDungeon', 'Leave the dungeon first');
+    if (s.hp <= hpLeftOnFail) return ct('why.trainFirst', 'Train first');
     return null;
   }
 

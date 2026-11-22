@@ -3,13 +3,16 @@
 part of '../data.dart';
 
 class CultivationMethodDef {
-  final String id, name, icon;
+  final String id, nameEn, icon;
   final int tier;
   final Elem element;
   final double qiBonus; // +x Qi rate
-  final String bias; // stat bias, as written in 06-Techniques
-  final String source;
-  const CultivationMethodDef(this.id, this.name, this.icon, this.tier, this.element, this.qiBonus, this.bias, this.source);
+  final String biasEn; // stat bias, as written in 06-Techniques
+  final String sourceEn;
+  const CultivationMethodDef(this.id, this.nameEn, this.icon, this.tier, this.element, this.qiBonus, this.biasEn, this.sourceEn);
+  String get name => ContentText.t('method.$id.name', nameEn);
+  String get bias => ContentText.t('method.$id.bias', biasEn);
+  String get source => ContentText.t('method.$id.source', sourceEn);
 }
 
 /// Basic Breathing (start) + the 5 methods tagged M1 + the 5 tagged M2 (v1.0; their boss sources are maps 10-15).

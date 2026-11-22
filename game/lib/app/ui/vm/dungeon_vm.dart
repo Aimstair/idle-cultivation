@@ -86,7 +86,7 @@ class DungeonVm {
           _card(d3),
       ];
 
-  static String _realmChip(int realm, int level) => '${Balance.realmIds[realm]} $level';
+  static String _realmChip(int realm, int level) => '${realmAbbr(realm)} $level';
 
   /// A live card for an open M2 dungeon, or its locked strip.
   DungeonCardVm _card(DungeonDef d) {
@@ -152,7 +152,7 @@ class DungeonVm {
       id: d.id,
       name: d.name,
       thumb: Art.bg('battle/${d.bg}_far'),
-      realmChip: '${realms[d.unlockRealm].id} 1',
+      realmChip: '${realmAbbr(d.unlockRealm)} 1',
       bossLine: t.dnBoss(monsters[d.boss]!.name),
       desc: t.dnD1Desc('$dungeonWaves', '${(dungeonTimeLimit / 60).round()}', '$dungeonEliteWave'),
       elems: [for (final e in d.elements) Art.ui('kit/rarity/el_${e.name}')],
@@ -161,26 +161,26 @@ class DungeonVm {
       tiers: [
         for (var i = 0; i < d.tiers.length; i++)
           TierVm(_roman(i), stars[i] > 0 ? TierState.done : sim.dungeonTierOpen(d.id, i) ? TierState.open : TierState.locked, stars[i],
-              '${realms[d.tiers[i].realm].id} ${d.tiers[i].level}', t.dnLootMult(_mult(d.tiers[i].rewardMult))),
+              '${realmAbbr(d.tiers[i].realm)} ${d.tiers[i].level}', t.dnLootMult(_mult(d.tiers[i].rewardMult))),
       ],
     );
   }
 
   DungeonCardVm _d2() {
     if (!showM2) {
-      return DungeonCardVm(id: 'd2', name: 'Ancient Tomb of Sword Saints', thumb: Art.bg('battle/dun02_mid'), realmChip: 'GC 1', bossLine: t.dnBoss("Sword Saint's Shade"),
+      return DungeonCardVm(id: 'd2', name: dungeonById('d2').name, thumb: Art.bg('battle/dun02_mid'), realmChip: '${realmAbbr(4)} 1', bossLine: t.dnBoss(monsters['sword_saints_shade']?.name ?? "Sword Saint's Shade"),
           desc: t.dnComingSoon, elems: [Art.ui('kit/rarity/el_metal')], locked: true, conditions: [(false, t.dnComingSoon)]);
     }
     // board F17: the Tomb's tiers as drawn (Tier I 3 stars, II 3 stars, III-V at GC 5 / 7 / 9)
     return DungeonCardVm(
-      id: 'd2', name: 'Ancient Tomb of Sword Saints', thumb: Art.bg('battle/dun02_mid'), realmChip: 'GC 1', bossLine: t.dnBoss("Sword Saint's Shade"),
+      id: 'd2', name: dungeonById('d2').name, thumb: Art.bg('battle/dun02_mid'), realmChip: '${realmAbbr(4)} 1', bossLine: t.dnBoss(monsters['sword_saints_shade']?.name ?? "Sword Saint's Shade"),
       desc: t.dnD2Desc, elems: [Art.ui('kit/rarity/el_metal')], surge: t.dnSurgeChip('30'), live: false,
       tiers: [
         TierVm('I', TierState.done, 3, null, t.dnLootMult('1')),
         TierVm('II', TierState.done, 3, null, t.dnLootMult('1.6')),
-        TierVm('III', TierState.locked, 0, 'GC 5', t.dnLootMult('2.5')),
-        TierVm('IV', TierState.locked, 0, 'GC 7', t.dnLootMult('4')),
-        TierVm('V', TierState.locked, 0, 'GC 9', t.dnLootMult('6')),
+        TierVm('III', TierState.locked, 0, '${realmAbbr(4)} 5', t.dnLootMult('2.5')),
+        TierVm('IV', TierState.locked, 0, '${realmAbbr(4)} 7', t.dnLootMult('4')),
+        TierVm('V', TierState.locked, 0, '${realmAbbr(4)} 9', t.dnLootMult('6')),
       ],
     );
   }
@@ -202,10 +202,10 @@ class DungeonVm {
     if (c.id == 'd2' && showM2) {
       return [
         LootSlotVm(Art.ui('kit/rarity/rarity_spirit'), Art.ui('items/materials/manual_fragment'), '5+', 'Manual Fragment 5–10'),
-        LootSlotVm(Art.ui('kit/rarity/rarity_earth'), Art.ui('items/swords/flying_t4_ghost_light'), '×1', 'Ghost-Light Flying Sword'),
-        LootSlotVm(Art.ui('kit/rarity/rarity_mortal'), Art.ui('hub/cur_stone'), '12K', 'Spirit Stones'),
+        LootSlotVm(Art.ui('kit/rarity/rarity_earth'), Art.ui('items/swords/flying_t4_ghost_light'), '×1', items['ghost_light_flying_sword']?.name ?? ''),
+        LootSlotVm(Art.ui('kit/rarity/rarity_mortal'), Art.ui('hub/cur_stone'), '12K', t.mlStones),
         LootSlotVm(Art.ui('kit/rarity/rarity_heaven'), Art.ui('items/techniques/method_golden_bell'), '5%', 'Technique manual'),
-        LootSlotVm(Art.ui('kit/rarity/rarity_immortal'), Art.ui('items/swords/leg_sword_saints_last_intent'), '.5%', "Sword Saint's Last Intent"),
+        LootSlotVm(Art.ui('kit/rarity/rarity_immortal'), Art.ui('items/swords/leg_sword_saints_last_intent'), '.5%', items['sword_saints_last_intent']?.name ?? ''),
       ];
     }
     if (c.id != 'd1') return _tableLoot(dungeonById(c.id), tier);

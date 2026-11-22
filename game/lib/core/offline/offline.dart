@@ -217,7 +217,7 @@ extension SimOffline on Sim {
     switch (s.activity) {
       case Activity.battle:
         final z = math.min(s.zone, 2);
-        return ('${s.mapIdx}:$z', '${curMap.name} · Zone ${z + 1}');
+        return ('${s.mapIdx}:$z', ct('place.mapZone', '{map} · Zone {n}', {'map': curMap.name, 'n': z + 1}));
       case Activity.meditate:
         final g = activeGround('meditate');
         return (g.id, g.name);

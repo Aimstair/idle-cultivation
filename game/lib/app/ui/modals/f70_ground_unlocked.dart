@@ -82,8 +82,8 @@ class F70GroundUnlocked extends StatelessWidget {
           )),
           Positioned(left: 28, top: 170, width: 294, child: Row(children: [
             if (el != null) ...[KitImage(el, width: 26, height: 26), const SizedBox(width: 6)],
-            Text(med ? t.grKindElement(kind, elemNames[gr.element] ?? '') : t.grKindFocus(kind, exercises[gr.focus]?.name ?? ''),
-                style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25)),
+            Shrink(Text(med ? t.grKindElement(kind, elemNames[gr.element] ?? '') : t.grKindFocus(kind, exercises[gr.focus]?.name ?? ''),
+                style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25))),
             const Spacer(),
             Container(
               padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
@@ -158,9 +158,9 @@ class F70GroundUnlocked extends StatelessWidget {
   }
 
   /// "Bamboo Grove" for Bamboo Grove Hermitage (the board's comparison column is 104 px).
-  String _short(GroundDef g) => const {'bamboo_hermitage': 'Bamboo Grove', 'moonlit_lake_pavilion': 'Moonlit Lake', 'ruined_meditation_hall': 'Ruined Hall',
+  String _short(GroundDef g) => (ContentText.lang != 'en' ? null : const {'bamboo_hermitage': 'Bamboo Grove', 'moonlit_lake_pavilion': 'Moonlit Lake', 'ruined_meditation_hall': 'Ruined Hall',
         'glacial_cave_of_stillness': 'Glacial Cave', 'pass_fort_drill_yard': 'Drill Yard', 'ember_hot_springs': 'Hot Springs',
-        'thunderstruck_summit': 'Thunder Summit', 'venom_steeped_pools': 'Venom Pools', 'village_courtyard': 'Courtyard'}[g.id] ?? g.name;
+        'thunderstruck_summit': 'Thunder Summit', 'venom_steeped_pools': 'Venom Pools', 'village_courtyard': 'Courtyard'}[g.id]) ?? g.name;
 
   String _rate(double r) => r >= 100 ? fmtNum(r) : r.toStringAsFixed(1);
 

@@ -5,7 +5,7 @@
 part of '../data.dart';
 
 class ZoneDef {
-  final String name, glyph;
+  final String nameEn, glyph;
   final List<String> roster;
   /// Intended power point as a global level index g = realm × 9 + (level − 1) (MO 1 = 0, GC 9 = 44).
   /// Fractions sit between levels; values past 44 extrapolate beyond the M1 ceiling (map 8).
@@ -13,7 +13,9 @@ class ZoneDef {
   final int tier; // stones and gear tier of this zone (gear capped at T3 in M1)
   /// Stones multiplier of the zone (A12: zones 2 and 3 pay ×1.25 and ×1.5).
   final double stones;
-  const ZoneDef(this.name, this.glyph, this.roster, this.power, this.tier, this.stones);
+  const ZoneDef(this.nameEn, this.glyph, this.roster, this.power, this.tier, this.stones);
+  /// Zones have no id; the English name is the key (unique across the maps).
+  String get name => ContentText.t('zone.$nameEn', nameEn);
 }
 
 class FirstClear {
@@ -29,7 +31,7 @@ class FirstClear {
 }
 
 class MapDef {
-  final String id, name;
+  final String id, nameEn;
   final int n; // 1-based map number
   final int region; // 1-based region
   final Elem element;
@@ -49,11 +51,12 @@ class MapDef {
   final FirstClear firstClear;
   final String unlockGround;
   final double heavenWeight; // map 8: Heaven rarity ×2 weight
-  const MapDef({required this.id, required this.name, required this.n, required this.region, required this.element,
+  const MapDef({required this.id, required String name, required this.n, required this.region, required this.element,
       required this.tier, required this.minRealm, required this.minLevel, required this.maxRealm, required this.maxLevel,
       required this.zones, required this.boss, required this.bossPower, required this.bossTier, required this.materials,
       this.rareMaterials = const {}, this.manualFragmentChance = 0, required this.bossSig, this.twinSword, this.legendary,
-      this.bossManuals = const [], required this.firstClear, required this.unlockGround, this.heavenWeight = 1});
+      this.bossManuals = const [], required this.firstClear, required this.unlockGround, this.heavenWeight = 1}) : nameEn = name;
+  String get name => ContentText.t('map.$id.name', nameEn);
 
   /// Asset ids: `assets/m1/bg/battle/<bg>_{far,mid,near}.webp`, `bg/maps/stage/<stage>.webp`, `bg/maps/islands/<island>.webp`.
   String get bg => 'map${n.toString().padLeft(2, '0')}';
@@ -81,7 +84,9 @@ const powerGreen = 0.60, powerRed = 0.30;
 /// M0 constant kept for the app: the Viper King poison (now in its BossMech).
 const bossPoisonPct = 0.006, bossPoisonMaxStacks = 3, bossPoisonSeconds = 6.0;
 
-String realmAbbr(int r) => const ['MO', 'QC', 'QS', 'FE', 'GC', 'NS', 'SF', 'VB', 'MA', 'GA'][r];
+String realmAbbr(int r) => realmAbbrs[r];
+/// MO, QC ... GA (translated: the short realm name).
+const realmAbbrs = TrList('realmAbbr', ['MO', 'QC', 'QS', 'FE', 'GC', 'NS', 'SF', 'VB', 'MA', 'GA']);
 
 /// Global level index of a realm/level (the scale of ZoneDef.power).
 double powerIndex(int realm, int level) => realm * 9.0 + level - 1;
@@ -219,12 +224,14 @@ int mapIndexById(String id) => maps.indexWhere((m) => m.id == id);
 
 class RegionDef {
   final int n;
-  final String name, seal, band;
+  final String nameEn, seal, bandEn;
   final int minRealm; // A region unlocks at its first realm or its first map's range, whichever comes first
   final List<int> mapIdx; // indexes into [maps]
   final String? dungeon;
   final String art; // assets/m1/bg/maps/<art>.webp
-  const RegionDef(this.n, this.name, this.seal, this.band, this.minRealm, this.mapIdx, this.dungeon, this.art);
+  const RegionDef(this.n, this.nameEn, this.seal, this.bandEn, this.minRealm, this.mapIdx, this.dungeon, this.art);
+  String get name => ContentText.t('region.$n.name', nameEn);
+  String get band => ContentText.t('region.$n.band', bandEn);
 }
 
 const regions = <RegionDef>[

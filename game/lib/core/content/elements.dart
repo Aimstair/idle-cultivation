@@ -3,7 +3,7 @@ part of '../data.dart';
 
 enum Elem { none, metal, wood, water, fire, earth }
 
-const elemNames = {Elem.none: 'None', Elem.metal: 'Metal', Elem.wood: 'Wood', Elem.water: 'Water', Elem.fire: 'Fire', Elem.earth: 'Earth'};
+const elemNames = TrMap('elem', {Elem.none: 'None', Elem.metal: 'Metal', Elem.wood: 'Wood', Elem.water: 'Water', Elem.fire: 'Fire', Elem.earth: 'Earth'});
 
 /// The glyph on nameplates and element discs (board F10/F11: 金 木 水 火 土).
 const elemHanzi = {Elem.none: '', Elem.metal: '金', Elem.wood: '木', Elem.water: '水', Elem.fire: '火', Elem.earth: '土'};

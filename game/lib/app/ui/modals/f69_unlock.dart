@@ -182,7 +182,7 @@ class F69Unlock extends StatelessWidget {
             _arrow(),
             _step('hub/act_cultivate', t.unMeditate, K.tileCultivate, t.unFor1h),
           ])),
-          Positioned(left: 0, right: 0, bottom: 7, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Positioned(left: 0, right: 0, bottom: 7, child: FitRow(alignment: Alignment.center, children: [
             CustomPaint(size: const Size.square(11), painter: MGlyphPainter(MGlyph.repeat, color: K.jadeBar1, stroke: 2.8)),
             const SizedBox(width: 4),
             Text(t.unRepeats, style: nunito(9.5, color: K.jadeBar1, weight: FontWeight.w800, height: 1.2)),

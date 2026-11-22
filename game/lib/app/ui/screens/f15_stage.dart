@@ -368,9 +368,9 @@ class _F15StageState extends State<F15Stage> {
               DefaultTextStyle(
                 style: nunito(10.5, color: K.muted, height: 1.2),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  _stat(kpm, t.mpKillsPerMin),
-                  _stat(sph, t.mpStonesPerHour),
-                  _stat(dph, t.mpDropsPerHour),
+                  Shrink(_stat(kpm, t.mpKillsPerMin)),
+                  Shrink(_stat(sph, t.mpStonesPerHour), alignment: Alignment.center),
+                  Shrink(_stat(dph, t.mpDropsPerHour), alignment: Alignment.centerRight),
                 ]),
               ),
               const SizedBox(height: 9),

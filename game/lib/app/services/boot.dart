@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/data.dart' show ContentText;
 import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../audio.dart' show AudioScene;
@@ -228,7 +229,7 @@ class Boot extends ChangeNotifier {
       if (g.pendingOffline != null) 'stg_offline',
     };
     return [
-      for (final f in fonts) _Job(f, 1, (_) async => (await rootBundle.load(f)).lengthInBytes > 0, required: false),
+      for (final f in [...fonts, if (ContentText.lang == 'zh') ...cjkFonts]) _Job(f, 1, (_) async => (await rootBundle.load(f)).lengthInBytes > 0, required: false),
       for (final id in sounds) _Job(id, 1, (_) => _sound(id), required: false),
     ];
   }
@@ -246,6 +247,11 @@ class Boot extends ChangeNotifier {
   static const fonts = [
     'assets/fonts/Baloo2-Bold.ttf', 'assets/fonts/Baloo2-ExtraBold.ttf', 'assets/fonts/Nunito-Bold.ttf',
     'assets/fonts/Nunito-ExtraBold.ttf', 'assets/fonts/MaShanZheng-M1.ttf',
+  ];
+
+  /// The Chinese fallback faces, preloaded when the game shows Chinese (services/locale.dart).
+  static const cjkFonts = [
+    'assets/fonts/ZCOOLKuaiLe-M1.ttf', 'assets/fonts/NotoSansSC-Bold-M1.ttf',
   ];
 
   /// F00's kit: the qi rays, ripple rings, glow and sparks, the bar cap, the ledges, the panel, banner,

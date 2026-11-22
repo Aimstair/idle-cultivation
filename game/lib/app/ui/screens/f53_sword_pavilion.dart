@@ -116,7 +116,7 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
             align: TextAlign.center, color: K.cream))
       else ...[
         Positioned(left: 12, top: 306, width: 366, height: 36, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Container(
+          Flexible(child: Container(
             height: 26,
             padding: const EdgeInsets.fromLTRB(8, 0, 10, 0),
             decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(13), border: Border.all(color: K.goldRim, width: 1.5),
@@ -124,12 +124,13 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Glyph(Glyphs.timer, size: 14),
               const SizedBox(width: 5),
-              Text.rich(TextSpan(children: [
+              Shrink(Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.chNewStockIn} '),
                 TextSpan(text: t.chHoursMinutes('$h', '$m'), style: const TextStyle(color: K.goldEdge)),
-              ]), style: baloo(12).copyWith(shadows: KOutline.thin)),
+              ]), style: baloo(12).copyWith(shadows: KOutline.thin))),
             ]),
-          ),
+          )),
+          const SizedBox(width: 8),
           BtnBox(
             tone: left > 0 ? BtnTone.gold : BtnTone.off,
             width: 184,

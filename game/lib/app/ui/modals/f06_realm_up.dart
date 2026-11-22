@@ -143,7 +143,7 @@ class F06RealmUp extends StatelessWidget {
         ]))),
         if (essence > 0 || jade > 0)
           Positioned(left: 0, right: 0, top: 582, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text(t.ruTribRewards, style: nunito(11.5, color: K.muted, height: 1.25)),
+            Shrink(Text(t.ruTribRewards, style: nunito(11.5, color: K.muted, height: 1.25)), alignment: Alignment.centerRight),
             const SizedBox(width: 6),
             KitImage(Art.ui('items/materials/thunder_essence'), width: 20, height: 20),
             const SizedBox(width: 6),

@@ -243,7 +243,7 @@ extension SimEconomy on Sim {
     final tier = tierOfRealm(s.realm);
     final gear = <int>[];
     for (final k in starterGearKinds) {
-      final g = addGear(armorByTier[k]![tier - 1], starterRarity, src: 'Starter Pack');
+      final g = addGear(armorByTier[k]![tier - 1], starterRarity, src: ct('src.starterPack', 'Starter Pack'));
       if (g != null) gear.add(g.uid);
     }
     starterPills.forEach((id, n) => addItem(id, count: n, stats: {'grade': 1}));

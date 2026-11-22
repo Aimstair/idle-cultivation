@@ -388,7 +388,8 @@ class _F43ForgeEnhanceState extends State<F43ForgeEnhance> {
             Text('/ $ref', style: nunito(10, color: K.dim, height: 1)),
           ], height: 26),
           const Spacer(),
-          mini(t.lfFailKeeps('${it.enh}'), kind: MiniKind.jade, gap: 4, icon: KitImage(Art.ui('kit/status/st_shield'), width: 13, height: 13)),
+          Shrink(mini(t.lfFailKeeps('${it.enh}'), kind: MiniKind.jade, gap: 4, icon: KitImage(Art.ui('kit/status/st_shield'), width: 13, height: 13)),
+              alignment: Alignment.centerRight, flex: 4),
         ]),
       ])))),
       // the rest of the loadout

@@ -8,7 +8,7 @@ part of '../data.dart';
 /// dmg: [pct] of assist power ×[hits] (+ [status]) · heal: [pct] of your Max HP · shield: [pct] of
 /// your Max HP (A6 Shield, 8 s) · root / debuff / buff: a status · revive: once per fight at [pct].
 class PetAssist {
-  final String name;
+  final String nameEn;
   final String kind; // dmg | heal | shield | root | buff | debuff | revive
   final double pct;
   final int hits;
@@ -18,7 +18,9 @@ class PetAssist {
   final double lifesteal; // share of the damage healed (Taotie Pup)
   final bool cleanse; // removes one debuff (Star Whale Calf)
   final bool all; // "to all": hits the target and its adds
-  const PetAssist(this.name, this.kind, this.pct, this.every,
+  /// Assists have no id; the English name is the key.
+  String get name => ContentText.t('assist.$nameEn', nameEn);
+  const PetAssist(this.nameEn, this.kind, this.pct, this.every,
       {this.hits = 1, this.status, this.statusChance = 1, this.lifesteal = 0, this.cleanse = false, this.all = false});
 }
 
@@ -38,18 +40,25 @@ class PetDef {
   /// Passive bonus at Stage 1, level 0 of the stage: stat -> share (+5% Qi = {'qi': .05}).
   final Map<String, double> passive;
   /// Stage 3 signature material (09-Pets "Evolution") and its display name.
-  final String sigItem, sigName;
+  final String sigItem, sigNameEn;
   final String milestone;
   /// Board art: the official pet sprite (p02_s1), or the stand-in the boards use until it is drawn.
   final String sprite;
   final bool drawn;
   const PetDef(this.id, this.n, this.names, this.element, this.rarity, this.tier, this.source, this.assist, this.passive, this.sigItem,
-      this.sigName, this.sprite, {this.hanzi = '', this.boss, this.bossId, this.milestone = 'M2', this.drawn = false});
+      this.sigNameEn, this.sprite, {this.hanzi = '', this.boss, this.bossId, this.milestone = 'M2', this.drawn = false});
 
-  String name(int stage) => names[(stage - 1).clamp(0, 2)];
+  String name(int stage) {
+    final i = (stage - 1).clamp(0, 2);
+    return ContentText.t('pet.$id.name${i + 1}', names[i]);
+  }
+
+  String get sigName => ContentText.t('pet.$id.sig', sigNameEn);
   bool get m2 => milestone == 'M2';
   /// The silhouette line under an undiscovered pet (F37: "Flame Ape", "D3 egg · T6").
-  String get sourceHint => source == 'capture' ? (boss ?? '') : source == 'd6' ? 'D6 Dragon Palace' : 'D3 egg · T$tier';
+  String get sourceHint => source == 'capture'
+      ? (bossId != null ? monsters[bossId]?.name ?? boss ?? '' : boss ?? '')
+      : source == 'd6' ? ct('pet.sourceD6', 'D6 Dragon Palace') : ct('pet.sourceEgg', 'D3 egg · T{tier}', {'tier': tier});
 }
 
 

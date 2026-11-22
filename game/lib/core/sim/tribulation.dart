@@ -100,7 +100,7 @@ extension SimTribulation on Sim {
   Map<String, double> _resistParts(bool ward) => {
         for (var i = 0; i < completedBodyStages && i < bodyStages.length; i++) bodyStages[i].name: tribStageResist,
         if (masteryLightningResist > 0) exercises['lightning_tempering']!.name: masteryLightningResist,
-        if (ward) items[lightningWardPill]?.name ?? 'Lightning Ward Pill': lightningWardResist,
+        if (ward) items[lightningWardPill]?.name ?? lightningWardPill: lightningWardResist,
       };
 
   double _resist(bool ward) =>
@@ -417,8 +417,8 @@ extension SimTribulation on Sim {
     s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
     s.tribCooldown = tribRetrySeconds;
     emit('tribulationLost', {'id': f.def.id, 'strike': f.strike, 'phase': f.phase, 'cooldown': s.tribCooldown});
-    final who = f.def.mirror ? 'Your heart demon' : f.def.name;
-    notice('defeat', 'Struck down', {'detail': '$who struck you down · Internal Injury · retry in 10 min'});
+    final who = f.def.mirror ? ct('trib.yourHeartDemon', 'Your heart demon') : f.def.name;
+    notice('defeat', ct('n.struckDown', 'Struck down'), {'detail': ct('n.struckDownDetail', '{who} struck you down · Internal Injury · retry in 10 min', {'who': who})});
   }
 
   /// "Postpone & refill" (F21): keeps the realm pending and runs the one-tap refill Routine:

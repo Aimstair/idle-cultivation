@@ -166,9 +166,9 @@ extension SimCombat on Sim {
       case FightResult.won:
         _onMapWin(e);
       case FightResult.lost:
-        _lose(e.boss ? '${e.def.name} defeated you' : 'You were defeated');
+        _lose(e.boss ? ct('why.defeatedBy', '{name} defeated you', {'name': e.def.name}) : ct('why.defeated', 'You were defeated'));
       case FightResult.timeout:
-        _lose('${e.def.name} outlasted you');
+        _lose(ct('why.outlasted', '{name} outlasted you', {'name': e.def.name}));
       case FightResult.none:
         if (s.hp < s.retreatPct * hpMaxEff) _retreat();
     }
@@ -535,7 +535,7 @@ extension SimCombat on Sim {
             }
         }
         if (m.specialHeal > 0) e.hp = math.min(e.hpMax, e.hp + m.specialHeal * e.hpMax); // Leviathan's Devour
-        emit('bossSkill', {'name': m.specialName, 'status': m.specialStatus});
+        emit('bossSkill', {'name': m.specialNameEn, 'status': m.specialStatus}); // English: the app looks it up (mech.<name>)
       }
     }
     _bossTickM2(e, m, dt);
@@ -733,11 +733,13 @@ extension SimCombat on Sim {
       if (wins[z] == winsToClear) {
         emit('zoneCleared', {'map': m.id, 'zone': z});
         if (z < 2) {
-          notice('zone', 'Zone cleared', {'zone': z + 1, 'label': 'Zone ${z + 1} cleared', 'detail': '${m.zones[z].name} cleared · onward to ${m.zones[z + 1].name}'});
+          notice('zone', ct('n.zoneCleared', 'Zone cleared'), {'zone': z + 1, 'label': ct('n.zoneNCleared', 'Zone {n} cleared', {'n': z + 1}),
+            'detail': ct('n.zoneClearedDetail', '{zone} cleared · onward to {next}', {'zone': m.zones[z].name, 'next': m.zones[z + 1].name})});
           if (!s.farmMode) _moveZone(z + 1);
         } else {
           emit('bossUnlocked', {'map': m.id, 'boss': m.boss});
-          notice('bossUnlocked', 'The boss awakens', {'label': '${monsters[m.boss]!.name} awakens', 'detail': '${m.zones[2].name} cleared · ${monsters[m.boss]!.name} awakens'});
+          notice('bossUnlocked', ct('n.bossAwakens', 'The boss awakens'), {'label': ct('n.bossNameAwakens', '{boss} awakens', {'boss': monsters[m.boss]!.name}),
+            'detail': ct('n.bossAwakensDetail', '{zone} cleared · {boss} awakens', {'zone': m.zones[2].name, 'boss': monsters[m.boss]!.name})});
         }
       }
     } else if (!s.farmMode && z < 2 && cr.fightsHere >= winsToClear && cr.winsHere >= autoAdvanceWinRate * cr.fightsHere) {
@@ -764,7 +766,7 @@ extension SimCombat on Sim {
     // and its boss drop T4 from NS on, 05-Equipment "T3-T4"), so Golden Core farming and salvage stay as tuned
     final tier = math.min(math.min(maxGearTier, math.max(3, tierOfRealm(s.realm))), boss ? m.bossTier : m.zones[zoneOrBoss].tier);
     final ilvl = boss ? 4 : zoneOrBoss + 1;
-    final src = boss ? '${m.name} · Boss' : '${m.name} · Zone ${zoneOrBoss + 1}';
+    final src = boss ? ct('src.mapBoss', '{map} · Boss', {'map': m.name}) : ct('src.mapZone', '{map} · Zone {n}', {'map': m.name, 'n': zoneOrBoss + 1});
     String id;
     if (boss && m.twinSword != null && s.rng.chance(twinShare)) {
       id = m.twinSword!;
@@ -797,7 +799,7 @@ extension SimCombat on Sim {
       if (_pityRoll(id, p, (2 / p).round())) give(id);
     });
     if (m.legendary != null && _pityRoll('leg:${m.legendary}', legendaryChance, legendaryPity)) {
-      final g = addGear(m.legendary!, Rarity.immortal, ilvl: 4, src: '${m.name} · Boss');
+      final g = addGear(m.legendary!, Rarity.immortal, ilvl: 4, src: ct('src.mapBoss', '{map} · Boss', {'map': m.name}));
       if (g != null) loot.add({'id': g.defId, 'n': 1, 'r': g.rarity.index});
       emit('legendary', {'id': m.legendary});
     }
@@ -822,7 +824,8 @@ extension SimCombat on Sim {
       if (m.n < maps.length) emit('mapUnlocked', {'map': maps[m.n].id});
     }
     final boss = monsters[m.boss]!.name;
-    notice(first ? 'firstClear' : 'boss', 'Boss defeated', {'label': '$boss defeated', 'detail': '$boss defeated'});
+    final bossDown = ct('n.bossNameDefeated', '{boss} defeated', {'boss': boss});
+    notice(first ? 'firstClear' : 'boss', ct('n.bossDefeated', 'Boss defeated'), {'label': bossDown, 'detail': bossDown});
     emit('bossDefeated', {'map': m.id, 'first': first, 'reward': reward, 'loot': loot, 'ground': m.unlockGround,
         'next': m.n < maps.length ? maps[m.n].id : null});
     s.bossRespawn = bossRespawnSeconds;
@@ -838,7 +841,7 @@ extension SimCombat on Sim {
     f.items.forEach((id, n) => addItem(id, count: n));
     String? gear;
     if (f.gear != null) {
-      gear = addGear(f.gear!, f.gearRarity, ilvl: 4, src: '${m.name} · First clear')?.defId;
+      gear = addGear(f.gear!, f.gearRarity, ilvl: 4, src: ct('src.firstClear', '{place} · First clear', {'place': m.name}))?.defId;
     }
     final learned = <String>[];
     var fragments = 0;
@@ -868,15 +871,16 @@ extension SimCombat on Sim {
       s.zone = 2;
       cr.bossCd = bossAttemptCooldown;
       emit('bossLost', {'map': m.id});
-      notice('defeat', 'Defeated · injured', {'detail': '$why · Internal Injury'});
+      notice('defeat', ct('n.defeatedInjured', 'Defeated · injured'), {'detail': ct('n.defeatedInjuredDetail', '{why} · Internal Injury', {'why': why})});
     } else if (s.zoneWins[s.zone] < winsToClear) {
       // A8 (decided 2026-10-21): a death or lost fight resets the zone to 0/20
       final lost = s.zoneWins[s.zone];
       s.zoneWins[s.zone] = 0;
       emit('zoneReset', {'map': m.id, 'zone': s.zone, 'lost': lost, 'name': m.zones[s.zone].name});
-      notice('defeat', 'Defeated · zone reset', {'detail': '$why · ${m.zones[s.zone].name} back to 0/$winsToClear'});
+      notice('defeat', ct('n.defeatedReset', 'Defeated · zone reset'),
+          {'detail': ct('n.defeatedResetDetail', '{why} · {zone} back to 0/{n}', {'why': why, 'zone': m.zones[s.zone].name, 'n': winsToClear})});
     } else {
-      notice('defeat', 'Defeated · injured', {'detail': '$why · Internal Injury'});
+      notice('defeat', ct('n.defeatedInjured', 'Defeated · injured'), {'detail': ct('n.defeatedInjuredDetail', '{why} · Internal Injury', {'why': why})});
     }
     if (!s.farmMode && s.consecutiveLosses >= fallbackLosses) {
       // A8: after 3 consecutive losses, back to the previous zone (or zone 1 of the previous map)
@@ -888,7 +892,8 @@ extension SimCombat on Sim {
       }
       s.consecutiveLosses = 0;
       emit('fallback', {'map': curMap.id, 'zone': s.zone});
-      notice('fallback', 'Fell back a zone', {'detail': 'Your cultivation is insufficient · back to ${curMap.zones[s.zone].name}'});
+      notice('fallback', ct('n.fellBack', 'Fell back a zone'),
+          {'detail': ct('n.fellBackDetail', 'Your cultivation is insufficient · back to {zone}', {'zone': curMap.zones[s.zone].name})});
     }
     _retreat();
   }

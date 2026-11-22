@@ -4,7 +4,7 @@
 part of '../data.dart';
 
 class UnlockDef {
-  final String id, name;
+  final String id, nameEn;
   final int realm, level; // realm index (0 = MO) and level where it opens
   final String milestone; // M0 | M1 | M2 | M3
   /// Shows an unlock card (F69) when reached (14-UI-Tutorial §5: "Each system's first unlock shows
@@ -13,11 +13,12 @@ class UnlockDef {
   final String? board; // the board where it lives
   /// An M2 system already built into this build (shown, carded and playable).
   final bool live;
-  const UnlockDef(this.id, this.name, this.realm, this.level, this.milestone, {this.card = false, this.board, this.live = false});
+  const UnlockDef(this.id, this.nameEn, this.realm, this.level, this.milestone, {this.card = false, this.board, this.live = false});
 
   /// Shipped in this build (M1 = the v1.0.0 test release ships M0 + M1).
+  String get name => ContentText.t('unlock.$id.name', nameEn);
   bool get shipped => milestone == 'M0' || milestone == 'M1' || live;
-  String get at => '${Balance.realmIds[realm]} $level';
+  String get at => '${realmAbbr(realm)} $level';
 }
 
 const unlocks = <UnlockDef>[

@@ -82,7 +82,7 @@ class F58Event extends StatelessWidget {
 
           // event shop
           Positioned(left: 14, top: 520, child: St(t.evShopTitle, size: 14)),
-          Positioned(left: 104, top: 523, child: Text(t.evShopNote, style: nunito(10, color: K.tanDim2).copyWith(fontFamilyFallback: const [KFont.baloo]))),
+          Positioned(left: 104, top: 523, child: Text(t.evShopNote, style: nunito(10, color: K.tanDim2).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
           Positioned(left: 12, top: 540, width: 366, height: 110, child: Stack(clipBehavior: Clip.none, children: [
             for (final (i, id) in const ['opening_ceremony', 'founder', 'token', 'materials', 'stones'].indexed)
               Positioned(left: 74.0 * i, top: 0, child: _tile(t, sim, id)),
@@ -98,7 +98,7 @@ class F58Event extends StatelessWidget {
                 colors: const {'g': K.goldEdge})),
             Positioned(left: 3, top: 33, child: KitImage(Art.ui('kit/map/lock_badge'), width: 16, height: 16)),
             Positioned(left: 26, top: 35, width: sim.topUpOpen ? 230 : 310, child: Text(t.evTopUpRule,
-                style: nunito(10, color: K.tanDim2, height: 1.25).copyWith(fontFamilyFallback: const [KFont.baloo]))),
+                style: nunito(10, color: K.tanDim2, height: 1.25).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
             if (sim.topUpOpen && paidSpinsAllowed(CosmActions.region))
               Positioned(right: -2, top: 30, child: BtnBox(tone: BtnTone.gold, width: 92, height: 30, side: 12,
                   onTap: sim.topUpBlock(region: CosmActions.region) == null ? () => CosmActions.topUp(g, t) : null,
@@ -167,11 +167,11 @@ class F58Event extends StatelessWidget {
                 icon,
               ])),
           const SizedBox(width: 6),
-          Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Shrink(Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             St(a, size: 11.5),
             const SizedBox(height: 1),
             Text(b, maxLines: 1, style: nunito(9.5, color: K.tanDim2, height: 1.1)),
-          ]),
+          ])),
         ]));
     return FrameBox(Frame.card, width: 366, height: 100, child: Stack(clipBehavior: Clip.none, children: [
       Positioned(left: 2, top: 2, child: St(t.evEarnTitle, size: 14)),

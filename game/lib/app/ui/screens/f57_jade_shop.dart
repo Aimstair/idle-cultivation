@@ -260,7 +260,7 @@ class _Lim extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8),
           border: Border.all(color: jade ? K.jade2 : K.roseRim, width: 1.5)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
+      child: FitRow(children: [
         Text(text, maxLines: 1, style: st()),
         if (pips != null)
           for (var i = 0; i < pips!.$2; i++) ...[

@@ -97,7 +97,7 @@ class F08RollFail extends StatelessWidget {
             g.modals.close(e);
             g.setActivity(Activity.meditate);
           },
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: FitRow(alignment: Alignment.center, children: [
             Transform.translate(offset: const Offset(-4, 0), child: KitImage(Art.ui('hub/act_cultivate'), width: 36, height: 36)),
             const SizedBox(width: 2),
             St(t.neMeditateRefill, size: 17),
@@ -109,14 +109,14 @@ class F08RollFail extends StatelessWidget {
           onTap: () => _tryAgain(),
           sink: ready ? 4 : 0,
           semantics: ready ? t.rfTryAgain : t.rfTryLabel(fmtNum(need)),
-          child: FrameBox(ready ? Frame.btnRed : Frame.btnOff, width: 214, height: 56, child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: FrameBox(ready ? Frame.btnRed : Frame.btnOff, width: 214, height: 56, child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: FitRow(alignment: Alignment.center, children: [
             Opacity(opacity: ready ? 1 : .85, child: Text(t.breakthroughGlyph, style: brush(22, color: ready ? K.goldEdge : const Color(0xFFE9E2F0))
                 .copyWith(shadows: [const Shadow(blurRadius: 2, color: K.rose), Shadow(offset: const Offset(0, 2), color: ready ? K.lacInk : K.rose)]))),
             const SizedBox(width: 6),
             St(t.rfTryAgain, size: 15, color: ready ? K.white : const Color(0xFFE9E2F0)),
             const SizedBox(width: 6),
             btnChip(t.rfQiChip(fmtNum(s.qi)), K.tanDim, size: 10),
-          ]))),
+          ])))),
         )),
         Positioned(left: 290, top: 714, child: HelperButton(
           size: 56,

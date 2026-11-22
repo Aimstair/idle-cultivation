@@ -8071,6 +8071,11 @@ class L10nEn extends L10n {
   String get twTitle => 'Trial Tower';
 
   @override
+  String twYouFloor(String floor) {
+    return 'You, floor $floor';
+  }
+
+  @override
   String get twReset => 'Reset';
 
   @override
@@ -9453,7 +9458,7 @@ class L10nEn extends L10n {
 
   @override
   String get crFonts =>
-      'Fonts: Baloo 2, Nunito and Ma Shan Zheng, under the SIL Open Font License.';
+      'Fonts: Baloo 2, Nunito, Ma Shan Zheng, Noto Sans SC and ZCOOL KuaiLe, under the SIL Open Font License.';
 
   @override
   String get crLicences => 'Licences';

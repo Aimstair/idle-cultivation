@@ -96,7 +96,7 @@ class _F38State extends State<F38PetDetail> {
             Positioned(right: 16, top: 72, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
             // 64 tall: room for a two-line stage name ("Lunar Jade Rabbit")
             for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 84 + 66.0 * (st - 1), width: 66, height: 64, child: _stage(t, d, p, st)), // board right 10
-            Positioned(left: 0, right: 0, top: 296, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Positioned(left: 0, right: 0, top: 296, child: FitRow(alignment: Alignment.center, children: [
               mini(t.ptStageOf('${p.stage}'), kind: MiniKind.gold),
               const SizedBox(width: 4),
               mini(t.ptLineOf(d.name(1))),

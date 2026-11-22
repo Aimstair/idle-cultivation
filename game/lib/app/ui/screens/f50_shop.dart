@@ -535,7 +535,7 @@ List<Widget> removeAdsCard(GameController g, L10n t) {
 Widget shopSection(String label, String hint) => SizedBox(height: 16, child: Row(children: [
       Text(label.toUpperCase(), maxLines: 1, style: lbl().copyWith(shadows: KOutline.drop15)),
       const SizedBox(width: 8),
-      Text(hint, maxLines: 1, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w700, height: 1)),
+      Shrink(Text(hint, maxLines: 1, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w700, height: 1)), flex: 6),
       const SizedBox(width: 8),
       Expanded(child: Container(height: 2, decoration: const BoxDecoration(
           gradient: LinearGradient(colors: [K.goldRim, Color(0x00E8B657)]), boxShadow: [BoxShadow(color: Color(0x992A1008), offset: Offset(0, 1))]))),

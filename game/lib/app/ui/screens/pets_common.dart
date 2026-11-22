@@ -20,7 +20,8 @@ const _shortBoss = {'Lava Salamander Lord': 'Lava Salamander', 'Star-Eater Levia
   'Sword Wraith Emperor': 'Sword Wraith', 'Taotie the Devourer': 'Taotie'};
 
 String petShortName(String n) => _shortNames[n] ?? n;
-String petSourceShort(PetDef d) => d.source == 'capture' ? (_shortBoss[d.boss] ?? d.boss ?? '') : d.sourceHint;
+String petSourceShort(PetDef d) =>
+    d.source == 'capture' && ContentText.lang == 'en' ? (_shortBoss[d.boss] ?? d.boss ?? '') : d.sourceHint; // short forms: English only
 
 /// The pet's sprite (the official stage-1 art until stages 2-3 are drawn, or the boards' stand-in).
 String petArt(PetDef d) => Art.char(d.sprite);

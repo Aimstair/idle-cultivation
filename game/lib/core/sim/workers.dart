@@ -56,10 +56,10 @@ extension SimWorkers on Sim {
 
   String? skillLockReason(String id) {
     final k = lifeSkill(id);
-    if (k.m2) return 'Opens in v1.0';
+    if (k.m2) return ct('why.opensLater', 'Opens in v1.0');
     if (skillUnlocked(id)) return null;
     final u = unlockById(k.unlock);
-    return 'Reach ${realms[u.realm].name} ${u.level}';
+    return ct('why.reach', 'Reach {realm} {lv}', {'realm': realms[u.realm].name, 'lv': u.level});
   }
 
   void _gainSkillXp(String id, double xp) {
@@ -119,8 +119,9 @@ extension SimWorkers on Sim {
         out.add(WorkerView(i, true, null, j, List.unmodifiable(w.queue), secs == null ? null : math.max(0, secs - w.p), secs));
       } else {
         final d = workerSlotDefs[i];
-        final realm = '${realms.length > d.realm ? realms[d.realm].name : Balance.realmNames[d.realm]} ${d.level}';
-        out.add(WorkerView(i, false, i == workerSlotDefs.length - 1 ? 'Reach $realm or Immortal Cave' : 'Reach $realm', null, const [], null, null));
+        final args = {'realm': realmNameOf(d.realm), 'lv': d.level};
+        out.add(WorkerView(i, false, i == workerSlotDefs.length - 1 ? ct('why.reachOrCave', 'Reach {realm} {lv} or Immortal Cave', args) : ct('why.reach', 'Reach {realm} {lv}', args),
+            null, const [], null, null));
       }
     }
     return out;
@@ -138,30 +139,30 @@ extension SimWorkers on Sim {
     switch (j.skill) {
       case 'mining':
         final n = miningNodes.where((x) => x.id == j.id).firstOrNull;
-        if (n == null) return 'Unknown node';
-        if (n.m2) return 'Opens in v1.0';
-        if (skillLevel('mining') < n.level) return 'Needs Mining ${n.level}';
+        if (n == null) return ct('why.unknownNode', 'Unknown node');
+        if (n.m2) return ct('why.opensLater', 'Opens in v1.0');
+        if (skillLevel('mining') < n.level) return ct('why.needsSkill', 'Needs {skill} {lv}', {'skill': lifeSkill('mining').name, 'lv': n.level});
       case 'alchemy':
         final r = alchemyRecipes[j.id];
-        if (r == null) return 'Unknown recipe';
-        if (skillLevel('alchemy') < r.level) return 'Needs Alchemy ${r.level}';
+        if (r == null) return ct('why.unknownRecipe', 'Unknown recipe');
+        if (skillLevel('alchemy') < r.level) return ct('why.needsSkill', 'Needs {skill} {lv}', {'skill': lifeSkill('alchemy').name, 'lv': r.level});
       case 'forging':
         final r = forgeRecipe(j.id);
-        if (r == null) return 'Unknown recipe';
-        if (r.m2) return 'Opens in v1.0';
-        if (skillLevel('forging') < r.level) return 'Needs Forging ${r.level}';
-        if (r.isTool && toolById(r.id)!.tier <= toolTier(toolById(r.id)!.skill)) return 'Already owned';
+        if (r == null) return ct('why.unknownRecipe', 'Unknown recipe');
+        if (r.m2) return ct('why.opensLater', 'Opens in v1.0');
+        if (skillLevel('forging') < r.level) return ct('why.needsSkill', 'Needs {skill} {lv}', {'skill': lifeSkill('forging').name, 'lv': r.level});
+        if (r.isTool && toolById(r.id)!.tier <= toolTier(toolById(r.id)!.skill)) return ct('why.alreadyOwned', 'Already owned');
       case 'woodcutting' || 'fishing':
         final n = gatherNode(j.id);
-        if (n == null || n.skill != j.skill) return 'Unknown node';
-        if (skillLevel(j.skill) < n.level) return 'Needs ${lifeSkill(j.skill).name} ${n.level}';
+        if (n == null || n.skill != j.skill) return ct('why.unknownNode', 'Unknown node');
+        if (skillLevel(j.skill) < n.level) return ct('why.needsSkill', 'Needs {skill} {lv}', {'skill': lifeSkill(j.skill).name, 'lv': n.level});
       case 'cooking':
         final r = cookRecipes[j.id];
-        if (r == null) return 'Unknown recipe';
-        if (cookSealed(r)) return 'Opens later';
-        if (skillLevel('cooking') < r.level) return 'Needs Cooking ${r.level}';
+        if (r == null) return ct('why.unknownRecipe', 'Unknown recipe');
+        if (cookSealed(r)) return ct('why.opensLaterShort', 'Opens later');
+        if (skillLevel('cooking') < r.level) return ct('why.needsSkill', 'Needs {skill} {lv}', {'skill': lifeSkill('cooking').name, 'lv': r.level});
       default:
-        return 'Unknown skill';
+        return ct('why.unknownSkill', 'Unknown skill');
     }
     return null;
   }
@@ -406,7 +407,8 @@ extension SimWorkers on Sim {
     emit('jobDone', {'slot': slot, 'skill': j.skill, 'id': j.id, 'done': j.done, 'why': why});
     if (w.queue.isEmpty) {
       emit('workerIdle', {'slot': slot, 'skill': j.skill});
-      notice('workerIdle', 'Worker ${slot + 1} idle', {'detail': 'Worker ${slot + 1} is idle · ${lifeSkill(j.skill).name}'});
+      notice('workerIdle', ct('n.workerIdle', 'Worker {n} idle', {'n': slot + 1}),
+          {'detail': ct('n.workerIdleDetail', 'Worker {n} is idle · {skill}', {'n': slot + 1, 'skill': lifeSkill(j.skill).name})});
     }
   }
 }

@@ -84,7 +84,7 @@ extension SimGear on Sim {
     if (bagFull) {
       _salvageGains(it);
       emit('autoSalvaged', {'id': defId, 'r': rarity.index, 'bagFull': true});
-      notice('bagFull', 'Bag full · salvaged', {'detail': 'Bag full · ${displayName(it)} salvaged'});
+      notice('bagFull', ct('n.bagFull', 'Bag full · salvaged'), {'detail': ct('n.bagFullDetail', 'Bag full · {item} salvaged', {'item': displayName(it)})});
       return null;
     }
     s.bag.add(it);
@@ -105,7 +105,7 @@ extension SimGear on Sim {
   /// "Earth Robe", "Iron Jian", "Spirit Ring" (armour and accessories are named by rarity on the boards).
   String displayName(Item it) {
     final d = it.def;
-    if (d.isGear && d.kind != ItemKind.sword) return '${rarityNames[it.rarity.index]} ${d.name}';
+    if (d.isGear && d.kind != ItemKind.sword) return ct('gear.rarityName', '{rarity} {name}', {'rarity': rarityNames[it.rarity.index], 'name': d.name});
     return d.name;
   }
 
@@ -359,9 +359,9 @@ extension SimGear on Sim {
   /// Realm requirement by tier (T1 MO, T2 FE, T3 GC) and the Pendant slot from Qi Sea 1.
   String? equipBlockReason(Item it) {
     final d = it.def;
-    if (!d.isGear) return 'Not gear';
-    if (s.realm < d.reqRealm && !(d.kind == ItemKind.sword && bondedWeapon)) return 'Requires ${realmNameOf(d.reqRealm)}';
-    if (d.kind == ItemKind.pendant && s.realm < pendantRealm) return 'Pendant slot opens at Qi Sea 1';
+    if (!d.isGear) return ct('why.notGear', 'Not gear');
+    if (s.realm < d.reqRealm && !(d.kind == ItemKind.sword && bondedWeapon)) return ct('why.requires', 'Requires {realm}', {'realm': realmNameOf(d.reqRealm)});
+    if (d.kind == ItemKind.pendant && s.realm < pendantRealm) return ct('why.pendantSlot', 'Pendant slot opens at {realm} {lv}', {'realm': realmNameOf(pendantRealm), 'lv': 1});
     return null;
   }
 
@@ -470,14 +470,18 @@ extension SimGear on Sim {
 
   EnhanceQuote enhanceQuote(int uid) {
     final it = itemByUid(uid);
-    if (it == null || !it.isGear) return const EnhanceQuote(0, 0, 0, 0, 0, 0, 'Not gear');
+    if (it == null || !it.isGear) return EnhanceQuote(0, 0, 0, 0, 0, 0, ct('why.notGear', 'Not gear'));
     final lvl = it.enh, cap = enhanceCap(s.realm), t = math.max(1, it.def.tier);
-    if (lvl >= 15) return EnhanceQuote(lvl, lvl, cap, 0, 0, 0, 'Max level');
+    if (lvl >= 15) return EnhanceQuote(lvl, lvl, cap, 0, 0, 0, ct('why.maxLevel', 'Max level'));
     final stones = enhanceStones[lvl] * _tierMult(t);
     final ref = enhanceRefining[lvl] * t;
     final chance = math.min(1.0, enhanceSuccess[lvl] + enhancePityStep * it.fails);
     String? blocked;
-    if (lvl >= cap) blocked = cap == 0 ? 'The Forge opens at Foundation Establishment 1' : 'Cap +$cap · reach ${cap == 5 ? 'Golden Core' : 'Nascent Soul'}';
+    if (lvl >= cap) {
+      blocked = cap == 0
+          ? ct('why.forgeOpens', 'The Forge opens at {realm} {lv}', {'realm': realmNameOf(3), 'lv': 1})
+          : ct('why.enhanceCap', 'Cap +{cap} · reach {realm}', {'cap': cap, 'realm': realmNameOf(cap == 5 ? 4 : 5)});
+    }
     return EnhanceQuote(lvl, lvl + 1, cap, stones, ref, chance, blocked);
   }
 
@@ -577,7 +581,8 @@ extension SimGear on Sim {
     emit('salvage', {'uid': uid, 'id': it.defId});
     if (s.manualSalvages == autoSalvageUnlockCount) {
       emit('autoSalvageUnlocked');
-      notice('unlock', 'Auto-salvage unlocked', {'detail': "Hoarder's Regret · Auto-salvage unlocked"});
+      notice('unlock', ct('n.autoSalvage', 'Auto-salvage unlocked'),
+          {'detail': ct('n.autoSalvageDetail', '{ach} · Auto-salvage unlocked', {'ach': achievements.where((a) => a.nameEn == "Hoarder's Regret").firstOrNull?.name ?? "Hoarder's Regret"})});
     }
     return true;
   }
@@ -632,7 +637,7 @@ extension SimGear on Sim {
       if (s.injuries.isEmpty) return false;
       s.injuries.clear();
       removeItem(defId, 1);
-      notice('heal', 'Injuries healed', {'detail': 'Meridians mended · all injuries cleared'});
+      notice('heal', ct('n.healed', 'Injuries healed'), {'detail': ct('n.healedDetail', 'Meridians mended · all injuries cleared')});
       return true;
     }
     if (d.hpPct > 0) {
@@ -665,7 +670,7 @@ extension SimGear on Sim {
       final v = 50 * tierStones[maps[1].bossTier];
       s.stones += v;
       emit('treasureMap', {'stones': v});
-      notice('loot', '', {'gains': {'stones': v}, 'detail': 'Treasure map · +${v.round()} Spirit Stones'});
+      notice('loot', '', {'gains': {'stones': v}, 'detail': ct('n.treasureMap', 'Treasure map · +{n} Spirit Stones', {'n': v.round()})});
       return true;
     }
     if (isMeal(defId)) return eatMeal(defId); // meals (sim/cooking.dart)

@@ -67,8 +67,8 @@ extension SimGrounds on Sim {
   /// What still seals a ground, for F14/F15: "Defeat Frost Qilin in Frozen Abyss", "Requires GC 8".
   String? groundLockReason(String id) {
     final g = groundById(id);
-    if (!groundUnlocked(id)) return 'Defeat ${g.bossName} in ${g.mapName}';
-    if (!groundRealmOk(g)) return 'Requires ${Balance.realmIds[g.minRealm]} ${g.minLevel}';
+    if (!groundUnlocked(id)) return ct('why.defeatIn', 'Defeat {boss} in {map}', {'boss': g.bossName, 'map': g.mapName});
+    if (!groundRealmOk(g)) return ct('why.requiresLv', 'Requires {realm} {lv}', {'realm': realmAbbr(g.minRealm), 'lv': g.minLevel});
     return null;
   }
 
@@ -152,7 +152,7 @@ extension SimGrounds on Sim {
       s.trainGround = free.id;
     }
     emit('groundUpkeepUnpaid', {'from': g.id, 'to': free.id});
-    notice('upkeep', 'Upkeep unpaid', {'detail': '${g.name} · moved to ${free.name}'});
+    notice('upkeep', ct('n.upkeep', 'Upkeep unpaid'), {'detail': ct('n.upkeepDetail', '{ground} · moved to {free}', {'ground': g.name, 'free': free.name})});
   }
 
   /// Qi/s while meditating at [groundId] (F70 "Humble Hut 12.0/s -> Bamboo Grove 13.2/s").

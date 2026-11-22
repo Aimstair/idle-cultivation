@@ -127,7 +127,7 @@ Widget evPill(String text, {Widget? icon, PillTone tone = PillTone.gold, double 
     height: height,
     padding: const EdgeInsets.fromLTRB(4, 0, 7, 0),
     decoration: BoxDecoration(color: fill ?? const Color(0xC71A0804), borderRadius: BorderRadius.circular(9), border: Border.all(color: border, width: 1.5)),
-    child: Row(mainAxisSize: MainAxisSize.min, children: [
+    child: FitRow(children: [
       if (icon != null) ...[icon, const SizedBox(width: 3)],
       Text(text, maxLines: 1, softWrap: false, style: baloo(size, color: color, height: 1)),
     ]),
@@ -167,4 +167,4 @@ class SwayLantern extends StatelessWidget {
 }
 
 /// The realm robe's short name on F35 ("GC aura").
-String realmShort(int realm) => realm < realms.length ? realms[realm].id : Balance.realmNames[realm];
+String realmShort(int realm) => realm < realms.length ? realmAbbr(realm) : realmNames[realm];

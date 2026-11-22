@@ -23,6 +23,43 @@ class St extends StatelessWidget {
       style: baloo(size, color: color, spacing: spacing).copyWith(shadows: thin ? KOutline.thin : KOutline.st));
 }
 
+// ---- fitting longer translations (game/L10N.md): text shrinks to the room it has instead of overflowing.
+
+/// A direct child of a Row/Column (one line of text, a chip ...) that scales down to the room left
+/// instead of overflowing. Fits as before when there is room.
+class Shrink extends StatelessWidget {
+  final Widget child;
+  final AlignmentGeometry alignment;
+  final int flex;
+  const Shrink(this.child, {super.key, this.alignment = Alignment.centerLeft, this.flex = 1});
+  @override
+  Widget build(BuildContext context) => Flexible(flex: flex, child: FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: child));
+}
+
+/// A Row of fixed-size children (no Expanded / Spacer) that scales down as a whole when it is wider
+/// than its box.
+class FitRow extends StatelessWidget {
+  final List<Widget> children;
+  final AlignmentGeometry alignment;
+  final CrossAxisAlignment crossAxisAlignment;
+  const FitRow({super.key, required this.children, this.alignment = Alignment.centerLeft, this.crossAxisAlignment = CrossAxisAlignment.center});
+  @override
+  Widget build(BuildContext context) => FittedBox(fit: BoxFit.scaleDown, alignment: alignment,
+      child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: crossAxisAlignment, children: children));
+}
+
+/// A fixed-height box's content (a Column with mainAxisSize.min, no Expanded) that scales down when a
+/// translation wraps to more lines than the box holds. Keeps the box's width.
+class ShrinkBox extends StatelessWidget {
+  final Widget child;
+  final AlignmentGeometry alignment;
+  const ShrinkBox({super.key, required this.child, this.alignment = Alignment.topLeft});
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) => c.maxWidth.isFinite && c.maxHeight.isFinite
+      ? FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: SizedBox(width: c.maxWidth, child: child))
+      : child);
+}
+
 /// Outlined brush hanzi (the name plate's 林月, seals' glyphs with an outline).
 class BrushText extends StatelessWidget {
   final String text;
@@ -84,7 +121,7 @@ class SvgTextLayer extends StatelessWidget {
   Widget build(BuildContext context) => IgnorePointer(child: CustomPaint(size: size, painter: _SvgTextPainter(lines)));
 }
 
-TextStyle _paintStyle(TextStyle s, Paint p) => TextStyle(fontFamily: s.fontFamily, fontSize: s.fontSize, fontWeight: s.fontWeight,
+TextStyle _paintStyle(TextStyle s, Paint p) => TextStyle(fontFamily: s.fontFamily, fontFamilyFallback: s.fontFamilyFallback, fontSize: s.fontSize, fontWeight: s.fontWeight,
     height: s.height, leadingDistribution: s.leadingDistribution, letterSpacing: s.letterSpacing, foreground: p);
 
 class _SvgTextPainter extends CustomPainter {

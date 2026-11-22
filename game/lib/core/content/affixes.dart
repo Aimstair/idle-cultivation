@@ -4,11 +4,12 @@ part of '../data.dart';
 
 /// A gear affix: value range at T1 and T3 (T2 takes the midpoint, "interpolate the tiers in between").
 class AffixDef {
-  final String id, label;
+  final String id, labelEn;
   final List<double> t1, t3;
   final double cap; // total cap across all sources (0 = none)
   final bool robeOnly;
-  const AffixDef(this.id, this.label, this.t1, this.t3, {this.cap = 0, this.robeOnly = false});
+  const AffixDef(this.id, this.labelEn, this.t1, this.t3, {this.cap = 0, this.robeOnly = false});
+  String get label => ContentText.t('affix.$id', labelEn);
   List<double> range(int tier) {
     if (tier <= 1) return t1;
     if (tier >= 3) return t3;
@@ -48,9 +49,10 @@ const accessoryRanges = {
 const accMultTierShift = 0.03, accPctTierShift = 0.05;
 
 class AccStat {
-  final String id, label;
+  final String id, labelEn;
   final StatKind kind;
-  const AccStat(this.id, this.label, this.kind);
+  const AccStat(this.id, this.labelEn, this.kind);
+  String get label => ContentText.t('accStat.$id', labelEn);
 }
 
 const accessoryPools = <ItemKind, List<AccStat>>{
@@ -76,11 +78,9 @@ const reducingStats = {'artCostPct', 'injuryPct'};
 
 /// Display label for any stat key (main stats, affixes, accessory stats).
 String statLabel(String key) {
-  if (key.startsWith('elemPct.')) return '+${elemNames[Elem.values.byName(key.split('.')[1])]} Dmg';
-  const main = {
-    'dmg': '× Damage', 'hp': '+HP', 'def': '+DEF', 'atk': '+ATK', 'spd': '+SPD', 'crit': '+Crit', 'dodge': '+Dodge', 'critDmg': '+Crit Dmg',
-  };
-  if (main.containsKey(key)) return main[key]!;
+  if (key.startsWith('elemPct.')) return ct('stat.elemDmg', '+{elem} Dmg', {'elem': elemNames[Elem.values.byName(key.split('.')[1])]});
+  final main = mainStatLabels[key];
+  if (main != null) return main;
   for (final a in gearAffixes) {
     if (a.id == key) return a.label;
   }
@@ -91,6 +91,11 @@ String statLabel(String key) {
   }
   return key;
 }
+
+/// Main-stat labels (statLabel).
+const mainStatLabels = TrMap('mainStat', {
+  'dmg': '× Damage', 'hp': '+HP', 'def': '+DEF', 'atk': '+ATK', 'spd': '+SPD', 'crit': '+Crit', 'dodge': '+Dodge', 'critDmg': '+Crit Dmg',
+});
 
 /// Whether a stat is a × multiplier (shown as ×1.12) rather than flat or %.
 bool isMultStat(String key) => key == 'dmg' || key.endsWith('Mult');

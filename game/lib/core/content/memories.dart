@@ -6,10 +6,12 @@ part of '../data.dart';
 class MemoryDef {
   final int n; // 1-9 (= realm index)
   final String hanzi; // the realm seal's two hanzi
-  final String? title; // the open card's title (falls back to the realm name)
-  final String? line; // I-V from 01-GDD; VI-VII written with the v1.0 story pass; VIII-IX come with Mahayana (M3)
+  final String? titleEn; // the open card's title (falls back to the realm name)
+  final String? lineEn; // I-V from 01-GDD; VI-VII written with the v1.0 story pass; VIII-IX come with Mahayana (M3)
   final int? chapter; // "The Path quest Chapter N follows this memory" (11-Quests chapter of that realm)
-  const MemoryDef(this.n, this.hanzi, {this.title, this.line, this.chapter});
+  const MemoryDef(this.n, this.hanzi, {String? title, String? line, this.chapter}) : titleEn = title, lineEn = line;
+  String? get title => titleEn == null ? null : ContentText.t('memory.$n.title', titleEn!);
+  String? get line => lineEn == null ? null : ContentText.t('memory.$n.line', lineEn!);
 }
 
 const memories = <MemoryDef>[

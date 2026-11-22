@@ -71,13 +71,14 @@ const qualityShiftToPerfect = 1 / 3, perfectCap = 0.20;
 const alchemyLevelShift = 0.01; // per level over the recipe
 
 class FurnaceDef {
-  final String id, name;
+  final String id, nameEn;
   final int level; // Alchemy level to build it
   final double stones;
   final Map<String, int> materials;
   final double success, shift, timeMult;
   final int batch;
-  const FurnaceDef(this.id, this.name, this.level, this.stones, this.materials, this.success, this.shift, this.timeMult, this.batch);
+  const FurnaceDef(this.id, this.nameEn, this.level, this.stones, this.materials, this.success, this.shift, this.timeMult, this.batch);
+  String get name => ContentText.t('furnace.$id.name', nameEn);
 }
 
 /// M1 furnaces; the Earth-Fire Furnace (Alchemy 55, Starsilver) and the Heavenly Cauldron are v1.0+.

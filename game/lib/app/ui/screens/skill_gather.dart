@@ -286,13 +286,13 @@ class GatherScreen extends StatelessWidget {
             (woodDoubleLevel, t.lfPerkDoubleLogs('${(woodDoubleChance * 100).round()}')),
             (woodSeasonedLevel, t.lfPerkSeasoned('${(woodSeasonedFuel * 100).round()}')),
             (woodFastLevel, t.lfPerkFastAction('${((1 - woodFastMult) * 100).round()}')),
-            (woodMasterLevel, lifeSkill(skill).title ?? ''),
+            (woodMasterLevel, titleText(lifeSkill(skill).title)),
           ]
         : [
             (fishPearlLevel, t.lfPerkPearls('${((fishPearlMult - 1) * 100).round()}')),
             (fishDoubleLevel, t.lfPerkDoubleCatch('${(fishDoubleChance * 100).round()}')),
             (fishFastLevel, t.lfPerkFastAction('${((1 - fishFastMult) * 100).round()}')),
-            (fishMasterLevel, lifeSkill(skill).title ?? ''),
+            (fishMasterLevel, titleText(lifeSkill(skill).title)),
           ];
     return masteryTrack(t, lvl, perks);
   }

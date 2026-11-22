@@ -105,19 +105,19 @@ extension SimBreakthrough on Sim {
   List<ChancePart> gateChanceBreakdown({bool ad = false}) {
     final next = nextRealm;
     if (next == null || next.gateChance == null) return const [];
-    final parts = <ChancePart>[ChancePart('base', 'Base chance', next.gateChance!)];
+    final parts = <ChancePart>[ChancePart('base', ct('chance.base', 'Base chance'), next.gateChance!)];
     final g = gatePillGrade;
     if (g > 0) parts.add(ChancePart('gatePill', '${items[next.gatePill]!.name} · ${pillGradeNames[g]}', pillGradeBonus[g]));
     for (final id in chancePillsInUse) {
       parts.add(ChancePart('chancePill', items[id]?.name ?? id, chancePillBonus[id]!));
     }
-    if (s.insight > 0) parts.add(ChancePart('insight', 'Insight ×${s.insight}', insightBonus * s.insight));
+    if (s.insight > 0) parts.add(ChancePart('insight', ct('chance.insight', 'Insight ×{n}', {'n': s.insight}), insightBonus * s.insight));
     final stages = completedBodyStages;
-    if (stages > 0) parts.add(ChancePart('body', 'Body · ${bodyStages[stages - 1].name}', bodyStageBtBonus * stages));
+    if (stages > 0) parts.add(ChancePart('body', ct('chance.body', 'Body · {stage}', {'stage': bodyStages[stages - 1].name}), bodyStageBtBonus * stages));
     final affix = btChanceAffix;
-    if (affix > 0) parts.add(ChancePart('affix', 'Accessory affix', affix));
-    if (perkBtChance > 0) parts.add(ChancePart('perk', 'Dao Heart', perkBtChance)); // Karma perk (sim/karma.dart)
-    if (ad) parts.add(const ChancePart('ad', 'Watch an ad', adBtBonus));
+    if (affix > 0) parts.add(ChancePart('affix', ct('chance.affix', 'Accessory affix'), affix));
+    if (perkBtChance > 0) parts.add(ChancePart('perk', perkById('dao_heart').name, perkBtChance)); // Karma perk (sim/karma.dart)
+    if (ad) parts.add(ChancePart('ad', ct('chance.ad', 'Watch an ad'), adBtBonus));
     return parts;
   }
 
@@ -147,7 +147,7 @@ extension SimBreakthrough on Sim {
       s.qi = 0;
       s.injuries.add(Injury(InjuryType.qiDeviation, injuryStackSeconds));
       emit('btFail', {'kind': 'pool', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.qiDeviation)});
-      notice('injury', 'Qi Deviation', {'detail': 'Qi Deviation · not enough Qi'});
+      notice('injury', ct('n.qiDeviation', 'Qi Deviation'), {'detail': ct('n.qiDeviationQi', 'Qi Deviation · not enough Qi')});
       return 'failPool';
     }
     final r0 = s.realm, l0 = s.level;
@@ -173,7 +173,7 @@ extension SimBreakthrough on Sim {
         s.insight++;
         emit('btFail', {'kind': 'roll', 'chance': chance, 'lost': lost, 'need': cost, 'insight': s.insight,
             'pillsSpent': pills, 'nextChance': gateChance});
-        notice('btFail', 'Breakthrough failed', {'gains': {'insight': 1}, 'detail': 'The Heavens refused · +1 Insight'});
+        notice('btFail', ct('n.btFailed', 'Breakthrough failed'), {'gains': {'insight': 1}, 'detail': ct('n.btFailedDetail', 'The Heavens refused · +1 Insight')});
         return 'failRoll';
       }
     }
@@ -184,7 +184,8 @@ extension SimBreakthrough on Sim {
     if (next.tribulation != null) {
       s.tribPending = next.tribulation;
       emit('tribulationPending', {'id': next.tribulation, 'realm': next.index, 'chance': chance});
-      notice('tribulation', 'Tribulation gathers', {'detail': 'Breakthrough pending · ${tribulations[next.tribulation]!.name} gathers'});
+      notice('tribulation', ct('n.tribGathers', 'Tribulation gathers'),
+          {'detail': ct('n.tribGathersDetail', 'Breakthrough pending · {trib} gathers', {'trib': tribulations[next.tribulation]!.name})});
       return 'tribulation';
     }
     _enterRealm(next.index);
@@ -223,7 +224,8 @@ extension SimBreakthrough on Sim {
       s.bodyStage = 0;
       s.bodyLayer = 1;
       s.hpMax = math.max(s.hpMax, hpStartMax(0));
-      notice('unlock', 'Copper Skin unlocked', {'detail': 'Body Cultivation · Copper Skin unlocked'});
+      notice('unlock', ct('n.stageUnlocked', '{stage} unlocked', {'stage': bodyStages[0].name}),
+          {'detail': ct('n.stageUnlockedDetail', 'Body Cultivation · {stage} unlocked', {'stage': bodyStages[0].name})});
     }
     _checkUnlocks(from, l0);
   }

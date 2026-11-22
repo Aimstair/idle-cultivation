@@ -162,7 +162,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
                   boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1),
                     BoxShadow(color: Color(0x599A6AE8), blurRadius: 16)],
                 ),
-                child: Column(children: [
+                child: ShrinkBox(alignment: Alignment.center, child: Column(mainAxisSize: MainAxisSize.min, children: [
                   _projRow(t.lfThisLife, K.muted, 1, const [Color(0xFFB8B4C0), Color(0xFF6A6A72)], _days(t, pv.lifeDays), K.dim),
                   const SizedBox(height: 5),
                   _projRow(t.lfNextLife, K.jadeBar1, pv.lifeDays <= 0 ? 0 : (pv.nextLifeDays / pv.lifeDays).clamp(0.0, 1.0),
@@ -171,7 +171,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
                   FittedBox(fit: BoxFit.scaleDown, child: RichLineLite(pv.teaseRealm == null ? t.lfBackIn(pv.backTo, _days(t, pv.nextLifeDays))
                       : t.lfBackInTease(pv.backTo, _days(t, pv.nextLifeDays), pv.teaseRealm!, pv.teaseGain.toStringAsFixed(2)),
                       align: TextAlign.center, maxLines: 1, style: nunito(10, color: K.muted, height: 1.2))),
-                ]),
+                ])),
               ),
             )),
             // keep / lose
@@ -197,8 +197,8 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
               ),
               const SizedBox(width: 8),
               if (warnings.isNotEmpty) ...[
-                mini(warnings.first, kind: MiniKind.red, height: 24, size: 10.5, gap: 5, padding: const EdgeInsets.symmetric(horizontal: 9),
-                    icon: const Glyph(CraftGlyphs.warn, size: 11, color: K.hpText)),
+                Shrink(mini(warnings.first, kind: MiniKind.red, height: 24, size: 10.5, gap: 5, padding: const EdgeInsets.symmetric(horizontal: 9),
+                    icon: const Glyph(CraftGlyphs.warn, size: 11, color: K.hpText))),
                 const SizedBox(width: 8),
                 if (questWarn != null && warnings.first == questWarn)
                   Pressable(sink: 0, semantics: t.lfClaim, onTap: () {

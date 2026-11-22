@@ -4,7 +4,7 @@ part of '../data.dart';
 
 class RealmDef {
   final int index;
-  final String id, name, hanzi;
+  final String id, nameEn, hanzi;
   final double atkMult; // cumulative ATK multiplier on entering the realm (01-Realms overview)
   final double? gateChance; // base success roll to break INTO this realm (null = no roll)
   final String? gatePill; // item id needed to break INTO this realm
@@ -12,8 +12,9 @@ class RealmDef {
   /// Raw items the gate needs on top of the pill (00-Registry §2: NS -> SF also needs Soul Lotus x3),
   /// checked with the pill and spent with it on success.
   final Map<String, int> gateItems;
-  const RealmDef(this.index, this.id, this.name, this.hanzi, this.atkMult,
+  const RealmDef(this.index, this.id, this.nameEn, this.hanzi, this.atkMult,
       {this.gateChance, this.gatePill, this.tribulation, this.gateItems = const {}});
+  String get name => realmNames[index];
 
   /// BASE[R]: Qi work of level 1 (Balancing.xlsx Inputs).
   double get base => Balance.realmBase[index];
@@ -24,6 +25,9 @@ class RealmDef {
 
 /// The v1.0 ladder: MO -> QC -> QS -> FE -> GC -> NS -> SF -> VB (01-Realms; tutorial gates MO->QC, QC->QS
 /// have no pill and no roll; tribulations from GC on).
+/// Realm display names, index 0 = MO (Balance.realmNames read through ContentText).
+const realmNames = TrList('realm', Balance.realmNames);
+
 const realms = <RealmDef>[
   RealmDef(0, 'MO', 'Meridian Opening', '开脉', 1.0),
   RealmDef(1, 'QC', 'Qi Condensation', '凝气', 1.35),

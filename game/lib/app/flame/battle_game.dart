@@ -31,7 +31,7 @@ import '../controller.dart';
 import '../services/prefs.dart';
 import '../ui/kit/hero_image.dart';
 import '../ui/kit/monster_art.dart';
-import '../ui/kit/tokens.dart' show fmtGain;
+import '../ui/kit/tokens.dart' show fmtGain, KFont;
 import '../ui/vm/hero_look.dart';
 import '../ui/vm/m1_fixture.dart' show M1Fixture;
 import 'ambient.dart';
@@ -452,15 +452,15 @@ class BattleGame extends FlameGame implements AmbientHost {
         if (name == 'Emerge') {
           callout(text.emerges, '凶', 300, 190, threat: true);
         } else if (name == 'Summon' || name == 'Burst') {
-          callout(text.bossSkill(name, null), '凶', 300, 190, threat: true);
+          callout(text.bossSkill(bossSkillLabel(name), null), '凶', 300, 190, threat: true);
         } else {
           final st = d['status'] as String?;
-          callout(text.bossSkill(name, st == null ? null : _statusLabel(st)), '凶', 300, 190, threat: true);
+          callout(text.bossSkill(bossSkillLabel(name), st == null ? null : _statusLabel(st)), '凶', 300, 190, threat: true);
           _flash.flash(.18);
           hero.hurt();
         }
       case 'bossChannel':
-        callout(text.channel(d['name'] as String), '凶', 300, 190, threat: true);
+        callout(text.channel(bossSkillLabel(d['name'] as String)), '凶', 300, 190, threat: true);
       case 'interrupt':
         callout(text.interrupted, '斷', 300, 190);
       case 'shieldBroken':
@@ -825,7 +825,7 @@ class _Float extends PositionComponent {
       _FloatKind.muted => const Color(0xFFC9D2E4),
       _FloatKind.status => const Color(0xFF9BE07C),
     };
-    final style = TextStyle(fontFamily: 'Baloo2', fontSize: fs, fontWeight: FontWeight.w800, height: 1);
+    final style = TextStyle(fontFamily: 'Baloo2', fontFamilyFallback: KFont.headFallback, fontSize: fs, fontWeight: FontWeight.w800, height: 1);
     _stroke = TextPainter(
         text: TextSpan(text: text, style: style.copyWith(foreground: Paint()
           ..style = PaintingStyle.stroke
@@ -876,7 +876,7 @@ class _Float extends PositionComponent {
 
 /// Outlined Baloo text (the kit's `.st`: a rosewood outline and a small drop).
 (TextPainter, TextPainter) _stText(String text, double size, Color color) {
-  final style = TextStyle(fontFamily: 'Baloo2', fontSize: size, fontWeight: FontWeight.w800, height: 1);
+  final style = TextStyle(fontFamily: 'Baloo2', fontFamilyFallback: KFont.headFallback, fontSize: size, fontWeight: FontWeight.w800, height: 1);
   final stroke = TextPainter(
       text: TextSpan(text: text, style: style.copyWith(foreground: Paint()
         ..style = PaintingStyle.stroke

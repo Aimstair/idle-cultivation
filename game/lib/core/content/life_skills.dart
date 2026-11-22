@@ -7,7 +7,7 @@ part of '../data.dart';
 
 /// A gathering node of Woodcutting (a tree) or Fishing (a spot).
 class GatherNode {
-  final String id, name;
+  final String id, nameEn;
   final String skill; // woodcutting | fishing
   final int level; // skill level needed
   final double seconds; // action time before tools
@@ -17,8 +17,9 @@ class GatherNode {
   final String rareItem; // rare drop (a herb for trees, a pearl for spots)
   final int rareCount;
   final double rareChance;
-  const GatherNode(this.id, this.name, this.skill, this.level, this.seconds, this.xp, this.out, this.tier, this.rareItem, this.rareChance,
+  const GatherNode(this.id, this.nameEn, this.skill, this.level, this.seconds, this.xp, this.out, this.tier, this.rareItem, this.rareChance,
       {this.rareCount = 1});
+  String get name => ContentText.t('gather.$id.name', nameEn);
 }
 
 /// Woodcutting trees (08-Life-Skills "Woodcutting").

@@ -121,7 +121,7 @@ class F37Pets extends StatelessWidget {
     final id = sim.s.pets.passive[i];
     final p = id == null || !open ? null : sim.ownedPet(id);
     final d = p == null ? null : petDef(p.id);
-    final at = '${Balance.realmIds[petSlotRealm[i + 1]]} 1';
+    final at = '${realmAbbr(petSlotRealm[i + 1])} 1';
     Widget med(Widget child, {bool lock = false, Color? c1, Color? c2}) => Container(
           width: 54,
           height: 54,

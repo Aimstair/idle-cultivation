@@ -25,7 +25,7 @@ extension SimPavilion on Sim {
 
   Item _pavRoll(String type, Rarity r, int tier) {
     final id = switch (type) { 'saber' => saberByTier, 'great' => greatswordByTier, _ => jianByTier }[tier - 1];
-    return makeGear(id, r, src: 'Sword Pavilion');
+    return makeGear(id, r, src: ct('src.pavilion', 'Sword Pavilion'));
   }
 
   Item _pavRotating(int tier) {
@@ -73,7 +73,7 @@ extension SimPavilion on Sim {
     final o = stock[index];
     if (o.sold || s.stones < o.price || bagFull) return false;
     s.stones -= o.price;
-    final got = addItem(o.item.defId, rarity: o.item.rarity, stats: Map.of(o.item.stats), affixes: Map.of(o.item.affixes), src: 'Sword Pavilion');
+    final got = addItem(o.item.defId, rarity: o.item.rarity, stats: Map.of(o.item.stats), affixes: Map.of(o.item.affixes), src: ct('src.pavilion', 'Sword Pavilion'));
     if (o.always) {
       s.pavStock[index] = _pavRoll(pavilionAlwaysTypes[index], Rarity.mortal, s.pavTier);
     } else {

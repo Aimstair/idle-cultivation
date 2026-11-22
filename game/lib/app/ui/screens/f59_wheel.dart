@@ -327,7 +327,7 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
                 ])),
               Positioned(left: 4, right: 4, top: 36.0 + 26 * 8 + 6, child: Text(t.whOddsRules(
                   fmtInt2(milestone10Lanterns), milestone25Jade, fmtInt2(duplicateChaseLanterns), wheelJadePerSpin, wheelJadeSpinsPerDay),
-                  style: nunito(10.5, color: K.muted, height: 1.3).copyWith(fontFamilyFallback: const [KFont.baloo]))),
+                  style: nunito(10.5, color: K.muted, height: 1.3).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
             ]))))]),
       );
 }

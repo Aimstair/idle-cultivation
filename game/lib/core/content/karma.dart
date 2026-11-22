@@ -7,7 +7,7 @@ part of '../data.dart';
 enum PerkBranch { dao, body, fortune }
 
 class PerkDef {
-  final String id, name;
+  final String id, nameEn;
   final PerkBranch branch;
   final int maxRank, cost; // Karma per rank
   final String? needs; // prerequisite perk id
@@ -18,8 +18,9 @@ class PerkDef {
   /// is drawn from (the prerequisite unless a chain reads better, e.g. Reborn Body under Bloodline).
   final int col, row;
   final String? lineFrom;
-  const PerkDef(this.id, this.name, this.branch, this.maxRank, this.cost, this.per, this.col, this.row,
+  const PerkDef(this.id, this.nameEn, this.branch, this.maxRank, this.cost, this.per, this.col, this.row,
       {this.needs, this.needsRank = 0, this.lineFrom});
+  String get name => ContentText.t('perk.$id.name', nameEn);
   int get totalCost => maxRank * cost;
   String? get lineParent => lineFrom ?? needs;
 }

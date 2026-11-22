@@ -219,7 +219,7 @@ class _F13RegionState extends State<F13Region> {
       final n = places.where((p) => p.kind == PlaceKind.map && vm.groundOf(p.map)?.kind == k).length;
       return (k == 'meditate' ? t.mpSitesHere('$n') : t.mpGroundsHere('$n')).toUpperCase();
     }
-    final band = r.band.split('–').map((id) => realmNameOf(Balance.realmIds.indexOf(id))).join(' – ');
+    final band = r.bandEn.split('–').map((id) => realmNameOf(Balance.realmIds.indexOf(id))).join(' – ');
     final nMaps = places.where((p) => p.kind == PlaceKind.map).length;
     return [
       band,
@@ -285,7 +285,7 @@ class _F13RegionState extends State<F13Region> {
           border: Border.all(color: K.jade2, width: 1.5),
           boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
         ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
+        child: FitRow(children: [
           const PictIcon(Pict.star, size: 13, color: K.gold2, outline: K.rose),
           const SizedBox(width: 6),
           St.thin(text, size: 11, color: K.jade1),
@@ -705,7 +705,7 @@ class _F13RegionState extends State<F13Region> {
               },
               semantics: t.mpGoTo(gd.mapName!),
               child: Padding(padding: const EdgeInsets.only(left: 4), child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: St(t.mpGoTo(gd.mapName!), size: 15))),
+                St(t.mpGoTo(gd.mapName!), size: 15), // KitButton scales its content down to fit
                 const SizedBox(width: 6),
                 const PictIcon(Pict.chevronRight, size: 14, color: K.white),
               ])),

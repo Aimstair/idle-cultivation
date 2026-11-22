@@ -72,7 +72,7 @@ class MapSub extends StatelessWidget {
         padding: padding,
         decoration: BoxDecoration(gradient: gradient, borderRadius: BorderRadius.circular(9), border: Border.all(color: border, width: 1.5),
             boxShadow: const [BoxShadow(color: Color(0x66140804), offset: Offset(0, 2))]),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
+        child: FitRow(children: [
           for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]],
         ]),
       );
