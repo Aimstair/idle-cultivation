@@ -160,7 +160,8 @@ class _F67SettingsState extends State<F67Settings> {
                 () => _notify(!p.notifyDungeon, (p, on) => p.notifyDungeon = on)), h: 24),
             _row(Glyph(_moon, size: 14, color: K.goldEdge), t.seQuiet, _value(p.quietFrom == p.quietTo ? t.seOff : '${_hh(p.quietFrom)} – ${_hh(p.quietTo)}', () => _set(_cycleQuiet)), h: 24),
           ], t.seNotifications, t.seMax2),
-          (90, [
+          // the two-line description needs 98 (90 ran it onto the rim); the screen has room below the last card
+          (98, [
             _row(Glyph(_up, size: 15, color: K.goldEdge), t.seAutoBt, s.autoBtOwned
                 ? _toggle(s.autoBtOn, t.seAutoBt, () => g.act((sm) => sm.setAutoBreakthrough(!s.autoBtOn), sfx: 'ui_toggle'))
                 : _value(t.seAutoBtGet(autoBreakthroughJade), () => g.router?.push('/shop/jadeshop')),
@@ -172,7 +173,7 @@ class _F67SettingsState extends State<F67Settings> {
             _row(null, t.seReduceMotion, _toggle(p.reduceMotion, t.seReduceMotion, () => _set((p) => p.reduceMotion = !p.reduceMotion))),
             _row(null, t.seHoldTap, _toggle(p.holdAutoTap, t.seHoldTap, () => _set((p) => p.holdAutoTap = !p.holdAutoTap))),
           ], t.seDisplay, null),
-          (168, [
+          (174, [
             _row(Glyph(acc.googleLinked ? _cloudOk : _cloud, size: 15, color: acc.googleLinked ? K.jade1 : K.dim), t.seCloud,
                 acc.googleLinked
                     ? BtnBox(tone: BtnTone.off, width: 64, height: 26, side: 12, child: St.thin(t.seLinked, size: 10.5, color: K.muted))

@@ -56,7 +56,8 @@ class F37Pets extends StatelessWidget {
               Positioned(left: 206, top: 130, child: KitImage(Art.ui('kit/rarity/el_${ad.element.name}'), width: 30, height: 30,
                   dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
               Positioned(left: 62, top: 296, child: _namePlate(ad, active)),
-              Positioned(left: 30, top: 324, width: 200, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              // centred under the plate (x 130); four live chips run ~225 wide
+              Positioned(left: 8, top: 324, width: 244, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [
                 mini(t.ptLv('${active.level}'), kind: MiniKind.gold),
                 const SizedBox(width: 4),
                 rarityMini(ad.rarity),
@@ -64,7 +65,7 @@ class F37Pets extends StatelessWidget {
                 mini(t.ptStageEl('${active.stage}', elemNames[ad.element]!)),
                 const SizedBox(width: 4),
                 mini(t.ptBond('${active.bond}'), kind: MiniKind.violet),
-              ])),
+              ])))),
             ] else
               Positioned(left: 30, top: 186, width: 200, child: Text(sim.petsOwned == 0 ? t.ptNoPets : t.ptNoActive, textAlign: TextAlign.center,
                   style: nunito(12, color: K.muted))),
@@ -139,11 +140,12 @@ class F37Pets extends StatelessWidget {
           child: Row(children: [
             med(Glyph(CraftGlyphs.lock, size: 20, color: K.tanDim2), lock: true),
             const SizedBox(width: 7),
-            Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Flexible(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               St.thin(t.ptSlotN('${i + 1}'), size: 10.5, color: K.tanDim2),
               const SizedBox(height: 2),
-              mini(t.ptReach(at), color: K.dim),
-            ]),
+              // the slot is 122 wide: a long realm shrinks the chip rather than run off the screen edge
+              FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: mini(t.ptReach(at), color: K.dim)),
+            ])),
           ]));
     }
     if (p == null || d == null) {
@@ -251,8 +253,8 @@ class F37Pets extends StatelessWidget {
     final undiscovered = [for (final d in pets) if (sim.ownedPet(d.id) == null) d];
     final tiles = <Widget>[for (final p in owned) _ownedTile(context, t, p), for (final d in undiscovered) _lockedTile(t, d)];
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 14), // room for the labels under the side tiles
-      child: Wrap(spacing: (314 - 4 * 64) / 3, runSpacing: 19, children: tiles),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 14), // room for the first row's Evolve! / Active tags and the labels under the side tiles
+      child: Wrap(spacing: (314 - 4 * 64) / 3, runSpacing: 16, children: tiles), // rows 3 px closer pay for the top room
     );
   }
 

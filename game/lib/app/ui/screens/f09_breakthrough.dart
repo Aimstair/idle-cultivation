@@ -425,7 +425,9 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
         child: SizedBox(width: 66, child: Column(mainAxisSize: MainAxisSize.min, children: [
           n == 0 ? ColorFiltered(colorFilter: grayBright(1, 1), child: well) : well,
           const SizedBox(height: 6),
-          Text(_pillName(t, id), textAlign: TextAlign.center, maxLines: 2, style: baloo(10, color: const Color(0xFFE8D8B8), height: 1.1)),
+          // 3 px clear each side so neighbouring names never touch ("Swift Breath" | "Dragon Pulse")
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: FittedBox(fit: BoxFit.scaleDown,
+              child: Text(_pillName(t, id), textAlign: TextAlign.center, maxLines: 2, style: baloo(10, color: const Color(0xFFE8D8B8), height: 1.1)))),
         ])),
       ),
     );
@@ -495,7 +497,7 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
       Positioned(left: 195 - 38, top: 58, child: Opacity(opacity: stampK, child: Transform.scale(scale: 3 - 2 * Curves.easeOutBack.transform(stampK),
           child: Seal(to, size: 76, fontSize: 30)))),
       Positioned(left: 0, right: 0, top: 500, child: _up(e, .8, Column(children: [
-        Text(t.btSuccess.toUpperCase(), style: lbl(color: K.goldEdge)),
+        Text(t.btRunSuccess.toUpperCase(), style: lbl(color: K.goldEdge)),
         const SizedBox(height: 8),
         St(_destTitle(r), size: 34),
         const SizedBox(height: 14),

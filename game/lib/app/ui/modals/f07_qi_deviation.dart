@@ -114,20 +114,25 @@ class F07QiDeviation extends StatelessWidget {
             St(qi ? t.qdAtk(eff.stat) : t.iiDef(eff.stat), size: 13.5, color: K.hp1),
           ])),
           Positioned(left: 68, top: 52, child: Text(t.qdHeals(fmtClock(injuryStackSeconds)), style: nunito(11, color: K.muted, height: 1.25))),
-          Positioned(right: 10, top: 11, child: Semantics(label: t.qdLeftLabel(fmtClock(left)), child: SizedBox(width: 48, height: 48, child: Stack(children: [
+          // the ring sits high enough that the heals line (top 52) runs under it without touching
+          Positioned(right: 10, top: 4, child: Semantics(label: t.qdLeftLabel(fmtClock(left)), child: SizedBox(width: 48, height: 48, child: Stack(children: [
             Positioned.fill(child: CustomPaint(painter: _TimerRing(left / injuryStackSeconds, qi ? K.qi2 : K.hp2))),
             Positioned.fill(child: Center(child: St.thin(fmtClock(left), size: 11, color: qi ? K.qi1 : K.hpText))),
           ])))),
         ])),
-        Positioned(left: 40, right: 40, top: 592, child: Row(children: [
-          KitImage(Art.ui('kit/status/st_shield'), width: 24, height: 24),
-          const SizedBox(width: 9),
-          Expanded(child: RichLine(qi ? t.qdSafe(fmtNum(max)) : t.iiSafe(fmtNum(max)), style: nunito(12, height: 1.25))),
-        ])),
-        Positioned(left: 40, right: 40, top: 632, child: Row(children: [
-          KitImage(Art.ui('kit/controls/btn_info'), width: 22, height: 22),
-          const SizedBox(width: 9),
-          Expanded(child: RichLine(t.qdNextTime(pct(m), qi ? t.breakthrough : t.temperThrough), style: nunito(11.5, color: K.muted, height: 1.25))),
+        // the two notes stack (a three-line first note pushed into the second at a fixed top: 632)
+        Positioned(left: 40, right: 40, top: 590, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            KitImage(Art.ui('kit/status/st_shield'), width: 24, height: 24),
+            const SizedBox(width: 9),
+            Expanded(child: RichLine(qi ? t.qdSafe(fmtNum(max)) : t.iiSafe(fmtNum(max)), style: nunito(11.5, height: 1.2))),
+          ]),
+          const SizedBox(height: 6),
+          Row(children: [
+            KitImage(Art.ui('kit/controls/btn_info'), width: 22, height: 22),
+            const SizedBox(width: 9),
+            Expanded(child: RichLine(t.qdNextTime(pct(m), qi ? t.breakthrough : t.temperThrough), style: nunito(11.5, color: K.muted, height: 1.2))),
+          ]),
         ])),
 
         // three ways out

@@ -392,8 +392,13 @@ class _MonthlyTicket extends StatelessWidget {
         child: St(t.shMostPopular, size: 10, spacing: .6),
       ))),
       Positioned(left: 118, top: 16, child: St(t.shMonthlyTitle, size: 19)),
-      Positioned(left: 118, top: 40, width: 244, child: RichLine(t.shMonthlyDesc('$monthlyCardJade', fmtInt(total)),
-          style: nunito(11.5, color: K.muted, height: 1.25))),
+      // two lines as on the board, each shrunk to the 236 px column if needed: a wrapped third line ran under
+      // the price button (left 232, top 76)
+      Positioned(left: 118, top: 40, width: 236, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (final line in t.shMonthlyDesc('$monthlyCardJade', fmtInt(total)).split('\n'))
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: RichLine(line, maxLines: 1, style: nunito(11.5, color: K.muted, height: 1.25))),
+      ])),
       Positioned(left: 118, top: 84, child: Container(
         padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
         decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),

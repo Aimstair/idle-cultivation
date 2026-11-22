@@ -206,7 +206,7 @@ class _F17State extends State<F17Dungeons> {
           else
             KitButton(
               tone: BtnTone.dark,
-              width: 92,
+              width: 104, // as wide as the sweep-once button: "Sweep" with its icon needs it
               height: 44,
               onTap: !c.live ? (looks ? m2 : null) : hiCleared >= 0 && entries > 0 ? () => _sweep(c.id, hiCleared) : null,
               semantics: hiCleared >= 0 ? t.dnSweepHighest(_romanOf(c, hiCleared)) : t.dnSweep,

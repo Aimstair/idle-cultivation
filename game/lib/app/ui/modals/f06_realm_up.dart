@@ -130,7 +130,8 @@ class F06RealmUp extends StatelessWidget {
           const SizedBox(height: 4),
           St(title, size: 36, align: TextAlign.center),
           const SizedBox(height: 7),
-          St.thin(sub, size: 12, color: K.muted, align: TextAlign.center),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(sub, size: 12, color: K.muted, align: TextAlign.center))),
         ])),
 
         // stat jumps
@@ -167,7 +168,7 @@ class F06RealmUp extends StatelessWidget {
               g.router?.push('/memory?f=$fragment'); // the Past Life journal (F65) at this fragment
             },
             semantics: t.ruMemoryLabel(romans[fragment]),
-            child: KitParchment(width: 346, height: 58, padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
+            child: KitParchment(width: 346, height: 62 /* 58 left the label + quote 3 px short */, padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
               Transform.translate(offset: const Offset(-8, 0), child: KitImage(Art.ui('kit/rewards/quest_story'), width: 40, height: 40)),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(t.ruMemory(romans[fragment]).toUpperCase(), style: lbl(color: K.ink2, size: 9.5)),
@@ -183,8 +184,9 @@ class F06RealmUp extends StatelessWidget {
           const SizedBox(width: 8),
           St.thin(t.ruConsolidating, size: 11, color: body ? K.hp1 : K.qiText),
         ])),
-        Positioned(left: 22, top: 804, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
-            style: nunito(10.5, color: K.muted, height: 1.25))),
+        // stops short of the Continue seal (left 306); a long pool line wraps to a second line
+        Positioned(left: 22, right: 94, top: 802, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
+            maxLines: 2, overflow: TextOverflow.ellipsis, style: nunito(10.5, color: K.muted, height: 1.2))),
 
         // continue
         Positioned(left: 306, top: 768, child: Pressable(

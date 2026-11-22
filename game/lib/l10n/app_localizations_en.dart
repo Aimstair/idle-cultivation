@@ -1776,7 +1776,7 @@ class L10nEn extends L10n {
 
   @override
   String shMonthlyDesc(String n, String total) {
-    return '$n Jade on every login day, renews monthly.\nAbout $total Jade a month, plus <c>+10% Qi</c> while active.';
+    return '$n Jade every login day, renews monthly.\n$total Jade a month · <c>+10% Qi</c> while active.';
   }
 
   @override
@@ -2685,7 +2685,7 @@ class L10nEn extends L10n {
   String get btStep2Roll => 'Step 2 · Heaven\'s roll';
 
   @override
-  String get btSuccess => 'Breakthrough!';
+  String get btSuccess => 'success';
 
   @override
   String get btNoRoll =>
@@ -8747,6 +8747,9 @@ class L10nEn extends L10n {
 
   @override
   String get btHoldStop => 'hold to stop';
+
+  @override
+  String get btRunSuccess => 'Breakthrough!';
 
   @override
   String get btContinue => 'Continue';
