@@ -417,10 +417,10 @@ packages:
     dependency: "direct main"
     description:
       name: google_mobile_ads
-      sha256: "439e018d73b47565d1cf21410e893a8f46d5fb95110c41c266a6fb78449d7106"
+      sha256: "50549f6c945d7a445d53c04f34d025b1a1723fbd02719de9e67de432e2597f40"
       url: "https://pub.dev"
     source: hosted
-    version: "9.2.0"
+    version: "8.0.0"
   google_sign_in:
     dependency: "direct main"
     description:
@@ -781,6 +781,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
+  purchases_admob_flutter:
+    dependency: "direct main"
+    description:
+      name: purchases_admob_flutter
+      sha256: "609768d8eeacc77f680995e75a82afea55bfb8393b8634531204150a36eb8207"
+      url: "https://pub.dev"
+    source: hosted
+    version: "11.0.4"
   purchases_flutter:
     dependency: "direct main"
     description:

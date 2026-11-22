@@ -5,12 +5,19 @@
 // which is the first time the player asks for an ad (no ads before 10:00 of play, so never at launch).
 // The dev flavour always uses Google's test units. Web and tests keep the fake, which "plays" at once.
 //
+// RevenueCat ad tracking (purchases_admob_flutter, the AdMob adapter): ads load and show through
+// `RevenueCatAdMob.loadAndTrackRewardedAd` / `showAndTrack`, which report loaded, displayed, opened,
+// revenue (AdMob paid event; needs impression-level ad revenue on in AdMob), failed-to-load and reward
+// earned to RevenueCat automatically, per placement. Events only count once Purchases is configured
+// (Store.init at launch, before the first ad). The adapter pins google_mobile_ads to 8.x.
+//
 // AdMob app id: AndroidManifest meta-data from the `admobAppId` placeholder (android/app/build.gradle.kts,
 // test id on dev, the real one on prod).
 
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:purchases_admob_flutter/purchases_admob_flutter.dart';
 import '../env.dart';
 import 'telemetry.dart';
 
@@ -62,7 +69,8 @@ class AdMobAds extends AdsService {
 
   /// Screens that name their placement differently share the matching unit.
   static const _alias = {'breakthrough_chance': 'bt_bonus'};
-  String _unit(String placement) => Env.current.isDev ? _testUnit : (_units[_alias[placement] ?? placement] ?? _units['speedup']!);
+  static String _name(String placement) => _alias[placement] ?? placement;
+  String _unit(String placement) => Env.current.isDev ? _testUnit : (_units[_name(placement)] ?? _units['speedup']!);
 
   /// UMP consent update (shows the GDPR / US-states form when required), then MobileAds.initialize.
   Future<bool> _start() => _starting ??= () async {
@@ -88,9 +96,10 @@ class AdMobAds extends AdsService {
 
   Future<RewardedAd?> _load(String placement) async {
     final c = Completer<RewardedAd?>();
-    RewardedAd.load(
+    RevenueCatAdMob.loadAndTrackRewardedAd(
       adUnitId: _unit(placement),
       request: const AdRequest(),
+      placement: _name(placement), // stable placement names on RevenueCat's Ads page
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) => c.isCompleted ? ad.dispose() : c.complete(ad),
         onAdFailedToLoad: (err) {
@@ -124,7 +133,7 @@ class AdMobAds extends AdsService {
       }
       var earned = false;
       final closed = Completer<bool>();
-      ad.fullScreenContentCallback = FullScreenContentCallback(
+      ad.setTrackingFullScreenContentCallback(FullScreenContentCallback(
         onAdDismissedFullScreenContent: (a) {
           a.dispose();
           if (!closed.isCompleted) closed.complete(earned);
@@ -134,8 +143,8 @@ class AdMobAds extends AdsService {
           _unavailable = true;
           if (!closed.isCompleted) closed.complete(false);
         },
-      );
-      await ad.show(onUserEarnedReward: (_, _) => earned = true);
+      ));
+      await ad.showAndTrack(onUserEarnedReward: (_, _) => earned = true);
       final r = await closed.future;
       _preload(placement); // the next one is ready when the player comes back for it
       return r;
