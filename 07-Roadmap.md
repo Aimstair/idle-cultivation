@@ -49,11 +49,11 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 ## M2: v1.0 Launch, the first public release (8–12 weeks after M1)
 **Everything in M1 plus the list below ships together as the first launch.**
 - [x] Realms 6–8 (Nascent Soul → Void Breaking), Tribulations II–IV (built 2026-11-23; VB 9 is the ceiling: "Mahayana opens in a coming update")
-- [ ] Pets (5+), Spirit Fields
+- [x] Pets (5+), Spirit Fields (21 pets incl. skins/forms; Spirit Fields = Farming)
 - [x] Body stages Jade Flesh → Golden Body, Shadow Footwork, Lightning Tempering (+ Golden Bell Cover, Snow Lotus / Blood Ginseng baths; built 2026-11-23)
-- [ ] Karma and Past-Life perk tree
-- [ ] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added)
-- [ ] Dungeons 2–3, Sweep
+- [x] Karma and Past-Life perk tree (`content/karma.dart`; rewards reach the ledger, fixed 2026-11-23)
+- [x] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added; built 2026-11-23, Cooking XP doubled in the balance pass)
+- [x] Dungeons 2–3, Sweep (built 2026-11-23; D4/D5 after launch)
 - [x] Daily quests, weekly chest, achievements (rows for Woodcutting, Fishing, Cooking, maps 9–17 and D2–D5 appear once that content is in the build; checked 2026-11-23)
 - [x] Cloud save + backend (accounts, server-validated saves). Built 2026-11-23: `submit_save` stores every upload and validates its summary. The user applies `game/tool/supabase/USER-STEPS.md`
 - [x] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events "As built"). Built 2026-11-23. Later: server re-sim of tower fights, automatic reward payout
