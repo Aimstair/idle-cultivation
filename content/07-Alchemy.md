@@ -141,6 +141,15 @@ Usable anytime: in battle, during a Train or Meditate step, or right before a br
 - **Milestone:** Minor Qi Recovery, Healing, and Meridian Mending in M0/M1 (they're needed for the core Vessel loop). Others follow their tier.
 - Rewarded ad option (if wanted): "Instant full recovery" once per day. See Open Questions.
 
+## Breakthrough-Run Pills (board F09, decided 2026-11-23)
+A breakthrough now drains its cost over a run of a few seconds up to ~3 minutes (gates ×2). These pills are tapped on the breakthrough screen while it runs. They only make it faster: the run still spends the same Qi or HP, so they never save an attempt that would run dry. The restoration pills above (Minor Qi Recovery / Qi Recovery on the Qi track, Healing / Greater Healing on the body track) can be used there too, and those *can* save a run.
+
+| Pill | Ingredients | Alch lvl | Craft time | Base success | Effect | XP |
+|---|---|---|---|---|---|---|
+| Swift Breath Pill | Spirit Grass ×3, Copper Ore ×1 | 6 | 1 min | 85% | During a breakthrough: ×2 speed for 30 s | 40 |
+| Surging Qi Pill | Spirit Grass ×4, Fire Lotus ×1 | 14 | 3 min | 80% | During a breakthrough: leap one of the 9 meridian nodes at once | 180 |
+| Dragon Pulse Pill | Spirit Crystal ×1, Fire Lotus ×2 | 28 | 8 min | 70% | During a breakthrough: ×3 speed for 30 s | 700 |
+
 ## Body Cultivation Pills & Medicinal Baths
 | Item | Ingredients | Alch lvl | Craft time | Base success | Effect | XP |
 |---|---|---|---|---|---|---|

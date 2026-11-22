@@ -17,6 +17,8 @@ abstract final class Tunables {
     // guardrails: no ads or offers in the first N seconds of play; no offer pop-up in the first N days
     'ads_min_play_s': 600,
     'offer_quiet_days': 3,
+    // breakthrough run length multiplier (content/bt_run.dart): 1 = about 3 s at MO 1 up to ~3 min at the GC gate
+    'bt_time_mult': 1,
   };
 
   static final Map<String, num> _over = {};

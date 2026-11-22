@@ -606,6 +606,7 @@ class GameAudio {
     'bossUnlocked': ('boss_roar_beast', 1, 2000),
     'unlocked': ('ui_unlock', 1, 600), 'dungeonEntry': ('ui_jade', 1, 300), 'dungeonStart': ('map_gong', 1, 3000),
     'dungeonWave': ('ui_appear', 1, 600), 'tribulationPending': ('trib_thunder_small', .7, 5000), 'tribStart': ('trib_thunder_small', 1, 1000),
+    'btStart': ('prg_bt_charge', 1, 500), 'btNode': ('prg_level', .55, 150), // the breakthrough run (F09)
     'tribPostponed': ('ui_close', 1, 500), 'eventEnded': ('ui_badge', 1, 2000), 'rebirth': ('prg_rebirth_whoosh', 1, 2000),
   };
 
@@ -637,6 +638,11 @@ class GameAudio {
         final name = d['name'] as String?;
         return sfx(switch (name) { 'Summon' => 'enemy_spawn', 'Emerge' => 'hit_water', 'Burst' => 'st_poison', _ => 'atk_heavy' },
             minGapMs: 600);
+      case 'btEnd': // success: the release; a fail has its btFail stinger; a cancel closes softly
+        final r = d['result'];
+        if (r == 'cancel') return sfx('ui_close', minGapMs: 500);
+        if (r == 'failPool' || r == 'failRoll') return;
+        return sfx('prg_bt_release', minGapMs: 500);
       case 'dungeonWave':
         final kind = d['kind'] as String?;
         if (kind != null && kind != 'wave') return sfx('boss_roar_beast', vol: .7, minGapMs: 2000);

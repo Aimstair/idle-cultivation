@@ -45,6 +45,10 @@ const alchemyRecipes = <String, AlchemyRecipe>{
   'greater_healing_pill': AlchemyRecipe('greater_healing_pill', 'combat', 42, 10 * _m, 0.65, 2400, {'snow_lotus': 1, 'purple_cloud_grass': 2}),
   // Restoration & injury pills
   'minor_qi_recovery_pill': AlchemyRecipe('minor_qi_recovery_pill', 'restore', 3, 45, 0.90, 20, {'spirit_grass': 2, 'copper_ore': 1}),
+  // Breakthrough-run pills (F09): faster runs, same cost
+  'swift_breath_pill': AlchemyRecipe('swift_breath_pill', 'restore', 6, 1 * _m, 0.85, 40, {'spirit_grass': 3, 'copper_ore': 1}),
+  'surging_qi_pill': AlchemyRecipe('surging_qi_pill', 'restore', 14, 3 * _m, 0.80, 180, {'spirit_grass': 4, 'fire_lotus': 1}),
+  'dragon_pulse_pill': AlchemyRecipe('dragon_pulse_pill', 'restore', 28, 8 * _m, 0.70, 700, {'spirit_crystal': 1, 'fire_lotus': 2}),
   'mending_pill': AlchemyRecipe('mending_pill', 'restore', 12, 3 * _m, 0.80, 150, {'spirit_grass': 4, 'spirit_rice': 2}),
   // Body cultivation pills & baths
   'medicinal_bath': AlchemyRecipe('medicinal_bath', 'body', 8, 2 * _m, 0.85, 80, {'spirit_grass': 5, 'fire_lotus': 1}),

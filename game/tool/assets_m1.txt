@@ -85,6 +85,9 @@ ui art/ui/items/pills/pill_swift_wind.svg
 ui art/ui/items/pills/pill_qi_recovery.svg
 ui art/ui/items/pills/pill_minor_qi_recovery.svg
 ui art/ui/items/pills/pill_meridian_mending.svg
+ui art/ui/items/pills/pill_swift_breath.svg
+ui art/ui/items/pills/pill_surging_qi.svg
+ui art/ui/items/pills/pill_dragon_pulse.svg
 ui art/ui/items/pills/pill_marrow.svg
 ui art/ui/items/pills/bath_medicinal.svg
 ui art/ui/items/pills/bath_purple_cloud.svg

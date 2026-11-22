@@ -109,6 +109,7 @@ flutter:
     - assets/m1/ui/items/pills/bath_purple_cloud.webp
     - assets/m1/ui/items/pills/pill_beast_growth.webp
     - assets/m1/ui/items/pills/pill_clear_mind.webp
+    - assets/m1/ui/items/pills/pill_dragon_pulse.webp
     - assets/m1/ui/items/pills/pill_foundation.webp
     - assets/m1/ui/items/pills/pill_golden_core.webp
     - assets/m1/ui/items/pills/pill_greater_beast_growth.webp
@@ -126,6 +127,8 @@ flutter:
     - assets/m1/ui/items/pills/pill_qi_gathering.webp
     - assets/m1/ui/items/pills/pill_qi_recovery.webp
     - assets/m1/ui/items/pills/pill_strength.webp
+    - assets/m1/ui/items/pills/pill_surging_qi.webp
+    - assets/m1/ui/items/pills/pill_swift_breath.webp
     - assets/m1/ui/items/pills/pill_swift_wind.webp
     - assets/m1/ui/items/pills/rod_iron.webp
     - assets/m1/ui/items/swords/flying_t4_ghost_light.webp

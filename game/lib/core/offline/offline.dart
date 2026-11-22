@@ -141,6 +141,7 @@ extension SimOffline on Sim {
   /// Offline return (F61): simulates [seconds] away, clamped to the offline cap. Analytic by default;
   /// [fine] replays every 100 ms step (the reference for the parity test).
   OfflineSummary simulateOffline(double seconds, {bool fine = false}) {
+    if (btRun?.running == true) cancelBreakthrough(); // away far past the grace: the run is lost
     final cap = offlineCapNow;
     final capped = seconds > cap;
     final secs = math.max(0.0, math.min(seconds, cap));

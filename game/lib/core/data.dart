@@ -28,6 +28,7 @@ part 'content/recipes.dart';
 part 'content/workers.dart';
 part 'content/iap.dart';
 part 'content/tunables.dart';
+part 'content/bt_run.dart';
 part 'content/cosmetics.dart';
 part 'content/karma.dart';
 part 'content/tower.dart';

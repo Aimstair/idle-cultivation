@@ -87,6 +87,7 @@ extension SimProgression on Sim {
   /// holds the next cost. Runs online and offline (simulateOffline replays this step).
   int _autoBreakthrough() {
     var n = 0;
+    if (btRun?.running == true) return 0; // the player's own run owns the pools until it ends
     while (n < 20 && s.level < 9 && s.tribPending == null && qiStatus == BtStatus.ready) {
       attemptQi(auto: true);
       n++;

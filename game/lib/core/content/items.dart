@@ -137,6 +137,13 @@ const items = <String, ItemDef>{
       desc: 'Restore 25% Max Qi', qiPct: 0.25),
   'qi_recovery_pill': ItemDef('qi_recovery_pill', 'Qi Recovery Pill', '${_pi}pill_qi_recovery', ItemKind.pill,
       desc: 'Restore 50% Max Qi (auto below 30% Qi, or tap anytime)', qiPct: 0.50),
+  // ---- breakthrough-run pills (board F09): faster runs, same cost
+  'swift_breath_pill': ItemDef('swift_breath_pill', 'Swift Breath Pill', '${_pi}pill_swift_breath', ItemKind.pill,
+      desc: 'During a breakthrough: ×2 speed for 30 s (same cost)'),
+  'surging_qi_pill': ItemDef('surging_qi_pill', 'Surging Qi Pill', '${_pi}pill_surging_qi', ItemKind.pill,
+      desc: 'During a breakthrough: leap one meridian node at once (same cost)'),
+  'dragon_pulse_pill': ItemDef('dragon_pulse_pill', 'Dragon Pulse Pill', '${_pi}pill_dragon_pulse', ItemKind.pill,
+      desc: 'During a breakthrough: ×3 speed for 30 s (same cost)'),
   'mending_pill': ItemDef('mending_pill', 'Meridian Mending Pill', '${_pi}pill_meridian_mending', ItemKind.pill,
       desc: 'Cures Qi Deviation and Internal Injury: clears all stacks at once'),
   // ---- body pills and baths (02-Body, 07-Alchemy)

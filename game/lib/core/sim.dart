@@ -36,6 +36,7 @@ part 'sim/quests.dart';
 part 'sim/honours.dart';
 part 'sim/mail.dart';
 part 'sim/ranks.dart';
+part 'sim/bt_run.dart';
 
 class SimEvent {
   final String type;
@@ -60,6 +61,8 @@ class Sim {
   List<double> poison = [];
   /// The tribulation fight in progress (F22), if any. Not saved: a reload never resumes a fight.
   TribulationFight? trib;
+  /// The breakthrough run in progress or just finished (F09, sim/bt_run.dart). Not saved.
+  BtRun? btRun;
   /// EXT sources the sim does not model yet (Talisman, achievements...): a pacing/debug hook, not saved.
   double extraQiMult = 1.0, extraTemperMult = 1.0;
   /// Combat runtime (statuses, boss timers, dungeon run, estimates): sim/combat.dart. Not saved.
@@ -173,6 +176,7 @@ class Sim {
       s.artCd[k] = math.max(0, s.artCd[k]! - dt);
     }
     _progressionTick(dt); // bath timer, tribulation cooldown (sim/progression.dart)
+    if (!offline) _btRunTick(dt); // a breakthrough run drains its pool (sim/bt_run.dart)
     _systemsTick(dt); // pill buffs, Qi Surge, worker jobs (sim/economy.dart, sim/workers.dart)
     if (trib != null) {
       // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms).
