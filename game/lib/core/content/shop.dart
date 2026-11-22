@@ -21,7 +21,7 @@ const bagBuyJade = [100, 200, 300];
 // ---- dungeon entries (05-Monetization "Jade prices", 04-Dungeons "Entries")
 const dungeonEntryJade = 20;
 const dungeonJadeEntriesPerDay = 2; // per dungeon
-const dungeonAdEntriesPerDay = 2; // across all dungeons
+int get dungeonAdEntriesPerDay => Tunables.get('ad_cap_dungeon_entry').toInt(); // across all dungeons (Remote Config)
 
 /// Daily reset for caps and entries: 00:00 UTC (M1-PLAN §10, Q4 answered "defaults OK").
 const dailyResetHourUtc = 0;

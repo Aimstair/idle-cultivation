@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "ad_cap_offline_x2": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "Daily cap: 2x offline collection ads",
+      "valueType": "NUMBER"
+    },
+    "ad_cap_dungeon_entry": {
+      "defaultValue": {
+        "value": "2"
+      },
+      "description": "Daily cap: dungeon entry ads (all dungeons)",
+      "valueType": "NUMBER"
+    },
+    "ad_cap_qi_surge": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "Daily cap: Qi Surge ads",
+      "valueType": "NUMBER"
+    },
+    "ad_cap_speedup": {
+      "defaultValue": {
+        "value": "5"
+      },
+      "description": "Daily cap: worker speed-up ads",
+      "valueType": "NUMBER"
+    },
+    "ad_cap_daily_chest": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "Daily cap: daily chest ad",
+      "valueType": "NUMBER"
+    },
+    "ads_min_play_s": {
+      "defaultValue": {
+        "value": "600"
+      },
+      "description": "No ads or offers before this many seconds of play",
+      "valueType": "NUMBER"
+    },
+    "offer_quiet_days": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "No offer pop-ups (except Starter Pack) for this many days after install",
+      "valueType": "NUMBER"
+    }
+  }
+}

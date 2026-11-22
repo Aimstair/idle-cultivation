@@ -31,6 +31,7 @@ import 'ui/vm/onboarding.dart';
 import 'ui/vm/arc_fixture.dart';
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
+import 'services/telemetry.dart';
 
 class GameController extends ChangeNotifier with WidgetsBindingObserver {
   late SaveStore store;
@@ -73,8 +74,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     try {
       store = await SaveStore.open();
       if (demo == null) saves = await store.candidates();
-    } catch (e) {
+    } catch (e, st) {
       storageError = '$e';
+      Telemetry.nonFatal(e, st, 'save storage open');
     }
     await AppPrefs.i.load(demo: demo != null); // device settings (services/prefs.dart)
     if (demo != null) {
@@ -96,8 +98,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         final away = (DateTime.now().millisecondsSinceEpoch - state.lastSaveMs) / 1000.0;
         if (away > 60) await _offline(away);
         break;
-      } on SaveCorrupt catch (e) {
-        storageError = '$e'; // M1: report as a Crashlytics non-fatal
+      } on SaveCorrupt catch (e, st) {
+        storageError = '$e';
+        Telemetry.nonFatal(e, st, 'save corrupt, falling back');
         state = GameState();
         sim = Sim(state);
       }
@@ -422,6 +425,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     final fast = timeScale > 10;
     var defeated = false; // a lost fight's 敗 strip already says why the hero leaves
     for (final e in evs) {
+      Telemetry.onSimEvent(e); // analytics (services/telemetry.dart)
       modals.onEvent(e, sim); // breakthrough results, unlock / ground cards, tribulation, level banners
       if (_saveAfter.contains(e.type)) saveSoon();
       switch (e.type) {

@@ -46,23 +46,25 @@ const caveOfflineCapSeconds = 12 * 3600.0;
 class AdPlacement {
   final String id;
   final String reward;
-  final int? dailyCap; // null = no daily cap ("1 per attempt")
-  const AdPlacement(this.id, this.reward, this.dailyCap);
+  final int? _cap; // null = no daily cap ("1 per attempt")
+  const AdPlacement(this.id, this.reward, this._cap);
+  /// Today's cap: Remote Config `ad_cap_<id>` (content/tunables.dart), null = none.
+  int? get dailyCap => _cap == null ? null : Tunables.get('ad_cap_$id').toInt();
 }
 
 const adPlacements = <String, AdPlacement>{
   'offline_x2': AdPlacement('offline_x2', '2× offline collection', 3),
   'bt_bonus': AdPlacement('bt_bonus', '+10% success chance', null),
-  'dungeon_entry': AdPlacement('dungeon_entry', '+1 entry', dungeonAdEntriesPerDay),
+  'dungeon_entry': AdPlacement('dungeon_entry', '+1 entry', 2),
   'qi_surge': AdPlacement('qi_surge', '2× Qi for 2 h', 3),
   'speedup': AdPlacement('speedup', '−30 min on one worker job', 5),
   'daily_chest': AdPlacement('daily_chest', 'Spirit Stones + materials', 1),
 };
 
 /// No offers or ads in the first 10 minutes of play (05-Monetization "Guardrails").
-const adMinPlaySeconds = 600.0;
+double get adMinPlaySeconds => Tunables.get('ads_min_play_s').toDouble();
 /// No offer pop-up more than once a day; none in the first 3 days except the Starter Pack.
-const offerQuietDays = 3;
+int get offerQuietDays => Tunables.get('offer_quiet_days').toInt();
 
 /// Qi Surge: 2× Qi rate for 2 h per ad, stacking to 6 h.
 const qiSurgeMult = 2.0, qiSurgeSeconds = 2 * 3600.0, qiSurgeMaxSeconds = 6 * 3600.0;

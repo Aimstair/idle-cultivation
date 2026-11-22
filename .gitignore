@@ -49,3 +49,6 @@ tools/voice/.hf/
 tools/voice/.uvcache/
 tools/voice/_takes/
 store/trailer/voice/**/*.wav
+
+# service config and keys (google-services sources, Remote Config exports); android/app/google-services.json is the copy the build uses
+game/env/

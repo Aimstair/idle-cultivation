@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "346370207773",
+    "project_id": "idle-cultivation-59eea",
+    "storage_bucket": "idle-cultivation-59eea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346370207773:android:3298439223bfda7e1296f4",
+        "android_client_info": {
+          "package_name": "com.aimteralabs.idlecultivation"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQHmjcjfBoUztng2flmrt72oRvCi2gvVQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346370207773:android:44f39973f1a4c2e81296f4",
+        "android_client_info": {
+          "package_name": "com.aimteralabs.idlecultivation.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQHmjcjfBoUztng2flmrt72oRvCi2gvVQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

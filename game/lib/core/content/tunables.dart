@@ -1,0 +1,37 @@
+// Remote-tunable numbers (M1-PLAN §6): Firebase Remote Config overrides these keys, and only these.
+// The core stays pure Dart: the app fetches on launch and activates the values on the NEXT launch
+// (services/telemetry.dart -> Tunables.apply), so numbers never change mid-session. Every key has a
+// local default here, which is what plays when Remote Config is unreachable, on web and in tests.
+// The console template is game/tool/remote_config_template.json (keep both in sync; a test checks it).
+
+part of '../data.dart';
+
+abstract final class Tunables {
+  static const defaults = <String, num>{
+    // rewarded ad daily caps (05-Monetization table); bt_bonus is "1 per attempt" and has no cap
+    'ad_cap_offline_x2': 3,
+    'ad_cap_dungeon_entry': 2,
+    'ad_cap_qi_surge': 3,
+    'ad_cap_speedup': 5,
+    'ad_cap_daily_chest': 1,
+    // guardrails: no ads or offers in the first N seconds of play; no offer pop-up in the first N days
+    'ads_min_play_s': 600,
+    'offer_quiet_days': 3,
+  };
+
+  static final Map<String, num> _over = {};
+
+  /// Remote values for known keys; unknown keys and non-numbers are ignored.
+  static void apply(Map<String, Object?> remote) {
+    _over.clear();
+    remote.forEach((k, v) {
+      if (!defaults.containsKey(k)) return;
+      final n = v is num ? v : num.tryParse('$v');
+      if (n != null && n >= 0) _over[k] = n;
+    });
+  }
+
+  static void reset() => _over.clear();
+
+  static num get(String key) => _over[key] ?? defaults[key]!;
+}

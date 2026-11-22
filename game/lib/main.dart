@@ -9,15 +9,17 @@ import 'app/env.dart';
 import 'app/providers.dart';
 import 'app/router/routes.dart';
 import 'app/services/boot.dart';
+import 'app/services/telemetry.dart';
 import 'l10n/app_localizations.dart';
 
 void main() => bootstrap(const Env(Flavor.dev));
 
 void _immersive() => SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
-void bootstrap(Env env) {
+Future<void> bootstrap(Env env) async {
   Env.current = env;
   WidgetsFlutterBinding.ensureInitialized();
+  await Telemetry.init(); // Firebase on Android (crash handlers, analytics, Remote Config); no-op elsewhere
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // the whole phone screen: status and nav bars hide (a swipe from the edge shows them for a moment);
   // hidden again when the app comes back and a little after a swipe brought them out
