@@ -353,9 +353,20 @@ List<AchDef> _skillAch(String id, String name, String skillName, String unit, St
 
 AchDef achById(String id) => achievements.firstWhere((a) => a.id == id);
 
-/// The bonus keys the sim applies today (sim.dart: Qi rate, Tempering, Max HP, DEF, ATK). The rest are
-/// recorded and shown; their systems read `honourBonus(key)` once they exist.
-const honourAppliedKeys = {'qi', 'temper', 'hp', 'def', 'atk'};
+/// The bonus keys the sim applies today, each through `honourBonus(key)` in its system. Keys not listed
+/// are recorded and shown but not read yet ('sectMerit' waits for the Sect, which is not in v1.0).
+const honourAppliedKeys = {
+  'qi', 'temper', 'hp', 'def', 'atk', 'all', 'maxQi', 'critDmg', // sim.dart, sim/honours.dart
+  'mineSpeed', 'woodSpeed', 'fishSpeed', // sim/gathering.dart
+  'growSpeed', // sim/fields.dart
+  'pillSuccess', 'pillEffect', // sim/alchemy.dart (+ restoration pills in sim/gear.dart)
+  'forgeQuality', // sim/forge.dart
+  'salvage', 'comprehension', // sim/gear.dart
+  'entryCap', // sim/dungeon.dart
+  'petStats', // sim/pets.dart
+  'offline', // sim/combat.dart
+  'mealTime', 'mealEffect', // sim/cooking.dart
+};
 
 // ------------------------------------------------------------------ titles (11-Quests §5)
 class TitleDef {

@@ -62,11 +62,12 @@ extension SimFields on Sim {
     return true;
   }
 
-  /// Grow time of [h] in plot [i] this cycle (soil, Farming 75 perk, Pill Residue, Jade Rabbit's +Farming speed).
+  /// Grow time of [h] in plot [i] this cycle (soil, Farming 75 perk, Pill Residue, Jade Rabbit's +Farming speed,
+  /// Farmer I-IV's +2-5% growth speed).
   double fieldGrowSeconds(HerbDef h, int i, {bool residue = false}) {
     final soil = soils[fields.plots[i].soil];
     var t = h.seconds * soil.grow * (farmingLevel >= farmFastLevel ? 1 - farmFastCut : 1) * (residue ? 1 - fertResidueGrow : 1);
-    return t / petMult('farming');
+    return t / (petMult('farming') * (1 + honourBonus('growSpeed')));
   }
 
   String? plantBlock(int i, String herb) {

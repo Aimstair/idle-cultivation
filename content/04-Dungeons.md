@@ -14,7 +14,7 @@ Names follow [00-Registry](00-Registry.md). Combat rules follow [03-Combat-Maps]
 | Jade | +1 per purchase (20 → 40 Jade) | Max **2/day across all dungeons** |
 | Weekend bonus (LiveOps) | +1 per dungeon | Sat–Sun |
 
-Unused entries **don't** stack.
+Unused entries **don't** stack. The one exception is the Dungeon Diver achievement (100 runs): it stores 1 unused entry per dungeon over the daily reset ([11-Quests-Achievements](11-Quests-Achievements.md)).
 
 ### Run structure
 - **10 waves + boss.** Waves 1–9 use 3–6 monsters drawn from the dungeon's pool. Wave 5 is an **elite** (one monster ×3 HP). Wave 10 is a **mini-boss**.

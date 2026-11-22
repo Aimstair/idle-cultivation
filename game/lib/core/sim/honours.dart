@@ -1,9 +1,9 @@
 // Achievements (Honours, board F55) and titles (11-Quests §4-5, board F31 title row). An achievement
 // completes once (it is never lost, even if the condition later stops holding) and its bonus applies
 // once claimed (14-UI-Tutorial decision). Bonuses are additive and kept through Rebirth (eternal).
-// One title is equipped at a time; its small bonus adds to the achievements'. The sim applies the Qi
-// rate, Tempering, Max HP, DEF and ATK keys (sim.dart); the other keys are exposed by honourBonus()
-// for their systems.
+// One title is equipped at a time; its small bonus adds to the achievements'. Every system reads its
+// key through honourBonus() (the applied keys are listed in content/quests.dart honourAppliedKeys; the
+// Sect Merit keys wait for the Sect, which is not in v1.0).
 part of '../sim.dart';
 
 extension SimHonours on Sim {
@@ -235,9 +235,18 @@ extension SimHonours on Sim {
 
   double get honourQiMult => 1 + honourBonus('qi');
   double get honourTemperMult => 1 + honourBonus('temper');
-  double get honourHpMult => 1 + honourBonus('hp');
-  double get honourDefMult => 1 + honourBonus('def');
-  double get honourAtkMult => 1 + honourBonus('atk');
+  // "+X% all stats" (Tower Climber/Master, Secret Realm Conqueror, the Tower Lord and Immortal titles)
+  // counts for Max HP, DEF, ATK and SPD, as the pets' and meals' 'all' does.
+  double get honourHpMult => 1 + honourBonus('hp') + honourBonus('all');
+  double get honourDefMult => 1 + honourBonus('def') + honourBonus('all');
+  double get honourAtkMult => 1 + honourBonus('atk') + honourBonus('all');
+  double get honourSpdMult => 1 + honourBonus('all');
+
+  /// Beast Tamer / Menagerie: +2% / +5% pet stats (passives and assists, sim/pets.dart).
+  double get honourPetStatsMult => 1 + honourBonus('petStats');
+
+  /// Pill Encyclopedia: +3% pill effect (buff pills, restoration pills; sim/alchemy.dart, sim/gear.dart).
+  double get honourPillEffectMult => 1 + honourBonus('pillEffect');
 
   // ------------------------------------------------------------------ titles
   /// Titles earned: the realm titles reached (best realm ever), the rule titles below, and the titles other

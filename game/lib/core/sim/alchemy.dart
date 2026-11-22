@@ -62,11 +62,12 @@ extension SimAlchemy on Sim {
     return 0;
   }
 
-  /// Success: base + 1%/level over the recipe + furnace + fuel; cap 95% (100% at 30+ levels over).
+  /// Success: base + 1%/level over the recipe + furnace + fuel + honours; cap 95% (100% at 30+ levels over).
   double alchemySuccess(AlchemyRecipe r, {int fuelTier = 0}) {
     final over = skillLevel('alchemy') - r.level;
     final c = r.success + alchemyLevelStep * over + furnaceDef.success + fuelSuccessStep * math.min(fuelTier, r.tier) +
-        (fuelTier > 0 ? seasonedWoodBonus : 0); // Seasoned Wood (Woodcutting 50, sim/gathering.dart)
+        (fuelTier > 0 ? seasonedWoodBonus : 0) + // Seasoned Wood (Woodcutting 50, sim/gathering.dart)
+        honourBonus('pillSuccess'); // Alchemist I-IV (+2-5 points), the Master Alchemist title (+3)
     return c.clamp(0.0, over >= alchemyFullCapLevels ? 1.0 : alchemySuccessCap);
   }
 
@@ -189,8 +190,9 @@ extension SimAlchemy on Sim {
   }
 
   // ------------------------------------------------------------------ pills: grades, buffs, use
-  /// Effect multiplier of a pill stack: Low ×0.8 · Mid ×1.0 · High ×1.2 · Perfect ×1.5 (ungraded = Mid).
-  double pillEffect(Item it) => pillGradeEffect[(it.stats['grade'] ?? 1).round().clamp(0, 3)];
+  /// Effect multiplier of a pill stack: Low ×0.8 · Mid ×1.0 · High ×1.2 · Perfect ×1.5 (ungraded = Mid),
+  /// × Pill Encyclopedia's +3% pill effect.
+  double pillEffect(Item it) => pillGradeEffect[(it.stats['grade'] ?? 1).round().clamp(0, 3)] * honourPillEffectMult;
 
   /// Owned count of [id] per grade (0-3; ungraded pills count as Mid for effects, Low for gates).
   List<int> pillGrades(String id) {

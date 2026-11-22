@@ -44,10 +44,12 @@ extension SimForge on Sim {
   }
 
   /// Crafted rarity odds (Mortal, Spirit, Earth, Heaven): base + per Forging level over the recipe
-  /// (board F45 at Forging 28 on a T2 recipe: 37 / 41.5 / 17.5 / 4).
+  /// (board F45 at Forging 28 on a T2 recipe: 37 / 41.5 / 17.5 / 4). Smith I-IV (+2-5% forge quality)
+  /// weigh the Spirit, Earth and Heaven bands up by that share before the odds are normalised.
   List<double> forgeRarityOdds(ForgeRecipe r) {
     final over = math.max(0, skillLevel('forging') - r.level);
-    final o = [for (var i = 0; i < 4; i++) math.max(0.0, forgeRarityBase[i] + forgeRarityStep[i] * over)];
+    final q = 1 + honourBonus('forgeQuality');
+    final o = [for (var i = 0; i < 4; i++) math.max(0.0, forgeRarityBase[i] + forgeRarityStep[i] * over) * (i > 0 ? q : 1)];
     final sum = o.fold<double>(0, (a, b) => a + b);
     return [for (final x in o) x / sum];
   }

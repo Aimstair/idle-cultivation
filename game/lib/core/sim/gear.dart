@@ -549,7 +549,7 @@ extension SimGear on Sim {
     final r = it.rarity.index, t = math.max(1, it.def.tier);
     final refund = (it.refSpent * salvageEnhanceRefund).floor();
     return SalvageValue(
-      salvageStones[r] * _tierMult(t),
+      salvageStones[r] * _tierMult(t) * (1 + honourBonus('salvage')), // Recycler: +5% salvage yield (Spirit Stones)
       salvageRefining[r] + refund,
       r == 0 ? salvageMortalRefiningChance : 0,
       r == 2 ? oreByTier[t] : null,
@@ -638,7 +638,7 @@ extension SimGear on Sim {
     }
     if (d.hpPct > 0) {
       if (s.hp >= hpMaxEff - poolEpsFine) return false;
-      final heal = d.hpPct * hpMaxEff * healFactor;
+      final heal = d.hpPct * hpMaxEff * healFactor * honourPillEffectMult; // Pill Encyclopedia
       s.hp = math.min(hpMaxEff, s.hp + heal);
       removeItem(defId, 1);
       emit('pillUsed', {'id': defId, 'hp': heal});
@@ -646,7 +646,7 @@ extension SimGear on Sim {
     }
     if (d.qiPct > 0) {
       if (s.qi >= s.qiMax - poolEpsFine) return false;
-      final q = d.qiPct * s.qiMax;
+      final q = d.qiPct * s.qiMax * honourPillEffectMult; // Pill Encyclopedia
       s.qi = math.min(s.qiMax, s.qi + q);
       removeItem(defId, 1);
       emit('pillUsed', {'id': defId, 'qi': q});
@@ -706,8 +706,13 @@ extension SimGear on Sim {
   }
 
   void _addComprehension(String id) {
-    s.comprehension[id] = (s.comprehension[id] ?? 0) + duplicateComprehension;
-    emit('comprehension', {'id': id, 'gain': duplicateComprehension});
+    // Scholar: +2% Comprehension gain. Comprehension is whole points, so the fraction (10 × 2% = 0.2) is a
+    // chance of +1 point: the expected gain is exactly +2%.
+    final raw = duplicateComprehension * (1 + honourBonus('comprehension'));
+    var gain = raw.floor();
+    if (raw - gain > 1e-9 && s.rng.chance(raw - gain)) gain++;
+    s.comprehension[id] = (s.comprehension[id] ?? 0) + gain;
+    emit('comprehension', {'id': id, 'gain': gain});
   }
 
   /// Cost of the next Comprehension level: (comprehension, stones), or null at level 10.

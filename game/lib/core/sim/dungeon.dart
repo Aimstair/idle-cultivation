@@ -36,8 +36,26 @@ extension SimDungeon on Sim {
   /// Resets the daily counters at the daily reset (00:00 UTC): entries, ad/Jade extras, Pavilion refreshes.
   Map<String, dynamic> get daily {
     final day = dayIndex(clock());
-    if (s.daily['day'] != day) s.daily = {'day': day};
+    if (s.daily['day'] != day) {
+      final old = s.daily;
+      s.daily = {'day': day};
+      _storeDungeonEntries(old);
+    }
     return s.daily;
+  }
+
+  /// Dungeon Diver (+1 entry stored): at the daily reset, up to that many entries left unused yesterday
+  /// (per dungeon) carry over into today as stored entries. Without it unused entries don't stack.
+  void _storeDungeonEntries(Map<String, dynamic> old) {
+    final cap = honourBonus('entryCap').round();
+    if (cap <= 0 || old['day'] == null) return;
+    int o(String k) => (old[k] as num? ?? 0).toInt();
+    for (final d in dungeons) {
+      if (!dungeonUnlocked(d.id)) continue;
+      final left = dungeonFreeEntries + o('dun.${d.id}.bonus') + o('dun.${d.id}.stored') - o('dun.${d.id}.used');
+      final keep = math.min(cap, left);
+      if (keep > 0) s.daily['dun.${d.id}.stored'] = keep;
+    }
   }
 
   int _dn(String k) => (daily[k] as num? ?? 0).toInt();
@@ -96,8 +114,9 @@ extension SimDungeon on Sim {
   List<int> dungeonStars(String id) => s.dungeonStars.putIfAbsent(id, () => List.filled(dungeonById(id).tiers.length, 0));
   int highestClearedTier(String id) => dungeonStars(id).lastIndexWhere((x) => x > 0);
 
-  /// Entries left today: 3 free + extras bought with an ad or Jade (unused entries don't stack).
-  int dungeonEntriesLeft(String id) => dungeonFreeEntries + _dn('dun.$id.bonus') - _dn('dun.$id.used');
+  /// Entries left today: 3 free + extras bought with an ad or Jade + the entry Dungeon Diver stored from
+  /// yesterday (otherwise unused entries don't stack).
+  int dungeonEntriesLeft(String id) => dungeonFreeEntries + _dn('dun.$id.bonus') + _dn('dun.$id.stored') - _dn('dun.$id.used');
   int get dungeonAdEntriesToday => _dn('dun.ad');
   int dungeonJadeEntriesToday(String id) => _dn('dun.$id.jade');
   bool canAdEntry(String id) => dungeonUnlocked(id) && dungeonAdEntriesToday < dungeonAdEntriesPerDay;
