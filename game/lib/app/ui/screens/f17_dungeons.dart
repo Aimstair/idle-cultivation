@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
 import '../vm/dungeon_vm.dart';
+import '../vm/shop_vm.dart';
 import 'play_common.dart';
 
 class F17Dungeons extends StatefulWidget {
@@ -310,8 +311,11 @@ class _F17State extends State<F17Dungeons> {
     );
   }
 
-  Widget _adButton(L10n t, DungeonCardVm c) => Pressable(
-        onTap: () => soon(context, g, t.dnAdEntry),
+  /// Watch an ad for +1 entry (2 a day across all dungeons); dimmed once today's ad entries are used.
+  Widget _adButton(L10n t, DungeonCardVm c) {
+    final can = g.sim.canAdEntry(c.id);
+    return Opacity(opacity: can ? 1 : .45, child: Pressable(
+        onTap: () => ShopActions.watchAd(g, t, 'dungeon_entry', dungeon: c.id),
         semantics: t.dnAdEntry,
         child: SizedBox(width: 44, height: 44, child: Stack(clipBehavior: Clip.none, children: [
           const Medallion(size: 44, child: PictIcon(Pict.ad, size: 22, color: K.goldEdge)),
@@ -326,7 +330,8 @@ class _F17State extends State<F17Dungeons> {
             child: Text('+1', style: baloo(11, height: 16 / 11)),
           )),
         ])),
-      );
+      ));
+  }
 
   Widget _locked(L10n t, DungeonCardVm c, {bool tall = false}) => Semantics(
         label: t.dnLockedLabel(c.name, c.conditions.where((x) => !x.$1).map((x) => x.$2).join(', ')),

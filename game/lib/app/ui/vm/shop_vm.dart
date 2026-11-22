@@ -54,8 +54,9 @@ abstract final class ShopActions {
   }
 
   /// Plays a rewarded ad (or grants at once with Remove Ads) and applies its reward.
-  static Future<bool> watchAd(GameController g, L10n t, String placement) async {
-    final why = g.sim.adBlockReason(placement);
+  /// [dungeon]: the dungeon for an entry ad; [slot]: the worker for a speed-up.
+  static Future<bool> watchAd(GameController g, L10n t, String placement, {String? dungeon, int? slot}) async {
+    final why = g.sim.adBlockReason(placement, dungeon: dungeon, slot: slot);
     if (why != null) {
       g.audio.sfx('ui_error');
       _row(g, why == 'capped' ? t.shAdCapped : t.shAdLater, icon: 'error');
@@ -68,7 +69,7 @@ abstract final class ShopActions {
       return false;
     }
     late GrantResult r;
-    g.act((s) => r = s.grantAd(placement), sfx: 'ui_claim');
+    g.act((s) => r = s.grantAd(placement, dungeon: dungeon, slot: slot), sfx: 'ui_claim');
     if (r.ok) {
       _gains(g, {'stones': r.stones, ...r.items});
     }
