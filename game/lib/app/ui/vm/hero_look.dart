@@ -116,9 +116,11 @@ class HeroLook {
   int get hashCode => Object.hash(sprite, dye);
 }
 
-/// The dye drawn on the robe: none while a robe set is worn, none for Royal Blue (the art).
+/// The dye drawn on the robe: none for Royal Blue (the art). A worn robe set keeps its own colours: until
+/// the set has art (heroLook), its colours recolour the realm robe (kit/hero_image.dart dyeTones).
 String? heroDye(Sim sim) {
-  if (sim.wornRobeSet != null) return null;
+  final set = sim.wornRobeSet;
+  if (set != null) return dyeTones.containsKey(set) ? set : null;
   final d = sim.wornDye;
   return d == defaultDye ? null : d;
 }

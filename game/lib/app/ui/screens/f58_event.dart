@@ -39,7 +39,7 @@ class F58Event extends StatelessWidget {
           const Positioned(left: 60, top: 11, child: Seal('开山', size: 42, fontSize: 16.5)),
           Positioned(left: 110, top: 14, child: St(t.evShort, size: 19)),
           Positioned(left: 110, top: 38, child: Text(eventHanzi, style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
-          Positioned(left: 180, top: 43, child: St.thin(active ? t.evDayOf(sim.eventDay, currentEvent.days) : t.evEndedShort, size: 10.5, color: K.hpText)),
+          Positioned(left: 180, top: 43, child: St.thin(active ? t.evDayOf(sim.eventDay, sim.eventDays) : t.evEndedShort, size: 10.5, color: K.hpText)),
           Positioned(left: 264, top: 12, child: CurrencyBar(coin: Art.ui('screens/cur_lantern'), value: fmtInt(ev.lanterns))),
           Positioned(left: 264, top: 44, child: Container(
             width: 108, height: 26,

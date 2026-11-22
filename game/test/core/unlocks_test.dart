@@ -29,7 +29,7 @@ void main() {
     expect(sim.nextUnlock?.id, 'alchemy');
   });
 
-  test('FE 1: Routines is the card; Daily Quests and Woodcutting (live in v1.0) join it; Loadouts (M2) stays hidden', () {
+  test('FE 1: Routines is the card; Daily Quests, Woodcutting and Loadouts (live in v1.0) join it', () {
     final sim = Sim(GameState()
       ..realm = 2
       ..level = 9);
@@ -39,9 +39,9 @@ void main() {
     expect(sim.attemptQi(), 'realm');
     final ev = sim.events.lastWhere((e) => e.type == 'unlocked');
     expect(ev.d['card'], 'routines');
-    expect(ev.d['ids'], ['routines', 'forging', 'woodcutting', 'worker_slot_2', 'dungeon_1', 'daily_quests', 'art_slot_2']);
+    expect(ev.d['ids'], ['routines', 'loadouts', 'forging', 'woodcutting', 'worker_slot_2', 'dungeon_1', 'daily_quests', 'art_slot_2']);
     expect(sim.isUnlocked('woodcutting'), true);
-    expect(sim.isUnlocked('loadouts'), false);
+    expect(sim.isUnlocked('loadouts'), true);
     expect(sim.s.unlocksSeen, containsAll(['routines', 'dungeon_1']));
   });
 }

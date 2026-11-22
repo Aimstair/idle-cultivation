@@ -1,8 +1,9 @@
 // F66 Menu: a 1:1 port of the panel of design/screens/F66_Menu.dc.html over the dimmed screen, with the
 // fan that opened it lit above the dim. Profile strip (cloud save status: a placeholder until cloud
 // save lands in S5), the 3 × 3 illustrated entries, the player id with copy, the version and the legal
-// line. Dev builds add a Debug chip that opens the old debug sheet. M2 entries (Journal, Cosmetics,
-// Events) and the M3 Sect open the "coming" sheet.
+// line. Dev builds add a Debug chip that opens the old debug sheet. The board's "Codes · Redeem a gift
+// code" tile is left out (no gift-code spec or backend in v1.0), so the last row holds two tiles,
+// centred; the M3 Sect is drawn locked.
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -15,7 +16,6 @@ import '../info_sheets.dart';
 import '../sheets.dart';
 import '../kit/kit.dart';
 import '../kit/svg_art.dart';
-import '../screens/play_common.dart';
 import '../vm/play_vm.dart';
 import 'modal_common.dart';
 import 'modal_queue.dart';
@@ -43,12 +43,6 @@ class F66Menu extends StatelessWidget {
     final s = g.state;
     final pavOpen = g.sim.isUnlocked('sword_pavilion');
     final pavLeft = Duration(milliseconds: g.sim.pavilionNextRefreshMs - g.sim.clock());
-    void coming(String title) {
-      g.modals.close(e);
-      g.act((_) {});
-      soon(context, g, title);
-    }
-
     /// A sheet over the Hub (info_sheets.dart), the menu closing under it.
     void sheet(Future<void> Function(BuildContext, GameController) open) {
       g.modals.close(e);
@@ -63,7 +57,6 @@ class F66Menu extends StatelessWidget {
       _Entry(t.muJournal, t.muJournalSub, const [Color(0xFFC9A96A), Color(0xFF5A3A1E)], art: _journalArt,
           badge: g.sim.memoriesNew > 0 ? '${g.sim.memoriesNew}' : null, onTap: () => _go('/memory')), // F65, badge = new fragments
       _Entry(t.muCosmetics, t.muCosmeticsSub, const [Color(0xFF9A88E0), Color(0xFF3A2A7A)], art: _robeArt, onTap: () => _go('/cosmetics')),
-      _Entry(t.muCodes, t.muCodesSub, const [Color(0xFF4AA890), Color(0xFF0E4A3A)], art: _codesArt, onTap: () => coming(t.muCodes)),
       _Entry(t.muPavilion, pavOpen ? t.muPavilionSub(_hm(pavLeft)) : t.muOpensAt(unlockById('sword_pavilion').at),
           const [Color(0xFF8A4A26), K.rose2], image: 'items/swords/jian_t1_iron', onTap: pavOpen ? () => _go('/pavilion') : () => g.audio.sfx('ui_error')),
       _Entry(t.muSect, t.muSectSub, const [Color(0xFFC8503A), Color(0xFF5A1A10)], art: _sectArt, locked: true, onTap: () => g.audio.sfx('ui_error')),
@@ -121,9 +114,10 @@ class F66Menu extends StatelessWidget {
           ]),
         )),
 
-        // 3 × 3 entries
+        // 3 × 3 entries (a short last row is centred)
         for (final (i, en) in entries.indexed)
-          Positioned(left: 30 + (i % 3) * 102.0, top: 128 + (i ~/ 3) * 106.0, child: _EntryTile(en)),
+          Positioned(left: 30 + (i % 3) * 102.0 + (i ~/ 3 == (entries.length - 1) ~/ 3 ? (3 - (entries.length - i ~/ 3 * 3)) * 51.0 : 0),
+              top: 128 + (i ~/ 3) * 106.0, child: _EntryTile(en)),
 
         // id / version
         Positioned(left: 30, right: 30, top: 454, height: 2, child: const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
@@ -310,14 +304,6 @@ const _robeArt = SvgArt([
   SvgEl('M9-1a2 2 0 1 0 4 0a2 2 0 1 0-4 0z', fill: K.white, opacity: .8, tx: 32, ty: 33),
 ]);
 
-const _codesArt = SvgArt([
-  SvgEl('M-5-24h10a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6z', grad: [K.jade1, K.jade2, K.jade3], stops: [0, .55, 1],
-      stroke: _ink, tx: 32, ty: 32, rot: -18),
-  SvgEl('M-3-16a3 3 0 1 0 6 0a3 3 0 1 0-6 0z', fill: K.rose3, tx: 32, ty: 32, rot: -18),
-  SvgEl('M-5-6 H5 M-5 0 H5 M-5 6 H5 M-5 12 H2', stroke: Color(0xFF0E3A2C), sw: 2.4, tx: 32, ty: 32, rot: -18),
-  SvgEl('M-7-20 V18', stroke: K.white, sw: 1.6, opacity: .5, tx: 32, ty: 32, rot: -18),
-  SvgEl('M0-16 Q-14-30 -6-34', stroke: K.lac2, sw: 2.4, tx: 32, ty: 32, rot: -18),
-]);
 
 const _sectArt = SvgArt([
   SvgEl('M-24-10 Q0-18 24-10 L22-5 H-22Z', fill: K.lac2, stroke: _ink, tx: 32, ty: 33),

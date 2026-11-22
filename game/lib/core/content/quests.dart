@@ -121,7 +121,12 @@ class PathChapter {
   final int topRealm;
   final List<PathStep> steps;
   final List<QReward> reward;
-  const PathChapter(this.n, this.name, this.realms, this.seal, this.topRealm, this.steps, this.reward);
+  /// The chapter's story beats (01-GDD "Story": reclaiming old techniques, people who knew your past
+  /// self, hints about the betrayal): [intro] while the chapter runs, [outro] once its steps are done.
+  /// Shown on the Path tab's chapter parchment (F54), two short lines at most.
+  final String intro, outro;
+  const PathChapter(this.n, this.name, this.realms, this.seal, this.topRealm, this.steps, this.reward,
+      {this.intro = '', this.outro = ''});
 }
 
 /// Each step's reward: ×25 Jade (the Next Goal bubble on F01 / F69 boards, 14-UI-Tutorial §1.2).
@@ -138,7 +143,9 @@ const pathChapters = <PathChapter>[
     PathStep('boss', arg: 'map01'),
     PathStep('reach', arg: '2', n: 9),
     PathStep('craft', arg: 'foundation_pill'),
-  ], [QReward('weapon_spirit', 1), QReward('jade', 50)]),
+  ], [QReward('weapon_spirit', 1), QReward('jade', 50)],
+      intro: 'A weak body and a broom in the outer court. Fine. I have opened these meridians before.',
+      outro: 'The outer disciples whisper about the new one who breathes like an elder. Let them.'),
   PathChapter(2, 'Laying the Foundation', 'FE', '筑基', 3, [
     PathStep('reach', arg: '3', n: 1),
     PathStep('boss', arg: 'map02'),
@@ -147,7 +154,9 @@ const pathChapters = <PathChapter>[
     PathStep('body', n: 1),
     PathStep('boss', arg: 'map04'),
     PathStep('craft', arg: 'golden_core_pill'),
-  ], [QReward('talisman_earth', 1), QReward('medicinal_bath', 3)]),
+  ], [QReward('talisman_earth', 1), QReward('medicinal_bath', 3)],
+      intro: 'The old smith stares at how I hold a sword. "Only one sect held a blade like that. It burned long ago."',
+      outro: 'My foundation holds. And someone out there still remembers the sect that burned.'),
   PathChapter(3, 'Forming the Core', 'GC', '金丹', 4, [
     PathStep('trib', arg: 'trib1'),
     PathStep('skill', arg: 'mining', n: 40),
@@ -156,7 +165,9 @@ const pathChapters = <PathChapter>[
     PathStep('tower', n: 10, requires: 'trial_tower'),
     PathStep('viewRebirth'),
     PathStep('craft', arg: 'nascent_pill'),
-  ], [QReward('jade', 100), QReward('insight', 3)]),
+  ], [QReward('jade', 100), QReward('insight', 3)],
+      intro: 'A wandering elder hears me breathe and goes pale. "I heard that breath once, a hundred years ago."',
+      outro: 'My core is gold. And the old soul stirs: I have walked this road more than once.'),
   // v1.0 (M2): chapters 4-6 (11-Quests §3). Chapter 6 follows "the same pattern": survive the tribulation,
   // clear the realm's 3 maps and its dungeon, a body milestone (Jade Flesh done); the next gate pill
   // (Mahayana Pill) is M3, so its step waits for that build.
@@ -166,13 +177,17 @@ const pathChapters = <PathChapter>[
     PathStep('plant', requires: 'spirit_fields'),
     PathStep('boss', arg: 'map10'),
     PathStep('body', n: 3),
-  ], [QReward('beast_egg_t4', 1), QReward('jade', 100)]),
+  ], [QReward('beast_egg_t4', 1), QReward('jade', 100)],
+      intro: 'The Nascent Soul opens my inner eye. A spirit beast follows me home as if it knew me once.',
+      outro: 'The Corpse King spoke my old name as it fell. The dead remember what the living were told to forget.'),
   PathChapter(5, 'Forging the Soul', 'SF', '化神', 6, [
     PathStep('trib', arg: 'trib3'),
     PathStep('sect', requires: 'sect'),
     PathStep('boss', arg: 'map12'),
     PathStep('arts', n: 3),
-  ], [QReward('gear_heaven', 1)]),
+  ], [QReward('gear_heaven', 1)],
+      intro: 'The dreams come sharper now: a sect hall, two cups of wine, a hand on my left shoulder.',
+      outro: "The Golden Roc's feathers bear my old sect's mark. Whoever struck me down did not act alone."),
   PathChapter(6, 'Breaking the Void', 'VB', '破虚', 7, [
     PathStep('trib', arg: 'trib4'),
     PathStep('boss', arg: 'map15'),
@@ -180,7 +195,9 @@ const pathChapters = <PathChapter>[
     PathStep('boss', arg: 'map17'),
     PathStep('dungeon', arg: 'd5', requires: 'dungeon_5'),
     PathStep('body', n: 4),
-  ], [QReward('jade', 150), QReward('gear_heaven', 1), QReward('karma', 1)]),
+  ], [QReward('jade', 150), QReward('gear_heaven', 1), QReward('karma', 1)],
+      intro: 'The void is thin here. Through it I glimpse the sky over my old sect, still the colour of blood.',
+      outro: 'The void parts, and a voice I trusted for a hundred years says: "So. You came back."'),
 ];
 
 // ------------------------------------------------------------------ achievements (11-Quests §4)

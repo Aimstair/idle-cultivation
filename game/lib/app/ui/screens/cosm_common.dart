@@ -67,6 +67,18 @@ ColorFilter cssFilter(List<Cm> steps) {
   return ColorFilter.matrix(m);
 }
 
+/// The tint of a portrait frame + name plate cosmetic over the kit's frame art (`hub/frame_portrait`,
+/// `hub/plate_profile`, `hub/plate_name`): null = Ink Scroll, the art as drawn. Used by F35's cards,
+/// the Hub's profile plate and the Character overview (05-Monetization: "shown on the Hub, leaderboards
+/// and Mail").
+ColorFilter? frameFilter(String id) => switch (id) {
+      'founder' => cssFilter([cssSepia(1), cssSat(2.4), cssHue(-12)]),
+      'jade_lattice' => cssFilter([cssSepia(1), cssSat(1.6), cssHue(100)]),
+      'heavenly_cloud' => cssFilter([cssSat(.2), cssBright(1.3)]),
+      'tower_lord' => cssFilter([cssSat(.4), cssHue(200)]),
+      _ => null,
+    };
+
 /// The swatch dot beside "Wearing" (`radial-gradient(circle at 35% 30%, light, mid 55%, dark)`).
 Widget swatchDot(List<int> c, {double size = 16, bool ring = false}) => Container(
       width: size,

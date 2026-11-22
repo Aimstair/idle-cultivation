@@ -180,7 +180,9 @@ extension SimQuests on Sim {
         case 'temper10m':
           _addHp(temperNow * v, bodyUnlocked);
         case 'karma':
-          q.c['karmaOwed'] = (q.c['karmaOwed'] ?? 0) + v; // the Karma ledger reads this (sim/karma.dart)
+          // Karma straight to the Past-Life ledger (Path chapter 6, Deep Root, the Reincarnation Journey)
+          s.km.karma += v.round();
+          s.km.earned += v.round();
         case 'gear_earth':
           final kinds = [ItemKind.sword, ItemKind.robe, ItemKind.bracers, ItemKind.boots];
           final k = kinds[s.rng.nextInt() % kinds.length];
@@ -589,6 +591,8 @@ extension SimQuests on Sim {
         _ctr('injuriesSurvived');
       case 'rebirth':
         if (((d['realm'] as num?) ?? 0) >= 7) _ctr('deepRoot');
+        // the Reincarnation Journey (11-Quests §3): reach the realm of the life you left for +1 Karma
+        if (d['realm'] is num && d['level'] is num) q.c['journey'] = ladderPos((d['realm'] as num).toInt(), (d['level'] as num).toInt()).toDouble();
       case 'towerEnd':
         final n = ((d['cleared'] as num?) ?? 0).toDouble();
         _qCount('tower', n > 0 ? n : 1);
@@ -666,11 +670,24 @@ extension SimQuests on Sim {
       rt.lastPath = s.playSeconds;
       questRoll();
       _pathCheck();
+      _journeyCheck();
     }
     if (s.playSeconds - rt.lastAch >= 10) {
       rt.lastAch = s.playSeconds;
       _achCheck();
     }
+  }
+
+  /// The Reincarnation Journey (11-Quests §3, M2): after a Rebirth, reaching the realm and level of the life
+  /// you left pays +1 Karma, once per life. The target is set by the 'rebirth' event.
+  double get journeyTarget => q.c['journey'] ?? 0;
+
+  void _journeyCheck() {
+    final target = journeyTarget;
+    if (target <= 0 || ladderPos(s.realm, s.level) < target) return;
+    q.c['journey'] = 0;
+    _grant({'karma': 1}, 'journey');
+    notice('progress', 'Journey · +1 Karma', {'detail': 'Reincarnation Journey: your past life\'s realm regained · +1 Karma'});
   }
 
   /// The app calls this when the player collects an offline return (Daily quest "Collect offline gains

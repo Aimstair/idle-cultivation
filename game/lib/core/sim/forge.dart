@@ -232,7 +232,7 @@ extension SimForge on Sim {
 
   // ------------------------------------------------------------------ salvage pile (F47)
   /// Gear you may salvage: not equipped, not locked.
-  List<Item> get salvageCandidates => [for (final it in s.bag) if (it.isGear && !it.locked && !isEquipped(it.uid)) it];
+  List<Item> get salvageCandidates => [for (final it in s.bag) if (it.isGear && !it.locked && !isKept(it.uid)) it]; // loadout pieces are kept (sim/loadouts.dart)
 
   SalvagePreview salvagePreview(List<int> uids) {
     var stones = 0.0, refChance = 0.0, dao = 0.0, xp = 0.0;
@@ -242,7 +242,7 @@ extension SimForge on Sim {
     final bonus = skillLevel('forging') >= forgeSalvageLevel ? 1 + forgeSalvageBonus : 1.0;
     for (final uid in uids) {
       final it = itemByUid(uid);
-      if (it == null || !it.isGear || it.locked || isEquipped(uid)) continue;
+      if (it == null || !it.isGear || it.locked || isKept(uid)) continue;
       final v = salvageValue(it);
       n++;
       stones += v.stones * bonus;

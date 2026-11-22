@@ -47,10 +47,10 @@ abstract final class CosmFixture {
         final q = Uri.base.queryParameters;
         st.realm = int.tryParse(q['realm'] ?? '') ?? st.realm;
         st.female = q['female'] == '1';
-        final dye = q['dye'];
-        if (dye != null) {
-          st.cosm.owned.add(dye);
-          sim.equipCosmetic(dye);
+        // dye=<id>[,<id>...]: any cosmetics to wear (a robe set, an aura, a trail, a frame)
+        for (final id in (q['dye'] ?? '').split(',').where((x) => x.isNotEmpty)) {
+          st.cosm.owned.add(id);
+          sim.equipCosmetic(id);
         }
         st.dye = q['cdye'] ?? st.dye; // the F63 swatch (moon_white, vermilion, jade, ink_black, sunset_gold, violet, plum)
         final to = q['to'] ?? 'hub';

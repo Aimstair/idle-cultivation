@@ -79,6 +79,7 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 
 ### Opening of the Mountain Gate 开山大典 (launch event, Milestone: M2)
 The first event, live for **2 weeks from launch day**. The sect gates open to the world; lanterns hang along the stairs to the Hub.
+- **Launch day from Remote Config** (built 2026-11-23): `event_start_yyyymmdd` (e.g. `20270115`, from the daily reset, UTC) and `event_days` (14) in `game/tool/remote_config_template.json`. Set the start to the Google Play launch day before release; 0 (the default) gives every player two weeks from their install day (test builds). A window already started from the install day moves to the configured day and keeps its progress. Remote values apply from the next launch.
 - **Currency: Lanterns** (this event's Event Tokens). Earned from **battle** (a chance on every win, more from bosses), **dailies** (each daily quest +20, all five +50) and **offline play** (+10 per offline hour, up to the offline cap). A daily player earns about **300 Lanterns a day**, ~4,000 over the event (tuning default).
 - **Event shop** (Shop → Events tab): Opening Ceremony robe set, Founder's frame, Fortune Wheel tokens, materials and Spirit Stones.
 - **Fortune Wheel:** the first wheel (below), with the two chase items.
@@ -105,7 +106,7 @@ All four are tagged **"Never returns"**. The robe set and frame are reachable by
 ### Fortune Wheel (events, Milestone: M2)
 The only random reward Jade can pay for. Rules from [05-Monetization](../05-Monetization.md) (Guardrails, Fortune Wheel); screen in [14-UI-Tutorial](14-UI-Tutorial.md) §2.5.
 - **Tokens from play:** 1 free token per day on login, 1 for finishing all five dailies, and tokens from the event shop (150 Lanterns each, 3 per day). A daily player gets about 40 spins over the opening event (tuning default).
-- **Jade top-up:** only once tokens run out. **20 Jade per spin, max 30 Jade spins per day.** **Belgium and the Netherlands: no Jade spins** (region check on the store country); free tokens only, and the Jade button is hidden.
+- **Jade top-up:** only once tokens run out. **20 Jade per spin, max 30 Jade spins per day.** **Belgium and the Netherlands: no Jade spins** (region check on the store country: the Google Play storefront from RevenueCat; until it answers, any device locale in BE or NL counts); free tokens only, and the Jade button is hidden. Event top-ups (Jade → Lanterns) stay shut there too, so Jade can't reach the wheel that way.
 - **Odds first:** each segment shows its odds on the wheel; the **Odds** sheet lists every prize and its exact chance, and is reachable before the first spin.
 - **Milestone track:** every spin (free or Jade) adds 1 to a bar. **10:** 500 Lanterns · **25:** 50 Jade + Spirit Stones ×5S · **50:** the chase item of your choice (Dawn of the Sect aura or Opening Firework trail) · **100:** the other one. From zero free tokens, spin 50 costs at most **1,000 Jade** (50 × 20; at least 2 days with the 30-a-day cap); both chase items at most 2,000 Jade.
 - **Duplicates:** a chase item you already own lands as 1,000 Lanterns instead.

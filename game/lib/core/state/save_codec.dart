@@ -51,7 +51,9 @@ class SaveCodec {
     'km', 'tw',
     // M2 quests, achievements, titles and mail: dailies follow the clock, the Path, achievements, titles and
     // letters are kept in every life (11-Quests §3-5, 12-Rebirth "achievements, titles")
-    'qst'};
+    'qst',
+    // M2 Loadouts (3 gear sets; the gear itself is kept, 12-Rebirth)
+    'lo'};
 
   /// Fields that existed in older versions and are gone now.
   static const _dropped = {'v', 'focusTime', 'focusCd', 'lastSaveMs'};

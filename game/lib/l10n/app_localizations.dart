@@ -3822,18 +3822,6 @@ abstract class L10n {
   /// Shell boards F50-F67
   ///
   /// In en, this message translates to:
-  /// **'Codes'**
-  String get muCodes;
-
-  /// Shell boards F50-F67
-  ///
-  /// In en, this message translates to:
-  /// **'Redeem a gift code'**
-  String get muCodesSub;
-
-  /// Shell boards F50-F67
-  ///
-  /// In en, this message translates to:
   /// **'Sword Pavilion'**
   String get muPavilion;
 
@@ -3867,10 +3855,10 @@ abstract class L10n {
   /// **'Events'**
   String get muEvents;
 
-  /// Shell boards F50-F67
+  /// Menu: the Events tile between events (no event running)
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
+  /// **'No event right now'**
   String get muEventsSub;
 
   /// Shell boards F50-F67
@@ -6507,10 +6495,10 @@ abstract class L10n {
   /// **'Path · all chapters done'**
   String get qsPathDone;
 
-  /// F54 path card title when complete
+  /// F54 Path card when every chapter in this build is done (Mahayana comes in a later update)
   ///
   /// In en, this message translates to:
-  /// **'The path beyond opens soon'**
+  /// **'The path goes on beyond the Void'**
   String get qsPathDoneLine;
 
   /// Path tab chapter header
@@ -7317,6 +7305,12 @@ abstract class L10n {
   /// **'Earth gear piece'**
   String get mlEarthGear;
 
+  /// Attachment / reward name: a Heaven-rarity gear piece (Path chapters 5-6)
+  ///
+  /// In en, this message translates to:
+  /// **'Heaven gear piece'**
+  String get mlHeavenGear;
+
   /// Attachment name
   ///
   /// In en, this message translates to:
@@ -7923,17 +7917,107 @@ abstract class L10n {
   /// **'{name} loadout, active'**
   String chLoadoutActive(String name);
 
-  /// Locked loadout accessibility label (Loadouts are M2)
+  /// Locked loadout accessibility label (Loadouts open at FE 1)
   ///
   /// In en, this message translates to:
-  /// **'{name} loadout, locked: Loadouts arrive in a later update'**
-  String chLoadoutLocked(String name);
+  /// **'{name} loadout, locked until {at}'**
+  String chLoadoutLocked(String name, String at);
+
+  /// Accessibility label of a loadout medallion that is not worn
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loadout, tap to wear, long-press to rename or overwrite'**
+  String chLoadoutLabel(String name);
+
+  /// Toast after switching loadout (F71 seal strip, ~3 words)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loadout'**
+  String chLoadoutWorn(String name);
+
+  /// Toast on a loadout's first use: it starts as a copy of the worn gear
+  ///
+  /// In en, this message translates to:
+  /// **'{name} set · Auto-equip fills it'**
+  String chLoadoutNew(String name);
+
+  /// Title of the loadout sheet (long-press a loadout medallion)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loadout'**
+  String chLoadoutSheetTitle(String name);
+
+  /// Loadout sheet: the name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chLoadoutName;
+
+  /// Loadout sheet: name field hint (the default name)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String chLoadoutNameHint(String name);
+
+  /// Loadout sheet note on the worn set (it follows your gear live)
+  ///
+  /// In en, this message translates to:
+  /// **'Worn now: it holds whatever you equip.'**
+  String get chLoadoutWornNote;
+
+  /// Loadout sheet: what a stored set holds
+  ///
+  /// In en, this message translates to:
+  /// **'Holds {n} of 7 pieces · Prioritise {prio}'**
+  String chLoadoutHolds(String n, String prio);
+
+  /// Loadout sheet: a set never used
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet: the first tap copies what you wear.'**
+  String get chLoadoutEmpty;
+
+  /// Loadout sheet button: overwrite this set with the worn gear
+  ///
+  /// In en, this message translates to:
+  /// **'Save what I wear here'**
+  String get chLoadoutOverwrite;
+
+  /// Toast after overwriting a loadout
+  ///
+  /// In en, this message translates to:
+  /// **'Loadout saved'**
+  String get chLoadoutSaved;
+
+  /// Loadout sheet button: switch to this set
+  ///
+  /// In en, this message translates to:
+  /// **'Wear this set'**
+  String get chLoadoutWear;
+
+  /// Loadout sheet: activity chips label (Karma perk Prepared Mind)
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared Mind · wear it while'**
+  String get chLoadoutAuto;
+
+  /// Loadout sheet: hint when the perk is not owned
+  ///
+  /// In en, this message translates to:
+  /// **'The Karma perk Prepared Mind swaps sets by activity.'**
+  String get chLoadoutAutoOff;
+
+  /// Loadout sheet close button
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get chLoadoutDone;
 
   /// Toast when tapping a locked loadout
   ///
   /// In en, this message translates to:
-  /// **'Loadouts: coming soon'**
-  String get chLoadoutsLater;
+  /// **'Loadouts open at {at}'**
+  String chLoadoutsLater(String at);
 
   /// Label under the sword multiplier (F30)
   ///

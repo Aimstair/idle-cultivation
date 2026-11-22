@@ -1,10 +1,12 @@
 // F30 Equipment: a 1:1 port of design/screens/F30_Equipment.dc.html (390 x 844). Power pill, the
-// loadout medallions (Meditate · Battle · Tribulation; Loadouts are M2, so Battle and Tribulation are
-// drawn locked and the current gear is the Meditate set), the hero in his halo with the Sword /
+// loadout medallions (Meditate · Battle · Tribulation, 3 one-tap gear sets from FE 1: tap to wear,
+// long-press or tap the worn one to rename / overwrite / assign; before FE 1 the gear is the Meditate
+// set and the other two are locked; sim/loadouts.dart), the hero in his halo with the Sword /
 // Robe / Bracers / Boots slots around him, the accessory cards (Talisman, Ring, Pendant: locked
 // until Qi Sea 1) with each stat's roll bar, Prioritise chips and Auto-equip best. The set-bonus
 // chip is hidden: gear sets are not in the core yet. Tapping a piece opens the F32 card.
 
+import 'package:flutter/material.dart' show Material, MaterialType, TextField, InputDecoration, InputBorder, TextCapitalization, Navigator;
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
 import '../../../core/model.dart';
@@ -14,6 +16,7 @@ import '../../controller.dart';
 import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../modals/f32_item_compare.dart';
+import '../sheets.dart' show showKitPanel, kitPanelButton;
 import '../vm/gear_vm.dart';
 import 'character_common.dart';
 import 'play_common.dart';
@@ -78,15 +81,13 @@ class _F30EquipmentState extends State<F30Equipment> {
           TextSpan(text: ' ${t.chPowerWord}'),
         ]), style: baloo(12, color: K.cream)),
       ]))),
-      // loadouts (M2: Battle and Tribulation locked)
+      // loadouts: 3 one-tap gear sets from FE 1 (sim/loadouts.dart); tap to wear, long-press (or tap the
+      // worn one) to rename / overwrite / assign
       Positioned(left: 0, right: 0, top: 66, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        _loadout(t.chLoadoutMeditate, Glyphs.loMeditate, active: true, semantics: t.chLoadoutActive(t.chLoadoutMeditate)),
-        const SizedBox(width: 34),
-        _loadout(t.chLoadoutBattle, Glyphs.loBattle, locked: true, semantics: t.chLoadoutLocked(t.chLoadoutBattle),
-            onTap: () => toast(g, t.chLoadoutsLater)),
-        const SizedBox(width: 34),
-        _loadout(t.chLoadoutTribulation, Glyphs.loTribulation, locked: true, semantics: t.chLoadoutLocked(t.chLoadoutTribulation),
-            onTap: () => toast(g, t.chLoadoutsLater)),
+        for (var i = 0; i < 3; i++) ...[
+          if (i > 0) const SizedBox(width: 34),
+          _loadoutAt(context, t, i),
+        ],
       ])),
       // aura, halos, shadow, motes
       Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) {
@@ -167,6 +168,116 @@ class _F30EquipmentState extends State<F30Equipment> {
 
   String _prioName(L10n t) => switch (_priority) { 'body' => t.chPrioBody, 'damage' => t.chPrioDamage, 'stones' => t.chPrioStones, _ => t.chPrioQi };
 
+  static const _loGlyphs = [Glyphs.loMeditate, Glyphs.loBattle, Glyphs.loTribulation];
+
+  /// A loadout's name: the player's, else Meditate · Battle · Tribulation.
+  String _loName(L10n t, int i) => g.state.lo.sets[i].name ?? [t.chLoadoutMeditate, t.chLoadoutBattle, t.chLoadoutTribulation][i];
+
+  Widget _loadoutAt(BuildContext context, L10n t, int i) {
+    final sim = g.sim;
+    final open = sim.loadoutsUnlocked;
+    final active = sim.activeLoadout == i;
+    final name = _loName(t, i);
+    final at = unlockById('loadouts').at;
+    if (!open) {
+      // before FE 1 the worn gear is the first set; the other two are locked
+      return _loadout(name, _loGlyphs[i], active: active, locked: !active,
+          semantics: active ? t.chLoadoutActive(name) : t.chLoadoutLocked(name, at), onTap: active ? null : () => toast(g, t.chLoadoutsLater(at)));
+    }
+    return GestureDetector(
+      onLongPress: () => _loadoutSheet(context, i),
+      child: _loadout(name, _loGlyphs[i], active: active,
+          semantics: active ? t.chLoadoutActive(name) : t.chLoadoutLabel(name),
+          onTap: active
+              ? () => _loadoutSheet(context, i)
+              : () {
+                  final first = !g.state.lo.sets[i].saved;
+                  g.act((sm) => sm.switchLoadout(i), sfx: 'ui_equip');
+                  g.act((sm) => sm.notice('info', first ? t.chLoadoutNew(name) : t.chLoadoutWorn(name)));
+                  g.saveSoon();
+                }),
+    );
+  }
+
+  /// Long-press: rename, overwrite with what you wear, wear it, and (Prepared Mind) the activities it follows.
+  void _loadoutSheet(BuildContext context, int i) {
+    final t = L10n.of(context);
+    final ctl = TextEditingController(text: g.state.lo.sets[i].name ?? '');
+    void rename() {
+      g.act((sm) => sm.renameLoadout(i, ctl.text));
+      g.saveSoon();
+    }
+
+    showKitPanel(context, g, t.chLoadoutSheetTitle(_loName(t, i)), (c) {
+      final sim = g.sim, l = g.state.lo.sets[i];
+      final active = sim.activeLoadout == i;
+      final defName = [t.chLoadoutMeditate, t.chLoadoutBattle, t.chLoadoutTribulation][i];
+      final prio = switch (active ? g.state.gearPriority : l.prio) { 'body' => t.chPrioBody, 'damage' => t.chPrioDamage, 'stones' => t.chPrioStones, _ => t.chPrioQi };
+      final pieces = active ? g.state.equipped.length : l.gear.values.where((u) => sim.itemByUid(u) != null).length;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(t.chLoadoutName.toUpperCase(), style: lbl()),
+        const SizedBox(height: 4),
+        FrameBox(Frame.field, height: 46, padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Material(type: MaterialType.transparency, child: Semantics(label: t.chLoadoutName, child: TextField(
+              controller: ctl,
+              maxLength: SimLoadouts.nameMax,
+              maxLines: 1,
+              textCapitalization: TextCapitalization.words,
+              onChanged: (_) => rename(),
+              onSubmitted: (_) => rename(),
+              cursorColor: K.ink,
+              style: baloo(16, color: K.ink, height: 1.2),
+              decoration: InputDecoration(isDense: true, counterText: '', border: InputBorder.none, hintText: t.chLoadoutNameHint(defName),
+                  hintStyle: baloo(16, color: K.ink2, height: 1.2), contentPadding: const EdgeInsets.only(top: 7, bottom: 3)),
+            )))),
+        const SizedBox(height: 10),
+        Text(active ? t.chLoadoutWornNote : l.saved ? t.chLoadoutHolds('$pieces', prio) : t.chLoadoutEmpty,
+            style: nunito(12, color: K.muted, height: 1.3)),
+        const SizedBox(height: 10),
+        if (!active) ...[
+          kitPanelButton(t.chLoadoutWear, () {
+            Navigator.of(c).pop();
+            g.act((sm) => sm.switchLoadout(i), sfx: 'ui_equip');
+            g.saveSoon();
+          }, color: K.jade2),
+          const SizedBox(height: 8),
+          kitPanelButton(t.chLoadoutOverwrite, () {
+            g.act((sm) => sm.overwriteLoadout(i), sfx: 'ui_claim');
+            g.act((sm) => sm.notice('info', t.chLoadoutSaved));
+            g.saveSoon();
+          }),
+          const SizedBox(height: 10),
+        ],
+        if (sim.preparedMind) ...[
+          Text(t.chLoadoutAuto.toUpperCase(), style: lbl()),
+          const SizedBox(height: 6),
+          Row(children: [
+            for (final (act, label) in [('meditate', t.chLoadoutMeditate), ('train', t.tileTrain), ('battle', t.chLoadoutBattle)]) ...[
+              if (act != 'meditate') const SizedBox(width: 6),
+              Expanded(child: Pressable(
+                sink: 0,
+                semantics: label,
+                onTap: () {
+                  g.act((sm) => sm.assignLoadout(act, i), sfx: 'ui_toggle');
+                  g.saveSoon();
+                },
+                child: g.state.lo.byActivity[act] == i
+                    ? Tag.jade(label, height: 28, padding: const EdgeInsets.symmetric(horizontal: 6))
+                    : Tag(text: label, height: 28, padding: const EdgeInsets.symmetric(horizontal: 6)),
+              )),
+            ],
+          ]),
+        ] else
+          Text(t.chLoadoutAutoOff, style: nunito(11, color: K.dim, height: 1.3)),
+        const SizedBox(height: 12),
+        kitPanelButton(t.chLoadoutDone, () => Navigator.of(c).pop(), color: K.rose1),
+      ]);
+    }).whenComplete(() {
+      rename();
+      ctl.dispose();
+    });
+  }
+
   Widget _loadout(String label, GlyphDef glyph, {bool active = false, bool locked = false, VoidCallback? onTap, required String semantics}) =>
       Pressable(
         onTap: onTap,
@@ -181,8 +292,9 @@ class _F30EquipmentState extends State<F30Equipment> {
                 child: Glyph(glyph, size: 24, color: active ? K.white : K.goldEdge)),
             if (locked) Positioned(right: -2, top: -4, child: KitImage(Art.ui('kit/map/lock_badge'), width: 20, height: 20)),
           ])),
-          Positioned(left: -10, right: -10, top: 51, child: St(label, size: 11, align: TextAlign.center,
-              color: active ? K.tileCultivate : locked ? K.dim : K.cream)),
+          // a player's name (up to 16 letters) shrinks to the medallion's column
+          Positioned(left: -8, right: -8, top: 51, child: FittedBox(fit: BoxFit.scaleDown, child: St(label, size: 11, align: TextAlign.center,
+              color: active ? K.tileCultivate : locked ? K.dim : K.cream))),
         ])),
       );
 
@@ -225,9 +337,12 @@ class _F30EquipmentState extends State<F30Equipment> {
           const SizedBox(height: 3),
           _line(St.thin(vm.name(it), size: 10.5), 12),
           const SizedBox(height: 5),
-          Tag.gold(vm.swordTypeName(it), icon: const Glyph(Glyphs.swordMini, size: 10, color: K.goldEdge)),
+          // "Greatsword" is wider than the 84 px column: the chip shrinks to fit
+          FittedBox(fit: BoxFit.scaleDown, child: Tag.gold(vm.swordTypeName(it), icon: const Glyph(Glyphs.swordMini, size: 10, color: K.goldEdge))),
           const SizedBox(height: 3),
-          bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate, height: 1.1, align: TextAlign.center),
+          // one line, shrunk to the column: a long trait ("+15% Damage, 10% SPD") ran onto the Bracers slot
+          SizedBox(width: 84, child: FittedBox(fit: BoxFit.scaleDown,
+              child: bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate, height: 1.1, align: TextAlign.center))),
         ],
       ])),
     );

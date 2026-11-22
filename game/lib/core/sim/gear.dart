@@ -566,10 +566,10 @@ extension SimGear on Sim {
     if (v.daoChance > 0 && s.rng.chance(v.daoChance)) addItem('dao_pattern_stone');
   }
 
-  /// Manual salvage. Locked and equipped items can't be salvaged.
+  /// Manual salvage. Locked and equipped items (and pieces saved in a loadout) can't be salvaged.
   bool salvage(int uid) {
     final it = itemByUid(uid);
-    if (it == null || !it.isGear || it.locked || isEquipped(uid)) return false;
+    if (it == null || !it.isGear || it.locked || isKept(uid)) return false;
     s.bag.remove(it);
     _salvageGains(it);
     s.manualSalvages++;

@@ -24,6 +24,11 @@ abstract final class Tunables {
     'life_xp_mult': 1,
     'cook_burn_mult': 1,
     'meal_duration_mult': 1,
+    // the running event (content/cosmetics.dart): its first day as a date number (20270115 = 15 Jan 2027,
+    // from the daily reset), 0 = each player's install day; and its length in days (Opening of the
+    // Mountain Gate: 2 weeks from launch day, 13-Sect-Events §2)
+    'event_start_yyyymmdd': 0,
+    'event_days': 14,
   };
 
   static final Map<String, num> _over = {};

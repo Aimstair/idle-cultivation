@@ -76,6 +76,20 @@
       },
       "description": "Meal buff duration multiplier (1 = 08-Life-Skills durations)",
       "valueType": "NUMBER"
+    },
+    "event_start_yyyymmdd": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "Running event (Opening of the Mountain Gate) first day as YYYYMMDD in UTC, e.g. 20270115; 0 = each player's install day. Set it to the Google Play launch day",
+      "valueType": "NUMBER"
+    },
+    "event_days": {
+      "defaultValue": {
+        "value": "14"
+      },
+      "description": "Length of the running event in days (1-60; Mountain Gate = 14)",
+      "valueType": "NUMBER"
     }
   }
 }

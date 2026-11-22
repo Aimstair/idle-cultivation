@@ -42,7 +42,7 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
           if (!g.ready) return const ColoredBox(color: K.rose3);
           final t = L10n.of(context);
           final vm = GearVm(g, t);
-          final bag = [for (final it in g.state.bag) if (it.isGear && !sim.isEquipped(it.uid)) it];
+          final bag = [for (final it in g.state.bag) if (it.isGear && !sim.isKept(it.uid)) it]; // loadout pieces are kept
           if (!_seeded) {
             _seeded = true;
             final fx = LifeFixture.of(g);

@@ -401,19 +401,13 @@ class _TrailPainter extends CustomPainter {
 
 /// A portrait frame (frame_portrait) tinted per frame cosmetic, around the hero's face.
 Widget frameArt(GameController g, String id, double size) {
-  final f = switch (id) {
-    'founder' => [cssSepia(1), cssSat(2.4), cssHue(-12)],
-    'jade_lattice' => [cssSepia(1), cssSat(1.6), cssHue(100)],
-    'heavenly_cloud' => [cssSat(.2), cssBright(1.3)],
-    'tower_lord' => [cssSat(.4), cssHue(200)],
-    _ => <Cm>[],
-  };
+  final f = frameFilter(id); // cosm_common.dart, shared with the Hub plate and the Character overview
   final inner = size * .86, off = (size - inner) / 2;
   return SizedBox(width: size, height: size, child: Stack(clipBehavior: Clip.none, children: [
     Positioned(left: off, top: off, child: ClipRRect(borderRadius: BorderRadius.circular(size * .16), child: Container(width: inner, height: inner,
         decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.4), colors: [Color(0xFFC04A2A), Color(0xFF4A1008)])),
         child: OverflowBox(maxWidth: 400, maxHeight: 400, alignment: Alignment.topLeft, child: Transform.translate(offset: Offset(-inner, -inner * .4),
             child: KitImage(heroLook(g.sim, 'portrait').path, width: inner * 3, height: inner * 4.5)))))),
-    Positioned.fill(child: f.isEmpty ? KitImage(Art.ui('hub/frame_portrait')) : ColorFiltered(colorFilter: cssFilter(f), child: KitImage(Art.ui('hub/frame_portrait')))),
+    Positioned.fill(child: f == null ? KitImage(Art.ui('hub/frame_portrait')) : ColorFiltered(colorFilter: f, child: KitImage(Art.ui('hub/frame_portrait')))),
   ]));
 }

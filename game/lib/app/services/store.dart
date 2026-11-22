@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import '../../core/data.dart';
 import 'account.dart';
+import 'region.dart';
 import 'telemetry.dart';
 
 const _rcKey = String.fromEnvironment('REVENUECAT_GOOGLE_KEY');
@@ -100,6 +101,18 @@ class RevenueCatStore implements StoreService {
     // the guest account may arrive after launch (offline first run), and a Google sign-in can switch it
     Account.i.addListener(_followAccount);
     unawaited(_loadProducts());
+    unawaited(_loadStorefront());
+  }
+
+  /// The Play storefront country: the Fortune Wheel's paid-spin rule (no Jade spins in BE / NL) reads it
+  /// through services/region.dart; until it answers the device locales stand in.
+  Future<void> _loadStorefront() async {
+    try {
+      final sf = await Purchases.storefront;
+      if (sf != null && sf.countryCode.isNotEmpty) Region.storeCountry = sf.countryCode;
+    } catch (e, st) {
+      Telemetry.nonFatal(e, st, 'revenuecat storefront');
+    }
   }
 
   void _followAccount() {

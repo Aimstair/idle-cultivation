@@ -39,6 +39,7 @@ part 'sim/honours.dart';
 part 'sim/mail.dart';
 part 'sim/ranks.dart';
 part 'sim/bt_run.dart';
+part 'sim/loadouts.dart';
 
 class SimEvent {
   final String type;
@@ -165,6 +166,7 @@ class Sim {
   void step(double dt) {
     s.playSeconds += dt;
     _questTick(dt); // quest timers, kills, daily/weekly resets, Path and achievement checks (sim/quests.dart)
+    _loadoutTick(); // Prepared Mind: the loadout follows the activity (sim/loadouts.dart)
     _actTime[s.activity] = (_actTime[s.activity] ?? 0) + dt;
     for (final inj in s.injuries) {
       inj.remaining -= dt;

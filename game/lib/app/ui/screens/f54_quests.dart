@@ -394,20 +394,26 @@ class _F54QuestsState extends State<F54Quests> {
             count: tg <= 1 && !done ? '' : '${fmtCount(done ? tg : v.floorToDouble())} / ${fmtCount(tg)}'),
       ])));
     }
+    // the chapter's story beat: its opening while it runs, its close once every step is done
+    final story = steps.every((e) => sim.q.pathDone.contains(e.$1)) ? c.outro : c.intro;
     return [
-      // chapter header on parchment
-      Positioned(left: 12, top: 126, width: 366, height: 96, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
-        Positioned(left: 0, top: -4, child: Text(t.qsChapter('${c.n}', c.name).toUpperCase(), style: lbl(color: K.sealPaper))),
-        Positioned(left: 0, top: 12, width: 250, child: Text(t.qsStepReward('$pathStepJade'), style: baloo(12.5, color: K.ink2))),
-        Positioned(left: 0, top: 32, child: Text(t.qsChapterReward.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-        Positioned(left: 110, top: 26, child: Row(children: [
+      // chapter header on parchment: the chapter, its story beat, the step and chapter rewards
+      Positioned(left: 12, top: 126, width: 366, height: 124, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
+        Positioned(left: 0, top: -4, right: 48, child: Text(t.qsChapter('${c.n}', c.name).toUpperCase(), maxLines: 1,
+            overflow: TextOverflow.ellipsis, style: lbl(color: K.sealPaper))),
+        if (story.isNotEmpty)
+          Positioned(left: 0, top: 12, right: 46, child: Text(story, maxLines: 2, overflow: TextOverflow.ellipsis,
+              style: nunito(11, color: K.ink, height: 1.3).copyWith(fontStyle: FontStyle.italic))),
+        Positioned(left: 0, top: 48, width: 250, child: Text(t.qsStepReward('$pathStepJade'), style: baloo(12.5, color: K.ink2))),
+        Positioned(left: 0, top: 68, child: Text(t.qsChapterReward.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
+        Positioned(left: 110, top: 62, child: Row(children: [
           for (final (k, sl) in rewards.indexed) ...[if (k > 0) const SizedBox(width: 6), rewardSlot(sl, 30)],
         ])),
         Positioned(right: 0, top: -8, child: PaperSeal(c.seal, size: 40)),
         if (ready)
-          Positioned(right: 48, top: 16, child: actButton(true, () => vm.claimed(_act((sm) => sm.claimChapter(c.n))), t.qsClaim)),
+          Positioned(right: 0, top: 54, child: actButton(true, () => vm.claimed(_act((sm) => sm.claimChapter(c.n))), t.qsClaim)),
       ]))),
-      Positioned(left: 0, top: 232, width: 390, height: 540, child: SingleChildScrollView(
+      Positioned(left: 0, top: 260, width: 390, height: 512, child: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 12),
         child: Column(children: rows),
       )),
