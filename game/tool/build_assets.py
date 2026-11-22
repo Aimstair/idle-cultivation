@@ -243,6 +243,7 @@ def subset_latin():
         f = TTFont(src)
         keep = [u for u in f.getBestCmap() if not any(a <= u <= b for a, b in LATIN_DROP)]
         _subset(f, unicodes=keep)
+        f.recalcTimestamp = False  # keep head.modified from the source: same input, same bytes (no git churn)
         f.save(out)
         print(f"  {name}: {len(keep)} chars, {os.path.getsize(src) / MB:.3f} MB -> {os.path.getsize(out) / MB:.3f} MB")
 
@@ -283,6 +284,7 @@ def subset_cjk():
             for n in names:
                 setattr(f[tag], n, round(getattr(ref[tag], n) * k))
         f["OS/2"].fsSelection = (f["OS/2"].fsSelection & ~128) | (ref["OS/2"].fsSelection & 128)
+        f.recalcTimestamp = False  # deterministic output
         f.save(out)
         cjk = sum(1 for c in chars if "㐀" <= c <= "鿿")
         print(f"  {out_name}: {cjk} hanzi, {os.path.getsize(src) / MB:.2f} MB -> {os.path.getsize(out) / MB:.3f} MB")
@@ -325,8 +327,8 @@ def pubspec(made):
               "        - asset: assets/fonts/Baloo2-ExtraBold.ttf", "          weight: 800", "    - family: Nunito", "      fonts:",
               "        - asset: assets/fonts/Nunito-Bold.ttf", "          weight: 700", "        - asset: assets/fonts/Nunito-ExtraBold.ttf",
               "          weight: 800", "    - family: MaShanZheng", "      fonts:", f"        - asset: assets/fonts/{FONT_OUT}",
-              "    - family: ZcoolKuaiLe", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[1][2]}",
-              "    - family: NotoSansSC", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[0][2]}", "          weight: 700"]
+              "    - family: ZcoolKuaiLe # Simplified Chinese headings (Baloo 2's role), subset by tool/build_assets.py --fonts", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[1][2]}",
+              "    - family: NotoSansSC # Simplified Chinese body (Nunito's role), Bold, subset by tool/build_assets.py --fonts", "      fonts:", f"        - asset: assets/fonts/{CJK_FONTS[0][2]}", "          weight: 700"]
     open(os.path.join(GAME, "tool", "pubspec_m1.yaml"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
     print(f"  game/tool/pubspec_m1.yaml: {len(lines)} lines")
 
