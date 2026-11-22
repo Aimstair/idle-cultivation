@@ -178,8 +178,9 @@ class _F00LaunchState extends State<F00Launch> with TickerProviderStateMixin {
           child: SizedBox(
             width: 390,
             height: 844,
-            child: Stack(clipBehavior: Clip.hardEdge, children: [
-              const Positioned.fill(child: ColoredBox(color: _ink)),
+            child: Stack(clipBehavior: Clip.none, children: [
+              // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+              const Positioned.fill(child: Bleed(child: ColoredBox(color: _ink))),
               if (kl > 0) Positioned.fill(child: Opacity(opacity: kl, child: _scene(t, kr, out))),
               if (kl < 1) Positioned.fill(child: Opacity(opacity: 1 - kl, child: _splash(t, Curves.easeOut.transform(grow.value)))),
               // the seal: from the native splash's place (screen centre, 100 dp) up to the title
@@ -212,8 +213,8 @@ class _F00LaunchState extends State<F00Launch> with TickerProviderStateMixin {
   Widget _splash(L10n t, double grow) {
     final g0 = kIsWeb ? 1.0 : grow; // parts the web's HTML splash already showed
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: Opacity(opacity: g0, child: const CustomPaint(painter: _InkGround()))),
-      Positioned.fill(child: Opacity(opacity: grow, child: const CustomPaint(painter: _InkMountains()))),
+      Positioned.fill(child: Opacity(opacity: g0, child: const BleedGradient(_inkGround))),
+      Positioned.fill(child: Opacity(opacity: grow, child: const BleedPaint(_InkMountains()))),
       _Mist(left: -60, top: 660, width: 520, height: 110, warm: true, opacity: grow),
       _Mist(left: 40, top: 600, width: 360, height: 70, warm: true, opacity: .7 * grow, delay: -8),
       // slow golden rays and the breathing glow behind the seal
@@ -249,13 +250,14 @@ class _F00LaunchState extends State<F00Launch> with TickerProviderStateMixin {
     final vm = PlayVm(g, t);
     final name = vm.nameHanzi.isNotEmpty ? vm.nameHanzi : vm.name;
     return Stack(clipBehavior: Clip.none, children: [
+      // the Hub's ground (as the Hub draws it, kit/bleed.dart)
       Positioned.fill(child: Opacity(opacity: keepGround ? 1 : out,
-          child: KitImage(Boot.launchGround(g), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+          child: Bleed(child: KitImage(Boot.launchGround(g), fit: BoxFit.cover, alignment: Alignment.topCenter)))),
       Positioned.fill(child: Opacity(opacity: out, child: Stack(clipBehavior: Clip.none, children: [
-        const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+        const Positioned.fill(child: IgnorePointer(child: EdgeBand.both(above: Color(0xE00E081A), below: Color(0xF2140806), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
             begin: Alignment.topCenter, end: Alignment.bottomCenter,
             colors: [Color(0xE00E081A), Color(0x8C0E081A), Color(0x000E081A), Color(0x000E081A), Color(0xBF140806), Color(0xF2140806)],
-            stops: [0, .22, .38, .62, .80, 1]))))),
+            stops: [0, .22, .38, .62, .80, 1])))))),
         const _Mist(left: -60, top: 590, width: 520, height: 90, opacity: .6),
         const _Mist(left: -20, top: 420, width: 430, height: 70, opacity: .35, delay: -6),
         const Positioned.fill(child: _LaunchFx(cranes: true, lanterns: true, petals: true)),
@@ -395,8 +397,8 @@ double _stageScale(BuildContext context) {
   var size = mq.size;
   if (defaultTargetPlatform != TargetPlatform.android) size = mq.padding.deflateSize(size);
   if (size.isEmpty) return 1;
-  final contain = math.min(size.width / 390, size.height / 844), cover = math.max(size.width / 390, size.height / 844);
-  return cover / contain <= 1.06 ? cover : contain;
+  // PhoneFrame always shows the whole stage (contain), centred (router/routes.dart)
+  return math.min(size.width / 390, size.height / 844);
 }
 
 /// CSS blur radius -> Flutter BoxShadow blurRadius (CSS sigma = r / 2).
@@ -479,26 +481,25 @@ class _Mist extends StatelessWidget {
       );
 }
 
-/// The splash's ink: radial-gradient(ellipse at 50% 46%, #3A140A, #1A0804 60%, #0E0402).
-class _InkGround extends CustomPainter {
-  const _InkGround();
-  @override
-  void paint(Canvas canvas, Size size) {
-    // CSS farthest-corner ellipse: radii = sqrt(2) x the distances to the farthest sides
-    final c = Offset(size.width * .5, size.height * .46);
-    final rx = math.sqrt2 * size.width * .5, ry = math.sqrt2 * size.height * .54;
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.scale(rx, ry);
-    final p = Paint()
-      ..shader = const RadialGradient(colors: [Color(0xFF3A140A), Color(0xFF1A0804), Color(0xFF0E0402)], stops: [0, .6, 1])
-          .createShader(Rect.fromCircle(center: Offset.zero, radius: 1));
-    canvas.drawRect(Rect.fromLTRB(-c.dx / rx, -c.dy / ry, (size.width - c.dx) / rx, (size.height - c.dy) / ry), p);
-    canvas.restore();
-  }
+/// The splash's ink: radial-gradient(ellipse at 50% 46%, #3A140A, #1A0804 60%, #0E0402), the CSS
+/// farthest-corner ellipse (radii = sqrt(2) x the distances to the farthest sides: 276 x 644 on the
+/// stage), its outer colour carried on over the bleed (kit/bleed.dart).
+const _inkGround = RadialGradient(center: Alignment(0, -.08), radius: math.sqrt2 * .5, colors: [Color(0xFF3A140A), Color(0xFF1A0804), Color(0xFF0E0402)],
+    stops: [0, .6, 1], transform: _Ellipse());
 
+/// Stretches a radial gradient (radius = half the box width here) into the ink's ellipse: y scaled by
+/// .54 x 844 / (.5 x 390) about the centre.
+class _Ellipse extends GradientTransform {
+  const _Ellipse();
   @override
-  bool shouldRepaint(_InkGround o) => false;
+  Matrix4? transform(Rect bounds, {TextDirection? textDirection}) {
+    final c = Offset(bounds.center.dx, bounds.top + bounds.height * .46);
+    final k = (.54 * bounds.height) / (.5 * bounds.width);
+    return Matrix4.identity()
+      ..translateByDouble(c.dx, c.dy, 0, 1)
+      ..scaleByDouble(1, k, 1, 1)
+      ..translateByDouble(-c.dx, -c.dy, 0, 1);
+  }
 }
 
 /// The splash's ink-wash scene (the board's SVG): the moon, two mountain ranges, the pagoda, two birds.
@@ -511,25 +512,31 @@ class _InkMountains extends CustomPainter {
     final gold = Paint()..color = const Color(0x24E8B657);
     canvas.drawCircle(const Offset(195, 250), 64, gold);
     canvas.drawCircle(const Offset(195, 250), 44, gold..color = const Color(0x1AE8B657));
-    final far = Path()..moveTo(0, 640);
+    // (run on past the stage's sides and foot, into the bleed: kit/bleed.dart)
+    final far = Path()
+      ..moveTo(-600, 640)
+      ..lineTo(0, 640);
     for (final p in const [(30, 600), (60, 618), (110, 540), (150, 590), (190, 560), (240, 610), (290, 520), (340, 590), (390, 560)]) {
       far.lineTo(p.$1.toDouble(), p.$2.toDouble());
     }
     far
-      ..lineTo(390, 844)
-      ..lineTo(0, 844)
+      ..lineTo(990, 560)
+      ..lineTo(990, 1444)
+      ..lineTo(-600, 1444)
       ..close();
     canvas.drawPath(far, Paint()
       ..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE66A321E), Color(0x001A0804)])
           .createShader(const Rect.fromLTRB(0, 520, 390, 844)));
     final near = Path()
-      ..moveTo(0, 720)
+      ..moveTo(-600, 720)
+      ..lineTo(0, 720)
       ..quadraticBezierTo(50, 660, 100, 690)
       ..quadraticBezierTo(160, 630, 220, 680)
       ..quadraticBezierTo(290, 640, 340, 670)
       ..quadraticBezierTo(370, 655, 390, 668)
-      ..lineTo(390, 844)
-      ..lineTo(0, 844)
+      ..lineTo(990, 668)
+      ..lineTo(990, 1444)
+      ..lineTo(-600, 1444)
       ..close();
     canvas.drawPath(near, Paint()
       ..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF40180C), Color(0xFF140603)])

@@ -492,7 +492,7 @@ class _F43ForgeEnhanceState extends State<F43ForgeEnhance> {
       ..sort((a, b) => b.def.tier.compareTo(a.def.tier));
     return [
       Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => _transfer = false), 'ui_close'),
-          child: const ColoredBox(color: Color(0x99100608)))),
+          child: const Bleed(child: ColoredBox(color: Color(0x99100608))))), // the whole phone (kit/bleed.dart)
       Positioned(left: 14, right: 14, top: 470, child: KitWindow(padding: const EdgeInsets.all(4), child: Column(mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [

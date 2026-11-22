@@ -74,7 +74,7 @@ class F06RealmUp extends StatelessWidget {
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
-        const Positioned.fill(child: CustomPaint(painter: _HeavensPainter())),
+        const Positioned.fill(child: BleedPaint(_HeavensPainter())), // full bleed (kit/bleed.dart)
         // twinkling sparks
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(children: [
               for (final (i, p) in const [(90.0, 250.0, 3.0, 0.0), (300.0, 210.0, 3.4, .6), (320.0, 400.0, 2.6, 1.2), (70.0, 420.0, 2.6, 1.8), (150.0, 150.0, 2.2, .3), (250.0, 130.0, 2.2, 1.5)].indexed)
@@ -290,7 +290,8 @@ class _HeavensPainter extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final r = Offset.zero & s;
-    c.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+    // the sky fills the whole canvas (past the stage: the bleed, kit/bleed.dart); the hills run on past it
+    c.drawRect(r.inflate(600), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [Color(0xFF1A1030), Color(0xFF3A2A6E), Color(0xFF5A3C8E), Color(0xFF1E1428)], stops: [0, .35, .6, 1]).createShader(r));
     final star = Paint()..color = K.gold1;
     for (final p in const [(40.0, 80.0, 1.6), (120.0, 40.0, 1.2), (300.0, 60.0, 1.8), (350.0, 130.0, 1.3), (60.0, 200.0, 1.2), (340.0, 250.0, 1.6), (24.0, 330.0, 1.4), (372.0, 360.0, 1.2)]) {
@@ -308,23 +309,27 @@ class _HeavensPainter extends CustomPainter {
     c.drawCircle(const Offset(195, 300), 230, Paint()..shader = const RadialGradient(center: Alignment(0, -.28), radius: .5,
         colors: [Color(0xF2FFF6C8), Color(0x73FFD45A), Color(0x00FFD45A)], stops: [0, .35, 1]).createShader(glowRect));
     final m2 = Path()
-      ..moveTo(0, 844)
+      ..moveTo(-600, 1444)
+      ..lineTo(-600, 640)
       ..lineTo(0, 640)
       ..quadraticBezierTo(50, 580, 110, 620)
       ..quadraticBezierTo(160, 560, 220, 610)
       ..quadraticBezierTo(280, 550, 340, 600)
       ..quadraticBezierTo(370, 580, 390, 600)
-      ..lineTo(390, 844)
+      ..lineTo(990, 600)
+      ..lineTo(990, 1444)
       ..close();
     c.drawPath(m2, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [Color(0xFF4A3478), Color(0xFF241640)]).createShader(const Rect.fromLTWH(0, 550, 390, 294)));
     final m1 = Path()
-      ..moveTo(0, 844)
+      ..moveTo(-600, 1444)
+      ..lineTo(-600, 700)
       ..lineTo(0, 700)
       ..quadraticBezierTo(70, 650, 130, 690)
       ..quadraticBezierTo(200, 640, 260, 690)
       ..quadraticBezierTo(320, 650, 390, 680)
-      ..lineTo(390, 844)
+      ..lineTo(990, 680)
+      ..lineTo(990, 1444)
       ..close();
     c.drawPath(m1, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [Color(0xFF2A1A48), Color(0xFF140C20)]).createShader(const Rect.fromLTWH(0, 640, 390, 204)));

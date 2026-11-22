@@ -123,21 +123,27 @@ class _F10BattleState extends State<F10Battle> {
     final intro = g.bossIntro;
     // the readouts and the arts row step out while the boss entrance plays (its name plate sits over them)
     final hud = intro == null ? 1.0 : 1 - math.min(intro.presence, (intro.t / .35).clamp(0.0, 1.0)).toDouble();
+    // full bleed (kit/bleed.dart): the Flame view reaches past the stage's sides and top and shifts its
+    // render by the same amount, so the fighters stay put while the backdrop fills the phone
+    final bleed = StageBleed.of(context);
+    game
+      ..bleedX = bleed.left
+      ..bleedY = bleed.top;
     return SizedBox(
       width: 390,
       height: 844,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-            colors: [Color(0xFF0E1626), Color(0xFF0E1626), K.rose], stops: [0, 560 / 844, 1])),
-        child: Stack(clipBehavior: Clip.none, children: [
+      child: Stack(clipBehavior: Clip.none, children: [
+          const Positioned.fill(child: EdgeBand.both(above: Color(0xFF0E1626), below: K.rose, child: DecoratedBox(
+            decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                colors: [Color(0xFF0E1626), Color(0xFF0E1626), K.rose], stops: [0, 560 / 844, 1]))))),
           // ===== stage (Flame), darkened under the HUD
-          Positioned(left: 0, top: 0, width: 390, height: 560, child: GameWidget(game: game)),
-          const Positioned(left: 0, right: 0, top: 0, height: 140, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x8C0E0814), Color(0x000E0814)]))))),
+          Positioned(left: -bleed.left, top: -bleed.top, width: 390 + bleed.horizontal, height: 560 + bleed.top, child: GameWidget(game: game)),
+          const Positioned(left: 0, right: 0, top: 0, height: 140, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x8C0E0814), child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x8C0E0814), Color(0x000E0814)])))))),
 
           // ===== low HP: a soft red vignette over the stage while the retreat's warning beat runs
           if (warn > 0) Positioned(left: 0, top: 0, width: 390, height: 844, child: IgnorePointer(
-              child: CustomPaint(painter: _Vignette(warn)))),
+              child: Bleed(child: CustomPaint(painter: _Vignette(warn))))),
 
           // ===== nameplates
           Positioned(left: 36, top: 186, width: 98, child: _HeroHud(vm, warn: warn)),
@@ -173,13 +179,13 @@ class _F10BattleState extends State<F10Battle> {
           }))),
 
           // ===== loot feed
-          Positioned(left: 0, right: 0, top: 600, height: 112, child: Container(
+          Positioned(left: 0, right: 0, top: 600, height: 112, child: Bleed.horizontal(child: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
               border: Border(top: BorderSide(color: Color(0xFFD6A443), width: 2)),
             ),
             foregroundDecoration: const BoxDecoration(border: Border(top: BorderSide(color: K.rose, width: 2))),
-          )),
+          ))),
           Positioned(left: 12, right: 12, top: 612, child: Row(children: [
             St(t.bvLoot, size: 13, color: K.goldEdge),
             const Spacer(),
@@ -210,7 +216,6 @@ class _F10BattleState extends State<F10Battle> {
           // ===== the boss entrance (play_view.dart BossIntro): over everything, tap to skip after 1 s
           if (intro != null) Positioned.fill(child: BossIntroLayer(g, intro)),
         ]),
-      ),
     );
   }
 

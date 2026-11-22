@@ -206,14 +206,16 @@ class _F67SettingsState extends State<F67Settings> {
           top += c.$1 + 7;
         }
         return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-          Positioned.fill(child: KitImage(Art.bg('grounds/ground12_cloud_sea_peak'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-          const Positioned.fill(child: ColoredBox(color: Color(0xA31E1016))),
+          // full bleed (kit/bleed.dart)
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+          Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground12_cloud_sea_peak'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0xA31E1016)))),
           // a faint drift of motes behind the content (kit/ambient.dart)
-          const Positioned.fill(child: AmbientMotes()),
-          const Positioned(left: 0, top: 0, width: 390, height: 120, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .6, 1])))),
-          const Positioned(left: 0, right: 0, bottom: 0, height: 90, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xCC1A0804)])))),
+          const Positioned.fill(child: Bleed(child: AmbientMotes())),
+          const Positioned(left: 0, top: 0, width: 390, height: 120, child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .6, 1]))))),
+          const Positioned(left: 0, right: 0, bottom: 0, height: 90, child: EdgeBand.bottom(outer: Color(0xCC1A0804), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xCC1A0804)]))))),
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
           const Positioned(left: 60, top: 11, child: Seal('设置', size: 42, fontSize: 16.5)),
           Positioned(left: 112, top: 22, child: St(t.seTitle, size: 21)),
@@ -369,8 +371,8 @@ class _ExportSheet extends StatelessWidget {
   final VoidCallback onClose, onCopy;
   const _ExportSheet({required this.code, required this.t, required this.onClose, required this.onCopy});
   @override
-  Widget build(BuildContext context) => Stack(children: [
-        Positioned.fill(child: GestureDetector(onTap: onClose, child: const ColoredBox(color: K.modalDim))),
+  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(child: GestureDetector(onTap: onClose, child: const Bleed(child: ColoredBox(color: K.modalDim)))),
         Positioned(left: 20, top: 250, width: 350, child: Stack(clipBehavior: Clip.none, children: [
           KitWindow(width: 350, padding: const EdgeInsets.fromLTRB(6, 8, 6, 6), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Padding(padding: const EdgeInsets.only(left: 36), child: St(t.seExport, size: 19)),
@@ -412,8 +414,8 @@ class _Sheet extends StatelessWidget {
   const _Sheet({required this.seal, required this.title, required this.body, this.note, required this.t, required this.onClose,
       required this.actions});
   @override
-  Widget build(BuildContext context) => Stack(children: [
-        Positioned.fill(child: GestureDetector(onTap: onClose, child: const ColoredBox(color: K.modalDim))),
+  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(child: GestureDetector(onTap: onClose, child: const Bleed(child: ColoredBox(color: K.modalDim)))),
         Positioned(left: 20, top: 260, width: 350, child: Stack(clipBehavior: Clip.none, children: [
           KitWindow(width: 350, padding: const EdgeInsets.fromLTRB(6, 8, 6, 6), child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch, children: [

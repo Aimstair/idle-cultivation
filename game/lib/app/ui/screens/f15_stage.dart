@@ -68,11 +68,14 @@ class _F15StageState extends State<F15Stage> {
     return SizedBox(
       width: 390,
       height: 844,
-      child: ColoredBox(
-        color: K.page,
-        child: Stack(children: [
-          SingleChildScrollView(
+      child: Stack(clipBehavior: Clip.none, children: [
+          // full bleed (kit/bleed.dart): the map scrolls under the whole phone, its edges mirrored past the art
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+          Positioned.fill(child: BleedMapScroll(
             controller: _scroll,
+            height: 1688,
+            art: Art.bg('maps/stage/${m.stage}'),
+            artHeight: 1688,
             child: SizedBox(width: 390, height: 1688, child: Stack(clipBehavior: Clip.none, children: [
               Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(() => setState(() => card = null), card == null ? null : 'ui_close'),
                   child: KitImage(Art.bg('maps/stage/${m.stage}'), width: 390, height: 1688))),
@@ -82,7 +85,7 @@ class _F15StageState extends State<F15Stage> {
               for (var z = 2; z >= 0; z--) ..._zone(t, z, here),
               if (card != null) ..._card(t, card!),
             ])),
-          ),
+          )),
           // next-land teaser
           const Positioned(left: 0, right: 0, top: 0, height: 200, child: FogLayer([
             FogSpec(-70, -40, 200, 116, .9), FogSpec(230, -50, 220, 128, .92, reverse: true), FogSpec(270, 20, 170, 100, .75),
@@ -94,8 +97,8 @@ class _F15StageState extends State<F15Stage> {
               St.thin(t.mpLiesBeyond(maps[m.n].name), size: 10.5, color: K.muted),
             ])),
           // header
-          const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+          const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackTo(r.name))),
           Positioned(left: 0, right: 0, top: 13, child: Center(child: Container(
             height: 36,
@@ -121,7 +124,6 @@ class _F15StageState extends State<F15Stage> {
               child: _dimChip([const PictIcon(Pict.down, size: 10, color: K.muted), St.thin(_belowText(t, below.first), size: 10.5, color: K.muted)]),
             )),
         ]),
-      ),
     );
   }
 

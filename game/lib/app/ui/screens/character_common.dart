@@ -75,10 +75,10 @@ class CharacterPage extends StatelessWidget {
             width: 390,
             height: 844,
             child: Stack(clipBehavior: Clip.none, children: [
-              const Positioned.fill(child: ColoredBox(color: K.page)),
+              const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
               Positioned.fill(child: ScreenBackdrop(Art.bg('grounds/ground12_cloud_sea_peak'), dim: dim)),
               // a faint drift of motes behind the content (kit/ambient.dart)
-              const Positioned.fill(child: AmbientMotes()),
+              const Positioned.fill(child: Bleed(child: AmbientMotes())),
               Positioned(left: 0, top: 0, right: 0, child: ScreenHeader(title: title, seal: seal, onBack: () => leaveScreen(context, g),
                   backLabel: t.chBack)),
               ...body(context, vm),

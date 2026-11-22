@@ -6,6 +6,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'bleed.dart';
 import 'buttons.dart';
 import 'glyph.dart';
 import 'motion.dart';
@@ -31,9 +32,10 @@ class CharacterNav extends StatelessWidget {
         width: 390,
         height: 100,
         child: Stack(clipBehavior: Clip.none, children: [
-          const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          // the fade reaches the phone's sides and foot (bleed.dart)
+          const Positioned.fill(child: IgnorePointer(child: EdgeBand.bottom(outer: K.rose3, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
               begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0x001A0804), Color(0xD91A0804), K.rose3], stops: [0, .35, 1]))))),
+              colors: [Color(0x001A0804), Color(0xD91A0804), K.rose3], stops: [0, .35, 1])))))),
           Positioned(left: 0, top: -2, child: IgnorePointer(child: KitImage(Art.ui('hub/ledge_divider'), width: 390, height: 16))),
           Positioned(left: 8, right: 8, top: 18, height: 76, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             for (var i = 0; i < tabs.length; i++) _tab(tabs[i], i == active),

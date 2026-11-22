@@ -110,6 +110,13 @@ class BattleGame extends FlameGame implements AmbientHost {
   double ambientT = 0;
   @override
   String get bgKey => _bg;
+
+  /// The stage bleed (ui/kit/bleed.dart), set by the Battle screen: the GameWidget reaches [bleedX] past
+  /// each side and [bleedY] above the 390 x 560 stage, and the render shifts by it, so stage coordinates
+  /// stay where they were while the backdrop fills the rest of the phone.
+  @override
+  double bleedX = 0;
+  double bleedY = 0;
   double _shake = 0, _shakeAmp = 0;
   final _rng = math.Random();
   late final _Flash _flash;
@@ -167,7 +174,7 @@ class BattleGame extends FlameGame implements AmbientHost {
       _shakeAmp = px * .5; // calm pass: half the recipe's shake
     });
     add(player);
-    _flash = _Flash();
+    _flash = _Flash(this);
     add(_flash);
     if (M1Fixture.of(g)?.board == 'F10T') {
       // board fixture: a fight callout, a boss move and a kill gain, held (vm/m1_fixture.dart)
@@ -309,16 +316,15 @@ class BattleGame extends FlameGame implements AmbientHost {
 
   @override
   void render(Canvas canvas) {
+    canvas.save();
+    canvas.translate(bleedX, bleedY); // stage (0, 0) at the stage's corner, the bleed around it
     if (_shake > 0 && !_still) {
       // eases out over its 0.12 s instead of jittering at full strength to the end
       final amp = _shakeAmp * (_shake / .12);
-      canvas.save();
       canvas.translate((_rng.nextDouble() - .5) * 2 * amp, (_rng.nextDouble() - .5) * 2 * amp);
-      super.render(canvas);
-      canvas.restore();
-    } else {
-      super.render(canvas);
     }
+    super.render(canvas);
+    canvas.restore();
   }
 
   void _spawn(Enemy e, {bool instant = false}) {
@@ -542,9 +548,19 @@ class _Parallax extends PositionComponent {
     // the near layer is the ground under the fighters: it only moves with the walk between fights
     final idle = speed < 1 ? stage.drift : 0.0;
     final off = -((stage.scroll + idle) * speed) % 780;
+    // the tiles run on into the side bleed; above the stage (top bleed) the layer's top band shows
+    // mirrored, so the sky carries on without a seam
+    final bx = stage.bleedX, by = math.min(stage.bleedY, 280.0);
+    final top = Rect.fromLTWH(0, 0, _src.width, _src.height * by / 560);
     for (var x = off - 780; x <= off + 780; x += 780) {
-      if (x > 390 || x + 780 < 0) continue;
+      if (x > 390 + bx || x + 780 < -bx) continue;
       c.drawImageRect(img, _src, Rect.fromLTWH(x, 0, 780, 560), _paint);
+      if (by > 0) {
+        c.save();
+        c.scale(1, -1);
+        c.drawImageRect(img, top, Rect.fromLTWH(x, 0, 780, by), _paint);
+        c.restore();
+      }
     }
   }
 }
@@ -1090,7 +1106,8 @@ class _Seal extends PositionComponent {
 class _Flash extends PositionComponent {
   double t = 1, peak = .25;
   bool red = false;
-  _Flash() : super(priority: 70);
+  final BattleGame stage;
+  _Flash(this.stage) : super(priority: 70);
   void flash([double p = .25, bool red = false]) => _set(p, red);
   void _set(double p, bool red) {
     t = 0;
@@ -1104,6 +1121,6 @@ class _Flash extends PositionComponent {
   void render(Canvas canvas) {
     final c = canvas;
     if (t >= 1 || _still) return;
-    c.drawRect(const Rect.fromLTWH(0, 0, 390, 560), Paint()..color = (red ? const Color(0xFFE0533D) : const Color(0xFFFFFFFF)).withValues(alpha: peak * (1 - t)));
+    c.drawRect(Rect.fromLTRB(-stage.bleedX, -stage.bleedY, 390 + stage.bleedX, 560), Paint()..color = (red ? const Color(0xFFE0533D) : const Color(0xFFFFFFFF)).withValues(alpha: peak * (1 - t)));
   }
 }

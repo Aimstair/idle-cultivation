@@ -420,17 +420,18 @@ class _F54QuestsState extends State<F54Quests> {
 List<Widget> questBackdrop({String bg = 'grounds/ground00b_village_courtyard', double dim = .6, double band = 150, double bottom = 120,
         double bottomAlpha = .85, bool petals = true}) =>
     [
-      const Positioned.fill(child: ColoredBox(color: K.page)),
-      Positioned.fill(child: KitImage(Art.bg(bg), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-      Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color.fromRGBO(30, 16, 22, dim)))),
-      Positioned(left: 0, right: 0, top: 0, height: band, child: const IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+      // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+      Positioned.fill(child: Bleed(child: KitImage(Art.bg(bg), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+      Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color.fromRGBO(30, 16, 22, dim))))),
+      Positioned(left: 0, right: 0, top: 0, height: band, child: const IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1]))))),
-      Positioned(left: 0, right: 0, bottom: 0, height: bottom, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+              colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1])))))),
+      Positioned(left: 0, right: 0, bottom: 0, height: bottom, child: IgnorePointer(child: EdgeBand.bottom(outer: Color.fromRGBO(26, 8, 4, bottomAlpha), child: DecoratedBox(decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [const Color(0x001A0804), Color.fromRGBO(26, 8, 4, bottomAlpha)]))))),
+              colors: [const Color(0x001A0804), Color.fromRGBO(26, 8, 4, bottomAlpha)])))))),
       // a faint drift of motes behind the content (kit/ambient.dart)
-      const Positioned.fill(child: AmbientMotes()),
+      const Positioned.fill(child: Bleed(child: AmbientMotes())),
       if (petals)
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(clipBehavior: Clip.none, children: [
               for (var i = 0; i < 3; i++)

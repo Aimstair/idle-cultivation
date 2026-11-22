@@ -82,9 +82,10 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
       child: SizedBox(
         width: 390,
         height: 844,
-        child: ColoredBox(
-          color: K.page,
-          child: AnimatedBuilder(
+        // full bleed (kit/bleed.dart): the maps run on past the stage, their edges mirrored past the art
+        child: Stack(clipBehavior: Clip.none, children: [
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+          Positioned.fill(child: AnimatedBuilder(
             animation: _c,
             builder: (context, _) {
               final tt = _fixed ?? _c.value * total;
@@ -95,15 +96,15 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
               if (tt < 1.8) return _stage(t, tt);
               if (tt < 3.0) {
                 final fade = ((tt - 1.8) / .2).clamp(0.0, 1.0);
-                return Stack(children: [
+                return Stack(clipBehavior: Clip.none, children: [
                   if (fade < 1) Opacity(opacity: 1 - fade, child: _stage(t, 1.8)),
                   Opacity(opacity: fade, child: _region(t, tt)),
                 ]);
               }
               return _scrollFrame(t, tt);
             },
-          ),
-        ),
+          )),
+        ]),
       ),
     );
   }
@@ -123,9 +124,10 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
     final beat1 = tt < .8;
     final qi = ((tt - .9) / .6).clamp(0.0, 1.0);
     final burst = tt >= 1.1;
-    return Transform.translate(offset: Offset(shake, shake * .4), child: Stack(clipBehavior: Clip.hardEdge, children: [
+    return Transform.translate(offset: Offset(shake, shake * .4), child: Stack(clipBehavior: Clip.none, children: [
       Positioned(left: 0, top: -off, width: 390, height: 1688, child: KitImage(Art.bg('maps/stage/${m.stage}'), width: 390, height: 1688)),
-      if (beat1) const Positioned.fill(child: ColoredBox(color: Color(0x1FFFFFFF))),
+      Positioned(left: 0, top: -off, width: 390, height: 1688, child: MapArtEdges(Art.bg('maps/stage/${m.stage}'), height: 1688)),
+      if (beat1) const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x1FFFFFFF)))),
       // the trail below the lair, travelled
       Positioned(left: 0, top: -off, width: 390, height: 1688, child: CustomPaint(painter: MapTrail([
         for (var z = 0; z < 4; z++) (stageTrail[z], TrailTone.gold),
@@ -173,8 +175,8 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
             child: Opacity(opacity: ((tt - .2) / .1).clamp(0.0, 1.0), child: _bossBanner(t.mpBossDefeatedName(boss.name)))))),
       ],
       // header
-      const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+      const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
       if (beat1)
         Positioned(left: 0, right: 0, top: 13, child: Center(child: _pill([KitImage(vm.elemIcon(m.element), width: 24, height: 24), St(m.name, size: 16)])))
       else
@@ -226,6 +228,14 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
         child: Text(text, style: baloo(18).copyWith(shadows: const [Shadow(color: K.lacInk, offset: Offset(0, 2))])),
       );
 
+  /// The region map's edges past the art in the bleed (kit/map.dart): sideways, and above / below when
+  /// the art (shown from [top]) doesn't reach past the stage there.
+  Widget _edges(String art, double top) => Builder(builder: (context) {
+        final b = StageBleed.of(context);
+        final end = 1688 - top; // the art's foot on the stage
+        return MapArtEdges(art, height: 1688, above: math.max(0, b.top - top), below: end >= 844 ? math.max(0, 844 + b.bottom - end) : 0);
+      });
+
   // ------------------------------------------------------------------ beat 3: the Region map
   Widget _region(L10n t, double tt) {
     final rIdx = sim.regionOf(widget.map);
@@ -240,8 +250,9 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
     final gd = vm.groundOf(widget.map);
     final r = regions[rIdx];
     final top = math.max(0.0, here.at.dy - 630);
-    return Stack(clipBehavior: Clip.hardEdge, children: [
+    return Stack(clipBehavior: Clip.none, children: [
       Positioned(left: 0, top: -top, width: 390, height: 1688, child: KitImage(Art.bg('maps/${r.art}'), width: 390, height: 1688)),
+      Positioned(left: 0, top: -top, width: 390, height: 1688, child: _edges(Art.bg('maps/${r.art}'), top)),
       // lit path beads
       for (var i = 0; i + 1 < places.length; i++)
         if (places.indexOf(here) <= i && (nextP == null || i < places.indexOf(nextP)))
@@ -286,8 +297,8 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
         ])
           Positioned(left: x + dir * 110 * blow, top: y - (dir == 0 ? 50 * blow : 0), child: KitImage(Art.ui('kit/map/fog_puff'), width: w, height: h, opacity: o)),
       ]))),
-      const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+      const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
       Positioned(left: 70, top: 10, width: 266, height: 44, child: Stack(clipBehavior: Clip.none, children: [
         RegionBanner(width: 266, height: 44, child: Padding(padding: const EdgeInsets.only(left: 16), child: St(r.name, size: 15))),
         Positioned(left: -14, top: 2, child: Seal(r.seal, size: 40, fontSize: 15)),
@@ -308,10 +319,11 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
     final boss = monsters[m.boss]!;
     final sig = m.bossSig.entries.firstOrNull;
     final reward = vm.firstClearParts(widget.map);
-    return Stack(children: [
+    return Stack(clipBehavior: Clip.none, children: [
       Positioned(left: 0, top: -top, width: 390, height: 1688, child: KitImage(Art.bg('maps/${r.art}'), width: 390, height: 1688)),
+      Positioned(left: 0, top: -top, width: 390, height: 1688, child: _edges(Art.bg('maps/${r.art}'), top)),
       for (final p in places) Positioned(left: p.at.dx - 90, top: p.at.dy - top - 81, child: KitImage(p.art, width: 180, height: 162)),
-      const Positioned.fill(child: ColoredBox(color: Color(0xB8100608))),
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0xB8100608)))),
       const Positioned(left: 35, top: 120, child: RadialGlow(width: 320, height: 560, colors: [Color(0x59FFE7A0), Color(0x00FFE7A0)])),
       Positioned(left: 36, top: 104, width: 318, child: Semantics(
         label: t.mpNewLandLabel(nx?.name ?? (gd?.name ?? '')),
@@ -376,8 +388,8 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
           Transform.translate(offset: const Offset(0, -12), child: const _Rod()),
         ]),
       )),
-      const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+      const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
       Positioned(left: 70, top: 10, width: 266, height: 44, child: Opacity(opacity: .55, child: Stack(clipBehavior: Clip.none, children: [
         RegionBanner(width: 266, height: 44, child: Padding(padding: const EdgeInsets.only(left: 16), child: St(r.name, size: 15))),
         Positioned(left: -14, top: 2, child: Seal(r.seal, size: 40, fontSize: 15)),

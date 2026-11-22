@@ -76,8 +76,8 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
           // rays
           Positioned(left: -45, top: 14, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.rotate(angle: Kf.spin(tm, 60),
               child: const Opacity(opacity: .5, child: CustomPaint(size: Size(480, 480), painter: _RaysPainter())))))),
-          const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB180406), Color(0x80180406), Color(0x00180406)], stops: [0, .55, 1]))))),
+          const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xEB180406), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+              begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB180406), Color(0x80180406), Color(0x00180406)], stops: [0, .55, 1])))))),
 
           // header
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.mBack)),
@@ -312,7 +312,7 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
         sink: 0,
         onTap: () => setState(() => _odds = false),
         semantics: t.mClose,
-        child: ColoredBox(color: K.modalDim, child: Center(child: Pressable(sink: 0, onTap: () {}, child: FrameBox(Frame.win, width: 350, height: 470,
+        child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [const Bleed(child: ColoredBox(color: K.modalDim)), Center(child: Pressable(sink: 0, onTap: () {}, child: FrameBox(Frame.win, width: 350, height: 470,
             child: Stack(clipBehavior: Clip.none, children: [
               Positioned(left: 0, right: 0, top: 2, child: St(t.whOddsTitle, size: 18, align: TextAlign.center)),
               Positioned(right: -14, top: -14, child: RoundButton(RoundKind.close, onTap: () => setState(() => _odds = false), semantics: t.mClose)),
@@ -326,7 +326,7 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
               Positioned(left: 4, right: 4, top: 36.0 + 26 * 8 + 6, child: Text(t.whOddsRules(
                   fmtInt2(milestone10Lanterns), milestone25Jade, fmtInt2(duplicateChaseLanterns), wheelJadePerSpin, wheelJadeSpinsPerDay),
                   style: nunito(10.5, color: K.muted, height: 1.3).copyWith(fontFamilyFallback: const [KFont.baloo]))),
-            ]))))),
+            ]))))]),
       );
 }
 

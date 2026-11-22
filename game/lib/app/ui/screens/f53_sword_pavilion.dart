@@ -42,14 +42,15 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
           final vm = GearVm(g, t);
           final stock = sim.pavilionStock;
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: K.page)),
-            Positioned.fill(child: KitImage(Art.bg('grounds/ground17_demon_slaying_wall'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-            const Positioned.fill(child: ColoredBox(color: Color(0x941E1016))),
-            const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+            Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground17_demon_slaying_wall'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x941E1016)))),
+            const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                    colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1]))))),
-            const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xD91A0804)]))))),
+                    colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1])))))),
+            const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: IgnorePointer(child: EdgeBand.bottom(outer: Color(0xD91A0804), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xD91A0804)])))))),
             _lantern(21, 452, 2.6, 0),
             _lantern(366, 470, 3.1, .8),
             // header

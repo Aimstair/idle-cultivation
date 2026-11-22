@@ -37,16 +37,17 @@ class _F17State extends State<F17Dungeons> {
       return SizedBox(
         width: 390,
         height: 844,
-        child: ColoredBox(
-          color: K.page,
-          child: Stack(children: [
-            // the painted place behind the list (the selected dungeon), dimmed
+        child: Stack(clipBehavior: Clip.none, children: [
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+            // the painted place behind the list (the selected dungeon), dimmed; 1176 x 844 centred on the
+            // stage (cover: the same on the board, a little larger on a taller phone)
             for (final layer in ['far', 'mid', 'near'])
-              Positioned(left: -393, top: 0, width: 1176, height: 844, child: KitImage(Art.bg('battle/${bg}_$layer'), width: 1176, height: 844)),
-            const Positioned.fill(child: ColoredBox(color: Color(0x801E1016))),
+              Positioned.fill(child: Bleed(child: KitImage(Art.bg('battle/${bg}_$layer'), fit: BoxFit.cover))),
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x801E1016)))),
             const Positioned.fill(child: _Motes()),
-            const Positioned(left: 0, right: 0, top: 0, height: 96, child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))),
+            const Positioned(left: 0, right: 0, top: 0, height: 96, child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
             // header
             Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.dnBack)),
             const Positioned(left: 60, top: 11, child: Seal('秘境', size: 44, fontSize: 17)),
@@ -64,7 +65,6 @@ class _F17State extends State<F17Dungeons> {
             Positioned(left: 10, top: 716, width: 370, height: 62, child: _pools(t, vm)),
             Positioned(left: 0, right: 0, top: 786, child: Text(vm.resetLine, textAlign: TextAlign.center, style: nunito(10, color: K.dim, height: 1.2))),
           ]),
-        ),
       );
     });
   }

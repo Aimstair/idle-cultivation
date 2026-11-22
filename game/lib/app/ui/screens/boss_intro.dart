@@ -84,9 +84,10 @@ class BossIntroLayer extends StatelessWidget {
           opacity: pres,
           child: Stack(clipBehavior: Clip.none, children: [
             // the battle dims
-            Positioned.fill(child: ColoredBox(color: Color.fromRGBO(11, 6, 16, .62 * dim))),
-            // the ink band across the stage
-            Positioned.fill(child: CustomPaint(painter: InkWipePainter(band, band: const Rect.fromLTWH(0, 150, 390, 420), alpha: .94))),
+            Positioned.fill(child: Bleed(child: ColoredBox(color: Color.fromRGBO(11, 6, 16, .62 * dim)))),
+            // the ink band across the stage, out to the phone's sides (kit/bleed.dart)
+            Positioned.fill(child: Bleed.horizontal(child: CustomPaint(painter: InkWipePainter(band,
+                band: Rect.fromLTWH(0, 150, 390 + StageBleed.of(context).horizontal, 420), alpha: .94)))),
             // the vermilion glow behind the boss, breathing
             if (glow > 0)
               Positioned(left: 25, top: 210, child: Opacity(opacity: glow, child: Looping(builder: (c, lt) => Transform.scale(

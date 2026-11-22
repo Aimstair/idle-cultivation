@@ -41,7 +41,7 @@ class _F61OfflineState extends State<F61Offline> {
     final actTop = 356 + 28.0 * lines.length + 8;
     final footTop = actTop + 68;
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-      const Positioned.fill(child: ColoredBox(color: Color(0xB8100608))),
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0xB8100608)))), // the whole phone (kit/bleed.dart)
       // the chest reveal
       Positioned(left: 0, top: 0, width: 390, height: 200, child: IgnorePointer(child: ClipRect(child: Looping(builder: (c, tm) {
         final b = Kf.breathe(tm);

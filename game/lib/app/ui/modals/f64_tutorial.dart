@@ -64,7 +64,8 @@ class F64Tutorial extends StatelessWidget {
     final info = !step.forced;
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       // the dim with its soft hole, and the hand-off of taps: forced steps let only the hole through
-      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _DimPainter(hasHole ? hole : null)))),
+      // over the whole phone (kit/bleed.dart); the hole stays at its stage place
+      Positioned.fill(child: IgnorePointer(child: BleedPaint(_DimPainter(hasHole ? hole : null)))),
       if (!hasHole || info)
         Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {}))
       else ...[
@@ -224,7 +225,7 @@ class _DimPainter extends CustomPainter {
   _DimPainter(this.hole);
   @override
   void paint(Canvas c, Size s) {
-    final all = Offset.zero & s;
+    final all = (Offset.zero & s).inflate(600); // past the stage too (BleedPaint)
     c.saveLayer(all, Paint());
     c.drawRect(all, Paint()..color = const Color(0xC7100608));
     if (hole != null) {

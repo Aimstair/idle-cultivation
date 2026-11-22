@@ -129,14 +129,15 @@ Widget jadeIcon(double size) => KitImage(Art.ui('hub/cur_jade'), width: size, he
 /// The event backdrop (F58/F59): the sect gate (Village Courtyard) dimmed deep red, the header band and
 /// the dark foot.
 Widget eventBackdrop({required Color dim, double band = 160, double foot = 160, double footStop = 0, Color footColor = const Color(0xE01A0804)}) =>
-    Stack(children: [
-      const Positioned.fill(child: ColoredBox(color: K.page)),
-      Positioned.fill(child: KitImage(Art.bg('grounds/ground00b_village_courtyard'), fit: BoxFit.cover)),
-      Positioned.fill(child: ColoredBox(color: dim)),
-      Positioned(left: 0, top: 0, width: 390, height: band, child: const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB180406), Color(0x8C180406), Color(0x00180406)], stops: [0, .55, 1])))),
-      Positioned(left: 0, right: 0, bottom: 0, height: foot, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0x001A0804), footColor, footColor], stops: [0, footStop == 0 ? 1 : footStop, 1])))),
+    Stack(clipBehavior: Clip.none, children: [
+      // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+      Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground00b_village_courtyard'), fit: BoxFit.cover))),
+      Positioned.fill(child: Bleed(child: ColoredBox(color: dim))),
+      Positioned(left: 0, top: 0, width: 390, height: band, child: const EdgeBand.top(outer: Color(0xEB180406), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xEB180406), Color(0x8C180406), Color(0x00180406)], stops: [0, .55, 1]))))),
+      Positioned(left: 0, right: 0, bottom: 0, height: foot, child: EdgeBand.bottom(outer: footColor, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0x001A0804), footColor, footColor], stops: [0, footStop == 0 ? 1 : footStop, 1]))))),
     ]);
 
 /// A swaying lantern (`.lan.sway`: rotate ±4deg about its top, 3.6 s).

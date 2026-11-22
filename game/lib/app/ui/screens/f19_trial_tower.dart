@@ -83,17 +83,18 @@ class _F19TrialTowerState extends State<F19TrialTower> {
           final qiPct = s.qiMax <= 0 ? 0.0 : (s.qi / s.qiMax).clamp(0.0, 1.0);
           final realm = realms[s.realm.clamp(0, realms.length - 1)].name;
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: K.page)),
+            // full bleed (kit/bleed.dart); the 1176 x 844 layers centred on the stage (cover)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
             // the tower hall: lanterns, red pillars, the spiral stair
             for (final l in const ['far', 'mid', 'near'])
-              Positioned(left: -393, top: 0, width: 1176, height: 844, child: KitImage(Art.bg('battle/tower_$l'), fit: BoxFit.fill)),
+              Positioned.fill(child: Bleed(child: KitImage(Art.bg('battle/tower_$l'), fit: BoxFit.cover))),
             const Positioned.fill(child: MoteLayer([Mote(60, 380, 0), Mote(330, 370, 1.7), Mote(200, 390, 3.2)], period: 5, size: 6)),
-            const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x6B1E1016)))),
-            const Positioned(left: 0, right: 0, top: 380, height: 464, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+            const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0x6B1E1016))))),
+            const Positioned(left: 0, right: 0, top: 380, height: 464, child: IgnorePointer(child: EdgeBand.bottom(outer: Color(0xB31A0804), child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                    colors: [Color(0x001A0804), Color(0x8C1A0804), Color(0xB31A0804)], stops: [0, .2, 1]))))),
-            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
+                    colors: [Color(0x001A0804), Color(0x8C1A0804), Color(0xB31A0804)], stops: [0, .2, 1])))))),
+            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
             // header
             ...lifeHeader(context, g, seal: '试炼', title: t.twTitle, backLabel: t.lfBack),
             Positioned(right: 14, top: 20, child: Semantics(label: t.twResetLabel(_span(sim.towerResetIn)), child: pill([

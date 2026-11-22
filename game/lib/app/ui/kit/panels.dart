@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'bleed.dart';
 import 'buttons.dart';
 import 'sound.dart';
 import 'text.dart';
@@ -90,11 +91,12 @@ class ScreenBackdrop extends StatelessWidget {
   final double bandHeight;
   const ScreenBackdrop(this.image, {super.key, this.dim = .6, this.bandHeight = 92});
   @override
-  Widget build(BuildContext context) => Stack(children: [
-        Positioned.fill(child: KitImage(image, fit: BoxFit.cover, alignment: Alignment.topCenter)),
-        Positioned.fill(child: ColoredBox(color: Color.fromRGBO(30, 16, 22, dim))),
-        Positioned(left: 0, right: 0, top: 0, height: bandHeight, child: const DecoratedBox(decoration: BoxDecoration(
-            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE0100608), Color(0x00100608)])))),
+  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, children: [
+        // full bleed past the stage on taller / wider phones (bleed.dart)
+        Positioned.fill(child: Bleed(child: KitImage(image, fit: BoxFit.cover, alignment: Alignment.topCenter))),
+        Positioned.fill(child: Bleed(child: ColoredBox(color: Color.fromRGBO(30, 16, 22, dim)))),
+        Positioned(left: 0, right: 0, top: 0, height: bandHeight, child: const EdgeBand.top(outer: Color(0xE0100608), child: DecoratedBox(decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE0100608), Color(0x00100608)]))))),
       ]);
 }
 
@@ -110,7 +112,7 @@ class ModalScroll extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Stack(children: [
         Positioned.fill(child: GestureDetector(onTap: onClose == null ? null : () => KitSound.tap(onClose!, 'ui_close'),
-            child: const ColoredBox(color: K.modalDim))),
+            child: const Bleed(child: ColoredBox(color: K.modalDim)))),
         Center(
           child: Stack(clipBehavior: Clip.none, children: [
             KitWindow(width: width, padding: padding, child: child),

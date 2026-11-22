@@ -134,14 +134,16 @@ class _F63CreateState extends State<F63Create> {
     final hut = groundById('humble_hut');
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       // the village hut in morning light
-      Positioned.fill(child: KitImage(Art.bg('grounds/ground00a_humble_hut'), fit: BoxFit.cover)),
-      const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x80241214)))),
-      const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(
-          center: Alignment(.56, -.76), radius: 2.06, colors: [Color(0x8CFFE2AA), Color(0x00FFE2AA)], stops: [0, .46]))))),
-      const Positioned(left: 0, top: 0, width: 390, height: 140, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .55, 1]))))),
-      const Positioned(left: 0, right: 0, bottom: 0, height: 380, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xC71A0804), Color(0xEB1A0804)], stops: [0, .35, 1]))))),
+      // full bleed (kit/bleed.dart)
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+      Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground00a_humble_hut'), fit: BoxFit.cover))),
+      const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0x80241214))))),
+      const Positioned.fill(child: IgnorePointer(child: BleedGradient(RadialGradient(
+          center: Alignment(.56, -.76), radius: 2.06, colors: [Color(0x8CFFE2AA), Color(0x00FFE2AA)], stops: [0, .46])))),
+      const Positioned(left: 0, top: 0, width: 390, height: 140, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .55, 1])))))),
+      const Positioned(left: 0, right: 0, bottom: 0, height: 380, child: IgnorePointer(child: EdgeBand.bottom(outer: Color(0xEB1A0804), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xC71A0804), Color(0xEB1A0804)], stops: [0, .35, 1])))))),
 
       // header (the back arrow returns to the opening cutscene, F62 frame 3)
       Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, semantics: t.lfBack, onTap: () {

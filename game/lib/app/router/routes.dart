@@ -67,6 +67,9 @@ GoRouter buildRouter(GameController g) {
       overridePlatformDefaultLocation: launch,
       routes: [
         ShellRoute(
+          // the pages' navigator must not clip to the stage: screens paint their backgrounds into the
+          // bleed (kit/bleed.dart); PhoneFrame clips to the phone
+          clipBehavior: Clip.none,
           builder: (context, state, child) => PhoneFrame(g, child: OverlayHost(g, child: child)),
           routes: [
             GoRoute(path: Boot.route, pageBuilder: (c, s) => NoTransitionPage(child: F00Launch(g))),

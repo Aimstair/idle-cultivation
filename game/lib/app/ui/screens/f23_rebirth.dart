@@ -117,13 +117,14 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
           final questWarn = fx?.warning ?? (unclaimed > 0 ? t.qsRebirthUnclaimed(unclaimed) : null);
           final warnings = [...pv.warnings, ?questWarn];
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: K.page)),
-            Positioned.fill(child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-            const Positioned.fill(child: ColoredBox(color: Color(0x80140A22))),
-            const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(
-                center: Alignment(0, -.56), radius: .9, colors: [Color(0x599A6AE8), Color(0x263A1E7A), Color(0x00140A22)], stops: [0, .45, .7]))))),
-            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+            Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x80140A22)))),
+            const Positioned.fill(child: IgnorePointer(child: BleedGradient(RadialGradient(
+                center: Alignment(0, -.56), radius: .9, colors: [Color(0x599A6AE8), Color(0x263A1E7A), Color(0x00140A22)], stops: [0, .45, .7])))),
+            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
             // header
             ...lifeHeader(context, g, seal: '轮回', title: t.lfRebirthTitle, backLabel: t.lfBack),
             Positioned(left: 113, top: 45, child: St.thin(t.lfReincarnateQ(pv.backTo, body), size: 10.5, color: K.karma1)),
@@ -451,8 +452,9 @@ class _JackpotView extends StatelessWidget {
           final hb = heroFit(hero.sprite, boardSprite(female, 'meditate'), const Rect.fromLTWH(120, 316, 150, 206));
           const orbX = 195.0;
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: Color(0xFF0C0618))),
-            Positioned.fill(child: Opacity(opacity: .55, child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover))),
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0xFF0C0618)))),
+            Positioned.fill(child: Bleed(child: Opacity(opacity: .55, child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover)))),
             // 1 · aura flare around the meditating body
             Positioned(left: 45, top: 270, child: Opacity(opacity: (.4 + .6 * flare) * (1 - dissolve),
                 child: Transform.scale(scale: 1 + .5 * flare, child: const RadialGlow(width: 300, height: 300,
@@ -470,10 +472,10 @@ class _JackpotView extends StatelessWidget {
                               boxShadow: [BoxShadow(color: Color(0xF2C9B8FF), blurRadius: 8, spreadRadius: 2)]))));
                 }),
             // 3 · the starry river and the soul orb crossing it
-            Positioned(left: 0, right: 0, top: 150, height: 90, child: Opacity(opacity: river, child: const DecoratedBox(decoration: BoxDecoration(
+            Positioned(left: 0, right: 0, top: 150, height: 90, child: Opacity(opacity: river, child: const Bleed.horizontal(child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                     colors: [Color(0x003A1E7A), Color(0xB39A6AE8), Color(0xE6EAD8FF), Color(0xB39A6AE8), Color(0x003A1E7A)],
-                    stops: [0, .3, .5, .7, 1]))))),
+                    stops: [0, .3, .5, .7, 1])))))),
             if (river > 0)
               for (var i = 0; i < 18; i++)
                 Positioned(left: ((i * 53 + s * 60) % 420) - 15, top: 160 + (i * 29 % 70).toDouble(), child: Opacity(opacity: river * (.4 + .6 * ((i % 3) / 2)),

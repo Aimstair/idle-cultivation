@@ -76,13 +76,15 @@ class ShopChrome {
   const ShopChrome(this.g, this.t, {required this.tab, required this.onTab, required this.onJade});
 
   /// Cloud Sea Peak, dimmed .6, the header band and the dark foot.
-  Widget backdrop() => Stack(children: [
-        Positioned.fill(child: KitImage(Art.bg('grounds/ground12_cloud_sea_peak'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-        const Positioned.fill(child: ColoredBox(color: Color(0x991E1016))),
-        const Positioned(left: 0, top: 0, width: 390, height: 150, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1])))),
-        const Positioned(left: 0, right: 0, bottom: 0, height: 150, child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xD91A0804)])))),
+  /// Full bleed past the stage on taller / wider phones (kit/bleed.dart).
+  Widget backdrop() => Stack(clipBehavior: Clip.none, children: [
+        const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+        Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground12_cloud_sea_peak'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+        const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x991E1016)))),
+        const Positioned(left: 0, top: 0, width: 390, height: 150, child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x8C100608), Color(0x00100608)], stops: [0, .55, 1]))))),
+        const Positioned(left: 0, right: 0, bottom: 0, height: 150, child: EdgeBand.bottom(outer: Color(0xD91A0804), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xD91A0804)]))))),
       ]);
 
   /// Back, the 宝阁 seal, "Shop 珍宝阁", Spirit Stones and Jade (+ opens the Jade tab).

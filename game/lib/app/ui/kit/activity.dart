@@ -7,6 +7,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'bleed.dart';
 import 'buttons.dart';
 import 'chips.dart';
 import 'motion.dart';
@@ -30,9 +31,10 @@ class ActivityTilesBar extends StatelessWidget {
 
   /// Children for the full-screen 390 x 844 Stack (bottom-anchored).
   List<Widget> positioned() => [
-        Positioned(left: 0, right: 0, bottom: 0, height: 118, child: const IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+        // the fade reaches the phone's sides and foot (bleed.dart)
+        Positioned(left: 0, right: 0, bottom: 0, height: 118, child: const IgnorePointer(child: EdgeBand.bottom(outer: K.rose3, child: DecoratedBox(decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                colors: [Color(0x001A0804), Color(0xD11A0804), K.rose3], stops: [0, .4, 1]))))),
+                colors: [Color(0x001A0804), Color(0xD11A0804), K.rose3], stops: [0, .4, 1])))))),
         Positioned(left: 0, bottom: 98, child: IgnorePointer(child: KitImage(Art.ui('hub/ledge_divider'), width: 390, height: 16))),
         // Battle
         Positioned(left: 22, bottom: 8, child: _side(TileKind.battle, battle, 'hub/act_battle', K.tileBattle, K.tileBattle,

@@ -23,6 +23,10 @@ abstract class AmbientHost {
 
   /// The shown background: map01..map08, dun01..dun03, tower.
   String get bgKey;
+
+  /// Stage units the phone shows beyond each side of the 390 px stage (ui/kit/bleed.dart): the mist and
+  /// the particles carry on into it.
+  double get bleedX;
 }
 
 const _w = 390.0, _h = 560.0, _tau = math.pi * 2;
@@ -266,8 +270,9 @@ class AmbientMist extends Component {
     final shift = (low ? 6.0 : 4.0) * t + host.scroll * (low ? .6 : .35);
     final alpha = _look.alpha * (low ? .7 : 1) * (.55 + .45 * _breath(t, low ? 20 : 14, low ? 2 : 0));
     _puff.color = Color.fromRGBO(0, 0, 0, alpha);
-    final first = ((shift - rx) / gap).floor();
-    for (var k = first; k * gap - shift < _w + rx * 1.3; k++) {
+    final bx = host.bleedX;
+    final first = ((shift - rx - bx) / gap).floor();
+    for (var k = first; k * gap - shift < _w + bx + rx * 1.3; k++) {
       final h1 = _hash(k.toDouble()), h2 = _hash(k + 31.7);
       final x = k * gap - shift;
       final y = cy + (h1 - .5) * (low ? 8 : 16) + 3 * math.sin(t * _tau / 19 + k);
@@ -313,8 +318,18 @@ class AmbientParticles extends Component {
   void render(Canvas canvas) {
     if (host.bgKey != _key) _build();
     final t = host.ambientT, scroll = host.scroll;
+    // past 40 px of side bleed (the wrap band) the swarm repeats one wrap width out, at the same density
+    final copies = host.bleedX > 40;
     for (final s in _swarms) {
       _draw(canvas, s, t, scroll);
+      if (copies) {
+        for (final dx in const [-_Swarm._wrapW, _Swarm._wrapW]) {
+          canvas.save();
+          canvas.translate(dx, 0);
+          _draw(canvas, s, t, scroll);
+          canvas.restore();
+        }
+      }
     }
   }
 

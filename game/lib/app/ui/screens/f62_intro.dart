@@ -89,12 +89,13 @@ class _F62IntroState extends State<F62Intro> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _next,
-      child: SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.hardEdge, children: [
+      child: SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: AnimatedSwitcher(duration: Duration(milliseconds: still ? 0 : 420), child: KeyedSubtree(key: ValueKey(frame), child: scene))),
         // subtitle band and the five dots (frame 4 keeps only the dots)
-        Positioned(left: 0, right: 0, bottom: 0, height: frame == 4 ? 60 : 150, child: IgnorePointer(child: Stack(children: [
-          const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter,
-                end: Alignment.bottomCenter, colors: [Color(0x000A0408), Color(0xE00A0408)], stops: [0, .4])))),
+        Positioned(left: 0, right: 0, bottom: 0, height: frame == 4 ? 60 : 150, child: IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
+          // out to the phone's sides and foot (kit/bleed.dart)
+          const Positioned.fill(child: EdgeBand.bottom(outer: Color(0xE00A0408), child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter,
+                end: Alignment.bottomCenter, colors: [Color(0x000A0408), Color(0xE00A0408)], stops: [0, .4]))))),
           if (frame < 4)
             Positioned(left: 24, right: 24, bottom: 44, child: Text(
               switch (frame) { 1 => t.inLine1, 2 => t.inLine2, _ => t.inPlace },
@@ -137,7 +138,7 @@ class _F62IntroState extends State<F62Intro> {
     final hero = 'hero_${female ? 'f' : 'm'}_golden_core';
     final hb = spriteRect(hero, const Rect.fromLTWH(45, 230, 300, 450));
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: CustomPaint(painter: _Frame1Bg())),
+      Positioned.fill(child: BleedPaint(_Frame1Bg())), // full bleed (kit/bleed.dart)
       Positioned(left: 15, top: 150, child: Looping(builder: (c, tm) {
         final k = Kf.wave(tm, 2.4);
         return Opacity(opacity: .7 + .3 * k, child: Transform.scale(scale: 1 + .06 * k, child: const RadialGlow(width: 360, height: 480,
@@ -171,7 +172,7 @@ class _F62IntroState extends State<F62Intro> {
     final hero = 'hero_${female ? 'f' : 'm'}_golden_core';
     final hb = spriteRect(hero, const Rect.fromLTWH(85, 430, 220, 330));
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: CustomPaint(painter: _Frame2Bg())),
+      Positioned.fill(child: BleedPaint(_Frame2Bg())), // full bleed (kit/bleed.dart)
       // the hero, a dark silhouette from behind, the gold aura shattering
       Positioned.fromRect(rect: hb, child: _glowSprite(Art.char(hero), hb.size, const Color(0xCCFFC850), 18,
           // CSS brightness(.18) sepia(1) saturate(3) hue-rotate(-20deg), composed
@@ -196,8 +197,9 @@ class _F62IntroState extends State<F62Intro> {
   Widget _frame3(L10n t, bool female) {
     final w = female ? 375 * 777 / 1448 : 176.0;
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: KitImage(Art.bg('grounds/ground00a_humble_hut'), fit: BoxFit.cover)),
-      const Positioned.fill(child: ColoredBox(color: Color(0x47281410))),
+      // full bleed (kit/bleed.dart)
+      Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground00a_humble_hut'), fit: BoxFit.cover))),
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x47281410)))),
       Positioned.fill(child: CustomPaint(painter: _Frame3Rays())),
       Positioned(left: 195 - w / 2, top: 270, width: w, height: 375, child: _glowSprite(
           Art.char('hero_${female ? 'f' : 'm'}_mortal_stand'), Size(w, 375), const Color(0x59FFE2AA), 10)),
@@ -214,7 +216,7 @@ class _F62IntroState extends State<F62Intro> {
   Widget _frame4(L10n t, bool female, bool still) {
     final w = female ? 275 * 985 / 1283 : 219.0;
     return Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: CustomPaint(painter: _Frame4Bg())),
+      Positioned.fill(child: BleedPaint(_Frame4Bg())), // full bleed (kit/bleed.dart)
       Positioned(left: 135, top: 150, child: Transform.rotate(angle: -5 * math.pi / 180, child: Container(
         width: 120,
         height: 120,
@@ -286,7 +288,8 @@ class _Frame1Bg extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     const r = Rect.fromLTWH(0, 0, 390, 844);
-    c.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+    // the sky fills the whole canvas (past the stage: the bleed, kit/bleed.dart); the hills run on past it
+    c.drawRect(r.inflate(600), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [Color(0xFF3A1020), Color(0xFFB8402A), Color(0xFFF0A040), Color(0xFFFFE0A0)], stops: [0, .4, .7, 1]).createShader(r));
     c.drawCircle(const Offset(195, 330), 190, Paint()..shader = const RadialGradient(colors: [Color(0xFFFFF8D0), Color(0xCCFFD060), Color(0x00FFB040)],
         stops: [0, .5, 1]).createShader(Rect.fromCircle(center: const Offset(195, 330), radius: 190)));
@@ -295,9 +298,9 @@ class _Frame1Bg extends CustomPainter {
       Offset(195, -40), Offset(60, -20), Offset(330, -20)]) {
       c.drawLine(const Offset(195, 330), e, ray);
     }
-    _fill(c, 'M0 620 Q60 540 120 600 Q180 520 250 590 Q310 540 390 600 V844 H0Z', Paint()..shader = const LinearGradient(
+    _fill(c, 'M-600 620 L0 620 Q60 540 120 600 Q180 520 250 590 Q310 540 390 600 L990 600 V1444 H-600Z', Paint()..shader = const LinearGradient(
         begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF5A2030), Color(0xFF2A0C18)]).createShader(const Rect.fromLTWH(0, 520, 390, 324)));
-    _fill(c, 'M0 700 Q80 640 160 690 Q240 630 320 680 Q360 660 390 690 V844 H0Z', Paint()..color = const Color(0xFF1A0810));
+    _fill(c, 'M-600 700 L0 700 Q80 640 160 690 Q240 630 320 680 Q360 660 390 690 L990 690 V1444 H-600Z', Paint()..color = const Color(0xFF1A0810));
     final dark = Paint()..color = const Color(0xFF140610);
     for (final d in const ['M40 760 c0 -14 10 -22 22 -22 c12 0 20 8 20 22 l6 20 h-54z', 'M290 752 c0 -16 10 -24 24 -24 c14 0 22 8 22 24 l8 26 h-62z',
       'M120 790 l60 -14 l70 10 l-10 12 h-120z', 'M240 800 l50 -10 l50 8 l-6 10 h-94z']) {
@@ -340,10 +343,10 @@ class _Frame2Bg extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     const r = Rect.fromLTWH(0, 0, 390, 844);
-    c.drawRect(r, Paint()..shader = const RadialGradient(center: Alignment(0, -.1), radius: .7 * 1.41,
+    c.drawRect(r.inflate(600), Paint()..shader = const RadialGradient(center: Alignment(0, -.1), radius: .7 * 1.41,
         colors: [Color(0xFF3A1628), Color(0xFF140810), Color(0xFF050204)], stops: [0, .6, 1]).createShader(r));
     final sh = Paint()..color = const Color(0xFF06030A);
-    _fill(c, 'M60 844 C40 640 90 440 170 330 C210 270 250 250 290 300 C330 360 360 520 350 844Z', sh);
+    _fill(c, 'M60 1444 L60 844 C40 640 90 440 170 330 C210 270 250 250 290 300 C330 360 360 520 350 844 L350 1444Z', sh);
     _fill(c, 'M150 330 C180 230 280 230 300 320 C280 300 190 300 150 330Z', sh);
     for (final o in const [Offset(206, 292), Offset(258, 286)]) {
       c.drawCircle(o, 16, Paint()..shader = const RadialGradient(colors: [Color(0xFFFFB0A0), Color(0xFFFF3A2A), Color(0x00FF3A2A)], stops: [0, .4, 1])
@@ -359,7 +362,7 @@ class _Frame2Bg extends CustomPainter {
     c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-60, 556, 300, 8), const Radius.circular(4)), Paint()..color = const Color(0xF2FFFFFF));
     c.restore();
     const cracks = ['M20 40 L130 250 L110 330 L190 470 L170 600 L250 844', 'M130 250 L220 190 L260 90 L300 20', 'M190 470 L300 420 L370 470',
-      'M110 330 L40 380 L0 470'];
+      'M110 330 L40 380 L0 470 L-90 520'];
     final glow = Paint()..color = const Color(0xE6FF3A2A)..style = PaintingStyle.stroke..strokeWidth = 8..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
     final red = Paint()..color = const Color(0xFFFF3A2A)..style = PaintingStyle.stroke..strokeWidth = 4..strokeCap = StrokeCap.round..strokeJoin = StrokeJoin.round;
     final hi = Paint()..color = const Color(0xCCFF8A6A)..style = PaintingStyle.stroke..strokeWidth = 1.5;
@@ -417,11 +420,11 @@ class _Frame4Bg extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     const r = Rect.fromLTWH(0, 0, 390, 844);
-    c.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+    c.drawRect(r.inflate(600), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [Color(0xFF2A1E4A), Color(0xFF8E7BC9), Color(0xFFE7A9B8), Color(0xFFFAD9B0)], stops: [0, .45, .7, 1]).createShader(r));
     c.drawCircle(const Offset(300, 120), 40, Paint()..color = const Color(0xE6FFF6DD));
-    _fill(c, 'M0 560 L0 500 Q40 460 80 490 Q130 420 180 480 Q230 440 280 470 Q330 420 390 470 V560Z', Paint()..color = const Color(0xCC7E6AAE));
-    _fill(c, 'M0 844 L0 580 Q60 540 120 580 Q200 520 280 570 Q340 540 390 580 V844Z', Paint()..shader = const LinearGradient(
+    _fill(c, 'M-600 560 L-600 500 L0 500 Q40 460 80 490 Q130 420 180 480 Q230 440 280 470 Q330 420 390 470 L990 470 V560Z', Paint()..color = const Color(0xCC7E6AAE));
+    _fill(c, 'M-600 1444 L-600 580 L0 580 Q60 540 120 580 Q200 520 280 570 Q340 540 390 580 L990 580 V1444Z', Paint()..shader = const LinearGradient(
         begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF5A4C86), Color(0xFF2E2450)]).createShader(const Rect.fromLTWH(0, 520, 390, 324)));
     c.drawCircle(const Offset(195, 600), 150, Paint()..shader = const RadialGradient(colors: [Color(0xE6FFE7A0), Color(0x00FFE7A0)])
         .createShader(Rect.fromCircle(center: const Offset(195, 600), radius: 150)));

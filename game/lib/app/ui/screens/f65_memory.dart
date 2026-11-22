@@ -48,7 +48,7 @@ class _F65MemoryState extends State<F65Memory> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: g,
         builder: (context, _) {
-          if (!g.ready) return const ColoredBox(color: K.page);
+          if (!g.ready) return const Bleed(child: ColoredBox(color: K.page));
           final t = L10n.of(context);
           final have = sim.memoriesRemembered, newest = sim.newestMemory;
           final open = _open ?? (widget.open != null && sim.memoryUnlocked(widget.open!) ? widget.open! : newest);
@@ -65,14 +65,15 @@ class _F65MemoryState extends State<F65Memory> {
             }
           }
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: K.page)),
-            Positioned.fill(child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover)),
-            const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0xA81A0E22)))),
-            const Positioned(left: 0, right: 0, top: 0, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+            Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground16_starlight_observatory'), fit: BoxFit.cover))),
+            const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0xA81A0E22))))),
+            const Positioned(left: 0, right: 0, top: 0, height: 150, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xEB100614), child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                    colors: [Color(0xEB100614), Color(0x8C100614), Color(0x00100614)], stops: [0, .55, 1]))))),
-            const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00100614), Color(0xE6100614)]))))),
+                    colors: [Color(0xEB100614), Color(0x8C100614), Color(0x00100614)], stops: [0, .55, 1])))))),
+            const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: IgnorePointer(child: EdgeBand.bottom(outer: Color(0xE6100614), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00100614), Color(0xE6100614)])))))),
             Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(children: [
               for (final (x, y, d) in const [(40.0, 120.0, 0.0), (330.0, 96.0, .7), (300.0, 200.0, 1.3), (70.0, 300.0, .4)])
                 Positioned(left: x, top: y, child: Builder(builder: (_) {

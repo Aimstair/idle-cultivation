@@ -47,9 +47,10 @@ class F02Train extends StatelessWidget {
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
         // ===== painted world: the Training Ground (breathing slowly, its light and particles: kit/ambient.dart)
-        Positioned.fill(child: GroundAmbience(ground.id, child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter))),
-        const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x801A0804), Color(0x001A0804)]))))),
+        // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+        Positioned.fill(child: Bleed(child: GroundAmbience(ground.id, child: KitImage(vm.trainArt, fit: BoxFit.cover, alignment: Alignment.topCenter)))),
+        const Positioned(left: 0, top: 0, width: 390, height: 150, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x801A0804), child: DecoratedBox(decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x801A0804), Color(0x001A0804)])))))),
 
         // ===== live VFX behind the cultivator: tempering aura, steam
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) {

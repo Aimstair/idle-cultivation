@@ -39,11 +39,14 @@ class _F12WorldState extends State<F12World> {
     return SizedBox(
       width: 390,
       height: 844,
-      child: ColoredBox(
-        color: K.page,
-        child: Stack(children: [
-          SingleChildScrollView(
+      child: Stack(clipBehavior: Clip.none, children: [
+          // full bleed (kit/bleed.dart): the map scrolls under the whole phone, its edges mirrored past the art
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+          Positioned.fill(child: BleedMapScroll(
             controller: _scroll,
+            height: 1688,
+            art: Art.bg('maps/world_mortal_plane'),
+            artHeight: 1688,
             child: SizedBox(width: 390, height: 1688, child: Stack(clipBehavior: Clip.none, children: [
               Positioned.fill(child: KitImage(Art.bg('maps/world_mortal_plane'), width: 390, height: 1688)),
               Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: MapTrail([
@@ -59,10 +62,10 @@ class _F12WorldState extends State<F12World> {
               Positioned(left: 0, right: 0, top: 822, child: Center(child: _chipDim(t.mpMoreRegions('$worldHiddenRegions')))),
               for (var r = worldRegions.length - 1; r >= 0; r--) ..._region(context, t, g, r, cur),
             ])),
-          ),
+          )),
           // header
-          const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+          const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBack)),
           Positioned(left: 86, top: 12, width: 218, height: 46, child: Semantics(label: t.mpPlane, child: Stack(clipBehavior: Clip.none, children: [
             Positioned(left: 0, right: 0, bottom: 0, height: 7, child: Container(decoration: BoxDecoration(
@@ -76,10 +79,9 @@ class _F12WorldState extends State<F12World> {
                 child: FrameBox(Frame.tab, width: 106, height: 40, padding: const EdgeInsets.only(bottom: 9), child: Center(child: St(t.mpImmortal, size: 13, color: K.dim))))),
           ]))),
           const Positioned(right: 12, top: 12, child: Seal('天路', size: 42, fontSize: 16)),
-          const Positioned(left: 0, right: 0, bottom: 0, height: 40, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0x731A0804)]))))),
+          const Positioned(left: 0, right: 0, bottom: 0, height: 40, child: IgnorePointer(child: EdgeBand.bottom(outer: Color(0x731A0804), child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0x731A0804)])))))),
         ]),
-      ),
     );
   }
 

@@ -120,11 +120,15 @@ class _F13RegionState extends State<F13Region> {
     return SizedBox(
       width: 390,
       height: 844,
-      child: ColoredBox(
-        color: K.page,
-        child: Stack(children: [
-          SingleChildScrollView(
+      child: Stack(clipBehavior: Clip.none, children: [
+          // full bleed (kit/bleed.dart): the map scrolls under the whole phone, its edges mirrored past the art
+          const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+          Positioned.fill(child: BleedMapScroll(
             controller: _scroll,
+            height: 1700,
+            art: Art.bg('maps/${r.art}'),
+            artHeight: 1688,
+            shade: dimmed ? const Color(0xA80E0814) : mapEdgeShade, // a filter dims the land beyond too
             child: SizedBox(width: 390, height: 1700, child: Stack(clipBehavior: Clip.none, children: [
               Positioned(left: 0, top: 0, width: 390, height: 1688, child: KitImage(Art.bg('maps/${r.art}'), width: 390, height: 1688)),
               // path beads
@@ -137,7 +141,7 @@ class _F13RegionState extends State<F13Region> {
               if (filter == MapFilter.battle) for (final p in places) if (p.kind == PlaceKind.map) ..._place(t, p, highlight: true, onlyIsland: true),
               for (final gd in lit) ..._bigPin(t, gd),
             ])),
-          ),
+          )),
           // fog over the storm eye, places further up (F14 keeps only the top puffs)
           if (dimmed)
             const Positioned(left: 0, right: 0, top: 0, height: 200, child: FogLayer([
@@ -155,8 +159,8 @@ class _F13RegionState extends State<F13Region> {
               child: _dimChip([const PictIcon(Pict.up, size: 10, color: K.muted), St.thin(_above().join(' · '), size: 10.5, color: K.muted)]),
             ))),
           // header
-          const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)]))))),
+          const Positioned(left: 0, right: 0, top: 0, height: 120, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackToPlane)),
           Positioned(left: 70, top: 10, width: 266, height: 44, child: Stack(clipBehavior: Clip.none, children: [
             RegionBanner(width: 266, height: 44, child: Padding(padding: const EdgeInsets.only(left: 16), child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -181,7 +185,6 @@ class _F13RegionState extends State<F13Region> {
           if (selMap != null && selGround == null) Positioned.fill(child: _islandSheet(t, selMap!)),
           if (selGround != null) Positioned.fill(child: _groundSheet(t, selGround!)),
         ]),
-      ),
     );
   }
 

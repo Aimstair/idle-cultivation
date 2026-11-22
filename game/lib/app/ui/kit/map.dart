@@ -5,6 +5,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'bleed.dart';
 import 'buttons.dart';
 import 'motion.dart';
 import 'text.dart';
@@ -244,24 +245,93 @@ class DarkBox extends StatelessWidget {
 }
 
 /// The rosewood sheet that slides up from the bottom of a map (F13/F14): `sheet_handle` on top and
-/// the `.sheet` gradient body with its inset gold line.
+/// the `.sheet` gradient body with its inset gold line. The body runs on to the phone's sides and foot
+/// (bleed.dart); its content keeps the board's 390 px.
 class MapSheet extends StatelessWidget {
   final double top, height;
   final Widget child;
   const MapSheet({super.key, required this.top, required this.height, required this.child});
   @override
-  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, children: [
-        Positioned(left: 0, right: 0, top: top, height: height, child: Container(
+  Widget build(BuildContext context) {
+    final b = StageBleed.of(context);
+    final rest = 844 + b.bottom - top - height; // phone left below the sheet's board height
+    return Stack(clipBehavior: Clip.none, children: [
+      Positioned(left: -b.left, right: -b.right, top: top, height: height + (rest > 0 ? rest : 0), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SizedBox(height: height, child: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose, K.rose3], stops: [0, .6, 1]),
             border: Border(top: BorderSide(color: K.rose, width: 2.5)),
             boxShadow: [BoxShadow(color: Color(0x8C000000), offset: Offset(0, -10), blurRadius: 30)],
           ),
           foregroundDecoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFD6A443), width: 2))),
-          child: child,
         )),
-        Positioned(left: 0, top: top - 24, child: IgnorePointer(child: KitImage(Art.ui('kit/controls/sheet_handle'), width: 390, height: 28))),
-      ]);
+        if (rest > 0) const Expanded(child: ColoredBox(color: K.rose3)),
+      ])),
+      Positioned(left: 0, right: 0, top: top, height: height, child: child),
+      Positioned(left: 0, top: top - 24, child: IgnorePointer(child: KitImage(Art.ui('kit/controls/sheet_handle'), width: 390, height: 28))),
+    ]);
+  }
+}
+
+/// Placed exactly over a map's art (390 x [height]), it carries the art on past the art's edges into
+/// the stage bleed (bleed.dart): the art mirrored at each edge (so it runs on without a seam) and
+/// shaded a little, to read as the land beyond the map. Sideways by the side bleed; [above] / [below]
+/// px past the top / bottom (0: none).
+class MapArtEdges extends StatelessWidget {
+  final String art;
+  final double height, above, below;
+  final Color shade;
+  const MapArtEdges(this.art, {super.key, required this.height, this.above = 0, this.below = 0, this.shade = mapEdgeShade});
+
+  @override
+  Widget build(BuildContext context) {
+    final bx = StageBleed.of(context).left;
+    Widget mirror(Alignment align, {required bool flipX}) => ClipRect(child: Stack(fit: StackFit.expand, children: [
+          Transform.flip(flipX: flipX, flipY: !flipX, child: OverflowBox(alignment: align, minWidth: 390, maxWidth: 390, minHeight: height, maxHeight: height,
+              child: KitImage(art, width: 390, height: height))),
+          ColoredBox(color: shade),
+        ]));
+    return IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
+      if (bx > 0) ...[
+        Positioned(left: -bx, top: 0, width: bx, height: height, child: mirror(Alignment.centerLeft, flipX: true)),
+        Positioned(left: 390, top: 0, width: bx, height: height, child: mirror(Alignment.centerRight, flipX: true)),
+      ],
+      if (above > 0) Positioned(left: 0, top: -above, width: 390, height: above, child: mirror(Alignment.topCenter, flipX: false)),
+      if (below > 0) Positioned(left: 0, top: height, width: 390, height: below, child: mirror(Alignment.bottomCenter, flipX: false)),
+    ]));
+  }
+}
+
+/// The shade over a map's mirrored edges ([MapArtEdges]).
+const mapEdgeShade = Color(0x4D0E0814);
+
+/// A map that scrolls vertically ([child]: the art and its markers, 390 x [height]; the art itself
+/// [art], 390 x [artHeight]) and fills the stage bleed (bleed.dart): the scroll view reaches past the
+/// stage on every side while the map keeps its stage positions (same offsets and scroll extent), so a
+/// taller phone shows more map above and below, and past the art's edges [MapArtEdges] carries it on.
+class BleedMapScroll extends StatelessWidget {
+  final ScrollController controller;
+  final double height, artHeight;
+  final String art;
+  final Color shade;
+  final Widget child;
+  const BleedMapScroll({super.key, required this.controller, required this.height, required this.art, required this.artHeight,
+      this.shade = mapEdgeShade, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final b = StageBleed.of(context);
+    return Stack(clipBehavior: Clip.none, children: [
+      Positioned(left: -b.left, right: -b.right, top: -b.top, bottom: -b.bottom, child: SingleChildScrollView(
+        controller: controller,
+        child: SizedBox(width: 390 + b.horizontal, height: height + b.vertical, child: Stack(clipBehavior: Clip.none, children: [
+          Positioned(left: b.left, top: b.top, width: 390, height: artHeight,
+              child: MapArtEdges(art, height: artHeight, above: b.top, below: b.bottom + height - artHeight, shade: shade)),
+          Positioned(left: b.left, top: b.top, width: 390, height: height, child: child),
+        ])),
+      )),
+    ]);
+  }
 }
 
 enum TrailTone { gold, dim, grey }

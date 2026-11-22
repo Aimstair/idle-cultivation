@@ -63,7 +63,7 @@ class F66Menu extends StatelessWidget {
     ];
 
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-      Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _close, child: const ColoredBox(color: Color(0xB3100608)))),
+      Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _close, child: const Bleed(child: ColoredBox(color: Color(0xB3100608))))), // the whole phone (kit/bleed.dart)
       // the fan that opened this, lit above the dim
       Positioned(left: 316, top: 3, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
           child: const RadialGlow(width: 70, height: 70, colors: [Color(0xE6FFE08A), Color(0x00FFE08A)]))))),

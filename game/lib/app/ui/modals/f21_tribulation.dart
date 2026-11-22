@@ -63,20 +63,21 @@ class _F21State extends State<F21Tribulation> {
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
+        // full bleed (kit/bleed.dart)
         Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {},
-            child: KitImage(Art.bg('grounds/ground06_thunderstruck_summit'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
-        const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x61140A1E)))),
+            child: Bleed(child: KitImage(Art.bg('grounds/ground06_thunderstruck_summit'), fit: BoxFit.cover, alignment: Alignment.topCenter)))),
+        const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0x61140A1E))))),
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) {
           // @keyframes flash (7 s): 90% .35, 94% .5
           final k = Kf.phase(tm, 7) * 100;
           final op = k < 88 ? 0.0 : k < 90 ? .35 * (k - 88) / 2 : k < 92 ? .35 * (92 - k) / 2 : k < 94 ? .5 * (k - 92) / 2 : k < 96 ? .5 * (96 - k) / 2 : 0.0;
-          return Stack(children: [
-            Positioned.fill(child: Opacity(opacity: op, child: const ColoredBox(color: Color(0xFFEDE6FF)))),
+          return Stack(clipBehavior: Clip.none, children: [
+            Positioned.fill(child: Opacity(opacity: op, child: const Bleed(child: ColoredBox(color: Color(0xFFEDE6FF))))),
             ...rainStreaks(tm, const [(30, 80, 0), (90, 40, .4), (300, 60, .2), (350, 30, .7), (200, 20, .9), (250, 90, .55)], 1.1, 340, 26),
           ]);
         }))),
-        const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
+        const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
 
         // header
         backAt(() => closeModal(g, widget.e), t.mBack),

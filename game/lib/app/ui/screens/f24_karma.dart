@@ -90,19 +90,20 @@ class _F24KarmaState extends State<F24Karma> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: g,
         builder: (context, _) {
-          if (!g.ready) return const ColoredBox(color: K.page);
+          if (!g.ready) return const Bleed(child: ColoredBox(color: K.page));
           final t = L10n.of(context);
           final km = g.state.km;
           final p = perkById(sel);
           final rk = sim.rebirthKarma;
           return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned.fill(child: ColoredBox(color: K.page)),
-            Positioned.fill(child: KitImage(Art.bg('grounds/ground10_yin_spirit_altar'), fit: BoxFit.cover, alignment: Alignment.topCenter)),
-            const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x8F140A22)))),
-            const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(
-                center: Alignment(0, -.4), radius: .95, colors: [Color(0x479A6AE8), Color(0x1F3A1E7A), Color(0x00140A22)], stops: [0, .45, .7]))))),
-            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
+            // full bleed (kit/bleed.dart)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+            Positioned.fill(child: Bleed(child: KitImage(Art.bg('grounds/ground10_yin_spirit_altar'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
+            const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0x8F140A22))))),
+            const Positioned.fill(child: IgnorePointer(child: BleedGradient(RadialGradient(
+                center: Alignment(0, -.4), radius: .95, colors: [Color(0x479A6AE8), Color(0x1F3A1E7A), Color(0x00140A22)], stops: [0, .45, .7])))),
+            const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
             const Positioned.fill(child: MoteLayer([Mote.violet(40, 760, 0), Mote.violet(340, 740, 1.8), Mote.violet(200, 800, 3.4)], period: 5)),
             // header
             ...lifeHeader(context, g, seal: '因果', title: t.kmTitle, backLabel: t.lfBack, titleSize: 20),

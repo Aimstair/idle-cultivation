@@ -88,9 +88,10 @@ class F22TribulationFight extends StatelessWidget {
       width: 390,
       height: 844,
       child: Stack(clipBehavior: Clip.none, children: [
+        // full bleed (kit/bleed.dart)
         Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {},
-            child: KitImage(Art.bg('grounds/ground06_thunderstruck_summit'), fit: BoxFit.cover, alignment: Alignment.topCenter))),
-        const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x80100820)))),
+            child: Bleed(child: KitImage(Art.bg('grounds/ground06_thunderstruck_summit'), fit: BoxFit.cover, alignment: Alignment.topCenter)))),
+        const Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: Color(0x80100820))))),
         Positioned.fill(child: IgnorePointer(child: Looping(builder: (c, tm) => Stack(children: [
               ...rainStreaks(tm, const [(24, 60, 0), (70, 30, .3), (330, 50, .15), (360, 90, .6), (40, 300, .45), (350, 330, .8)], .9, 360, 30),
             ])))),
@@ -120,10 +121,10 @@ class F22TribulationFight extends StatelessWidget {
         Positioned(left: 236, top: 560, child: IgnorePointer(child: Transform.flip(flipX: true,
             child: KitImage(Art.ui('kit/vfx/fx_smoke'), width: 70, height: 70, opacity: .45)))),
         // whiteout + vignette
-        Positioned.fill(child: IgnorePointer(child: Opacity(opacity: landing ? _whiteOp(k) : .18, child: const DecoratedBox(decoration: BoxDecoration(
-            gradient: RadialGradient(center: Alignment(0, -.2), radius: .9, colors: [Color(0xF2ECE4FF), Color(0x40ECE4FF), Color(0x00ECE4FF)], stops: [0, .4, .7])))))),
-        const Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-            gradient: RadialGradient(center: Alignment(0, -.1), radius: .95, colors: [Color(0x00000000), Color(0x00000000), Color(0xBF0A0414)], stops: [0, .4, 1]))))),
+        Positioned.fill(child: IgnorePointer(child: Opacity(opacity: landing ? _whiteOp(k) : .18, child: const BleedGradient(
+            RadialGradient(center: Alignment(0, -.2), radius: .9, colors: [Color(0xF2ECE4FF), Color(0x40ECE4FF), Color(0x00ECE4FF)], stops: [0, .4, .7]))))),
+        const Positioned.fill(child: IgnorePointer(child: BleedGradient(
+            RadialGradient(center: Alignment(0, -.1), radius: .95, colors: [Color(0x00000000), Color(0x00000000), Color(0xBF0A0414)], stops: [0, .4, 1])))),
 
         // the cultivator braces
         const Positioned(left: 118, top: 596, child: IgnorePointer(child: RadialGlow(width: 154, height: 18, colors: [Color(0xBF0A0414), Color(0x000A0414)]))),

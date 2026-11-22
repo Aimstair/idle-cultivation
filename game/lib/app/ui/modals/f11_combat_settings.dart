@@ -29,7 +29,7 @@ class F11CombatSettings extends StatelessWidget {
     final ap = sim.activePet;
     final healer = ap != null && petDef(ap.id)!.assist.kind == 'heal' ? ap : null; // the active healer pet (sim/pets.dart)
     return Stack(children: [
-      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(onClose, 'ui_close'), child: const ColoredBox(color: K.modalDim))),
+      Positioned.fill(child: GestureDetector(onTap: () => KitSound.tap(onClose, 'ui_close'), child: const Bleed(child: ColoredBox(color: K.modalDim)))),
       Positioned(left: 12, right: 12, top: 104, child: Semantics(
         scopesRoute: true,
         explicitChildNodes: true,

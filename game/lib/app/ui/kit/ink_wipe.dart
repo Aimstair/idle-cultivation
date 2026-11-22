@@ -6,6 +6,7 @@
 
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
+import 'bleed.dart';
 import 'seals.dart';
 import 'text.dart';
 import 'tokens.dart';
@@ -23,8 +24,9 @@ class InkWipe extends StatelessWidget {
     // the seal shows while the ink is (nearly) over the whole screen
     final p = progress;
     final show = p < .8 ? 0.0 : p < 1 ? (p - .8) / .2 : p < 1.25 ? 1 - (p - 1) / .25 : 0.0;
-    return IgnorePointer(child: Stack(children: [
-      Positioned.fill(child: CustomPaint(painter: InkWipePainter(p, fromRight: fromRight))),
+    return IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
+      // the ink covers the whole phone (bleed.dart)
+      Positioned.fill(child: Bleed(child: CustomPaint(painter: InkWipePainter(p, fromRight: fromRight)))),
       if (seal != null && show > 0)
         Positioned.fill(child: Opacity(opacity: show.clamp(0.0, 1.0), child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
           Transform.scale(scale: 1.12 - .12 * show, child: Seal(seal!, size: 64, fontSize: 30, angle: -8)),

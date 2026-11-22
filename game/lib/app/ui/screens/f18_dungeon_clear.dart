@@ -23,20 +23,20 @@ class F18DungeonClear extends StatelessWidget {
     final t = L10n.of(context);
     return ListenableBuilder(listenable: g, builder: (context, _) {
       final r = ClearVm.of(g, t);
-      if (r == null) return const SizedBox(width: 390, height: 844, child: ColoredBox(color: K.page));
+      if (r == null) return const SizedBox(width: 390, height: 844, child: Bleed(child: ColoredBox(color: K.page)));
       final live = r.dungeonId != null;
       final entriesLeft = live ? g.sim.dungeonEntriesLeft(r.dungeonId!) : 1;
       return SizedBox(
         width: 390,
         height: 844,
-        child: ColoredBox(
-          color: K.page,
-          child: Stack(clipBehavior: Clip.none, children: [
+        child: Stack(clipBehavior: Clip.none, children: [
+            // full bleed (kit/bleed.dart); the 1176 x 844 layers centred on the stage (cover)
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
             for (final layer in ['far', 'mid', 'near'])
-              Positioned(left: -393, top: 0, width: 1176, height: 844, child: KitImage(Art.bg('battle/${r.bg}_$layer'), width: 1176, height: 844)),
-            const Positioned.fill(child: ColoredBox(color: Color(0x851E1016))),
-            const Positioned(left: 0, right: 0, top: 0, height: 96, child: DecoratedBox(decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))),
+              Positioned.fill(child: Bleed(child: KitImage(Art.bg('battle/${r.bg}_$layer'), fit: BoxFit.cover))),
+            const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0x851E1016)))),
+            const Positioned(left: 0, right: 0, top: 0, height: 96, child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)]))))),
             // the treasure glow
             if (r.won) ...[
               Positioned(left: 35, top: 40, child: IgnorePointer(child: Looping(builder: (c, tm) {
@@ -184,7 +184,6 @@ class F18DungeonClear extends StatelessWidget {
               child: St(t.dnBackToDungeons, size: 14, color: K.goldEdge),
             )),
           ]),
-        ),
       );
     });
   }

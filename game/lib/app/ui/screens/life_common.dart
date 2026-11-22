@@ -24,16 +24,17 @@ abstract final class LifeRoutes {
 List<Widget> lifeBackdrop(String bg, {Color dim = const Color(0x9E1E1016), double hband = 130, double bband = 170,
         Alignment align = Alignment.topCenter}) =>
     [
-      const Positioned.fill(child: ColoredBox(color: K.page)),
-      Positioned.fill(child: KitImage(Art.bg(bg), fit: BoxFit.cover, alignment: align)),
-      Positioned.fill(child: IgnorePointer(child: ColoredBox(color: dim))),
-      Positioned(left: 0, right: 0, top: 0, height: hband, child: const IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
+      // full bleed past the stage on taller / wider phones (kit/bleed.dart)
+      const Positioned.fill(child: Bleed(child: ColoredBox(color: K.page))),
+      Positioned.fill(child: Bleed(child: KitImage(Art.bg(bg), fit: BoxFit.cover, alignment: align))),
+      Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(color: dim)))),
+      Positioned(left: 0, right: 0, top: 0, height: hband, child: const IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .55, 1]))))),
-      Positioned(left: 0, right: 0, bottom: 0, height: bband, child: const IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xE01A0804)]))))),
+              colors: [Color(0xE6100608), Color(0x80100608), Color(0x00100608)], stops: [0, .55, 1])))))),
+      Positioned(left: 0, right: 0, bottom: 0, height: bband, child: const IgnorePointer(child: EdgeBand.bottom(outer: Color(0xE01A0804), child: DecoratedBox(decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x001A0804), Color(0xE01A0804)])))))),
       // a faint drift of motes behind the content (kit/ambient.dart)
-      const Positioned.fill(child: AmbientMotes()),
+      const Positioned.fill(child: Bleed(child: AmbientMotes())),
     ];
 
 /// Back button, seal and title at the boards' header positions.
