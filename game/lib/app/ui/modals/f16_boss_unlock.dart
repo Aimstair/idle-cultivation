@@ -142,7 +142,7 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
             boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 2.5), BoxShadow(color: K.shadow50, offset: Offset(0, 5), spreadRadius: 2.5)]),
         child: ClipOval(child: Stack(clipBehavior: Clip.hardEdge, children: [
           const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(colors: [Color(0xFF2E4A8A), Color(0xFF0E1A3A)])))),
-          Positioned.fromRect(rect: portraitCrop(boss.sprite, 96).translate(-4, -4), child: KitImage(Art.char(boss.sprite), filter: grayBright(.9, .6))),
+          Positioned.fromRect(rect: portraitCrop(MonsterArt.sprite(boss), 96).translate(-4, -4), child: KitImage(MonsterArt.path(boss), filter: grayBright(.9, .6))),
         ])),
       )),
       if (beat1) Positioned(left: lair.dx - 55, top: lair.dy - 55, child: const CustomPaint(size: Size(110, 110), painter: _Cracks())),

@@ -145,7 +145,7 @@ class ToastCenter {
     'loot': (ToastTier.progress, '寶'), 'forge': (ToastTier.progress, '鍛'),
     // setbacks (muted seal)
     'injury': (ToastTier.setback, '傷'), 'btFail': (ToastTier.setback, '破'), 'defeat': (ToastTier.setback, '敗'),
-    'fallback': (ToastTier.setback, '退'), 'bagFull': (ToastTier.setback, '滿'),
+    'fallback': (ToastTier.setback, '退'), 'bagFull': (ToastTier.setback, '滿'), 'upkeep': (ToastTier.setback, '退'),
     'error': (ToastTier.setback, '缺'), // f33 / f34 'not enough'
     // info
     'tribulation': (ToastTier.info, '劫'), 'fieldsReady': (ToastTier.info, '田'), 'event': (ToastTier.info, '慶'),

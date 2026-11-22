@@ -177,7 +177,7 @@ class _F15StageState extends State<F15Stage> {
           child: ClipOval(child: Stack(clipBehavior: Clip.hardEdge, children: [
             const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: Alignment(0, -.3), radius: .8,
                 colors: [Color(0xFF2E4A8A), Color(0xFF0E1A3A)])))),
-            Positioned.fromRect(rect: portraitCrop(boss.sprite, 96).translate(-4, -4), child: KitImage(Art.char(boss.sprite),
+            Positioned.fromRect(rect: portraitCrop(MonsterArt.sprite(boss), 96).translate(-4, -4), child: KitImage(MonsterArt.path(boss),
                 filter: beaten ? grayBright(.9, .6) : null)),
             if (!open) const Positioned.fill(child: ColoredBox(color: Color(0x6B0A0612))),
             Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: K.goldEdge, width: 2)))),
@@ -411,8 +411,8 @@ class _F15StageState extends State<F15Stage> {
       padding: const EdgeInsets.fromLTRB(3, 0, 8, 0),
       decoration: BoxDecoration(color: const Color(0x991A0804), borderRadius: BorderRadius.circular(12), border: Border.all(color: K.roseRim, width: 1.5)),
       child: Row(children: [
-        SizedBox(width: 30, height: 21, child: OverflowBox(maxHeight: 30, maxWidth: 30, child: CropCircle(img: Art.char(mon.sprite), size: 30,
-            imgRect: portraitCrop(mon.sprite, 30), border: 1.5, ring: elemDiscColor(mon.element), ringWidth: 1))),
+        SizedBox(width: 30, height: 21, child: OverflowBox(maxHeight: 30, maxWidth: 30, child: CropCircle(img: MonsterArt.path(mon), size: 30,
+            imgRect: portraitCrop(MonsterArt.sprite(mon), 30), border: 1.5, ring: elemDiscColor(mon.element), ringWidth: 1))),
         const SizedBox(width: 6),
         Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St.thin(mon.name, size: 11.5))),
         const SizedBox(width: 4),

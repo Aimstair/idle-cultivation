@@ -10,6 +10,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/art.dart';
+import '../kit/monster_art.dart';
 import '../kit/tokens.dart';
 import 'm1_fixture.dart';
 import 'portraits.dart';
@@ -159,9 +160,9 @@ class BattleVm {
   }
 
   /// Boss disc crop of the portrait (F11: hawk 90 x 137 at -7, -41 in the 32 px disc).
-  Rect bossCrop(double size) => portraitCrop(monsters[map.boss]!.sprite, size);
+  Rect bossCrop(double size) => portraitCrop(MonsterArt.sprite(monsters[map.boss]!), size);
 
-  String get bossSprite => Art.char(monsters[map.boss]!.sprite);
+  String get bossSprite => MonsterArt.path(monsters[map.boss]!);
   String get bossName => monsters[map.boss]!.name;
 
   // ------------------------------------------------------------------ fighters

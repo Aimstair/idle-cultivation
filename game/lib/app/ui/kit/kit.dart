@@ -18,6 +18,7 @@ export 'hero_image.dart';
 export 'hub_bar.dart';
 export 'ink_wipe.dart';
 export 'map.dart';
+export 'monster_art.dart';
 export 'motion.dart';
 export 'panels.dart';
 export 'plaque.dart';

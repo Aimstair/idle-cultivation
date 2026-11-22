@@ -77,7 +77,7 @@ class _F13RegionState extends State<F13Region> {
 
   bool _placeOpen(Place p) => switch (p.kind) {
         PlaceKind.map => sim.mapUnlocked(p.map),
-        PlaceKind.dungeon => p.dungeon == 'd1' ? sim.dungeonUnlocked('d1') : vm.m2Shown(),
+        PlaceKind.dungeon => sim.dungeonUnlocked(p.dungeon!) || (p.dungeon == 'd2' && vm.m2Shown()),
         PlaceKind.tower => sim.towerUnlocked || vm.m2Shown(), // Trial Tower (GC 1, sim/tower.dart)
       };
 
@@ -93,11 +93,14 @@ class _F13RegionState extends State<F13Region> {
           selMap = selMap == p.map ? null : p.map;
         });
       case PlaceKind.dungeon:
-        if (p.dungeon == 'd1' && sim.dungeonUnlocked('d1') || vm.m2Shown()) {
+        if (_placeOpen(p)) {
           g.audio.sfx('ui_tap');
           context.push('/dungeons');
+        } else if (unbuiltDungeons.containsKey(p.dungeon)) {
+          soon(context, g, dungeonPlaceName(p.dungeon!));
         } else {
-          soon(context, g, p.dungeon == 'd1' ? d1.name : M2Place.tombName);
+          // a built dungeon still sealed: its realm and the gate tier of the one before it (F17 conditions)
+          g.act((sm) => sm.notice('info', sm.dungeonLockReason(p.dungeon!) ?? '', {'tone': 'error'}), sfx: 'ui_error');
         }
       case PlaceKind.tower:
         if (sim.towerUnlocked) {
@@ -208,7 +211,7 @@ class _F13RegionState extends State<F13Region> {
 
   String _placeName(Place p, {bool short = false}) => switch (p.kind) {
         PlaceKind.map => maps[p.map].name,
-        PlaceKind.dungeon => p.dungeon == 'd1' ? d1.name : (short ? M2Place.tombShort : M2Place.tombName),
+        PlaceKind.dungeon => dungeonPlaceName(p.dungeon!, short: short),
         PlaceKind.tower => M2Place.towerName,
       };
 
@@ -218,13 +221,14 @@ class _F13RegionState extends State<F13Region> {
       final n = places.where((p) => p.kind == PlaceKind.map && vm.groundOf(p.map)?.kind == k).length;
       return (k == 'meditate' ? t.mpSitesHere('$n') : t.mpGroundsHere('$n')).toUpperCase();
     }
-    final band = r.band.split('–').map((id) => realms.firstWhere((x) => x.id == id, orElse: () => realms.first).name).join(' – ');
+    final band = r.band.split('–').map((id) => realmNameOf(Balance.realmIds.indexOf(id))).join(' – ');
     final nMaps = places.where((p) => p.kind == PlaceKind.map).length;
     return [
       band,
       t.mpMapsCount('$nMaps'),
       for (final p in places)
-        if (p.kind == PlaceKind.dungeon) p.dungeon == 'd1' ? t.mpCave : t.mpTomb,
+        if (p.kind == PlaceKind.dungeon)
+          switch (p.dungeon) { 'd1' => t.mpCave, 'd2' => t.mpTomb, 'd3' => t.mpValley, 'd4' => t.mpGarden, _ => t.mpLabyrinth },
       if (places.any((p) => p.kind == PlaceKind.tower)) t.mpTower,
     ].join(' · ').toUpperCase();
   }
@@ -362,7 +366,10 @@ class _F13RegionState extends State<F13Region> {
             ? t.mpIslandLocked(m.name, elemNames[m.element]!, vm.rangeChip(m), lock)
             : t.mpIsland(m.name, elemNames[m.element]!, vm.rangeChip(m), '${vm.frontier(p.map).clamp(0, 2) + 1}');
       case PlaceKind.dungeon:
-        return p.dungeon == 'd1' ? t.mpDungeonLabel(d1.name, '${sim.dungeonEntriesLeft('d1')}', '$dungeonFreeEntries') : t.mpComingSoonLabel(M2Place.tombName);
+        final id = p.dungeon!;
+        return unbuiltDungeons.containsKey(id)
+            ? t.mpComingSoonLabel(dungeonPlaceName(id))
+            : t.mpDungeonLabel(dungeonPlaceName(id), '${sim.dungeonEntriesLeft(id)}', '$dungeonFreeEntries');
       case PlaceKind.tower:
         return '${M2Place.towerName}, ${t.mpTowerFloor('${sim.towerFloorNow}')}';
     }
@@ -382,9 +389,12 @@ class _F13RegionState extends State<F13Region> {
         final txt = sim.bossClearedOn(i) ? t.mpBossDefeated : f >= 3 ? t.bvBossAwaits : t.mpZoneProgress('${f + 1}', '${sim.winsOn(i)[f]}', '$winsToClear');
         return MapSub(padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 2.5), children: [Beads(sim.zonesCleared(i)), St.thin(txt, size: 10.5, color: K.goldEdge)]);
       case PlaceKind.dungeon:
-        final txt = p.dungeon == 'd1'
-            ? t.mpDungeonEntries('${sim.dungeonEntriesLeft('d1')}', '$dungeonFreeEntries')
-            : vm.m2Shown() ? t.mpDungeonEntries('3', '3') : t.mpComingSoon;
+        final id = p.dungeon!;
+        final txt = unbuiltDungeons.containsKey(id)
+            ? t.mpComingSoon
+            : open
+                ? t.mpDungeonEntries('${sim.dungeonEntriesLeft(id)}', '$dungeonFreeEntries')
+                : (sim.dungeonLockReason(id) ?? t.mpComingSoon);
         return MapSub(children: [KitImage(Art.ui('kit/map/node_dungeon'), width: 14, height: 14), St.thin(txt, size: 10.5, color: K.muted)]);
       case PlaceKind.tower:
         return MapSub(children: [KitImage(Art.ui('kit/map/node_tower'), width: 14, height: 14),
@@ -500,7 +510,7 @@ class _F13RegionState extends State<F13Region> {
           ]),
           const SizedBox(height: 7),
           Row(children: [
-            CropCircle(img: Art.char(boss.sprite), size: 28, imgRect: portraitCrop(boss.sprite, 28)),
+            CropCircle(img: MonsterArt.path(boss), size: 28, imgRect: portraitCrop(MonsterArt.sprite(boss), 28)),
             const SizedBox(width: 7),
             Flexible(child: Text.rich(TextSpan(style: nunito(11.5, color: K.muted, height: 1.2), children: [
               TextSpan(text: '${t.mpBoss} '),

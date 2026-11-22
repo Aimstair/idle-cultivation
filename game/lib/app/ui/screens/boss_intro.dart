@@ -47,7 +47,7 @@ class BossIntroLayer extends StatelessWidget {
     final title = b.dungeon ? t.biGuardianOf(b.place) : t.biBossOf(b.place);
     // the boss, larger than on the stage, feet on y 470
     final h = (m.height * 1.35).clamp(190.0, 290.0);
-    final img = Art.char(m.sprite);
+    final img = MonsterArt.path(m);
     final scale = 1.12 - .12 * Kf.easeOut(rise);
     final dy = 18 * (1 - Kf.easeOut(rise));
     Widget sprite(Widget child) => Positioned(left: 15, width: 360, top: 470 - h + dy, height: h,

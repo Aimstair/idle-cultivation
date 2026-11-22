@@ -9333,6 +9333,24 @@ abstract class L10n {
   /// **'Tomb'**
   String get mpTomb;
 
+  /// Region subtitle part (D3 Beast Valley)
+  ///
+  /// In en, this message translates to:
+  /// **'Valley'**
+  String get mpValley;
+
+  /// Region subtitle part (D4 Herb King's Garden, not built yet)
+  ///
+  /// In en, this message translates to:
+  /// **'Garden'**
+  String get mpGarden;
+
+  /// Region subtitle part (D5 Void Labyrinth, not built yet)
+  ///
+  /// In en, this message translates to:
+  /// **'Labyrinth'**
+  String get mpLabyrinth;
+
   /// Region subtitle part
   ///
   /// In en, this message translates to:
@@ -9962,6 +9980,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Tomb Tier II cleared'**
   String get dnCondTomb;
+
+  /// F17 Ancient Tomb of Sword Saints condition (Spirit Vein Cave tier)
+  ///
+  /// In en, this message translates to:
+  /// **'Cave Tier {tier} cleared'**
+  String dnCondCave(String tier);
+
+  /// F17 locked Tomb loot teaser
+  ///
+  /// In en, this message translates to:
+  /// **'Flying Sword {pct}%'**
+  String dnFlyingChance(String pct);
+
+  /// F17 Beast Valley gimmick line (Beast Mother)
+  ///
+  /// In en, this message translates to:
+  /// **'Calls cubs every 15 s · fury per cub'**
+  String get dnD3Desc;
+
+  /// F17 loot slot title (D2 random manual)
+  ///
+  /// In en, this message translates to:
+  /// **'Technique manual'**
+  String get dnTechniqueManual;
 
   /// F17 condition
   ///

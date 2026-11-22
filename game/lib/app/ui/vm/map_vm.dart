@@ -23,25 +23,43 @@ class WorldRegion {
   const WorldRegion(this.n, this.name, this.band, this.seal, this.sealArt, this.at, this.bannerW);
 }
 
-/// Regions 1-3 are in the core (content/maps.dart `regions`); region 4 is the next, locked one
-/// (00-Registry §3b: Ghost Mist Wilds · NS).
+/// Regions 1-6 are in the core (content/maps.dart `regions`, v1.0 tops out at Void Breaking); region 7
+/// is the next, locked one past them (00-Registry §3b: Sword Tomb Abyss · MA, M3). Centres from
+/// MAPSCREENS-BRIEF §1.
 const worldRegions = <WorldRegion>[
   WorldRegion(1, 'Mortal Valley', 'MO–QS', '开脉', 'kit/status/seal_01_mo', Offset(200, 1540), 184),
   WorldRegion(2, 'Azure Lake Province', 'FE', '筑基', 'kit/status/seal_04_fe', Offset(120, 1330), 212),
   WorldRegion(3, 'Thunder Spine Mountains', 'GC', '金丹', 'kit/status/seal_05_gc', Offset(270, 1120), 234),
   WorldRegion(4, 'Ghost Mist Wilds', 'NS', '元婴', 'kit/status/seal_06_ns', Offset(110, 910), 196),
+  WorldRegion(5, 'Sky Bridge Heights', 'SF', '化神', 'kit/status/seal_07_sf', Offset(280, 700), 206),
+  WorldRegion(6, 'Shattered Void Expanse', 'VB', '破虚', 'kit/status/seal_08_vb', Offset(120, 490), 232),
+  WorldRegion(7, 'Sword Tomb Abyss', 'MA', '大乘', 'kit/status/seal_09_ma', Offset(270, 300), 206),
 ];
 
-/// The trail between region centres (board F12 path data, in scroll units).
+/// The trail between region centres (board F12 path data, in scroll units; regions 5-7 follow the
+/// board's S-curve between the brief's centres).
 const worldTrail = <String>[
   'M196 1620 C212 1582 206 1556 200 1540',
   'M200 1540 C180 1490 118 1410 120 1330',
   'M120 1330 C122 1250 268 1200 270 1120',
   'M270 1120 C272 1040 112 990 110 910',
+  'M110 910 C108 830 278 780 280 700',
+  'M280 700 C282 620 118 570 120 490',
+  'M120 490 C122 410 268 380 270 300',
 ];
 
-/// Mortal Plane regions beyond region 4 still hidden in clouds (00-Registry §3b: 8 regions).
-const worldHiddenRegions = 4;
+/// The Mortal Plane has 8 regions (00-Registry §3b).
+const worldRegionCount = 8;
+
+/// The highest region shown on the World map: the one after the last open region (the rest sit in
+/// clouds above it, "Regions above your next one stay hidden in clouds").
+int worldShownMax(bool Function(int r) unlocked) {
+  var last = 0;
+  for (var r = 0; r < worldRegions.length; r++) {
+    if (unlocked(r)) last = r;
+  }
+  return math.min(worldRegions.length - 1, last + 1);
+}
 
 // ------------------------------------------------------------------ region (F13 / F14)
 
@@ -71,6 +89,9 @@ const regionPlaces = <List<Place>>[
   [Place.map(0, 0), Place.map(1, 1)],
   [Place.map(2, 0), Place.dungeon('d1', 1), Place.map(3, 2), Place.map(4, 3)],
   [Place.map(5, 0), Place.dungeon('d2', 1), Place.map(6, 2), Place.tower(3), Place.map(7, 4)],
+  [Place.map(8, 0), Place.dungeon('d3', 1), Place.map(9, 2), Place.map(10, 3)],
+  [Place.map(11, 0), Place.dungeon('d4', 1), Place.map(12, 2), Place.map(13, 3)],
+  [Place.map(14, 0), Place.dungeon('d5', 1), Place.map(15, 2), Place.map(16, 3)],
 ];
 
 /// Where a map's Cultivation Ground pin sits relative to its island (F13: Thunderstruck Summit
@@ -79,7 +100,20 @@ const regionPlaces = <List<Place>>[
 const groundPinOffset = <int, Offset>{
   0: Offset(-74, -64), 1: Offset(-96, -60), 2: Offset(-74, -64), 3: Offset(94, 26), 4: Offset(-96, 26),
   5: Offset(-74, -64), 6: Offset(94, 26), 7: Offset(108, -24),
+  // regions 4-6: S1, S3, S4 like region 2
+  8: Offset(-74, -64), 9: Offset(94, 26), 10: Offset(-96, 26),
+  11: Offset(-74, -64), 12: Offset(94, 26), 13: Offset(-96, 26),
+  14: Offset(-74, -64), 15: Offset(94, 26), 16: Offset(-96, 26),
 };
+
+/// Region dungeons not built yet (00-Registry §4: D4, D5 are M2 but not in this build): shown locked.
+const unbuiltDungeons = <String, String>{'d4': "Herb King's Garden", 'd5': 'Void Labyrinth'};
+
+/// A dungeon place's name ("Tomb of Sword Saints" short on the plates).
+String dungeonPlaceName(String id, {bool short = false}) {
+  if (id == 'd2') return short ? M2Place.tombShort : M2Place.tombName;
+  return dungeons.where((d) => d.id == id).firstOrNull?.name ?? unbuiltDungeons[id] ?? id;
+}
 
 /// Six path beads from island [a] to the next island [b] (board F13 bead positions as offsets).
 List<Offset> beadsBetween(Offset a, Offset b) {

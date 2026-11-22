@@ -36,6 +36,11 @@ class _F12WorldState extends State<F12World> {
     final t = L10n.of(context);
     final g = widget.g;
     final cur = vm.curRegion;
+    // the next region past the open ones is shown locked; clouds hide the rest above it. The board draws
+    // the fog for region 4 (y 910) as the next one; it moves up with the next region.
+    final shown = worldShownMax(vm.regionUnlocked);
+    final fy = worldRegions[shown].at.dy - 910;
+    final hidden = worldRegionCount - (shown + 1);
     return SizedBox(
       width: 390,
       height: 844,
@@ -50,17 +55,19 @@ class _F12WorldState extends State<F12World> {
             child: SizedBox(width: 390, height: 1688, child: Stack(clipBehavior: Clip.none, children: [
               Positioned.fill(child: KitImage(Art.bg('maps/world_mortal_plane'), width: 390, height: 1688)),
               Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: MapTrail([
-                for (var i = 0; i < worldTrail.length; i++) (worldTrail[i], vm.regionUnlocked(i) ? TrailTone.gold : TrailTone.dim),
+                for (var i = 0; i <= shown; i++) (worldTrail[i], vm.regionUnlocked(i) ? TrailTone.gold : TrailTone.dim),
               ], width: 3.5)))),
               // clouds over the regions beyond the next one
-              const Positioned.fill(child: FogLayer([
-                FogSpec(-50, 690, 220, 128, .95), FogSpec(120, 674, 240, 140, .95, reverse: true), FogSpec(240, 702, 220, 128, .95),
-                FogSpec(-30, 764, 200, 116, .92, reverse: true), FogSpec(150, 772, 210, 122, .92), FogSpec(270, 790, 190, 110, .9, reverse: true),
-                FogSpec(40, 820, 170, 100, .55), FogSpec(250, 840, 160, 94, .5, reverse: true), FogSpec(-40, 920, 150, 88, .4),
-                FogSpec(290, 930, 150, 88, .38, reverse: true),
-              ])),
-              Positioned(left: 0, right: 0, top: 822, child: Center(child: _chipDim(t.mpMoreRegions('$worldHiddenRegions')))),
-              for (var r = worldRegions.length - 1; r >= 0; r--) ..._region(context, t, g, r, cur),
+              if (hidden > 0)
+                Positioned(left: 0, right: 0, top: fy, height: 1688, child: const FogLayer([
+                  FogSpec(-50, 690, 220, 128, .95), FogSpec(120, 674, 240, 140, .95, reverse: true), FogSpec(240, 702, 220, 128, .95),
+                  FogSpec(-30, 764, 200, 116, .92, reverse: true), FogSpec(150, 772, 210, 122, .92), FogSpec(270, 790, 190, 110, .9, reverse: true),
+                  FogSpec(40, 820, 170, 100, .55), FogSpec(250, 840, 160, 94, .5, reverse: true), FogSpec(-40, 920, 150, 88, .4),
+                  FogSpec(290, 930, 150, 88, .38, reverse: true),
+                ])),
+              if (hidden > 0)
+                Positioned(left: 0, right: 0, top: 822 + fy, child: Center(child: _chipDim(t.mpMoreRegions('$hidden')))),
+              for (var r = shown; r >= 0; r--) ..._region(context, t, g, r, cur),
             ])),
           )),
           // header
@@ -159,7 +166,7 @@ class _F12WorldState extends State<F12World> {
 
   /// "Golden Core" for the band "GC"; "Meridian Opening to Qi Sea" for "MO–QS".
   static String realmName(String band) {
-    String one(String id) => id == 'NS' ? realmBeyond.name : realms.firstWhere((r) => r.id == id, orElse: () => realms.first).name;
+    String one(String id) => realmNameOf(Balance.realmIds.indexOf(id));
     final parts = band.split('–');
     return parts.length == 2 ? '${one(parts[0])} to ${one(parts[1])}' : one(band);
   }

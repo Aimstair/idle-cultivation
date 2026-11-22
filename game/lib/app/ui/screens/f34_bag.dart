@@ -284,7 +284,7 @@ class _F34BagState extends State<F34Bag> {
                   if (eq) {
                     g.act((sm) => sm.unequip(it.def.kind), sfx: 'ui_equip');
                   } else if (block != null) {
-                    toast(g, t.chReqBlocked(realms[it.def.reqRealm].name));
+                    toast(g, t.chReqBlocked(realmNameOf(it.def.reqRealm)));
                   } else {
                     g.act((sm) => sm.equip(it.uid), sfx: 'ui_equip');
                   }

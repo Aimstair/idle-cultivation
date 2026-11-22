@@ -111,9 +111,16 @@ def ordered_queue(rows):
 
     q = [r for r in rows if r["status"] in ("todo", "redo") and ready(r)]
     order = {r["id"]: i for i, r in enumerate(rows)}
-    # hero rows (Sheet A+, realm robes) always come first, then redos, then by milestone with bases first
-    q.sort(key=lambda r: (not is_hero(r), r["status"] != "redo", r["milestone"], r["id"] not in is_base, order[r["id"]]))
+    # the v1.0 world comes first (M2 maps 9-17, D2, D3: the game already uses them and
+    # draws stand-ins until they are approved, 2026-11), then hero rows (Sheet A+, realm robes), redos, milestone, bases first
+    q.sort(key=lambda r: (not is_world_m2(r), not is_hero(r), r["status"] != "redo", r["milestone"], r["id"] not in is_base,
+                          order[r["id"]]))
     return q
+
+
+def is_world_m2(row):
+    """A monster of the v1.0 world the game already uses (maps 9-17, D2, D3), drawn as a stand-in until done."""
+    return row["milestone"] == "M2" and row["where"].split(" ")[0] in ("Map", "D2", "D3")
 
 
 HUMAN_NEW = {"m02_thug", "m02_zhao", "m05_elder", "m08_witch", "m16_knight", "m17_vanguard", "m17_general", "d2_shade"}

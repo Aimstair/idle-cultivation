@@ -55,7 +55,7 @@ class ItemCompareCard extends StatelessWidget {
     final eq = sim.equippedItem(it.def.kind);
     final isEq = sim.isEquipped(it.uid);
     final block = sim.equipBlockReason(it);
-    final req = realms[it.def.reqRealm].name;
+    final req = realmNameOf(it.def.reqRealm);
     final rolled = vm.rolledKeys(it);
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       // ---- header
@@ -177,7 +177,7 @@ class ItemCompareCard extends StatelessWidget {
               if (isEq) {
                 g.act((sm) => sm.unequip(it.def.kind), sfx: 'ui_equip');
               } else if (block != null) {
-                toast(g, t.chReqBlocked(realms[it.def.reqRealm].name));
+                toast(g, t.chReqBlocked(realmNameOf(it.def.reqRealm)));
               } else {
                 g.act((sm) => sm.equip(it.uid), sfx: 'ui_equip');
                 onClose();

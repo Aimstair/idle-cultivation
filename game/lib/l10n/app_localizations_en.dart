@@ -6087,6 +6087,15 @@ class L10nEn extends L10n {
   String get mpTomb => 'Tomb';
 
   @override
+  String get mpValley => 'Valley';
+
+  @override
+  String get mpGarden => 'Garden';
+
+  @override
+  String get mpLabyrinth => 'Labyrinth';
+
+  @override
   String get mpTower => 'Tower';
 
   @override
@@ -6514,6 +6523,22 @@ class L10nEn extends L10n {
 
   @override
   String get dnCondTomb => 'Tomb Tier II cleared';
+
+  @override
+  String dnCondCave(String tier) {
+    return 'Cave Tier $tier cleared';
+  }
+
+  @override
+  String dnFlyingChance(String pct) {
+    return 'Flying Sword $pct%';
+  }
+
+  @override
+  String get dnD3Desc => 'Calls cubs every 15 s · fury per cub';
+
+  @override
+  String get dnTechniqueManual => 'Technique manual';
 
   @override
   String dnCondReach(String realm) {

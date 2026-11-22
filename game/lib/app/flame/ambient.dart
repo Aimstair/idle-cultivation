@@ -63,6 +63,17 @@ _MistLook _mistFor(String bg) => switch (bg) {
       'map06' => const _MistLook(Color(0xFFBDB8D6), .16, Color(0xFFD2CEF0), .035),
       'map07' => const _MistLook(Color(0xFFB6CAA8), .16, Color(0xFFD8F0B0), .04),
       'map08' => const _MistLook(Color(0xFFD4E6F6), .16, Color(0xFFD8ECFF), .05),
+      // M2 maps (MAPS-BRIEF moods): red noon heat, teal ghost mist, bright sea, cloud sea, lava night,
+      // golden sunrise, violet void, starlit night, blood-red sky
+      'map09' => const _MistLook(Color(0xFFF4C49A), .12, Color(0xFFFFE0A8), .06),
+      'map10' => const _MistLook(Color(0xFFA6CCC4), .18, Color(0xFFC4E8E0), .04),
+      'map11' => const _MistLook(Color(0xFFCCEEF4), .10, Color(0xFFF0FCFF), .06, y: 366),
+      'map12' => const _MistLook(Color(0xFFF2F6FF), .18, Color(0xFFFFFAEA), .06),
+      'map13' => const _MistLook(Color(0xFFE88A5C), .12, Color(0xFFFF9A50), .06),
+      'map14' => const _MistLook(Color(0xFFEAE6B8), .12, Color(0xFFFFF0C0), .06),
+      'map15' => const _MistLook(Color(0xFFB8A6E0), .14, Color(0xFFD8C8FF), .05),
+      'map16' => const _MistLook(Color(0xFFA8B8E8), .12, Color(0xFFD0DCFF), .05, y: 366),
+      'map17' => const _MistLook(Color(0xFFD88070), .12, Color(0xFFFF9070), .05),
       'dun01' => const _MistLook(Color(0xFF86AED6), .10, Color(0xFF9ED0FF), .03),
       'dun02' => const _MistLook(Color(0xFFB4B6BE), .10, Color(0xFFDCDCE4), .03),
       'dun03' => const _MistLook(Color(0xFF94B494), .08, Color(0xFFD8F0B0), .03),
@@ -159,6 +170,56 @@ List<_Group> _particlesFor(String bg) => switch (bg) {
       'map08' => const [
           _Group(_Look.mote, 24, [Color(0xFFFFFFFF), Color(0xFFE6F2FF)], vx: (-6, -2), vy: (12, 24), r: (.9, 2), a: (.55, .85), sway: 10, swayP: (5, 9)),
           _Group(_Look.soft, 4, [Color(0xFFF4FAFF)], front: true, vx: (-9, -5), vy: (26, 34), r: (2.8, 3.6), a: (.3, .4), sway: 12, swayP: (6, 9), par: 1.1),
+        ],
+      // Crimson Desert: wind-blown sand streaming left, low dust puffs
+      'map09' => const [
+          _Group(_Look.mote, 22, [Color(0xFFF6D2A6), Color(0xFFE8B888), Color(0xFFFFE6C4)], y0: 250, y1: 470, vx: (-26, -14), vy: (-1, 1), r: (.8, 1.5), a: (.35, .6), sway: 3, swayP: (4, 7)),
+          _Group(_Look.wisp, 3, [Color(0xFFEAC8A0)], y0: 385, y1: 425, vx: (-14, -9), r: (16, 22), a: (.06, .09), sway: 4, swayP: (10, 16), par: .8),
+          _Group(_Look.soft, 3, [Color(0xFFF8DEBC)], front: true, y0: 300, y1: 520, vx: (-32, -22), r: (2.2, 2.8), a: (.15, .2), sway: 4, swayP: (6, 9), par: 1.2),
+        ],
+      // Ghost Mist Forest: blue ghost-fire wisps drifting and blinking, mist puffs
+      'map10' => const [
+          _Group(_Look.glow, 10, [Color(0xFF8EE8F0), Color(0xFFB0F4FF), Color(0xFF7AD0E8)], y0: 230, y1: 450, vx: (-3, 2), vy: (-3, 1), r: (1.6, 2.4), a: (.6, .9), sway: 16, swayP: (7, 12), blinkP: (5, 9), blinkMin: .15, par: .6),
+          _Group(_Look.wisp, 4, [Color(0xFFB8DCD8)], y0: 330, y1: 420, vx: (-5, -3), r: (14, 20), a: (.07, .11), sway: 6, swayP: (12, 18), par: .6),
+          _Group(_Look.glow, 1, [Color(0xFFA8F0FF)], front: true, y0: 320, y1: 520, vx: (-3, 0), r: (2.6, 3), a: (.25, .32), sway: 20, swayP: (9, 12), blinkP: (6, 8), blinkMin: .2, par: 1.2),
+        ],
+      // Azure Sea Isles: glints on the water, sea spray motes
+      'map11' => const [
+          _Group(_Look.glint, 8, [Color(0xFFF4FCFF)], y0: 450, y1: 548, r: (4, 9), a: (.4, .6), blinkP: (4, 8), par: 1),
+          _Group(_Look.mote, 10, [Color(0xFFFFFFFF), Color(0xFFDDF4FF)], y0: 250, y1: 450, vx: (-8, -3), vy: (-2, 1), r: (.8, 1.4), a: (.3, .55), sway: 6, swayP: (6, 10), blinkP: (7, 11), blinkMin: .3),
+        ],
+      // Sky Bridge Peaks: cloud wisps sailing past, bright high-air motes
+      'map12' => const [
+          _Group(_Look.wisp, 5, [Color(0xFFF4F8FF)], y0: 150, y1: 300, vx: (-10, -6), r: (22, 30), a: (.08, .13), sway: 5, swayP: (14, 20), par: .3),
+          _Group(_Look.mote, 12, [Color(0xFFFFFFF0), Color(0xFFFFF4D8)], y0: 180, y1: 460, vx: (-7, -3), vy: (-2, 1), r: (.8, 1.4), a: (.3, .55), sway: 6, swayP: (7, 11), blinkP: (8, 12), blinkMin: .3),
+          _Group(_Look.wisp, 1, [Color(0xFFF8FBFF)], front: true, y0: 420, y1: 520, vx: (-16, -12), r: (28, 32), a: (.06, .08), sway: 4, swayP: (14, 18), par: 1.1),
+        ],
+      // Scorched Volcano: embers rising, grey ash falling
+      'map13' => const [
+          _Group(_Look.glow, 14, [Color(0xFFFF9A3A), Color(0xFFFFC860), Color(0xFFFF6A2A)], y0: 140, y1: 570, vx: (-4, 1), vy: (-20, -11), r: (.9, 1.7), a: (.55, .9), sway: 10, swayP: (4, 7), blinkP: (3, 5), blinkMin: .55, par: .6),
+          _Group(_Look.mote, 12, [Color(0xFFB8B0AC), Color(0xFF9C948E)], vx: (-6, -2), vy: (10, 18), r: (.9, 1.6), a: (.35, .55), sway: 8, swayP: (5, 9)),
+          _Group(_Look.glow, 2, [Color(0xFFFFB050)], front: true, y0: 200, y1: 570, vx: (-5, 0), vy: (-26, -18), r: (2, 2.5), a: (.28, .36), sway: 12, swayP: (5, 7), blinkP: (3, 5), blinkMin: .6, par: 1.2),
+        ],
+      // Spirit Beast Plains: wildflower petals and pollen in the sunrise breeze
+      'map14' => const [
+          _Group(_Look.leaf, 9, [Color(0xFFF4C8D8), Color(0xFFFFE6A0), Color(0xFFE8F0B0)], vx: (-9, -4), vy: (7, 12), r: (4.5, 6.5), a: (.55, .8), sway: 14, swayP: (5, 8)),
+          _Group(_Look.mote, 10, [Color(0xFFFFF4C8)], y0: 180, y1: 450, vx: (-5, -2), vy: (-1, 1), r: (1, 1.6), a: (.35, .6), sway: 6, swayP: (8, 12), blinkP: (7, 11), blinkMin: .3, par: .4),
+          _Group(_Look.leaf, 1, [Color(0xFFF4C8D8)], front: true, vx: (-12, -8), vy: (15, 19), r: (8, 9), a: (.26, .32), sway: 16, swayP: (6, 7), par: 1.1),
+        ],
+      // Shattered Realm: violet motes and floating pebbles drifting slowly up
+      'map15' => const [
+          _Group(_Look.glow, 12, [Color(0xFFC8A8FF), Color(0xFFE0CCFF), Color(0xFF9E86F0)], y0: 160, y1: 520, vx: (-2, 2), vy: (-6, -3), r: (1, 1.8), a: (.45, .75), sway: 10, swayP: (8, 13), blinkP: (6, 10), blinkMin: .3, par: .5),
+          _Group(_Look.mote, 8, [Color(0xFF8C8098)], y0: 250, y1: 480, vx: (-2, 1), vy: (-4, -2), r: (1.6, 2.4), a: (.4, .6), sway: 4, swayP: (10, 16), par: .7),
+        ],
+      // Star Sea Ruins: star glints on the shallows and soft star motes
+      'map16' => const [
+          _Group(_Look.glint, 8, [Color(0xFFDCE6FF)], y0: 460, y1: 548, r: (3, 7), a: (.4, .6), blinkP: (4, 8), par: 1),
+          _Group(_Look.glow, 10, [Color(0xFFE8F0FF), Color(0xFFC8D8FF), Color(0xFFFFF0D8)], y0: 120, y1: 420, vx: (-1, 1), vy: (-1, 1), r: (.8, 1.5), a: (.5, .85), sway: 4, swayP: (9, 14), blinkP: (3, 6), blinkMin: .1, par: .3),
+        ],
+      // Demon Border: embers and drifting ash under a red sky
+      'map17' => const [
+          _Group(_Look.glow, 12, [Color(0xFFFF6A3A), Color(0xFFFFA050), Color(0xFFE84A30)], y0: 160, y1: 570, vx: (-6, -1), vy: (-15, -8), r: (.9, 1.6), a: (.5, .85), sway: 10, swayP: (4, 7), blinkP: (3, 5), blinkMin: .5, par: .6),
+          _Group(_Look.mote, 10, [Color(0xFF8C7470), Color(0xFFB09088)], vx: (-8, -3), vy: (8, 14), r: (.9, 1.5), a: (.3, .5), sway: 8, swayP: (5, 9)),
         ],
       'dun01' => const [
           _Group(_Look.glow, 13, [Color(0xFF9EDCFF), Color(0xFFC8F0FF)], y0: 150, y1: 480, vx: (-2, 2), vy: (-4, -2), r: (.8, 1.4), a: (.35, .6), sway: 12, swayP: (8, 14), blinkP: (6, 10), blinkMin: .2),

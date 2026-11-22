@@ -258,7 +258,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
       for (final (i, r) in boxes.indexed)
         Positioned.fromRect(rect: r, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.translate(
             offset: Offset(0, Kf.bob(tm, 2.8 + i * .5)),
-            child: Transform.flip(flipX: true, child: KitImage(Art.char(m.sprite), width: r.width, height: r.height, fit: BoxFit.contain,
+            child: Transform.flip(flipX: true, child: KitImage(MonsterArt.path(m), width: r.width, height: r.height, fit: BoxFit.contain,
                 filter: i == boxes.length - 1 && boxes.length > 1 ? grayBright(0, .92) : null)))))),
       const Positioned(left: 172, top: 104, child: St('VS', size: 22, color: K.goldEdge)),
       // hero plate

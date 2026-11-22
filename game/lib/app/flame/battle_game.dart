@@ -30,6 +30,7 @@ import '../../core/sim.dart';
 import '../controller.dart';
 import '../services/prefs.dart';
 import '../ui/kit/hero_image.dart';
+import '../ui/kit/monster_art.dart';
 import '../ui/kit/tokens.dart' show fmtGain;
 import '../ui/vm/hero_look.dart';
 import '../ui/vm/m1_fixture.dart' show M1Fixture;
@@ -155,6 +156,7 @@ class BattleGame extends FlameGame implements AmbientHost {
 
   @override
   Future<void> onLoad() async {
+    await MonsterArt.load(); // which M2 sprites are delivered (stand-ins for the rest)
     await _loadBg();
     // ambient: horizon mist + sky light (far | mid), ground haze (mid | near), particles behind the
     // fighters (over the ground, under their shadows) and a faint few in front (under the VFX)
@@ -328,7 +330,7 @@ class BattleGame extends FlameGame implements AmbientHost {
   }
 
   void _spawn(Enemy e, {bool instant = false}) {
-    final key = '${e.def.sprite}.webp';
+    final key = '${MonsterArt.sprite(e.def)}.webp'; // a stand-in until the M2 image is delivered (kit/monster_art.dart)
     if (!_chars.containsKey(key)) {
       _chars.load(key).then((_) {
         if (sim.enemy == e) _spawn(e, instant: instant);
@@ -784,6 +786,7 @@ class EnemySprite extends PositionComponent {
     } else if (enraged) {
       f = ColorFilter.mode(Color.fromRGBO(240, 60, 40, still ? .24 : .18 + .12 * math.sin(t * 6)), BlendMode.srcATop);
     }
+    f ??= MonsterArt.tint(e.def); // a stand-in sprite wears its element's wash
     _drawSprite(c, img, dst, filter: f, opacity: op);
     c.restore();
     if (stunned && dieT < 0) {

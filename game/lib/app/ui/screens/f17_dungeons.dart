@@ -6,6 +6,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data.dart';
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
@@ -25,6 +26,13 @@ class _F17State extends State<F17Dungeons> {
   GameController get g => widget.g;
   final Map<String, int> _tier = {};
   String? _sel;
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +40,15 @@ class _F17State extends State<F17Dungeons> {
     return ListenableBuilder(listenable: g, builder: (context, _) {
       final vm = DungeonVm(g, t);
       final cards = vm.cards;
-      _sel ??= vm.showM2 ? 'd2' : 'd1';
-      final bg = _sel == 'd2' ? 'dun02' : 'dun01';
+      // the newest open dungeon is selected first (the board fixture: the Tomb)
+      _sel ??= vm.showM2 ? 'd2' : cards.lastWhere((c) => c.live, orElse: () => cards.first).id;
+      final bg = dungeonById(_sel!).bg;
+      // full cards for open dungeons and the first sealed one as a strip (later sealed ones stay hidden);
+      // the board's D1 + D2 + Beast Valley strip fills the space exactly, a third open card scrolls
+      final shown = <DungeonCardVm>[];
+      for (final c in cards) {
+        if (!c.locked || shown.every((x) => !x.locked)) shown.add(c);
+      }
       return SizedBox(
         width: 390,
         height: 844,
@@ -58,9 +73,17 @@ class _F17State extends State<F17Dungeons> {
             // weekly modifier
             Positioned(left: 10, top: 67, width: 370, height: 52, child: _modifier(t, vm)),
             // cards
-            Positioned(left: 10, top: 124, width: 370, height: 236, child: _card(t, vm, cards[0])),
-            Positioned(left: 10, top: 368, width: 370, height: 236, child: _card(t, vm, cards[1])),
-            Positioned(left: 10, top: 612, width: 370, height: 96, child: _locked(t, cards[2])),
+            Positioned(left: 0, top: 120, width: 390, height: 592, child: ClipRect(child: SingleChildScrollView(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
+              child: Column(children: [
+                for (var i = 0; i < shown.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  SizedBox(width: 370, height: shown[i].locked ? 96 : 236,
+                      child: shown[i].locked ? _locked(t, shown[i]) : _card(t, vm, shown[i])),
+                ],
+              ]),
+            ))),
             // pools
             Positioned(left: 10, top: 716, width: 370, height: 62, child: _pools(t, vm)),
             Positioned(left: 0, right: 0, top: 786, child: Text(vm.resetLine, textAlign: TextAlign.center, style: nunito(10, color: K.dim, height: 1.2))),
@@ -108,9 +131,9 @@ class _F17State extends State<F17Dungeons> {
             KitMini(vm.adsText, tone: MiniTone.gold, icon: const PictIcon(Pict.adOutline, size: 10, color: K.goldEdge)),
             const SizedBox(height: 2),
             Pressable(
-              onTap: () => g.act((s) => s.buyDungeonEntry(_sel == 'd2' ? 'd1' : _sel!), sfx: 'ui_tap'),
-              semantics: vm.jadeText(_sel ?? 'd1'),
-              child: KitMini(vm.jadeText('d1'), icon: KitImage(Art.ui('hub/cur_jade'), width: 12, height: 12)),
+              onTap: () => g.act((s) => s.buyDungeonEntry(_jadeFor(vm)), sfx: 'ui_tap'),
+              semantics: vm.jadeText(_jadeFor(vm)),
+              child: KitMini(vm.jadeText(_jadeFor(vm)), icon: KitImage(Art.ui('hub/cur_jade'), width: 12, height: 12)),
             ),
           ]),
         ]),
@@ -119,6 +142,9 @@ class _F17State extends State<F17Dungeons> {
   }
 
   String elemName(DungeonVm vm) => vm.modTitle.split(' · ').last;
+
+  /// The dungeon the Jade +1 entry buys for: the selected one (the board fixture's Tomb is not live: D1).
+  String _jadeFor(DungeonVm vm) => vm.showM2 && _sel == 'd2' ? 'd1' : _sel ?? 'd1';
 
   Widget _card(L10n t, DungeonVm vm, DungeonCardVm c) {
     if (c.locked) return _locked(t, c, tall: true);
@@ -358,7 +384,7 @@ class _F17State extends State<F17Dungeons> {
             Positioned(right: 0, top: 4, child: Column(children: [
               Opacity(opacity: .75, child: SizedBox(width: 34, height: 34, child: Stack(children: [
                 Positioned.fill(child: KitImage(Art.ui('kit/rarity/rarity_earth'))),
-                Positioned(left: 6, top: 6, width: 22, height: 22, child: KitImage(Art.ui('items/materials/beast_egg'))),
+                Positioned(left: 6, top: 6, width: 22, height: 22, child: KitImage(Art.ui(c.lockedIcon))),
               ]))),
               const SizedBox(height: 2),
               Text(c.lockedLoot!, style: nunito(9, color: K.dim, height: 1)),

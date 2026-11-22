@@ -163,7 +163,9 @@ class Boot extends ChangeNotifier {
   Future<Set<String>?> _manifest() async {
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
-      return m.listAssets().toSet();
+      final all = m.listAssets().toSet();
+      MonsterArt.setAssets(all); // M2 sprites still to come draw their stand-ins (kit/monster_art.dart)
+      return all;
     } catch (_) {
       return null;
     }

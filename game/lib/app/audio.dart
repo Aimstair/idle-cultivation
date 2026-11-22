@@ -87,7 +87,7 @@ class AudioScene {
   String get key => '$music|$bed|$bedGain';
 
   /// Grounds whose music is the night hub (11-Audio §2).
-  static const nightGrounds = {'moonlit_lake_pavilion', 'yin_altar', 'observatory'};
+  static const nightGrounds = {'moonlit_lake_pavilion', 'yin_spirit_altar', 'starlight_observatory'};
 
   /// Ambience bed per Cultivation Ground (11-Audio §4).
   static const groundBeds = {
@@ -95,11 +95,16 @@ class AudioScene {
     'bamboo_hermitage': 'amb_bamboo', 'moonlit_lake_pavilion': 'amb_lake_night', 'ember_hot_springs': 'amb_fire',
     'ruined_meditation_hall': 'amb_eerie', 'thunderstruck_summit': 'amb_storm', 'venom_steeped_pools': 'amb_marsh',
     'glacial_cave_of_stillness': 'amb_ice',
+    // M2 grounds (11-Audio §3; Sunscorch Dunes, Tidal Reef and Demon-Slaying Wall share the nearest bed)
+    'sunscorch_dunes': 'amb_fire', 'yin_spirit_altar': 'amb_eerie', 'tidal_reef_platform': 'amb_lake_night', 'cloud_sea_peak': 'amb_storm',
+    'volcano_crater_forge': 'amb_fire', 'primal_spirit_spring': 'amb_bamboo', 'void_rift_edge': 'amb_eerie',
+    'starlight_observatory': 'amb_lake_night', 'demon_slaying_wall': 'amb_fire',
   };
 
   /// Ambience bed per combat map number (1-based). Bandit Pass shares the drill yard's village bed.
   static const mapBeds = {1: 'amb_bamboo', 2: 'amb_village', 3: 'amb_lake_night', 4: 'amb_fire', 5: 'amb_eerie', 6: 'amb_storm', 7: 'amb_marsh',
-    8: 'amb_ice'};
+    8: 'amb_ice', 9: 'amb_fire', 10: 'amb_eerie', 11: 'amb_lake_night', 12: 'amb_storm', 13: 'amb_fire', 14: 'amb_bamboo', 15: 'amb_eerie',
+    16: 'amb_lake_night', 17: 'amb_fire'};
 
   /// kind: hub | battle | map | title | tower | tribulation. Battle beds sit lower, under the busier
   /// battle music. Every other screen (menus, shop, bag...) keeps the scene of the current activity.
@@ -608,6 +613,7 @@ class GameAudio {
     'dungeonWave': ('ui_appear', 1, 600), 'tribulationPending': ('trib_thunder_small', .7, 5000), 'tribStart': ('trib_thunder_small', 1, 1000),
     'btStart': ('prg_bt_charge', 1, 500), 'btNode': ('prg_level', .55, 150), // the breakthrough run (F09)
     'tribPostponed': ('ui_close', 1, 500), 'eventEnded': ('ui_badge', 1, 2000), 'rebirth': ('prg_rebirth_whoosh', 1, 2000),
+    'groundUpkeepUnpaid': ('ui_error', .7, 5000), // an SF+ ground's upkeep could not be paid: moved to a free ground
   };
 
   /// Sim events that open a big moment: a stinger that ducks the music.
