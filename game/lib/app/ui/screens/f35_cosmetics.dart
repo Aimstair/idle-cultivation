@@ -170,7 +170,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
         Row(mainAxisSize: MainAxisSize.min, children: [
           swatchDot(aura.colors),
           const SizedBox(width: 5),
-          St.thin(_auraShort(t, aura), size: 11),
+          Shrink(St.thin(_auraShort(t, aura), size: 11)),
         ]),
         const SizedBox(height: 6),
         Text(t.cosRealmNote, textAlign: TextAlign.right, style: nunito(9.5, color: K.tanDim2, height: 1.2)),
