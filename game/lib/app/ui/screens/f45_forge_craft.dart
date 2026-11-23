@@ -233,7 +233,7 @@ class _F45ForgeCraftState extends State<F45ForgeCraft> {
               Expanded(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: c, border: Border.all(color: K.rose))),
                 const SizedBox(width: 4),
-                RichLineLite('${rarityNames[i]} <b>${_pc(odds[i])}%</b>', style: baloo(10, color: K.muted, height: 1.2)),
+                Shrink(RichLineLite('${rarityNames[i]} <b>${_pc(odds[i])}%</b>', style: baloo(10, color: K.muted, height: 1.2))),
               ])),
           ]),
         ],
