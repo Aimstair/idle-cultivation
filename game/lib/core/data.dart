@@ -42,4 +42,5 @@ part 'content/memories.dart';
 part 'content/pets.dart';
 part 'content/fields.dart';
 part 'content/quests.dart';
+part 'content/login.dart';
 part 'content/ascent.dart';

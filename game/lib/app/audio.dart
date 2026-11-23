@@ -576,7 +576,7 @@ class GameAudio {
   /// Sim events that make one plain sound: (id, volume, gap ms).
   static const _eventSfx = <String, (String, double, int)>{
     'levelUp': ('prg_level', 1, 300), 'bodyUp': ('prg_level', 1, 300), 'phase2': ('boss_phase2', 1, 1000),
-    'questDone': ('ui_claim', .6, 800), 'achievementDone': ('ui_claim', .6, 800), 'questClaimed': ('ui_claim', 1, 300),
+    'questDone': ('ui_claim', .6, 800), 'achievementDone': ('ui_claim', .6, 800), 'questClaimed': ('ui_claim', 1, 300), 'loginClaimed': ('ui_claim', 1, 300),
     'dailyAllDone': ('ui_unlock', 1, 1000), 'mailClaimed': ('ui_claim', 1, 300), 'mailRead': ('ui_open', .8, 200),
     'mailReceived': ('ui_badge', 1, 2000),
     'purchase': ('ui_purchase', 1, 500), 'entitlement': ('ui_purchase', 1, 500), 'pavilionBuy': ('ui_purchase', 1, 300), 'pavilionRefresh': ('ui_page', 1, 300),

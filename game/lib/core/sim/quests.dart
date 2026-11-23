@@ -201,10 +201,20 @@ extension SimQuests on Sim {
           final id = k == ItemKind.sword ? jianByTier[tier - 1] : armorByTier[k]![tier - 1];
           final it = addGear(id, Rarity.heaven, src: ct('src.path', 'Path of Cultivation'));
           if (it != null) gear.add(it.uid);
+        case 'boots_spirit': // login Newcomer day 5 (content/login.dart)
+          final it = addGear(armorByTier[ItemKind.boots]![tierOfRealm(s.realm) - 1], Rarity.spirit, src: ct('src.login', 'Login reward'));
+          if (it != null) gear.add(it.uid);
+        case 'jian_earth': // login Newcomer day 7
+          final it = addGear(jianByTier[tierOfRealm(s.realm) - 1], Rarity.earth, src: ct('src.login', 'Login reward'));
+          if (it != null) gear.add(it.uid);
         case 'talisman_earth':
           final it = addGear(armorByTier[ItemKind.talisman]![tierOfRealm(s.realm) - 1], Rarity.earth, src: ct('src.path', 'Path of Cultivation'));
           if (it != null) gear.add(it.uid);
         default:
+          if (k.startsWith('cos_')) {
+            _grantCosmetic(k.substring(4), 'login'); // the login Monthly day-28 robe (sim/login.dart)
+            return;
+          }
           final def = items[k];
           if (def == null) return; // a system not in this build (fish, seeds, Sect Merit)
           addItem(k, count: v.round(), stats: def.kind == ItemKind.pill ? {'grade': 1} : null);

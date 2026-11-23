@@ -35,6 +35,7 @@ part 'sim/cosmetics.dart';
 part 'sim/karma.dart';
 part 'sim/tower.dart';
 part 'sim/quests.dart';
+part 'sim/login.dart';
 part 'sim/honours.dart';
 part 'sim/mail.dart';
 part 'sim/ranks.dart';

@@ -248,7 +248,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     'F31': 'overview', 'F32': 'compare', 'F33': 'techniques', 'F34': 'bag', 'F53': 'pavilion',
     // the shell boards (ui/vm/shell_fixture.dart)
     'F50': 'shell:F50', 'F51': 'shell:F51', 'F52': 'shell:F52', 'F57': 'shell:F57', 'F63': 'shell:F63', 'F64': 'shell:F64',
-    'F66': 'shell:F66', 'F67': 'shell:F67', 'F64B': 'shell:F64B', 'F64C': 'shell:F64C', 'F64D': 'shell:F64D',
+    'F66': 'shell:F66', 'F67': 'shell:F67', 'F72A': 'shell:F72A', 'F72B': 'shell:F72B', 'F72C': 'shell:F72C', 'F64B': 'shell:F64B', 'F64C': 'shell:F64C', 'F64D': 'shell:F64D',
     // M2 Pets and Spirit Fields (ui/vm/pets_fixture.dart)
     ...PetsFixture.demos,
     // M2 Trial Tower, Past-Life Perks, opening cutscene (F62A-D = frames 1-4), Memory Fragments (ui/vm/arc_fixture.dart)

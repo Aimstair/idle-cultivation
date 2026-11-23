@@ -187,6 +187,7 @@ Conventions:
 | Retreat | Mundur | |
 | Unlock / Locked | Buka, terbuka / Terkunci | |
 | Claim | Klaim | |
+| Login rewards / Monthly Sign-in (the F72 calendar) | Hadiah login / Absen Bulanan | |
 | Equip / Unequip | Pakai / Lepas | |
 | Perk | Perk | Karma perks |
 | ad | iklan | |

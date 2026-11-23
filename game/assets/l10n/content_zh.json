@@ -1399,6 +1399,7 @@
   "src.fields": "灵田 · 种植{lv}级",
   "src.firstClear": "{place} · 首通",
   "src.forged": "锻造",
+  "src.login": "签到奖励",
   "src.mapBoss": "{map} · 首领",
   "src.mapDrops": "{map}掉落（{realm} {lv}）",
   "src.mapZone": "{map} · 区域 {n}",

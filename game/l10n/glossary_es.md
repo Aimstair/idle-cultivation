@@ -167,6 +167,7 @@ tagline "VUELVE A SER EL MÁS FUERTE".
 | Retreat | Retirada / retirarse | |
 | Unlock / Locked | Desbloquear / Bloqueado | |
 | Claim | Reclamar | |
+| Login rewards / Monthly Sign-in (the F72 calendar) | Recompensas de conexión / Firma Mensual | |
 | Equip / Unequip | Equipar / Quitar | |
 | Upkeep | Mantenimiento | |
 | Karma perk | Ventaja de Karma | |

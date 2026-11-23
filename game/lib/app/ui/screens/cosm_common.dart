@@ -79,6 +79,24 @@ ColorFilter? frameFilter(String id) => switch (id) {
       _ => null,
     };
 
+/// The robe icon of a robe cosmetic given as a reward (the login Monthly day 28, F72): the kit robe tinted
+/// as on F35's cards (dyes on `robe_t2`, robe sets on `robe_t3`).
+Widget robeRewardIcon(String id, double size) {
+  final set = cosmeticById(id)?.type == CosmeticType.robeSet;
+  final f = switch (id) {
+    'plum_blossom' => cssFilter([cssHue(70)]),
+    'ink_black' => cssFilter([cssSat(.25), cssBright(.55)]),
+    'sunset_gold' => cssFilter([cssHue(190), cssSat(1.3)]),
+    'vermilion' => cssFilter([cssHue(150), cssSat(1.1)]),
+    'jade_green' => cssFilter([cssHue(-70)]),
+    'scholar_azure' => cssFilter([cssHue(-20)]),
+    'crimson_phoenix' => cssFilter([cssHue(150), cssSat(1.2)]),
+    _ => null,
+  };
+  final img = KitImage(Art.ui(set ? 'items/armor/robe_t3' : 'items/armor/robe_t2'), width: size, height: size);
+  return f == null ? img : ColorFiltered(colorFilter: f, child: img);
+}
+
 /// The swatch dot beside "Wearing" (`radial-gradient(circle at 35% 30%, light, mid 55%, dark)`).
 Widget swatchDot(List<int> c, {double size = 16, bool ring = false}) => Container(
       width: size,

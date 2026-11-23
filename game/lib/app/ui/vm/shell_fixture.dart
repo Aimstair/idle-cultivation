@@ -29,6 +29,19 @@ abstract final class ShellFixture {
         g.modals.open('F52');
       case 'F66':
         g.modals.open('F66');
+      // F72 login calendar: Newcomer day 4 (days 1-3 claimed), Monthly cycle 2 day 12, Monthly day 28 (the choice)
+      case 'F72A' || 'F72B' || 'F72C':
+        final q = st.qst;
+        q.lgDay = sim.today - 1;
+        if (board == 'F72A') {
+          q.lgN = 3;
+          q.lgLastNewcomer = true;
+        } else {
+          q.lgN = 7;
+          q.lgM = board == 'F72B' ? 11 : 27;
+          q.lgCycle = board == 'F72B' ? 1 : 0;
+        }
+        g.modals.open('F72');
       case 'F67':
         st.autoBtOwned = true;
         st.autoBtOn = true;

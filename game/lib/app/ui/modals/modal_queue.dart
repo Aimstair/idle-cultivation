@@ -11,6 +11,8 @@ import 'toast_center.dart';
 
 abstract final class ModalPri {
   static const flow = 0, realm = 1, unlock = 2, ground = 3, tip = 4;
+  /// The login calendar (F72) opening by itself: after the cards above, before the tips.
+  static const login = ground;
 }
 
 class ModalEntry {

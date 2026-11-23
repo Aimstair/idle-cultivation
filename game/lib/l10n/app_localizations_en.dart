@@ -9698,4 +9698,127 @@ class L10nEn extends L10n {
   @override
   String get tribSurvivalNow =>
       'Survival from your <r>current</r> HP. Full HP would not raise it.';
+
+  @override
+  String get lgDialog => 'Login rewards';
+
+  @override
+  String get lgReady => 'Login rewards, today\'s gift ready';
+
+  @override
+  String get lgNewcomerTitle => 'Newcomer’s Welcome';
+
+  @override
+  String get lgMonthlyTitle => 'Monthly Sign-in';
+
+  @override
+  String lgNewcomerSub(String d) {
+    return 'SEVEN DAYS OF GIFTS · DAY $d OF 7';
+  }
+
+  @override
+  String lgMonthlySub(String c, String d) {
+    return 'CYCLE $c · DAY $d OF 28';
+  }
+
+  @override
+  String get lgNewcomerLine =>
+      'One gift for each day you log in. A missed day waits for you.';
+
+  @override
+  String get lgMonthlyLine =>
+      'One day per login. Missing a day never resets it.';
+
+  @override
+  String lgChoiceLine(String n) {
+    return 'The month’s last day: choose one, with Jade ×$n.';
+  }
+
+  @override
+  String lgDay(String d) {
+    return 'Day $d';
+  }
+
+  @override
+  String get lgToday => 'Today';
+
+  @override
+  String get lgClaimed => 'Claimed';
+
+  @override
+  String get lgGrandGift => 'GRAND GIFT';
+
+  @override
+  String lgDay7Line(String n) {
+    return 'Earth Jian of your tier and $n Jade';
+  }
+
+  @override
+  String lgClaimDay(String d) {
+    return 'Claim Day $d';
+  }
+
+  @override
+  String lgNextIn(String t) {
+    return 'Next gift in $t';
+  }
+
+  @override
+  String get lgNewcomerFoot =>
+      'After day 7 the 28-day Monthly calendar begins.\nAlso in Quests, from the calendar button.';
+
+  @override
+  String get lgMonthlyFoot =>
+      'Days 7, 14, 21 and 28 are big days. Day 28: pick a\nSpirit Beast Egg or a robe you don’t own yet.';
+
+  @override
+  String get lgChoiceFoot =>
+      'The robe is the first Jade dye or robe set you don’t own.\nTomorrow a new cycle starts at day 1.';
+
+  @override
+  String lgTodayDay(String d) {
+    return 'TODAY · DAY $d';
+  }
+
+  @override
+  String lgTomorrowDay(String d) {
+    return 'TOMORROW · DAY $d';
+  }
+
+  @override
+  String lgNextBig(String d, String r) {
+    return 'Next big day: Day $d · $r';
+  }
+
+  @override
+  String get lgBigToday => 'A big day: days 7, 14, 21 and 28 give the most.';
+
+  @override
+  String get lgPick => 'Pick';
+
+  @override
+  String get lgOr => 'or';
+
+  @override
+  String get lgChoiceGroup => 'Day 28 choice';
+
+  @override
+  String lgDyeName(String name) {
+    return '$name dye';
+  }
+
+  @override
+  String get lgStonesPills => 'Stones, Qi Pills';
+
+  @override
+  String get lgSpiritBoots => 'Spirit Boots';
+
+  @override
+  String get lgEarthJian => 'Earth Jian';
+
+  @override
+  String get lgInsight => 'Insight';
+
+  @override
+  String get lgJade => 'Jade';
 }

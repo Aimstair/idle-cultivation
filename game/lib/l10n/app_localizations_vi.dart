@@ -9701,4 +9701,127 @@ class L10nVi extends L10n {
   @override
   String get tribSurvivalNow =>
       'Khả năng sống sót từ Khí huyết <r>hiện có</r>. Đầy Khí huyết cũng không tăng thêm.';
+
+  @override
+  String get lgDialog => 'Quà đăng nhập';
+
+  @override
+  String get lgReady => 'Quà đăng nhập, quà hôm nay đã sẵn sàng';
+
+  @override
+  String get lgNewcomerTitle => 'Quà Tân Thủ';
+
+  @override
+  String get lgMonthlyTitle => 'Điểm Danh Tháng';
+
+  @override
+  String lgNewcomerSub(String d) {
+    return 'BẢY NGÀY QUÀ · NGÀY $d / 7';
+  }
+
+  @override
+  String lgMonthlySub(String c, String d) {
+    return 'VÒNG $c · NGÀY $d / 28';
+  }
+
+  @override
+  String get lgNewcomerLine =>
+      'Mỗi ngày đăng nhập nhận một món quà. Ngày lỡ vẫn chờ bạn.';
+
+  @override
+  String get lgMonthlyLine =>
+      'Mỗi lần đăng nhập tiến một ngày. Lỡ ngày không bị đặt lại.';
+
+  @override
+  String lgChoiceLine(String n) {
+    return 'Ngày cuối tháng: chọn một, kèm Tiên ngọc ×$n.';
+  }
+
+  @override
+  String lgDay(String d) {
+    return 'Ngày $d';
+  }
+
+  @override
+  String get lgToday => 'Hôm nay';
+
+  @override
+  String get lgClaimed => 'Đã nhận';
+
+  @override
+  String get lgGrandGift => 'QUÀ LỚN';
+
+  @override
+  String lgDay7Line(String n) {
+    return 'Kiếm Địa phẩm theo bậc của bạn và $n Tiên ngọc';
+  }
+
+  @override
+  String lgClaimDay(String d) {
+    return 'Nhận ngày $d';
+  }
+
+  @override
+  String lgNextIn(String t) {
+    return 'Quà tiếp sau $t';
+  }
+
+  @override
+  String get lgNewcomerFoot =>
+      'Sau ngày 7 bắt đầu lịch Điểm Danh 28 ngày.\nCũng mở được từ nút lịch trong Nhiệm vụ.';
+
+  @override
+  String get lgMonthlyFoot =>
+      'Ngày 7, 14, 21 và 28 là ngày quà lớn. Ngày 28: chọn\nTrứng Linh Thú hoặc một pháp bào bạn chưa có.';
+
+  @override
+  String get lgChoiceFoot =>
+      'Pháp bào: màu nhuộm hoặc bộ Tiên ngọc đầu tiên bạn chưa có.\nNgày mai vòng mới bắt đầu từ ngày 1.';
+
+  @override
+  String lgTodayDay(String d) {
+    return 'HÔM NAY · NGÀY $d';
+  }
+
+  @override
+  String lgTomorrowDay(String d) {
+    return 'NGÀY MAI · NGÀY $d';
+  }
+
+  @override
+  String lgNextBig(String d, String r) {
+    return 'Ngày quà lớn tới: ngày $d · $r';
+  }
+
+  @override
+  String get lgBigToday => 'Ngày quà lớn: ngày 7, 14, 21 và 28 cho nhiều nhất.';
+
+  @override
+  String get lgPick => 'Chọn';
+
+  @override
+  String get lgOr => 'hoặc';
+
+  @override
+  String get lgChoiceGroup => 'Lựa chọn ngày 28';
+
+  @override
+  String lgDyeName(String name) {
+    return 'Màu nhuộm $name';
+  }
+
+  @override
+  String get lgStonesPills => 'Linh thạch, Đan';
+
+  @override
+  String get lgSpiritBoots => 'Giày Linh phẩm';
+
+  @override
+  String get lgEarthJian => 'Kiếm Địa phẩm';
+
+  @override
+  String get lgInsight => 'Cảm ngộ';
+
+  @override
+  String get lgJade => 'Tiên ngọc';
 }

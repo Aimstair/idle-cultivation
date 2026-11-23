@@ -8,6 +8,8 @@
 //  - Memory Fragment I at Qi Condensation (a lane row; the journal F65 is M2).
 //  - The Starter Pack offer (F52) when `Sim.starterOfferDue` (never in the first 10 min, once a day).
 //  - The daily login (`Sim.onLogin`: install day, Monthly Card Jade) on start and resume.
+//  - The login calendar (F72, sim/login.dart): opens by itself the first time the game is on the activity
+//    screens each day while a claim is open, after the offline return and the tutorial, before the offers.
 // Board demos keep it quiet except the F64 fixture.
 
 import 'package:flutter/widgets.dart';
@@ -102,6 +104,7 @@ class ShellDirector with WidgetsBindingObserver {
       if (path != '/' || g.modals.modal != null || g.pendingOffline != null) return;
       _memory();
       if (step != null) return;
+      if (_loginCalendar()) return;
       _starterOffer();
       _tips();
     } finally {
@@ -186,6 +189,19 @@ class ShellDirector with WidgetsBindingObserver {
       g.modals.toasts.push(SealToast(ToastTier.progress, '憶', t.tuMemory1));
       g.audio.stinger('stg_unlock');
     }
+  }
+
+  // ------------------------------------------------------------------ login calendar (F72)
+
+  /// Opens the login calendar once a day while today's claim is open (true when it opened now).
+  bool _loginCalendar() {
+    if (g.demoMode || !st.tutorialDone || g.modals.isOpen('F72')) return false;
+    if (!g.sim.loginAutoOpenDue) return false;
+    g.sim.markLoginShown();
+    g.modals.open('F72', pri: ModalPri.login);
+    g.saveSoon();
+    g.act((_) {});
+    return true;
   }
 
   // ------------------------------------------------------------------ Starter Pack offer
