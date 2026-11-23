@@ -6,7 +6,7 @@ part of '../sim.dart';
 
 /// One line of the F03 chance breakdown ("Base chance 55%", "Nascent Pill · High +10%", ...).
 class ChancePart {
-  /// base | gatePill | chancePill | insight | body | affix | ad
+  /// base | gatePill | chancePill | insight | body | affix | perk | honour | ad
   final String kind;
   final String label;
   final double value;
@@ -117,6 +117,8 @@ extension SimBreakthrough on Sim {
     final affix = btChanceAffix;
     if (affix > 0) parts.add(ChancePart('affix', ct('chance.affix', 'Accessory affix'), affix));
     if (perkBtChance > 0) parts.add(ChancePart('perk', perkById('dao_heart').name, perkBtChance)); // Karma perk (sim/karma.dart)
+    // Stubborn Heart +2%, Heaven-Defying +1% (achievements, sim/honours.dart), each under its own name
+    honourParts('btChance').forEach((name, v) => parts.add(ChancePart('honour', name, v)));
     if (ad) parts.add(ChancePart('ad', ct('chance.ad', 'Watch an ad'), adBtBonus));
     return parts;
   }
@@ -145,7 +147,7 @@ extension SimBreakthrough on Sim {
     if (st == BtStatus.short) {
       final had = s.qi;
       s.qi = 0;
-      s.injuries.add(Injury(InjuryType.qiDeviation, injuryStackSeconds));
+      s.injuries.add(Injury(InjuryType.qiDeviation, injuryLength(injuryStackSeconds)));
       emit('btFail', {'kind': 'pool', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.qiDeviation)});
       notice('injury', ct('n.qiDeviation', 'Qi Deviation'), {'detail': ct('n.qiDeviationQi', 'Qi Deviation · not enough Qi')});
       return 'failPool';

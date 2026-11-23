@@ -155,8 +155,8 @@ extension SimZones on Sim {
       final hp0 = c.s.hp;
       var r = FightResult.none;
       while (r == FightResult.none && c.fightTime < bossTimeoutSeconds + 1) {
-        c._vesselHp(c.temperNow * baseRegen, false, combatTick); // base regen, boosted while below Max
-        c._vesselQi(c.qiRateNow * baseRegen, false, combatTick);
+        c._vesselHp(c.temperNow * c.baseRegenNow, false, combatTick); // base regen, boosted while below Max
+        c._vesselQi(c.qiRateNow * c.baseRegenNow, false, combatTick);
         for (final k in c.s.artCd.keys.toList()) {
           c.s.artCd[k] = math.max(0, c.s.artCd[k]! - combatTick);
         }
@@ -184,7 +184,7 @@ extension SimZones on Sim {
     // regen of the 1 s respawn gap (boosted x4: HP is below Max in the band), less the refill-boost
     // compensation the next enemy charges for that gap (content/maps.dart regenCompPerSecond); in a zone
     // you over-power it can reach 0 (A11: never retreats)
-    final gapRegen = temperNow * baseRegen * refillBoost - regenCompFor(monsters[boss ? m.boss : m.zones[zi].roster.first]!, cr.calibPower ?? (boss ? m.bossPower : m.zones[zi].power));
+    final gapRegen = temperNow * baseRegenNow * refillBoost - regenCompFor(monsters[boss ? m.boss : m.zones[zi].roster.first]!, cr.calibPower ?? (boss ? m.bossPower : m.zones[zi].power));
     final net = dpf - gapRegen * respawnDelay;
     final retreat = net <= poolEpsFine ? double.infinity : band / net * (ft + respawnDelay);
     final est = CombatEstimate(winRate, ft, dpf, kpm, kpm * 60 * spk, kpm * 60 * drops, retreat);
@@ -209,8 +209,8 @@ extension SimZones on Sim {
       c._startFight(e, power);
       var r = FightResult.none;
       while (r == FightResult.none && c.fightTime < bossTimeoutSeconds + 1) {
-        c._vesselHp(c.temperNow * baseRegen, false, combatTick);
-        c._vesselQi(c.qiRateNow * baseRegen, false, combatTick);
+        c._vesselHp(c.temperNow * c.baseRegenNow, false, combatTick);
+        c._vesselQi(c.qiRateNow * c.baseRegenNow, false, combatTick);
         r = c._fightTick(e, combatTick);
       }
       if (r == FightResult.won) wins++;

@@ -166,8 +166,8 @@ extension SimTower on Sim {
           r = FightResult.timeout;
           break;
         }
-        _vesselHp(temperNow * baseRegen, false, combatTick); // base regen, boosted while below Max
-        _vesselQi(qiRateNow * baseRegen, false, combatTick);
+        _vesselHp(temperNow * baseRegenNow, false, combatTick); // base regen, boosted while below Max
+        _vesselQi(qiRateNow * baseRegenNow, false, combatTick);
         for (final k in s.artCd.keys.toList()) {
           s.artCd[k] = math.max(0, s.artCd[k]! - combatTick);
         }

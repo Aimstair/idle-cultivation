@@ -259,3 +259,17 @@ Count: 9 + 3 + 9 + 5 + 12 + 6 + 29 (7 skills × 4 + Jack) + 6 + 4 ≈ **83 achie
   - Legend Bearer: +3% Crit Dmg (150% → 153%).
   - Patient Cultivator: offline combat efficiency 80% × (1 + 1%), added to the Void Moth's bonus.
   - **Not applied:** Sect Disciple and Pillar of the Sect (+Sect Merit). There is no Sect in v1.0, so they wait for it.
+- **Last achievement and title bonuses applied (2026-11-23, second pass).** Every bonus key of an achievement or title is now read except Sect Merit (`honourAppliedKeys`; a test checks the list against the content):
+  - Stubborn Heart / Heaven-Defying: +2 / +1 points of breakthrough chance on gate rolls, each shown by name as a line of the F03 breakdown; the 100% cap holds.
+  - Bitter Lesson: +10% injury recovery speed, applied as a shorter injury (length ÷ 1.1) for every new injury: combat, dungeon, Tower, Qi Deviation, body and tribulation.
+  - Grandmaster of the Body: an exercise at mastery 99 gives 5% more of its mastery bonus (both stats for Shadow Footwork and Golden Bell Cover). The Dodge 60% and damage-reduction 30% caps still hold.
+  - Bath Lover: a new Medicinal (or any) Bath lasts 10% longer.
+  - Perfect Routine: base regen (the 10% refill of Qi and HP outside their own activity, in battle, Tower and tribulations too) ×1.05.
+  - Boss Hunter / Bane of Beasts / Heaven's Executioner: +2 / +3 / +5% damage to every boss-rank enemy (map, dungeon and Tower bosses; not minibosses).
+  - Viper's Bane: hits from Wood monsters −1%.
+  - Five Phases: +2% damage on every blow that has an element (the method's element or an art's), added to the element factor like the gear affix.
+  - Untouchable: +1% Dodge, under the 60% cap.
+  - Thunder Walker and the Thunder-Tempered title: +3% lightning resist each in tribulations I–III, listed by name in the F21 resist breakdown; the 90% cap holds.
+  - Lucky Find / Immortal's Favor: +1 / +2% chance that a monster gear drop rolls one rarity up, added to the Pendant's "+Drop rarity" affix. Dungeon chests keep their own table, as with the affix.
+  - Master Smith: +5 points of enhance success (capped at 100%).
+  - Jack of All Trades: +1 worker slot, like the Extra Hands perk (the F40 list shows up to 4 slots; the skill screens list every open slot).

@@ -348,7 +348,7 @@ extension SimGear on Sim {
   double get gearMaxQiPct => gearTotals.maxQiPct;
   double get gearHealPct => gearTotals.healPct;
   /// Injury length after "−Injury duration %" (accessories; floor at 20%).
-  double get injurySeconds => injuryStackSeconds * math.max(0.2, 1 - gearTotals.injuryPct) - perkInjuryCut; // Quick Recovery (sim/karma.dart)
+  double get injurySeconds => injuryLength(injuryStackSeconds * math.max(0.2, 1 - gearTotals.injuryPct) - perkInjuryCut); // Quick Recovery (sim/karma.dart), Bitter Lesson
 
   /// Combat power (F30/F31): 4 × √(DPS × Max HP), a summary number for the boards.
   double get combatPower {
@@ -476,7 +476,7 @@ extension SimGear on Sim {
     if (lvl >= 15) return EnhanceQuote(lvl, lvl, cap, 0, 0, 0, ct('why.maxLevel', 'Max level'));
     final stones = enhanceStones[lvl] * _tierMult(t);
     final ref = enhanceRefining[lvl] * t;
-    final chance = math.min(1.0, enhanceSuccess[lvl] + enhancePityStep * it.fails);
+    final chance = math.min(1.0, enhanceSuccess[lvl] + enhancePityStep * it.fails + honourBonus('enhance')); // Master Smith +5 points
     String? blocked;
     if (lvl >= cap) {
       blocked = cap == 0

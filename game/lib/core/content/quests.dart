@@ -374,6 +374,17 @@ const honourAppliedKeys = {
   'petStats', // sim/pets.dart
   'offline', // sim/combat.dart
   'mealTime', 'mealEffect', // sim/cooking.dart
+  'btChance', // sim/breakthrough.dart (a line of the F03 chance breakdown)
+  'injuryRecovery', // sim/honours.dart injuryLength (every new injury)
+  'exerciseStat', // sim/body.dart masteryBonus
+  'bathTime', // sim/body.dart useBath
+  'regen', // sim/honours.dart baseRegenNow (sim.dart, sim/zones.dart, sim/tower.dart, sim/routines.dart)
+  'bossDmg', 'elemDmg', 'resWood', // sim/combat.dart
+  'dodge', // sim.dart (A3 cap 60%)
+  'resLightning', // sim/tribulation.dart (cap 90%)
+  'dropRarity', // sim/combat.dart _dropGear
+  'enhance', // sim/gear.dart enhanceQuote
+  'workerSlot', // sim/workers.dart
 };
 
 // ------------------------------------------------------------------ titles (11-Quests §5)

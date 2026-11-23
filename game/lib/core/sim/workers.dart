@@ -97,7 +97,7 @@ extension SimWorkers on Sim {
     for (final d in workerSlotDefs) {
       if (!d.m2 && s.bestLadder >= ladderPos(d.realm, d.level)) n++;
     }
-    return n + (s.immortalCave ? 1 : 0) + perkWorkerSlots; // Extra Hands (sim/karma.dart)
+    return n + (s.immortalCave ? 1 : 0) + perkWorkerSlots + honourBonus('workerSlot').round(); // Extra Hands (sim/karma.dart), Jack of All Trades
   }
 
   List<WorkerSlot> get _slots {

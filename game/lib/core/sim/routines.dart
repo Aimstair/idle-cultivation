@@ -305,7 +305,7 @@ extension SimRoutines on Sim {
     if (s.qi >= target - poolEpsFine) return 0;
     if (s.activity == Activity.meditate) return secondsToQi(target);
     if (target > s.qiMax + poolEpsFine) return double.infinity;
-    final r = qiRateNow * baseRegen * refillBoost;
+    final r = qiRateNow * baseRegenNow * refillBoost;
     return r <= 0 ? double.infinity : (target - s.qi) / r;
   }
 
@@ -324,7 +324,7 @@ extension SimRoutines on Sim {
       return fill + (target - max) / (growthEfficiency * r * math.max(1e-9, k));
     }
     if (target > max + poolEpsFine) return double.infinity;
-    final r = temperNow * baseRegen * refillBoost;
+    final r = temperNow * baseRegenNow * refillBoost;
     return r <= 0 ? double.infinity : (target - s.hp) / r;
   }
 }

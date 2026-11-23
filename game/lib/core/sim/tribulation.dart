@@ -103,10 +103,11 @@ extension SimTribulation on Sim {
         for (var i = 0; i < completedBodyStages && i < bodyStages.length; i++) bodyStages[i].name: tribStageResist,
         if (masteryLightningResist > 0) exercises['lightning_tempering']!.name: masteryLightningResist,
         if (ward) items[lightningWardPill]?.name ?? lightningWardPill: lightningWardResist,
+        ...honourParts('resLightning'), // Thunder Walker, the Thunder-Tempered title (sim/honours.dart)
       };
 
   double _resist(bool ward) =>
-      math.min(tribResistCap, bodyLightningResist + masteryLightningResist + (ward ? lightningWardResist : 0));
+      math.min(tribResistCap, bodyLightningResist + masteryLightningResist + (ward ? lightningWardResist : 0) + honourBonus('resLightning'));
 
   /// Expected damage of strike [i] (0-based) before the +-30% variance. Golden Bell Cover's damage
   /// reduction applies (02-Body "Decisions"), as does Tribulation Scar.
@@ -498,7 +499,7 @@ extension SimTribulation on Sim {
     trib = null;
     _cosmeticsOnTribLoss(f.def.id);
     s.hp = 0;
-    s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
+    s.injuries.add(Injury(InjuryType.internalInjury, injuryLength(injuryStackSeconds)));
     s.tribCooldown = tribRetrySeconds;
     emit('tribulationLost', {'id': f.def.id, 'strike': f.strike, 'phase': f.phase, 'cooldown': s.tribCooldown});
     final who = f.def.mirror ? ct('trib.yourHeartDemon', 'Your heart demon') : f.def.name;

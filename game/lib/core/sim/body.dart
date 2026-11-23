@@ -44,7 +44,7 @@ extension SimBody on Sim {
     if (st == BtStatus.short) {
       final had = s.hp;
       s.hp = hpLeftOnFail;
-      s.injuries.add(Injury(InjuryType.internalInjury, injuryStackSeconds));
+      s.injuries.add(Injury(InjuryType.internalInjury, injuryLength(injuryStackSeconds)));
       emit('btFail', {'kind': 'body', 'had': had, 'need': cost, 'stacks': stacks(InjuryType.internalInjury)});
       notice('injury', ct('n.internalInjury', 'Internal Injury'), {'detail': ct('n.internalInjuryHp', 'Internal Injury · not enough HP')});
       return 'failPool';
@@ -107,9 +107,12 @@ extension SimBody on Sim {
   /// points for spd (Shadow Footwork +0.5 SPD per level). Golden Bell Cover's 'dr' is capped at 30%.
   double masteryBonus(String stat) {
     var m = 0.0;
+    final gm = honourBonus('exerciseStat'); // Grandmaster of the Body: +5% to the bonus of an exercise at mastery 99
     for (final e in exercises.values) {
       final p = e.per(stat);
-      if (p != 0) m += p * masteryLevel(e.id);
+      if (p == 0) continue;
+      final lv = masteryLevel(e.id);
+      m += p * lv * (lv >= masteryMaxLevel ? 1 + gm : 1);
     }
     return stat == 'dr' ? math.min(masteryDrCap, m) : m;
   }
@@ -174,7 +177,7 @@ extension SimBody on Sim {
     if (!free && count(id) == 0) return false;
     if (!free) removeItem(id, 1);
     s.bath = id;
-    s.bathLeft = baths[id]!.seconds;
+    s.bathLeft = baths[id]!.seconds * (1 + honourBonus('bathTime')); // Bath Lover +10%
     emit('bathStarted', {'id': id, 'seconds': s.bathLeft});
     return true;
   }
