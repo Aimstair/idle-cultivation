@@ -156,6 +156,9 @@ extension SimCosmetics on Sim {
     return now >= eventStartMs && now < eventEndMs;
   }
 
+  /// The launch event's lanterns hang on the Hub (F01) exactly while the event runs (13-Sect-Events §2).
+  bool get hubLanterns => eventActive;
+
   /// Day N of the event (1-based; F58 "Day 4 of 14").
   int get eventDay => ((clock() - eventStartMs) ~/ 86400000) + 1;
   int get eventMsLeft => math.max(0, eventEndMs - clock());

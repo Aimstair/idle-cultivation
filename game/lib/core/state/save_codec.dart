@@ -41,6 +41,8 @@ class SaveCodec {
     // identity and onboarding (F63 brush name and robe dye, player id, F64 tutorial progress, tips seen):
     // carried by cloud saves and kept through Rebirth (no second tutorial)
     'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips',
+    // the free rename and Name Talismans (F56, sim/naming.dart) belong to the player, not the life
+    'rnFree', 'nameTal',
     // M2 pets (roster, slots, incubator, capture pity) and Spirit Fields (plots and crops) are kept
     // (12-Rebirth "Your soul keeps: techniques, pets, fields"; 09-Pets: pity kept through Rebirth)
     'pets', 'fields', 'frng',

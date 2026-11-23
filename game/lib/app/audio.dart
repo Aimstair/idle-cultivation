@@ -588,6 +588,7 @@ class GameAudio {
     'tribPhase': ('boss_phase2', 1, 800), // the Heart Demon Trial: one of its three bars breaks
     'cosmeticOwned': ('ui_unlock', 1, 500), 'titleEarned': ('ui_unlock', 1, 800), 'artLearned': ('ui_unlock', 1, 500),
     'methodLearned': ('ui_unlock', 1, 500), 'perkLearned': ('ui_unlock', 1, 500), 'autoBtOwned': ('ui_unlock', 1, 500),
+    'nameTalismanBought': ('ui_confirm', .8, 400), 'renamed': ('ui_confirm', .8, 400), // F56 name sheet, F57 Name Talisman
     'autoSalvageUnlocked': ('ui_unlock', 1, 500), 'bagExpanded': ('ui_unlock', 1, 500), 'plotBought': ('ui_unlock', 1, 500),
     'soilUpgraded': ('ui_levelup_small', 1, 300), 'furnaceUp': ('ui_levelup_small', 1, 300), 'techLevel': ('ui_levelup_small', 1, 300),
     'masteryUp': ('ui_levelup_small', 1, 600), 'skillUp': ('ui_levelup_small', 1, 600), 'comprehension': ('ui_levelup_small', 1, 600),

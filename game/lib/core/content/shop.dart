@@ -18,6 +18,11 @@ const pavilionAlwaysTypes = ['jian', 'saber', 'great'];
 // ---- bag (05-Monetization: Bag +10 slots, 100 -> 200 -> 300 Jade, 3 purchases)
 const bagBuyJade = [100, 200, 300];
 
+// ---- Name Talisman (05-Monetization "Jade prices"): one rename of the hero after the free first one
+// (sim/naming.dart). 150 Jade: between a Jade dye (80-120) and a frame (200), under the Karma respec (200,
+// whose first use is free too), about 3.5 days of an engaged free player's Jade (~1,300 a month).
+const nameTalismanJade = 150;
+
 // ---- dungeon entries (05-Monetization "Jade prices", 04-Dungeons "Entries")
 const dungeonEntryJade = 20;
 const dungeonJadeEntriesPerDay = 2; // per dungeon

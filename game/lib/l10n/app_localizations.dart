@@ -15264,6 +15264,114 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Jade'**
   String get lgJade;
+
+  /// F01 Active buffs sheet title (Hub buff chip)
+  ///
+  /// In en, this message translates to:
+  /// **'Active buffs'**
+  String get bfTitle;
+
+  /// Accessibility: F01 buff chip
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 active buff} other{{n} active buffs}}, the next ends in {time}. Show them'**
+  String bfChipLabel(int n, String time);
+
+  /// F01 Active buffs sheet: one effect of a buff ("+50% Qi rate", "×2 Tempering"); v = the amount
+  ///
+  /// In en, this message translates to:
+  /// **'{v} {stat, select, qi{Qi rate} atk{ATK} def{DEF} spd{SPD} hp{Max HP} all{all stats} critDmg{Crit DMG} gather{gathering} fire{Fire DMG} temper{Tempering} stones{battle Stones} life{life-skill speed} other{bonus}}'**
+  String bfEffect(String v, String stat);
+
+  /// F01 Active buffs sheet: where a buff comes from (small tag next to its name)
+  ///
+  /// In en, this message translates to:
+  /// **'{src, select, pill{Pill} meal{Meal} boost{Boost} bath{Bath} card{Card} other{Buff}}'**
+  String bfSource(String src);
+
+  /// F01 Active buffs sheet when only injuries are left
+  ///
+  /// In en, this message translates to:
+  /// **'No buffs running.'**
+  String get bfNone;
+
+  /// Accessibility: one row of the Active buffs sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {effect}, {time} left'**
+  String bfRowLabel(String name, String effect, String time);
+
+  /// F01 Active buffs sheet: under an injury timer (the time until it heals)
+  ///
+  /// In en, this message translates to:
+  /// **'heals'**
+  String get bfHeals;
+
+  /// F01 Active buffs sheet: under a buff timer
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get bfLeftShort;
+
+  /// The rename item (Jade shop F57, F56 name sheet); glossary term
+  ///
+  /// In en, this message translates to:
+  /// **'Name Talisman'**
+  String get nameTalisman;
+
+  /// F56 name sheet: the rename costs nothing (first one after creation)
+  ///
+  /// In en, this message translates to:
+  /// **'Your first rename is free'**
+  String get rnFree;
+
+  /// F56 name sheet: a rename uses one Name Talisman
+  ///
+  /// In en, this message translates to:
+  /// **'Uses 1 Name Talisman · you have {n}'**
+  String rnUses(String n);
+
+  /// F56 name sheet: no free rename and no Name Talisman left (Buy button next)
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 1 Name Talisman · you have none'**
+  String get rnNeed;
+
+  /// F56 name sheet: button that buys one Name Talisman (Jade price beside it)
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get rnBuy;
+
+  /// Accessibility: F56 Buy button, F57 row button
+  ///
+  /// In en, this message translates to:
+  /// **'Buy a Name Talisman for {price} Jade'**
+  String rnBuyLabel(String price);
+
+  /// F57 Jade shop row: Name Talisman line
+  ///
+  /// In en, this message translates to:
+  /// **'One rename · the first is free'**
+  String get shNameDesc;
+
+  /// F57 Jade shop row: Name Talismans owned
+  ///
+  /// In en, this message translates to:
+  /// **'You have {n} · no limit'**
+  String shNameLim(String n);
+
+  /// F57 Jade shop section title (the Name Talisman)
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get shSecOther;
+
+  /// F57 Jade shop section hint (Other)
+  ///
+  /// In en, this message translates to:
+  /// **'kept through every rebirth'**
+  String get shHintOther;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

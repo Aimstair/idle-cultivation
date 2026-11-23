@@ -12,6 +12,7 @@ import '../kit/kit.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
 import 'recovery_chip.dart';
+import 'hub_status.dart';
 import '../../play_view.dart' show PlayView;
 
 class F01Hub extends StatelessWidget {
@@ -96,9 +97,14 @@ class F01Hub extends StatelessWidget {
           ]);
         }))),
 
+        // the launch event's lanterns hanging from the Next Goal sign (decoration, only while the event runs;
+        // their cords clear the tap hint in every language; not while the wider way-back chip sits there)
+        if (vm.eventLanterns && !PlayView.recovering(g.state)) const Positioned.fill(child: HubLanterns()),
+
         // ===== UI kit: top bar
         ...topBar(context, g, vm),
-        ...injuryChip(context, g),
+        // status row: active buffs (the sheet lists them all) and injuries
+        ...statusRow(context, g),
 
         // next goal bubble
         Positioned(left: 98, top: 92, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps

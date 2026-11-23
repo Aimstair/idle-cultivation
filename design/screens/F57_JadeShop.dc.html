@@ -71,7 +71,7 @@ body{margin:0;background:#1E1A2A}
 button{background-color:transparent;font:inherit;color:inherit;border-color:transparent}
 /* ===== end base ===== */
 /* ---- F57 Shop · Jade Shop (convenience for Jade) ---- */
-.bg{position:absolute;left:0;top:0;width:390px;height:1056px;object-fit:cover}
+.bg{position:absolute;left:0;top:0;width:390px;height:1144px;object-fit:cover}
 .dim{position:absolute;inset:0;background:rgba(30,16,22,.6)}
 .hband{position:absolute;left:0;top:0;width:390px;height:150px;background:linear-gradient(rgba(16,6,8,.9),rgba(16,6,8,.55) 55%,rgba(16,6,8,0))}
 .tabs{position:absolute;left:8px;top:78px;width:382px;height:42px;overflow:hidden}
@@ -127,7 +127,7 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
 @media (prefers-reduced-motion: reduce){.shine{display:none}}
 </style>
 </helmet>
-<div class="ic" style="width:390px;height:1056px;position:relative;overflow:hidden;background:#1E1A2A">
+<div class="ic" style="width:390px;height:1144px;position:relative;overflow:hidden;background:#1E1A2A">
 
   <!-- painted place: Cloud Sea Peak, dimmed (same as the other Shop tabs) -->
   <img class="bg" src="@/art/bg/grounds/ground12_cloud_sea_peak.svg" alt="">
@@ -259,18 +259,26 @@ button{background-color:transparent;font:inherit;color:inherit;border-color:tran
     <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="18" height="18" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">30</span></a>
   </div>
 
+  <!-- ===== Other: the Name Talisman (one rename of the hero after the free first one; F56 name sheet) ===== -->
+  <div class="sec" style="top:950px"><span class="lbl">Other</span><span class="hint">kept through every rebirth</span><i aria-hidden="true"></i></div>
+  <div class="card item" style="top:968px" aria-label="Name Talisman, 150 Jade, renames your cultivator once; the first rename is free. You have 0">
+    <span class="ico"><img src="@/art/ui/screens/name_talisman.svg" alt="" width="34" height="34"></span>
+    <span class="tx"><span class="st nm">Name Talisman</span><span class="ds">One rename · the first is free</span><span class="lim">You have 0 · no limit</span></span>
+    <a class="btn gold" href="#buy"><img src="@/art/ui/hub/cur_jade.svg" alt="Jade" width="20" height="20" style="filter:drop-shadow(0 2px 0 rgba(20,8,4,.5))"><span class="st">150</span></a>
+  </div>
+
   <!-- the promise -->
-  <div style="position:absolute;left:24px;top:948px;width:342px;display:flex;align-items:center;gap:8px">
+  <div style="position:absolute;left:24px;top:1036px;width:342px;display:flex;align-items:center;gap:8px">
     <img src="@/art/ui/kit/controls/btn_info.svg" alt="" width="26" height="26" style="flex:none">
     <span style="font-size:11px;line-height:1.25;color:#E9D9C0">Jade buys cosmetics and convenience only. Money never buys realms or permanent power.</span>
   </div>
 
   <!-- restore -->
-  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:984px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
-  <span style="position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
+  <a class="btn dark" href="#restore" style="position:absolute;left:95px;top:1072px;width:200px;height:48px"><span class="st" style="font-size:14px;color:#E9D9C0">Restore Purchases</span></a>
+  <span style="position:absolute;left:0;right:0;top:1128px;text-align:center;font-size:10px;color:#9A8A7A">Paid in Jade · a free player earns about 1,300 Jade a month</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1056}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1144}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

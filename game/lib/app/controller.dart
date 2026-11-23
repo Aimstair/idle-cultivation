@@ -28,6 +28,7 @@ import 'ui/vm/m1_fixture.dart';
 import 'ui/vm/life_fixture.dart';
 import 'ui/vm/skills_fixture.dart';
 import 'ui/vm/pets_fixture.dart';
+import 'ui/vm/board_fixture.dart' show BoardFixture;
 import 'ui/modals/modal_queue.dart';
 import 'ui/vm/modal_fixtures.dart';
 import 'ui/vm/onboarding.dart';
@@ -229,6 +230,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   /// compared against the canvas (never saved over). Dev builds only.
   static const boardDemos = {
     'F01': 'hub', 'F02': 'train',
+    // F01B: the Hub's Active buffs sheet open (pill, meal, Qi Surge, bath, Monthly Card, two injuries)
+    'F01B': 'hub:buffs',
     // F00 launch frames, frozen (services/boot.dart: F00A splash, F00 / F00B loading, F00C ready)
     'F00': 'launch', 'F00A': 'launch', 'F00B': 'launch', 'F00C': 'launch',
     // F10-F18 battle, maps and dungeons (ui/vm/m1_fixture.dart; F16A-F16D = the four storyboard beats)
@@ -261,7 +264,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     // M2 quests, honours, ranks and mail (ui/vm/quests_fixture.dart)
     'F54': 'q:F54', 'F55': 'q:F55', 'F56': 'q:F56', 'F68': 'q:F68',
     // F56 Ranks: the Realm and Trial Tower tabs, the offline state and the name sheet (vm/quests_fixture.dart)
-    'F56R': 'q:F56R', 'F56T': 'q:F56T', 'F56O': 'q:F56O', 'F56N': 'q:F56N',
+    'F56R': 'q:F56R', 'F56T': 'q:F56T', 'F56O': 'q:F56O', 'F56N': 'q:F56N', 'F56NT': 'q:F56NT', 'F56NB': 'q:F56NB',
     // the Path tab mid chapter 3 (its story beat), and at Void Breaking with chapter 6 done (its closing beat)
     'F54P': 'q:F54P', 'F54V': 'q:F54V',
     // F30 Loadouts: the Battle set worn, the Tribulation set renamed (ui/vm/gear_fixture.dart)
@@ -329,6 +332,18 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       case 'hub':
         _boardSample(st);
         st.activity = Activity.meditate;
+      case 'hub:buffs':
+        _boardSample(st);
+        st.activity = Activity.meditate;
+        st.buffs
+          ..['qi_gathering_pill'] = 12 * 60
+          ..['meal:eel_soup'] = 48 * 60
+          ..['qi_surge'] = 2 * 3600 + 42 * 60;
+        st.monthlyUntilMs = sim.clock() + (21 * 24 + 6) * 3600000;
+        st.injuries
+          ..add(Injury(InjuryType.qiDeviation, 184))
+          ..add(Injury(InjuryType.qiDeviation, 241));
+        BoardFixture.openBuffs = true;
       case 'train':
         _boardSample(st);
         st.activity = Activity.train;

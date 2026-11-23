@@ -310,7 +310,9 @@ class _F56State extends State<F56Leaderboards> {
           ]),
           const SizedBox(height: 8),
           Text(t.rkNameSub, style: nunito(11, color: K.muted, height: 1.25)),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          _renameCost(t),
+          const SizedBox(height: 10),
           FrameBox(Frame.field, height: 46, padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Material(type: MaterialType.transparency, child: Semantics(label: t.rkNameField, child: TextField(
                 controller: _name,
@@ -332,11 +334,58 @@ class _F56State extends State<F56Leaderboards> {
             Expanded(child: BtnBox(tone: BtnTone.dark, height: 50, onTap: _busy ? null : _closeName, semantics: t.rkNameCancel,
                 child: St(t.rkNameCancel, size: 16))),
             const SizedBox(width: 10),
-            Expanded(child: BtnBox(tone: BtnTone.primary, height: 50, onTap: _busy ? null : _saveName, semantics: t.rkNameSave,
-                child: St(t.rkNameSave, size: 16))),
+            Expanded(child: sim.canRename
+                ? BtnBox(tone: BtnTone.primary, height: 50, onTap: _busy ? null : _saveName, semantics: t.rkNameSave,
+                    child: St(t.rkNameSave, size: 16))
+                // no free rename and no Name Talisman: buy one here (Jade shop price), then Save
+                : BtnBox(tone: BtnTone.gold, height: 50, onTap: _busy ? null : _buyTalisman, semantics: t.rnBuyLabel('$nameTalismanJade'),
+                    child: FitRow(children: [
+                      St(t.rnBuy, size: 15),
+                      const SizedBox(width: 6),
+                      KitImage(Art.ui('hub/cur_jade'), width: 20, height: 20, dropShadow: const Offset(0, 2), dropColor: K.shadow50),
+                      const SizedBox(width: 3),
+                      St('$nameTalismanJade', size: 15),
+                    ]))),
           ]),
         ]))),
       ];
+
+  /// The rename rule, as one line (05-Monetization "Name Talisman"): the first rename after creation is free,
+  /// each later one uses a Name Talisman.
+  Widget _renameCost(L10n t) {
+    final cost = sim.renameCost;
+    final text = switch (cost) {
+      RenameCost.free => t.rnFree,
+      RenameCost.talisman => t.rnUses('${g.state.nameTalismans}'),
+      RenameCost.buy => t.rnNeed,
+    };
+    final color = cost == RenameCost.buy ? K.hpText : K.jade1;
+    return Container(
+      height: 30,
+      padding: const EdgeInsets.fromLTRB(4, 0, 10, 0),
+      decoration: BoxDecoration(color: const Color(0x661A0804), borderRadius: BorderRadius.circular(9),
+          border: Border.all(color: cost == RenameCost.buy ? K.hp3 : const Color(0xFF8A5A1E), width: 1.5)),
+      child: Row(children: [
+        KitImage(Art.ui('screens/name_talisman'), width: 26, height: 26),
+        const SizedBox(width: 6),
+        Expanded(child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(11.5, color: color, weight: FontWeight.w800, height: 1.2))),
+      ]),
+    );
+  }
+
+  Future<void> _buyTalisman() async {
+    if (_busy) return;
+    final t = L10n.of(context);
+    if (g.state.jade < nameTalismanJade) {
+      g.audio.sfx('ui_error');
+      setState(() => _nameErr = t.shShortJade);
+      return;
+    }
+    var ok = false;
+    g.act((s) => ok = s.jadeShopBuy('name_talisman'), sfx: 'ui_claim');
+    g.saveSoon();
+    setState(() => _nameErr = ok ? null : t.shCantBuy);
+  }
 
   void _closeName() {
     if (_busy) return;
@@ -348,8 +397,15 @@ class _F56State extends State<F56Leaderboards> {
     if (_busy) return;
     final t = L10n.of(context);
     final n = _name.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final same = n == g.state.name;
+    // a new name needs the free rename or a Name Talisman (sim/naming.dart); sending the same name again is free
+    if (!same && !sim.canRename) {
+      g.audio.sfx('ui_error');
+      setState(() => _nameErr = t.rnNeed);
+      return;
+    }
     setState(() => _busy = true);
-    final why = n == g.state.name && lb.nameOk ? null : await lb.setName(n);
+    final why = same && lb.nameOk ? null : await lb.setName(n);
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -362,12 +418,10 @@ class _F56State extends State<F56Leaderboards> {
       };
       if (why == null) _naming = false;
     });
-    if (why != null || n == g.state.name) return;
+    if (why != null || same) return;
+    // the server took the name: only now is the free rename or a Name Talisman used
     final brush = brushOf(n);
-    g.act((s) {
-      s.s.name = n;
-      s.s.nameHanzi = brush?.$1 ?? '';
-    }, sfx: 'ui_claim');
+    g.act((s) => s.applyRename(n, hanzi: brush?.$1 ?? ''), sfx: 'ui_claim');
     g.saveSoon();
   }
 
