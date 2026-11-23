@@ -44,6 +44,7 @@ My default is in brackets.
 14. On very wide screens the mirrored side edges are darker. [keep]
 15. Balance assumptions: the pet takes the hit 20% of the time, the mirror carries half your pills, and M2 monsters get extra HP for your gear (×3 at NS, then ×1.5 every two realms). [keep]
 16. Free Jade: a typical player has about 4,600–5,100 Jade by day 20, mostly from one-time first-clear rewards. [keep, watch it after launch]
+17. Simplified Chinese: game title 放置修仙, tagline 再登巅峰; pill grades 下品/中品/上品/极品; the Flying Sword technique is 御剑术, so it isn't confused with the 飞剑 sword type. [keep]
 
 ## 6. Then
 When you say **"build it"**, I build 1.0.0+6 (AAB) and give you the upload steps.
