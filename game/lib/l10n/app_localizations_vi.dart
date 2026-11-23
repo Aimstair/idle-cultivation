@@ -6382,6 +6382,15 @@ class L10nVi extends L10n {
   String get bvHealPill => 'Tự dùng Liệu Thương Đan';
 
   @override
+  String get bvLabyrinthPaths => 'Lối rẽ mê cung';
+
+  @override
+  String get bvPathsAuto => 'Tự động';
+
+  @override
+  String get bvPathsChoose => 'Tự mình chọn';
+
+  @override
   String bvHealPillRestores(String pct) {
     return 'Hồi $pct% Khí huyết tối đa.';
   }
@@ -6961,6 +6970,60 @@ class L10nVi extends L10n {
   @override
   String dnCondReach(String realm) {
     return 'Đạt $realm';
+  }
+
+  @override
+  String dnCondValley(String tier) {
+    return 'Đã vượt Cốc bậc $tier';
+  }
+
+  @override
+  String dnCondGarden(String tier) {
+    return 'Đã vượt Viên bậc $tier';
+  }
+
+  @override
+  String get dnD4Loot => 'Hồn Liên · Huyết Sâm · Hạt giống';
+
+  @override
+  String get dnD5Loot => 'Đạo văn thạch · Hư Không Thạch';
+
+  @override
+  String get dnD4Desc => 'Hồi máu khi hoa nở · bào tử ở giai đoạn 2';
+
+  @override
+  String get dnD5Desc => 'Rẽ lối sau đợt 3 và 6 · Chức Giả dịch chuyển';
+
+  @override
+  String get dnForkTitle => 'Ngã rẽ';
+
+  @override
+  String dnForkAuto(String secs) {
+    return 'Tự động sau $secs giây';
+  }
+
+  @override
+  String get dnPathTreasure => 'Kho báu';
+
+  @override
+  String dnPathTreasureSub(String pct) {
+    return '+$pct% chiến lợi phẩm · đợt khó hơn';
+  }
+
+  @override
+  String get dnPathRest => 'Nghỉ ngơi';
+
+  @override
+  String dnPathRestSub(String pct) {
+    return '+$pct% Khí huyết và Linh khí';
+  }
+
+  @override
+  String get dnPathShortcut => 'Đường tắt';
+
+  @override
+  String dnPathShortcutSub(String pct) {
+    return 'Bỏ qua một đợt · −$pct% chiến lợi phẩm';
   }
 
   @override

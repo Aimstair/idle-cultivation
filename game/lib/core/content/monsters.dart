@@ -83,6 +83,15 @@ class BossMech {
   final double p2AtkGrowEvery, p2AtkGrowPct; // Demon General's Blood Pact
   final double summonAtkEach; // Beast Mother's Maternal Fury (phase 2): +ATK per summon alive
   final double copyArtAt; // Sword Saint's Shade: copies your highest-damage art once, at this second
+  // ---- D4 Herb King, D5 Void Weaver (04-Dungeons)
+  final double flowerEvery, flowerHp, flowerHeal; // Herb King: a flower every 10 s (this share of Max HP); heals 3%/s while one lives
+  final int flowerMax;
+  final int p2PoisonStacks; // Herb King's Spore Cloud (phase 2): Poison ×3, topped up every [p2PoisonEvery] s, −[p2HealCut] your healing
+  final double p2PoisonEvery, p2HealCut;
+  final bool teleport; // Void Weaver: the burrow fields are a blink (untargetable, no status on landing)
+  final double swapBuffsAt; // Void Weaver: swaps your buffs for debuffs once, at this second
+  final int p2Images; // Void Weaver (phase 2): splits into images; only the real one takes damage
+  final double imageSeek; // ...until auto-targeting finds it, this long after each split or blink
   const BossMech({
     this.poisonEveryHits = 0, this.dotPct = 0, this.dotSeconds = 0, this.dotMaxStacks = 0,
     this.specialEvery = 0, this.specialMult = 0, String? specialName, this.specialStatus,
@@ -101,6 +110,8 @@ class BossMech {
     this.stacksClearOnSummonsDown = false, this.defScale = 1, this.p2SplitHp = 0, this.specialHeal = 0, this.pulseEvery = 0,
     this.pulseMult = 0, this.pulseStatus, this.pulseP2Only = false, this.p2PetSwallow = 0, this.healCut = 0, this.p2AtkGrowEvery = 0,
     this.p2AtkGrowPct = 0, this.summonAtkEach = 0, this.copyArtAt = 0,
+    this.flowerEvery = 0, this.flowerHp = 0, this.flowerHeal = 0, this.flowerMax = 0, this.p2PoisonStacks = 0, this.p2PoisonEvery = 0,
+    this.p2HealCut = 0, this.teleport = false, this.swapBuffsAt = 0, this.p2Images = 0, this.imageSeek = 0,
   }) : specialNameEn = specialName;
   /// The timed special's name as shown (bosses have no mech id; the English name is the key).
   String? get specialName => specialNameEn == null ? null : ContentText.t('mech.$specialNameEn', specialNameEn!);
@@ -212,7 +223,7 @@ const monsters = <String, MonsterDef>{
 /// Boss moves the sim names itself (sim/combat.dart `bossSkill` / `bossChannel` events), besides the
 /// mechs' own special names; the app shows them through [bossSkillLabel].
 const fixedBossSkills = ['Revive', 'Stacks broken', 'Summon', 'Emerge', 'Absolute Zero', 'Burrow', 'Molten Shell', 'Chest Beat',
-  'Blood Pact', 'Mirrored Art', 'Burst', 'Sword Domain', 'Starfall'];
+  'Blood Pact', 'Mirrored Art', 'Burst', 'Sword Domain', 'Starfall', 'Bloom', 'Spore Cloud', 'Teleport', 'Void Swap', 'Mirror Images'];
 
 /// A boss move's name as shown (key `mech.<English>`).
 String bossSkillLabel(String en) => ContentText.t('mech.$en', en);

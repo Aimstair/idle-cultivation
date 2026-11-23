@@ -6307,6 +6307,15 @@ class L10nZh extends L10n {
   String get bvHealPill => '疗伤丹自动服用';
 
   @override
+  String get bvLabyrinthPaths => '迷宫岔路';
+
+  @override
+  String get bvPathsAuto => '自动选择';
+
+  @override
+  String get bvPathsChoose => '亲自选择';
+
+  @override
   String bvHealPillRestores(String pct) {
     return '恢复 $pct% 气血上限。';
   }
@@ -6884,6 +6893,60 @@ class L10nZh extends L10n {
   @override
   String dnCondReach(String realm) {
     return '达到$realm';
+  }
+
+  @override
+  String dnCondValley(String tier) {
+    return '万兽谷 第 $tier 阶已通关';
+  }
+
+  @override
+  String dnCondGarden(String tier) {
+    return '药王园 第 $tier 阶已通关';
+  }
+
+  @override
+  String get dnD4Loot => '魂莲 · 血参 · 种子';
+
+  @override
+  String get dnD5Loot => '道纹石 · 虚空石';
+
+  @override
+  String get dnD4Desc => '花开时回血 · 二阶段孢子毒云';
+
+  @override
+  String get dnD5Desc => '第 3、6 波后岔路 · 织者瞬移';
+
+  @override
+  String get dnForkTitle => '前路分岔';
+
+  @override
+  String dnForkAuto(String secs) {
+    return '$secs 秒后自动';
+  }
+
+  @override
+  String get dnPathTreasure => '宝藏';
+
+  @override
+  String dnPathTreasureSub(String pct) {
+    return '战利品 +$pct% · 下一波更强';
+  }
+
+  @override
+  String get dnPathRest => '休整';
+
+  @override
+  String dnPathRestSub(String pct) {
+    return '气血与灵气 +$pct%';
+  }
+
+  @override
+  String get dnPathShortcut => '捷径';
+
+  @override
+  String dnPathShortcutSub(String pct) {
+    return '跳过一波 · 战利品 −$pct%';
   }
 
   @override

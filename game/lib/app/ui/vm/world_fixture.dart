@@ -1,15 +1,19 @@
-// `?board=` states of the M2 world (v1.0: maps 9-17, regions 4-6, D2, D3) for captures next to the M1
+// `?board=` states of the M2 world (v1.0: maps 9-17, regions 4-6, D2-D5) for captures next to the M1
 // boards (dev builds only). The canvas has no M2 world boards; these reuse the F10-F18 screens with a
 // player deep in the v1.0 world. Screens show live numbers; only the inputs are set here:
 //   F12M2  World map: on Ghost Mist Forest (region 4), Sky Bridge Heights next and locked.
 //   F13M2  Region 4 Ghost Mist Wilds: Crimson Desert cleared, on Ghost Mist Forest zone 2, Beast Valley.
-//   F13M3  Region 5 Sky Bridge Heights: on Scorched Volcano, D4 shown as coming.
+//   F13M3  Region 5 Sky Bridge Heights: on Scorched Volcano, Herb King's Garden.
 //   F15M2  Stage map of Scorched Volcano (zone 1 open).
 //   F16M2  Boss-unlock storyboard of Crimson Desert (Sand Wyrm defeated), frozen on its last beat.
 //   F10M2  Battle on Scorched Volcano zone 1 (stand-in sprites for the monsters still to be drawn).
 //   F10M3  Battle on Crimson Desert zone 3 (delivered sprites).
 //   F17M2  Dungeons: Spirit Vein Cave and the Tomb open, Beast Valley sealed (or open once NS is built).
 //   F18D2  Dungeon cleared: a Tomb Tier II run.     F18D3  a Beast Valley sweep.
+//   F17M4  Dungeons at Soul Formation: D1-D4 open (the list scrolls), the Void Labyrinth sealed.
+//   F17M5  Dungeons at Void Breaking: all five open.
+//   F18D4  a Herb King's Garden Tier III sweep.     F18D5  a Void Labyrinth Tier V sweep.
+//   F10D5  Battle in the Void Labyrinth, waiting at the fork after wave 3 (paths chosen by hand).
 // The realm is the map's own when this build models it (NS/SF/VB come with the M2 progression work),
 // else Golden Core 9 with the body and pools of the reference cultivator at the map's power point.
 
@@ -22,6 +26,7 @@ abstract final class WorldFixture {
   static const demos = {
     'F12M2': 'w:F12M2', 'F13M2': 'w:F13M2', 'F13M3': 'w:F13M3', 'F15M2': 'w:F15M2', 'F16M2': 'w:F16M2', 'F10M2': 'w:F10M2',
     'F10M3': 'w:F10M3', 'F17M2': 'w:F17M2', 'F18D2': 'w:F18D2', 'F18D3': 'w:F18D3',
+    'F17M4': 'w:F17M4', 'F17M5': 'w:F17M5', 'F18D4': 'w:F18D4', 'F18D5': 'w:F18D5', 'F10D5': 'w:F10D5',
   };
 
   /// A Monday with Elemental Surge · Metal (vm/m1_fixture.dart fixedClockMs).
@@ -35,6 +40,8 @@ abstract final class WorldFixture {
       'F12M2' || 'F13M2' => (9, 1),
       'F13M3' || 'F15M2' || 'F10M2' => (12, 0),
       'F16M2' || 'F10M3' => (8, 2),
+      'F17M4' || 'F18D4' => (11, 0), // early Soul Formation
+      'F17M5' || 'F18D5' || 'F10D5' => (14, 0), // early Void Breaking
       _ => (8, 0), // dungeons: early Nascent Soul
     };
     final m = maps[at];
@@ -77,6 +84,14 @@ abstract final class WorldFixture {
     st.towerFloor = 46;
     st.dungeonStars['d1'] = [3, 3, 3, 3, 2];
     st.dungeonStars['d2'] = [3, 3, 2, 0, 0];
+    if (at >= 11) {
+      st.dungeonStars['d2'] = [3, 3, 3, 3, 2];
+      st.dungeonStars['d3'] = [3, 3, 2, 0, 0];
+    }
+    if (at >= 14) {
+      st.dungeonStars['d3'] = [3, 3, 3, 3, 3];
+      st.dungeonStars['d4'] = [3, 3, 3, 2, 0];
+    }
     g.state = st;
     final sim = Sim(st)..clock = () => _clock;
     g.sim = sim;
@@ -119,6 +134,29 @@ abstract final class WorldFixture {
         st.dungeonStars['d3'] = [3, 2, 0, 0, 0];
         sim.sweepDungeon('d3', tier: 1);
         g.initialRoute = '/dungeons/clear';
+      case 'F17M4' || 'F17M5':
+        g.initialRoute = '/dungeons';
+      case 'F18D4':
+        st.dungeonStars['d4'] = [3, 3, 2, 0, 0];
+        sim.sweepDungeon('d4', tier: 2);
+        g.initialRoute = '/dungeons/clear';
+      case 'F18D5':
+        st.dungeonStars['d5'] = [3, 3, 3, 3, 1];
+        sim.sweepDungeon('d5', tier: 4);
+        g.initialRoute = '/dungeons/clear';
+      case 'F10D5':
+        // a Void Labyrinth run just past wave 3, waiting at the fork for a hand-picked path
+        st.labyrinthManual = true;
+        sim.enemy = null;
+        sim.startDungeon('d5', 0);
+        final run = sim.dungeonRun!;
+        run
+          ..wave = 4
+          ..cleared = 3
+          ..time = 38
+          ..fork = List.of(labyrinthPaths)
+          ..forkWait = 3;
+        sim.enemy = null;
     }
     sim.invalidateGear();
   }

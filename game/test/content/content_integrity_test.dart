@@ -195,7 +195,7 @@ void main() {
       used.add(m.sprite);
     }
     for (final e in rows.entries) {
-      final world = e.value.$1.startsWith('Map ') || e.value.$1.startsWith('D2') || e.value.$1.startsWith('D3');
+      final world = e.value.$1.startsWith('Map ') || RegExp(r'^D[2-5] ').hasMatch(e.value.$1);
       if (e.value.$1 == 'Hero' || !(e.value.$2 == 'M1' || (e.value.$2 == 'M2' && world))) continue;
       expect(used, contains(e.key), reason: 'manifest row ${e.key} (${e.value.$1}) has no monster');
     }

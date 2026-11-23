@@ -451,7 +451,9 @@ class BattleGame extends FlameGame implements AmbientHost {
         final name = d['name'] as String;
         if (name == 'Emerge') {
           callout(text.emerges, '凶', 300, 190, threat: true);
-        } else if (name == 'Summon' || name == 'Burst') {
+        } else if (name == 'Teleport') {
+          // the Void Weaver's blink every 8 s: no callout (the miss floats say it), no blow
+        } else if (name == 'Summon' || name == 'Burst' || name == 'Bloom' || name == 'Mirror Images') {
           callout(text.bossSkill(bossSkillLabel(name), null), '凶', 300, 190, threat: true);
         } else {
           final st = d['status'] as String?;

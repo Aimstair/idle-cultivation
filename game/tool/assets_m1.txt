@@ -209,10 +209,11 @@ bg art/bg/battle/dun02_*.svg
 bg art/bg/battle/dun03_mid.svg
 
 # --- M2 world (v1.0): maps 9-17 (NS, SF, VB), D2 Ancient Tomb of Sword Saints, D3 Beast Valley, regions 4-6
-#     (D4/D5 islands show locked), their grounds, gear T4-T6, Flying Swords, materials and boss drops ---
+#     (D4/D5 open at SF/VB), their grounds, gear T4-T6, Flying Swords, materials and boss drops ---
 bg art/bg/battle/map09_*.svg
 bg art/bg/battle/map1[0-7]_*.svg
 bg art/bg/battle/dun03_*.svg
+bg art/bg/battle/dun0[45]_*.svg
 bg art/bg/maps/region[4-6]_*.svg
 bg art/bg/maps/stage/stage_map09.svg
 bg art/bg/maps/stage/stage_map1[0-7].svg
@@ -247,12 +248,14 @@ ui art/ui/items/drops/drop_sovereign_blood.svg
 ui art/ui/items/drops/drop_void_core.svg
 ui art/ui/items/drops/drop_leviathan_blood.svg
 ui art/ui/items/drops/drop_demon_seal.svg
-# monsters of maps 9-17, D2 and D3: an image ships once its manifest row is `done` (build_assets.py skips
+# monsters of maps 9-17 and D2-D5: an image ships once its manifest row is `done` (build_assets.py skips
 # M2 rows still todo/review/redo); until then the game draws the row's stand-in (lib/core/content/monsters_m2.dart)
 char art/monsters/m09_*.png
 char art/monsters/m1[0-7]_*.png
 char art/monsters/d2_*.png
 char art/monsters/d3_*.png
+char art/monsters/d4_*.png
+char art/monsters/d5_*.png
 
 # M2 Pets and Spirit Fields (F37, F38, F44): the drawn pet sprites (stage 1; stages 2-3 and pets 5, 6, 9-20
 # are not drawn yet: the boards stand in map monsters, already listed), pet pills as the food icons, the

@@ -338,6 +338,11 @@ extension SimCombat on Sim {
       return;
     }
     final mech = e.def.mech;
+    if (mech != null && mech.p2Images > 0 && (e.v['img'] ?? 0) > 0 && s.rng.chance(1 - 1 / mech.p2Images)) {
+      // Void Weaver's images (phase 2): the blow strikes an image until auto-targeting finds the real one
+      emit('hit', {'byPlayer': true, 'amount': 0.0, 'miss': true, 'art': art?.id});
+      return;
+    }
     final eDodge = mech == null ? 0.0 : mech.dodge + (e.phase2 ? mech.p2Dodge : 0); // Sand Wyrm's sandstorm in phase 2
     if (eDodge > 0 && (e.st['root'] ?? 0) <= 0 && s.rng.chance(eDodge)) {
       emit('hit', {'byPlayer': true, 'amount': 0.0, 'dodged': true, 'art': art?.id});
@@ -587,7 +592,7 @@ extension SimCombat on Sim {
     }
     if ((e.v['sub'] ?? 0) > 0) {
       e.v['sub'] = e.v['sub']! - dt;
-      if (e.v['sub']! <= 0) {
+      if (e.v['sub']! <= 0 && !m.teleport) {
         // emerges with Freeze (Lake Serpent) or an AoE Stun (Sand Wyrm)
         final st = m.emergeStatus ?? 'freeze';
         cr.pst[st] = st == 'stun' ? 1.0 : 1.5;
@@ -616,9 +621,40 @@ extension SimCombat on Sim {
   void _bossTickM2(Enemy e, BossMech m, double dt) {
     double tick(String k) => e.v[k] = (e.v[k] ?? 0) + dt;
     if (m.burrowEvery > 0 && (e.v['sub'] ?? 0) <= 0 && tick('bur') >= m.burrowEvery) {
-      e.v['bur'] = 0; // Sand Wyrm burrows: untargetable, then surfaces with an AoE Stun
+      e.v['bur'] = 0; // Sand Wyrm burrows: untargetable, then surfaces with an AoE Stun (Void Weaver: a blink)
       e.v['sub'] = m.burrowSeconds;
-      emit('bossSkill', {'name': 'Burrow'});
+      if (m.teleport && e.phase2 && m.p2Images > 0) e.v['img'] = m.burrowSeconds + m.imageSeek; // the images shuffle
+      emit('bossSkill', {'name': m.teleport ? 'Teleport' : 'Burrow'});
+    }
+    if ((e.v['img'] ?? 0) > 0) e.v['img'] = math.max(0, e.v['img']! - dt);
+    if (m.flowerEvery > 0) {
+      // Herb King: a flower blooms every 10 s (they take your blows first); he heals while any lives
+      if (tick('flwT') >= m.flowerEvery) {
+        e.v['flwT'] = 0;
+        final one = m.flowerHp * e.hpMax;
+        e.v['sumHp1'] = one;
+        e.v['sumDmg'] = 0; // flowers don't strike
+        e.v['sum'] = math.min((e.v['sum'] ?? 0) + one, one * m.flowerMax);
+        emit('bossSkill', {'name': 'Bloom'});
+      }
+      if ((e.v['sum'] ?? 0) > 0) e.hp = math.min(e.hpMax, e.hp + m.flowerHeal * e.hpMax * dt);
+    }
+    if (m.p2PoisonStacks > 0 && e.phase2 && tick('spore') >= m.p2PoisonEvery) {
+      e.v['spore'] = 0; // the Spore Cloud lingers: Poison topped back up to its stacks
+      _sporeCloud(m);
+    }
+    if (m.swapBuffsAt > 0 && e.v['swapped'] == null && fightTime >= m.swapBuffsAt && !_paused(e.st)) {
+      // Void Weaver swaps your buffs for debuffs once: shield and DEF buffs turn into Armor Break and Slow
+      e.v['swapped'] = 1;
+      final had = cr.shield > 0 || (cr.pst['defBuff'] ?? 0) > 0;
+      cr.shield = 0;
+      cr.defBuff = 0;
+      for (final k in const ['shield', 'defBuff', 'taunt']) {
+        cr.pst.remove(k);
+      }
+      cr.pst['armorBreak'] = had ? 6 : 4;
+      cr.pst['slow'] = had ? 4 : 2;
+      emit('bossSkill', {'name': 'Void Swap', 'status': 'armorBreak'});
     }
     if ((e.v['fly'] ?? 0) > 0) e.v['fly'] = math.max(0, e.v['fly']! - dt);
     if (m.shieldEvery > 0 && tick('shT') >= m.shieldEvery) {
@@ -666,6 +702,25 @@ extension SimCombat on Sim {
     }
   }
 
+  // ---- test hooks (test/core/dungeon_d4d5_test.dart), like sim/pets.dart's
+  void debugStartFight(Enemy e, double power) => _startFight(e, power);
+  void debugBossTick(Enemy e, double dt) {
+    fightTime += dt;
+    _bossTick(e, e.def.mech!, dt);
+  }
+
+  void debugHurt(Enemy e, double dmg) => _hurtEnemy(e, dmg);
+  void debugHpTriggers(Enemy e) => _bossHpTriggers(e, e.def.mech!);
+  void debugPlayerAct(Enemy e) => _playerAct(e);
+
+  /// Herb King's Spore Cloud: Poison up to its stacks.
+  void _sporeCloud(BossMech m) {
+    cr.poisonPct = m.dotPct;
+    while (poison.length < m.p2PoisonStacks) {
+      poison.add(m.dotSeconds);
+    }
+  }
+
   void _bossHpTriggers(Enemy e, BossMech m) {
     if (e.boss && !e.phase2 && e.hp > 0 && e.hp < e.hpMax * 0.5) {
       e.phase2 = true;
@@ -684,6 +739,15 @@ extension SimCombat on Sim {
         cr.pst['storm'] = m.p2StormSeconds;
       }
       if (m.p2Submerge) e.v['sub'] = 3;
+      if (m.p2PoisonStacks > 0) {
+        cr.healCut = math.max(cr.healCut, m.p2HealCut); // Spore Cloud: −30% your healing for the rest of the fight
+        _sporeCloud(m);
+        emit('bossSkill', {'name': 'Spore Cloud', 'status': 'poison'});
+      }
+      if (m.p2Images > 0) {
+        e.v['img'] = m.imageSeek; // Void Weaver splits into images
+        emit('bossSkill', {'name': 'Mirror Images'});
+      }
       if (m.channelSeconds > 0) {
         e.v['chan'] = m.channelSeconds;
         emit('bossChannel', {'name': 'Absolute Zero', 'seconds': m.channelSeconds});

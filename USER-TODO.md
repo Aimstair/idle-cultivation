@@ -41,7 +41,7 @@ My default is in brackets.
 10. Event lanterns on the Hub. [leave for after launch]
 11. The Founder frame tint. [keep gold]
 12. Pill pouch defaults and Prepared Mind defaults. [keep]
-13. Dungeons D4/D5. [after launch]
+13. Dungeons D4/D5: now built for v1.0 (content/04-Dungeons "D4 and D5 as built"). First clears give a Star Orchid / Void Core (Tier V: Nine-Leaf Immortal Grass / Void Weaver's Needle); the Labyrinth auto-picks its paths unless you switch "Labyrinth paths" to "Choose myself" in Combat settings. [keep]
 14. On very wide screens the mirrored side edges are darker. [keep]
 15. Balance assumptions: the pet takes the hit 20% of the time, the mirror carries half your pills, and M2 monsters get extra HP for your gear (×3 at NS, then ×1.5 every two realms). [keep]
 16. Free Jade: a typical player has about 4,600–5,100 Jade by day 20, mostly from one-time first-clear rewards. [keep, watch it after launch]

@@ -6384,6 +6384,15 @@ class L10nEn extends L10n {
   String get bvHealPill => 'Healing Pill auto-use';
 
   @override
+  String get bvLabyrinthPaths => 'Labyrinth paths';
+
+  @override
+  String get bvPathsAuto => 'Auto-pick';
+
+  @override
+  String get bvPathsChoose => 'Choose myself';
+
+  @override
   String bvHealPillRestores(String pct) {
     return 'Restores $pct% Max HP.';
   }
@@ -6962,6 +6971,60 @@ class L10nEn extends L10n {
   @override
   String dnCondReach(String realm) {
     return 'Reach $realm';
+  }
+
+  @override
+  String dnCondValley(String tier) {
+    return 'Valley Tier $tier cleared';
+  }
+
+  @override
+  String dnCondGarden(String tier) {
+    return 'Garden Tier $tier cleared';
+  }
+
+  @override
+  String get dnD4Loot => 'Soul Lotus · Blood Ginseng · Seeds';
+
+  @override
+  String get dnD5Loot => 'Dao Pattern Stones · Void Stone';
+
+  @override
+  String get dnD4Desc => 'Heals while flowers bloom · spores in phase 2';
+
+  @override
+  String get dnD5Desc => 'Paths fork after waves 3 and 6 · the Weaver blinks';
+
+  @override
+  String get dnForkTitle => 'The path forks';
+
+  @override
+  String dnForkAuto(String secs) {
+    return 'Auto in $secs s';
+  }
+
+  @override
+  String get dnPathTreasure => 'Treasure';
+
+  @override
+  String dnPathTreasureSub(String pct) {
+    return '+$pct% loot · harder wave';
+  }
+
+  @override
+  String get dnPathRest => 'Rest';
+
+  @override
+  String dnPathRestSub(String pct) {
+    return '+$pct% HP and Qi';
+  }
+
+  @override
+  String get dnPathShortcut => 'Shortcut';
+
+  @override
+  String dnPathShortcutSub(String pct) {
+    return 'Skip a wave · −$pct% loot';
   }
 
   @override

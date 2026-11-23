@@ -163,6 +163,9 @@ class _F10BattleState extends State<F10Battle> {
           Positioned(left: 36, top: 60, width: 318, height: 68, child: _Rail(vm)),
           if (e != null && e.boss) Positioned(left: 62, right: 62, top: 136, child: _BossBar(vm, e)),
 
+          // ===== D5 Void Labyrinth: the path fork, when the Combat settings ask to choose (04-Dungeons D5)
+          if (vm.run?.fork != null && g.state.labyrinthManual) Positioned(left: 20, right: 20, top: 244, child: _ForkPanel(g, vm.run!)),
+
           // ===== readouts 2 x 2
           Positioned(left: 40, right: 40, top: 418, child: Opacity(opacity: hud, child: _Readouts(vm))),
 
@@ -610,6 +613,67 @@ class _Pearl extends CustomPainter {
 
   @override
   bool shouldRepaint(_Pearl o) => false;
+}
+
+/// D5 Void Labyrinth's fork (after waves 3 and 6): three paths to tap; the run takes its own pick when the
+/// countdown runs out.
+class _ForkPanel extends StatelessWidget {
+  final GameController g;
+  final DungeonRun run;
+  const _ForkPanel(this.g, this.run);
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    final left = math.max(0, labyrinthChoiceSeconds - run.forkWait).ceil();
+    final auto = g.sim.labyrinthAutoPath(run);
+    Widget path(String id) {
+      final (name, sub, color) = switch (id) {
+        'treasure' => (t.dnPathTreasure, t.dnPathTreasureSub('${((pathTreasureLoot - 1) * 100).round()}'), K.goldEdge),
+        'rest' => (t.dnPathRest, t.dnPathRestSub('${(pathRestShare * 100).round()}'), K.jade1),
+        _ => (t.dnPathShortcut, t.dnPathShortcutSub('${((1 - pathShortcutLoot) * 100).round()}'), K.qiText),
+      };
+      return Expanded(child: Pressable(
+        onTap: () => g.act((s) => s.chooseLabyrinthPath(id), sfx: 'ui_tap'),
+        semantics: '$name. $sub',
+        child: Container(
+          height: 74,
+          padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xF2402010), Color(0xF21A0804)]),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: id == auto ? K.goldEdge : K.roseRim, width: id == auto ? 2 : 1.5),
+            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)],
+          ),
+          child: ShrinkBox(alignment: Alignment.topCenter, child: Column(mainAxisSize: MainAxisSize.min, children: [
+            St(name, size: 13.5, color: color, align: TextAlign.center),
+            const SizedBox(height: 3),
+            Text(sub, textAlign: TextAlign.center, maxLines: 2, style: nunito(10, color: K.muted, height: 1.2)),
+          ])),
+        ),
+      ));
+    }
+
+    return DarkBox(
+      gradient: DarkBox.panel,
+      shadow: DarkBox.panelShadow,
+      radius: 12,
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Row(children: [
+          const Seal('岔', size: 30, fontSize: 13),
+          const SizedBox(width: 8),
+          Shrink(St(t.dnForkTitle, size: 14, color: K.goldEdge)),
+          const SizedBox(width: 8),
+          const Spacer(),
+          Text(t.dnForkAuto('$left'), maxLines: 1, style: nunito(10.5, color: K.muted, height: 1.2)),
+        ]),
+        const SizedBox(height: 8),
+        Row(children: [
+          for (final (i, id) in labyrinthPaths.indexed) ...[if (i > 0) const SizedBox(width: 6), path(id)],
+        ]),
+      ]),
+    );
+  }
 }
 
 class _BossBar extends StatelessWidget {

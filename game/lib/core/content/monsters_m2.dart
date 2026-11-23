@@ -1,4 +1,4 @@
-// Monsters of maps 9-17, D2 Ancient Tomb of Sword Saints and D3 Beast Valley (M2 · v1.0), with the boss
+// Monsters of maps 9-17 and the dungeons D2-D5 (M2 · v1.0), with the boss
 // mechanics of content/03-Combat-Maps Part B and content/04-Dungeons. `sprite` is the final row id in
 // art/character_manifest.csv: when that row's image is delivered (tools/inbox.py), build_assets.py
 // writes assets/m1/chars/<sprite>.webp and the game draws it. Until then the app draws the stand-in
@@ -119,6 +119,25 @@ const monstersM2 = <String, MonsterDef>{
       mech: BossMech(specialEvery: 10, specialMult: 1.6, specialName: 'Leap', specialStatus: 'stun')),
   'beast_mother': MonsterDef('beast_mother', 'Beast Mother', 'd3_mother', 'Tank', Elem.wood, rank: 'boss',
       mech: BossMech(summon: 'horned_wolf', summonCount: 2, summonEvery: 15, summonAtkEach: 0.10, atkScale: 0.8)),
+  // D4 Herb King's Garden (SF 1-9)
+  'thorn_vine': MonsterDef('thorn_vine', 'Thorn Vine', 'd4_vine', 'Tank', Elem.wood),
+  'pollen_swarm': MonsterDef('pollen_swarm', 'Pollen Swarm', 'd4_pollen', 'Swarm', Elem.wood),
+  'mandrake_screamer': MonsterDef('mandrake_screamer', 'Mandrake Screamer', 'd4_mandrake', 'Caster', Elem.wood,
+      mech: BossMech(specialEvery: 9, specialMult: 0.8, specialName: 'Scream', specialStatus: 'stun')),
+  'herb_spirit_deer': MonsterDef('herb_spirit_deer', 'Herb Spirit Deer', 'd4_deer', 'Swift', Elem.wood),
+  'corpse_flower': MonsterDef('corpse_flower', 'Corpse Flower', 'd4_corpseflower', 'Caster', Elem.wood, rank: 'miniboss',
+      mech: BossMech(auraEvery: 3, dotPct: 0.003, dotSeconds: 6, dotMaxStacks: 3)),
+  'herb_king': MonsterDef('herb_king', 'Herb King', 'd4_herbking', 'Caster', Elem.wood, rank: 'boss',
+      mech: BossMech(flowerEvery: 10, flowerHp: 0.06, flowerHeal: 0.03, flowerMax: 3, p2PoisonStacks: 3, p2PoisonEvery: 6, p2HealCut: 0.30,
+          dotPct: 0.003, dotSeconds: 6, dotMaxStacks: 3, atkScale: 0.8)),
+  // D5 Void Labyrinth (VB 1-9; the Void Moth Swarm of Shattered Realm joins its waves)
+  'rift_stalker': MonsterDef('rift_stalker', 'Rift Stalker', 'd5_stalker', 'Swift', Elem.earth),
+  'space_warden': MonsterDef('space_warden', 'Space Warden', 'd5_warden', 'Tank', Elem.earth),
+  'mirror_phantom': MonsterDef('mirror_phantom', 'Mirror Phantom', 'd5_phantom', 'Caster', Elem.water),
+  'labyrinth_minotaur': MonsterDef('labyrinth_minotaur', 'Labyrinth Minotaur', 'd5_minotaur', 'Brute', Elem.earth, rank: 'miniboss',
+      mech: BossMech(specialEvery: 10, specialMult: 1.6, specialName: 'Charge', specialStatus: 'stun')),
+  'void_weaver': MonsterDef('void_weaver', 'Void Weaver', 'd5_weaver', 'Caster', Elem.water, rank: 'boss',
+      mech: BossMech(burrowEvery: 8, burrowSeconds: 1, teleport: true, swapBuffsAt: 12, p2Images: 3, imageSeek: 2, atkScale: 1.0)),
 };
 
 /// The sprite to draw while a monster's own image is not delivered: the manifest's attach_base for EDIT
@@ -147,4 +166,6 @@ const m2SpriteStandIn = <String, String>{
   'd2_firstblade': 'd2_tombguard', 'd2_shade': 'm02_swordsman',
   'd3_hornedwolf': 'B2', 'd3_rockbear': 'm08_bear', 'd3_monkeys': 'm04_redape', 'd3_owl': 'm03_heron', 'd3_boar': 'm01_boar',
   'd3_tiger': 'B2', 'd3_mother': 'm08_bear',
+  'd4_pollen': 'm04_imps', 'd4_mandrake': 'm07_spore', 'd4_deer': 'm14_stag', 'd4_corpseflower': 'd4_vine', 'd4_herbking': 'm07_spore',
+  'd5_stalker': 'm15_crawler', 'd5_warden': 'm15_voidsentinel', 'd5_phantom': 'm03_wraith', 'd5_minotaur': 'm07_troll', 'd5_weaver': 'm08_witch',
 };

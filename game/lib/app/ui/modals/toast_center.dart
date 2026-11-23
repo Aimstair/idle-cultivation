@@ -149,7 +149,7 @@ class ToastCenter {
     'error': (ToastTier.setback, '缺'), // f33 / f34 'not enough'
     // info
     'tribulation': (ToastTier.info, '劫'), 'fieldsReady': (ToastTier.info, '田'), 'event': (ToastTier.info, '慶'),
-    'workerIdle': (ToastTier.info, '閒'),
+    'workerIdle': (ToastTier.info, '閒'), 'path': (ToastTier.info, '岔'), // D5 Void Labyrinth's paths
     // log only
     'boss': null, 'resume': null,
   };

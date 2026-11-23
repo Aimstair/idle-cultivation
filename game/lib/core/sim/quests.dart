@@ -372,7 +372,8 @@ extension SimQuests on Sim {
       case 'forge':
         return (c('forged') > 0 ? 1 : 0, 1);
       case 'dungeon':
-        return (s.dungeonStars[st.arg]?.any((x) => x > 0) == true || c('dungeonWon') > 0 ? 1 : 0, 1);
+        // any win counts for D1 (saves older than the stars per dungeon); a later dungeon needs a clear of its own
+        return (s.dungeonStars[st.arg]?.any((x) => x > 0) == true || (st.arg == 'd1' && c('dungeonWon') > 0) ? 1 : 0, 1);
       case 'body':
         final best = math.max(s.bodyStage, c('bodyBest').toInt());
         return (math.min(best, st.n).toDouble(), st.n.toDouble());

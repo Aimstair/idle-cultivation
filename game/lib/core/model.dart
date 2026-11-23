@@ -188,6 +188,7 @@ class GameState {
   int consecutiveLosses = 0;
   Map<String, int> pity = {}; // signature/legendary drop counters (bad-luck protection)
   double healPillPct = 0.40; // F11: Healing Pill auto-use below this HP share (every map)
+  bool labyrinthManual = false; // F11: choose the Void Labyrinth's paths yourself (else the run picks them)
   // gear (content/items.dart, affixes.dart, sim/gear.dart)
   int bagBuys = 0; // Jade bag expansions (+10 each)
   int manualSalvages = 0; // "Hoarder's Regret": 200 manual salvages unlock auto-salvage
@@ -293,7 +294,7 @@ class GameState {
         'medGround': meditateGround, 'trainGround': trainGround, 'grounds': unlockedGrounds,
         'injuries': injuries.map((e) => e.toJson()).toList(),
         'map': mapIdx, 'zone': zone, 'mapWins': mapWins, 'bosses': bossesCleared, 'bossTimers': bossTimers, 'bossKills': bossKills,
-        'firstClears': firstClears, 'farm': farmMode, 'losses': consecutiveLosses, 'pity': pity, 'healPill': healPillPct,
+        'firstClears': firstClears, 'farm': farmMode, 'losses': consecutiveLosses, 'pity': pity, 'healPill': healPillPct, 'labyManual': labyrinthManual,
         'bagBuys': bagBuys, 'salvaged': manualSalvages, 'autoSalvage': autoSalvage, 'techLv': techLevels, 'compre': comprehension,
         'artModes': artModes, 'dunStars': dungeonStars, 'daily': daily, 'pavStock': pavStock.map((e) => e.toJson()).toList(),
         'pavSold': pavSold, 'pavPeriod': pavPeriod, 'pavTier': pavTier,
@@ -368,6 +369,7 @@ class GameState {
     s.consecutiveLosses = j['losses'] ?? 0;
     s.pity = Map<String, int>.from(j['pity'] ?? {});
     s.healPillPct = d('healPill', 0.40);
+    s.labyrinthManual = j['labyManual'] == true;
     s.bagBuys = j['bagBuys'] ?? 0;
     s.manualSalvages = j['salvaged'] ?? 0;
     if (j['autoSalvage'] is Map) s.autoSalvage = {...s.autoSalvage, ...Map<String, dynamic>.from(j['autoSalvage'])};
