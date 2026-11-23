@@ -63,7 +63,7 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [x] **Fortune Wheel** (events): odds on the wheel + odds sheet, milestone track (chase item at spin 50), Jade top-up 20/spin max 30/day, no Jade spins in BE/NL (Play storefront, else device locales); declare random items in the Play listing and IARC questionnaire (store task, still to do)
 - [x] Loadouts (3 one-tap gear sets; built 2026-11-23, with Prepared Mind's auto-swap)
 - [x] Character appearance presets (= the decided look: Male / Female body preset + robe dye at creation F63 and in Cosmetics F35 "Your look"; no face or hair presets, decided 2026-10-19)
-- [ ] Localization (5 languages)
+- [x] Localization (5 languages: en, zh, vi, id, es; done 2026-11-23, `game/L10N.md`; every board layout-tested in each)
 - [ ] Google Play store page, trailer, ASO (App Store page later)
 - [ ] **Closed beta (2–4 weeks before launch):** the full v1.0 build via Google Play closed testing (TestFlight only once the iOS build exists), about 100–500 players. Checks retention, the economy, and crashes, then a final tuning pass. It's private, not a public soft launch
 - [ ] Worldwide launch on **Google Play (Android) first**; the Apple App Store follows later (decided 2026-10-21)
