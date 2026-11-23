@@ -27,30 +27,25 @@ Give me the launch date and I'll set both of these:
 - Play listing: paste `store/play/listing.md` (English) and, under Translations, `listing_zh.md` / `listing_vi.md` / `listing_id.md` / `listing_es.md` (zh-CN, vi, id, es-419). Each file has three short descriptions to pick from (A is recommended) and the full description. The copy only claims what v1.0 ships.
 - AdMob: turn on **impression-level ad revenue** (Settings → Account), so RevenueCat ad tracking works.
 
-## 5. Decisions (one line each; reply with numbers, or "defaults")
-My default is in brackets.
-1. Heart Demon (Tribulation IV): the win rate is now about 79–100% with the Ward Pill and pills, about 34–78% with pills but no Ward, and about 4–10% with neither. [keep]
-2. Invented text: memory fragments VI–VII, chapter lines, the F03/F05/F21/F22 lines, the F56 footer, the F50 Monthly text. [keep, I'll show you the list if you want to read it]
-3. Brush names for the body stages: 玉肌 (Jade Flesh) / 金身 (Golden Body) / 金刚. [keep]
-4. Zone names for maps 9–17. [keep the ones I wrote]
-5. Flying Sword bonus cap. [keep the current cap]
-6. "Unlock every Cultivation Ground": all 19 grounds for +33%, so it's an end-of-v1.0 goal. [keep]
-7. Tower weekly rewards arrive by mail. [yes]
-8. Renaming on the Leaderboard screen (F56) renames the hero everywhere. [yes]
-9. Login calendar (11-Quests §6, no board yet). [leave for after launch]
-10. Event lanterns on the Hub. [leave for after launch]
-11. The Founder frame tint. [keep gold]
-12. Pill pouch defaults and Prepared Mind defaults. [keep]
-13. Dungeons D4/D5: now built for v1.0 (content/04-Dungeons "D4 and D5 as built"). First clears give a Star Orchid / Void Core (Tier V: Nine-Leaf Immortal Grass / Void Weaver's Needle); the Labyrinth auto-picks its paths unless you switch "Labyrinth paths" to "Choose myself" in Combat settings. [keep]
-14. On very wide screens the mirrored side edges are darker. [keep]
-15. Balance assumptions: the pet takes the hit 20% of the time, the mirror carries half your pills, and M2 monsters get extra HP for your gear (×3 at NS, then ×1.5 every two realms). [keep]
-16. Free Jade: a typical player has about 4,600–5,100 Jade by day 20, mostly from one-time first-clear rewards. [keep, watch it after launch]
-17. Simplified Chinese: game title 放置修仙, tagline 再登巅峰; pill grades 下品/中品/上品/极品; the Flying Sword technique is 御剑术, so it isn't confused with the 飞剑 sword type. [keep]
-18. Game title per language: Chinese 放置修仙 and Vietnamese "Nhàn Tu Tiên" translate it; Spanish and Indonesian keep "Idle Cultivation". [translate it only in zh and vi, where players search in their own script; keep the English brand in es and id]
-19. Translation term choices (the glossaries in `game/l10n/glossary_<lang>.md`): vi uses the Hán-Việt realm names (Khai Mạch … Phi Thăng); es: Lugares de Cultivo, Labranza (Farming), Oficios (life skills), Avance (breakthrough); id: Pembukaan Meridian … Kenaikan Agung, with "Pet", "Dungeon" and "Loadout" left in English. [keep]
-20. Jack of All Trades / Extra Hands can give a 5th worker slot, but the Workers screen (F40) shows only 4; the skill screens list all of them. [leave it: almost nobody gets there in v1.0]
-21. The Vietnamese store listing calls the player "bạn" (usual for store text), while the game says "ngươi" (wuxia voice). [keep]
-22. The Hub shows no active buffs (pills or meals), and its board has no place for them. Active meals show on the Cooking screen. [leave it as the board has it]
+## 5. Decisions
+All 22 answered on 2026-11-23 and done, except one:
+
+**Still open: the Flying Sword cap.** You said "no cap". Each hit adds 2% of Max Qi, and Max Qi grows far faster than ATK. Without a cap, the bonus is about 4× your ATK at the end of Golden Core, 27× at the end of Soul Formation and 100×+ at Void Breaking, so a Flying Sword would do 30–100 times more damage than any other sword and trivialise every M2 boss and tribulation. Reply **a**, no cap anyway; **b**, a cap of +50% of the hit (my pick); or **c**, keep +25%. Until then it stays at +25%.
+
+What your answers changed:
+- **Rename (8):** the name you pick at creation is free and the first rename is free. After that, each rename uses a **Name Talisman** (Jade shop, 150 Jade).
+- **Hub buffs (22):** a small chip under the profile shows the buff that ends first (+N for more). Tap it for the full list, with injuries listed separately.
+- **Login calendar (9):** a Newcomer week, then a repeating 28-day Monthly calendar (300 Jade per cycle; day 28: a Spirit Beast Egg or a robe you don't own). It opens by itself once a day, and there's a calendar button in the Quests header. Old saves start at Newcomer day 1 too.
+- **Event lanterns (10):** two lanterns hang on the Hub while the launch event runs.
+- **Dungeons 4 and 5 (13):** Herb King's Garden (SF 1) and Void Labyrinth (VB 1) are in v1.0. The Labyrinth picks its paths itself unless you set "Labyrinth paths" to "Choose myself" in Combat settings.
+- **Invented text (2):** the full list is in `REVIEW-TEXT.md`. Tell me any line you want changed.
+- Everything else stays as it was.
+
+**New, from the mock-data check (please confirm):**
+- **F52 Starter offer:** the board's "Worth $9.99 · −90%" had no real price behind it (a Play-policy risk), so the card now says "Includes · 300 Jade · 4 items".
+- **Menu → Sect tile:** it now says "Locked · coming soon" instead of "SF 1 · M3".
+
+**Canvas boards:** the new and changed boards are in `design/screens/`: F72A/B/C login calendar, F01 Hub (buff chip and lanterns), F01B buff sheet, F54 Quests (calendar button) and F57 Jade shop (Name Talisman). The canvas artifact lives on your other claude.ai account. When you want them on the canvas, switch Claude Code to that account (`/login`) and say "update the canvas".
 
 ## 6. Then
 When you say **"build it"**, I build 1.0.0+6 (AAB) and give you the upload steps.
