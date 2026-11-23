@@ -21,7 +21,7 @@ abstract class AmbientHost {
   /// The stage scroll (the near layer moves 1x, BattleGame._Parallax).
   double get scroll;
 
-  /// The shown background: map01..map08, dun01..dun03, tower.
+  /// The shown background: map01..map17, dun01..dun05, tower.
   String get bgKey;
 
   /// Stage units the phone shows beyond each side of the 390 px stage (ui/kit/bleed.dart): the mist and
@@ -77,6 +77,8 @@ _MistLook _mistFor(String bg) => switch (bg) {
       'dun01' => const _MistLook(Color(0xFF86AED6), .10, Color(0xFF9ED0FF), .03),
       'dun02' => const _MistLook(Color(0xFFB4B6BE), .10, Color(0xFFDCDCE4), .03),
       'dun03' => const _MistLook(Color(0xFF94B494), .08, Color(0xFFD8F0B0), .03),
+      'dun04' => const _MistLook(Color(0xFFB4D2A0), .10, Color(0xFFF0F8C0), .04), // the overgrown garden: green-gold haze
+      'dun05' => const _MistLook(Color(0xFFB0A0DC), .12, Color(0xFFD8C8FF), .04), // the labyrinth: violet void mist
       'tower' => const _MistLook(Color(0xFFE8C496), .06, Color(0xFFFFD8A0), .04),
       _ => const _MistLook(Color(0xFFC8D0DC), .10, Color(0xFFE0E8F4), .03),
     };
@@ -230,6 +232,16 @@ List<_Group> _particlesFor(String bg) => switch (bg) {
         ],
       'dun03' => const [
           _Group(_Look.glow, 12, [Color(0xFFE8F0A0), Color(0xFFB8E08A)], y0: 180, y1: 470, vx: (-2, 2), vy: (-4, -1), r: (.9, 1.5), a: (.4, .65), sway: 14, swayP: (8, 13), blinkP: (5, 9), blinkMin: .15),
+        ],
+      // Herb King's Garden: drifting pollen and a few falling petals
+      'dun04' => const [
+          _Group(_Look.glow, 11, [Color(0xFFFFF0A0), Color(0xFFE8F8B0)], y0: 180, y1: 470, vx: (-3, 1), vy: (-3, -1), r: (.9, 1.5), a: (.4, .65), sway: 12, swayP: (7, 12), blinkP: (5, 9), blinkMin: .2),
+          _Group(_Look.leaf, 6, [Color(0xFFF4C8D8), Color(0xFFD8F0A8)], vx: (-7, -3), vy: (6, 10), r: (4, 6), a: (.45, .7), sway: 12, swayP: (5, 8)),
+        ],
+      // Void Labyrinth: violet motes and slow wisps between the walls
+      'dun05' => const [
+          _Group(_Look.glow, 12, [Color(0xFFC8A8FF), Color(0xFFE0CCFF), Color(0xFF9E86F0)], y0: 160, y1: 500, vx: (-2, 2), vy: (-5, -2), r: (1, 1.7), a: (.4, .7), sway: 10, swayP: (8, 13), blinkP: (5, 9), blinkMin: .2, par: .5),
+          _Group(_Look.wisp, 3, [Color(0xFFB8A8E0)], y0: 330, y1: 420, vx: (-4, -2), r: (14, 20), a: (.06, .09), sway: 5, swayP: (14, 20), par: .6),
         ],
       // Trial Tower: incense dust in the hall's warm light
       'tower' => const [

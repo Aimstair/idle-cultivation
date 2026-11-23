@@ -6389,6 +6389,15 @@ class L10nId extends L10n {
   String get bvHealPill => 'Pil Penyembuh otomatis';
 
   @override
+  String get bvLabyrinthPaths => 'Jalur labirin';
+
+  @override
+  String get bvPathsAuto => 'Pilih otomatis';
+
+  @override
+  String get bvPathsChoose => 'Pilih sendiri';
+
+  @override
   String bvHealPillRestores(String pct) {
     return 'Pulihkan $pct% HP Maks.';
   }
@@ -6967,6 +6976,60 @@ class L10nId extends L10n {
   @override
   String dnCondReach(String realm) {
     return 'Capai $realm';
+  }
+
+  @override
+  String dnCondValley(String tier) {
+    return 'Lembah Tier $tier tuntas';
+  }
+
+  @override
+  String dnCondGarden(String tier) {
+    return 'Taman Tier $tier tuntas';
+  }
+
+  @override
+  String get dnD4Loot => 'Teratai Jiwa · Ginseng Darah · Benih';
+
+  @override
+  String get dnD5Loot => 'Batu Pola Dao · Batu Kehampaan';
+
+  @override
+  String get dnD4Desc => 'Pulih selama bunga mekar · spora di fase 2';
+
+  @override
+  String get dnD5Desc => 'Bercabang usai gelombang 3 dan 6 · Penenun berpindah';
+
+  @override
+  String get dnForkTitle => 'Jalan bercabang';
+
+  @override
+  String dnForkAuto(String secs) {
+    return 'Otomatis $secs dtk';
+  }
+
+  @override
+  String get dnPathTreasure => 'Harta';
+
+  @override
+  String dnPathTreasureSub(String pct) {
+    return '+$pct% jarahan · gelombang lebih berat';
+  }
+
+  @override
+  String get dnPathRest => 'Istirahat';
+
+  @override
+  String dnPathRestSub(String pct) {
+    return '+$pct% HP dan Qi';
+  }
+
+  @override
+  String get dnPathShortcut => 'Jalan pintas';
+
+  @override
+  String dnPathShortcutSub(String pct) {
+    return 'Lewati gelombang · −$pct% jarahan';
   }
 
   @override

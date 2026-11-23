@@ -1,6 +1,6 @@
-// View model of F17 Dungeons and F18 Dungeon cleared. D1 Spirit Vein Cave comes from the core
-// (sim/dungeon.dart); the M2 dungeons on the boards (D2 Ancient Tomb of Sword Saints, D3 Beast Valley)
-// are static rows from 00-Registry §4 and the boards, shown locked outside board fixtures.
+// View model of F17 Dungeons and F18 Dungeon cleared. Every dungeon comes from the core (sim/dungeon.dart):
+// D1 Spirit Vein Cave, D2 Ancient Tomb of Sword Saints, D3 Beast Valley, D4 Herb King's Garden and D5 Void
+// Labyrinth. The F17/F18 board fixtures draw the Tomb and Beast Valley as on the boards (static rows).
 
 import 'dart:math' as math;
 import '../../../core/data.dart';
@@ -71,8 +71,8 @@ class DungeonVm {
   }
 
   // ------------------------------------------------------------------ cards
-  /// The board's three slots: D1, D2 (the board fixture draws the Tomb as on F17), D3. Open dungeons get
-  /// a full card; a sealed one its locked strip with the conditions.
+  /// D1-D5 (the F17 board fixture draws the Tomb and Beast Valley as on the board). Open dungeons get a full
+  /// card; a sealed one its locked strip with the conditions (F17 shows the first sealed one).
   List<DungeonCardVm> get cards => [
         _d1(),
         showM2 ? _d2() : _card(d2),
@@ -84,6 +84,8 @@ class DungeonVm {
           )
         else
           _card(d3),
+        _card(d4),
+        _card(d5),
       ];
 
   static String _realmChip(int realm, int level) => '${realmAbbr(realm)} $level';
@@ -94,19 +96,32 @@ class DungeonVm {
     final chip = _realmChip(d.unlockRealm, 1);
     if (!sim.dungeonUnlocked(d.id)) {
       final gate = dungeonById(d.gateDungeon!);
-      final gateCond = d.id == 'd3' ? t.dnCondTomb : t.dnCondCave(gate.tiers[d.gateTier].roman);
+      final roman = gate.tiers[d.gateTier].roman;
+      final gateCond = switch (d.id) { 'd3' => t.dnCondTomb, 'd4' => t.dnCondValley(roman), 'd5' => t.dnCondGarden(roman), _ => t.dnCondCave(roman) };
+      final lotus = d.drops.first;
       return DungeonCardVm(
         id: d.id, name: d.name, thumb: Art.bg('battle/${d.bg}_mid'), realmChip: chip,
-        bossLine: d.id == 'd3' ? t.dnD3Loot : t.dnBoss(monsters[d.boss]!.name), desc: '', elems: elems, locked: true,
+        bossLine: switch (d.id) { 'd3' => t.dnD3Loot, 'd4' => t.dnD4Loot, 'd5' => t.dnD5Loot, _ => t.dnBoss(monsters[d.boss]!.name) },
+        desc: '', elems: elems, locked: true,
         conditions: [(sim.dungeonGateCleared(d), gateCond), (g.state.realm >= d.unlockRealm, t.dnCondReach(chip))],
-        lockedLoot: d.id == 'd3' ? t.dnEggChance('${(d.drops.first.chance * 100).round()}') : t.dnFlyingChance('${(d.flyingShare * 100).round()}'),
-        lockedIcon: d.id == 'd3' ? 'items/materials/beast_egg' : 'items/swords/flying_t3_sword_saint',
+        lockedLoot: switch (d.id) {
+          'd3' => t.dnEggChance('${(d.drops.first.chance * 100).round()}'),
+          'd4' => '${lotus.min}–${lotus.max}',
+          'd5' => t.dnFlyingChance('${(d.gearDropChance * 100).round()}'),
+          _ => t.dnFlyingChance('${(d.flyingShare * 100).round()}'),
+        },
+        lockedIcon: switch (d.id) {
+          'd3' => 'items/materials/beast_egg',
+          'd4' => items[lotus.id]!.icon,
+          'd5' => items[d.gearDrop]!.icon,
+          _ => 'items/swords/flying_t3_sword_saint',
+        },
       );
     }
     final stars = sim.dungeonStars(d.id);
     return DungeonCardVm(
       id: d.id, name: d.name, thumb: Art.bg('battle/${d.bg}_mid'), realmChip: chip, bossLine: t.dnBoss(monsters[d.boss]!.name),
-      desc: d.id == 'd2' ? t.dnD2Desc : t.dnD3Desc, elems: elems,
+      desc: switch (d.id) { 'd2' => t.dnD2Desc, 'd3' => t.dnD3Desc, 'd4' => t.dnD4Desc, _ => t.dnD5Desc }, elems: elems,
       surge: mod.id == 'surge' && d.elements.contains(surge) ? t.dnSurgeChip('30') : null,
       live: true,
       tiers: [
@@ -117,17 +132,25 @@ class DungeonVm {
     );
   }
 
-  /// The loot strip of an open M2 dungeon at [tier] (live numbers, 04-Dungeons D2/D3 tables).
+  /// The loot strip of an open M2 dungeon at [tier] (live numbers, 04-Dungeons D2-D5 tables).
   List<LootSlotVm> _tableLoot(DungeonDef d, int tier) {
     final out = <LootSlotVm>[];
+    final stacks = <LootSlotVm>[]; // the sure stacks: the first to go when the strip runs out of room
     String plus(int n) => '$n+';
     String pct(double p) => p >= .01 ? '${(p * 100).round()}%' : '.${(p * 1000).round()}%';
     for (final r in sim.dungeonTable(d.id, tier)) {
       final def = items[r.id];
       if (def == null) continue;
-      final egg = r.id.startsWith('beast_egg');
-      out.add(LootSlotVm(Art.ui(egg ? 'kit/rarity/rarity_earth' : 'kit/rarity/rarity_spirit'), Art.ui(def.icon),
-          r.chance < 1 ? pct(r.chance) : plus(r.min), def.name));
+      final rare = r.id.startsWith('beast_egg') || r.chance < 1;
+      final slot = LootSlotVm(Art.ui(rare ? 'kit/rarity/rarity_earth' : 'kit/rarity/rarity_spirit'), Art.ui(def.icon),
+          r.chance < 1 ? pct(r.chance) : plus(r.min), def.name);
+      out.add(slot);
+      if (!rare && out.length > 1) stacks.add(slot);
+    }
+    final gd = d.gearDrop;
+    if (gd != null) {
+      final p = tier == d.tiers.length - 1 ? d.gearDropChanceV : d.gearDropChance;
+      out.add(LootSlotVm(Art.ui('kit/rarity/rarity_earth'), Art.ui(items[gd]!.icon), pct(p), items[gd]!.name));
     }
     if (d.swordTiers.isNotEmpty) {
       final st = d.swordTiers[tier];
@@ -141,6 +164,9 @@ class DungeonVm {
     }
     if (d.legendary) {
       out.add(LootSlotVm(Art.ui('kit/rarity/rarity_immortal'), Art.ui(items[sswLegendary]!.icon), pct(dungeonLegendaryChance), items[sswLegendary]!.name));
+    }
+    while (out.length > 5 && stacks.isNotEmpty) {
+      out.remove(stacks.removeLast());
     }
     return out.take(5).toList();
   }
@@ -330,9 +356,13 @@ class ClearVm {
     );
   }
 
-  /// The rare a first clear guaranteed (D1 Spirit Pearl, D2 the tier's Flying Sword, D3 the egg).
+  /// The rare a first clear guaranteed (D1 Spirit Pearl, D2 the tier's Flying Sword, D3 the egg, D4 a Star
+  /// Orchid or Nine-Leaf Immortal Grass, D5 a Void Core or the Needle).
   static String? _firstItem(GameController g, DungeonDef d, DungeonResult res) {
-    switch (d.firstClearItem) {
+    final first = res.tier == d.tiers.length - 1 ? d.firstClearItemV ?? d.firstClearItem : d.firstClearItem;
+    switch (first) {
+      case '@needle':
+        return items[d.gearDrop]?.name;
       case '@flying':
         for (final uid in res.gear) {
           final it = g.state.bag.where((x) => x.uid == uid).firstOrNull;
@@ -343,7 +373,7 @@ class ClearVm {
         final egg = res.items.keys.where((k) => k.startsWith('beast_egg')).firstOrNull;
         return egg == null ? null : items[egg]?.name;
       default:
-        return items[d.firstClearItem]?.name;
+        return items[first]?.name;
     }
   }
 }

@@ -6403,6 +6403,15 @@ class L10nEs extends L10n {
   String get bvHealPill => 'Píldora Curativa automática';
 
   @override
+  String get bvLabyrinthPaths => 'Caminos del laberinto';
+
+  @override
+  String get bvPathsAuto => 'Elección automática';
+
+  @override
+  String get bvPathsChoose => 'Elegir yo';
+
+  @override
   String bvHealPillRestores(String pct) {
     return 'Restaura el $pct% de los PV máx.';
   }
@@ -6982,6 +6991,60 @@ class L10nEs extends L10n {
   @override
   String dnCondReach(String realm) {
     return 'Alcanza $realm';
+  }
+
+  @override
+  String dnCondValley(String tier) {
+    return 'Valle nivel $tier superado';
+  }
+
+  @override
+  String dnCondGarden(String tier) {
+    return 'Jardín nivel $tier superado';
+  }
+
+  @override
+  String get dnD4Loot => 'Loto del Alma · Ginseng de Sangre · Semillas';
+
+  @override
+  String get dnD5Loot => 'Piedras de Patrón del Dao · Piedra del Vacío';
+
+  @override
+  String get dnD4Desc => 'Se cura mientras hay flores · esporas en fase 2';
+
+  @override
+  String get dnD5Desc => 'Caminos tras las oleadas 3 y 6 · la Tejedora salta';
+
+  @override
+  String get dnForkTitle => 'El camino se bifurca';
+
+  @override
+  String dnForkAuto(String secs) {
+    return 'Auto en $secs s';
+  }
+
+  @override
+  String get dnPathTreasure => 'Tesoro';
+
+  @override
+  String dnPathTreasureSub(String pct) {
+    return '+$pct% botín · oleada más dura';
+  }
+
+  @override
+  String get dnPathRest => 'Descanso';
+
+  @override
+  String dnPathRestSub(String pct) {
+    return '+$pct% PV y Qi';
+  }
+
+  @override
+  String get dnPathShortcut => 'Atajo';
+
+  @override
+  String dnPathShortcutSub(String pct) {
+    return 'Salta una oleada · −$pct% botín';
   }
 
   @override

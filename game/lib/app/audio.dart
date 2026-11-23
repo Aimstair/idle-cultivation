@@ -614,7 +614,7 @@ class GameAudio {
     'fallback': ('ui_back', 1, 1000), 'travel': ('ui_page', 1, 500), 'mapUnlocked': ('ui_unlock', 1, 800), 'firstClear': ('ui_unlock', 1, 800),
     'bossUnlocked': ('boss_roar_beast', 1, 2000),
     'unlocked': ('ui_unlock', 1, 600), 'dungeonEntry': ('ui_jade', 1, 300), 'dungeonStart': ('map_gong', 1, 3000),
-    'dungeonWave': ('ui_appear', 1, 600), 'tribulationPending': ('trib_thunder_small', .7, 5000), 'tribStart': ('trib_thunder_small', 1, 1000),
+    'dungeonWave': ('ui_appear', 1, 600), 'dungeonFork': ('ui_appear', 1, 600), 'dungeonPath': ('ui_tap', .8, 400), 'tribulationPending': ('trib_thunder_small', .7, 5000), 'tribStart': ('trib_thunder_small', 1, 1000),
     'btStart': ('prg_bt_charge', 1, 500), 'btNode': ('prg_level', .55, 150), // the breakthrough run (F09)
     'tribPostponed': ('ui_close', 1, 500), 'eventEnded': ('ui_badge', 1, 2000), 'rebirth': ('prg_rebirth_whoosh', 1, 2000),
     'groundUpkeepUnpaid': ('ui_error', .7, 5000), // an SF+ ground's upkeep could not be paid: moved to a free ground
@@ -648,8 +648,13 @@ class GameAudio {
         return sfx(last ? 'trib_thunder_big' : 'trib_thunder_small', minGapMs: 300);
       case 'bossSkill':
         final name = d['name'] as String?;
-        return sfx(switch (name) { 'Summon' => 'enemy_spawn', 'Emerge' => 'hit_water', 'Burst' => 'st_poison', _ => 'atk_heavy' },
-            minGapMs: 600);
+        return sfx(switch (name) {
+          'Summon' || 'Bloom' || 'Mirror Images' => 'enemy_spawn',
+          'Emerge' => 'hit_water',
+          'Burst' || 'Spore Cloud' => 'st_poison',
+          'Teleport' => 'ui_appear',
+          _ => 'atk_heavy',
+        }, minGapMs: 600);
       case 'btEnd': // success: the release; a fail has its btFail stinger; a cancel closes softly
         final r = d['result'];
         if (r == 'cancel') return sfx('ui_close', minGapMs: 500);

@@ -1,7 +1,8 @@
 // F11 Combat settings: the panel over the Battle view (design/screens/F11_CombatSettings.dc.html). The
 // 战法 seal, "<map> · applies to every map", Retreat point (10-90% HP), Resume point (above the
-// retreat point), Qi floor (0-100%), Healing Pill auto-use (default below 40%), the healer-pet line
-// and the live estimate footer. Values go to the core through Sim.setCombatSettings.
+// retreat point), Qi floor (0-100%), Healing Pill auto-use (default below 40%), the Void Labyrinth's
+// paths (auto / choose, once D5 is open; 04-Dungeons D5), the healer-pet line and the live estimate footer.
+// Values go to the core through Sim.setCombatSettings.
 
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
@@ -80,6 +81,26 @@ class F11CombatSettings extends StatelessWidget {
                   TextSpan(text: t.bvInPouch(vm.healPillCount), style: const TextStyle(color: K.goldEdge, fontWeight: FontWeight.w800)),
                   TextSpan(text: ' · ${t.bvRefillAlchemy}'),
                 ]))),
+            if (sim.dungeonUnlocked('d5')) ...[
+              const SizedBox(height: 12),
+              // D5 Void Labyrinth: the run picks its paths, or waits for yours
+              Semantics(
+                toggled: s.labyrinthManual,
+                label: '${t.bvLabyrinthPaths}, ${s.labyrinthManual ? t.bvPathsChoose : t.bvPathsAuto}',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => g.act((sm) => sm.setLabyrinthManual(!s.labyrinthManual), sfx: 'ui_toggle'),
+                  child: Row(children: [
+                    Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(t.bvLabyrinthPaths, size: 13.5))),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(s.labyrinthManual ? t.bvPathsChoose : t.bvPathsAuto, maxLines: 1, overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.right, style: nunito(11.5, color: K.muted, height: 1.2))),
+                    const SizedBox(width: 8),
+                    KitImage(Art.ui(s.labyrinthManual ? 'kit/controls/toggle_on' : 'kit/controls/toggle_off'), width: 40, height: 20),
+                  ]),
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             // healer pet
             DarkBox(

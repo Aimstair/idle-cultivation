@@ -106,8 +106,9 @@ const groundPinOffset = <int, Offset>{
   14: Offset(-74, -64), 15: Offset(94, 26), 16: Offset(-96, 26),
 };
 
-/// Region dungeons not built yet (00-Registry §4: D4, D5 are M2 but not in this build): shown locked.
-Map<String, String> get unbuiltDungeons => {'d4': ct('dungeon.d4.name', "Herb King's Garden"), 'd5': ct('dungeon.d5.name', 'Void Labyrinth')};
+/// Region dungeons not built yet, shown as coming (none since v1.0: D1-D5 are all built; D6-D8 are M3 and sit
+/// past the v1.0 regions).
+Map<String, String> get unbuiltDungeons => const {};
 
 /// A dungeon place's name ("Tomb of Sword Saints" short on the plates).
 String dungeonPlaceName(String id, {bool short = false}) {

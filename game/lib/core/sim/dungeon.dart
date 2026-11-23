@@ -1,6 +1,8 @@
-// Dungeon runs (content/04-Dungeons "Shared Rules" + D1, boards F17/F18): daily entries with ad and
+// Dungeon runs (content/04-Dungeons "Shared Rules" + D1-D5, boards F17/F18): daily entries with ad and
 // Jade extras (05-Monetization caps), 10 waves + boss on the shared fight step, current pools in and
 // out, no retreat point, a loss pays 50% of the waves cleared, stars, first-clear bonus and Sweep.
+// D5 Void Labyrinth forks after waves 3 and 6 (Treasure, Rest, Shortcut: auto-picked, or chosen when the
+// Combat settings ask for it).
 part of '../sim.dart';
 
 class DungeonRun {
@@ -13,6 +15,13 @@ class DungeonRun {
   final List<String> queue = [];
   final DungeonModifier mod;
   final Elem surge;
+  /// D5: the fork waiting for a path (the three paths), the seconds it has waited, the paths taken, the
+  /// run's loot factor (Treasure ×1.3, Shortcut ×0.85) and the wave Treasure made harder.
+  List<String>? fork;
+  double forkWait = 0;
+  final List<String> paths = [];
+  double lootMult = 1;
+  int hardWave = 0;
   DungeonRun(this.id, this.tier, this.before, this.mod, this.surge);
 }
 
@@ -26,9 +35,10 @@ class DungeonResult {
   final double stones;
   final int jade;
   final List<int> gear; // uids of gear added
+  final List<String> paths; // D5: the paths the run took
   const DungeonResult({required this.id, required this.tier, required this.won, required this.firstClear, required this.sweep,
       required this.waves, required this.stars, required this.seconds, required this.hpShare, required this.qiShare,
-      required this.items, required this.stones, required this.jade, required this.gear});
+      required this.items, required this.stones, required this.jade, required this.gear, this.paths = const []});
 }
 
 extension SimDungeon on Sim {
@@ -63,7 +73,8 @@ extension SimDungeon on Sim {
 
   // ------------------------------------------------------------------ entries
   /// A dungeon opens at its realm once the gating tier of the dungeon before it is cleared (D2: GC 1 and D1
-  /// Tier II; D3: NS 1 and D2 Tier II). False for ids with no dungeon (D4+ are not built).
+  /// Tier II; D3: NS 1 and D2 Tier II; D4: SF 1 and D3 Tier II; D5: VB 1 and D4 Tier II). False for ids with
+  /// no dungeon (D6+ are M3).
   bool dungeonUnlocked(String id) {
     final d = dungeons.where((d) => d.id == id).firstOrNull;
     if (d == null || s.realm < d.unlockRealm) return false;
@@ -194,13 +205,22 @@ extension SimDungeon on Sim {
     }
     final e = enemy;
     if (e == null) {
+      if (run.fork != null) {
+        // D5: the run waits at the fork (the clock stops) for a manual pick, then takes the auto pick
+        run.time -= dt;
+        run.forkWait += dt;
+        if (offline || !s.labyrinthManual || run.forkWait >= labyrinthChoiceSeconds) chooseLabyrinthPath(labyrinthAutoPath(run));
+        return;
+      }
       if (s.hp < hpMaxEff) cr.gapOwed += dt; // owed to the next foe (refill-boost compensation)
       run.gap -= dt;
       if (run.gap > 0) return;
       final id = run.queue.removeAt(0);
       final m = monsters[id]!;
       final big = m.rank != 'normal';
-      final en = makeEnemy(id, power, hpF: big ? dungeonBossHp : dungeonMonHp, dmgF: big ? dungeonBossDmg : dungeonMonDmg, mod: run.mod, surge: run.surge);
+      final hard = run.hardWave == run.wave && !big; // Treasure: a harder wave
+      final en = makeEnemy(id, power, hpF: (big ? dungeonBossHp : dungeonMonHp) * (hard ? pathTreasureHp : 1),
+          dmgF: (big ? dungeonBossDmg : dungeonMonDmg) * (hard ? pathTreasureDmg : 1), mod: run.mod, surge: run.surge);
       if (run.wave == dungeonEliteWave) {
         en.elite = true;
         en.hpMax *= dungeonEliteHp;
@@ -225,6 +245,11 @@ extension SimDungeon on Sim {
           run.wave++;
           _fillWave(run);
           run.gap = dungeonWaveGapSeconds;
+          if (dungeonById(run.id).paths && labyrinthForks.contains(run.cleared)) {
+            run.fork = List.of(labyrinthPaths);
+            run.forkWait = 0;
+            emit('dungeonFork', {'paths': run.fork, 'manual': s.labyrinthManual && !offline});
+          }
         } else {
           run.gap = dungeonGapSeconds;
         }
@@ -234,6 +259,50 @@ extension SimDungeon on Sim {
         break;
     }
   }
+
+  /// The path the run takes on its own: Rest when HP or Qi runs low, Shortcut when the clock is tight,
+  /// else Treasure.
+  String labyrinthAutoPath(DungeonRun run) {
+    final hp = hpMaxEff > 0 ? s.hp / hpMaxEff : 0.0, qi = s.qiMax > 0 ? s.qi / s.qiMax : 0.0;
+    if (hp < 0.55 || qi < 0.35) return 'rest';
+    final left = dungeonTimeLimit - run.time;
+    final pace = run.cleared > 0 ? run.time / run.cleared : 10.0;
+    // the boss counts as about three waves
+    if (pace * (dungeonWaves - run.cleared + 3) > left * 0.85) return 'shortcut';
+    return 'treasure';
+  }
+
+  /// Takes [path] at the D5 fork the run waits at (Treasure, Rest or Shortcut). False when no fork waits.
+  bool chooseLabyrinthPath(String path) {
+    final run = cr.run;
+    if (run == null || run.fork == null || !run.fork!.contains(path)) return false;
+    run.fork = null;
+    run.paths.add(path);
+    switch (path) {
+      case 'treasure':
+        run.lootMult *= pathTreasureLoot;
+        run.hardWave = run.wave;
+        run.queue.add(s.rng.pick(dungeonById(run.id).pool)); // +1 monster
+      case 'rest':
+        s.hp = math.min(hpMaxEff, s.hp + pathRestShare * hpMaxEff);
+        s.qi = math.min(s.qiMax, s.qi + pathRestShare * s.qiMax);
+      case 'shortcut':
+        run.lootMult *= pathShortcutLoot;
+        run.cleared = run.wave; // the next wave is skipped (it counts as cleared)
+        run.wave++;
+        _fillWave(run);
+    }
+    emit('dungeonPath', {'path': path});
+    notice('path', switch (path) {
+      'treasure' => ct('n.pathTreasure', 'Treasure path · harder wave'),
+      'rest' => ct('n.pathRest', 'Rest path · +40% HP and Qi'),
+      _ => ct('n.pathShortcut', 'Shortcut · a wave skipped'),
+    });
+    return true;
+  }
+
+  /// Choose the Void Labyrinth's paths yourself (Combat settings) or let the run pick them.
+  void setLabyrinthManual(bool on) => s.labyrinthManual = on;
 
   /// Leave a run early: it counts as a loss (cleared waves pay 50%).
   void abandonDungeon() {
@@ -257,11 +326,13 @@ extension SimDungeon on Sim {
       final last = tier == d.tiers.length - 1;
       for (final r in d.drops) {
         final p = last ? r.chanceV : r.chance;
+        if (tier < r.minTier || p <= 0) continue;
         if (p < 1 && (!full || !s.rng.chance(p))) continue;
         final n = roll(r.min, r.max) * (r.scaled ? mult * mod.materials * (r.id.startsWith('beast_core') ? mod.cores : 1) : 1);
         final id = switch (r.id) {
           '@egg' => dungeonEggId(d, tier),
           '@food' => s.rng.pick(r.pool),
+          '@seed' => r.pool[math.min(tier, r.pool.length - 1)],
           _ => r.id,
         };
         put(id, n);
@@ -290,7 +361,7 @@ extension SimDungeon on Sim {
       s.injuries.add(Injury(InjuryType.internalInjury, injurySeconds)); // 0 HP ends the run with an Internal Injury
     }
     _clearFightStatus();
-    final share = won ? 1.0 : dungeonLossShare * run.cleared / (dungeonWaves + 1);
+    final share = (won ? 1.0 : dungeonLossShare * run.cleared / (dungeonWaves + 1)) * run.lootMult; // D5 paths
     final (stones, items) = _dungeonLoot(d, run.tier, share, run.mod, won);
     final gear = <int>[];
     var stars = 0, jade = 0;
@@ -310,7 +381,7 @@ extension SimDungeon on Sim {
     s.jade += jade;
     _grantDungeonItems(items);
     final res = DungeonResult(id: run.id, tier: run.tier, won: won, firstClear: first, sweep: false, waves: run.cleared, stars: stars,
-        seconds: run.time, hpShare: hpShare, qiShare: qiShare, items: items, stones: stones, jade: jade, gear: gear);
+        seconds: run.time, hpShare: hpShare, qiShare: qiShare, items: items, stones: stones, jade: jade, gear: gear, paths: List.of(run.paths));
     cr.lastRun = res;
     s.activity = run.before == Activity.battle ? Activity.train : run.before;
     if (run.before == Activity.battle) s.routineReturnToBattle = s.autoRoutine;
@@ -318,10 +389,16 @@ extension SimDungeon on Sim {
   }
 
   /// The gear of a clear (and of a sweep): D1 one roll of its table; D2 its guaranteed sword (50% a
-  /// Flying Sword), the legendary roll (0.5%, pity 150) and the random manual; D3 none. Frenzy adds a roll.
+  /// Flying Sword), the legendary roll (0.5%, pity 150) and the random manual; D3 and D4 none; D5 one T6
+  /// roll and the Needle (8%, Tier V 15%). Frenzy adds a roll.
   void _dungeonClearGear(DungeonDef d, int tier, DungeonModifier mod, Map<String, int> items, List<int> gear) {
     for (var i = 0; i < 1 + mod.bossRolls; i++) {
-      final g = d.swordTiers.isNotEmpty ? _dungeonSword(d, tier) : d.tabled ? null : _dungeonGear(d);
+      final g = d.swordTiers.isNotEmpty ? _dungeonSword(d, tier) : d.gearTier > 0 ? _dungeonGear(d) : null;
+      if (g != null) gear.add(g.uid);
+    }
+    final gd = d.gearDrop;
+    if (gd != null && s.rng.chance(tier == d.tiers.length - 1 ? d.gearDropChanceV : d.gearDropChance)) {
+      final g = addGear(gd, Rarity.values[s.rng.weighted(dungeonRarityWeights)], ilvl: 4, src: d.name, drop: true);
       if (g != null) gear.add(g.uid);
     }
     if (d.legendary && _pityRoll('leg:${d.id}', dungeonLegendaryChance, dungeonLegendaryPity)) {
@@ -343,9 +420,11 @@ extension SimDungeon on Sim {
   }
 
   /// A tier's first-clear rare: D1 a Spirit Pearl, D2 the tier's Flying Sword (Earth), D3 an egg (Tier V:
-  /// one tier up, the "Rare-rarity egg"); D2's Tier V also teaches Thousand Blades.
+  /// one tier up, the "Rare-rarity egg"), D4 a Star Orchid (Tier V: Nine-Leaf Immortal Grass), D5 a Void Core
+  /// (Tier V: Void Weaver's Needle, Earth); D2's Tier V also teaches Thousand Blades.
   void _dungeonFirstClear(DungeonDef d, int tier, Map<String, int> items, List<int> gear) {
-    switch (d.firstClearItem) {
+    final first = tier == d.tiers.length - 1 ? d.firstClearItemV ?? d.firstClearItem : d.firstClearItem;
+    switch (first) {
       case '@flying':
         final id = flyingByTier[math.min(5, d.swordTiers[tier]) - 1] ?? flyingByTier[2]!;
         final g = addGear(id, Rarity.earth, ilvl: 4, src: ct('src.firstClear', '{place} · First clear', {'place': d.name}));
@@ -353,8 +432,12 @@ extension SimDungeon on Sim {
       case '@egg':
         final id = dungeonEggId(d, tier, rare: tier == d.tiers.length - 1);
         items[id] = (items[id] ?? 0) + 1;
+      case '@needle':
+        // D5 Tier V: Void Weaver's Needle, Earth
+        final g = addGear(d.gearDrop!, Rarity.earth, ilvl: 4, src: ct('src.firstClear', '{place} · First clear', {'place': d.name}));
+        if (g != null) gear.add(g.uid);
       default:
-        items[d.firstClearItem] = (items[d.firstClearItem] ?? 0) + 1;
+        items[first] = (items[first] ?? 0) + 1;
     }
     if (tier == d.tiers.length - 1 && d.tierVArt != null && isTechnique(d.tierVArt!)) {
       learnTechnique(d.tierVArt!);
@@ -420,8 +503,9 @@ extension SimDungeon on Sim {
     final m = d.tiers[tier].rewardMult;
     return [
       for (final r in d.drops)
-        (id: r.id == '@egg' ? dungeonEggId(d, tier) : r.id == '@food' ? r.pool.first : r.id,
-            min: r.scaled ? (r.min * m).round() : r.min, max: r.scaled ? (r.max * m).round() : r.max, chance: last ? r.chanceV : r.chance),
+        if (tier >= r.minTier && (last ? r.chanceV : r.chance) > 0)
+          (id: switch (r.id) { '@egg' => dungeonEggId(d, tier), '@food' => r.pool.first, '@seed' => r.pool[math.min(tier, r.pool.length - 1)], _ => r.id },
+              min: r.scaled ? (r.min * m).round() : r.min, max: r.scaled ? (r.max * m).round() : r.max, chance: last ? r.chanceV : r.chance),
     ];
   }
 

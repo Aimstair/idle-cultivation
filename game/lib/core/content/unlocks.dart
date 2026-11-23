@@ -57,22 +57,22 @@ const unlocks = <UnlockDef>[
   UnlockDef('fishing', 'Fishing', 4, 1, 'M2', card: true, board: 'F41', live: true),
   UnlockDef('cooking', 'Cooking', 4, 1, 'M2', card: true, board: 'F41', live: true),
   UnlockDef('spirit_fields', 'Spirit Fields + Farming', 4, 1, 'M2', card: true, board: 'F44', live: true),
-  UnlockDef('dungeon_2', 'Dungeon 2 · Ancient Tomb of Sword Saints', 4, 1, 'M2', card: true, board: 'F17'),
+  UnlockDef('dungeon_2', 'Dungeon 2 · Ancient Tomb of Sword Saints', 4, 1, 'M2', card: true, board: 'F17', live: true),
   UnlockDef('achievements', 'Achievements', 4, 1, 'M2', card: true, board: 'F55', live: true),
   // NS 1
   UnlockDef('pets', 'Pets', 5, 1, 'M2', card: true, board: 'F37', live: true),
   UnlockDef('worker_slot_3', '3rd worker slot', 5, 1, 'M2', board: 'F40', live: true),
-  UnlockDef('dungeon_3', 'Dungeon 3 · Beast Valley', 5, 1, 'M2', card: true, board: 'F17'),
+  UnlockDef('dungeon_3', 'Dungeon 3 · Beast Valley', 5, 1, 'M2', card: true, board: 'F17', live: true),
   // SF 1 (pet passive slots: 09-Pets "Slots")
   UnlockDef('sect', 'Sect', 6, 1, 'M3', card: true),
   UnlockDef('pet_slot_2', 'Pet passive slot 2', 6, 1, 'M2', board: 'F37', live: true),
   UnlockDef('art_slot_3', 'Combat art slot 3', 6, 1, 'M2', card: true, board: 'F33', live: true),
-  UnlockDef('dungeon_4', "Dungeon 4 · Herb King's Garden", 6, 1, 'M2', card: true, board: 'F17'),
+  UnlockDef('dungeon_4', "Dungeon 4 · Herb King's Garden", 6, 1, 'M2', card: true, board: 'F17', live: true),
   // VB 1
   UnlockDef('pet_slot_3', 'Pet passive slot 3', 7, 1, 'M2', board: 'F37', live: true),
   UnlockDef('reforge_2', 'Reforge tier 2', 7, 1, 'M2', card: true),
   UnlockDef('method_slot_2', '2nd cultivation-method slot', 7, 1, 'M2', card: true, board: 'F33', live: true),
-  UnlockDef('dungeon_5', 'Dungeon 5 · Void Labyrinth', 7, 1, 'M2', card: true, board: 'F17'),
+  UnlockDef('dungeon_5', 'Dungeon 5 · Void Labyrinth', 7, 1, 'M2', card: true, board: 'F17', live: true),
   // MA 1, GA 1, GA 5
   UnlockDef('dungeon_6', 'Dungeon 6 · Dragon Palace', 8, 1, 'M3', card: true),
   UnlockDef('worker_slot_4', '4th worker slot', 8, 1, 'M3'),

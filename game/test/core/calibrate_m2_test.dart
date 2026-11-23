@@ -123,10 +123,10 @@ void main() {
     }
   });
 
-  test('Dungeon bosses: D2 and D3 are beatable at their Tier I recommended level', () {
-    for (final d in [d2, d3]) {
+  test('Dungeon bosses: D2-D5 are beatable at their Tier I recommended level', () {
+    for (final d in [d2, d3, d4, d5]) {
       final t = d.tiers[0];
-      // scale-free: D3 (NS) is checked at the GC 9 point like the maps
+      // scale-free: D3-D5 (NS, SF, VB) are checked at the GC 9 point like the maps
       final g = t.power > 44 ? _g : t.power;
       final sim = Sim(refState(g));
       for (final id in [d.miniBoss, d.boss]) {

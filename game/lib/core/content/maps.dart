@@ -238,10 +238,10 @@ const regions = <RegionDef>[
   RegionDef(1, 'Mortal Valley', '开脉', 'MO–QS', 0, [0, 1], null, 'region1_mortal_valley'),
   RegionDef(2, 'Azure Lake Province', '筑基', 'FE', 3, [2, 3, 4], 'd1', 'region2_azure_lake'),
   RegionDef(3, 'Thunder Spine Mountains', '金丹', 'GC', 4, [5, 6, 7], 'd2', 'region3_thunder_spine'),
-  // M2 (00-Registry §3b): D4 Herb King's Garden and D5 Void Labyrinth are not built yet
+  // M2 (00-Registry §3b)
   RegionDef(4, 'Ghost Mist Wilds', '元婴', 'NS', 5, [8, 9, 10], 'd3', 'region4_ghost_mist'),
-  RegionDef(5, 'Sky Bridge Heights', '化神', 'SF', 6, [11, 12, 13], null, 'region5_sky_bridge'),
-  RegionDef(6, 'Shattered Void Expanse', '破虚', 'VB', 7, [14, 15, 16], null, 'region6_shattered_void'),
+  RegionDef(5, 'Sky Bridge Heights', '化神', 'SF', 6, [11, 12, 13], 'd4', 'region5_sky_bridge'),
+  RegionDef(6, 'Shattered Void Expanse', '破虚', 'VB', 7, [14, 15, 16], 'd5', 'region6_shattered_void'),
 ];
 
 // ------------------------------------------------------------------ the reference cultivator

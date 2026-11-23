@@ -53,7 +53,7 @@ Durations assume **one solo developer using AI for code and art**, on Flutter + 
 - [x] Body stages Jade Flesh → Golden Body, Shadow Footwork, Lightning Tempering (+ Golden Bell Cover, Snow Lotus / Blood Ginseng baths; built 2026-11-23)
 - [x] Karma and Past-Life perk tree (`content/karma.dart`; rewards reach the ledger, fixed 2026-11-23)
 - [x] All 7 life skills (Fishing, Woodcutting, Farming, Cooking added; built 2026-11-23, Cooking XP doubled in the balance pass)
-- [x] Dungeons 2–3, Sweep (built 2026-11-23; D4/D5 after launch)
+- [x] Dungeons 2–5, Sweep (D2–D3 built 2026-11-23; D4 Herb King's Garden and D5 Void Labyrinth built for v1.0 on 2026-11-23, with the Labyrinth's paths; see content/04-Dungeons "As built")
 - [x] Daily quests, weekly chest, achievements (rows for Woodcutting, Fishing, Cooking, maps 9–17 and D2–D5 appear once that content is in the build; checked 2026-11-23)
 - [x] Cloud save + backend (accounts, server-validated saves). Built 2026-11-23: `submit_save` stores every upload and validates its summary. The user applies `game/tool/supabase/USER-STEPS.md`
 - [x] **Leaderboards:** realm, power, Trial Tower (server-validated, see content/13-Sect-Events "As built"). Built 2026-11-23. Later: server re-sim of tower fights, automatic reward payout

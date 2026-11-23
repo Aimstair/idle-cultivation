@@ -9775,6 +9775,24 @@ abstract class L10n {
   /// **'Healing Pill auto-use'**
   String get bvHealPill;
 
+  /// F11 Combat settings row (Void Labyrinth path forks), with a toggle; short
+  ///
+  /// In en, this message translates to:
+  /// **'Labyrinth paths'**
+  String get bvLabyrinthPaths;
+
+  /// F11 Labyrinth paths: the run picks (toggle off)
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pick'**
+  String get bvPathsAuto;
+
+  /// F11 Labyrinth paths: you pick at each fork (toggle on)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose myself'**
+  String get bvPathsChoose;
+
   /// F11 pill hint
   ///
   /// In en, this message translates to:
@@ -10638,6 +10656,90 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Reach {realm}'**
   String dnCondReach(String realm);
+
+  /// F17 Herb King's Garden condition chip (Beast Valley tier), short
+  ///
+  /// In en, this message translates to:
+  /// **'Valley Tier {tier} cleared'**
+  String dnCondValley(String tier);
+
+  /// F17 Void Labyrinth condition chip (Herb King's Garden tier), short
+  ///
+  /// In en, this message translates to:
+  /// **'Garden Tier {tier} cleared'**
+  String dnCondGarden(String tier);
+
+  /// F17 locked card (Herb King's Garden): its main loot, one line ~34 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Soul Lotus · Blood Ginseng · Seeds'**
+  String get dnD4Loot;
+
+  /// F17 locked card (Void Labyrinth): its main loot, one line ~34 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Dao Pattern Stones · Void Stone'**
+  String get dnD5Loot;
+
+  /// F17 Herb King's Garden gimmick line (Herb King), one line ~46 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Heals while flowers bloom · spores in phase 2'**
+  String get dnD4Desc;
+
+  /// F17 Void Labyrinth gimmick line (path forks, Void Weaver teleports), one line ~50 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Paths fork after waves 3 and 6 · the Weaver blinks'**
+  String get dnD5Desc;
+
+  /// Battle: Void Labyrinth fork panel title (after waves 3 and 6), short
+  ///
+  /// In en, this message translates to:
+  /// **'The path forks'**
+  String get dnForkTitle;
+
+  /// Battle fork panel: the run picks on its own after this countdown
+  ///
+  /// In en, this message translates to:
+  /// **'Auto in {secs} s'**
+  String dnForkAuto(String secs);
+
+  /// Battle fork panel: path button title (~10 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Treasure'**
+  String get dnPathTreasure;
+
+  /// Battle fork panel: Treasure path effect, 2 short lines max
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% loot · harder wave'**
+  String dnPathTreasureSub(String pct);
+
+  /// Battle fork panel: path button title (~10 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get dnPathRest;
+
+  /// Battle fork panel: Rest path effect, 2 short lines max
+  ///
+  /// In en, this message translates to:
+  /// **'+{pct}% HP and Qi'**
+  String dnPathRestSub(String pct);
+
+  /// Battle fork panel: path button title (~10 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut'**
+  String get dnPathShortcut;
+
+  /// Battle fork panel: Shortcut path effect, 2 short lines max
+  ///
+  /// In en, this message translates to:
+  /// **'Skip a wave · −{pct}% loot'**
+  String dnPathShortcutSub(String pct);
 
   /// F17 Beast Valley loot
   ///
