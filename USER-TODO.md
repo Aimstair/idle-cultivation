@@ -24,6 +24,7 @@ Give me the launch date and I'll set both of these:
 ## 4. Console steps already waiting on you
 - Upload `store/site/` to aimstair.app (privacy policy, support page).
 - Play Console forms. In the IARC questionnaire, answer **yes** to "random items" (the Fortune Wheel).
+- Play listing: paste `store/play/listing.md` (English) and, under Translations, `listing_zh.md` / `listing_vi.md` / `listing_id.md` / `listing_es.md` (zh-CN, vi, id, es-419). Each file has three short descriptions to pick from (A is recommended) and the full description. The copy only claims what v1.0 ships.
 - AdMob: turn on **impression-level ad revenue** (Settings → Account), so RevenueCat ad tracking works.
 
 ## 5. Decisions (one line each; reply with numbers, or "defaults")
@@ -48,6 +49,8 @@ My default is in brackets.
 18. Game title per language: Chinese 放置修仙 and Vietnamese "Nhàn Tu Tiên" translate it; Spanish and Indonesian keep "Idle Cultivation". [translate it only in zh and vi, where players search in their own script; keep the English brand in es and id]
 19. Translation term choices (the glossaries in `game/l10n/glossary_<lang>.md`): vi uses the Hán-Việt realm names (Khai Mạch … Phi Thăng); es: Lugares de Cultivo, Labranza (Farming), Oficios (life skills), Avance (breakthrough); id: Pembukaan Meridian … Kenaikan Agung, with "Pet", "Dungeon" and "Loadout" left in English. [keep]
 20. Jack of All Trades / Extra Hands can give a 5th worker slot, but the Workers screen (F40) shows only 4; the skill screens list all of them. [leave it: almost nobody gets there in v1.0]
+21. The Vietnamese store listing calls the player "bạn" (usual for store text), while the game says "ngươi" (wuxia voice). [keep]
+22. The Hub shows no active buffs (pills or meals), and its board has no place for them. Active meals show on the Cooking screen. [leave it as the board has it]
 
 ## 6. Then
 When you say **"build it"**, I build 1.0.0+6 (AAB) and give you the upload steps.
