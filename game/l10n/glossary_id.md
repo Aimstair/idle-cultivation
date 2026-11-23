@@ -130,6 +130,7 @@ Conventions:
 | Jian / Saber / Greatsword / Twin Swords / Flying Sword | Jian / Golok / Pedang Besar / Pedang Kembar / Pedang Terbang | |
 | Robe / Bracers / Boots | Jubah / Gelang Zirah / Sepatu | |
 | Talisman / Ring / Pendant | Jimat / Cincin / Liontin | |
+| Name Talisman | Jimat Ganti Nama | the rename item (Jade shop), not an accessory |
 | affix | afiks | |
 | tier (T1 …) | tier | "T3" stays T3 |
 | Bag | Tas | |

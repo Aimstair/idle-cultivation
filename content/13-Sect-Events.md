@@ -78,7 +78,7 @@ All events are **opt-in**, with no exclusive *power*. Exclusive *cosmetics* and 
 **Where:** the **Event** icon (lantern) on the Hub's right rail, with a countdown chip ("1d 13h"), and **Menu → Events** (board F66). Event shop: the **Events** tab of the Shop (board F50). No Events screen board yet.
 
 ### Opening of the Mountain Gate 开山大典 (launch event, Milestone: M2)
-The first event, live for **2 weeks from launch day**. The sect gates open to the world; lanterns hang along the stairs to the Hub.
+The first event, live for **2 weeks from launch day**. The sect gates open to the world; lanterns hang along the stairs to the Hub (in the game: two lanterns hang from the Hub's Next Goal sign while the event runs, board F01; [14-UI-Tutorial §2.1](14-UI-Tutorial.md)).
 - **Launch day from Remote Config** (built 2026-11-23): `event_start_yyyymmdd` (e.g. `20270115`, from the daily reset, UTC) and `event_days` (14) in `game/tool/remote_config_template.json`. Set the start to the Google Play launch day before release; 0 (the default) gives every player two weeks from their install day (test builds). A window already started from the install day moves to the configured day and keeps its progress. Remote values apply from the next launch.
 - **Currency: Lanterns** (this event's Event Tokens). Earned from **battle** (a chance on every win, more from bosses), **dailies** (each daily quest +20, all five +50) and **offline play** (+10 per offline hour, up to the offline cap). A daily player earns about **300 Lanterns a day**, ~4,000 over the event (tuning default).
 - **Event shop** (Shop → Events tab): Opening Ceremony robe set, Founder's frame, Fortune Wheel tokens, materials and Spirit Stones.

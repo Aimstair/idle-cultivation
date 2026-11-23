@@ -9711,4 +9711,95 @@ class L10nId extends L10n {
   @override
   String get tribSurvivalNow =>
       'Peluang selamat dari HP <r>saat ini</r>. HP penuh tak akan menaikkannya.';
+
+  @override
+  String get bfTitle => 'Buff aktif';
+
+  @override
+  String bfChipLabel(int n, String time) {
+    return '$n buff aktif, yang terdekat habis dalam $time. Lihat semua';
+  }
+
+  @override
+  String bfEffect(String v, String stat) {
+    String _temp0 = intl.Intl.selectLogic(stat, {
+      'qi': 'laju Qi',
+      'atk': 'ATK',
+      'def': 'DEF',
+      'spd': 'SPD',
+      'hp': 'HP Maks',
+      'all': 'semua stat',
+      'critDmg': 'Dmg Krit',
+      'gather': 'mengumpul',
+      'fire': 'Dmg Api',
+      'temper': 'Tempaan',
+      'stones': 'Batu tempur',
+      'life': 'kecepatan keahlian hidup',
+      'other': 'bonus',
+    });
+    return '$v $_temp0';
+  }
+
+  @override
+  String bfSource(String src) {
+    String _temp0 = intl.Intl.selectLogic(src, {
+      'pill': 'Pil',
+      'meal': 'Hidangan',
+      'boost': 'Dorongan',
+      'bath': 'Rendaman',
+      'card': 'Kartu',
+      'other': 'Buff',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bfNone => 'Tak ada buff aktif.';
+
+  @override
+  String bfRowLabel(String name, String effect, String time) {
+    return '$name: $effect, sisa $time';
+  }
+
+  @override
+  String get bfHeals => 'hingga pulih';
+
+  @override
+  String get bfLeftShort => 'tersisa';
+
+  @override
+  String get nameTalisman => 'Jimat Ganti Nama';
+
+  @override
+  String get rnFree => 'Ganti nama pertama gratis';
+
+  @override
+  String rnUses(String n) {
+    return 'Pakai 1 Jimat Ganti Nama · kamu punya $n';
+  }
+
+  @override
+  String get rnNeed => 'Perlu 1 Jimat Ganti Nama · kamu tak punya';
+
+  @override
+  String get rnBuy => 'Beli';
+
+  @override
+  String rnBuyLabel(String price) {
+    return 'Beli Jimat Ganti Nama seharga $price Giok';
+  }
+
+  @override
+  String get shNameDesc => 'Ganti nama sekali · pertama gratis';
+
+  @override
+  String shNameLim(String n) {
+    return 'Punya $n · tanpa batas';
+  }
+
+  @override
+  String get shSecOther => 'Lainnya';
+
+  @override
+  String get shHintOther => 'tetap di tiap lahir ulang';
 }

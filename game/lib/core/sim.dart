@@ -40,6 +40,8 @@ part 'sim/mail.dart';
 part 'sim/ranks.dart';
 part 'sim/bt_run.dart';
 part 'sim/loadouts.dart';
+part 'sim/buffs.dart';
+part 'sim/naming.dart';
 
 class SimEvent {
   final String type;

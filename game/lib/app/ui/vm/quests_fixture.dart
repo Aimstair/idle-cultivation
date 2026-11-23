@@ -101,12 +101,19 @@ abstract final class QuestsFixture {
       'F56' || 'F56O' => '/ranks',
       'F56R' => '/ranks?tab=realm',
       'F56T' => '/ranks?tab=tower',
-      'F56N' => '/ranks?name=1',
+      'F56N' || 'F56NT' || 'F56NB' => '/ranks?name=1',
       'F68' => '/mail',
       'F54P' || 'F54V' => '/quests?tab=path',
       _ => '/quests?tab=${Uri.base.queryParameters['tab'] ?? 'daily'}', // &tab=weekly|path|honours for the other tabs
     };
     st.activity = Activity.meditate;
+    // the name sheet's three rename states (sim/naming.dart): F56N the free first rename, F56NT two Name
+    // Talismans owned, F56NB none (the Buy button)
+    if (board == 'F56NT' || board == 'F56NB') {
+      st
+        ..freeRenameUsed = true
+        ..nameTalismans = board == 'F56NT' ? 2 : 0;
+    }
     if (board.startsWith('F56')) _ranks(g, board);
   }
 

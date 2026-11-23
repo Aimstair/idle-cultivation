@@ -23,6 +23,7 @@ ui art/ui/screens/skill_*.svg
 # the Opening Ceremony robe set icon (robe T5)
 ui art/ui/screens/cur_lantern.svg
 ui art/ui/screens/token_wheel.svg
+ui art/ui/screens/name_talisman.svg
 ui art/ui/screens/aura_dawn.svg
 ui art/ui/screens/trail_firework.svg
 ui art/ui/items/armor/robe_t5.svg

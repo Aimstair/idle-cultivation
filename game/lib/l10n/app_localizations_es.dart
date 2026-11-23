@@ -9736,4 +9736,101 @@ class L10nEs extends L10n {
   @override
   String get tribSurvivalNow =>
       'Supervivencia con tus PV <r>actuales</r>. Con los PV llenos no subiría.';
+
+  @override
+  String get bfTitle => 'Mejoras activas';
+
+  @override
+  String bfChipLabel(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n mejoras activas',
+      one: '1 mejora activa',
+    );
+    return '$_temp0; la próxima termina en $time. Verlas';
+  }
+
+  @override
+  String bfEffect(String v, String stat) {
+    String _temp0 = intl.Intl.selectLogic(stat, {
+      'qi': 'ritmo de Qi',
+      'atk': 'ATQ',
+      'def': 'DEF',
+      'spd': 'VEL',
+      'hp': 'PV máx.',
+      'all': 'todos los atributos',
+      'critDmg': 'daño crít.',
+      'gather': 'recolección',
+      'fire': 'daño de fuego',
+      'temper': 'Temple',
+      'stones': 'piedras de combate',
+      'life': 'vel. de oficios',
+      'other': 'bono',
+    });
+    return '$v $_temp0';
+  }
+
+  @override
+  String bfSource(String src) {
+    String _temp0 = intl.Intl.selectLogic(src, {
+      'pill': 'Píldora',
+      'meal': 'Comida',
+      'boost': 'Impulso',
+      'bath': 'Baño',
+      'card': 'Tarjeta',
+      'other': 'Mejora',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bfNone => 'Ninguna mejora activa.';
+
+  @override
+  String bfRowLabel(String name, String effect, String time) {
+    return '$name: $effect, quedan $time';
+  }
+
+  @override
+  String get bfHeals => 'para sanar';
+
+  @override
+  String get bfLeftShort => 'restante';
+
+  @override
+  String get nameTalisman => 'Talismán de nombre';
+
+  @override
+  String get rnFree => 'Tu primer cambio de nombre es gratis';
+
+  @override
+  String rnUses(String n) {
+    return 'Usa 1 Talismán de nombre · tienes $n';
+  }
+
+  @override
+  String get rnNeed => 'Necesitas 1 Talismán de nombre · no tienes';
+
+  @override
+  String get rnBuy => 'Comprar';
+
+  @override
+  String rnBuyLabel(String price) {
+    return 'Comprar un Talismán de nombre por $price Jade';
+  }
+
+  @override
+  String get shNameDesc => 'Un cambio de nombre · el primero es gratis';
+
+  @override
+  String shNameLim(String n) {
+    return 'Tienes $n · sin límite';
+  }
+
+  @override
+  String get shSecOther => 'Otros';
+
+  @override
+  String get shHintOther => 'se conserva en cada renacimiento';
 }

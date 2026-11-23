@@ -108,6 +108,7 @@ on the seals. Keep the brush seals' hanzi (金, 突, 破 …) as they are in eve
 | Jian / Saber / Greatsword / Twin Swords / Flying Sword | 剑 / 刀 / 重剑 / 双剑 / 飞剑 | sword types |
 | Robe / Bracers / Boots | 法袍 / 护腕 / 靴子 | |
 | Talisman / Ring / Pendant | 符箓 / 灵戒 / 玉佩 | accessories |
+| Name Talisman | 更名符 | the rename item (Jade shop), not an accessory |
 | affix | 词条 | |
 | tier (T1 …) | 阶 | "T3" stays T3 |
 | Bag | 背包 | |

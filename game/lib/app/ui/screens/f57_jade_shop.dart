@@ -1,4 +1,4 @@
-// F57 Shop · Jade Shop: a 1:1 port of design/screens/F57_JadeShop.dc.html (a 1056 px page that
+// F57 Shop · Jade Shop: a 1:1 port of design/screens/F57_JadeShop.dc.html (a 1144 px page that
 // scrolls) inside the shop shell (f50_shop.dart). M1 sells what the core prices
 // (`Sim.jadeShopPrice` / `jadeShopBuy`): Auto-Breakthrough, Bag +10 slots, extra dungeon entries, the
 // Sword Pavilion refresh and the worker speed-up; M2 (sim/cosmetics.dart) makes Jade instead of an ad,
@@ -69,7 +69,7 @@ class F57JadeShop extends StatelessWidget {
         child: St(at, size: 12, color: K.muted));
 
     return SingleChildScrollView(
-      child: SizedBox(width: 390, height: 1056, child: Stack(clipBehavior: Clip.none, children: [
+      child: SizedBox(width: 390, height: 1144, child: Stack(clipBehavior: Clip.none, children: [
         ...c.header(context),
         ...c.tabs(),
 
@@ -153,9 +153,15 @@ class F57JadeShop extends StatelessWidget {
         _inst(262, KitImage(Art.ui('kit/status/st_injury'), width: 34, height: 34), t.shCureTitle, t.shCureDesc,
             jadeBtn(injuryCureJade, s.injuries.isEmpty ? null : () => CosmActions.cure(g, t), w: 96, h: 36, coin: 18, size: 14)),
 
-        Positioned(left: 24, top: 948, width: 342, child: c.promise()),
-        Positioned(left: 95, top: 984, child: c.restore(context)),
-        Positioned(left: 0, top: 1040, child: c.footer(t.shJadeFooter)),
+        // ===== Other: the Name Talisman (one rename after the free first one; F56 name sheet, sim/naming.dart)
+        Positioned(left: 14, top: 950, width: 362, child: shopSection(t.shSecOther, t.shHintOther)),
+        _item(968, KitImage(Art.ui('screens/name_talisman'), width: 34, height: 34), t.nameTalisman, _ds(t.shNameDesc),
+            _Lim(t.shNameLim('${s.nameTalismans}'), jade: s.nameTalismans > 0),
+            jadeBtn(nameTalismanJade, () => ShopActions.jadeBuy(g, t, 'name_talisman'), label: t.rnBuyLabel('$nameTalismanJade'))),
+
+        Positioned(left: 24, top: 1036, width: 342, child: c.promise()),
+        Positioned(left: 95, top: 1072, child: c.restore(context)),
+        Positioned(left: 0, top: 1128, child: c.footer(t.shJadeFooter)),
       ])),
     );
   }

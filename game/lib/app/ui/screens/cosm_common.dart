@@ -152,13 +152,13 @@ Widget eventBackdrop({required Color dim, double band = 160, double foot = 160, 
           begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0x001A0804), footColor, footColor], stops: [0, footStop == 0 ? 1 : footStop, 1]))))),
     ]);
 
-/// A swaying lantern (`.lan.sway`: rotate ±4deg about its top, 3.6 s).
+/// A swaying lantern (`.lan.sway`: rotate ±4deg about its top, 3.6 s); hangs straight under Reduce Motion.
 class SwayLantern extends StatelessWidget {
   final double size, delay;
   const SwayLantern(this.size, {super.key, this.delay = 0});
   @override
   Widget build(BuildContext context) => IgnorePointer(child: Looping(builder: (c, tm) => Transform.rotate(
-      angle: (-4 + 8 * Kf.wave(tm, 3.6, delay)) * math.pi / 180,
+      angle: reduceMotion(c) ? 0 : (-4 + 8 * Kf.wave(tm, 3.6, delay)) * math.pi / 180,
       alignment: Alignment.topCenter,
       child: Stack(clipBehavior: Clip.none, children: [
         Positioned(left: -4, top: -4, child: RadialGlow(width: size + 8, height: size + 8, colors: const [Color(0x8CFF783C), Color(0x00FF783C)])),

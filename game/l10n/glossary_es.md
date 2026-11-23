@@ -115,6 +115,7 @@ tagline "VUELVE A SER EL MÁS FUERTE".
 | Jian / Saber / Greatsword / Twin Swords / Flying Sword | Jian / Sable / Mandoble / Espadas Gemelas / Espada Voladora | |
 | Robe / Bracers / Boots | Túnica / Brazales / Botas | |
 | Talisman / Ring / Pendant | Talismán / Anillo / Colgante | |
+| Name Talisman | Talismán de nombre | the rename item (Jade shop), not an accessory |
 | affix | afijo | |
 | tier (T1 …) | T1 … / nivel | "T3" stays T3; dungeon tier = nivel |
 | Bag | Bolsa | |

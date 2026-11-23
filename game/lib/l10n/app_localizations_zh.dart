@@ -9576,4 +9576,95 @@ class L10nZh extends L10n {
 
   @override
   String get tribSurvivalNow => '按你<r>当前</r>气血计算的存活率。满气血也不会提高。';
+
+  @override
+  String get bfTitle => '生效增益';
+
+  @override
+  String bfChipLabel(int n, String time) {
+    return '$n 个增益生效中，最近的 $time 后结束。点击查看';
+  }
+
+  @override
+  String bfEffect(String v, String stat) {
+    String _temp0 = intl.Intl.selectLogic(stat, {
+      'qi': '灵气速率',
+      'atk': '攻击',
+      'def': '防御',
+      'spd': '速度',
+      'hp': '气血上限',
+      'all': '全属性',
+      'critDmg': '暴伤',
+      'gather': '采集',
+      'fire': '火伤',
+      'temper': '淬体',
+      'stones': '战斗灵石',
+      'life': '生活技能速度',
+      'other': '加成',
+    });
+    return '$_temp0 $v';
+  }
+
+  @override
+  String bfSource(String src) {
+    String _temp0 = intl.Intl.selectLogic(src, {
+      'pill': '丹药',
+      'meal': '膳食',
+      'boost': '加速',
+      'bath': '药浴',
+      'card': '月卡',
+      'other': '增益',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bfNone => '当前没有增益。';
+
+  @override
+  String bfRowLabel(String name, String effect, String time) {
+    return '$name：$effect，剩余 $time';
+  }
+
+  @override
+  String get bfHeals => '后痊愈';
+
+  @override
+  String get bfLeftShort => '剩余';
+
+  @override
+  String get nameTalisman => '更名符';
+
+  @override
+  String get rnFree => '首次改名免费';
+
+  @override
+  String rnUses(String n) {
+    return '消耗 1 张更名符 · 你有 $n 张';
+  }
+
+  @override
+  String get rnNeed => '需要 1 张更名符 · 你没有';
+
+  @override
+  String get rnBuy => '购买';
+
+  @override
+  String rnBuyLabel(String price) {
+    return '用 $price 仙玉购买一张更名符';
+  }
+
+  @override
+  String get shNameDesc => '改名一次 · 首次免费';
+
+  @override
+  String shNameLim(String n) {
+    return '已有 $n 张 · 不限购';
+  }
+
+  @override
+  String get shSecOther => '其他';
+
+  @override
+  String get shHintOther => '历经轮回保留';
 }

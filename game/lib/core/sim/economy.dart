@@ -271,6 +271,7 @@ extension SimEconomy on Sim {
         'dungeon_entry' => dungeonEntryJade,
         'pavilion_refresh' => pavilionRefreshJade,
         'speedup' => speedupJade,
+        'name_talisman' => nameTalismanJade,
         _ => null,
       };
 
@@ -285,6 +286,8 @@ extension SimEconomy on Sim {
         return dungeon != null && _jadeAction(id, () => buyDungeonEntry(dungeon));
       case 'pavilion_refresh':
         return _jadeAction(id, refreshPavilion);
+      case 'name_talisman':
+        return _jadeAction(id, buyNameTalisman);
       case 'speedup':
         if (slot == null || slot < 0 || slot >= workerSlots || s.workers.length <= slot || s.workers[slot].idle) return false;
         if (!spendJade(speedupJade, 'speedup')) return false;

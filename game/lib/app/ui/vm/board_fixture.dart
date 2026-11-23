@@ -38,6 +38,9 @@ class BoardFixture {
     shopFree: true,
   );
 
+  /// F01B: the Hub opens its Active buffs sheet once (screens/hub_status.dart).
+  static bool openBuffs = false;
+
   /// The fixture for the board the dev build was opened with (`?board=F01`), if any.
   static BoardFixture? of(GameController g) {
     if (!g.demoMode) return null;

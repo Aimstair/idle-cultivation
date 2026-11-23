@@ -118,6 +118,10 @@ class GameState {
   // identity and onboarding set by the app (F63 creation, F64 tutorial, tips): eternal, so cloud saves
   // carry them (SaveCodec.eternalKeys 'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips')
   String nameHanzi = ''; // brush name picked or matched at creation ("林月"); empty for a name without hanzi
+  /// Renames after creation (F56 name sheet, sim/naming.dart): the first is free, then each uses one Name
+  /// Talisman (Jade shop). Saved as optional keys 'rnFree' / 'nameTal' (older saves: free rename unused, none owned).
+  bool freeRenameUsed = false;
+  int nameTalismans = 0;
   String dye = 'moon_white'; // robe dye (F63)
   String playerId = ''; // short player id ("7F3K-92QA"), made once by the app
   int tutorialStep = 0; // F64 steps 0..6 (6 = done)
@@ -314,7 +318,7 @@ class GameState {
         'rtOn': routineOn, 'rtFought': routineFought, 'rtWait': routineWait, 'rtStep': routineStep, 'rtLoops': routineLoops,
         'rtT': routineT, 'rtLoop0': routineLoop0, 'rtLast': routineLast, 'buffs': buffs, 'buffPow': buffPow,
         'lifeStart': lifeStartMs, 'lifePlay0': lifePlay0,
-        'hz': nameHanzi, 'dye': dye, 'pid': playerId, 'tut': tutorialStep, 'tutSkip': tutorialSkipped, 'tips': tipsSeen,
+        'hz': nameHanzi, 'rnFree': freeRenameUsed, 'nameTal': nameTalismans, 'dye': dye, 'pid': playerId, 'tut': tutorialStep, 'tutSkip': tutorialSkipped, 'tips': tipsSeen,
         'pets': pets.toJson(), 'fields': fields.toJson(), 'frng': frng.s,
         'cosm': cosm.toJson(), 'ev': ev.toJson(),
         'km': km.toJson(), 'tw': tw.toJson(), 'twF': towerFloor,
@@ -449,6 +453,8 @@ class GameState {
     s.lifeStartMs = j['lifeStart'] ?? 0;
     s.lifePlay0 = d('lifePlay0', 0);
     s.nameHanzi = j['hz'] ?? '';
+    s.freeRenameUsed = j['rnFree'] ?? false;
+    s.nameTalismans = j['nameTal'] ?? 0;
     s.dye = j['dye'] ?? 'moon_white';
     s.playerId = j['pid'] ?? '';
     s.tutorialStep = j['tut'] ?? 0;

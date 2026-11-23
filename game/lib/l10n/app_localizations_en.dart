@@ -9698,4 +9698,101 @@ class L10nEn extends L10n {
   @override
   String get tribSurvivalNow =>
       'Survival from your <r>current</r> HP. Full HP would not raise it.';
+
+  @override
+  String get bfTitle => 'Active buffs';
+
+  @override
+  String bfChipLabel(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n active buffs',
+      one: '1 active buff',
+    );
+    return '$_temp0, the next ends in $time. Show them';
+  }
+
+  @override
+  String bfEffect(String v, String stat) {
+    String _temp0 = intl.Intl.selectLogic(stat, {
+      'qi': 'Qi rate',
+      'atk': 'ATK',
+      'def': 'DEF',
+      'spd': 'SPD',
+      'hp': 'Max HP',
+      'all': 'all stats',
+      'critDmg': 'Crit DMG',
+      'gather': 'gathering',
+      'fire': 'Fire DMG',
+      'temper': 'Tempering',
+      'stones': 'battle Stones',
+      'life': 'life-skill speed',
+      'other': 'bonus',
+    });
+    return '$v $_temp0';
+  }
+
+  @override
+  String bfSource(String src) {
+    String _temp0 = intl.Intl.selectLogic(src, {
+      'pill': 'Pill',
+      'meal': 'Meal',
+      'boost': 'Boost',
+      'bath': 'Bath',
+      'card': 'Card',
+      'other': 'Buff',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bfNone => 'No buffs running.';
+
+  @override
+  String bfRowLabel(String name, String effect, String time) {
+    return '$name: $effect, $time left';
+  }
+
+  @override
+  String get bfHeals => 'heals';
+
+  @override
+  String get bfLeftShort => 'left';
+
+  @override
+  String get nameTalisman => 'Name Talisman';
+
+  @override
+  String get rnFree => 'Your first rename is free';
+
+  @override
+  String rnUses(String n) {
+    return 'Uses 1 Name Talisman · you have $n';
+  }
+
+  @override
+  String get rnNeed => 'Needs 1 Name Talisman · you have none';
+
+  @override
+  String get rnBuy => 'Buy';
+
+  @override
+  String rnBuyLabel(String price) {
+    return 'Buy a Name Talisman for $price Jade';
+  }
+
+  @override
+  String get shNameDesc => 'One rename · the first is free';
+
+  @override
+  String shNameLim(String n) {
+    return 'You have $n · no limit';
+  }
+
+  @override
+  String get shSecOther => 'Other';
+
+  @override
+  String get shHintOther => 'kept through every rebirth';
 }

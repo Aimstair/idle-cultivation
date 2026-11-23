@@ -109,6 +109,7 @@ The short form (`realmAbbr`) is the full name, as in Chinese.
 | Jian / Saber / Greatsword / Twin Swords / Flying Sword | Kiếm / Đao / Trọng kiếm / Song kiếm / Phi kiếm | sword types |
 | Robe / Bracers / Boots | Pháp bào / Hộ uyển / Giày | |
 | Talisman / Ring / Pendant | Phù lục / Linh giới / Ngọc bội | accessories |
+| Name Talisman | Phù Đổi Tên | the rename item (Jade shop), not an accessory |
 | affix | dòng thuộc tính (dòng) | |
 | tier (T1 …) | bậc | "T3" stays T3 |
 | Bag | Túi đồ | |

@@ -81,6 +81,8 @@ class PlayVm {
   bool get shopFree => fx?.shopFree ?? sim.adBlockReason('daily_chest') == null;
   /// The running event's countdown (F58; sim/cosmetics.dart).
   String? get eventChip => fx?.eventChip ?? (sim.eventActive ? fmtLeft(sim.eventMsLeft) : null);
+  /// The launch event's lanterns hang on the Hub while the event runs (13-Sect-Events §2).
+  bool get eventLanterns => sim.hubLanterns;
   /// The Starter rail icon stays until the pack is bought (F52); no offers in the first 10 minutes of
   /// play (05-Monetization guardrails).
   bool get starterOffer => !s.starterBought && (g.demoMode || s.playSeconds >= adMinPlaySeconds);

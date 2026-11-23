@@ -9701,4 +9701,95 @@ class L10nVi extends L10n {
   @override
   String get tribSurvivalNow =>
       'Khả năng sống sót từ Khí huyết <r>hiện có</r>. Đầy Khí huyết cũng không tăng thêm.';
+
+  @override
+  String get bfTitle => 'Hiệu ứng đang có';
+
+  @override
+  String bfChipLabel(int n, String time) {
+    return '$n hiệu ứng đang có, cái gần nhất hết sau $time. Xem tất cả';
+  }
+
+  @override
+  String bfEffect(String v, String stat) {
+    String _temp0 = intl.Intl.selectLogic(stat, {
+      'qi': 'tốc độ linh khí',
+      'atk': 'Công',
+      'def': 'Thủ',
+      'spd': 'Tốc độ',
+      'hp': 'Khí huyết tối đa',
+      'all': 'mọi chỉ số',
+      'critDmg': 'ST bạo kích',
+      'gather': 'thu thập',
+      'fire': 'ST Hỏa',
+      'temper': 'Tôi thể',
+      'stones': 'Linh thạch chiến đấu',
+      'life': 'tốc độ kỹ năng sống',
+      'other': 'thưởng',
+    });
+    return '$v $_temp0';
+  }
+
+  @override
+  String bfSource(String src) {
+    String _temp0 = intl.Intl.selectLogic(src, {
+      'pill': 'Đan dược',
+      'meal': 'Món ăn',
+      'boost': 'Tăng tốc',
+      'bath': 'Tắm thuốc',
+      'card': 'Thẻ tháng',
+      'other': 'Hiệu ứng',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bfNone => 'Không có hiệu ứng nào.';
+
+  @override
+  String bfRowLabel(String name, String effect, String time) {
+    return '$name: $effect, còn $time';
+  }
+
+  @override
+  String get bfHeals => 'đến khi lành';
+
+  @override
+  String get bfLeftShort => 'còn lại';
+
+  @override
+  String get nameTalisman => 'Phù Đổi Tên';
+
+  @override
+  String get rnFree => 'Lần đổi tên đầu tiên miễn phí';
+
+  @override
+  String rnUses(String n) {
+    return 'Dùng 1 Phù Đổi Tên · bạn có $n';
+  }
+
+  @override
+  String get rnNeed => 'Cần 1 Phù Đổi Tên · bạn chưa có';
+
+  @override
+  String get rnBuy => 'Mua';
+
+  @override
+  String rnBuyLabel(String price) {
+    return 'Mua một Phù Đổi Tên với $price Tiên ngọc';
+  }
+
+  @override
+  String get shNameDesc => 'Đổi tên một lần · lần đầu miễn phí';
+
+  @override
+  String shNameLim(String n) {
+    return 'Bạn có $n · không giới hạn';
+  }
+
+  @override
+  String get shSecOther => 'Khác';
+
+  @override
+  String get shHintOther => 'giữ qua mọi kiếp luân hồi';
 }
