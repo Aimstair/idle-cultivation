@@ -357,11 +357,14 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
   }
 
   // ---------------------------------------------------------------- icons without art
-  String _shortSet(CosmeticDef d) => switch (d.id) {
-        'scholar_azure' => 'Azure Scholar',
-        'crimson_phoenix' => 'Crimson Phoenix',
-        _ => d.name,
-      };
+  /// The board's short English labels; other languages show the set's own (translated) name.
+  String _shortSet(CosmeticDef d) => ContentText.lang != 'en'
+      ? d.name
+      : switch (d.id) {
+          'scholar_azure' => 'Azure Scholar',
+          'crimson_phoenix' => 'Crimson Phoenix',
+          _ => d.name,
+        };
 
   Widget _setIcon(CosmeticDef d) => switch (d.id) {
         'opening_ceremony' => KitImage(Art.ui('items/armor/robe_t5'), width: 46, height: 46),

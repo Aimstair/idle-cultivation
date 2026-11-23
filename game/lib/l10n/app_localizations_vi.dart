@@ -2400,13 +2400,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get soValue => 'GIÁ TRỊ';
+  String get soIncludes => 'BAO GỒM';
 
   @override
-  String get soWorth => 'Trị giá \$9.99';
-
-  @override
-  String get soDiscount => '−90%';
+  String soIncludesLine(String jade, String n) {
+    return '$jade Tiên ngọc · $n vật phẩm';
+  }
 
   @override
   String get soNotNow => 'Để sau';
@@ -2471,7 +2470,7 @@ class L10nVi extends L10n {
   String get muSect => 'Tông môn';
 
   @override
-  String get muSectSub => 'Chưa mở · Hóa Thần 1 · M3';
+  String get muSectSub => 'Chưa mở · sắp ra mắt';
 
   @override
   String get muEvents => 'Sự kiện';

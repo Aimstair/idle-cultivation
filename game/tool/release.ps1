@@ -23,6 +23,8 @@ $name = $Matches[1]; $code = [int]$Matches[2] + 1
 $text = $text -replace '(?m)^version:.*$', "version: $name+$code"
 [IO.File]::WriteAllText($pub, $text)
 Write-Host "Version $name+$code"
+# the version the app shows (Menu, Settings, Support): lib/app/version.g.dart
+py (Join-Path $game 'tool\gen_version.py'); if ($LASTEXITCODE) { throw 'gen_version failed' }
 
 Push-Location $game
 try {

@@ -117,7 +117,7 @@ class F58Event extends StatelessWidget {
         ]));
       });
 
-  static const eventHanzi = '开山大典';
+  static String get eventHanzi => currentEvent.hanzi; // the running event's seal (content/cosmetics.dart)
 
   /// `.ex`: a 177 x 124 exclusive card, art on top, name, line, how.
   Widget _ex(BuildContext context, L10n t, double left, double top, String id, String name, String desc, Widget art, Widget how,

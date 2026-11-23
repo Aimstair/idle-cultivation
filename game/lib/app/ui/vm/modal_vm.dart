@@ -110,19 +110,17 @@ const alchemyLevel = <String, int>{
 /// Mining level of each ore vein (content/08-Life-Skills "Mining", content/mining.dart).
 final miningLevel = <String, int>{for (final n in miningNodes) if (!n.m2) n.ore: n.level};
 
-/// Where a gate material comes from when no combat map of this build drops it (00-Registry §3 bosses of
-/// maps 9-16, §"Herbs"): the boss and its map, or the life skill. DOC: 00-Registry.
-const materialSourceFallback = <String, String>{
-  'roc_blood': 'Golden Roc, Sky Bridge Peaks boss',
-  'roc_feather': 'Golden Roc, Sky Bridge Peaks boss',
-  'salamander_heart': 'Lava Salamander Lord, Scorched Volcano boss',
-  'wyrm_blood': 'Sand Wyrm, Crimson Desert boss',
-  'yin_soul_jade': 'Corpse King, Ghost Mist Forest boss',
-  'sovereign_blood': 'Ancient Ape Sovereign, Spirit Beast Plains boss',
-  'leviathan_blood': 'Star-Eater Leviathan, Star Sea Ruins boss',
-  'soul_lotus': 'Farming 55',
-  'blood_ginseng': 'Farming 60',
-};
+/// Where a gate material comes from, from content: the boss whose signature drop it is (and its map),
+/// the map that drops it, or the Spirit Fields herb and its Farming level (content/fields.dart).
+String materialSource(L10n t, String id) {
+  final boss = bossMap(id);
+  if (boss != null) return t.bsSourceBoss(monsters[boss.boss]?.name ?? '', boss.name);
+  final map = materialMap(id);
+  if (map != null) return map.name;
+  final herb = herbs.where((h) => h.id == id).firstOrNull;
+  if (herb != null) return '${t.lfFarming} ${herb.level}';
+  return '';
+}
 
 /// The first combat map that drops [id] as a map material, or whose boss drops it (F05 sources).
 MapDef? materialMap(String id) {

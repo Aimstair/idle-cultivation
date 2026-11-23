@@ -35,6 +35,7 @@ import 'ui/vm/arc_fixture.dart';
 import 'ui/vm/ascent_fixture.dart';
 import 'ui/vm/world_fixture.dart';
 import 'ui/screens/f09_breakthrough.dart' show btRunOwnedEvents;
+import 'ui/screens/f63_create.dart' show randomBrushName;
 import 'ui/vm/quests_vm.dart' show pushQuestToast;
 import 'audio_lengths.g.dart';
 import 'services/account.dart';
@@ -119,6 +120,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
     if (demo == null && state.playerId.isEmpty) state.playerId = AppPrefs.newPlayerId();
+    // no creation screen ahead (storage trouble): the cultivator still gets a name (F63 offers one too)
+    if (demo == null && state.name.isEmpty && initialRoute != '/intro') state.name = randomBrushName(math.Random());
     _drainNotices();
     ready = true;
     _ticker = vsync.createTicker(_onTick)..start();
@@ -271,7 +274,13 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   /// Tests only: load the board fixture `?board=[board]` loads (test/app/board_layout_test.dart).
   void debugBoard(String board) => _demo(boardDemos[board]!);
 
+  /// The boards' sample hero is Lin Yue (林月) unless a fixture names its own.
   void _demo(String which) {
+    _demoState(which);
+    if (state.name.isEmpty) state.name = 'Lin Yue';
+  }
+
+  void _demoState(String which) {
     if (which.startsWith('m1:')) return M1Fixture.apply(this, which);
     if (which.startsWith('life:')) return LifeFixture.apply(this, which);
     if (which.startsWith('sk:')) return SkillsFixture.apply(this, which);

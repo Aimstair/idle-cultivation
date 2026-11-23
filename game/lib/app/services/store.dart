@@ -1,6 +1,8 @@
 // In-app purchases (M1-PLAN §5.1). The shop screens talk to `Store.current` only. Android builds made
-// with the RevenueCat key (env/<flavor>.json -> REVENUECAT_GOOGLE_KEY) use [RevenueCatStore]; web,
-// tests and builds without the key keep the dev fake. Either way the caller grants through the core
+// with the RevenueCat key (env/<flavor>.json -> REVENUECAT_GOOGLE_KEY) use [RevenueCatStore]. Dev builds
+// (web captures, tests) without it keep the dev fake; a prod build without it (or whose RevenueCat setup
+// fails) gets [NoStore], where every purchase fails, so a release never grants anything for free. Either
+// way the caller grants through the core
 // (`Sim.grantPurchase(productId, txId)`, deduplicated by transaction id).
 //
 // RevenueCat setup (dashboard): Jade packs are consumables with no entitlement; remove_ads,
@@ -13,6 +15,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import '../../core/data.dart';
+import '../env.dart';
 import 'account.dart';
 import 'region.dart';
 import 'telemetry.dart';
@@ -42,6 +45,8 @@ abstract class StoreService {
   String get billedThrough;
   /// The store's local price string ("$4.99"); USD reference prices until the store answers.
   String price(String productId);
+  /// The currency [price] is in ("USD" for the reference prices, else the Play storefront's currency).
+  String get currency => 'USD';
   Future<PurchaseOutcome> buy(String productId);
   Future<Entitlements> restore();
   /// What the store says the player owns right now (launch, resume), or null when unknown / offline.
@@ -49,7 +54,7 @@ abstract class StoreService {
 }
 
 /// Dev / test-release fake: every purchase succeeds at once with a unique transaction id.
-class FakeStore implements StoreService {
+class FakeStore extends StoreService {
   int _n = 0;
   @override
   String get billedThrough => 'Google Play';
@@ -71,11 +76,32 @@ class FakeStore implements StoreService {
   Future<Entitlements?> entitlements() async => null;
 }
 
+/// A prod build with no store behind it: prices show the USD reference, every purchase fails (the shop
+/// says so) and nothing is owned.
+class NoStore extends StoreService {
+  @override
+  String get billedThrough => 'Google Play';
+
+  @override
+  String price(String productId) => '\$${(products[productId]?.usd ?? 0).toStringAsFixed(2)}';
+
+  @override
+  Future<PurchaseOutcome> buy(String productId) async => const PurchaseOutcome(PurchaseStatus.failed);
+
+  @override
+  Future<Entitlements> restore() async => const Entitlements();
+
+  @override
+  Future<Entitlements?> entitlements() async => null;
+}
+
 abstract final class Store {
   static StoreService current = FakeStore();
 
-  /// Swaps in RevenueCat on Android when the key is built in. Call after Account.init.
+  /// Swaps in RevenueCat on Android when the key is built in. Call after Account.init. Without it the dev
+  /// flavour keeps [FakeStore] and prod gets [NoStore].
   static Future<void> init() async {
+    if (!Env.current.isDev) current = NoStore();
     if (_rcKey == '' || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
     try {
       final rc = RevenueCatStore();
@@ -88,7 +114,7 @@ abstract final class Store {
 }
 
 /// Google Play billing through RevenueCat (purchases_flutter).
-class RevenueCatStore implements StoreService {
+class RevenueCatStore extends StoreService {
   final Map<String, StoreProduct> _products = {};
   String? _userId;
 
@@ -141,6 +167,9 @@ class RevenueCatStore implements StoreService {
 
   @override
   String get billedThrough => 'Google Play';
+
+  @override
+  String get currency => _products.values.firstOrNull?.currencyCode ?? 'USD';
 
   @override
   String price(String productId) => _products[productId]?.priceString ?? '\$${(products[productId]?.usd ?? 0).toStringAsFixed(2)}';

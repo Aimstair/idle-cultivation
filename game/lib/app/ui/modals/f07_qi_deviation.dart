@@ -113,10 +113,10 @@ class F07QiDeviation extends StatelessWidget {
             St(qi ? t.qdRate(eff.rate) : t.iiRate(eff.rate), size: 13.5),
             St(qi ? t.qdAtk(eff.stat) : t.iiDef(eff.stat), size: 13.5, color: K.hp1),
           ])),
-          Positioned(left: 68, top: 52, child: Text(t.qdHeals(fmtClock(injuryStackSeconds)), style: nunito(11, color: K.muted, height: 1.25))),
+          Positioned(left: 68, top: 52, child: Text(t.qdHeals(fmtClock(g.sim.injuryLength(injuryStackSeconds))), style: nunito(11, color: K.muted, height: 1.25))),
           // the ring sits high enough that the heals line (top 52) runs under it without touching
           Positioned(right: 10, top: 4, child: Semantics(label: t.qdLeftLabel(fmtClock(left)), child: SizedBox(width: 48, height: 48, child: Stack(children: [
-            Positioned.fill(child: CustomPaint(painter: _TimerRing(left / injuryStackSeconds, qi ? K.qi2 : K.hp2))),
+            Positioned.fill(child: CustomPaint(painter: _TimerRing(left / g.sim.injuryLength(injuryStackSeconds), qi ? K.qi2 : K.hp2))),
             Positioned.fill(child: Center(child: St.thin(fmtClock(left), size: 11, color: qi ? K.qi1 : K.hpText))),
           ])))),
         ])),

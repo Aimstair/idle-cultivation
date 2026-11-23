@@ -2405,13 +2405,12 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get soValue => 'VALOR';
+  String get soIncludes => 'INCLUYE';
 
   @override
-  String get soWorth => 'Vale \$9.99';
-
-  @override
-  String get soDiscount => '−90%';
+  String soIncludesLine(String jade, String n) {
+    return '$jade Jade · $n objetos';
+  }
 
   @override
   String get soNotNow => 'Ahora no';
@@ -2476,7 +2475,7 @@ class L10nEs extends L10n {
   String get muSect => 'Secta';
 
   @override
-  String get muSectSub => 'Bloqueado · FA 1 · M3';
+  String get muSectSub => 'Bloqueado · próximamente';
 
   @override
   String get muEvents => 'Eventos';

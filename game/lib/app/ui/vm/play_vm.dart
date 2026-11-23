@@ -15,6 +15,7 @@ import 'onboarding.dart';
 import 'quests_vm.dart' show QuestsVm;
 import 'cosmetics_vm.dart' show fmtLeft;
 import 'hero_look.dart';
+import '../screens/f63_create.dart' show brushOf;
 
 class GoalVm {
   final String text, count;
@@ -58,8 +59,8 @@ class PlayVm {
   // ------------------------------------------------------------------ top bar
   /// The round portrait: the realm robe's stand in the worn dye (vm/hero_look.dart).
   String get portrait => heroLook(sim, 'portrait').path;
-  /// The brush name picked at creation (F63, saved); the sample hero Lin Yue is 林月.
-  String get nameHanzi => s.nameHanzi.isNotEmpty ? s.nameHanzi : (s.name == 'Lin Yue' ? '林月' : '');
+  /// The brush name picked at creation (F63, saved); an older save's name is matched against the brush lists.
+  String get nameHanzi => s.nameHanzi.isNotEmpty ? s.nameHanzi : (brushOf(s.name)?.$1 ?? '');
   String get name => s.name;
   String get realm => '${realms[s.realm].name} ${s.level}';
   String get realmSeal => realms[s.realm].hanzi;

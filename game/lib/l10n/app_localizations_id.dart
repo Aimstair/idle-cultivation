@@ -2397,13 +2397,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get soValue => 'NILAI';
+  String get soIncludes => 'BERISI';
 
   @override
-  String get soWorth => 'Senilai \$9.99';
-
-  @override
-  String get soDiscount => '−90%';
+  String soIncludesLine(String jade, String n) {
+    return '$jade Giok · $n item';
+  }
 
   @override
   String get soNotNow => 'Nanti saja';
@@ -2468,7 +2467,7 @@ class L10nId extends L10n {
   String get muSect => 'Sekte';
 
   @override
-  String get muSectSub => 'Terkunci · Bentuk Jiwa 1 · M3';
+  String get muSectSub => 'Terkunci · segera hadir';
 
   @override
   String get muEvents => 'Event';

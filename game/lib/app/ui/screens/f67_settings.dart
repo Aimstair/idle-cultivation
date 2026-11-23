@@ -23,7 +23,7 @@ import '../../services/prefs.dart';
 import '../../services/save_code.dart';
 import '../info_sheets.dart';
 import '../kit/kit.dart';
-import '../modals/f66_menu.dart' show appVersion, appBuild;
+import '../../version.g.dart';
 import '../modals/modal_queue.dart';
 import '../vm/shop_vm.dart';
 import 'play_common.dart';
@@ -109,14 +109,7 @@ class _F67SettingsState extends State<F67Settings> {
     await g.resetSave(newPlayer: true);
   }
 
-  String _cloudSub(L10n t) {
-    if (!acc.enabled || !acc.signedIn) return t.seCloudOffline;
-    if (!acc.googleLinked) return t.seCloudGuest;
-    final ms = acc.lastSyncMs;
-    if (ms == 0) return t.seCloudLinked(t.seCloudWaiting);
-    final min = (DateTime.now().millisecondsSinceEpoch - ms) ~/ 60000;
-    return t.seCloudLinked(min < 1 ? t.seCloudNow : t.seCloudMin(min));
-  }
+  String _cloudSub(L10n t) => cloudSaveLine(t);
   AppPrefs get p => AppPrefs.i;
 
   void _set(void Function(AppPrefs p) f) {
@@ -445,4 +438,16 @@ class _Sheet extends StatelessWidget {
           Positioned(right: -10, top: -10, child: RoundButton(RoundKind.close, onTap: onClose, semantics: t.mClose)),
         ])),
       ]);
+}
+
+/// The cloud-save line of F67's Account row and the Menu's profile strip (F66): offline, guest, or linked
+/// with the time of the last upload (services/account.dart).
+String cloudSaveLine(L10n t) {
+  final acc = Account.i;
+  if (!acc.enabled || !acc.signedIn) return t.seCloudOffline;
+  if (!acc.googleLinked) return t.seCloudGuest;
+  final ms = acc.lastSyncMs;
+  if (ms == 0) return t.seCloudLinked(t.seCloudWaiting);
+  final min = (DateTime.now().millisecondsSinceEpoch - ms) ~/ 60000;
+  return t.seCloudLinked(min < 1 ? t.seCloudNow : t.seCloudMin(min));
 }

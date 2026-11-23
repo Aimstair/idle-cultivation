@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
 import '../kit/modal_parts.dart';
+import '../../services/store.dart';
 import '../vm/shop_vm.dart';
 import 'f51_jade_packs.dart';
 import 'f57_jade_shop.dart';
@@ -125,7 +126,7 @@ class ShopChrome {
 
   Widget footer(String text) => SizedBox(width: 390, child: Text(text, textAlign: TextAlign.center, style: nunito(10, color: K.dim, height: 1)));
 
-  String get billed => t.shBilled('USD', 'Google Play');
+  String get billed => t.shBilled(Store.current.currency, Store.current.billedThrough);
 }
 
 class _TabStrip extends StatefulWidget {
