@@ -55,6 +55,12 @@ const _given = [('Yue', '月', 'moon'), ('Xue', '雪', 'snow'), ('Chen', '辰', 
   ('Yu', '羽', 'feather'), ('Xing', '星', 'star'), ('Chuan', '川', 'stream'), ('Ning', '宁', 'calm'), ('Feng', '风', 'wind'), ('Hua', '华', 'bloom'),
   ('Yuan', '远', 'far')];
 
+/// A random brush name ("Yun Xue"): F63's dice and the name a new cultivator is offered.
+String randomBrushName(math.Random rng) {
+  final a = _surnames[rng.nextInt(_surnames.length)], b = _given[rng.nextInt(_given.length)];
+  return '${a.$1} ${b.$1}';
+}
+
 /// The hanzi and meaning of a typed name when every syllable is in the lists ("lin yue" -> 林月, forest moon).
 (String, String)? brushOf(String name) {
   final parts = name.trim().split(RegExp(r'\s+'));
@@ -76,8 +82,10 @@ class F63Create extends StatefulWidget {
 class _F63CreateState extends State<F63Create> {
   late bool female = widget.g.state.female;
   late String dye = widget.g.state.dye;
-  late final name = TextEditingController(text: widget.g.state.name);
   final _rng = math.Random();
+  /// A new cultivator is offered a random brush name (kept if the field is left empty).
+  late final String _offered = widget.g.state.name.isNotEmpty ? widget.g.state.name : randomBrushName(_rng);
+  late final name = TextEditingController(text: _offered);
   double _savedScale = 1;
 
   GameController get g => widget.g;
@@ -101,12 +109,11 @@ class _F63CreateState extends State<F63Create> {
 
   void _random() {
     g.audio.sfx('ui_tap');
-    final a = _surnames[_rng.nextInt(_surnames.length)], b = _given[_rng.nextInt(_given.length)];
-    name.text = '${a.$1} ${b.$1}';
+    name.text = randomBrushName(_rng);
   }
 
   void _begin() {
-    final n = name.text.trim().isEmpty ? 'Lin Yue' : name.text.trim();
+    final n = name.text.trim().isEmpty ? _offered : name.text.trim();
     final brush = brushOf(n);
     g.act((s) {
       s.s.name = n;

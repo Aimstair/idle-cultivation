@@ -21,6 +21,11 @@ class WorldRegion {
   final Offset at; // centre in the 390 x 1688 scroll (MAPSCREENS-BRIEF §1)
   final double bannerW;
   const WorldRegion(this.n, this.name, this.band, this.seal, this.sealArt, this.at, this.bannerW);
+
+  /// The shown name and realm band in the player's language: regions 1-6 from content/maps.dart `regions`,
+  /// the sealed region 7 from its own line. [name] / [band] are the English keys (F12 reads realm ids from [band]).
+  String get label => n <= regions.length ? regions[n - 1].name : ct('region.7.name', 'Sword Tomb Abyss');
+  String get bandLabel => n <= regions.length ? regions[n - 1].band : realmAbbr(8);
 }
 
 /// Regions 1-6 are in the core (content/maps.dart `regions`, v1.0 tops out at Void Breaking); region 7

@@ -1,9 +1,10 @@
 // F66 Menu: a 1:1 port of the panel of design/screens/F66_Menu.dc.html over the dimmed screen, with the
-// fan that opened it lit above the dim. Profile strip (cloud save status: a placeholder until cloud
-// save lands in S5), the 3 × 3 illustrated entries, the player id with copy, the version and the legal
-// line. Dev builds add a Debug chip that opens the old debug sheet. The board's "Codes · Redeem a gift
-// code" tile is left out (no gift-code spec or backend in v1.0), so the last row holds two tiles,
-// centred; the M3 Sect is drawn locked.
+// fan that opened it lit above the dim. Profile strip (where the save lives: this device, or the linked
+// Google account with its last upload, services/account.dart), the 3 × 3 illustrated entries, the player
+// id with copy, the version (pubspec, version.g.dart) and the legal line. Dev builds add a Debug chip
+// that opens the old debug sheet. The board's "Codes · Redeem a gift code" tile is left out (no
+// gift-code spec or backend in v1.0), so the last row holds two tiles, centred; the M3 Sect is drawn
+// locked.
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -19,9 +20,12 @@ import '../kit/svg_art.dart';
 import '../vm/play_vm.dart';
 import 'modal_common.dart';
 import 'modal_queue.dart';
+import '../../version.g.dart';
+import '../../services/account.dart';
+import '../screens/f67_settings.dart' show cloudSaveLine;
 
-/// App version shown in the Menu and Settings (pubspec `version: 1.0.0+1`).
-const appVersion = '1.0.0', appBuild = 1;
+/// The app version (Menu, Settings, Support, Credits, F00): pubspec's `version:` line (tool/gen_version.py).
+export '../../version.g.dart' show appVersion, appBuild;
 
 class F66Menu extends StatelessWidget {
   final GameController g;
@@ -106,7 +110,7 @@ class F66Menu extends StatelessWidget {
                 St.thin('${realmAbbr(s.realm)} ${s.level}', size: 11, color: K.goldEdge),
               ]),
               const SizedBox(height: 3),
-              Text(t.muLocalSave, maxLines: 1, style: nunito(10.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.1)),
+              Text(Account.i.enabled && Account.i.googleLinked ? cloudSaveLine(t) : t.muLocalSave, maxLines: 1, style: nunito(10.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.1)),
             ])),
             const SizedBox(width: 10),
             BtnBox(tone: BtnTone.dark, width: 70, height: 32, side: 12, onTap: () => _go('/settings'), semantics: t.muAccount,

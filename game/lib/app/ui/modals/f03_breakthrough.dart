@@ -217,7 +217,7 @@ class F03Breakthrough extends StatelessWidget {
         Positioned(left: 26 * .17, top: 26 * .17, width: 26 * .66, height: 26 * .66, child: KitImage(itemIcon(id))),
       ])),
       const SizedBox(width: 8),
-      Expanded(child: RichLine(t.btGateItem(itemName(id), '$need', materialSourceFallback[id] ?? ''), style: inkStyle(12, height: 1.15), strong: K.ink,
+      Expanded(child: RichLine(t.btGateItem(itemName(id), '$need', materialSource(t, id)), style: inkStyle(12, height: 1.15), strong: K.ink,
           colors: RichLine.inkColors, maxLines: 1)),
       Text('$have / $need', style: baloo(13, color: ok ? K.jade3 : K.sealPaper, height: 1.25)),
     ]);

@@ -113,7 +113,7 @@ class GameState {
   static const version = 1;
 
   // identity
-  String name = 'Lin Yue';
+  String name = ''; // the hero's name, chosen at creation (F63; a random brush name is offered); empty before it
   bool female = false;
   // identity and onboarding set by the app (F63 creation, F64 tutorial, tips): eternal, so cloud saves
   // carry them (SaveCodec.eternalKeys 'hz', 'dye', 'pid', 'tut', 'tutSkip', 'tips')

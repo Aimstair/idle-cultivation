@@ -120,7 +120,7 @@ class F05BodyStage extends StatelessWidget {
           KitImage(Art.ui('kit/status/st_injury'), width: 22, height: 22),
           const SizedBox(width: 8),
           Expanded(child: RichLine(t.bsNoRoll(injuryEffect(InjuryType.internalInjury, 1).rate, injuryEffect(InjuryType.internalInjury, 1).stat,
-              '${(injuryStackSeconds / 60).round()}'), style: inkStyle(11.5, height: 1.25), strong: K.ink, colors: RichLine.inkColors)),
+              '${(g.sim.injuryLength(injuryStackSeconds) / 60).round()}'), style: inkStyle(11.5, height: 1.25), strong: K.ink, colors: RichLine.inkColors)),
         ])),
 
         // the action
@@ -214,8 +214,7 @@ class F05BodyStage extends StatelessWidget {
             ? t.bsSourceBoss(monsters[boss.boss]?.name ?? '', boss.name)
             : pillLvl != null
                 ? (id == 'marrow_pill' ? t.bsSourceMarrow('$pillLvl') : t.mAlchemyN('$pillLvl'))
-                // maps 9-16 are M2 world content: the registry's boss and map (vm/modal_vm.dart)
-                : materialSourceFallback[id] ?? '';
+                : materialSource(t, id); // a map drop or a Spirit Fields herb (vm/modal_vm.dart)
     return Row(children: [
       SizedBox(width: 34, height: 34, child: Stack(children: [
         Positioned.fill(child: KitImage(itemFrame(id))),

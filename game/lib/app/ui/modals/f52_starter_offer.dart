@@ -71,7 +71,7 @@ class F52StarterOffer extends StatelessWidget {
         Positioned(left: 0, right: 0, top: 238, child: Text(t.soDetail('$tier', '$pills'), textAlign: TextAlign.center,
             style: nunito(11, color: K.dim, height: 1.2))),
 
-        // value + price
+        // contents in brief + price
         Positioned(left: 30, top: 268, width: 290, height: 62, child: Container(
           decoration: BoxDecoration(
             gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose, K.rose3]),
@@ -81,14 +81,10 @@ class F52StarterOffer extends StatelessWidget {
           child: Stack(clipBehavior: Clip.none, children: [
             Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.5),
                 border: Border.all(color: const Color(0x40FFE7A0), width: 1)))),
-            Positioned(left: 14, top: 9, child: St.thin(t.soValue, size: 10.5, color: K.muted, spacing: 1)),
-            Positioned(left: 14, top: 27, child: St(t.soWorth, size: 16, color: K.muted)),
-            Positioned(left: 100, top: -12, child: Transform.rotate(angle: -0.1047, child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 2.5),
-              decoration: BoxDecoration(gradient: KGrad.badge, borderRadius: BorderRadius.circular(10), border: Border.all(color: K.white, width: 2),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)]),
-              child: St(t.soDiscount, size: 12.5),
-            ))),
+            // what the pack holds, from content (the board's "Worth $9.99" and "−90%" had no price behind them)
+            Positioned(left: 14, top: 9, child: St.thin(t.soIncludes, size: 10.5, color: K.muted, spacing: 1)),
+            Positioned(left: 14, top: 27, width: 132, height: 22, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                child: St(t.soIncludesLine('$jade', '${gear.length + pills}'), size: 16, color: K.muted))),
             Positioned(right: 8, top: 7, child: g.state.starterBought
                 ? offButton(t.shOwnedBtn, width: 132, height: 48)
                 : priceButton(price, () async {

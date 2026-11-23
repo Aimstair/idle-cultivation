@@ -113,12 +113,12 @@ class _F12WorldState extends State<F12World> {
     final left = w.at.dx >= 195; // the plate sits on the open side
     final size = here ? 64.0 : 56.0;
     final label = here
-        ? t.mpRegionHere(w.name, realmName(w.band))
+        ? t.mpRegionHere(w.label, realmName(w.band))
         : cleared
-            ? t.mpRegionCleared(w.name, realmName(w.band))
+            ? t.mpRegionCleared(w.label, realmName(w.band))
             : unlocked
-                ? t.mpRegionOpen(w.name, realmName(w.band))
-                : t.mpRegionLocked(w.name, realmName(w.band), t.mpReach(realmName(w.band)));
+                ? t.mpRegionOpen(w.label, realmName(w.band))
+                : t.mpRegionLocked(w.label, realmName(w.band), t.mpReach(realmName(w.band)));
     final x = w.at.dx, y = w.at.dy;
     // a plate on the left keeps 12 px from the screen edge (rounded phone corners): it narrows instead
     // of sliding under the medallion, and its name scales down to fit
@@ -137,11 +137,11 @@ class _F12WorldState extends State<F12World> {
         left: bannerLeft,
         top: y + (here ? -22 : (r == 3 ? -24 : -14)),
         child: RegionBanner(width: bannerW, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: FittedBox(
-            fit: BoxFit.scaleDown, child: St(here ? w.name : '${w.name} · ${w.band}', size: here ? 12.5 : 11.5, color: unlocked ? K.white : K.muted)))),
+            fit: BoxFit.scaleDown, child: St(here ? w.label : '${w.label} · ${w.bandLabel}', size: here ? 12.5 : 11.5, color: unlocked ? K.white : K.muted)))),
       ),
       if (here)
         Positioned(left: x + (left ? -170 : 40), top: y + (14), child: MapSub(gradient: MapSub.red, border: K.rose,
-            children: [St.thin(t.mpYouAreHere(w.band), size: 10.5, color: K.hpText)])),
+            children: [St.thin(t.mpYouAreHere(w.bandLabel), size: 10.5, color: K.hpText)])),
       if (!unlocked)
         Positioned(left: x + (left ? -170 : 40), top: y + (8), child: MapSub(children: [
           const PictIcon(Pict.lock, size: 10, color: K.goldEdge),

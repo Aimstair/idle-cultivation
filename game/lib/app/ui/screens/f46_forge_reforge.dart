@@ -32,6 +32,8 @@ class _F46ForgeReforgeState extends State<F46ForgeReforge> {
   int _mode = 0; // 0 value, 1 type
   GameController get g => widget.g;
   Sim get sim => g.sim;
+  /// Reforge II (affix locks) is not built yet (unlocks.dart `reforge_2`, not shipped).
+  bool get _lockSoon => !unlockById('reforge_2').shipped;
 
   List<String> _keys(Item it) => it.def.isAccessory ? it.stats.keys.toList() : it.affixes.keys.toList();
 
@@ -191,8 +193,9 @@ class _F46ForgeReforgeState extends State<F46ForgeReforge> {
         label: t.lfLock,
         labelColor: K.tanDim2,
         dim: true,
-        semantics: t.lfLockLabel(realmAbbr(7)),
-        onTap: () => lifeToast(g, t.lfLockToast(realmAbbr(7))),
+        // affix locks are Reforge II (00-Registry: VB 1), not in this build: say so rather than "opens at VB 1"
+        semantics: _lockSoon ? t.chComingLater(t.lfLock) : t.lfLockLabel(realmAbbr(unlockById('reforge_2').realm)),
+        onTap: () => lifeToast(g, _lockSoon ? t.comingSoonBody : t.lfLockToast(realmAbbr(unlockById('reforge_2').realm))),
         child: Glyph(CraftGlyphs.lock, size: 22, color: K.white),
       )),
     ];

@@ -236,7 +236,7 @@ class _F21State extends State<F21Tribulation> {
                 dim: healN == 0),
           ),
         ])),
-        Positioned(left: 14, width: 362, top: 818, child: Text(t.tribLossRule(fmtClock(injuryStackSeconds).replaceAll(':00', ''), '${(tribRetrySeconds / 60).round()}'),
+        Positioned(left: 14, width: 362, top: 818, child: Text(t.tribLossRule(fmtClock(g.sim.injuryLength(injuryStackSeconds)).replaceAll(':00', ''), '${(tribRetrySeconds / 60).round()}'),
             textAlign: TextAlign.center, style: nunito(9.5, color: K.tanDim2, height: 1.25))),
       ]),
     );

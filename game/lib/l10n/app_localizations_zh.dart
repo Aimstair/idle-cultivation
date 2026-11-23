@@ -2371,13 +2371,12 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get soValue => '价值';
+  String get soIncludes => '内含';
 
   @override
-  String get soWorth => '价值 \$9.99';
-
-  @override
-  String get soDiscount => '−90%';
+  String soIncludesLine(String jade, String n) {
+    return '$jade 仙玉 · $n 件物品';
+  }
 
   @override
   String get soNotNow => '暂不';
@@ -2441,7 +2440,7 @@ class L10nZh extends L10n {
   String get muSect => '宗门';
 
   @override
-  String get muSectSub => '未解锁 · 化神 1 · M3';
+  String get muSectSub => '未解锁 · 敬请期待';
 
   @override
   String get muEvents => '活动';

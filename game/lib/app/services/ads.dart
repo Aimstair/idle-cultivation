@@ -3,7 +3,8 @@
 // onUserEarnedReward). Android uses [AdMobAds]: one rewarded unit per placement, loaded on first use and
 // reloaded after each show; the UMP consent message (GDPR / US states) runs before the first ad request,
 // which is the first time the player asks for an ad (no ads before 10:00 of play, so never at launch).
-// The dev flavour always uses Google's test units. Web and tests keep the fake, which "plays" at once.
+// The dev flavour always uses Google's test units. Dev web builds and tests keep the fake, which "plays"
+// at once; a prod build off Android gets [NoAds] (no ad, no reward).
 //
 // RevenueCat ad tracking (purchases_admob_flutter, the AdMob adapter): ads load and show through
 // `RevenueCatAdMob.loadAndTrackRewardedAd` / `showAndTrack`, which report loaded, displayed, opened,
@@ -37,11 +38,22 @@ class FakeAds extends AdsService {
   Future<bool> show(String placement) async => true;
 }
 
+/// No ad network (a prod build off Android): every ad is unavailable, so nothing is granted for free.
+class NoAds extends AdsService {
+  @override
+  Future<bool> show(String placement) async => false;
+  @override
+  bool get lastUnavailable => true;
+}
+
 abstract final class Ads {
   static AdsService current = FakeAds();
 
   static void init() {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+      if (!Env.current.isDev) current = NoAds();
+      return;
+    }
     current = AdMobAds();
   }
 }

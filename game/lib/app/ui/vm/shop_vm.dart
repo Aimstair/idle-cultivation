@@ -1,5 +1,5 @@
 // Purchases, rewarded ads and Jade-shop buys for the shell boards (F50 Shop, F51 Jade, F52 Starter
-// offer, F57 Jade Shop). The store/ads services answer (dev fakes until S5) and the pure core grants:
+// offer, F57 Jade Shop). The store/ads services answer (dev fakes in dev builds without keys) and the pure core grants:
 // `grantPurchase` (deduplicated by transaction id), `grantAd` (daily caps), `jadeShopBuy`. Results show
 // as F71 lane rows over the screen.
 
@@ -30,6 +30,7 @@ abstract final class ShopActions {
     final o = await Store.current.buy(productId);
     if (o.status != PurchaseStatus.ok) {
       if (o.status == PurchaseStatus.pending) _row(g, t.shPending);
+      if (o.status == PurchaseStatus.failed) _row(g, t.shFailed, icon: 'error'); // no store (NoStore) or the store refused
       g.act((_) {});
       return false;
     }

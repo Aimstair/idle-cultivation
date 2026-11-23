@@ -2,8 +2,7 @@
 // scrolls) inside the shop shell (f50_shop.dart). M1 sells what the core prices
 // (`Sim.jadeShopPrice` / `jadeShopBuy`): Auto-Breakthrough, Bag +10 slots, extra dungeon entries, the
 // Sword Pavilion refresh and the worker speed-up; M2 (sim/cosmetics.dart) makes Jade instead of an ad,
-// the four timed boosts, Finish now and the injury cure live. Karma respec keeps its "Coming" plaque
-// until Karma perks ship.
+// the four timed boosts, Finish now and the injury cure live. Karma respec opens F24, where it is done.
 
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
@@ -53,6 +52,7 @@ class F57JadeShop extends StatelessWidget {
         break;
       }
     }
+    final karmaOpen = sim.isUnlocked('rebirth');
     final reset = '${dailyResetHourUtc.toString().padLeft(2, '0')}:00 UTC';
 
     Widget jadeBtn(int price, VoidCallback? onTap, {double w = 88, double h = 40, double coin = 20, double size = 15, String? suffix, String? label}) =>
@@ -63,8 +63,6 @@ class F57JadeShop extends StatelessWidget {
               St('$price', size: size),
               if (suffix != null) Padding(padding: const EdgeInsets.only(top: 3), child: St(suffix, size: 9, color: K.gold1)),
             ]));
-    Widget coming({double w = 88, double h = 40}) => BtnBox(tone: BtnTone.off, width: w, height: h, side: 14,
-        child: St(t.shComing, size: 12, color: K.muted));
     Widget locked(String at, {double w = 88, double h = 40}) => BtnBox(tone: BtnTone.off, width: w, height: h, side: 14,
         child: St(at, size: 12, color: K.muted));
 
@@ -116,8 +114,10 @@ class F57JadeShop extends StatelessWidget {
                 style: nunito(10, color: K.muted, height: 1.15)),
             _Lim(bagLim),
             bagPrice == null ? locked(t.shMaxed) : jadeBtn(bagPrice, () => ShopActions.jadeBuy(g, t, 'bag_slots'))),
-        _item(340, KitImage(Art.ui('hub/rebirth'), width: 34, height: 34, filter: grayBright(.6, .8)), t.shKarmaTitle,
-            _ds(t.shKarmaDesc), _Lim(t.shKarmaLim, jade: true), coming()),
+        // Karma respec lives on F24 (sim/karma.dart respecPerks: first free, then a Rebirth token or respecJade)
+        _item(340, KitImage(Art.ui('hub/rebirth'), width: 34, height: 34, filter: karmaOpen ? null : grayBright(.6, .8)), t.shKarmaTitle,
+            _ds(t.shKarmaDesc), _Lim(t.shKarmaLim, jade: true),
+            karmaOpen ? jadeBtn(respecJade, () => g.router?.push('/karma')) : locked(unlockById('rebirth').at)),
 
         // ===== Daily
         Positioned(left: 14, top: 404, width: 362, child: shopSection(t.shSecDaily, t.shHintDaily(reset))),
@@ -132,7 +132,7 @@ class F57JadeShop extends StatelessWidget {
                 ? locked(unlockById('pavilion_rotating').at)
                 : jadeBtn(pavilionRefreshJade, sim.canRefreshPavilion ? () => ShopActions.jadeBuy(g, t, 'pavilion_refresh') : null)),
         _item(546, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc),
-            _Lim('${t.shToday(sim.adSkipsToday, 3)} ', pips: (sim.adSkipsToday.clamp(0, 3), 3), after: ' · ${t.shSameCap}'),
+            _Lim(t.shSameCap), // each ad's own daily cap, shared with Jade (sim/cosmetics.dart grantAdWithJade)
             jadeBtn(adSkipJade, () => showAdSkip(context, g))),
 
         // ===== Boosts (M2)

@@ -274,7 +274,7 @@ class _F56State extends State<F56Leaderboards> {
     });
   }
 
-  String get _hanzi => g.state.nameHanzi.isNotEmpty ? g.state.nameHanzi : (g.state.name == 'Lin Yue' ? '林月' : '');
+  String get _hanzi => g.state.nameHanzi.isNotEmpty ? g.state.nameHanzi : (brushOf(g.state.name)?.$1 ?? '');
   String get _title => sim.equippedTitleLabel ?? '';
 
   /// A note in place of the podium (the first load, an empty board).
