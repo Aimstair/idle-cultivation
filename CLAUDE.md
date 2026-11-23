@@ -96,3 +96,11 @@ Key boards: ★ Hub · visual target (live hub with the official hero), **★ Ba
 ## Update 2026-10-27 (store art)
 - **Google Play art** in `store/play/`: `icon_512.png` (= variant **B · Golden Core**, chosen by the user), `icon_variants/A–C`, `feature_1024x500.png`, `screens/01–06.png` (1080×1920, ink band + seal + gold headline over real captures; copy kept true to v1.0), `preview.html` (grids, masks, listing mock).
 - Sources in `tools/store/`: `capture.js` (web build captures, `&female=1` dev param), `icon.html` / `feature.html` / `screen.html` + `store.css`, `render.js` (→ `store/play/`), `launcher.py` (Android adaptive + legacy + round icons and web icons from `launcher_B_bare.png`, no seal).
+
+## Update 2026-11-23 (M2 v1.0 built)
+- **M2 v1.0 is fully built on main** (realms to Void Breaking, maps 9–17, D2/D3, all 7 life skills, leaderboards + cloud save, story, Loadouts, launch event, Fortune Wheel, balance pass, all achievement bonuses). What waits on the user (character images, Supabase SQL, launch date, console steps, 20 decisions) is in **`USER-TODO.md`**. Don't build the APK/AAB until the user says "build it" (next: 1.0.0+6).
+- **Full bleed:** no black bars; the 390×844 stage draws past its edges via `ui/kit/bleed.dart` (`Bleed`, `EdgeBand`, `BleedGradient`, `BleedPaint`).
+- **Layout safety net:** `test/app/board_layout_test.dart` lays out every board fixture in every language (plus long names / huge numbers) and fails on overflow.
+- **Localization:** en, zh, vi, id, es, workflow in `game/L10N.md` (`py tool/l10n.py`); content names via `...En` fields + `ContentText`, core lines via `ct()`. New UI text → `app_en.arb`; new core text → `ct()` + `py tool/l10n.py extract`. Glossaries in `game/l10n/glossary*.md`. Run `PYTHONIOENCODING=utf-8` for the l10n tool on this PC.
+- **Merging agent branches:** `flutter gen-l10n`, `py tool/build_assets.py`, `flutter analyze`, full `flutter test`; remove worktrees with `git worktree remove --force --force`. The disk is ~97% full: agents must delete `build/`.
+- **Play listing:** `store/play/listing.md` claims only what v1.0 ships (+ `listing_<lang>.md`).
