@@ -82,9 +82,31 @@ class _F54QuestsState extends State<F54Quests> {
             St.thin(t.hnFromAch, size: 9.5, color: K.muted, spacing: .8),
           ]))
         else
-          Positioned(right: 12, top: 20, child: headerChip(const Glyph(_gClock, size: 13, color: K.goldEdge),
-              t.qsResetsIn(fmtQuestLeft(tab == QuestTab.weekly ? sim.secondsToWeeklyReset : sim.secondsToDailyReset)))),
+          // the login calendar button (F72, board F54) left of the reset chip
+          Positioned(right: 12, top: 10, height: 44, child: Row(mainAxisSize: MainAxisSize.min, children: [
+            _loginButton(t),
+            const SizedBox(width: 8),
+            headerChip(const Glyph(_gClock, size: 13, color: K.goldEdge),
+                t.qsResetsIn(fmtQuestLeft(tab == QuestTab.weekly ? sim.secondsToWeeklyReset : sim.secondsToDailyReset))),
+          ])),
       ];
+
+  /// `.rbtn` with the daily card: opens the login calendar (F72); the badge says today's gift is ready.
+  Widget _loginButton(L10n t) {
+    final ready = sim.loginClaimable;
+    return Pressable(
+      semantics: ready ? t.lgReady : t.lgDialog,
+      onTap: () {
+        if (!g.modals.isOpen('F72')) g.modals.open('F72');
+        sim.markLoginShown();
+        g.act((_) {});
+      },
+      child: SizedBox(width: 44, height: 44, child: Stack(clipBehavior: Clip.none, children: [
+        Medallion(size: 44, child: KitImage(Art.ui('kit/rewards/daily_card'), width: 30, height: 30)),
+        if (ready) const Positioned(right: -6, top: -5, child: KitBadge('!')),
+      ])),
+    );
+  }
 
   Widget _tabs(L10n t) {
     final q = sim.q;

@@ -158,4 +158,5 @@ on the seals. Keep the brush seals' hanzi (金, 突, 破 …) as they are in eve
 | Retreat | 撤退 | |
 | Unlock / Locked | 解锁 / 未解锁 | |
 | Claim | 领取 | |
+| Login rewards / Monthly Sign-in (the F72 calendar) | 签到奖励 / 每月签到 | the seal is 签到 |
 | Equip / Unequip | 装备 / 卸下 | |

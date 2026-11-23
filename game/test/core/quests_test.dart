@@ -375,8 +375,10 @@ void main() {
     final month = 30 * (dailyJade + meritChest5Jade) + 30 / 7 * weekly;
     expect(30 * (dailyJade + meritChest5Jade), 750, reason: 'dailies ~25/day');
     expect(weekly, 90, reason: 'Weekly Chest 80/week + the 10,000-tap weekly quest');
-    // with the 28-day login calendar (~300 per cycle) the recurring total stays near the doc's ~1,300
-    expect(month + 300, lessThan(1300 * 1.15));
+    // with the 28-day login calendar (300 per cycle, content/login.dart) the recurring total stays near the doc's ~1,300
+    final login = monthlyDays.expand((d) => d).where((r) => r.id == 'jade').fold(0.0, (a, r) => a + r.n);
+    expect(login, 300);
+    expect(month + login * 30 / 28, lessThan(1300 * 1.15));
     // one-off Jade: the Path (×25 per step + chapter Jade) and Faithful
     final pathJade = pathChapters.fold<double>(0, (a, c) => a + c.steps.length * pathStepJade +
         c.reward.where((r) => r.id == 'jade').fold(0.0, (b, r) => b + r.n));

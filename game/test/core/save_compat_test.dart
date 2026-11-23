@@ -35,4 +35,19 @@ void main() {
     Sim(s).advance(600);
     expect(s.level, greaterThanOrEqualTo(full['level'] as int));
   });
+
+  test('quests saved before the login calendar (no lg* keys) load and claim Newcomer day 1', () {
+    final sim = Sim(GameState());
+    sim.advance(600);
+    final full = sim.s.toJson();
+    final q = Map<String, dynamic>.from(full['qst'] as Map)..removeWhere((k, _) => k.startsWith('lg'));
+    final s = GameState.fromJson({...full, 'qst': q});
+    final back = Sim(s);
+    expect(back.loginNewcomer, isTrue);
+    expect(back.loginClaimable, isTrue);
+    expect(back.claimLogin().items['stones'], 1000);
+    final again = GameState.fromJson(s.toJson());
+    expect(again.qst.lgN, 1);
+    expect(Sim(again).loginClaimable, isFalse);
+  });
 }

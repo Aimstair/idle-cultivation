@@ -9774,4 +9774,128 @@ class L10nId extends L10n {
   @override
   String get tribSurvivalNow =>
       'Peluang selamat dari HP <r>saat ini</r>. HP penuh tak akan menaikkannya.';
+
+  @override
+  String get lgDialog => 'Hadiah login';
+
+  @override
+  String get lgReady => 'Hadiah login, hadiah hari ini siap';
+
+  @override
+  String get lgNewcomerTitle => 'Sambutan Pendatang';
+
+  @override
+  String get lgMonthlyTitle => 'Absen Bulanan';
+
+  @override
+  String lgNewcomerSub(String d) {
+    return 'TUJUH HARI HADIAH · HARI $d / 7';
+  }
+
+  @override
+  String lgMonthlySub(String c, String d) {
+    return 'PUTARAN $c · HARI $d / 28';
+  }
+
+  @override
+  String get lgNewcomerLine =>
+      'Satu hadiah untuk tiap hari kamu login. Hari yang terlewat tetap menunggu.';
+
+  @override
+  String get lgMonthlyLine =>
+      'Satu hari per login. Hari terlewat tak pernah mengulang.';
+
+  @override
+  String lgChoiceLine(String n) {
+    return 'Hari terakhir bulan ini: pilih satu, plus Giok ×$n.';
+  }
+
+  @override
+  String lgDay(String d) {
+    return 'Hari $d';
+  }
+
+  @override
+  String get lgToday => 'Hari ini';
+
+  @override
+  String get lgClaimed => 'Diklaim';
+
+  @override
+  String get lgGrandGift => 'HADIAH BESAR';
+
+  @override
+  String lgDay7Line(String n) {
+    return 'Jian Bumi tingkatmu dan $n Giok';
+  }
+
+  @override
+  String lgClaimDay(String d) {
+    return 'Klaim Hari $d';
+  }
+
+  @override
+  String lgNextIn(String t) {
+    return 'Hadiah berikut $t';
+  }
+
+  @override
+  String get lgNewcomerFoot =>
+      'Setelah hari 7 dimulai kalender Bulanan 28 hari.\nJuga bisa dibuka dari tombol kalender di Misi.';
+
+  @override
+  String get lgMonthlyFoot =>
+      'Hari 7, 14, 21 dan 28 adalah hari besar. Hari 28: pilih\nTelur Binatang Roh atau jubah yang belum kamu punya.';
+
+  @override
+  String get lgChoiceFoot =>
+      'Jubahnya pewarna Giok atau set jubah pertama yang belum kamu punya.\nBesok putaran baru mulai dari hari 1.';
+
+  @override
+  String lgTodayDay(String d) {
+    return 'HARI INI · HARI $d';
+  }
+
+  @override
+  String lgTomorrowDay(String d) {
+    return 'BESOK · HARI $d';
+  }
+
+  @override
+  String lgNextBig(String d, String r) {
+    return 'Hari besar berikut: hari $d · $r';
+  }
+
+  @override
+  String get lgBigToday =>
+      'Hari besar: hari 7, 14, 21 dan 28 memberi paling banyak.';
+
+  @override
+  String get lgPick => 'Pilih';
+
+  @override
+  String get lgOr => 'atau';
+
+  @override
+  String get lgChoiceGroup => 'Pilihan hari 28';
+
+  @override
+  String lgDyeName(String name) {
+    return 'Pewarna $name';
+  }
+
+  @override
+  String get lgStonesPills => 'Batu, Pil Qi';
+
+  @override
+  String get lgSpiritBoots => 'Sepatu Roh';
+
+  @override
+  String get lgEarthJian => 'Jian Bumi';
+
+  @override
+  String get lgInsight => 'Pencerahan';
+
+  @override
+  String get lgJade => 'Giok';
 }

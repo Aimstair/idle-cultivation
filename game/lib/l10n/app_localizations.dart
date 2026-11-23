@@ -15072,6 +15072,198 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Survival from your <r>current</r> HP. Full HP would not raise it.'**
   String get tribSurvivalNow;
+
+  /// F72 Login calendar (login rewards modal): semantics label of the dialog and of the F54 header button
+  ///
+  /// In en, this message translates to:
+  /// **'Login rewards'**
+  String get lgDialog;
+
+  /// F72 Login calendar (login rewards modal): semantics of the F54 header button when a claim is open
+  ///
+  /// In en, this message translates to:
+  /// **'Login rewards, today\'s gift ready'**
+  String get lgReady;
+
+  /// F72 Login calendar (login rewards modal): ribbon title of the Newcomer 7-day calendar (~20 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Newcomer’s Welcome'**
+  String get lgNewcomerTitle;
+
+  /// F72 Login calendar (login rewards modal): ribbon title of the Monthly 28-day calendar (~20 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Sign-in'**
+  String get lgMonthlyTitle;
+
+  /// F72 Login calendar (login rewards modal): small caps line under the title
+  ///
+  /// In en, this message translates to:
+  /// **'SEVEN DAYS OF GIFTS · DAY {d} OF 7'**
+  String lgNewcomerSub(String d);
+
+  /// F72 Login calendar (login rewards modal): small caps line under the title; c = Monthly cycle number
+  ///
+  /// In en, this message translates to:
+  /// **'CYCLE {c} · DAY {d} OF 28'**
+  String lgMonthlySub(String c, String d);
+
+  /// F72 Login calendar (login rewards modal): line under the title (2 lines max)
+  ///
+  /// In en, this message translates to:
+  /// **'One gift for each day you log in. A missed day waits for you.'**
+  String get lgNewcomerLine;
+
+  /// F72 Login calendar (login rewards modal): line under the title (1-2 lines)
+  ///
+  /// In en, this message translates to:
+  /// **'One day per login. Missing a day never resets it.'**
+  String get lgMonthlyLine;
+
+  /// F72 Login calendar (login rewards modal): line under the title on day 28
+  ///
+  /// In en, this message translates to:
+  /// **'The month’s last day: choose one, with Jade ×{n}.'**
+  String lgChoiceLine(String n);
+
+  /// F72 Login calendar (login rewards modal): day label of a calendar card
+  ///
+  /// In en, this message translates to:
+  /// **'Day {d}'**
+  String lgDay(String d);
+
+  /// F72 Login calendar (login rewards modal): chip on today's card
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get lgToday;
+
+  /// F72 Login calendar (login rewards modal): semantics of a claimed day's stamp
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get lgClaimed;
+
+  /// F72 Login calendar (login rewards modal): small caps label on the day-7 card
+  ///
+  /// In en, this message translates to:
+  /// **'GRAND GIFT'**
+  String get lgGrandGift;
+
+  /// F72 Login calendar (login rewards modal): day-7 card text, 2 lines of ~20 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Earth Jian of your tier and {n} Jade'**
+  String lgDay7Line(String n);
+
+  /// F72 Login calendar (login rewards modal): the big claim button
+  ///
+  /// In en, this message translates to:
+  /// **'Claim Day {d}'**
+  String lgClaimDay(String d);
+
+  /// F72 Login calendar (login rewards modal): the button after today's claim; t = 6h 12m
+  ///
+  /// In en, this message translates to:
+  /// **'Next gift in {t}'**
+  String lgNextIn(String t);
+
+  /// F72 Login calendar (login rewards modal): footnote, 2 lines
+  ///
+  /// In en, this message translates to:
+  /// **'After day 7 the 28-day Monthly calendar begins.\nAlso in Quests, from the calendar button.'**
+  String get lgNewcomerFoot;
+
+  /// F72 Login calendar (login rewards modal): footnote, 2 lines
+  ///
+  /// In en, this message translates to:
+  /// **'Days 7, 14, 21 and 28 are big days. Day 28: pick a\nSpirit Beast Egg or a robe you don’t own yet.'**
+  String get lgMonthlyFoot;
+
+  /// F72 Login calendar (login rewards modal): footnote on day 28, 2 lines
+  ///
+  /// In en, this message translates to:
+  /// **'The robe is the first Jade dye or robe set you don’t own.\nTomorrow a new cycle starts at day 1.'**
+  String get lgChoiceFoot;
+
+  /// F72 Login calendar (login rewards modal): small caps label of the today card
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY · DAY {d}'**
+  String lgTodayDay(String d);
+
+  /// F72 Login calendar (login rewards modal): small caps label of the today card after today's claim
+  ///
+  /// In en, this message translates to:
+  /// **'TOMORROW · DAY {d}'**
+  String lgTomorrowDay(String d);
+
+  /// F72 Login calendar (login rewards modal): today card line; r = the big day's rewards
+  ///
+  /// In en, this message translates to:
+  /// **'Next big day: Day {d} · {r}'**
+  String lgNextBig(String d, String r);
+
+  /// F72 Login calendar (login rewards modal): today card line when today is a big day
+  ///
+  /// In en, this message translates to:
+  /// **'A big day: days 7, 14, 21 and 28 give the most.'**
+  String get lgBigToday;
+
+  /// F72 Login calendar (login rewards modal): label on the day-28 cell (a choice)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick'**
+  String get lgPick;
+
+  /// F72 Login calendar (login rewards modal): between the two day-28 choices
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get lgOr;
+
+  /// F72 Login calendar (login rewards modal): semantics of the two choice cards
+  ///
+  /// In en, this message translates to:
+  /// **'Day 28 choice'**
+  String get lgChoiceGroup;
+
+  /// F72 Login calendar (login rewards modal): a robe dye as a reward: 'Plum Blossom dye'
+  ///
+  /// In en, this message translates to:
+  /// **'{name} dye'**
+  String lgDyeName(String name);
+
+  /// F72 Login calendar (login rewards modal): Newcomer day 1 card label (~16 chars)
+  ///
+  /// In en, this message translates to:
+  /// **'Stones, Qi Pills'**
+  String get lgStonesPills;
+
+  /// F72 Login calendar (login rewards modal): Newcomer day 5: Spirit-rarity boots
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit Boots'**
+  String get lgSpiritBoots;
+
+  /// F72 Login calendar (login rewards modal): Newcomer day 7: an Earth-rarity jian
+  ///
+  /// In en, this message translates to:
+  /// **'Earth Jian'**
+  String get lgEarthJian;
+
+  /// F72 Login calendar (login rewards modal): Newcomer day 6 card label
+  ///
+  /// In en, this message translates to:
+  /// **'Insight'**
+  String get lgInsight;
+
+  /// F72 Login calendar (login rewards modal): a card label for Jade
+  ///
+  /// In en, this message translates to:
+  /// **'Jade'**
+  String get lgJade;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

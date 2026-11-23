@@ -20,6 +20,7 @@ import '../ui/modals/modal_queue.dart';
 import '../ui/modals/f52_starter_offer.dart';
 import '../ui/modals/f64_tutorial.dart';
 import '../ui/modals/f66_menu.dart';
+import '../ui/modals/f72_login_calendar.dart';
 import '../ui/vm/onboarding.dart';
 
 class OverlayHost extends StatelessWidget {
@@ -62,6 +63,7 @@ Widget modalFor(GameController g, ModalEntry e) => switch (e.board) {
       'F70' => F70GroundUnlocked(g, e),
       'F52' => F52StarterOffer(g, e),
       'F66' => F66Menu(g, e),
+      'F72' => F72LoginCalendar(g, e),
       _ => const SizedBox.shrink(),
     };
 

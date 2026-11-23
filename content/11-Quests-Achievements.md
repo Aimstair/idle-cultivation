@@ -239,6 +239,41 @@ Count: 9 + 3 + 9 + 5 + 12 + 6 + 29 (7 skills × 4 + Jack) + 6 + 4 ≈ **83 achie
 - Days 7, 14, 21, and 28 are bigger rewards. Day 28 is a choice of Spirit Beast Egg (current tier) or a cosmetic robe for that month.
 - Rewards: Spirit Stones, Jade (≈300 total per cycle), pills, Refining Stones, Manual Fragments.
 
+### As built (2026-11-23, boards F72A–F72C)
+Code: rewards `game/lib/core/content/login.dart`, rules `game/lib/core/sim/login.dart`, modal `game/lib/app/ui/modals/f72_login_calendar.dart`, tests `game/test/core/login_test.dart`.
+- **Boards:** F72A Newcomer (day 4 of 7), F72B Monthly (cycle 2, day 12), F72C Monthly day 28 (the choice). A card over the dimmed screen (签到 seal, gold chest, ribbon title), the same family as F52/F61.
+- **One claim per login day**, at the daily quests' reset (00:00 UTC, `dayIndex`). Both calendars advance by claims, so a missed day never resets them. The Newcomer calendar runs first, for every save (an older save that predates it starts at Newcomer day 1); the day after Newcomer day 7 is Monthly day 1. After Monthly day 28 the next login day is day 1 of the next cycle ("Cycle 2").
+- **Opens by itself** the first time the game is on the activity screens each day while a claim is open: after the offline return and any queued card (realm, unlock, ground), once the tutorial is done or skipped, before the Starter Pack offer. Closing it without claiming keeps the claim; it does not open by itself again that day.
+- **Also reachable** from a round calendar button (the kit's daily card) in the Quests header (F54), left of the reset chip, with a "!" badge while today's claim is open. The Menu (F66) was full (3 × 3), so it was not used.
+- **Claiming** stamps today's cell (the kit's claimed stamp), plays the claim sound, flies the rewards to their counters (F71A) and closes the card after 0.9 s. After the claim the button reads "Next gift in 6h 12m" (disabled) and the Monthly "today" card shows tomorrow's reward. Under Reduce Motion nothing loops or pops; the layout is the same.
+- **Clock guard:** a claim needs today's day index to be later than the last claimed one. Turning the clock back never opens a claim; a claim made on a clock set into the future holds the calendar until the real date passes that day. (There is no trusted time in v1.0; the daily quests only compare days, so the calendar is the stricter of the two.)
+- **Save:** optional keys inside `qst` (`lgn` Newcomer days claimed, `lgm` Monthly days claimed this cycle, `lgc` cycles finished, `lgd` day of the last claim, `lgs` day it last opened by itself, `lgl` last claim was Newcomer). A save without them starts fresh. Kept through Rebirth (the quest state is eternal).
+
+**Newcomer 7-day, as built** (exactly the table above, with these readings):
+| Day | Reward |
+|---|---|
+| 1 | Spirit Stones ×1,000, Qi Gathering Pill ×3 |
+| 2 | Medicinal Bath ×2 |
+| 3 | Jade ×50 |
+| 4 | Refining Stone ×10 |
+| 5 | **Spirit-rarity Boots of your tier**: v1.0 has no gear sets (05-Equipment "Gear Sets" are not built), so "set piece" is dropped |
+| 6 | Insight ×3 |
+| 7 | **Earth-rarity Jian of your tier** + Jade ×100 |
+
+**Monthly 28-day, as built** (`S` = 500 × realm tier Spirit Stones, as the daily quests; 2S = 5,000 at Golden Core):
+| Day | Reward | Day | Reward |
+|---|---|---|---|
+| 1, 8, 15, 22 | Spirit Stones ×2S | 5, 12, 19 | Manual Fragment ×2 (day 26: ×3) |
+| 2, 9, 16, 23 | Qi Gathering Pill ×2 | 6, 13, 20, 27 | Medicinal Bath ×1 |
+| 3, 10, 17, 24 | Refining Stone ×5 | **7** | **Jade ×60, Spirit Stones ×5S** |
+| 4, 11, 18, 25 | Jade ×15 | **14** | **Jade ×60, Refining Stone ×15** |
+| | | **21** | **Jade ×60, Manual Fragment ×5** |
+| | | **28** | **Jade ×60 + the choice** |
+
+- **Jade per cycle:** 4 × 15 + 3 × 60 + 60 = **300** (05-Monetization's ~1,300 free Jade a month holds; `quests_test` checks it).
+- **Day 28 choice:** a **Spirit Beast Egg of the current tier** (the Weekly Chest's egg line: from Void Breaking, where v1.0 has no egg tier, a Dao Pattern Stone) **or a robe**. v1.0 has no "robe of the month", so the robe is the **first Jade robe the player doesn't own** in this order: Plum Blossom dye, Ink Black dye, Sunset Gold dye, Scholar of the Azure Sect, Crimson Phoenix Dancer (robe sets). It is owned at once (F35). When all five are owned the robe choice pays **Jade ×100** instead. The egg is preselected; there is no claim without a pick.
+- Manual Fragments, Refining Stones, Qi Gathering Pills, Medicinal Baths, Insight and the eggs are all real v1.0 items (`content/items.dart`, `pets.dart`); nothing in the tables waits for a later build.
+
 ## Decisions
 - Daily quests reset at a **fixed server time per region** (works for Sects and events).
 - The "watch an ad" daily quest is **removed**, keeping the "ads are always your choice" promise.

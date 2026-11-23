@@ -1420,6 +1420,7 @@
   "src.fields": "Campos Espirituales · Labranza {lv}",
   "src.firstClear": "{place} · Primera victoria",
   "src.forged": "Forjado",
+  "src.login": "Recompensa de conexión",
   "src.mapBoss": "{map} · Jefe",
   "src.mapDrops": "Botín de {map} ({realm} {lv})",
   "src.mapZone": "{map} · Zona {n}",

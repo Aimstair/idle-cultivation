@@ -159,6 +159,7 @@ The short form (`realmAbbr`) is the full name, as in Chinese.
 | Retreat | Rút lui | |
 | Unlock / Locked | Mở khóa / Chưa mở | |
 | Claim | Nhận | |
+| Login rewards / Monthly Sign-in (the F72 calendar) | Quà đăng nhập / Điểm Danh Tháng | |
 | Equip / Unequip | Trang bị / Tháo | |
 
 ## Game title

@@ -176,6 +176,17 @@ class QuestsVm {
         return RewardSlot(SlotRarity.spirit, items[jianByTier[tier - 1]]!.icon, n, t.mlSpiritSword);
       case 'talisman_earth':
         return RewardSlot(SlotRarity.earth, 'items/armor/talisman_t$tier', n, t.mlEarthTalisman);
+      case 'boots_spirit': // login Newcomer day 5 (content/login.dart)
+        return RewardSlot(SlotRarity.spirit, 'items/armor/boots_t$tier', n, t.lgSpiritBoots);
+      case 'jian_earth': // login Newcomer day 7
+        return RewardSlot(SlotRarity.earth, items[jianByTier[tier - 1]]!.icon, n, t.lgEarthJian);
+    }
+    if (k.startsWith('cos_')) {
+      // the login Monthly day-28 robe: a dye or a robe set (the icon is tinted where it is drawn, F72)
+      final c = cosmeticById(k.substring(4));
+      if (c == null) return null;
+      return RewardSlot(SlotRarity.spirit, c.type == CosmeticType.dye ? 'items/armor/robe_t2' : 'items/armor/robe_t3', n,
+          c.type == CosmeticType.dye ? t.lgDyeName(c.name) : c.name);
     }
     final d = items[k];
     if (d == null) return null;

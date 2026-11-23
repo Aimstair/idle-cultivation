@@ -78,6 +78,11 @@ class QuestState {
   // ---- login days (Faithful), ranks baseline for "▲ today"
   int loginDays = 0, lastLoginDay = -1;
   Map<String, double> rank0 = {};
+  // ---- login rewards (11-Quests §6, sim/login.dart): Newcomer days claimed (0-7), Monthly days claimed in
+  // the cycle (0-27), cycles finished, the day index of the last claim, the day the calendar last opened by
+  // itself, and whether the last claim was a Newcomer day. All optional in the save (older saves start fresh).
+  int lgN = 0, lgM = 0, lgCycle = 0, lgDay = -1, lgShown = -1;
+  bool lgLastNewcomer = false;
 
   QuestState();
 
@@ -88,6 +93,8 @@ class QuestState {
         'ad': achDone, 'ac': achClaimed, if (title != null) 'ti': title, 'ts': titlesSeen,
         'mail': [for (final m in mail) m.toJson()], 'ms': mailSeq, 'wel': welcomed,
         'ld': loginDays, 'll': lastLoginDay, 'r0': rank0,
+        if (lgN != 0) 'lgn': lgN, if (lgM != 0) 'lgm': lgM, if (lgCycle != 0) 'lgc': lgCycle,
+        if (lgDay != -1) 'lgd': lgDay, if (lgShown != -1) 'lgs': lgShown, if (lgLastNewcomer) 'lgl': true,
       };
 
   static List<String> _ls(Object? v) => List<String>.from(v as List? ?? const []);
@@ -119,5 +126,11 @@ class QuestState {
     ..welcomed = j['wel'] ?? false
     ..loginDays = j['ld'] ?? 0
     ..lastLoginDay = j['ll'] ?? -1
-    ..rank0 = _dm(j['r0']);
+    ..rank0 = _dm(j['r0'])
+    ..lgN = j['lgn'] ?? 0
+    ..lgM = j['lgm'] ?? 0
+    ..lgCycle = j['lgc'] ?? 0
+    ..lgDay = j['lgd'] ?? -1
+    ..lgShown = j['lgs'] ?? -1
+    ..lgLastNewcomer = j['lgl'] ?? false;
 }

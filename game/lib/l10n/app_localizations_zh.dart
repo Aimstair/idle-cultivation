@@ -9639,4 +9639,123 @@ class L10nZh extends L10n {
 
   @override
   String get tribSurvivalNow => '按你<r>当前</r>气血计算的存活率。满气血也不会提高。';
+
+  @override
+  String get lgDialog => '签到奖励';
+
+  @override
+  String get lgReady => '签到奖励，今日礼物可领取';
+
+  @override
+  String get lgNewcomerTitle => '新人见面礼';
+
+  @override
+  String get lgMonthlyTitle => '每月签到';
+
+  @override
+  String lgNewcomerSub(String d) {
+    return '七日礼 · 第 $d / 7 天';
+  }
+
+  @override
+  String lgMonthlySub(String c, String d) {
+    return '第 $c 轮 · 第 $d / 28 天';
+  }
+
+  @override
+  String get lgNewcomerLine => '每登录一天领一份礼物。错过的天数会一直等你。';
+
+  @override
+  String get lgMonthlyLine => '每次登录前进一天，错过也不会重置。';
+
+  @override
+  String lgChoiceLine(String n) {
+    return '本月最后一天：二选一，另得仙玉 ×$n。';
+  }
+
+  @override
+  String lgDay(String d) {
+    return '第 $d 天';
+  }
+
+  @override
+  String get lgToday => '今日';
+
+  @override
+  String get lgClaimed => '已领取';
+
+  @override
+  String get lgGrandGift => '大礼';
+
+  @override
+  String lgDay7Line(String n) {
+    return '你所在阶的地品剑与 $n 仙玉';
+  }
+
+  @override
+  String lgClaimDay(String d) {
+    return '领取第 $d 天';
+  }
+
+  @override
+  String lgNextIn(String t) {
+    return '下份礼物 $t';
+  }
+
+  @override
+  String get lgNewcomerFoot => '第 7 天之后开启 28 天的每月签到。\n也可在任务界面的签到按钮打开。';
+
+  @override
+  String get lgMonthlyFoot =>
+      '第 7、14、21、28 天是大礼日。第 28 天可选\n一枚灵兽蛋，或一件尚未拥有的法袍外观。';
+
+  @override
+  String get lgChoiceFoot => '法袍为你尚未拥有的第一件仙玉染色或法袍套装。\n明天开始新一轮，从第 1 天算起。';
+
+  @override
+  String lgTodayDay(String d) {
+    return '今日 · 第 $d 天';
+  }
+
+  @override
+  String lgTomorrowDay(String d) {
+    return '明日 · 第 $d 天';
+  }
+
+  @override
+  String lgNextBig(String d, String r) {
+    return '下个大礼日：第 $d 天 · $r';
+  }
+
+  @override
+  String get lgBigToday => '大礼日：第 7、14、21、28 天奖励最丰厚。';
+
+  @override
+  String get lgPick => '二选一';
+
+  @override
+  String get lgOr => '或';
+
+  @override
+  String get lgChoiceGroup => '第 28 天的选择';
+
+  @override
+  String lgDyeName(String name) {
+    return '$name染色';
+  }
+
+  @override
+  String get lgStonesPills => '灵石、灵气丹';
+
+  @override
+  String get lgSpiritBoots => '灵品靴子';
+
+  @override
+  String get lgEarthJian => '地品剑';
+
+  @override
+  String get lgInsight => '感悟';
+
+  @override
+  String get lgJade => '仙玉';
 }
