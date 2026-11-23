@@ -294,8 +294,8 @@ M0 replays 100 ms ticks (288,000 steps for 8 h). That gets slow with routines, w
 | Part | Budget |
 |---|---|
 | Flutter engine + Dart code + plugins (arm64) | ~20 MB |
-| UI + icons + VFX (2x/3x WebP) | ≤ 12 MB |
-| Backgrounds + grounds + maps (2x WebP) | ≤ 15 MB |
+| UI + icons + VFX (2x/3x WebP) | ≤ 12.5 MB (raised from 12 on 2026-11-23 for the M2 UI; Backgrounds lowered to 14.5, total unchanged) |
+| Backgrounds + grounds + maps (2x WebP) | ≤ 14.5 MB |
 | Characters | ≤ 10 MB |
 | Audio (OGG) | ≤ 25 MB |
 | Fonts | ≤ 1.5 MB |
