@@ -2,8 +2,8 @@
 // completes once (it is never lost, even if the condition later stops holding) and its bonus applies
 // once claimed (14-UI-Tutorial decision). Bonuses are additive and kept through Rebirth (eternal).
 // One title is equipped at a time; its small bonus adds to the achievements'. Every system reads its
-// key through honourBonus() (the applied keys are listed in content/quests.dart honourAppliedKeys; the
-// Sect Merit keys wait for the Sect, which is not in v1.0).
+// key through honourBonus() (the applied keys are listed in content/quests.dart honourAppliedKeys; only
+// the Sect Merit key waits, for the Sect, which is not in v1.0).
 part of '../sim.dart';
 
 extension SimHonours on Sim {
@@ -247,6 +247,29 @@ extension SimHonours on Sim {
 
   /// Pill Encyclopedia: +3% pill effect (buff pills, restoration pills; sim/alchemy.dart, sim/gear.dart).
   double get honourPillEffectMult => 1 + honourBonus('pillEffect');
+
+  /// Where a bonus key comes from, by name (claimed achievements, then the equipped title), for the
+  /// breakdowns that list their parts (F03 breakthrough chance, F21 lightning resist): 'Stubborn Heart' -> .02.
+  Map<String, double> honourParts(String key) {
+    final out = <String, double>{};
+    for (final a in achievements) {
+      final v = a.fx[key];
+      if (v != null && v != 0 && q.achClaimed.contains(a.id)) out[a.name] = (out[a.name] ?? 0) + v;
+    }
+    final t = equippedTitle;
+    final tv = t?.fx[key];
+    if (t != null && tv != null && tv != 0) out[t.label] = (out[t.label] ?? 0) + tv;
+    return out;
+  }
+
+  /// Perfect Routine: +5% base regen (the 10% refill of Qi and HP outside their own activity).
+  double get baseRegenNow => baseRegen * (1 + honourBonus('regen'));
+
+  /// Bitter Lesson: +10% injury recovery speed, so a new injury lasts 1 / 1.1 as long.
+  double injuryLength(double seconds) => seconds / (1 + honourBonus('injuryRecovery'));
+
+  /// Viper's Bane: +1% Wood resist, the share taken off hits from Wood monsters.
+  double honourElemResist(Elem e) => e == Elem.wood ? honourBonus('resWood') : 0;
 
   // ------------------------------------------------------------------ titles
   /// Titles earned: the realm titles reached (best realm ever), the rule titles below, and the titles other

@@ -347,9 +347,11 @@ extension SimCombat on Sim {
     var mult = (art == null ? 1.0 : art.mult * art.hits * artPower(art)) * damageMult; // multi-hit arts as one blow
     if (art?.id == 'flying_sword' && t.swordType == 'flying') mult *= 1 + flyingArtBonus; // 05-Equipment: Flying Sword art +30%
     var elem = elementMod(element, e.def.element) + (t.elemPct[element] ?? 0) + (element == Elem.fire ? mealBonus('fire') : 0); // Lava Crab Hotpot
+    if (element != Elem.none) elem += honourBonus('elemDmg'); // Five Phases: +2% damage of an elemental blow (achievement)
     if (art != null && (generates(methodElement, art.element) || generates(petElement, art.element))) mult *= 1 + generateBonus; // A4: method or active pet
     mult *= petAtkMult; // War Roar (sim/pets.dart)
     if (schoolActive) mult *= 1 + schoolBonus;
+    if (e.boss) mult *= 1 + honourBonus('bossDmg'); // Boss Hunter / Bane of Beasts / Heaven's Executioner
     final frozen = (e.st['freeze'] ?? 0) > 0;
     if (frozen) mult *= 1.2 * (t.legendary == 'frost_qilin_horn_blade' ? 1.2 : 1); // A6 Freeze: next hit +20%
     final isCrit = s.rng.chance(crit);
@@ -457,7 +459,8 @@ extension SimCombat on Sim {
     var d = _damage(atkNow, mult, _playerDefNow, 1.0, false, 1.0);
     if (e.hitScale != 1) d = math.max(minDamage, d * e.hitScale); // field monsters (A2: minimum damage 1, x the unit)
     if ((cr.pst['freeze'] ?? 0) > 0) d *= 1.2; // frozen: next hit taken +20%
-    return d * (1 - bodyElemResist) * damageTakenMult; // Golden Body element resist, Golden Bell Cover (sim/body.dart)
+    // Golden Body element resist, Golden Bell Cover (sim/body.dart), Viper's Bane +1% Wood resist (sim/honours.dart)
+    return d * (1 - bodyElemResist) * (1 - honourElemResist(e.def.element)) * damageTakenMult;
   }
 
   void _takeDamage(double d) {
@@ -770,13 +773,17 @@ extension SimCombat on Sim {
     cr.winsHere = 0;
   }
 
+  /// The chance a monster gear drop rolls one rarity step up: the Pendant's "+Drop rarity" affix plus
+  /// Lucky Find (+1%) and Immortal's Favor (+2%).
+  double get dropRarityUp => gearTotals.dropRarity + honourBonus('dropRarity');
+
   /// A gear drop: rarity per weights (bosses ×3 Earth+, map 8 Heaven ×2), slot, tier, item level.
   Item? _dropGear(MapDef m, int zoneOrBoss, bool boss) {
     final w = List<double>.of(boss ? bossRarityWeights : dropRarityWeights);
     w[3] *= m.heavenWeight;
     var r = s.rng.weighted(w);
-    final up = gearTotals.dropRarity;
-    if (up > 0 && r < 3 && s.rng.chance(up)) r++; // Pendant +Drop rarity: one step up
+    final up = dropRarityUp;
+    if (up > 0 && r < 3 && s.rng.chance(up)) r++; // +Drop rarity: one step up
     final rarity = Rarity.values[r];
     // T4+ drops need Nascent Soul+ (assumption, v1.0): up to Golden Core the cap stays T3 as in M1 (Frozen Abyss zone 3
     // and its boss drop T4 from NS on, 05-Equipment "T3-T4"), so Golden Core farming and salvage stay as tuned

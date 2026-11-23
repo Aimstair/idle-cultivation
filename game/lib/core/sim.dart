@@ -162,7 +162,7 @@ class Sim {
   double get spd => gearSpd(playerBaseSpd + masteryBonus('spd')) * buffMult('spd') * petMult('spd') * honourSpdMult; // Shadow Footwork +0.5/level; "+% all stats" honours
   double get crit => gearCrit(playerBaseCrit + petBonus('crit'));
   double get critDmg => gearCritDmg(playerCritDmg + petBonus('critDmg') + mealBonus('critDmg') + honourBonus('critDmg')); // Void Angler Sashimi (sim/cooking.dart), Legend Bearer
-  double get dodge => math.min(0.60, gearDodge() + petBonus('dodge') + masteryBonus('dodge')); // A3 cap 60%; Shadow Footwork
+  double get dodge => math.min(0.60, gearDodge() + petBonus('dodge') + masteryBonus('dodge') + honourBonus('dodge')); // A3 cap 60%; Shadow Footwork; Untouchable
   double get swordMult => gearSwordMult();
 
   bool get battleUnlocked => s.realm > 0 || s.level >= 5;
@@ -201,8 +201,8 @@ class Sim {
     _systemsTick(dt); // pill buffs, Qi Surge, worker jobs (sim/economy.dart, sim/workers.dart)
     if (trib != null) {
       // A tribulation counts as Battle: base regen only, pills heal (content/01-Realms); Paralysis (III) x0.8.
-      _vesselQi(qiRateNow * baseRegen, false, dt);
-      _vesselHp(temperNow * baseRegen * trib!.healFactor, false, dt);
+      _vesselQi(qiRateNow * baseRegenNow, false, dt);
+      _vesselHp(temperNow * baseRegenNow * trib!.healFactor, false, dt);
       _tribulationStep(dt);
       return;
     }
@@ -210,7 +210,7 @@ class Sim {
     switch (s.activity) {
       case Activity.meditate:
         _vesselQi(qiRateNow, true, dt);
-        _vesselHp(temperNow * baseRegen, false, dt);
+        _vesselHp(temperNow * baseRegenNow, false, dt);
         // a Mortal Body's retreat waits here (Train opens at QC 1, sim/combat.dart _retreat)
         if (s.routineReturnToBattle && !bodyUnlocked && s.hp >= s.resumePct * hpMaxEff - poolEps) {
           s.routineReturnToBattle = false;
@@ -220,7 +220,7 @@ class Sim {
         }
       case Activity.train:
         _vesselHp(temperNow, bodyUnlocked, dt);
-        _vesselQi(qiRateNow * baseRegen, false, dt);
+        _vesselQi(qiRateNow * baseRegenNow, false, dt);
         if (s.routineReturnToBattle && s.hp >= s.resumePct * hpMaxEff - poolEps) {
           s.routineReturnToBattle = false;
           s.activity = Activity.battle;
@@ -228,8 +228,8 @@ class Sim {
           notice('resume', ct('n.backToBattle', 'Back to battle'));
         }
       case Activity.battle:
-        _vesselQi(qiRateNow * baseRegen, false, dt);
-        _vesselHp(temperNow * baseRegen, false, dt);
+        _vesselQi(qiRateNow * baseRegenNow, false, dt);
+        _vesselHp(temperNow * baseRegenNow, false, dt);
         _combat(dt); // includes the boss respawn timer and dungeon runs (sim/combat.dart)
     }
     _afterActivity(dt); // mastery XP, Postpone & refill, Auto-Breakthrough (sim/progression.dart)
