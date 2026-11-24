@@ -3721,17 +3721,23 @@ abstract class L10n {
   /// **'Spirit-rarity gear at your tier (T{tier}) · {n} Qi Gathering Pills'**
   String soDetail(String tier, String n);
 
-  /// F52 Starter offer: label of the value box (what the pack holds)
+  /// F52 Starter offer value box label
   ///
   /// In en, this message translates to:
-  /// **'INCLUDES'**
-  String get soIncludes;
+  /// **'VALUE'**
+  String get soValue;
 
-  /// F52 Starter offer: the pack's Jade and item count (about 130 px)
+  /// F52 Starter offer value line (kept on the user's request, 2026-11-24)
   ///
   /// In en, this message translates to:
-  /// **'{jade} Jade · {n} items'**
-  String soIncludesLine(String jade, String n);
+  /// **'Worth \$9.99'**
+  String get soWorth;
+
+  /// F52 Starter offer discount badge
+  ///
+  /// In en, this message translates to:
+  /// **'−90%'**
+  String get soDiscount;
 
   /// Shell boards F50-F67
   ///

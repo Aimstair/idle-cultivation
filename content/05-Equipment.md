@@ -57,7 +57,7 @@ Every weapon is a sword ([02-Systems §4](../02-Systems.md)). Main stat: **× Da
 
 - Craftable recipes (ore, wood, Beast Core, boss material) are in [08-Life-Skills](08-Life-Skills.md#forging).
 - **Twin Swords:** 15% of a boss's gear drops are its Twin Swords, at any rarity (boss weights apply).
-- **Flying Swords:** 20% of the weapon drops in the listed dungeon tiers (D2's own table says 50% of its guaranteed sword, and the build follows D2). **Built (v1.0, 2026-11):** the 2%-of-Max-Qi bonus is capped at +25% of the hit (assumption: uncapped, a Void Breaking pool would outdamage the sword many times over).
+- **Flying Swords:** 20% of the weapon drops in the listed dungeon tiers (D2's own table says 50% of its guaranteed sword, and the build follows D2). **Built (v1.0, 2026-11):** the 2%-of-Max-Qi bonus is **uncapped** (user, 2026-11-24). The cap of +25% of the hit was removed knowing the bonus reaches ~4× ATK at GC 9, ~27× at SF 9 and 100×+ at VB, so a Flying Sword outdamages every other sword many times over from Nascent Soul on.
 - **Legendaries that scale with their source tier** (Sword Saint's Last Intent) exist once per tier they can drop at (T3–T6 in v1.0); collections count them as one sword.
 - Map monsters drop Jian and Saber of the map's tier.
 

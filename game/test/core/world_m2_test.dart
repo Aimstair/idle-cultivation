@@ -127,9 +127,8 @@ void main() {
     expect(drops.every((x) => x.def.tier <= 3), true, reason: 'drops never above the realm tier');
   });
 
-  test('Flying Sword: each hit adds 2% of Max Qi, capped at a quarter of the hit; the Sword Saint legendary strikes on casts', () {
+  test('Flying Sword: each hit adds 2% of Max Qi (uncapped); the Sword Saint legendary strikes on casts', () {
     expect(flyingQiShare, 0.02);
-    expect(flyingBonusCap, 0.25);
     expect(isSwordSaintsIntent('sword_saints_last_intent_t5'), true);
     expect([for (final t in [3, 4, 5, 6]) items[sswLegendaryByTier[t]]!.tier], [3, 4, 5, 6]);
   });

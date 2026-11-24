@@ -2411,12 +2411,13 @@ class L10nId extends L10n {
   }
 
   @override
-  String get soIncludes => 'BERISI';
+  String get soValue => 'NILAI';
 
   @override
-  String soIncludesLine(String jade, String n) {
-    return '$jade Giok · $n item';
-  }
+  String get soWorth => 'Senilai \$9.99';
+
+  @override
+  String get soDiscount => '−90%';
 
   @override
   String get soNotNow => 'Nanti saja';

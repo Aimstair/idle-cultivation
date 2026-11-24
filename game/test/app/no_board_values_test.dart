@@ -1,6 +1,6 @@
 // Board values must not reach real play. The `?board=` fixtures (ui/vm/*_fixture.dart, board_fixture.dart,
 // modal_fixtures.dart) hold the canvas sample save (Lin Yue, 7F3K-92QA, "Core Disciple", "Peak Z2", the
-// Starter offer's "Worth $9.99 −90%" ...) for board_layout_test.dart and demo mode only. This pumps the
+// ...) for board_layout_test.dart and demo mode only. This pumps the
 // real screens on a state built without any fixture (a new cultivator, then a mid-game one) and checks
 // that none of those board-only literals is drawn, and that the shown version is pubspec's.
 
@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Literals that exist only on the boards (and in their fixtures).
 const _boardOnly = [
-  'Lin Yue', '林月', '7F3K-92QA', 'Core Disciple', 'Peak Z2', '1d 13h', r'Worth $', '−90%', 'Season 3', '12d 4h',
+  'Lin Yue', '林月', '7F3K-92QA', 'Core Disciple', 'Peak Z2', '1d 13h', 'Season 3', '12d 4h',
   '#1,284', '12.4K', 'Ghost-Light Sword', 'Manual Fragment 5–10',
 ];
 

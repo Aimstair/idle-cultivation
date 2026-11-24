@@ -6,10 +6,10 @@ part of '../data.dart';
 
 const _sw2 = 'items/swords/', _ar2 = 'items/armor/', _ma2 = 'items/materials/', _dr2 = 'items/drops/';
 
-/// Flying Sword trait (05-Equipment "Types"): each hit adds 2% of Max Qi as bonus damage, capped at this
-/// share of the hit (assumption: uncapped, a Void Breaking pool would outdamage the sword many times over),
+/// Flying Sword trait (05-Equipment "Types"): each hit adds 2% of Max Qi as bonus damage, uncapped
+/// (user, 2026-11-24, knowing it outdamages every other sword many times over from Nascent Soul on),
 /// and the Flying Sword art deals +30%.
-const flyingQiShare = 0.02, flyingBonusCap = 0.25, flyingArtBonus = 0.30;
+const flyingQiShare = 0.02, flyingArtBonus = 0.30;
 
 /// Sword Saint's Last Intent (D2): every combat art cast also fires a sword strike for 100% ATK. It scales
 /// with the D2 tier it drops from (T3-T7; T7 waits for M3, so Tier V drops the T6 blade).

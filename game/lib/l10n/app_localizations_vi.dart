@@ -2414,12 +2414,13 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get soIncludes => 'BAO GỒM';
+  String get soValue => 'GIÁ TRỊ';
 
   @override
-  String soIncludesLine(String jade, String n) {
-    return '$jade Tiên ngọc · $n vật phẩm';
-  }
+  String get soWorth => 'Trị giá \$9.99';
+
+  @override
+  String get soDiscount => '−90%';
 
   @override
   String get soNotNow => 'Để sau';

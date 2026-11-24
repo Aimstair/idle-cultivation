@@ -364,7 +364,7 @@ extension SimCombat on Sim {
     final pierce = math.min(0.8, gearPierce + (e.shield > 0 ? (mech?.shieldPierce ?? 0) : 0) + (art?.effect == 'pierce' ? art!.value : 0)); // Void Collapse
     var dmg = _damage(atk, mult, defNow, elem, isCrit, critDmg, pierce: pierce);
     if (t.swordType == 'twin' && s.rng.chance(0.25)) dmg *= 1.5; // Twin Swords: extra hit for 50%
-    if (t.swordType == 'flying') dmg += math.min(flyingQiShare * s.qiMax, flyingBonusCap * dmg); // Flying Sword: +2% Max Qi (capped)
+    if (t.swordType == 'flying') dmg += flyingQiShare * s.qiMax; // Flying Sword: +2% Max Qi (uncapped)
     _hurtEnemy(e, dmg);
     if (art != null && isSwordSaintsIntent(t.legendary) && e.hp > 0) {
       // Sword Saint's Last Intent: every combat art cast also fires a sword strike for 100% ATK

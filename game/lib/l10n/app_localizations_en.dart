@@ -2412,12 +2412,13 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get soIncludes => 'INCLUDES';
+  String get soValue => 'VALUE';
 
   @override
-  String soIncludesLine(String jade, String n) {
-    return '$jade Jade · $n items';
-  }
+  String get soWorth => 'Worth \$9.99';
+
+  @override
+  String get soDiscount => '−90%';
 
   @override
   String get soNotNow => 'Not now';
