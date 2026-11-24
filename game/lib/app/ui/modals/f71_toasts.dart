@@ -252,6 +252,7 @@ class _GainLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = L10n.of(context);
     final trails = <({Offset a, Offset ctl, Offset b, double op})>[];
     final glows = <Widget>[];
     final chips = <Widget>[];
@@ -267,7 +268,7 @@ class _GainLayer extends StatelessWidget {
         final a = at.origin + Offset(gn.slot.isEven ? -13 : 11, gn.slot.isEven ? 5 : -5);
         final ctl = Offset((a.dx + b.dx) / 2 + (gn.slot.isEven ? -50 : 45), a.dy + (b.dy - a.dy) * .55);
         if (still) {
-          chips.add(_chip(gn, b, 1, 1));
+          chips.add(_chip(t, gn, b, 1, 1));
           continue;
         }
         final e = k < .7 ? _easeInOut(k / .7) : 1.0;
@@ -275,7 +276,7 @@ class _GainLayer extends StatelessWidget {
         final op = k < .15 ? k / .15 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
         final sc = k < .7 ? .6 + .4 * e : 1 - .2 * (k - .7) / .3;
         trails.add((a: a, ctl: ctl, b: b, op: op * .7));
-        chips.add(_chip(gn, p, op, sc));
+        chips.add(_chip(t, gn, p, op, sc));
         if (k >= .7) {
           if (gn.frozen == null) c.arrive(gn);
           final gk = (k - .7) / .3;
@@ -290,12 +291,12 @@ class _GainLayer extends StatelessWidget {
             : at.origin + Offset(((inPlace % 3) - 1) * 46.0, -40 - 30.0 * (inPlace ~/ 3));
         if (!rise) inPlace++;
         if (still) {
-          chips.add(_chip(gn, base, 1, 1, small: gn.target == 'qi'));
+          chips.add(_chip(t, gn, base, 1, 1, small: gn.target == 'qi'));
           continue;
         }
         final dy = k < .2 ? 8 * (1 - k / .2) : k < .7 ? 0.0 : -10 * (k - .7) / .3;
         final op = k < .2 ? k / .2 : k < .7 ? 1.0 : 1 - (k - .7) / .3;
-        chips.add(_chip(gn, base + Offset(0, dy), op, 1, small: gn.target == 'qi'));
+        chips.add(_chip(t, gn, base + Offset(0, dy), op, 1, small: gn.target == 'qi'));
         if (rise && k > .3 && k < 1) glows.add(_glow(at.qiCap!, math.sin(math.pi * (k - .3) / .7), color: const Color(0xF27FE6EE)));
         if (k >= .7 && gn.frozen == null) c.arrive(gn);
       }
@@ -311,10 +312,10 @@ class _GainLayer extends StatelessWidget {
   static double _easeInOut(double x) => x < .5 ? 2 * x * x : 1 - math.pow(-2 * x + 2, 2) / 2;
 
   /// The `.gain` chip (icon 28, or 24 for Qi, + "+N" in outlined Baloo 15) with its icon centred on [p].
-  Widget _chip(GainFly gn, Offset p, double op, double sc, {bool small = false}) {
+  Widget _chip(L10n t, GainFly gn, Offset p, double op, double sc, {bool small = false}) {
     final s = small ? 24.0 : 28.0;
     return Positioned(left: p.dx - s / 2, top: p.dy - s / 2, child: Opacity(opacity: op.clamp(0.0, 1.0),
-        child: Transform.scale(scale: sc, alignment: Alignment.centerLeft, child: Semantics(label: gn.label, child: Row(mainAxisSize: MainAxisSize.min, children: [
+        child: Transform.scale(scale: sc, alignment: Alignment.centerLeft, child: Semantics(label: gainLabel(t, gn.amount, gn.label), child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(gn.icon, width: s, height: s, dropShadow: const Offset(0, 2), dropColor: K.shadow),
           const SizedBox(width: 3),
           St(gn.amount, size: 15, color: gn.color),

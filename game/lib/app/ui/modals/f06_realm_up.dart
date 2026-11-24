@@ -39,9 +39,9 @@ class F06RealmUp extends StatelessWidget {
       title = now.name;
       seal = bodyHanzi(st);
       sub = t.btFromTo('${prev.name} 9', '${now.name} 1');
-      chips.add(('kit/rarity/stat_def', 'DEF', '×${((d['defMult'] as num?)?.toDouble() ?? prev.defMult).toStringAsFixed(1)}'));
+      chips.add(('kit/rarity/stat_def', t.chStatDef, '×${((d['defMult'] as num?)?.toDouble() ?? prev.defMult).toStringAsFixed(1)}'));
       // the stage just completed: Jade Flesh +10% Physical ATK, Golden Body +15% element resist (02-Body)
-      if (prev.atkBonus > 0) chips.add(('kit/rarity/stat_atk', 'ATK', pctPlus(prev.atkBonus)));
+      if (prev.atkBonus > 0) chips.add(('kit/rarity/stat_atk', t.chStatAtk, pctPlus(prev.atkBonus)));
       if (prev.elemResist > 0) chips.add(('kit/status/st_shield', t.ruResist, pctPlus(prev.elemResist)));
       chips.add(('kit/rarity/stat_hp', t.ruMaxHp, fmtNum((d['hpMaxTo'] as num?)?.toDouble() ?? sim.hpMaxEff)));
       if (now.temperBonus > 0) chips.add(('kit/rarity/stat_tempering', t.ruTempering, pctPlus(now.temperBonus)));
@@ -61,7 +61,7 @@ class F06RealmUp extends StatelessWidget {
       sealArt = realmSealArt(r);
       final trib = d['trib'] == null ? null : tribulations[d['trib']];
       sub = trib == null ? t.btFromTo('${prev.name} 9', '${now.name} 1') : t.ruFromToTrib('${prev.name} 9', '${now.name} 1', trib.numeral);
-      chips.add(('kit/rarity/stat_atk', 'ATK', _mult(now.atkMult / prev.atkMult)));
+      chips.add(('kit/rarity/stat_atk', t.chStatAtk, _mult(now.atkMult / prev.atkMult)));
       chips.add(('kit/rarity/stat_qi', t.ruQiRate, _mult(qiRate(r, 1) / qiRate(from, 9))));
       chips.add(('hub/cap_qi', t.ruMaxQi, fmtNum(s.qiMax)));
       paths = newPaths(t, r, ids: (d['paths'] as List?)?.cast<String>());

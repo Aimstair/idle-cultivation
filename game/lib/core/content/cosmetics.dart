@@ -235,4 +235,4 @@ const boosts = <String, BoostDef>{
 /// Jade instead of an ad: 20 on every rewarded placement (speed-up 10), same daily caps, shared.
 const adSkipJade = 20, adSkipSpeedupJade = 10;
 /// "Finish now" on a timer: 10 Jade per 30 min left, rounded up. Instant injury cure: 30 Jade.
-const finishNowJadePer30 = 10, injuryCureJade = 30;
+const finishNowJadePer30 = 10, finishNowStepSeconds = 1800.0, injuryCureJade = 30;

@@ -131,7 +131,7 @@ class _F56State extends State<F56Leaderboards> {
       final (localPeriod, localEnds) = lbPeriodAt(board, now);
       final period = data?.period ?? localPeriod;
       final ends = data?.endsMs ?? localEnds;
-      final left = ends == null ? '' : fmtLeft(math.max(0, ends - now));
+      final left = ends == null ? '' : fmtLeft(t, math.max(0, ends - now));
       final (line1, line2) = switch (board) {
         'power' => (t.rkSeason('${math.max(1, period + 1)}'), t.rkEndsIn(left)),
         'tower' => (t.rkThisWeek, t.rkResetsIn(left)),

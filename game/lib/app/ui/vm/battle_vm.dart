@@ -219,15 +219,15 @@ class BattleVm {
       return '${left ~/ 60}:${(left % 60).floor().toString().padLeft(2, '0')}';
     }
     if (retreating) return '—';
-    return etaText(sim.retreatEta);
+    return etaText(t, sim.retreatEta);
   }
 
-  static String etaText(double seconds) {
+  static String etaText(L10n t, double seconds) {
     if (seconds.isInfinite || seconds.isNaN) return '—';
     final m = seconds / 60;
-    if (m < 1) return '<1m';
-    if (m >= 90) return '~${(m / 60).round()}h';
-    return '~${m.round()}m';
+    if (m < 1) return '<${t.tuM('1')}';
+    if (m >= 90) return '~${t.tuH('${(m / 60).round()}')}';
+    return '~${t.tuM('${m.round()}')}';
   }
 
   // ------------------------------------------------------------------ combat arts
@@ -321,8 +321,7 @@ class BattleVm {
   /// "Retreat in ~14 min · 7.2 kills/min at these settings"
   String get settingsEstimate {
     final e = sim.combatEstimate(mapIdx, math.min(s.zone, 2));
-    final eta = fx?.retreat ?? etaText(e.retreatSeconds);
-    final mins = eta.replaceAll('m', ' min');
-    return t.bvSettingsEstimate(mins, fx?.kpm ?? e.killsPerMin.toStringAsFixed(1));
+    final eta = fx?.retreat ?? etaText(t, e.retreatSeconds);
+    return t.bvSettingsEstimate(fx?.retreat != null ? eta.replaceAll('m', ' min') : eta, fx?.kpm ?? e.killsPerMin.toStringAsFixed(1));
   }
 }

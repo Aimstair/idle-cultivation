@@ -199,11 +199,11 @@ abstract class L10n {
   /// **'Losing a fight resets the zone to 0/20. Retreating keeps your progress.'**
   String get lcTip3;
 
-  /// F00 loading tip
+  /// F00 loading tip; h = the offline cap in hours, cave = the cap with the Immortal Cave
   ///
   /// In en, this message translates to:
-  /// **'Away from the game, you keep cultivating for up to 8 hours.'**
-  String get lcTip4;
+  /// **'Away from the game, you keep cultivating for up to {h} hours ({cave} with the Immortal Cave).'**
+  String lcTip4(String h, String cave);
 
   /// F00 loading tip
   ///
@@ -3103,11 +3103,11 @@ abstract class L10n {
   /// **'Monthly Jade Card'**
   String get shMonthlyTitle;
 
-  /// Shell boards F50-F67
+  /// F50 Monthly Card lines; pct = the Qi bonus %
   ///
   /// In en, this message translates to:
-  /// **'{n} Jade every login day, renews monthly.\n{total} Jade a month · <c>+10% Qi</c> while active.'**
-  String shMonthlyDesc(String n, String total);
+  /// **'{n} Jade every login day, renews monthly.\n{total} Jade a month · <c>+{pct}% Qi</c> while active.'**
+  String shMonthlyDesc(String n, String total, String pct);
 
   /// Shell boards F50-F67
   ///
@@ -3157,11 +3157,11 @@ abstract class L10n {
   /// **'Starter Pack'**
   String get shStarterName;
 
-  /// Shell boards F50-F67
+  /// F50 Starter Pack line; pills = Qi pills, jade = Jade
   ///
   /// In en, this message translates to:
-  /// **'Spirit gear set · 3 Qi pills · 300 Jade'**
-  String get shStarterDesc;
+  /// **'Spirit gear set · {pills} Qi pills · {jade} Jade'**
+  String shStarterDesc(String pills, String jade);
 
   /// Shell boards F50-F67
   ///
@@ -3169,11 +3169,11 @@ abstract class L10n {
   /// **'Immortal Cave'**
   String get shCaveName;
 
-  /// Shell boards F50-F67
+  /// F50 Immortal Cave line; base = the normal offline cap ("8 h"), h = the cave cap
   ///
   /// In en, this message translates to:
-  /// **'Offline 8 h → <j>{h}</j> · +1 worker · forever'**
-  String shCaveDesc(String h);
+  /// **'Offline {base} → <j>{h}</j> · +1 worker · forever'**
+  String shCaveDesc(String base, String h);
 
   /// Shell boards F50-F67
   ///
@@ -3409,11 +3409,11 @@ abstract class L10n {
   /// **'Reset all Karma perks'**
   String get shKarmaDesc;
 
-  /// Shell boards F50-F67
+  /// F57; n = Jade for a later Karma respec
   ///
   /// In en, this message translates to:
-  /// **'First free · then 200 Jade'**
-  String get shKarmaLim;
+  /// **'First free · then {n} Jade'**
+  String shKarmaLim(String n);
 
   /// Shell boards F50-F67
   ///
@@ -3475,11 +3475,11 @@ abstract class L10n {
   /// **'Jade instead of an ad'**
   String get shAdSkipTitle;
 
-  /// Shell boards F50-F67
+  /// F57; n = Jade for skipping the speed-up ad
   ///
   /// In en, this message translates to:
-  /// **'Skip any rewarded ad (speed-up: 10)'**
-  String get shAdSkipDesc;
+  /// **'Skip any rewarded ad (speed-up: {n})'**
+  String shAdSkipDesc(String n);
 
   /// Shell boards F50-F67
   ///
@@ -3493,11 +3493,11 @@ abstract class L10n {
   /// **'Boosts'**
   String get shSecBoosts;
 
-  /// Shell boards F50-F67
+  /// F57 boosts hint; h = one boost ("1 h"), max = the stack cap ("6 h"), n = buys a day
   ///
   /// In en, this message translates to:
-  /// **'1 h each, stack to 6 h · 3 a day, shared with the ad'**
-  String get shHintBoosts;
+  /// **'{h} each, stack to {max} · {n} a day, shared with the ad'**
+  String shHintBoosts(String h, String max, String n);
 
   /// Shell boards F50-F67
   ///
@@ -3559,11 +3559,11 @@ abstract class L10n {
   /// **'no limit · pick the timer next'**
   String get shHintInstant;
 
-  /// Shell boards F50-F67
+  /// F57; min = minutes one speed-up takes off
   ///
   /// In en, this message translates to:
-  /// **'Speed-up −30 min'**
-  String get shSpeedTitle;
+  /// **'Speed-up −{min} min'**
+  String shSpeedTitle(String min);
 
   /// Shell boards F50-F67
   ///
@@ -3583,11 +3583,11 @@ abstract class L10n {
   /// **'Finish now'**
   String get shFinishTitle;
 
-  /// Shell boards F50-F67
+  /// F57; n = Jade per step, min = minutes per step
   ///
   /// In en, this message translates to:
-  /// **'10 per 30 min left'**
-  String get shFinishDesc;
+  /// **'{n} per {min} min left'**
+  String shFinishDesc(String n, String min);
 
   /// Shell boards F50-F67
   ///
@@ -3595,11 +3595,11 @@ abstract class L10n {
   /// **'Injury cure'**
   String get shCureTitle;
 
-  /// Shell boards F50-F67
+  /// F57; min = minutes one injury stack lasts
   ///
   /// In en, this message translates to:
-  /// **'or wait 5 min'**
-  String get shCureDesc;
+  /// **'or wait {min} min'**
+  String shCureDesc(String min);
 
   /// Shell boards F50-F67
   ///
@@ -11053,11 +11053,11 @@ abstract class L10n {
   /// **'Qi Deviation ×{n}'**
   String injQiDeviation(String n);
 
-  /// Injury dialog effect
+  /// Injury effect; mult = the Qi rate multiplier ("0.64"), pct = ATK cut
   ///
   /// In en, this message translates to:
-  /// **'Qi rate ×0.8^{n} · ATK −{pct}%'**
-  String injQiDeviationEffect(String n, String pct);
+  /// **'Qi rate ×{mult} · ATK −{pct}%'**
+  String injQiDeviationEffect(String mult, String pct);
 
   /// Injury dialog row
   ///
@@ -11065,11 +11065,11 @@ abstract class L10n {
   /// **'Internal Injury ×{n}'**
   String injInternal(String n);
 
-  /// Injury dialog effect
+  /// Injury effect; mult = the Tempering multiplier ("0.64"), pct = DEF cut
   ///
   /// In en, this message translates to:
-  /// **'Tempering ×0.8^{n} · DEF −{pct}%'**
-  String injInternalEffect(String n, String pct);
+  /// **'Tempering ×{mult} · DEF −{pct}%'**
+  String injInternalEffect(String mult, String pct);
 
   /// Injury dialog button
   ///
@@ -11089,11 +11089,11 @@ abstract class L10n {
   /// **'Reach {at}\nto unlock {name}'**
   String goalUnlockAt(String at, String name);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// Boost toast; max = the stack cap ("6 h")
   ///
   /// In en, this message translates to:
-  /// **'Already stacked to 6 h'**
-  String get boostFull;
+  /// **'Already stacked to {max}'**
+  String boostFull(String max);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11377,17 +11377,17 @@ abstract class L10n {
   /// **'{n} · event shop'**
   String evShopCost(String n);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F58 pill; n = the chase milestone
   ///
   /// In en, this message translates to:
-  /// **'Wheel · sure by spin 50'**
-  String get evWheelSure;
+  /// **'Wheel · sure by spin {n}'**
+  String evWheelSure(String n);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F58 pill; a, b = the two chase milestones
   ///
   /// In en, this message translates to:
-  /// **'Wheel · spin 50 or 100'**
-  String get evWheelSure2;
+  /// **'Wheel · spin {a} or {b}'**
+  String evWheelSure2(String a, String b);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11557,11 +11557,11 @@ abstract class L10n {
   /// **'<g>Ends in {left}.</g> Unused Lanterns turn into Spirit Stones; unused wheel tokens count as 150 Lanterns each.'**
   String evEndRules(String left);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F58 top-up rule
   ///
   /// In en, this message translates to:
-  /// **'Last 3 days only: 20 Jade → 100 Lanterns, max 5 a day.'**
-  String get evTopUpRule;
+  /// **'Last {days} days only: {jade} Jade → {lanterns} Lanterns, max {n} a day.'**
+  String evTopUpRule(String days, String jade, String lanterns, String n);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11569,11 +11569,11 @@ abstract class L10n {
   /// **'{jade} Jade for {lanterns} Lanterns'**
   String evTopUpLabel(int jade, int lanterns);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F58 toast
   ///
   /// In en, this message translates to:
-  /// **'Top-ups: last 3 days'**
-  String get evTopUpLocked;
+  /// **'Top-ups: last {days} days'**
+  String evTopUpLocked(String days);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11617,11 +11617,11 @@ abstract class L10n {
   /// **'{what} · {left} left'**
   String shBoostLive(String what, String left);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F57 price suffix; min = minutes per step
   ///
   /// In en, this message translates to:
-  /// **' / 30 m'**
-  String get shPer30m;
+  /// **' / {min} m'**
+  String shPer30m(String min);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11803,11 +11803,11 @@ abstract class L10n {
   /// **'No Jade spins in your region: free tokens only'**
   String get whRegionNoJade;
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F59 toast; n = Jade spins a day
   ///
   /// In en, this message translates to:
-  /// **'30 Jade spins today: back tomorrow'**
-  String get whCapped;
+  /// **'{n} Jade spins today: back tomorrow'**
+  String whCapped(String n);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11881,17 +11881,17 @@ abstract class L10n {
   /// **'at spin {n}'**
   String whAtSpin(int n);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F59 screen reader; spin = the chase milestone
   ///
   /// In en, this message translates to:
-  /// **'Spin 50 gives {name}; tap to switch'**
-  String whChoiceLabel(String name);
+  /// **'Spin {spin} gives {name}; tap to switch'**
+  String whChoiceLabel(String spin, String name);
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F59 toast; spin = the chase milestone
   ///
   /// In en, this message translates to:
-  /// **'Spin 50 will give {name}'**
-  String whChoiceSet(String name);
+  /// **'Spin {spin} will give {name}'**
+  String whChoiceSet(String spin, String name);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -11905,11 +11905,11 @@ abstract class L10n {
   /// **'Odds · every prize'**
   String get whOddsTitle;
 
-  /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
+  /// F59 milestone title; n = the chase milestone
   ///
   /// In en, this message translates to:
-  /// **'Guaranteed by spin 50'**
-  String get whGuarantee;
+  /// **'Guaranteed by spin {n}'**
+  String whGuarantee(String n);
 
   /// M2 cosmetics / event / wheel (F35, F57, F58, F59)
   ///
@@ -12703,11 +12703,18 @@ abstract class L10n {
   /// **'Climb: auto-fight floor by floor until the first loss'**
   String get twClimbLabel;
 
-  /// F19 footer
+  /// F19 footer; every = boss floor step, pct = restore %, min = injury minutes, f = next 10th floor, jade/n = its first-clear reward
   ///
   /// In en, this message translates to:
-  /// **'Every 10th floor restores 30% HP and Qi · a loss gives Internal Injury (5 min) · first clear of floor {f}: 30 Jade + Refining Stone ×5'**
-  String twFooter(String f);
+  /// **'Every {every}th floor restores {pct}% HP and Qi · a loss gives Internal Injury ({min} min) · first clear of floor {f}: {jade} Jade + Refining Stone ×{n}'**
+  String twFooter(
+    String every,
+    String pct,
+    String min,
+    String f,
+    String jade,
+    String n,
+  );
 
   /// F19 toast
   ///
@@ -14419,11 +14426,11 @@ abstract class L10n {
   /// **'Greater Heal\n+60% HP'**
   String get btPillGreaterHeal;
 
-  /// F09 burnt talisman
+  /// F09 burnt talisman; min = minutes one stack lasts
   ///
   /// In en, this message translates to:
-  /// **'{name} ×{n} · lasts 5 min'**
-  String btFailChip(String name, String n);
+  /// **'{name} ×{n} · lasts {min} min'**
+  String btFailChip(String name, String n, String min);
 
   /// Android notification channel name
   ///
@@ -15366,6 +15373,144 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'kept through every rebirth'**
   String get shHintOther;
+
+  /// Compact days (countdowns: "6d")
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d'**
+  String tuD(String n);
+
+  /// Compact hours ("~2h")
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h'**
+  String tuH(String n);
+
+  /// Compact minutes ("45m")
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m'**
+  String tuM(String n);
+
+  /// Compact seconds ("40s", plot timers)
+  ///
+  /// In en, this message translates to:
+  /// **'{n}s'**
+  String tuS(String n);
+
+  /// Seconds in copy and timer rings ("17 s", "27.6 s")
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String tuSec(String n);
+
+  /// Compact days + hours ("1d 13h")
+  ///
+  /// In en, this message translates to:
+  /// **'{d}d {h}h'**
+  String tuDH(String d, String h);
+
+  /// Compact hours + minutes ("5h 12m")
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String tuHM(String h, String m);
+
+  /// Compact minutes + seconds ("3m 20s")
+  ///
+  /// In en, this message translates to:
+  /// **'{m}m {s}s'**
+  String tuMS(String m, String s);
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Loadouts ×{n}'**
+  String ucLoadouts(String n);
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Art slot {n}'**
+  String ucArtSlot(String n);
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'2nd worker'**
+  String get ucWorker2;
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'3rd worker slot'**
+  String get ucWorker3;
+
+  /// F69 unlock chip (short): the Sword Pavilion rotating stock
+  ///
+  /// In en, this message translates to:
+  /// **'Pavilion stock'**
+  String get ucPavilion;
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Pet slot {n}'**
+  String ucPetSlot(String n);
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Method slot {n}'**
+  String ucMethodSlot(String n);
+
+  /// F69 unlock chip (short)
+  ///
+  /// In en, this message translates to:
+  /// **'Reforge II'**
+  String get ucReforge2;
+
+  /// F12 region realm band read out ("Meridian Opening to Qi Sea")
+  ///
+  /// In en, this message translates to:
+  /// **'{a} to {b}'**
+  String mpRealmRange(String a, String b);
+
+  /// F23 rebirth toast detail (the log line)
+  ///
+  /// In en, this message translates to:
+  /// **'Qi rate {qi} · Body {body}'**
+  String lfLifeBeginsDetail(String qi, String body);
+
+  /// F18 modifier chip: the week's Elemental Surge with its element ("Fire Surge")
+  ///
+  /// In en, this message translates to:
+  /// **'{elem} Surge'**
+  String dnSurgeOf(String elem);
+
+  /// F18 stat: HP left at the end ("82% HP")
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% HP'**
+  String dnHpPct(String pct);
+
+  /// F71A gain read-out (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} Insight'**
+  String gnInsight(String n);
+
+  /// F71A gain read-out (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} Karma'**
+  String gnKarma(String n);
+
+  /// F71A gain read-out (screen reader): an item
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} {name}'**
+  String gnItem(String n, String name);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -425,7 +425,7 @@ class F22TribulationFight extends StatelessWidget {
                         KitMini(falls ? t.f22AtRisk : t.f22OnTrack, tone: falls ? MiniTone.red : MiniTone.jade),
                         const Spacer(),
                         Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: RichLine(
-                            t.f22DemonTimes(fmtSecondsApprox(tWin) ?? t.tribNever, fmtSecondsApprox(tFall) ?? t.tribNever),
+                            t.f22DemonTimes(fmtSecondsApprox(t, tWin) ?? t.tribNever, fmtSecondsApprox(t, tFall) ?? t.tribNever),
                             style: nunito(10, color: K.muted, height: 1.2)))),
                       ]),
                       _survBar(hp / hpMax, end / hpMax, const []),

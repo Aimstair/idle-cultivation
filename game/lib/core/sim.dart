@@ -115,7 +115,7 @@ class Sim {
 
   double get qiRateNow {
     final r = qiRate(s.realm, s.level) * groundMult('meditate') * methodQiMult * gearQiMult * extraQiMult * econQiMult * petMult('qi') * honourQiMult; // pets (sim/pets.dart), rebirth, Monthly Card, Qi Surge, Qi pills (sim/economy.dart)
-    return r * math.pow(0.8, stacks(InjuryType.qiDeviation));
+    return r * math.pow(injuryRateMult, stacks(InjuryType.qiDeviation));
   }
 
   bool get bodyUnlocked => s.bodyStage >= 0;
@@ -123,7 +123,7 @@ class Sim {
   double get temperNow {
     final base = bodyUnlocked ? temperRate(s.bodyStage, s.bodyLayer) : mortalTemper;
     final r = base * groundMult('train') * temperBonusMult * gearTemperMult * extraTemperMult * econTemperMult * petMult('temper') * honourTemperMult; // pets, exercise, bath, stages (sim/body.dart), rebirth
-    return r * math.pow(0.8, stacks(InjuryType.internalInjury));
+    return r * math.pow(injuryRateMult, stacks(InjuryType.internalInjury));
   }
 
   /// The Max Qi % bonus (balance pass 2026-11-23; before it was carried but never applied): the equipped
@@ -146,7 +146,7 @@ class Sim {
   double get atk {
     final base = playerBaseAtk * math.pow(1.12, s.realmIndexForAtk) * realms[s.realm].atkMult;
     return gearAtk(base) * masteryMult('atk') * buffMult('atk') * perkCombatMult * petMult('atk') * honourAtkMult * bodyAtkMult * // Jade Flesh (sim/body.dart)
-        (1 - 0.05 * stacks(InjuryType.qiDeviation)).clamp(0.2, 1.0);
+        (1 - injuryStatCut * stacks(InjuryType.qiDeviation)).clamp(injuryStatFloor, 1.0);
   }
 
   double get def {
@@ -158,7 +158,7 @@ class Sim {
       }
     }
     d = gearDef(d) * buffMult('def') * perkCombatMult * petMult('def') * honourDefMult; // pets, Battle Instinct (sim/karma.dart), robe DEF, +DEF % (sim/gear.dart), Iron Skin Pill
-    return d * masteryMult('def') * (1 - 0.05 * stacks(InjuryType.internalInjury)).clamp(0.2, 1.0);
+    return d * masteryMult('def') * (1 - injuryStatCut * stacks(InjuryType.internalInjury)).clamp(injuryStatFloor, 1.0);
   }
 
   // combat stats with gear, affixes, accessories and the method bias (sim/gear.dart)

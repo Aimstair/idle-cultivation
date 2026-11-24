@@ -140,7 +140,7 @@ class _F68MailState extends State<F68Mail> {
                   else ...[
                     Glyph(_gHourglass, size: 11, color: unclaimed ? K.hp1 : K.tanDim2),
                     const SizedBox(width: 4),
-                    Text(fmtQuestLeft(left), style: baloo(10.5, color: unclaimed ? K.hp1 : K.tanDim2, height: 1.2)),
+                    Text(fmtQuestLeft(t, left), style: baloo(10.5, color: unclaimed ? K.hp1 : K.tanDim2, height: 1.2)),
                   ],
                 ])),
                 Positioned(right: 0, top: -2, child: l.claimed
@@ -193,7 +193,7 @@ class _F68MailState extends State<F68Mail> {
           Positioned(left: 0, top: 286, child: Row(children: [
             const Glyph(_gHourglass, size: 11, color: K.sealPaper),
             const SizedBox(width: 5),
-            Text(t.mlExpiresIn(fmtQuestLeft((l.expiresMs - now) / 1000)), style: nunito(11, color: K.sealPaper, weight: FontWeight.w800, height: 1.2)),
+            Text(t.mlExpiresIn(fmtQuestLeft(t, (l.expiresMs - now) / 1000)), style: nunito(11, color: K.sealPaper, weight: FontWeight.w800, height: 1.2)),
           ])),
           Positioned(left: 0, top: 304, width: 190, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
               child: Text(t.mlVanish, maxLines: 1, style: nunito(10, color: K.ink2, weight: FontWeight.w800, height: 1.2)))),

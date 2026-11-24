@@ -116,7 +116,7 @@ class F57JadeShop extends StatelessWidget {
             bagPrice == null ? locked(t.shMaxed) : jadeBtn(bagPrice, () => ShopActions.jadeBuy(g, t, 'bag_slots'))),
         // Karma respec lives on F24 (sim/karma.dart respecPerks: first free, then a Rebirth token or respecJade)
         _item(340, KitImage(Art.ui('hub/rebirth'), width: 34, height: 34, filter: karmaOpen ? null : grayBright(.6, .8)), t.shKarmaTitle,
-            _ds(t.shKarmaDesc), _Lim(t.shKarmaLim, jade: true),
+            _ds(t.shKarmaDesc), _Lim(t.shKarmaLim('$respecJade'), jade: true),
             karmaOpen ? jadeBtn(respecJade, () => g.router?.push('/karma')) : locked(unlockById('rebirth').at)),
 
         // ===== Daily
@@ -131,12 +131,12 @@ class F57JadeShop extends StatelessWidget {
             !pavOpen
                 ? locked(unlockById('pavilion_rotating').at)
                 : jadeBtn(pavilionRefreshJade, sim.canRefreshPavilion ? () => ShopActions.jadeBuy(g, t, 'pavilion_refresh') : null)),
-        _item(546, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc),
+        _item(546, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc('$adSkipSpeedupJade')),
             _Lim(t.shSameCap), // each ad's own daily cap, shared with Jade (sim/cosmetics.dart grantAdWithJade)
             jadeBtn(adSkipJade, () => showAdSkip(context, g))),
 
         // ===== Boosts (M2)
-        Positioned(left: 14, top: 610, width: 362, child: shopSection(t.shSecBoosts, t.shHintBoosts)),
+        Positioned(left: 14, top: 610, width: 362, child: shopSection(t.shSecBoosts, t.shHintBoosts(t.shHours((boostSeconds / 3600).round()), t.shHours((boostMaxSeconds / 3600).round()), '$boostPerDay'))),
         _boost(12, 628, 'qi_surge', KitImage(Art.ui('hub/act_cultivate'), width: 24, height: 24), t.shQiSurge, t.shQiSurgeDesc, jadeBtn),
         _boost(201, 628, 'temper_surge', KitImage(Art.ui('hub/act_train'), width: 24, height: 24), t.shTemperSurge, t.shTemperSurgeDesc, jadeBtn),
         _boost(12, 720, 'fortune_charm', const SvgArtIcon(_charmArt, size: 24), t.shFortune, t.shFortuneDesc, jadeBtn),
@@ -144,13 +144,13 @@ class F57JadeShop extends StatelessWidget {
 
         // ===== Instant
         Positioned(left: 14, top: 814, width: 362, child: shopSection(t.shSecInstant, t.shHintInstant)),
-        _inst(12, Glyph(_hourglass, size: 32, color: K.goldEdge), t.shSpeedTitle, t.shSpeedDesc,
+        _inst(12, Glyph(_hourglass, size: 32, color: K.goldEdge), t.shSpeedTitle('${(speedupSeconds / 60).round()}'), t.shSpeedDesc,
             slot < 0 ? locked(t.shNoJob, w: 96, h: 36) : jadeBtn(speedupJade, () => ShopActions.jadeBuy(g, t, 'speedup', slot: slot), w: 96, h: 36, coin: 18, size: 14)),
-        _inst(137, const SvgArtIcon(_stopwatchArt, size: 32), t.shFinishTitle, t.shFinishDesc,
+        _inst(137, const SvgArtIcon(_stopwatchArt, size: 32), t.shFinishTitle, t.shFinishDesc('$finishNowJadePer30', '${(finishNowStepSeconds / 60).round()}'),
             slot < 0 ? locked(t.shNoJob, w: 96, h: 36) : jadeBtn(sim.finishNowCost(slot) ?? finishNowJadePer30,
                 () => CosmActions.finishNow(g, t, slot), w: 96, h: 36, coin: 18, size: 14,
-                suffix: (sim.finishNowCost(slot) ?? 0) <= finishNowJadePer30 ? t.shPer30m : null)),
-        _inst(262, KitImage(Art.ui('kit/status/st_injury'), width: 34, height: 34), t.shCureTitle, t.shCureDesc,
+                suffix: (sim.finishNowCost(slot) ?? 0) <= finishNowJadePer30 ? t.shPer30m('${(finishNowStepSeconds / 60).round()}') : null)),
+        _inst(262, KitImage(Art.ui('kit/status/st_injury'), width: 34, height: 34), t.shCureTitle, t.shCureDesc('${(injuryStackSeconds / 60).round()}'),
             jadeBtn(injuryCureJade, s.injuries.isEmpty ? null : () => CosmActions.cure(g, t), w: 96, h: 36, coin: 18, size: 14)),
 
         // ===== Other: the Name Talisman (one rename after the free first one; F56 name sheet, sim/naming.dart)
@@ -205,7 +205,7 @@ class F57JadeShop extends StatelessWidget {
             Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 1.6), child: Container(width: 6, height: 6,
                 decoration: const BoxDecoration(shape: BoxShape.circle, color: K.jadeBar1, boxShadow: [BoxShadow(color: K.jadeBar1, blurRadius: 5)])))),
             const SizedBox(width: 4),
-            Text(c.t.shBoostLive(desc, fmtLeft(leftS.round() * 1000)), maxLines: 1, style: baloo(9.5, color: K.jade1, height: 1)),
+            Text(c.t.shBoostLive(desc, fmtLeft(c.t, leftS.round() * 1000)), maxLines: 1, style: baloo(9.5, color: K.jade1, height: 1)),
           ]),
         ))
       else

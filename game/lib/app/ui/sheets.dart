@@ -11,6 +11,7 @@ import '../../core/model.dart';
 import '../../core/sim.dart';
 import '../../l10n/app_localizations.dart';
 import '../controller.dart';
+import 'vm/modal_vm.dart' show injuryEffectLine;
 import 'vm/pets_fixture.dart';
 import 'kit/kit.dart';
 
@@ -76,11 +77,11 @@ Widget _line(String a, String b, {Color c = K.cream}) => Padding(
       child: Row(children: [Expanded(child: Text(a, style: nunito(13, color: K.muted))), Text(b, style: baloo(14, color: c))]),
     );
 
-String _dur(double s) {
+String _dur(L10n t, double s) {
   final h = s ~/ 3600, m = (s % 3600) ~/ 60, sec = (s % 60).floor();
-  if (h > 0) return '${h}h ${m}m';
-  if (m > 0) return '${m}m ${sec}s';
-  return '${sec}s';
+  if (h > 0) return t.tuHM('$h', '$m');
+  if (m > 0) return t.tuMS('$m', '$sec');
+  return t.tuS('$sec');
 }
 
 /// The kit panel (rosewood, gold rim, title, ×) with any body, for the small sheets in info_sheets.dart.
@@ -108,9 +109,9 @@ Future<void> showInjuries(BuildContext context, GameController g) => _panel(cont
       final t = L10n.of(c);
       final qd = sim.stacks(InjuryType.qiDeviation), ii = sim.stacks(InjuryType.internalInjury);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (qd > 0) _line(t.injQiDeviation('$qd'), t.injQiDeviationEffect('$qd', '${qd * 5}'), c: K.qi1),
-        if (ii > 0) _line(t.injInternal('$ii'), t.injInternalEffect('$ii', '${ii * 5}'), c: K.hp1),
-        for (final i in s.injuries) _line(i.type == InjuryType.qiDeviation ? t.injQiDeviation('1') : t.injInternal('1'), _dur(i.remaining)),
+        if (qd > 0) _line(t.injQiDeviation('$qd'), injuryEffectLine(t, InjuryType.qiDeviation, qd), c: K.qi1),
+        if (ii > 0) _line(t.injInternal('$ii'), injuryEffectLine(t, InjuryType.internalInjury, ii), c: K.hp1),
+        for (final i in s.injuries) _line(i.type == InjuryType.qiDeviation ? t.injQiDeviation('1') : t.injInternal('1'), _dur(t, i.remaining)),
         const SizedBox(height: 10),
         _button(t.injUseMending('${sim.count('mending_pill')}'), sim.count('mending_pill') > 0
             ? () {
@@ -200,6 +201,6 @@ Future<void> showDebug(BuildContext context, GameController g) => _panel(context
             g.resetSave();
           }),
         ]),
-        Text('Played ${_dur(s.playSeconds)} · ${s.kills} kills · seed ${s.rng.s}', style: nunito(11, color: K.dim)),
+        Text('Played ${_dur(L10n.of(c), s.playSeconds)} · ${s.kills} kills · seed ${s.rng.s}', style: nunito(11, color: K.dim)),
       ]);
     });

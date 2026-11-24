@@ -227,7 +227,7 @@ class _F10BattleState extends State<F10Battle> {
     void go(Activity a, bool locked) => locked ? g.audio.sfx('ui_error') : g.setActivity(a);
     final med = sim.activeGround('meditate'), tr = sim.activeGround('train');
     final trainLocked = !sim.bodyUnlocked;
-    final where = '${vm.map.name} ${g.state.zone >= 3 ? '' : 'Z${g.state.zone + 1}'}'.trim();
+    final where = g.state.zone >= 3 ? vm.map.name : t.zoneChip(vm.map.name, '${g.state.zone + 1}');
     return ActivityTilesBar(
       active: TileKind.battle,
       battle: TileData(label: t.tileBattle, chip: vm.battleChip, onTap: () => g.audio.sfx('ui_tap'), semantics: t.tileBattleLabel(where)),

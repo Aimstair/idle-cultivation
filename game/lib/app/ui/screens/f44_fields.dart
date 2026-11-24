@@ -20,11 +20,11 @@ import 'play_common.dart';
 const _cols = [20.0, 143.0, 266.0], _rows = [118.0, 262.0, 406.0];
 
 /// "1h 12m", "18m", "40s" (the plot timers).
-String plotTime(double s) {
+String plotTime(L10n t, double s) {
   final v = s.ceil();
-  if (v >= 3600) return '${v ~/ 3600}h ${((v % 3600) ~/ 60).toString().padLeft(2, '0')}m';
-  if (v >= 60) return '${(v / 60).ceil()}m';
-  return '${math.max(0, v)}s';
+  if (v >= 3600) return t.tuHM('${v ~/ 3600}', ((v % 3600) ~/ 60).toString().padLeft(2, '0'));
+  if (v >= 60) return t.tuM('${(v / 60).ceil()}');
+  return t.tuS('${math.max(0, v)}');
 }
 
 /// The Pill Residue mark (header chip, Fertilize): a bowl of residue with two pill beads.
@@ -219,7 +219,7 @@ class _F44State extends State<F44Fields> {
         if (p.residue || p.core) {
           children.add(Positioned(right: mx, top: 22, child: _mark(K.vio1, K.vio2, K.vio3, const GlyphDef(fills: ['M5 10h14l-2 10H7z']))));
         }
-        children.add(_timerChip(plotTime(p.left)));
+        children.add(_timerChip(plotTime(t, p.left)));
       case 'empty':
         children.add(Positioned(left: 32, top: 16, child: SizedBox(width: 40, height: 40, child: Stack(children: [
           Container(decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x801A0804))),
@@ -255,7 +255,7 @@ class _F44State extends State<F44Fields> {
 
   String _plotLabel(L10n t, int i, String st, HerbDef? h) => switch (st) {
         'ready' => t.fdPlotReadyLabel('${i + 1}', items[h!.id]!.name),
-        'growing' => t.fdPlotGrowingLabel('${i + 1}', items[h!.id]!.name, plotTime(sim.fields.plots[i].left)),
+        'growing' => t.fdPlotGrowingLabel('${i + 1}', items[h!.id]!.name, plotTime(t, sim.fields.plots[i].left)),
         'empty' => t.fdPlotEmptyLabel('${i + 1}'),
         _ => t.fdPlotLockedLabel('${i + 1}', '${fieldPlots[i].level}', fmtNum(fieldPlots[i].price)),
       };
@@ -322,7 +322,7 @@ class _F44State extends State<F44Fields> {
         final soilWhy = sim.soilBlock(i);
         final adLeft = sim.adLeftToday('speedup');
         actionSheet(context, title: '${t.fdPlotN('${i + 1}')} · ${items[h.id]!.name}',
-            body: t.fdPlotBody(plotTime(p.left), soils[p.soil].name), actions: [
+            body: t.fdPlotBody(plotTime(t, p.left), soils[p.soil].name), actions: [
           if (!p.tended) SheetAction(t.fdTend, () => g.act((sm) => sm.tend(i), sfx: 'ui_confirm'), note: t.fdTendNote),
           if (!p.core) SheetAction(t.fdBuryCore, core == null ? null : () => g.act((sm) => sm.fertilizeCore(i), sfx: 'ui_confirm'),
               note: core == null ? t.fdCoreNeed('${h.tier}') : t.fdCoreNote(petMaterialName(core))),

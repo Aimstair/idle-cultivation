@@ -86,7 +86,7 @@ class F69Unlock extends StatelessWidget {
           if (others.isNotEmpty) ...[
             Positioned(left: 30, top: 392 - shift, child: Lbl(t.unAlso(u.at), drop: false)),
             Positioned(left: 28, right: 28, top: 410 - shift, child: Wrap(spacing: 5, runSpacing: 5, children: [
-              for (final o in others) _uchip(unlockIcon(o.id), unlockChip(o)),
+              for (final o in others) _uchip(unlockIcon(o.id), unlockChip(t, o)),
             ])),
           ],
         ]))),

@@ -244,7 +244,8 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
     final d = eq == null ? null : vm.swordDmg(it) - vm.swordDmg(eq);
     final short = sim.pavilionShort(o);
     final s = g.state;
-    final where = '${maps[s.mapIdx.clamp(0, maps.length - 1)].name} ${s.zone >= 3 ? t.chBossWord : 'Z${s.zone + 1}'}';
+    final mapName = maps[s.mapIdx.clamp(0, maps.length - 1)].name;
+    final where = s.zone >= 3 ? t.bossChip(mapName) : t.zoneChip(mapName, '${s.zone + 1}');
     return KitCard(child: Stack(clipBehavior: Clip.none, children: [
       if (it.rarity.index >= Rarity.earth.index)
         const Positioned(left: -10, top: -8, child: IgnorePointer(child: RadialGlow(width: 84, height: 84, colors: [Color(0x8CFFE08A), Color(0x00FFE08A)]))),

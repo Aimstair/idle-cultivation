@@ -7,6 +7,7 @@
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data.dart' show dungeonWaves;
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
@@ -85,7 +86,7 @@ class F18DungeonClear extends StatelessWidget {
             ])),
             // how the stars were earned
             Positioned(left: 30, width: 330, top: 372, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              _stat(r.waves > 10 ? t.dnWavesBoss('10') : t.dnWavesOf('${r.waves}', '10'), t.dnWaves, K.jadeBar1),
+              _stat(r.waves > dungeonWaves ? t.dnWavesBoss('$dungeonWaves') : t.dnWavesOf('${r.waves}', '$dungeonWaves'), t.dnWaves, K.jadeBar1),
               _stat(r.time, t.dnUnder90, K.goldEdge),
               _stat(r.hp, t.dnOverHalf, K.hp1),
             ])),

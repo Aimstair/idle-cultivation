@@ -30,7 +30,7 @@ class F58Event extends StatelessWidget {
         final sim = g.sim;
         final ev = g.state.ev;
         final active = sim.eventActive;
-        final left = fmtLeft(sim.eventMsLeft, pad: true);
+        final left = fmtLeft(t, sim.eventMsLeft, pad: true);
         return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: eventBackdrop(dim: const Color(0x9E340A0E))),
 
@@ -72,10 +72,10 @@ class F58Event extends StatelessWidget {
               evPill(t.evShopCost(fmtInt(eventShopItem('founder').lanterns)), icon: lanternIcon(13))),
           _ex(context, t, 12, 282, 'dawn_sect', t.evExAuraName, t.evExAuraDesc,
               KitImage(Art.ui('screens/aura_dawn'), width: 52, height: 52, dropShadow: const Offset(0, 2), dropColor: K.shadow50),
-              evPill(t.evWheelSure, icon: tokenIcon(13), tone: PillTone.jade), glow: 1),
+              evPill(t.evWheelSure('${wheelMilestones[2]}'), icon: tokenIcon(13), tone: PillTone.jade), glow: 1),
           _ex(context, t, 201, 282, 'firework', t.evExTrailName, t.evExTrailDesc,
               KitImage(Art.ui('screens/trail_firework'), width: 54, height: 54, dropShadow: const Offset(0, 2), dropColor: K.shadow50),
-              evPill(t.evWheelSure2, icon: tokenIcon(13), tone: PillTone.jade), spark2: true),
+              evPill(t.evWheelSure2('${wheelMilestones[2]}', '${wheelMilestones[3]}'), icon: tokenIcon(13), tone: PillTone.jade), spark2: true),
 
           // earn Lanterns today
           Positioned(left: 12, top: 414, child: _earn(t, sim, ev)),
@@ -97,7 +97,7 @@ class F58Event extends StatelessWidget {
             Positioned(left: 26, top: 2, width: 310, child: RichLine(t.evEndRules(left), style: nunito(10.5, color: K.muted, height: 1.25),
                 colors: const {'g': K.goldEdge})),
             Positioned(left: 3, top: 33, child: KitImage(Art.ui('kit/map/lock_badge'), width: 16, height: 16)),
-            Positioned(left: 26, top: 35, width: sim.topUpOpen ? 230 : 310, child: Text(t.evTopUpRule,
+            Positioned(left: 26, top: 35, width: sim.topUpOpen ? 230 : 310, child: Text(t.evTopUpRule('$topUpLastDays', '$topUpJade', '$topUpLanterns', '$topUpPerDay'),
                 style: nunito(10, color: K.tanDim2, height: 1.25).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
             if (sim.topUpOpen && paidSpinsAllowed(CosmActions.region))
               Positioned(right: -2, top: 30, child: BtnBox(tone: BtnTone.gold, width: 92, height: 30, side: 12,

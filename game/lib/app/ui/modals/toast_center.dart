@@ -219,7 +219,23 @@ class ToastCenter {
 }
 
 
-/// Gains from a reward map (core keys: stones, jade, qi, insight, karma, or an item id).
+/// The screen-reader line of a gain ("+1.2K Spirit Stones"): [label] is gainsOf's '@stones' / '@jade' /
+/// '@qi' / '@insight' / '@karma' / `@item:<id>`, resolved in the player's language when it is read.
+String gainLabel(L10n t, String amount, String label) {
+  final n = amount.startsWith('+') ? amount.substring(1) : amount;
+  return switch (label) {
+    '@stones' => t.shStonesGained(n),
+    '@jade' => t.shJadeGained(n),
+    '@qi' => t.nePlusQi(n),
+    '@insight' => t.gnInsight(n),
+    '@karma' => t.gnKarma(n),
+    _ when label.startsWith('@item:') => t.gnItem(n, items[label.substring(6)]?.name ?? label.substring(6)),
+    _ => label,
+  };
+}
+
+/// Gains from a reward map (core keys: stones, jade, qi, insight, karma, or an item id); the label is a
+/// language-free tag ([gainLabel]).
 List<({String icon, String amount, String label, String? target, Color color})> gainsOf(Map<String, num> m) {
   String art(String p) => Art.ui(p);
   final out = <({String icon, String amount, String label, String? target, Color color})>[];
@@ -228,18 +244,18 @@ List<({String icon, String amount, String label, String? target, Color color})> 
     final n = '+${fmtGain(v.toDouble())}';
     switch (k) {
       case 'stones':
-        out.add((icon: art('hub/cur_stone'), amount: n, label: '$n Spirit Stones', target: 'stones', color: const Color(0xFFFFF3D6)));
+        out.add((icon: art('hub/cur_stone'), amount: n, label: '@stones', target: 'stones', color: const Color(0xFFFFF3D6)));
       case 'jade':
-        out.add((icon: art('hub/cur_jade'), amount: n, label: '$n Jade', target: 'jade', color: const Color(0xFFB8FFE0)));
+        out.add((icon: art('hub/cur_jade'), amount: n, label: '@jade', target: 'jade', color: const Color(0xFFB8FFE0)));
       case 'qi':
-        out.add((icon: art('hub/cap_qi'), amount: n, label: '$n Qi', target: 'qi', color: const Color(0xFF9AF6FF)));
+        out.add((icon: art('hub/cap_qi'), amount: n, label: '@qi', target: 'qi', color: const Color(0xFF9AF6FF)));
       case 'insight':
-        out.add((icon: art('items/pills/pill_insight'), amount: n, label: '$n Insight', target: null, color: const Color(0xFFE6DCFF)));
+        out.add((icon: art('items/pills/pill_insight'), amount: n, label: '@insight', target: null, color: const Color(0xFFE6DCFF)));
       case 'karma':
-        out.add((icon: art('hub/rebirth'), amount: n, label: '$n Karma', target: null, color: const Color(0xFFFFE7A0)));
+        out.add((icon: art('hub/rebirth'), amount: n, label: '@karma', target: null, color: const Color(0xFFFFE7A0)));
       default:
         final d = items[k];
-        if (d != null) out.add((icon: art(d.icon), amount: n, label: '$n ${d.name}', target: null, color: const Color(0xFFFFF3D6)));
+        if (d != null) out.add((icon: art(d.icon), amount: n, label: '@item:$k', target: null, color: const Color(0xFFFFF3D6)));
     }
   });
   return out;

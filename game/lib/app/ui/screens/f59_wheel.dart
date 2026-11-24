@@ -142,9 +142,9 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
             const Seal('保证', size: 24, fontSize: 8.5, angle: -8),
             const SizedBox(width: 6),
             Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              St.thin(t.whGuarantee, size: 12),
+              St.thin(t.whGuarantee('${wheelMilestones[2]}'), size: 12),
               const SizedBox(height: 1),
-              Text(t.whGuaranteeLine(fmtInt2(50 * wheelJadePerSpin)), maxLines: 1, style: nunito(9.5, color: K.tanDim2, height: 1.1)),
+              Text(t.whGuaranteeLine(fmtInt2(wheelMilestones[2] * wheelJadePerSpin)), maxLines: 1, style: nunito(9.5, color: K.tanDim2, height: 1.1)),
             ])),
           ]))),
 
@@ -256,10 +256,10 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
         onTap: m == 50 && !done(50) ? () {
           final next = ev.chase == 'dawn_sect' ? 'firework' : 'dawn_sect';
           g.act((s) => s.setWheelChase(next), sfx: 'ui_tap');
-          CosmActions.row(g, t.whChoiceSet(cosmeticName(t, next)));
+          CosmActions.row(g, t.whChoiceSet('${wheelMilestones[2]}', cosmeticName(t, next)));
           g.save();
         } : null,
-        semantics: m == 50 ? t.whChoiceLabel(cosmeticName(t, ev.chase)) : '$m',
+        semantics: m == 50 ? t.whChoiceLabel('${wheelMilestones[2]}', cosmeticName(t, ev.chase)) : '$m',
         child: Container(width: size, height: size, alignment: Alignment.center,
             decoration: BoxDecoration(shape: BoxShape.circle, gradient: grad, border: Border.all(color: K.rose, width: 2),
                 boxShadow: [const BoxShadow(color: K.shadow, offset: Offset(0, 2)), if (big && !isDone) const BoxShadow(color: Color(0x99FFD45A), blurRadius: 10)]),

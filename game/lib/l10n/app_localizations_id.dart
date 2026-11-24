@@ -62,8 +62,9 @@ class L10nId extends L10n {
   String get lcTip3 => 'Kalah mereset zona ke 0/20. Mundur menjaga progresmu.';
 
   @override
-  String get lcTip4 =>
-      'Saat jauh dari game, kau tetap berkultivasi hingga 8 jam.';
+  String lcTip4(String h, String cave) {
+    return 'Saat jauh dari game, kau tetap berkultivasi hingga $h jam ($cave jam dengan Gua Abadi).';
+  }
 
   @override
   String get lcTip5 =>
@@ -2038,8 +2039,8 @@ class L10nId extends L10n {
   String get shMonthlyTitle => 'Kartu Giok Bulanan';
 
   @override
-  String shMonthlyDesc(String n, String total) {
-    return '$n Giok tiap hari login, diperbarui bulanan.\n$total Giok sebulan · <c>+10% Qi</c> selama aktif.';
+  String shMonthlyDesc(String n, String total, String pct) {
+    return '$n Giok tiap hari login, diperbarui bulanan.\n$total Giok sebulan · <c>+$pct% Qi</c> selama aktif.';
   }
 
   @override
@@ -2071,14 +2072,16 @@ class L10nId extends L10n {
   String get shStarterName => 'Paket Pemula';
 
   @override
-  String get shStarterDesc => 'Set perlengkapan Roh · 3 pil Qi · 300 Giok';
+  String shStarterDesc(String pills, String jade) {
+    return 'Set perlengkapan Roh · $pills pil Qi · $jade Giok';
+  }
 
   @override
   String get shCaveName => 'Gua Abadi';
 
   @override
-  String shCaveDesc(String h) {
-    return 'Offline 8 jam → <j>$h</j> · +1 pekerja · selamanya';
+  String shCaveDesc(String base, String h) {
+    return 'Offline $base → <j>$h</j> · +1 pekerja · selamanya';
   }
 
   @override
@@ -2226,7 +2229,9 @@ class L10nId extends L10n {
   String get shKarmaDesc => 'Reset semua perk Karma';
 
   @override
-  String get shKarmaLim => 'Pertama gratis · lalu 200 Giok';
+  String shKarmaLim(String n) {
+    return 'Pertama gratis · lalu $n Giok';
+  }
 
   @override
   String get shComing => 'Segera';
@@ -2265,7 +2270,9 @@ class L10nId extends L10n {
   String get shAdSkipTitle => 'Giok ganti iklan';
 
   @override
-  String get shAdSkipDesc => 'Lewati iklan berhadiah apa pun (percepat: 10)';
+  String shAdSkipDesc(String n) {
+    return 'Lewati iklan berhadiah apa pun (percepat: $n)';
+  }
 
   @override
   String get shSameCap => 'batas sama dengan iklan';
@@ -2274,8 +2281,9 @@ class L10nId extends L10n {
   String get shSecBoosts => 'Boost';
 
   @override
-  String get shHintBoosts =>
-      'masing-masing 1 jam, tumpuk hingga 6 jam · 3 sehari, dibagi dengan iklan';
+  String shHintBoosts(String h, String max, String n) {
+    return 'masing-masing $h, tumpuk hingga $max · $n sehari, dibagi dengan iklan';
+  }
 
   @override
   String get shQiSurge => 'Lonjakan Qi';
@@ -2308,7 +2316,9 @@ class L10nId extends L10n {
   String get shHintInstant => 'tanpa batas · pilih timer setelahnya';
 
   @override
-  String get shSpeedTitle => 'Percepat −30 mnt';
+  String shSpeedTitle(String min) {
+    return 'Percepat −$min mnt';
+  }
 
   @override
   String get shSpeedDesc => 'tugas pekerja';
@@ -2320,13 +2330,17 @@ class L10nId extends L10n {
   String get shFinishTitle => 'Selesaikan kini';
 
   @override
-  String get shFinishDesc => '10 per sisa 30 mnt';
+  String shFinishDesc(String n, String min) {
+    return '$n per sisa $min mnt';
+  }
 
   @override
   String get shCureTitle => 'Obati luka';
 
   @override
-  String get shCureDesc => 'atau tunggu 5 mnt';
+  String shCureDesc(String min) {
+    return 'atau tunggu $min mnt';
+  }
 
   @override
   String get shJadeFooter =>
@@ -7243,8 +7257,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String injQiDeviationEffect(String n, String pct) {
-    return 'Laju Qi ×0.8^$n · ATK −$pct%';
+  String injQiDeviationEffect(String mult, String pct) {
+    return 'Laju Qi ×$mult · ATK −$pct%';
   }
 
   @override
@@ -7253,8 +7267,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String injInternalEffect(String n, String pct) {
-    return 'Tempaan ×0.8^$n · DEF −$pct%';
+  String injInternalEffect(String mult, String pct) {
+    return 'Tempaan ×$mult · DEF −$pct%';
   }
 
   @override
@@ -7271,7 +7285,9 @@ class L10nId extends L10n {
   }
 
   @override
-  String get boostFull => 'Sudah tertumpuk 6 jam';
+  String boostFull(String max) {
+    return 'Sudah tertumpuk $max';
+  }
 
   @override
   String get cosTitle => 'Kosmetik';
@@ -7441,10 +7457,14 @@ class L10nId extends L10n {
   }
 
   @override
-  String get evWheelSure => 'Roda · pasti di putaran 50';
+  String evWheelSure(String n) {
+    return 'Roda · pasti di putaran $n';
+  }
 
   @override
-  String get evWheelSure2 => 'Roda · putaran 50 atau 100';
+  String evWheelSure2(String a, String b) {
+    return 'Roda · putaran $a atau $b';
+  }
 
   @override
   String get evOwned => 'Dimiliki';
@@ -7555,8 +7575,9 @@ class L10nId extends L10n {
   }
 
   @override
-  String get evTopUpRule =>
-      'Hanya 3 hari terakhir: 20 Giok → 100 Lentera, maks 5 sehari.';
+  String evTopUpRule(String days, String jade, String lanterns, String n) {
+    return 'Hanya $days hari terakhir: $jade Giok → $lanterns Lentera, maks $n sehari.';
+  }
 
   @override
   String evTopUpLabel(int jade, int lanterns) {
@@ -7564,7 +7585,9 @@ class L10nId extends L10n {
   }
 
   @override
-  String get evTopUpLocked => 'Isi ulang: 3 hari terakhir';
+  String evTopUpLocked(String days) {
+    return 'Isi ulang: $days hari terakhir';
+  }
 
   @override
   String get evFooter =>
@@ -7591,7 +7614,9 @@ class L10nId extends L10n {
   }
 
   @override
-  String get shPer30m => ' / 30 m';
+  String shPer30m(String min) {
+    return ' / $min m';
+  }
 
   @override
   String get skNote =>
@@ -7712,7 +7737,9 @@ class L10nId extends L10n {
       'Tak ada putaran Giok di wilayahmu: hanya token gratis';
 
   @override
-  String get whCapped => '30 putaran Giok hari ini: kembali besok';
+  String whCapped(String n) {
+    return '$n putaran Giok hari ini: kembali besok';
+  }
 
   @override
   String get whMilestones => 'Tonggak';
@@ -7763,13 +7790,13 @@ class L10nId extends L10n {
   }
 
   @override
-  String whChoiceLabel(String name) {
-    return 'Putaran 50 memberi $name; ketuk untuk ganti';
+  String whChoiceLabel(String spin, String name) {
+    return 'Putaran $spin memberi $name; ketuk untuk ganti';
   }
 
   @override
-  String whChoiceSet(String name) {
-    return 'Putaran 50 akan memberi $name';
+  String whChoiceSet(String spin, String name) {
+    return 'Putaran $spin akan memberi $name';
   }
 
   @override
@@ -7779,7 +7806,9 @@ class L10nId extends L10n {
   String get whOddsTitle => 'Peluang · tiap hadiah';
 
   @override
-  String get whGuarantee => 'Pasti di putaran 50';
+  String whGuarantee(String n) {
+    return 'Pasti di putaran $n';
+  }
 
   @override
   String whGuaranteeLine(String n) {
@@ -8293,8 +8322,15 @@ class L10nId extends L10n {
       'Daki: bertarung otomatis lantai demi lantai hingga kalah pertama';
 
   @override
-  String twFooter(String f) {
-    return 'Tiap lantai ke-10 memulihkan 30% HP dan Qi · kalah memberi Luka Dalam (5 mnt) · tuntas pertama lantai $f: 30 Giok + Batu Pemurni ×5';
+  String twFooter(
+    String every,
+    String pct,
+    String min,
+    String f,
+    String jade,
+    String n,
+  ) {
+    return 'Tiap lantai ke-$every memulihkan $pct% HP dan Qi · kalah memberi Luka Dalam ($min mnt) · tuntas pertama lantai $f: $jade Giok + Batu Pemurni ×$n';
   }
 
   @override
@@ -9360,8 +9396,8 @@ class L10nId extends L10n {
   String get btPillGreaterHeal => 'Penyembuh Agung\n+60% HP';
 
   @override
-  String btFailChip(String name, String n) {
-    return '$name ×$n · bertahan 5 mnt';
+  String btFailChip(String name, String n, String min) {
+    return '$name ×$n · bertahan $min mnt';
   }
 
   @override
@@ -9988,4 +10024,111 @@ class L10nId extends L10n {
 
   @override
   String get shHintOther => 'tetap di tiap lahir ulang';
+
+  @override
+  String tuD(String n) {
+    return '${n}h';
+  }
+
+  @override
+  String tuH(String n) {
+    return '${n}j';
+  }
+
+  @override
+  String tuM(String n) {
+    return '${n}m';
+  }
+
+  @override
+  String tuS(String n) {
+    return '${n}d';
+  }
+
+  @override
+  String tuSec(String n) {
+    return '$n dtk';
+  }
+
+  @override
+  String tuDH(String d, String h) {
+    return '${d}h ${h}j';
+  }
+
+  @override
+  String tuHM(String h, String m) {
+    return '${h}j ${m}m';
+  }
+
+  @override
+  String tuMS(String m, String s) {
+    return '${m}m ${s}d';
+  }
+
+  @override
+  String ucLoadouts(String n) {
+    return 'Loadout ×$n';
+  }
+
+  @override
+  String ucArtSlot(String n) {
+    return 'Slot seni $n';
+  }
+
+  @override
+  String get ucWorker2 => 'Pekerja ke-2';
+
+  @override
+  String get ucWorker3 => 'Slot pekerja ke-3';
+
+  @override
+  String get ucPavilion => 'Stok Paviliun';
+
+  @override
+  String ucPetSlot(String n) {
+    return 'Slot pet $n';
+  }
+
+  @override
+  String ucMethodSlot(String n) {
+    return 'Slot metode $n';
+  }
+
+  @override
+  String get ucReforge2 => 'Tempa Ulang II';
+
+  @override
+  String mpRealmRange(String a, String b) {
+    return '$a hingga $b';
+  }
+
+  @override
+  String lfLifeBeginsDetail(String qi, String body) {
+    return 'Laju Qi $qi · Tubuh $body';
+  }
+
+  @override
+  String dnSurgeOf(String elem) {
+    return 'Lonjakan $elem';
+  }
+
+  @override
+  String dnHpPct(String pct) {
+    return '$pct% HP';
+  }
+
+  @override
+  String gnInsight(String n) {
+    return '+$n Pencerahan';
+  }
+
+  @override
+  String gnKarma(String n) {
+    return '+$n Karma';
+  }
+
+  @override
+  String gnItem(String n, String name) {
+    return '+$n $name';
+  }
 }

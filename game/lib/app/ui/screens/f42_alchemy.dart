@@ -130,7 +130,7 @@ class _F42AlchemyState extends State<F42Alchemy> {
             Positioned(right: 14, top: 104, width: 72, child: Pressable(
               sink: 0,
               semantics: brewing == null ? t.lfFurnaceIdle
-                  : t.lfBrewingLabel(alchemyRecipes[brewing.id]!.name, '${brewing.done}', '${brewing.target ?? '∞'}', fmtClock(v!.actionLeft ?? 0)),
+                  : t.lfBrewingLabel(alchemyRecipes[brewing.id]!.name, '${brewing.done}', '${brewing.target ?? '∞'}', fmtClock(t, v!.actionLeft ?? 0)),
               onTap: () => setState(() => _sel = brewing?.id ?? _sel),
               child: Column(children: [
                 ProgressRing(size: 62, disc: 26, r: 23.5, w: 4.5, color: K.lac1,
@@ -138,7 +138,7 @@ class _F42AlchemyState extends State<F42Alchemy> {
                     child: brewing == null ? null : KitImage(Art.ui(itemIcon(brewing.id) ?? ''), width: 30, height: 30)),
                 const SizedBox(height: 3),
                 St.thin(brewing == null ? t.lfIdle
-                    : '${brewing.target == null ? '${brewing.done}' : '${brewing.done} / ${brewing.target}'} · ${fmtClock(v!.actionLeft ?? 0)}',
+                    : '${brewing.target == null ? '${brewing.done}' : '${brewing.done} / ${brewing.target}'} · ${fmtClock(t, v!.actionLeft ?? 0)}',
                     size: 11, color: K.hpText),
               ]),
             )),

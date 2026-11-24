@@ -521,7 +521,7 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
     final lblText = roll ? t.btRollFailLbl : r.body ? t.btFailHpLbl : t.btFailQiLbl;
     final title = roll ? t.btRollFailTitle : r.body ? t.btFailHpTitle : t.btFailQiTitle;
     final line = roll ? t.btRollFailLine : r.body ? t.btFailHpLine : t.btFailQiLine;
-    final chip = roll ? t.btRollFailChip : t.btFailChip(r.body ? t.btFailHpTitle : t.btFailQiTitle, '${sim.stacks(injury)}');
+    final chip = roll ? t.btRollFailChip : t.btFailChip(r.body ? t.btFailHpTitle : t.btFailQiTitle, '${sim.stacks(injury)}', '${(injuryStackSeconds / 60).round()}');
     return [
       if (!roll) Positioned(left: 195 - 180, top: 397 - 180, child: IgnorePointer(child: CustomPaint(size: const Size(360, 360), painter: _CracksPainter((e / .35).clamp(0.0, 1.0))))),
       Positioned(left: 195 - 34, top: 70, child: Opacity(opacity: ((e - .2) / .5).clamp(0.0, 1.0), child: Transform.scale(

@@ -487,7 +487,7 @@ extension SimCosmetics on Sim {
   int? finishNowCost(int slot) {
     final left = finishNowSeconds(slot);
     if (left == null) return null;
-    return math.max(1, (left / 1800).ceil()) * finishNowJadePer30;
+    return math.max(1, (left / finishNowStepSeconds).ceil()) * finishNowJadePer30;
   }
 
   bool finishNow(int slot) {
