@@ -163,7 +163,7 @@ class F41Mining extends StatelessWidget {
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             FitRow(children: [St(n.name, size: 15), const SizedBox(width: 6), mini(t.lfNodeLevel('${n.level}'))]),
             const SizedBox(height: 1),
-            RichLineLite(t.lfSwingLine(fmtSecs(n.seconds), fmtSecs(sim.miningActionSeconds(n)), sim.pickaxeDef.name),
+            RichLineLite(t.lfSwingLine(fmtSecs(t, n.seconds), fmtSecs(t, sim.miningActionSeconds(n)), sim.pickaxeDef.name),
                 style: nunito(9.5, color: K.muted, height: 1.25), maxLines: 1),
             const SizedBox(height: 1),
             St.thin(t.lfOrePerHour(fmtNum(r.perHour), itemName(n.ore)), size: 12.5, color: K.jadeBar1),
@@ -177,7 +177,7 @@ class F41Mining extends StatelessWidget {
             ]),
           ])),
           ProgressRing(size: 54, disc: 22, r: 20, w: 4.5, value: prog, color: K.gold2,
-              child: St.thin(job == null ? '—' : fmtClock(left), size: 12, color: K.goldEdge)),
+              child: St.thin(job == null ? '—' : fmtClock(t, left), size: 12, color: K.goldEdge)),
         ]),
         const SizedBox(height: 5),
         Row(children: [
@@ -209,8 +209,8 @@ class F41Mining extends StatelessWidget {
     final rareName = n.rareIsStones ? t.lfStonesN('${n.rareCount}') : itemName(n.rareItem!);
     final oreName = items[n.ore]?.name ?? n.ore;
     final meta = open
-        ? t.lfNodeMetaOpen('${n.level}', fmtSecs(n.seconds), fmtNum(n.xp), rareName, fmtPct1(n.rareChance))
-        : t.lfNodeMetaLocked(oreName, fmtSecs(n.seconds), fmtNum(n.xp));
+        ? t.lfNodeMetaOpen('${n.level}', fmtSecs(t, n.seconds), fmtNum(n.xp), rareName, fmtPct1(n.rareChance))
+        : t.lfNodeMetaLocked(oreName, fmtSecs(t, n.seconds), fmtNum(n.xp));
     final perHour = sim.jobRates(Job('mining', n.id)).perHour;
     Widget icon = SizedBox(width: 28, height: 28, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: KitImage(rarityFrame(open ? _nodeFrame(n) : SlotRarity.mortal))),
@@ -242,7 +242,7 @@ class F41Mining extends StatelessWidget {
     ]);
     return Pressable(
       sink: 0,
-      semantics: open ? t.lfNodeLabel(n.name, '${n.level}', fmtSecs(n.seconds), fmtNum(perHour), oreName) : t.lfNodeLockedLabel(n.name, '${n.level}'),
+      semantics: open ? t.lfNodeLabel(n.name, '${n.level}', fmtSecs(t, n.seconds), fmtNum(perHour), oreName) : t.lfNodeLockedLabel(n.name, '${n.level}'),
       onTap: () {
         if (!open) return lifeToast(g, sim.jobBlockReason(Job('mining', n.id)) ?? t.lfMiningLevel('${n.level}'));
         if (now) return;
@@ -281,9 +281,9 @@ class F41Mining extends StatelessWidget {
 }
 
 /// "30 s", "27.6 s", "1 min".
-String fmtSecs(double s) {
+String fmtSecs(L10n t, double s) {
   final r = (s * 10).round() / 10;
-  return '${r == r.roundToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(1)} s';
+  return t.tuSec(r == r.roundToDouble() ? r.toStringAsFixed(0) : r.toStringAsFixed(1));
 }
 
 /// "1.5%", "2%".

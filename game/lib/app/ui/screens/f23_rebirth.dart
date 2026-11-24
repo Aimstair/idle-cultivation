@@ -92,7 +92,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
     final j = _jack;
     if (j == null || !mounted) return;
     final t = L10n.of(context);
-    g.act((sm) => sm.notice('levelUp', t.lfLifeBeginsToast('${j.life}'), {'detail': 'Qi rate ${fmtMult(j.qiTo)} · Body ${fmtMult(j.bodyTo)}'}));
+    g.act((sm) => sm.notice('levelUp', t.lfLifeBeginsToast('${j.life}'), {'detail': t.lfLifeBeginsDetail(fmtMult(j.qiTo), fmtMult(j.bodyTo))}));
     GoRouter.of(context).go('/');
   }
 

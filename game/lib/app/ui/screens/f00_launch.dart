@@ -23,6 +23,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import '../../../core/data.dart' show offlineCapSeconds, caveOfflineCapSeconds;
 import '../../../core/model.dart' show Activity;
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
@@ -368,7 +369,7 @@ class _F00LaunchState extends State<F00Launch> with TickerProviderStateMixin {
         0 => t.lcTip1,
         1 => t.lcTip2,
         2 => t.lcTip3,
-        3 => t.lcTip4,
+        3 => t.lcTip4('${(offlineCapSeconds / 3600).round()}', '${(caveOfflineCapSeconds / 3600).round()}'),
         4 => t.lcTip5,
         5 => t.lcTip6,
         6 => t.lcTip7,

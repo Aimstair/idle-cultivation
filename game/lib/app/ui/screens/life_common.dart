@@ -76,9 +76,9 @@ void lifeToast(GameController g, String text, {String sfx = 'ui_error', String? 
     g.act((sm) => sm.notice('info', text, {'tone': tone ?? (sfx == 'ui_error' ? 'error' : null), 'gains': ?gains}), sfx: sfx);
 
 /// "17 s" under a minute, else "5:12" (the action rings).
-String fmtClock(double s) {
+String fmtClock(L10n t, double s) {
   final v = s.isFinite ? s.ceil().clamp(0, 359999) : 0;
-  if (v < 60) return '$v s';
+  if (v < 60) return t.tuSec('$v');
   if (v < 3600) return '${v ~/ 60}:${(v % 60).toString().padLeft(2, '0')}';
   return '${v ~/ 3600}:${((v % 3600) ~/ 60).toString().padLeft(2, '0')}:${(v % 60).toString().padLeft(2, '0')}';
 }

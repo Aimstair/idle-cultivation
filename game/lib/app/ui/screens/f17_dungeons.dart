@@ -122,7 +122,7 @@ class _F17State extends State<F17Dungeons> {
             Text.rich(TextSpan(style: nunito(10.5, color: K.muted, height: 1.1), children: m.id == 'surge'
                 ? [
                     TextSpan(text: '${t.dnSurgeMonsters(elemName(vm))} '),
-                    TextSpan(text: t.dnPlusAtk('30'), style: const TextStyle(color: K.hp1, fontWeight: FontWeight.w800)),
+                    TextSpan(text: t.dnPlusAtk('${((m.atk - 1) * 100).round()}'), style: const TextStyle(color: K.hp1, fontWeight: FontWeight.w800)),
                     const TextSpan(text: ' · '),
                     TextSpan(text: m.bonus, style: const TextStyle(color: K.jadeBar1, fontWeight: FontWeight.w800)),
                     TextSpan(text: ' ${t.dnSweepsToo}'),

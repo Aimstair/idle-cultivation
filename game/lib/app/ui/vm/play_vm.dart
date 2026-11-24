@@ -81,7 +81,7 @@ class PlayVm {
   /// FREE on Shop: the Daily Chest can be opened now (F50).
   bool get shopFree => fx?.shopFree ?? sim.adBlockReason('daily_chest') == null;
   /// The running event's countdown (F58; sim/cosmetics.dart).
-  String? get eventChip => fx?.eventChip ?? (sim.eventActive ? fmtLeft(sim.eventMsLeft) : null);
+  String? get eventChip => fx?.eventChip ?? (sim.eventActive ? fmtLeft(t, sim.eventMsLeft) : null);
   /// The launch event's lanterns hang on the Hub while the event runs (13-Sect-Events §2).
   bool get eventLanterns => sim.hubLanterns;
   /// The Starter rail icon stays until the pack is bought (F52); no offers in the first 10 minutes of
@@ -262,7 +262,7 @@ class PlayVm {
     return s.zone >= 3 ? t.bossChip(short) : t.zoneChip(short, '${s.zone + 1}');
   }
 
-  String get battleWhere => '${_map.name} ${s.zone >= 3 ? '' : 'Z${s.zone + 1}'}'.trim();
+  String get battleWhere => s.zone >= 3 ? _map.name : t.zoneChip(_map.name, '${s.zone + 1}');
   bool get battleLocked => !sim.battleUnlocked;
   bool get trainLocked => !sim.bodyUnlocked;
   String get trainLockChip => t.realmShort(realmAbbr(1), '1');

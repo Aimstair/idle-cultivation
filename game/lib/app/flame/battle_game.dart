@@ -386,15 +386,6 @@ class BattleGame extends FlameGame implements AmbientHost {
     return v.round().toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},');
   }
 
-  String _statusLabel(String? st) => switch (st) {
-        'slow' => 'Slow',
-        'stun' => 'Stun',
-        'bleed' => 'Bleed',
-        'freeze' => 'Freeze',
-        'poison' => 'Poison',
-        _ => '',
-      };
-
   void _on(SimEvent ev) {
     if (!isLoaded) return;
     final d = ev.d;
@@ -457,7 +448,7 @@ class BattleGame extends FlameGame implements AmbientHost {
           callout(text.bossSkill(bossSkillLabel(name), null), '凶', 300, 190, threat: true);
         } else {
           final st = d['status'] as String?;
-          callout(text.bossSkill(bossSkillLabel(name), st == null ? null : _statusLabel(st)), '凶', 300, 190, threat: true);
+          callout(text.bossSkill(bossSkillLabel(name), st == null ? null : text.statusName(st)), '凶', 300, 190, threat: true);
           _flash.flash(.18);
           hero.hurt();
         }

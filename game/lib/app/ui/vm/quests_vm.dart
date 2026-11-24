@@ -20,12 +20,12 @@ class RewardSlot {
 }
 
 /// "6h 12m", "6d 11h", "29d", "45m".
-String fmtQuestLeft(double seconds) {
+String fmtQuestLeft(L10n t, double seconds) {
   final s = seconds.round();
   final d = s ~/ 86400, h = (s % 86400) ~/ 3600, m = (s % 3600) ~/ 60;
-  if (d > 0) return h > 0 ? '${d}d ${h}h' : '${d}d';
-  if (h > 0) return '${h}h ${m}m';
-  return '${m < 1 ? 1 : m}m';
+  if (d > 0) return h > 0 ? t.tuDH('$d', '$h') : t.tuD('$d');
+  if (h > 0) return t.tuHM('$h', '$m');
+  return t.tuM('${m < 1 ? 1 : m}');
 }
 
 /// Reward counts as the boards write them: 10, 2.5K, 5K, 1.2M.
@@ -165,7 +165,7 @@ class QuestsVm {
       case 'insight':
         return RewardSlot(SlotRarity.spirit, 'items/pills/pill_insight', n, t.mlInsight(n));
       case 'temper10m':
-        return RewardSlot(SlotRarity.spirit, 'kit/rarity/stat_tempering', '${(v / 60).round()}m', t.mlTemper);
+        return RewardSlot(SlotRarity.spirit, 'kit/rarity/stat_tempering', t.tuM('${(v / 60).round()}'), t.mlTemper);
       case 'karma':
         return RewardSlot(SlotRarity.heaven, 'hub/rebirth', n, t.mlKarma(n));
       case 'gear_earth':
@@ -197,7 +197,7 @@ class QuestsVm {
   String rewardShort(Map<String, double> m) {
     if (m.isEmpty) return '';
     final e = m.entries.first;
-    return e.key == 'jade' ? '+${fmtNum(e.value)} Jade' : '+${fmtNum(e.value)}';
+    return e.key == 'jade' ? t.shJadeGained(fmtNum(e.value)) : '+${fmtNum(e.value)}';
   }
 
   String grantText(QuestGrant gr) => [for (final x in slots(gr.items, stoneIcon: 'hub/cur_stone')) '${x.name}${x.name.contains('×') ? '' : ' ×${x.count}'}']
@@ -304,7 +304,7 @@ String questToastLine(GameController g, L10n t, Map<String, dynamic> q) {
       return '${vm.dailyName(x.id, x.target)} · <g>${vm.rewardShort(x.reward)}</g>';
     case 'path':
       final st = sim.pathStepByKey(id);
-      return st == null ? '' : '${vm.stepText(st)} · <g>+$pathStepJade Jade</g>';
+      return st == null ? '' : '${vm.stepText(st)} · <g>${vm.t.shJadeGained('$pathStepJade')}</g>';
     default:
       final a = achievements.where((x) => x.id == id).firstOrNull;
       return a == null ? '' : '${a.name} · <g>${a.bonus}</g>';

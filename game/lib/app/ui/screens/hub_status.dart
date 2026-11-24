@@ -15,6 +15,7 @@ import '../kit/kit.dart';
 import '../sheets.dart';
 import '../vm/board_fixture.dart' show BoardFixture;
 import '../vm/cosmetics_vm.dart' show fmtLeft;
+import '../vm/modal_vm.dart' show injuryEffectLine;
 import 'cosm_common.dart' show SwayLantern;
 
 /// The icon of a buff (its item; the boosts as on F57; the card = Jade; an injury = the cracked orb).
@@ -48,7 +49,7 @@ String buffName(L10n t, ActiveBuff b) => switch (b.source) {
 String buffEffect(L10n t, ActiveBuff b) {
   if (b.debuff) {
     final n = b.stacks;
-    return b.id == InjuryType.qiDeviation.name ? t.injQiDeviationEffect('$n', '${n * 5}') : t.injInternalEffect('$n', '${n * 5}');
+    return injuryEffectLine(t, b.id == InjuryType.qiDeviation.name ? InjuryType.qiDeviation : InjuryType.internalInjury, n);
   }
   String v(BuffEffect e) => e.mult ? '×${_num(e.value)}' : '+${_num(e.value * 100)}%';
   return [for (final e in b.effects) t.bfEffect(v(e), e.stat)].join(' · ');
@@ -58,7 +59,7 @@ String _num(double x) => x == x.roundToDouble() ? '${x.round()}' : x.toStringAsF
 
 String _src(L10n t, ActiveBuff b) => t.bfSource(b.source.name);
 
-String _left(ActiveBuff b) => fmtLeft(math.max(60000, (b.secondsLeft * 1000).ceil()));
+String _left(L10n t, ActiveBuff b) => fmtLeft(t, math.max(60000, (b.secondsLeft * 1000).ceil()));
 
 /// The status row at (40, 67): the buff chip (Hub only, hidden when no buff runs) and the injury chip.
 List<Widget> statusRow(BuildContext context, GameController g, {bool buffs = true}) {
@@ -111,14 +112,14 @@ class _BuffChipState extends State<BuffChip> {
     return Pressable(
       onTap: () => showBuffs(context, widget.g),
       sound: null, // the sheet plays ui_open
-      semantics: t.bfChipLabel(widget.buffs.length, _left(b)),
+      semantics: t.bfChipLabel(widget.buffs.length, _left(t, b)),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: KitPill(height: 20, padding: const EdgeInsets.fromLTRB(2, 0, 6, 0), gap: 3,
             extraShadow: const [BoxShadow(color: Color(0x663FC79A), blurRadius: 6)],
             children: [
               KitImage(buffIcon(b), width: 16, height: 16),
-              St(_left(b), size: 10, color: K.jade1),
+              St(_left(t, b), size: 10, color: K.jade1),
               if (more > 0) St('+$more', size: 10, color: K.goldEdge),
             ]),
       ),
@@ -141,7 +142,7 @@ Future<void> showBuffs(BuildContext context, GameController g) => showKitPanel(c
             Pressable(onTap: () {
               Navigator.of(c).pop();
               showInjuries(context, g);
-            }, semantics: t.bfRowLabel(buffName(t, b), buffEffect(t, b), _left(b)), child: _BuffRow(b, t)),
+            }, semantics: t.bfRowLabel(buffName(t, b), buffEffect(t, b), _left(t, b)), child: _BuffRow(b, t)),
         ],
       ]);
     }, width: 344);
@@ -188,12 +189,12 @@ class _BuffRow extends StatelessWidget {
         ])),
         const SizedBox(width: 8),
         Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
-          St(_left(b), size: 13, color: bad ? K.hp1 : K.jade1),
+          St(_left(t, b), size: 13, color: bad ? K.hp1 : K.jade1),
           Text(bad ? t.bfHeals : t.bfLeftShort, style: nunito(9.5, color: K.dim, height: 1.2)),
         ]),
       ]),
     );
-    return bad ? row : Semantics(label: t.bfRowLabel(buffName(t, b), buffEffect(t, b), _left(b)), excludeSemantics: true, child: row);
+    return bad ? row : Semantics(label: t.bfRowLabel(buffName(t, b), buffEffect(t, b), _left(t, b)), excludeSemantics: true, child: row);
   }
 }
 

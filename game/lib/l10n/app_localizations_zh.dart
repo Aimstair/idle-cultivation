@@ -60,7 +60,9 @@ class L10nZh extends L10n {
   String get lcTip3 => '战败会将区域进度重置为 0/20。撤退则保留进度。';
 
   @override
-  String get lcTip4 => '离开游戏后，你仍可继续修炼最多 8 小时。';
+  String lcTip4(String h, String cave) {
+    return '离开游戏后，你仍可继续修炼最多 $h 小时（拥有仙府则 $cave 小时）。';
+  }
 
   @override
   String get lcTip5 => '突破失败会获得感悟，下次突破更易成功。';
@@ -2020,8 +2022,8 @@ class L10nZh extends L10n {
   String get shMonthlyTitle => '仙玉月卡';
 
   @override
-  String shMonthlyDesc(String n, String total) {
-    return '每个登录日领 $n 仙玉，按月续订。\n每月共 $total 仙玉 · 生效期间<c>灵气 +10%</c>。';
+  String shMonthlyDesc(String n, String total, String pct) {
+    return '每个登录日领 $n 仙玉，按月续订。\n每月共 $total 仙玉 · 生效期间<c>灵气 +$pct%</c>。';
   }
 
   @override
@@ -2053,14 +2055,16 @@ class L10nZh extends L10n {
   String get shStarterName => '新手礼包';
 
   @override
-  String get shStarterDesc => '灵品套装 · 3 枚灵气丹 · 300 仙玉';
+  String shStarterDesc(String pills, String jade) {
+    return '灵品套装 · $pills 枚灵气丹 · $jade 仙玉';
+  }
 
   @override
   String get shCaveName => '仙府';
 
   @override
-  String shCaveDesc(String h) {
-    return '离线 8 小时 → <j>$h</j> · +1 杂役 · 永久';
+  String shCaveDesc(String base, String h) {
+    return '离线 $base → <j>$h</j> · +1 杂役 · 永久';
   }
 
   @override
@@ -2203,7 +2207,9 @@ class L10nZh extends L10n {
   String get shKarmaDesc => '重置所有因果天赋';
 
   @override
-  String get shKarmaLim => '首次免费 · 之后 200 仙玉';
+  String shKarmaLim(String n) {
+    return '首次免费 · 之后 $n 仙玉';
+  }
 
   @override
   String get shComing => '敬请期待';
@@ -2242,7 +2248,9 @@ class L10nZh extends L10n {
   String get shAdSkipTitle => '以仙玉代替广告';
 
   @override
-  String get shAdSkipDesc => '跳过任意奖励广告（加速：10）';
+  String shAdSkipDesc(String n) {
+    return '跳过任意奖励广告（加速：$n）';
+  }
 
   @override
   String get shSameCap => '与广告次数相同';
@@ -2251,7 +2259,9 @@ class L10nZh extends L10n {
   String get shSecBoosts => '增益';
 
   @override
-  String get shHintBoosts => '每次 1 小时，最多叠加 6 小时 · 每日 3 次，与广告共享';
+  String shHintBoosts(String h, String max, String n) {
+    return '每次 $h，最多叠加 $max · 每日 $n 次，与广告共享';
+  }
 
   @override
   String get shQiSurge => '灵气涌动';
@@ -2284,7 +2294,9 @@ class L10nZh extends L10n {
   String get shHintInstant => '不限次数 · 下一步选择计时';
 
   @override
-  String get shSpeedTitle => '加速 −30 分钟';
+  String shSpeedTitle(String min) {
+    return '加速 −$min 分钟';
+  }
 
   @override
   String get shSpeedDesc => '杂役活计';
@@ -2296,13 +2308,17 @@ class L10nZh extends L10n {
   String get shFinishTitle => '立即完成';
 
   @override
-  String get shFinishDesc => '剩余每 30 分钟 10 仙玉';
+  String shFinishDesc(String n, String min) {
+    return '剩余每 $min 分钟 $n 仙玉';
+  }
 
   @override
   String get shCureTitle => '治愈伤势';
 
   @override
-  String get shCureDesc => '或等待 5 分钟';
+  String shCureDesc(String min) {
+    return '或等待 $min 分钟';
+  }
 
   @override
   String get shJadeFooter => '以仙玉支付 · 免费玩家每月约可获得 1,300 仙玉';
@@ -7160,8 +7176,8 @@ class L10nZh extends L10n {
   }
 
   @override
-  String injQiDeviationEffect(String n, String pct) {
-    return '灵气速率 ×0.8^$n · 攻击 −$pct%';
+  String injQiDeviationEffect(String mult, String pct) {
+    return '灵气速率 ×$mult · 攻击 −$pct%';
   }
 
   @override
@@ -7170,8 +7186,8 @@ class L10nZh extends L10n {
   }
 
   @override
-  String injInternalEffect(String n, String pct) {
-    return '淬体 ×0.8^$n · 防御 −$pct%';
+  String injInternalEffect(String mult, String pct) {
+    return '淬体 ×$mult · 防御 −$pct%';
   }
 
   @override
@@ -7188,7 +7204,9 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get boostFull => '已叠满 6 小时';
+  String boostFull(String max) {
+    return '已叠满 $max';
+  }
 
   @override
   String get cosTitle => '外观';
@@ -7358,10 +7376,14 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get evWheelSure => '转盘 · 第 50 转必得';
+  String evWheelSure(String n) {
+    return '转盘 · 第 $n 转必得';
+  }
 
   @override
-  String get evWheelSure2 => '转盘 · 第 50 或 100 转';
+  String evWheelSure2(String a, String b) {
+    return '转盘 · 第 $a 或 $b 转';
+  }
 
   @override
   String get evOwned => '已拥有';
@@ -7472,7 +7494,9 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get evTopUpRule => '仅限最后 3 天：20 仙玉 → 100 花灯，每日最多 5 次。';
+  String evTopUpRule(String days, String jade, String lanterns, String n) {
+    return '仅限最后 $days 天：$jade 仙玉 → $lanterns 花灯，每日最多 $n 次。';
+  }
 
   @override
   String evTopUpLabel(int jade, int lanterns) {
@@ -7480,7 +7504,9 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get evTopUpLocked => '兑换：最后 3 天';
+  String evTopUpLocked(String days) {
+    return '兑换：最后 $days 天';
+  }
 
   @override
   String get evFooter => '四件绝版奖励均为外观。绝不加战力，绝不复售。';
@@ -7506,7 +7532,9 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get shPer30m => ' / 30 分钟';
+  String shPer30m(String min) {
+    return ' / $min 分钟';
+  }
 
   @override
   String get skNote => '用仙玉代替观看广告。每日上限与广告相同且共用。';
@@ -7625,7 +7653,9 @@ class L10nZh extends L10n {
   String get whRegionNoJade => '你所在地区不可用仙玉转：仅限免费代币';
 
   @override
-  String get whCapped => '今日已用仙玉转 30 次：明日再来';
+  String whCapped(String n) {
+    return '今日已用仙玉转 $n 次：明日再来';
+  }
 
   @override
   String get whMilestones => '里程碑';
@@ -7676,13 +7706,13 @@ class L10nZh extends L10n {
   }
 
   @override
-  String whChoiceLabel(String name) {
-    return '第 50 转获得$name；点击切换';
+  String whChoiceLabel(String spin, String name) {
+    return '第 $spin 转获得$name；点击切换';
   }
 
   @override
-  String whChoiceSet(String name) {
-    return '第 50 转将获得$name';
+  String whChoiceSet(String spin, String name) {
+    return '第 $spin 转将获得$name';
   }
 
   @override
@@ -7692,7 +7722,9 @@ class L10nZh extends L10n {
   String get whOddsTitle => '概率 · 全部奖品';
 
   @override
-  String get whGuarantee => '第 50 转保底';
+  String whGuarantee(String n) {
+    return '第 $n 转保底';
+  }
 
   @override
   String whGuaranteeLine(String n) {
@@ -8185,8 +8217,15 @@ class L10nZh extends L10n {
   String get twClimbLabel => '攀登：逐层自动战斗，直到首次落败';
 
   @override
-  String twFooter(String f) {
-    return '每 10 层恢复 30% 气血与灵气 · 落败会受内伤（5 分钟）· 首通第 $f 层：30 仙玉 + 精炼石 ×5';
+  String twFooter(
+    String every,
+    String pct,
+    String min,
+    String f,
+    String jade,
+    String n,
+  ) {
+    return '每 $every 层恢复 $pct% 气血与灵气 · 落败会受内伤（$min 分钟）· 首通第 $f 层：$jade 仙玉 + 精炼石 ×$n';
   }
 
   @override
@@ -9237,8 +9276,8 @@ class L10nZh extends L10n {
   String get btPillGreaterHeal => '大疗伤\n气血 +60%';
 
   @override
-  String btFailChip(String name, String n) {
-    return '$name ×$n · 持续 5 分钟';
+  String btFailChip(String name, String n, String min) {
+    return '$name ×$n · 持续 $min 分钟';
   }
 
   @override
@@ -9848,4 +9887,111 @@ class L10nZh extends L10n {
 
   @override
   String get shHintOther => '历经轮回保留';
+
+  @override
+  String tuD(String n) {
+    return '$n天';
+  }
+
+  @override
+  String tuH(String n) {
+    return '$n时';
+  }
+
+  @override
+  String tuM(String n) {
+    return '$n分';
+  }
+
+  @override
+  String tuS(String n) {
+    return '$n秒';
+  }
+
+  @override
+  String tuSec(String n) {
+    return '$n 秒';
+  }
+
+  @override
+  String tuDH(String d, String h) {
+    return '$d天$h时';
+  }
+
+  @override
+  String tuHM(String h, String m) {
+    return '$h时$m分';
+  }
+
+  @override
+  String tuMS(String m, String s) {
+    return '$m分$s秒';
+  }
+
+  @override
+  String ucLoadouts(String n) {
+    return '配装 ×$n';
+  }
+
+  @override
+  String ucArtSlot(String n) {
+    return '武技栏 $n';
+  }
+
+  @override
+  String get ucWorker2 => '第二杂役';
+
+  @override
+  String get ucWorker3 => '第三杂役位';
+
+  @override
+  String get ucPavilion => '剑阁轮换';
+
+  @override
+  String ucPetSlot(String n) {
+    return '灵宠栏 $n';
+  }
+
+  @override
+  String ucMethodSlot(String n) {
+    return '心法位 $n';
+  }
+
+  @override
+  String get ucReforge2 => '重铸 II';
+
+  @override
+  String mpRealmRange(String a, String b) {
+    return '$a至$b';
+  }
+
+  @override
+  String lfLifeBeginsDetail(String qi, String body) {
+    return '灵气速率 $qi · 炼体 $body';
+  }
+
+  @override
+  String dnSurgeOf(String elem) {
+    return '$elem涌动';
+  }
+
+  @override
+  String dnHpPct(String pct) {
+    return '气血 $pct%';
+  }
+
+  @override
+  String gnInsight(String n) {
+    return '+$n 感悟';
+  }
+
+  @override
+  String gnKarma(String n) {
+    return '+$n 因果';
+  }
+
+  @override
+  String gnItem(String n, String name) {
+    return '+$n $name';
+  }
 }

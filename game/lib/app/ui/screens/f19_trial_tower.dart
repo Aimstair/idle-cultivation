@@ -62,12 +62,12 @@ class _F19TrialTowerState extends State<F19TrialTower> {
     return r == null ? '#—' : '#${fmtInt(r.toDouble())}';
   }
 
-  String _span(double s) {
+  String _span(L10n t, double s) {
     final m = (s / 60).floor();
     final d = m ~/ 1440, h = (m % 1440) ~/ 60, mm = m % 60;
-    if (d > 0) return '${d}d ${h}h';
-    if (h > 0) return '${h}h ${mm}m';
-    return '${mm}m';
+    if (d > 0) return t.tuDH('$d', '$h');
+    if (h > 0) return t.tuHM('$h', '$mm');
+    return t.tuM('$mm');
   }
 
   @override
@@ -104,11 +104,11 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
             // header
             ...lifeHeader(context, g, seal: '试炼', title: t.twTitle, backLabel: t.lfBack),
-            Positioned(right: 14, top: 20, child: Semantics(label: t.twResetLabel(_span(sim.towerResetIn)), child: pill([
+            Positioned(right: 14, top: 20, child: Semantics(label: t.twResetLabel(_span(t, sim.towerResetIn)), child: pill([
               Glyph(Glyphs.timer, size: 14, color: K.goldEdge, width: 2.4),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.twReset} '),
-                TextSpan(text: _span(sim.towerResetIn), style: const TextStyle(color: K.goldEdge)),
+                TextSpan(text: _span(t, sim.towerResetIn), style: const TextStyle(color: K.goldEdge)),
               ]), style: baloo(12, color: K.cream, height: 1.2)),
             ]))),
             // floor plaque
@@ -184,8 +184,8 @@ class _F19TrialTowerState extends State<F19TrialTower> {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
               decoration: _panel,
               child: Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                _pool('HP', K.hp1, hpPct, fmtNum(s.hp), fmtNum(hpMax), BarTone.hp, t.twTrainFirst),
-                _pool('Qi', K.qiText, qiPct, fmtNum(s.qi), fmtNum(s.qiMax), BarTone.qi, t.twMeditateFirst),
+                _pool(t.dnHp, K.hp1, hpPct, fmtNum(s.hp), fmtNum(hpMax), BarTone.hp, t.twTrainFirst),
+                _pool(t.dnQi, K.qiText, qiPct, fmtNum(s.qi), fmtNum(s.qiMax), BarTone.qi, t.twMeditateFirst),
               ]),
             ))),
             // actions
@@ -212,7 +212,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                     ]),
                   ])),
             ])),
-            Positioned(left: 14, width: 362, top: 774, child: Text(t.twFooter('$firstTenth'), textAlign: TextAlign.center,
+            Positioned(left: 14, width: 362, top: 774, child: Text(t.twFooter('$towerBossEvery', '${(towerRestore * 100).round()}', '${(injuryStackSeconds / 60).round()}', '$firstTenth', '$towerTenthJade', '$towerTenthRefining'), textAlign: TextAlign.center,
                 style: nunito(10, color: K.tanDim2, height: 1.3))),
             toastLane(g, top: 120),
           ]));
@@ -227,7 +227,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
   );
 
   Widget _pool(String k, Color kc, double v, String cur, String max, BarTone tone, String warn) => Row(children: [
-        SizedBox(width: 22, child: St.thin(k, size: 11, color: kc)),
+        SizedBox(width: 22, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St.thin(k, size: 11, color: kc))),
         const SizedBox(width: 6),
         Expanded(child: KitBar(v, tone: tone, height: 10)),
         const SizedBox(width: 6),

@@ -280,7 +280,7 @@ class _FeaturedTab extends StatelessWidget {
             child: KitImage(Art.ui('hub/starter'), width: 68, height: 68, dropShadow: const Offset(0, 3), dropColor: K.shadow50)))),
         Positioned(left: -4, top: 12, child: ShopTag(t.shOneTime, colors: ShopTag.red)),
         Positioned(right: -2, top: -10, child: bestValueTag(t.tagBestValue, 8)),
-        ..._offerText(t.shStarterName, t.shStarterDesc),
+        ..._offerText(t.shStarterName, t.shStarterDesc('${starterPills.values.fold(0, (a, b) => a + b)}', '${products['starter_pack']!.jade}')),
         Positioned(left: 12, right: 12, bottom: 10, child: s.starterBought
             ? offButton(t.shOwnedBtn, width: 129, height: 44)
             : priceButton(p('starter_pack'), () => buy('starter_pack'), width: 129, height: 44, semantics: '${t.shStarterName} ${p('starter_pack')}')),
@@ -289,7 +289,7 @@ class _FeaturedTab extends StatelessWidget {
       shopCard(201, 282, 177, 212, [
         Positioned(left: 42.5, top: 10, child: KitImage(Art.ui('screens/offer_immortal_cave'), width: 68, height: 68, dropShadow: const Offset(0, 3), dropColor: K.shadow50)),
         Positioned(left: -4, top: 12, child: ShopTag(t.shPermanent, colors: ShopTag.jade)),
-        ..._offerText(t.shCaveName, t.shCaveDesc(t.shHours((caveOfflineCapSeconds / 3600).round()))),
+        ..._offerText(t.shCaveName, t.shCaveDesc(t.shHours((offlineCapSeconds / 3600).round()), t.shHours((caveOfflineCapSeconds / 3600).round()))),
         Positioned(left: 12, right: 12, bottom: 10, child: s.immortalCave
             ? offButton(t.shOwnedBtn, width: 129, height: 44)
             : priceButton(p('immortal_cave'), () => buy('immortal_cave'), width: 129, height: 44, semantics: '${t.shCaveName} ${p('immortal_cave')}')),
@@ -396,7 +396,7 @@ class _MonthlyTicket extends StatelessWidget {
       // two lines as on the board, each shrunk to the 236 px column if needed: a wrapped third line ran under
       // the price button (left 232, top 76)
       Positioned(left: 118, top: 40, width: 236, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        for (final line in t.shMonthlyDesc('$monthlyCardJade', fmtInt(total)).split('\n'))
+        for (final line in t.shMonthlyDesc('$monthlyCardJade', fmtInt(total), '${(monthlyCardQi * 100).round()}').split('\n'))
           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
               child: RichLine(line, maxLines: 1, style: nunito(11.5, color: K.muted, height: 1.25))),
       ])),

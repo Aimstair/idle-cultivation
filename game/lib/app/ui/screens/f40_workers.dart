@@ -163,7 +163,7 @@ class F40Workers extends StatelessWidget {
       if (busy) ...[
         const SizedBox(width: 6),
         ProgressRing(size: 46, disc: 19, r: 17, w: 4, value: secs <= 0 ? 0 : 1 - left / secs, color: ringColor,
-            child: St.thin(fmtClock(left), size: left >= 60 ? 10 : 11, color: j.skill == 'alchemy' || j.skill == 'cooking' ? K.hpText : K.goldEdge)),
+            child: St.thin(fmtClock(t, left), size: left >= 60 ? 10 : 11, color: j.skill == 'alchemy' || j.skill == 'cooking' ? K.hpText : K.goldEdge)),
       ],
       const SizedBox(width: 6),
       const GoChevron(size: 36),

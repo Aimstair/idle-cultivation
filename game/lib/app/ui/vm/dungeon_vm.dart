@@ -41,6 +41,9 @@ class DungeonCardVm {
       this.conditions = const [], this.lockedLoot, this.lockedIcon = 'items/materials/beast_egg'});
 }
 
+/// "30" for the Elemental Surge's +30% ATK (content/dungeons.dart).
+String _surgePct(DungeonModifier m) => '${((m.atk - 1) * 100).round()}';
+
 String _roman(int i) => const ['I', 'II', 'III', 'IV', 'V'][i];
 
 class DungeonVm {
@@ -122,7 +125,7 @@ class DungeonVm {
     return DungeonCardVm(
       id: d.id, name: d.name, thumb: Art.bg('battle/${d.bg}_mid'), realmChip: chip, bossLine: t.dnBoss(monsters[d.boss]!.name),
       desc: switch (d.id) { 'd2' => t.dnD2Desc, 'd3' => t.dnD3Desc, 'd4' => t.dnD4Desc, _ => t.dnD5Desc }, elems: elems,
-      surge: mod.id == 'surge' && d.elements.contains(surge) ? t.dnSurgeChip('30') : null,
+      surge: mod.id == 'surge' && d.elements.contains(surge) ? t.dnSurgeChip(_surgePct(mod)) : null,
       live: true,
       tiers: [
         for (var i = 0; i < d.tiers.length; i++)
@@ -182,7 +185,7 @@ class DungeonVm {
       bossLine: t.dnBoss(monsters[d.boss]!.name),
       desc: t.dnD1Desc('$dungeonWaves', '${(dungeonTimeLimit / 60).round()}', '$dungeonEliteWave'),
       elems: [for (final e in d.elements) Art.ui('kit/rarity/el_${e.name}')],
-      surge: mod.id == 'surge' && d.elements.first == surge ? t.dnSurgeChip('30') : null,
+      surge: mod.id == 'surge' && d.elements.first == surge ? t.dnSurgeChip(_surgePct(mod)) : null,
       live: true,
       tiers: [
         for (var i = 0; i < d.tiers.length; i++)
@@ -348,7 +351,7 @@ class ClearVm {
     final secs = res.seconds.round();
     return ClearVm(
       name: d.name, tier: _roman(res.tier), time: '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}',
-      hp: '${(res.hpShare * 100).round()}% HP', mod: m.id == 'surge' ? '${elemNames[s.surgeElement]} Surge · ${m.bonus}' : '${m.name} · ${m.bonus}',
+      hp: t.dnHpPct('${(res.hpShare * 100).round()}'), mod: m.id == 'surge' ? '${t.dnSurgeOf(elemNames[s.surgeElement] ?? '')} · ${m.bonus}' : '${m.name} · ${m.bonus}',
       entries: '${s.dungeonEntriesLeft(d.id)}/$dungeonFreeEntries', won: res.won, first: res.firstClear,
       under90: res.seconds < dungeonStar3Seconds && res.won, overHalf: res.hpShare >= dungeonStar2Hp, stars: res.stars, waves: res.waves, jade: res.jade,
       hpShare: res.hpShare, qiShare: res.qiShare, loot: shown, firstItem: res.firstClear ? _firstItem(g, d, res) : null,

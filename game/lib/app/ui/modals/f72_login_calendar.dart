@@ -88,7 +88,7 @@ class F72LoginCalendar extends StatelessWidget {
 
   Widget _button(L10n t, QuestsVm vm, int day, bool open, double top) => Positioned(left: 69, top: top, child: open
       ? BtnBox(width: 220, height: 54, onTap: () => _claim(t, vm), semantics: t.lgClaimDay('$day'), child: St(t.lgClaimDay('$day'), size: 19))
-      : BtnBox(tone: BtnTone.off, width: 220, height: 54, child: St(t.lgNextIn(fmtQuestLeft(sim.secondsToDailyReset)), size: 16, color: K.muted)));
+      : BtnBox(tone: BtnTone.off, width: 220, height: 54, child: St(t.lgNextIn(fmtQuestLeft(t, sim.secondsToDailyReset)), size: 16, color: K.muted)));
 
   Widget _foot(String text, double top) => Positioned(left: 20, right: 20, top: top, child: Text(text, textAlign: TextAlign.center, maxLines: 3,
       style: nunito(10.5, color: K.dim, height: 1.3)));

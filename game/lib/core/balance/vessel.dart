@@ -13,6 +13,8 @@ const refillBoost = Balance.refillBoost;
 /// Balance.unit, so every comparison behaves as it did before the x100 rescale (2026-10-25).
 const poolEps = 1e-6 * Balance.unit, poolEpsFine = 1e-9 * Balance.unit;
 const injuryStackSeconds = 300.0;
+/// Each injury stack: Qi rate / Tempering x0.8 (compounding) and ATK / DEF -5% (down to 20%).
+const injuryRateMult = 0.8, injuryStatCut = 0.05, injuryStatFloor = 0.2;
 const insightBonus = 0.05;
 /// Tap to cultivate (Vessel v2): one tap = one second of the current rate, at most one tap per 0.1 s.
 const tapSeconds = Balance.tapSeconds, tapMinInterval = 0.1;

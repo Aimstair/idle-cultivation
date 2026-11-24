@@ -153,7 +153,7 @@ class _F55HonoursState extends State<F55Honours> {
       ctColor = K.hpText;
     } else {
       ct = a.id == 'closed_door_hermit' || a.id == 'iron_discipline'
-          ? '${(v).toStringAsFixed(1)} h / ${tg.round()} h'
+          ? '${t.lfHours(v.toStringAsFixed(1))} / ${t.lfHours('${tg.round()}')}'
           : '${fmtNum(v.floorToDouble())} / ${fmtNum(tg)}';
     }
     final ringOff = !done && (nextRealm || lockedRealm);

@@ -61,7 +61,7 @@ class F66Menu extends StatelessWidget {
       _Entry(t.muJournal, t.muJournalSub, const [Color(0xFFC9A96A), Color(0xFF5A3A1E)], art: _journalArt,
           badge: g.sim.memoriesNew > 0 ? '${g.sim.memoriesNew}' : null, onTap: () => _go('/memory')), // F65, badge = new fragments
       _Entry(t.muCosmetics, t.muCosmeticsSub, const [Color(0xFF9A88E0), Color(0xFF3A2A7A)], art: _robeArt, onTap: () => _go('/cosmetics')),
-      _Entry(t.muPavilion, pavOpen ? t.muPavilionSub(_hm(pavLeft)) : t.muOpensAt(unlockById('sword_pavilion').at),
+      _Entry(t.muPavilion, pavOpen ? t.muPavilionSub(_hm(t, pavLeft)) : t.muOpensAt(unlockById('sword_pavilion').at),
           const [Color(0xFF8A4A26), K.rose2], image: 'items/swords/jian_t1_iron', onTap: pavOpen ? () => _go('/pavilion') : () => g.audio.sfx('ui_error')),
       _Entry(t.muSect, t.muSectSub, const [Color(0xFFC8503A), Color(0xFF5A1A10)], art: _sectArt, locked: true, onTap: () => g.audio.sfx('ui_error')),
       // the running event's countdown ("Ends 3d 4h"); between events, the next one is on its way
@@ -164,9 +164,9 @@ class F66Menu extends StatelessWidget {
     ]));
   }
 
-  static String _hm(Duration d) {
+  static String _hm(L10n t, Duration d) {
     final h = d.inHours, m = d.inMinutes % 60;
-    return h > 0 ? '${h}h ${m}m' : '${m}m';
+    return h > 0 ? t.tuHM('$h', '$m') : t.tuM('$m');
   }
 }
 

@@ -233,7 +233,7 @@ class _CookingScreenState extends State<CookingScreen> {
             mini(t.lfRecipeLevel('${r.level}'), kind: state == 'open' ? MiniKind.plain : MiniKind.red),
           ]),
           const SizedBox(height: 2),
-          RichLineLite(t.lfCookLine(fmtSecs(r.seconds), fmtSecs(sim.jobActionSeconds(Job('cooking', r.id))), fmtPctWhole(burn)),
+          RichLineLite(t.lfCookLine(fmtSecs(t, r.seconds), fmtSecs(t, sim.jobActionSeconds(Job('cooking', r.id))), fmtPctWhole(burn)),
               style: nunito(9.5, color: K.muted, height: 1.25), maxLines: 1),
           const SizedBox(height: 3),
           Semantics(
@@ -258,7 +258,7 @@ class _CookingScreenState extends State<CookingScreen> {
         ])),
         const SizedBox(width: 4),
         ProgressRing(size: 54, disc: 22, r: 20, w: 4.5, value: prog, color: K.lac1,
-            child: St.thin(cooking ? fmtClock(left) : '—', size: 12, color: K.hpText)),
+            child: St.thin(cooking ? fmtClock(t, left) : '—', size: 12, color: K.hpText)),
       ])),
     );
   }
@@ -269,7 +269,7 @@ class _CookingScreenState extends State<CookingScreen> {
     final now = job?.id == r.id;
     final w = slot < g.state.workers.length ? g.state.workers[slot] : null;
     final queued = w?.queue.skip(1).where((j) => j.skill == 'cooking' && j.id == r.id).firstOrNull;
-    final meta = t.lfCookMeta('${r.level}', fmtSecs(r.seconds), _gives(t, r));
+    final meta = t.lfCookMeta('${r.level}', fmtSecs(t, r.seconds), _gives(t, r));
     final owned = sim.count(r.id);
     final row = Row(children: [
       SizedBox(width: 28, height: 28, child: Stack(clipBehavior: Clip.none, children: [

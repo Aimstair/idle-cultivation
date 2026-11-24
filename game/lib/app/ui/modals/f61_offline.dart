@@ -195,7 +195,7 @@ class _F61OfflineState extends State<F61Offline> {
       out.add(Row(children: [
         KitImage(Art.ui('kit/status/st_injury'), width: 20, height: 20, dropShadow: const Offset(0, 1), dropColor: K.shadow50),
         const SizedBox(width: 7),
-        Expanded(child: RichLineLite(t.lfInjuriesHealed('${sum.healed.length}', type, _ago((h['ago'] as num).toDouble())),
+        Expanded(child: RichLineLite(t.lfInjuriesHealed('${sum.healed.length}', type, _ago(t, (h['ago'] as num).toDouble())),
             maxLines: 1, style: nunito(11, color: K.muted, height: 1.2))),
       ]));
     }
@@ -217,9 +217,9 @@ class _F61OfflineState extends State<F61Offline> {
   String _bare(String name) => name.replaceFirst(RegExp(r'\s*\(.*\)$'), '');
 
   /// "3h", "3h 20m", "45m".
-  String _ago(double s) {
+  String _ago(L10n t, double s) {
     final m = (s / 60).round();
-    return m >= 60 ? (m % 60 == 0 ? '${m ~/ 60}h' : '${m ~/ 60}h ${m % 60}m') : '${m}m';
+    return m >= 60 ? (m % 60 == 0 ? t.tuH('${m ~/ 60}') : t.tuHM('${m ~/ 60}', '${m % 60}')) : t.tuM('$m');
   }
 
   Widget _doubleButton(L10n t) {

@@ -176,11 +176,17 @@ String unlockIcon(String id) => Art.ui(const {
     }[id] ?? (id.startsWith('dungeon') ? 'kit/map/node_dungeon' : id.startsWith('worker') ? 'hub/alchemy' : 'kit/rewards/tag_new'));
 
 /// Short chip label of an unlock on F69 ("Loadouts ×3", "Dungeon 1", "Art slot 2").
-String unlockChip(UnlockDef u) => const {
-      'loadouts': 'Loadouts ×3', 'art_slot_2': 'Art slot 2', 'art_slot_3': 'Art slot 3', 'worker_slot_2': '2nd worker',
-      'worker_slot_3': '3rd worker slot', 'pavilion_rotating': 'Pavilion stock', 'spirit_fields': 'Spirit Fields',
-      'pet_slot_2': 'Pet slot 2', 'pet_slot_3': 'Pet slot 3', 'method_slot_2': 'Method slot 2', 'reforge_2': 'Reforge II',
-    }[u.id] ?? (u.id.startsWith('dungeon_') ? 'Dungeon ${u.id.substring(8)}' : u.name);
+String unlockChip(L10n t, UnlockDef u) => switch (u.id) {
+      'loadouts' => t.ucLoadouts('${LoadoutsState.defaultPrios.length}'),
+      'art_slot_2' || 'art_slot_3' => t.ucArtSlot(u.id.substring(9)),
+      'worker_slot_2' => t.ucWorker2,
+      'worker_slot_3' => t.ucWorker3,
+      'pavilion_rotating' => t.ucPavilion,
+      'pet_slot_2' || 'pet_slot_3' => t.ucPetSlot(u.id.substring(9)),
+      'method_slot_2' => t.ucMethodSlot('2'),
+      'reforge_2' => t.ucReforge2,
+      _ => u.id.startsWith('dungeon_') ? t.mDungeonN(u.id.substring(8)) : u.name, // Spirit Fields and the rest: the content name
+    };
 
 /// The F06 "New paths open" of entering realm [realm]: the shipped unlocks at its level 1 and the
 /// region that opens with it (00-Registry §1, content/maps.dart regions).
@@ -194,7 +200,7 @@ List<({String icon, String name, String? sub, String? badge, bool isNew})> newPa
     final dungeon = u.id.startsWith('dungeon_');
     out.add((
       icon: unlockIcon(u.id),
-      name: dungeon ? u.name.split(' · ').last : unlockChip(u),
+      name: dungeon ? u.name.split(' · ').last : unlockChip(t, u),
       sub: dungeon ? t.mDungeonN(u.id.substring(8)) : null,
       badge: u.id.startsWith('worker_slot_') ? '${u.id.substring(12)}/${u.id.substring(12)}' : null,
       isNew: out.isEmpty,
@@ -211,9 +217,22 @@ final memoryLines = <int, String>{for (final m in memories) if (m.line != null) 
 
 /// Effect of [n] stacks of an injury ("Qi rate ×0.64 · ATK −10%").
 ({String rate, String stat}) injuryEffect(InjuryType t, int n) {
-  final rate = math.pow(0.8, n).toDouble();
+  final p = injuryParts(n);
+  return (rate: '×${p.mult}', stat: '−${p.pct}%');
+}
+
+/// The numbers of [n] injury stacks: the rate multiplier ("0.64") and the ATK / DEF cut in % ("10").
+({String mult, String pct}) injuryParts(int n) {
+  final rate = math.pow(injuryRateMult, n).toDouble();
   final r = rate.toStringAsFixed(rate >= .1 ? 2 : 3).replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
-  return (rate: '×$r', stat: '−${5 * n}%');
+  final cut = math.min(1 - injuryStatFloor, injuryStatCut * n);
+  return (mult: r, pct: '${(cut * 100).round()}');
+}
+
+/// "Qi rate ×0.64 · ATK −10%" / "Tempering ×0.64 · DEF −10%" (Hub buffs sheet, injury sheets).
+String injuryEffectLine(L10n t, InjuryType type, int n) {
+  final p = injuryParts(n);
+  return type == InjuryType.qiDeviation ? t.injQiDeviationEffect(p.mult, p.pct) : t.injInternalEffect(p.mult, p.pct);
 }
 
 /// Seconds left on the newest stack of [t] (the one a failure just added).
@@ -259,12 +278,12 @@ Map<String, double> tribResistParts(L10n t, Sim sim, bool ward) => {
     };
 
 /// "~12 s", "~3m 20s", "~2h 5m" (the Heart Demon estimates); null when it never happens.
-String? fmtSecondsApprox(double s) {
+String? fmtSecondsApprox(L10n t, double s) {
   if (!s.isFinite || s < 0) return null;
   final n = math.max(1, s.round());
-  if (n < 60) return '~$n s';
-  if (n < 3600) return '~${n ~/ 60}m ${(n % 60).toString().padLeft(2, '0')}s';
-  return '~${n ~/ 3600}h ${(n % 3600) ~/ 60}m';
+  if (n < 60) return '~${t.tuSec('$n')}';
+  if (n < 3600) return '~${t.tuMS('${n ~/ 60}', (n % 60).toString().padLeft(2, '0'))}';
+  return '~${t.tuHM('${n ~/ 3600}', '${(n % 3600) ~/ 60}')}';
 }
 
 /// The Heart Demon (Tribulation IV): the hero sprite, flipped and tinted near-black violet.

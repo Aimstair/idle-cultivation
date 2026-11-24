@@ -113,12 +113,12 @@ class _F12WorldState extends State<F12World> {
     final left = w.at.dx >= 195; // the plate sits on the open side
     final size = here ? 64.0 : 56.0;
     final label = here
-        ? t.mpRegionHere(w.label, realmName(w.band))
+        ? t.mpRegionHere(w.label, realmName(t, w.band))
         : cleared
-            ? t.mpRegionCleared(w.label, realmName(w.band))
+            ? t.mpRegionCleared(w.label, realmName(t, w.band))
             : unlocked
-                ? t.mpRegionOpen(w.label, realmName(w.band))
-                : t.mpRegionLocked(w.label, realmName(w.band), t.mpReach(realmName(w.band)));
+                ? t.mpRegionOpen(w.label, realmName(t, w.band))
+                : t.mpRegionLocked(w.label, realmName(t, w.band), t.mpReach(realmName(t, w.band)));
     final x = w.at.dx, y = w.at.dy;
     // a plate on the left keeps 12 px from the screen edge (rounded phone corners): it narrows instead
     // of sliding under the medallion, and its name scales down to fit
@@ -145,7 +145,7 @@ class _F12WorldState extends State<F12World> {
       if (!unlocked)
         Positioned(left: x + (left ? -170 : 40), top: y + (8), child: MapSub(children: [
           const PictIcon(Pict.lock, size: 10, color: K.goldEdge),
-          St.thin(t.mpReach(realmName(w.band)), size: 10.5),
+          St.thin(t.mpReach(realmName(t, w.band)), size: 10.5),
         ])),
       // medallion
       Positioned(left: x + (-size / 2), top: y + (-size / 2), child: Pressable(
@@ -165,10 +165,10 @@ class _F12WorldState extends State<F12World> {
   }
 
   /// "Golden Core" for the band "GC"; "Meridian Opening to Qi Sea" for "MO–QS".
-  static String realmName(String band) {
+  static String realmName(L10n t, String band) {
     String one(String id) => realmNameOf(Balance.realmIds.indexOf(id));
     final parts = band.split('–');
-    return parts.length == 2 ? '${one(parts[0])} to ${one(parts[1])}' : one(band);
+    return parts.length == 2 ? t.mpRealmRange(one(parts[0]), one(parts[1])) : one(band);
   }
 }
 

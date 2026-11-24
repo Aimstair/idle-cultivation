@@ -59,7 +59,7 @@ abstract final class CosmActions {
   static void topUp(GameController g, L10n t) {
     final why = g.sim.topUpBlock(region: region);
     if (why != null) {
-      _fail(g, why == 'short' ? t.shShortJade : why == 'capped' ? t.shAdCapped : t.evTopUpLocked);
+      _fail(g, why == 'short' ? t.shShortJade : why == 'capped' ? t.shAdCapped : t.evTopUpLocked('$topUpLastDays'));
       return;
     }
     g.act((s) => s.eventTopUp(region: region), sfx: 'ui_claim');
@@ -74,7 +74,7 @@ abstract final class CosmActions {
       _fail(g, switch (r.why) {
         'inactive' => t.evEnded,
         'region' => t.whRegionNoJade,
-        'capped' => t.whCapped,
+        'capped' => t.whCapped('$wheelJadeSpinsPerDay'),
         _ => t.shShortJade,
       });
       return null;
@@ -98,7 +98,7 @@ abstract final class CosmActions {
   static void boost(GameController g, L10n t, String id) {
     final why = g.sim.boostBlock(id);
     if (why != null) {
-      _fail(g, why == 'short' ? t.shShortJade : why == 'full' ? t.boostFull : t.shAdCapped);
+      _fail(g, why == 'short' ? t.shShortJade : why == 'full' ? t.boostFull(t.shHours((boostMaxSeconds / 3600).round())) : t.shAdCapped);
       return;
     }
     g.act((s) => s.buyBoost(id), sfx: 'ui_claim');
@@ -140,13 +140,13 @@ String prizeName(L10n t, String kind, Sim sim) => switch (kind) {
     };
 
 /// "1d 13h" / "10d 06h" / "5h 12m" for the event countdown.
-String fmtLeft(int ms, {bool pad = false}) {
+String fmtLeft(L10n t, int ms, {bool pad = false}) {
   final m = ms ~/ 60000;
   final d = m ~/ 1440, h = (m % 1440) ~/ 60, mm = m % 60;
   String two(int x) => pad ? x.toString().padLeft(2, '0') : '$x';
-  if (d > 0) return '${d}d ${two(h)}h';
-  if (h == 0) return '$mm m';
-  return '${h}h ${two(mm)}m';
+  if (d > 0) return t.tuDH('$d', two(h));
+  if (h == 0) return t.tuM('$mm');
+  return t.tuHM('$h', two(mm));
 }
 
 /// The hero's aura colours on Hub, Train, Battle and Gear (05-Monetization: the glow around the hero).

@@ -63,7 +63,9 @@ class L10nVi extends L10n {
       'Thua trận đưa khu về 0/20. Rút lui thì giữ nguyên tiến độ.';
 
   @override
-  String get lcTip4 => 'Khi rời game, ngươi vẫn tu luyện thêm tối đa 8 giờ.';
+  String lcTip4(String h, String cave) {
+    return 'Khi rời game, ngươi vẫn tu luyện thêm tối đa $h giờ ($cave giờ nếu có Tiên Phủ).';
+  }
 
   @override
   String get lcTip5 =>
@@ -2041,8 +2043,8 @@ class L10nVi extends L10n {
   String get shMonthlyTitle => 'Thẻ Tiên Ngọc Tháng';
 
   @override
-  String shMonthlyDesc(String n, String total) {
-    return '$n Tiên ngọc mỗi ngày đăng nhập, gia hạn hằng tháng.\n$total Tiên ngọc một tháng · <c>+10% Linh khí</c> khi còn hiệu lực.';
+  String shMonthlyDesc(String n, String total, String pct) {
+    return '$n Tiên ngọc mỗi ngày đăng nhập, gia hạn hằng tháng.\n$total Tiên ngọc một tháng · <c>+$pct% Linh khí</c> khi còn hiệu lực.';
   }
 
   @override
@@ -2074,15 +2076,16 @@ class L10nVi extends L10n {
   String get shStarterName => 'Gói Tân Thủ';
 
   @override
-  String get shStarterDesc =>
-      'Bộ trang bị Linh phẩm · 3 đan linh khí · 300 Tiên ngọc';
+  String shStarterDesc(String pills, String jade) {
+    return 'Bộ trang bị Linh phẩm · $pills đan linh khí · $jade Tiên ngọc';
+  }
 
   @override
   String get shCaveName => 'Tiên Phủ';
 
   @override
-  String shCaveDesc(String h) {
-    return 'Ngoại tuyến 8 giờ → <j>$h</j> · +1 tạp dịch · vĩnh viễn';
+  String shCaveDesc(String base, String h) {
+    return 'Ngoại tuyến $base → <j>$h</j> · +1 tạp dịch · vĩnh viễn';
   }
 
   @override
@@ -2230,7 +2233,9 @@ class L10nVi extends L10n {
   String get shKarmaDesc => 'Đặt lại mọi đặc ân Nhân quả';
 
   @override
-  String get shKarmaLim => 'Lần đầu miễn phí · sau đó 200 Tiên ngọc';
+  String shKarmaLim(String n) {
+    return 'Lần đầu miễn phí · sau đó $n Tiên ngọc';
+  }
 
   @override
   String get shComing => 'Sắp có';
@@ -2269,7 +2274,9 @@ class L10nVi extends L10n {
   String get shAdSkipTitle => 'Tiên ngọc thay quảng cáo';
 
   @override
-  String get shAdSkipDesc => 'Bỏ qua mọi quảng cáo có thưởng (tăng tốc: 10)';
+  String shAdSkipDesc(String n) {
+    return 'Bỏ qua mọi quảng cáo có thưởng (tăng tốc: $n)';
+  }
 
   @override
   String get shSameCap => 'chung giới hạn với QC';
@@ -2278,8 +2285,9 @@ class L10nVi extends L10n {
   String get shSecBoosts => 'Tăng cường';
 
   @override
-  String get shHintBoosts =>
-      'mỗi cái 1 giờ, cộng dồn đến 6 giờ · 3 lần mỗi ngày, chung với QC';
+  String shHintBoosts(String h, String max, String n) {
+    return 'mỗi cái $h, cộng dồn đến $max · $n lần mỗi ngày, chung với QC';
+  }
 
   @override
   String get shQiSurge => 'Linh Khí Dâng Trào';
@@ -2312,7 +2320,9 @@ class L10nVi extends L10n {
   String get shHintInstant => 'không giới hạn · chọn bộ đếm sau';
 
   @override
-  String get shSpeedTitle => 'Tăng tốc −30 phút';
+  String shSpeedTitle(String min) {
+    return 'Tăng tốc −$min phút';
+  }
 
   @override
   String get shSpeedDesc => 'việc tạp dịch';
@@ -2324,13 +2334,17 @@ class L10nVi extends L10n {
   String get shFinishTitle => 'Hoàn thành ngay';
 
   @override
-  String get shFinishDesc => '10 mỗi 30 phút còn lại';
+  String shFinishDesc(String n, String min) {
+    return '$n mỗi $min phút còn lại';
+  }
 
   @override
   String get shCureTitle => 'Chữa thương';
 
   @override
-  String get shCureDesc => 'hoặc chờ 5 phút';
+  String shCureDesc(String min) {
+    return 'hoặc chờ $min phút';
+  }
 
   @override
   String get shJadeFooter =>
@@ -7237,8 +7251,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String injQiDeviationEffect(String n, String pct) {
-    return 'Tốc độ linh khí ×0.8^$n · Công −$pct%';
+  String injQiDeviationEffect(String mult, String pct) {
+    return 'Tốc độ linh khí ×$mult · Công −$pct%';
   }
 
   @override
@@ -7247,8 +7261,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String injInternalEffect(String n, String pct) {
-    return 'Tôi thể ×0.8^$n · Thủ −$pct%';
+  String injInternalEffect(String mult, String pct) {
+    return 'Tôi thể ×$mult · Thủ −$pct%';
   }
 
   @override
@@ -7265,7 +7279,9 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get boostFull => 'Đã cộng dồn đủ 6 giờ';
+  String boostFull(String max) {
+    return 'Đã cộng dồn đủ $max';
+  }
 
   @override
   String get cosTitle => 'Ngoại hình';
@@ -7436,10 +7452,14 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get evWheelSure => 'Vòng quay · chắc chắn ở lượt 50';
+  String evWheelSure(String n) {
+    return 'Vòng quay · chắc chắn ở lượt $n';
+  }
 
   @override
-  String get evWheelSure2 => 'Vòng quay · lượt 50 hoặc 100';
+  String evWheelSure2(String a, String b) {
+    return 'Vòng quay · lượt $a hoặc $b';
+  }
 
   @override
   String get evOwned => 'Đã có';
@@ -7550,8 +7570,9 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get evTopUpRule =>
-      'Chỉ 3 ngày cuối: 20 Tiên ngọc → 100 Hoa đăng, tối đa 5 lần mỗi ngày.';
+  String evTopUpRule(String days, String jade, String lanterns, String n) {
+    return 'Chỉ $days ngày cuối: $jade Tiên ngọc → $lanterns Hoa đăng, tối đa $n lần mỗi ngày.';
+  }
 
   @override
   String evTopUpLabel(int jade, int lanterns) {
@@ -7559,7 +7580,9 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get evTopUpLocked => 'Nạp thêm: 3 ngày cuối';
+  String evTopUpLocked(String days) {
+    return 'Nạp thêm: $days ngày cuối';
+  }
 
   @override
   String get evFooter =>
@@ -7586,7 +7609,9 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shPer30m => ' / 30 phút';
+  String shPer30m(String min) {
+    return ' / $min phút';
+  }
 
   @override
   String get skNote =>
@@ -7707,7 +7732,9 @@ class L10nVi extends L10n {
       'Khu vực của ngươi không quay bằng Tiên ngọc: chỉ xu miễn phí';
 
   @override
-  String get whCapped => 'Đã quay 30 lượt Tiên ngọc hôm nay: quay lại ngày mai';
+  String whCapped(String n) {
+    return 'Đã quay $n lượt Tiên ngọc hôm nay: quay lại ngày mai';
+  }
 
   @override
   String get whMilestones => 'Mốc thưởng';
@@ -7758,13 +7785,13 @@ class L10nVi extends L10n {
   }
 
   @override
-  String whChoiceLabel(String name) {
-    return 'Lượt 50 cho $name; chạm để đổi';
+  String whChoiceLabel(String spin, String name) {
+    return 'Lượt $spin cho $name; chạm để đổi';
   }
 
   @override
-  String whChoiceSet(String name) {
-    return 'Lượt 50 sẽ cho $name';
+  String whChoiceSet(String spin, String name) {
+    return 'Lượt $spin sẽ cho $name';
   }
 
   @override
@@ -7774,7 +7801,9 @@ class L10nVi extends L10n {
   String get whOddsTitle => 'Tỷ lệ · mọi giải';
 
   @override
-  String get whGuarantee => 'Chắc chắn trước lượt 50';
+  String whGuarantee(String n) {
+    return 'Chắc chắn trước lượt $n';
+  }
 
   @override
   String whGuaranteeLine(String n) {
@@ -8285,8 +8314,15 @@ class L10nVi extends L10n {
   String get twClimbLabel => 'Leo: tự đánh từng tầng đến khi thua lần đầu';
 
   @override
-  String twFooter(String f) {
-    return 'Mỗi 10 tầng hồi 30% Khí huyết và Linh khí · thua bị Nội thương (5 phút) · lần đầu vượt tầng $f: 30 Tiên ngọc + Tinh luyện thạch ×5';
+  String twFooter(
+    String every,
+    String pct,
+    String min,
+    String f,
+    String jade,
+    String n,
+  ) {
+    return 'Mỗi $every tầng hồi $pct% Khí huyết và Linh khí · thua bị Nội thương ($min phút) · lần đầu vượt tầng $f: $jade Tiên ngọc + Tinh luyện thạch ×$n';
   }
 
   @override
@@ -9351,8 +9387,8 @@ class L10nVi extends L10n {
   String get btPillGreaterHeal => 'Đại Liệu Thương\n+60% KH';
 
   @override
-  String btFailChip(String name, String n) {
-    return '$name ×$n · kéo dài 5 phút';
+  String btFailChip(String name, String n, String min) {
+    return '$name ×$n · kéo dài $min phút';
   }
 
   @override
@@ -9977,4 +10013,111 @@ class L10nVi extends L10n {
 
   @override
   String get shHintOther => 'giữ qua mọi kiếp luân hồi';
+
+  @override
+  String tuD(String n) {
+    return '${n}ng';
+  }
+
+  @override
+  String tuH(String n) {
+    return '${n}g';
+  }
+
+  @override
+  String tuM(String n) {
+    return '${n}p';
+  }
+
+  @override
+  String tuS(String n) {
+    return '${n}s';
+  }
+
+  @override
+  String tuSec(String n) {
+    return '$n s';
+  }
+
+  @override
+  String tuDH(String d, String h) {
+    return '${d}ng ${h}g';
+  }
+
+  @override
+  String tuHM(String h, String m) {
+    return '${h}g ${m}p';
+  }
+
+  @override
+  String tuMS(String m, String s) {
+    return '${m}p ${s}s';
+  }
+
+  @override
+  String ucLoadouts(String n) {
+    return 'Bộ trang bị ×$n';
+  }
+
+  @override
+  String ucArtSlot(String n) {
+    return 'Ô võ kỹ $n';
+  }
+
+  @override
+  String get ucWorker2 => 'Tạp dịch thứ 2';
+
+  @override
+  String get ucWorker3 => 'Ô tạp dịch thứ 3';
+
+  @override
+  String get ucPavilion => 'Hàng Kiếm Các';
+
+  @override
+  String ucPetSlot(String n) {
+    return 'Ô linh sủng $n';
+  }
+
+  @override
+  String ucMethodSlot(String n) {
+    return 'Ô tâm pháp $n';
+  }
+
+  @override
+  String get ucReforge2 => 'Đúc lại II';
+
+  @override
+  String mpRealmRange(String a, String b) {
+    return '$a đến $b';
+  }
+
+  @override
+  String lfLifeBeginsDetail(String qi, String body) {
+    return 'Tốc độ linh khí $qi · Thân thể $body';
+  }
+
+  @override
+  String dnSurgeOf(String elem) {
+    return '$elem Dâng Trào';
+  }
+
+  @override
+  String dnHpPct(String pct) {
+    return '$pct% Khí huyết';
+  }
+
+  @override
+  String gnInsight(String n) {
+    return '+$n Cảm ngộ';
+  }
+
+  @override
+  String gnKarma(String n) {
+    return '+$n Nhân quả';
+  }
+
+  @override
+  String gnItem(String n, String name) {
+    return '+$n $name';
+  }
 }

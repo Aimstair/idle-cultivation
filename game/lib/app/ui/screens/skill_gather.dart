@@ -182,7 +182,7 @@ class GatherScreen extends StatelessWidget {
             ]),
             const SizedBox(height: 1),
             RichLineLite(
-                (_wood ? t.lfChopLine : t.lfCastLine)(fmtSecs(n.seconds), fmtSecs(sim.jobActionSeconds(Job(skill, n.id))), tool.name),
+                (_wood ? t.lfChopLine : t.lfCastLine)(fmtSecs(t, n.seconds), fmtSecs(t, sim.jobActionSeconds(Job(skill, n.id))), tool.name),
                 style: nunito(9.5, color: K.muted, height: 1.25), maxLines: 1),
             const SizedBox(height: 1),
             St.thin(t.lfOrePerHour(fmtNum(r.perHour), itemName(n.out)), size: 12.5, color: K.jadeBar1),
@@ -195,7 +195,7 @@ class GatherScreen extends StatelessWidget {
             ]),
           ])),
           ProgressRing(size: 54, disc: 22, r: 20, w: 4.5, value: prog, color: K.gold2,
-              child: St.thin(job == null ? '—' : fmtClock(left), size: 12, color: K.goldEdge)),
+              child: St.thin(job == null ? '—' : fmtClock(t, left), size: 12, color: K.goldEdge)),
         ]),
         const SizedBox(height: 5),
         Row(children: [
@@ -228,8 +228,8 @@ class GatherScreen extends StatelessWidget {
     final rareName = n.rareCount > 1 ? '${n.rareCount} ${itemName(n.rareItem)}' : itemName(n.rareItem);
     final outName = itemName(n.out);
     final meta = open
-        ? t.lfNodeMetaOpen('${n.level}', fmtSecs(n.seconds), fmtNum(n.xp), rareName, fmtPct1(n.rareChance))
-        : t.lfNodeMetaLocked(outName, fmtSecs(n.seconds), fmtNum(n.xp));
+        ? t.lfNodeMetaOpen('${n.level}', fmtSecs(t, n.seconds), fmtNum(n.xp), rareName, fmtPct1(n.rareChance))
+        : t.lfNodeMetaLocked(outName, fmtSecs(t, n.seconds), fmtNum(n.xp));
     final perHour = sim.jobRates(Job(skill, n.id)).perHour;
     final lvlText = _wood ? t.lfWoodcuttingLevel('${n.level}') : t.lfFishingLevel('${n.level}');
     Widget icon = SizedBox(width: 28, height: 28, child: Stack(clipBehavior: Clip.none, children: [
@@ -263,7 +263,7 @@ class GatherScreen extends StatelessWidget {
     return Pressable(
       sink: 0,
       semantics: open
-          ? t.lfNodeLabel(n.name, '${n.level}', fmtSecs(n.seconds), fmtNum(perHour), outName)
+          ? t.lfNodeLabel(n.name, '${n.level}', fmtSecs(t, n.seconds), fmtNum(perHour), outName)
           : t.lfNodeLockedSkillLabel(n.name, _skillName(t), '${n.level}'),
       onTap: () {
         if (!open) return lifeToast(g, sim.jobBlockReason(Job(skill, n.id)) ?? lvlText);

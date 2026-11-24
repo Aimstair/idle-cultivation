@@ -87,7 +87,7 @@ class _F54QuestsState extends State<F54Quests> {
             _loginButton(t),
             const SizedBox(width: 8),
             headerChip(const Glyph(_gClock, size: 13, color: K.goldEdge),
-                t.qsResetsIn(fmtQuestLeft(tab == QuestTab.weekly ? sim.secondsToWeeklyReset : sim.secondsToDailyReset))),
+                t.qsResetsIn(fmtQuestLeft(t, tab == QuestTab.weekly ? sim.secondsToWeeklyReset : sim.secondsToDailyReset))),
           ])),
       ];
 

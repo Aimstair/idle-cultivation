@@ -137,7 +137,7 @@ class _F21State extends State<F21Tribulation> {
             const SizedBox(width: 24),
           ])),
           _askRow('kit/rarity/stat_hp', t.tribMaxHp, fmtNum(p.recHp), fmtNum(p.maxHp), ok[0]),
-          _askRow('kit/rarity/stat_def', 'DEF', fmtNum(p.recDef), fmtNum(p.defense), ok[1]),
+          _askRow('kit/rarity/stat_def', t.chStatDef, fmtNum(p.recDef), fmtNum(p.defense), ok[1]),
           _askRow('kit/status/st_shield', t.tribResist, pct(p.recResist), pct(p.resist), ok[2]),
           SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: Text(
               resistLine.isEmpty ? t.tribDamageOnly(fmtNum(p.totalDamage)) : t.tribResistLine(resistLine, fmtNum(p.totalDamage)),
@@ -252,7 +252,7 @@ class _F21State extends State<F21Tribulation> {
   /// "Your heart demon" (Tribulation IV, in Heaven asks' place): you vs the mirror at 90% of your stats
   /// (its HP from your current HP, -25% with a Heart Demon Ward Pill), and how long each side lasts.
   Widget _demon(L10n t, TribulationPreview p, MirrorEstimate m) {
-    final win = fmtSecondsApprox(m.secondsToWin), fall = fmtSecondsApprox(m.secondsToFall);
+    final win = fmtSecondsApprox(t, m.secondsToWin), fall = fmtSecondsApprox(t, m.secondsToFall);
     final wardOwned = g.sim.count(heartDemonWardPill);
     final line = [
       if (m.ward) t.tribDemonWardOn(pct(heartDemonWardHp)) else if (wardOwned == 0) t.tribDemonWardNone(pct(heartDemonWardHp)),
@@ -266,8 +266,8 @@ class _F21State extends State<F21Tribulation> {
         const SizedBox(width: 24),
       ])),
       _vsRow('kit/rarity/stat_hp', t.mHp, fmtNum(p.hp), fmtNum(m.hp), p.hp >= m.hp),
-      _vsRow('kit/rarity/stat_atk', 'ATK', fmtNum(g.sim.atk), fmtNum(m.atk), g.sim.atk >= m.atk),
-      _vsRow('kit/rarity/stat_def', 'DEF', fmtNum(p.defense), fmtNum(m.def), p.defense >= m.def),
+      _vsRow('kit/rarity/stat_atk', t.chStatAtk, fmtNum(g.sim.atk), fmtNum(m.atk), g.sim.atk >= m.atk),
+      _vsRow('kit/rarity/stat_def', t.chStatDef, fmtNum(p.defense), fmtNum(m.def), p.defense >= m.def),
       SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
           child: Text(line, maxLines: 1, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1))))),
     ]);
