@@ -119,20 +119,21 @@ class _F30EquipmentState extends State<F30Equipment> {
       // paper doll
       // the slot columns (board x 10 / 296) sit a little in, and their stat lines stay 12 px inside the
       // screen (rounded phone corners, _line)
-      Positioned(left: _leftCol, top: 128, child: _sword(vm, t)),
-      Positioned(left: _leftCol, top: 296, child: _armor(vm, t, ItemKind.bracers)),
-      Positioned(left: _rightCol, top: 128, child: _armor(vm, t, ItemKind.robe)),
-      Positioned(left: _rightCol, top: 296, child: _armor(vm, t, ItemKind.boots)),
+      // (the top slots start under the loadouts' tap areas, which end at y 140; the lower ones clear the sword's trait line)
+      Positioned(left: _leftCol, top: _slotsTop, child: _sword(vm, t)),
+      Positioned(left: _leftCol, top: _slots2Top, child: _armor(vm, t, ItemKind.bracers)),
+      Positioned(left: _rightCol, top: _slotsTop, child: _armor(vm, t, ItemKind.robe)),
+      Positioned(left: _rightCol, top: _slots2Top, child: _armor(vm, t, ItemKind.boots)),
       // accessories
-      Positioned(left: 10, top: 440, width: 370, child: Semantics(label: t.chAccessories, child: Column(children: [
+      Positioned(left: 10, top: _accTop, width: 370, child: Semantics(label: t.chAccessories, child: Column(children: [
         _accessory(vm, t, ItemKind.talisman),
-        const SizedBox(height: 6),
+        const SizedBox(height: charBoxGap),
         _accessory(vm, t, ItemKind.ring),
-        const SizedBox(height: 6),
+        const SizedBox(height: charBoxGap),
         _accessory(vm, t, ItemKind.pendant),
       ]))),
       // prioritise
-      Positioned(left: 14, right: 14, top: 654, child: FitRow(children: [
+      Positioned(left: 14, right: 14, top: _prioTop, height: 24, child: FitRow(children: [
         lblSt(t.chPrioritise, color: K.muted),
         const SizedBox(width: 8),
         for (final (id, label, icon) in [
@@ -155,7 +156,7 @@ class _F30EquipmentState extends State<F30Equipment> {
         ],
       ])),
       // auto-equip best
-      Positioned(left: 62, top: 684, child: BtnBox(
+      Positioned(left: 62, top: _autoTop, child: BtnBox(
         tone: BtnTone.gold,
         width: 266,
         height: 52,
@@ -299,6 +300,11 @@ class _F30EquipmentState extends State<F30Equipment> {
       );
 
   static const _leftCol = 14.0, _rightCol = 292.0;
+  // the column, bottom up from the sub-nav with charGap between the sections on screen
+  static const _slotsTop = 144.0, _slots2Top = 330.0;
+  static const _autoTop = charContentBottom - 52;
+  static const _prioTop = _autoTop - charGap - 24;
+  static const _accTop = _prioTop - charGap + charFrameFoot - (3 * 66 + 2 * charBoxGap);
 
   /// A one-line label that may overflow its 84 px column, centred (`.st` is nowrap on the boards), but
   /// never closer than 12 px to the screen edge: a wide line on the [right] column ends at x 378, on
@@ -340,10 +346,11 @@ class _F30EquipmentState extends State<F30Equipment> {
           // "Greatsword" is wider than the 84 px column: the chip shrinks to fit
           FittedBox(fit: BoxFit.scaleDown, child: Tag.gold(vm.swordTypeName(it), icon: const Glyph(Glyphs.swordMini, size: 10, color: K.goldEdge))),
           const SizedBox(height: 3),
-          // one line (a second ran onto the Bracers slot), allowed 10 px past each side of the column (x 4-108,
-          // short of the hero) before it shrinks: "+15% Damage, -10% SPD" drew at 6 px in 84
-          SizedBox(width: 84, height: 12, child: OverflowBox(maxWidth: 104, child: FittedBox(fit: BoxFit.scaleDown,
-              child: bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate, height: 1.1, align: TextAlign.center)))),
+          // up to two lines, allowed 10 px past each side of the column (x 4-108, short of the hero) before it
+          // shrinks: "+15% Damage, -10% SPD" drew at 6 px on one line in 84; the Bracers slot starts under it
+          SizedBox(width: 84, height: 22, child: OverflowBox(maxWidth: 104, alignment: Alignment.topCenter, child: FittedBox(fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter, child: SizedBox(width: 104, child: bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate,
+                  height: 1.1, align: TextAlign.center, maxLines: 2))))),
         ],
       ])),
     );

@@ -301,6 +301,15 @@ Train is its own activity screen, not a sub-tab. It has the Hub top bar and the 
 | **Pets** (F37) | Header: Beast Cores. **Active** pet card (fights beside you): name, level, rarity, stage, element, bond. **Passive slots** (slot 2 "Reach SF 1", slot 3 "Reach VB 1"). Role card ("Healer · every 8 s heals 7.5% Max HP ≈ 17.5K HP/min in battle. Pushes back your retreat point"). **Roster** ("7 of 20") with the incubator timer, Evolve! tags, silhouettes for undiscovered pets with their source. **Capture pity** strip ("Sand Wyrm 61 / 300 · ×2 at 100") |
 | **Pet detail** (F38) | Name, element, rarity, bond (2 / 5, "+20% passive"). **Evolution line** (Stage 1 → 2 → 3) and where it came from. Role tabs: Active / Passive / Rest. Level + XP bar, stage cap. Assist and passive effects. **Feed:** food grid with owned counts and XP, quantity, **Feed** and **Max**. **Evolve** card with its requirements (level, Beast Cores, a rare item with its source) |
 
+**Spacing on the Character screens (as built, 2026-11-29; `screens/character_common.dart`).** One set of rules for all six tabs and Pet detail:
+- **8 px clear between sections** on screen (cards, windows, rows of controls), and 8 px between the last section and the sub-nav ledge. The kit frames draw their edge about 2 px inside their box, so two framed boxes sit 3.5 px apart in code.
+- **The same padding top and bottom inside a container.** In a titled window (Stats, Multipliers) the content starts 10 px under the banner's foot and ends 10 px above the inner rim. Nothing sits under a banner.
+- **A label sits 4 px above its value, and a title 4 px above its body text.**
+- **Overview:** the Title row clears the realm seal on the portrait, and the name plate clears the portrait frame. The Stats window is as tall as its rows. The Multipliers window fills the rest and scrolls when a save has more sources than it holds, with its padding bands fading the rows in and out.
+- **Techniques:** the cultivation-method card is 108 px tall, with 4 px between label and name and 6–7 px between name, chips and the level bar. The sections below it reflow. The library rows leave room for a locked manual's source name on two lines. The art slots show their cooldown and Qi chips side by side under the medallion. The selected card's chips are a Qi drop with "2% · 924K" and a clock with "3.4 s" (icons over words).
+- **Pet detail:** the Spirit Stones requirement is shown as the stone icon and the amount.
+- **The sub-nav medallions** keep 5 px between their tap areas.
+
 ### 2.5 Other Hub destinations
 | Screen | Elements |
 |---|---|

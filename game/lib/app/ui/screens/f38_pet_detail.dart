@@ -86,33 +86,42 @@ class _F38State extends State<F38PetDetail> {
               pillText(fmtInt(sim.count(foods[1]).toDouble()), color: K.goldEdge)], height: 22)),
             Positioned(right: 14, top: 40, child: pill([_bowl(18), pillText(fmtInt(sim.count(food).toDouble()), color: K.goldEdge)], height: 22)),
             // the pet on its spring stone
-            ...springStone(aura: const Offset(60, 70), auraSize: 270, halo: const Offset(98, 106), haloSize: 194, halo2: const Offset(116, 124),
-                halo2Size: 158, stone: const Offset(45, 248), stoneW: 300,
-                motes: const [Mote.jade(110, 262, 0), Mote.jade(200, 268, 1.2), Mote(160, 256, 2.4), Mote.jade(250, 262, 3.4), Mote(130, 270, 4)]),
-            Positioned(left: 112, top: 108, child: bobbingPet(petArt(d), 166, 170, semantics: d.name(p.stage))),
-            Positioned(left: 150, top: 258, child: stonePulse(90, 28)),
+            // (18 px higher than the board: the cards below get room for charPad inside and charGap between)
+            ...springStone(aura: const Offset(60, 52), auraSize: 270, halo: const Offset(98, 88), haloSize: 194, halo2: const Offset(116, 106),
+                halo2Size: 158, stone: const Offset(45, 230), stoneW: 300,
+                motes: const [Mote.jade(110, 244, 0), Mote.jade(200, 250, 1.2), Mote(160, 238, 2.4), Mote.jade(250, 244, 3.4), Mote(130, 252, 4)]),
+            Positioned(left: 112, top: 90, child: bobbingPet(petArt(d), 166, 170, semantics: d.name(p.stage))),
+            Positioned(left: 150, top: 240, child: stonePulse(90, 28)),
             Positioned(left: 12, top: 76, width: 64, child: _leftColumn(t, d, p)),
             // the evolution line
-            Positioned(right: 16, top: 72, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
-            // 64 tall: room for a two-line stage name ("Lunar Jade Rabbit")
-            for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 84 + 66.0 * (st - 1), width: 66, height: 64, child: _stage(t, d, p, st)), // board right 10
-            Positioned(left: 0, right: 0, top: 296, child: FitRow(alignment: Alignment.center, children: [
+            Positioned(right: 16, top: 68, child: St.thin(t.ptLine.toUpperCase(), size: 9.5, color: K.muted, spacing: 1)),
+            // 60 tall: a 40 px medallion and room for a two-line stage name ("Lunar Jade Rabbit"), 4 px apart; the
+            // column ends charGap over the chips row
+            for (var st = 1; st <= 3; st++) Positioned(right: 14, top: 84 + 64.0 * (st - 1), width: 66, height: 60, child: _stage(t, d, p, st)), // board right 10
+            Positioned(left: 0, right: 0, top: 280, child: FitRow(alignment: Alignment.center, children: [
               mini(t.ptStageOf('${p.stage}'), kind: MiniKind.gold),
               const SizedBox(width: 4),
               mini(t.ptLineOf(d.name(1))),
               const SizedBox(width: 4),
               mini(t.ptFrom('${d.tier}', _sourceText(t, d))),
             ])),
-            Positioned(left: 0, right: 0, top: 320, child: Center(child: _roleSwitch(t, p))),
-            Positioned(left: 10, right: 10, top: 355, height: 58, child: _levelCard(t, p)),
-            Positioned(left: 10, right: 10, top: 416, height: 82, child: _abilities(t, d, p)),
-            Positioned(left: 10, right: 10, top: 501, height: 110, child: _feedCard(t, d, p, foods, food, qty)),
-            Positioned(left: 10, right: 10, top: 614, height: 106, child: _evolveCard(t, d, p)),
+            Positioned(left: 0, right: 0, top: 304, child: Center(child: _roleSwitch(t, p))),
+            // the cards, charGap apart on screen
+            Positioned(left: 10, right: 10, top: _levelTop, height: _levelH, child: _levelCard(t, p)),
+            Positioned(left: 10, right: 10, top: _abilTop, height: _abilH, child: _abilities(t, d, p)),
+            Positioned(left: 10, right: 10, top: _feedTop, height: _feedH, child: _feedCard(t, d, p, foods, food, qty)),
+            Positioned(left: 10, right: 10, top: _evoTop, height: _evoH, child: _evolveCard(t, d, p)),
             ..._actions(t, d, p, food, qty),
             toastLane(g, top: 120),
           ]));
         },
       );
+
+  // under the role switch (y 304, 31 tall); the last card ends charGap over the Feed button's ring (y 726)
+  static const _levelTop = 304 + 31 + charGap - charFrameTop, _levelH = 58.0, _abilH = 88.0, _feedH = 118.0, _evoH = 106.0;
+  static const _abilTop = _levelTop + _levelH + charBoxGap;
+  static const _feedTop = _abilTop + _abilH + charBoxGap;
+  static const _evoTop = _feedTop + _feedH + charBoxGap;
 
   String _sourceText(L10n t, PetDef d) => switch (d.source) {
         'capture' => t.ptSrcCapture(d.boss ?? ''),
@@ -151,8 +160,8 @@ class _F38State extends State<F38PetDetail> {
       child: Column(children: [
         Stack(clipBehavior: Clip.none, children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(center: const Alignment(-.24, -.44), radius: .95, stops: const [0, .6, 1],
@@ -162,7 +171,7 @@ class _F38State extends State<F38PetDetail> {
             ),
             foregroundDecoration: BoxDecoration(shape: BoxShape.circle,
                 border: Border.all(color: cur ? K.gold1 : const Color(0xCCFFE7A0), width: 2)),
-            child: ClipOval(child: Center(child: KitImage(petArt(d), width: 38, height: 38, fit: BoxFit.contain, filter: lock ? silhouette : null))),
+            child: ClipOval(child: Center(child: KitImage(petArt(d), width: 34, height: 34, fit: BoxFit.contain, filter: lock ? silhouette : null))),
           ),
         ]),
         const SizedBox(height: 2),
@@ -180,12 +189,13 @@ class _F38State extends State<F38PetDetail> {
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         gradient: KGrad.roseV,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(7),
         border: Border.all(color: K.goldRim, width: 1.5),
         boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < 3; i++) ...[
+          if (i > 0) const SizedBox(width: 3),
           Pressable(
             sink: 0,
             semantics: labels[i],
@@ -202,7 +212,7 @@ class _F38State extends State<F38PetDetail> {
                   ? BoxDecoration(
                       gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade1, K.jade2, K.jade3],
                           stops: [0, .55, 1]),
-                      borderRadius: BorderRadius.circular(11),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: K.gold1, width: 1.5),
                       boxShadow: const [BoxShadow(color: Color(0xE63FC79A), blurRadius: 10)])
                   : null,
@@ -212,6 +222,7 @@ class _F38State extends State<F38PetDetail> {
               ]),
             ),
           ),
+        ],
       ]),
     );
   }
@@ -254,11 +265,11 @@ class _F38State extends State<F38PetDetail> {
             const SizedBox(width: 6),
             mini(petEvery(t, d), kind: MiniKind.jade, size: 9.5, height: 16),
           ])),
-          const SizedBox(height: 1),
+          const SizedBox(height: 2),
           RichLineLite(petAssistLine(t, sim, p, you: true), maxLines: 1, style: nunito(10.5, color: K.muted, height: 1.2)),
         ])),
       ]),
-      const SizedBox(height: 1),
+      const SizedBox(height: 6),
       Row(children: [
         KitImage(Art.ui(petPassiveIcon(stat)), width: 30, height: 30, dropShadow: const Offset(0, 2), dropColor: K.shadow),
         const SizedBox(width: 8),
@@ -268,7 +279,7 @@ class _F38State extends State<F38PetDetail> {
             const SizedBox(width: 6),
             mini(t.ptPassiveFrom(stageMultText(sim.petStageMultOf(p)), '$lv'), size: 9.5, height: 16),
           ])),
-          const SizedBox(height: 1),
+          const SizedBox(height: 2),
           RichLineLite('<b>${petPassiveLine(t, pas)}</b> · ${role == 'rest' ? t.ptRestNote : t.ptAnySlot}', maxLines: 1,
               style: nunito(10.5, color: K.muted, height: 1.2)),
         ])),
@@ -290,9 +301,9 @@ class _F38State extends State<F38PetDetail> {
         Expanded(child: RichLineLite(t.ptFeedLine(petMaterialName(food), '$qty', fmtInt(xp * qty), '$reach') + (reach >= cap ? t.ptCapMark : ''),
             maxLines: 1, style: nunito(10.5, color: K.muted, height: 1.2))),
       ]),
-      const SizedBox(height: 1),
+      const SizedBox(height: charLabelGap),
       Text(tierBonus ? t.ptFoodRuleBonus('$ft', '${d.tier}') : t.ptFoodRule, maxLines: 1, style: nunito(9.5, color: K.dim, height: 1)),
-      const SizedBox(height: 11),
+      const SizedBox(height: 9 + 5), // the tiles' XP tags stand 9 px over them
       Row(children: [
         for (final (i, f) in foods.indexed) ...[
           if (i > 0) const SizedBox(width: 12),
@@ -303,7 +314,6 @@ class _F38State extends State<F38PetDetail> {
         SizedBox(width: 38, child: St('×$qty', size: 18, align: TextAlign.center)),
         _qtyButton(true, () => setState(() => _qty = math.min(math.max(1, sim.count(food)), qty + 1)), t.ptMore),
       ]),
-      const SizedBox(height: 4),
     ]));
   }
 
@@ -371,7 +381,7 @@ class _F38State extends State<F38PetDetail> {
         // shrinks (never cut: the amount is the point) beside the Stage 3 chip
         Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(switch (r.kind) {
           'level' => t.ptReqLevel(fmtInt(r.need)),
-          'stones' => t.ptReqStones(fmtInt(r.need)),
+          'stones' => fmtInt(r.need), // the stone icon says what (the word squeezed it to 4 px beside the Stage 3 chip)
           _ => '${petMaterialName(r.item!)} ×${fmtInt(r.need)}',
         }, maxLines: 1, style: nunito(11, color: K.ink)))),
         if (r.kind == 'level') ...[

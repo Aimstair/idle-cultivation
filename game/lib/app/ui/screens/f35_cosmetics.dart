@@ -261,9 +261,13 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
         Positioned.fill(child: FrameBox(worn ? Frame.cardSel : Frame.card)),
         // padding-top 4, the icon's margin-top -6
         Positioned(left: 12, right: 12, top: 10, child: Column(children: [
-          SizedBox(width: 46, height: 46, child: Center(child: icon)),
+          SizedBox(width: 46, height: 42, child: Center(child: icon)),
           const SizedBox(height: 3),
-          SizedBox(width: 72, height: 11, child: OverflowBox(maxWidth: 90, maxHeight: 14, child: St.thin(nm, size: 9, align: TextAlign.center, spacing: -.2))),
+          // inside the card (a long name ran into the next card, or off the screen): a second line before it shrinks
+          // (76 of the card's 84: the column is 60, the name may use the card's face out to 4 px from its sides)
+          SizedBox(width: 60, height: 18, child: OverflowBox(maxWidth: 76, child: SizedBox(width: 76, height: 18, child: Center(child: FittedBox(
+              fit: BoxFit.scaleDown, child: SizedBox(width: 76, child: Text(nm, maxLines: 2, textAlign: TextAlign.center,
+                  style: baloo(9, height: 1.0, spacing: -.2).copyWith(shadows: KOutline.thin)))))))),
           const SizedBox(height: 3),
           SizedBox(width: 60, height: 20, child: OverflowBox(minWidth: 0, maxWidth: 100, maxHeight: 20, child: pill)),
         ])),
@@ -272,7 +276,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
               child: Text(t.cosWearing, style: baloo(9.5, color: K.goldEdge, height: 14 / 9.5)),
             )))),
         if (d.neverReturns && !owned) Positioned(left: -4, top: -6, child: Transform.rotate(angle: -4 * math.pi / 180,
-            child: RibbonTag(t.cosNeverReturns, colors: const [K.lac1, K.lac2], size: 7.5, padding: const EdgeInsets.fromLTRB(4, 1, 4, 1), radius: 7))),
+            child: RibbonTag(t.cosNeverReturns, colors: const [K.lac1, K.lac2], size: 8.5, padding: const EdgeInsets.fromLTRB(4, 1, 4, 1), radius: 3))),
         if (locked) Positioned(right: -4, top: -4, child: KitImage(Art.ui('kit/map/lock_badge'), width: 20, height: 20)),
       ])),
     );

@@ -1,8 +1,8 @@
 // The Character sub-nav (14-UI-Tutorial §1.7, boards F30-F34): a rosewood ledge with six round
 // medallions (Overview · Equipment · Techniques · Bag · Pets · Cosmetics). The current one glows jade
 // with a turning dashed ring; Pets shows a padlock until NS 1. Exact `.nav` geometry: 100 px tall,
-// fade to #1A0804, ledge at bottom 86, tabs 62 x 76 spread across 382 px at bottom 6; here 61 x 76 across
-// 374 px, so the end labels clear the rounded phone corners.
+// fade to #1A0804, ledge at bottom 86, tabs 62 x 76 spread across 382 px at bottom 6; here 58 x 76 across
+// 374 px, so the end labels clear the rounded phone corners and the tap areas keep 5 px apart.
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
@@ -48,20 +48,20 @@ class CharacterNav extends StatelessWidget {
         sink: on ? 0 : 2,
         semantics: t.semantics ?? t.label,
         child: SizedBox(
-          width: 61,
+          width: 58,
           height: 76,
           child: Stack(clipBehavior: Clip.none, children: [
             if (on) ...[
-              Positioned(left: -4.5, top: -10, child: IgnorePointer(child: RadialGlow(width: 70, height: 70,
+              Positioned(left: -6, top: -10, child: IgnorePointer(child: RadialGlow(width: 70, height: 70,
                   colors: const [Color(0xBFA0FFD6), Color(0x403FC79A), Color(0x003FC79A)], stops: const [0, .6, 1]))),
-              Positioned(left: 2.5, top: -3, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.rotate(angle: Kf.spin(tm, 10),
+              Positioned(left: 1, top: -3, child: IgnorePointer(child: Looping(builder: (c, tm) => Transform.rotate(angle: Kf.spin(tm, 10),
                   child: const DashedCircle(size: 56, width: 2.5, color: Color(0xE6C8FFE6)))))),
             ],
-            Positioned(left: 6.5, top: 4, child: Stack(clipBehavior: Clip.none, children: [
+            Positioned(left: 5, top: 4, child: Stack(clipBehavior: Clip.none, children: [
               Medallion(size: 48, tone: on ? MedTone.jade : MedTone.dark, locked: t.locked, child: Glyph(t.glyph, size: 24)),
               if (t.locked) Positioned(right: -2, top: -4, child: KitImage(Art.ui('kit/map/lock_badge'), width: 20, height: 20)),
             ])),
-            Positioned(left: -10, right: -10, top: 56, child: St(t.label, size: 10, align: TextAlign.center,
+            Positioned(left: -12, right: -12, top: 56, child: St(t.label, size: 10, align: TextAlign.center,
                 color: on ? K.tileCultivate : t.locked ? K.dim : K.cream)),
           ]),
         ),

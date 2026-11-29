@@ -48,10 +48,10 @@ class F31Overview extends StatelessWidget {
         ))),
         // the worn portrait frame + name plate cosmetic (F35) tints the frame and the plate
         Positioned.fill(child: _framed(KitImage(Art.ui('hub/frame_portrait')))),
-        Positioned(left: 2, top: 55, child: MiniSeal(realms[s.realm].hanzi)),
+        Positioned(left: 2, top: 51, child: MiniSeal(realms[s.realm].hanzi)),
       ])),
       // name plate
-      Positioned(left: 88, top: 70, width: 128, height: 32, child: Stack(children: [
+      Positioned(left: 92, top: 70, width: 128, height: 32, child: Stack(children: [
         Positioned.fill(child: _framed(KitImage(Art.ui('hub/plate_name')))),
         // a long name shrinks inside the plate (10 px in from each rolled end)
         Positioned(left: 10, top: 0, bottom: 0, width: 108, child: FitRow(children: [
@@ -63,12 +63,12 @@ class F31Overview extends StatelessWidget {
         ])),
       ])),
       // realm and body: a long (translated) realm shrinks short of the power panel (x 240)
-      Positioned(left: 92, top: 104, width: 142, child: FitRow(children: [
+      Positioned(left: 96, top: 104, width: 138, child: FitRow(children: [
         St(pv.realm, size: 13, color: K.goldEdge),
         const SizedBox(width: 6),
         Text(realms[s.realm].hanzi, style: brush(14, color: K.goldEdge).copyWith(shadows: KOutline.drop15)),
       ])),
-      Positioned(left: 92, top: 123, width: 142, child: FitRow(children: [
+      Positioned(left: 96, top: 123, width: 138, child: FitRow(children: [
         St(pv.bodyTitle, size: 13, color: K.vioText),
         const SizedBox(width: 6),
         Text(body.hanzi, style: brush(14, color: K.vioText).copyWith(shadows: KOutline.drop15)),
@@ -94,8 +94,8 @@ class F31Overview extends StatelessWidget {
           ]),
         ),
       ))),
-      // title row
-      Positioned(left: 10, right: 10, top: 148, height: 44, child: Pressable(
+      // title row (charGap under the realm seal on the portrait, which ends at y 150)
+      Positioned(left: 10, right: 10, top: 158, height: 44, child: Pressable(
         sink: 0,
         semantics: t.chTitleRowLabel(vm.fx?.title ?? sim.equippedTitleLabel ?? t.chNoTitle),
         onTap: () => showTitles(context, g), // the title picker (modals/titles_sheet.dart; titles: sim/honours.dart)
@@ -112,26 +112,27 @@ class F31Overview extends StatelessWidget {
           const Glyph(Glyphs.chevronDown, size: 14, color: K.ink2),
         ])),
       )),
-      // stats
-      Positioned(left: 10, right: 10, top: 212, height: 190, child: _win(t.chStatsTitle, 150, _stats(context, vm, t))),
-      // multipliers
-      // a save with more sources than the window holds scrolls inside it instead of running off its frame
-      Positioned(left: 10, right: 10, top: 416, height: 324, child: _win(t.chMultipliersTitle, 170,
-          SingleChildScrollView(physics: const ClampingScrollPhysics(), child: _mults(vm, t)))),
+      // stats: the content sits charPad under the banner and charPad above the rim (titledWindow); the
+      // window is as tall as its rows (_statsH).
+      Positioned(left: 10, right: 10, top: _statsTop, height: _statsWinH, child: titledWindow(t.chStatsTitle, 150, _stats(context, vm, t))),
+      // multipliers: a save with more sources than the window holds scrolls inside it instead of running off its frame
+      Positioned(left: 10, right: 10, top: _multTop, bottom: 844 - charFramedBottom, child: titledWindow(t.chMultipliersTitle, 170,
+          _mults(vm, t), scroll: true)),
     ];
   }
 
-  Widget _win(String title, double bannerW, Widget child) => Stack(clipBehavior: Clip.none, children: [
-        Positioned.fill(child: KitWindow(padding: const EdgeInsets.symmetric(horizontal: 2), child: child)),
-        Positioned(left: 0, right: 0, top: 2, child: Center(child: FrameBox(Frame.banner, width: bannerW, height: 36,
-            child: Center(child: St(title, size: 14))))),
-      ]);
+  // the title row's field ends at 202 (its art fills the box)
+  static const _statsTop = 202 + charGap - charFrameTop;
+  // pools 20 + 4 + 20, the six stats 3 x 20, the element row 27, with 6 between the blocks
+  static const _statsH = 20 + 4 + 20 + 6 + 60 + 6 + 27.0;
+  static const _statsWinH = charWinBanner + charPad + _statsH + charPad + charWinRim;
+  static const _multTop = _statsTop + _statsWinH + charBoxGap;
 
   Widget _stats(BuildContext context, GearVm vm, L10n t) {
     final sim = g.sim, s = g.state;
     final hpMax = sim.hpMaxEff;
     final kw = labelColumnWidth(context, [t.chStatHp, t.chStatQi], min: 26);
-    Widget pool(String icon, String label, double cur, double max, BarTone tone, Color c) => Row(children: [
+    Widget pool(String icon, String label, double cur, double max, BarTone tone, Color c) => SizedBox(height: 20, child: Row(children: [
           KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
           const SizedBox(width: 6),
           SizedBox(width: kw, child: St.thin(label, size: 11)),
@@ -142,7 +143,7 @@ class F31Overview extends StatelessWidget {
             TextSpan(text: fmtCount(cur), style: TextStyle(color: c)),
             TextSpan(text: ' / ${fmtCount(max)}'),
           ]), maxLines: 1, style: baloo(12).copyWith(shadows: KOutline.thin))))),
-        ]);
+        ]));
     Widget srow(String icon, String k, String v, {Color color = K.cream}) => SizedBox(height: 20, child: Row(children: [
           KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
           const SizedBox(width: 6),
@@ -152,11 +153,10 @@ class F31Overview extends StatelessWidget {
     final e = sim.methodElement;
     final beats = elemBeats[e];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: 4),
       pool('stat_hp', t.chStatHp, s.hp, hpMax, BarTone.hp, K.hp1),
       const SizedBox(height: 4),
       pool('stat_qi', t.chStatQi, s.qi, s.qiMax, BarTone.qi, K.qiText),
-      const SizedBox(height: 4),
+      const SizedBox(height: 6),
       Row(children: [
         Expanded(child: Column(children: [
           srow('stat_atk', t.chStatAtk, fmtNum(sim.atk)),
@@ -170,9 +170,10 @@ class F31Overview extends StatelessWidget {
           srow('stat_critdmg', t.chStatCritDmg, '+${fmtPct(sim.critDmg)}', color: K.goldEdge),
         ])),
       ]),
-      const SizedBox(height: 3),
+      const SizedBox(height: 6),
       Container(
-        padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
+        height: 27,
+        padding: const EdgeInsets.fromLTRB(6, 6, 6, 0),
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0x4DE8B657)))),
         child: Row(children: [
           if (e != Elem.none) KitImage(Art.ui('kit/rarity/el_${e.name}'), width: 20, height: 20),
@@ -199,10 +200,10 @@ class F31Overview extends StatelessWidget {
           ChipTone.plain => Tag(text: c.text, height: 17, padding: const EdgeInsets.symmetric(horizontal: 6)),
         };
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: 4),
       for (var i = 0; i < rows.length; i++)
         Container(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          // 5 above and below each rule; the first row starts at the window's padding
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 5, bottom: 5),
           decoration: i == rows.length - 1 ? null : rowRule,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
@@ -211,13 +212,13 @@ class F31Overview extends StatelessWidget {
               Expanded(child: St.thin(rows[i].label, size: 13)),
               St(rows[i].total, size: 17, color: rows[i].color),
             ]),
-            const SizedBox(height: 2),
-            Padding(padding: const EdgeInsets.only(left: 29), child: Wrap(spacing: 4, runSpacing: 3, children: [
+            const SizedBox(height: charLabelGap),
+            Padding(padding: const EdgeInsets.only(left: 29), child: Wrap(spacing: 4, runSpacing: 4, children: [
               for (final c in rows[i].sources) chip(c),
             ])),
           ]),
         ),
-      const SizedBox(height: 3),
+      const SizedBox(height: 5),
       Row(children: [
         KitImage(Art.ui(inj == 0 ? 'kit/status/st_regen' : 'kit/status/st_injury'), width: 16, height: 16),
         const SizedBox(width: 6),

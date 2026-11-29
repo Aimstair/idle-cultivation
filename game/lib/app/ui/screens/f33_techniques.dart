@@ -16,6 +16,9 @@ import '../modals/f32_item_compare.dart';
 import '../vm/gear_vm.dart';
 import 'character_common.dart';
 
+/// A small clock (the cooldown chip).
+final _clock = GlyphDef(strokes: [circlePath(12, 12, 9), 'M12 7v5l3.5 2']);
+
 class F33Techniques extends StatefulWidget {
   final GameController g;
   const F33Techniques(this.g, {super.key});
@@ -99,7 +102,7 @@ class _F33TechniquesState extends State<F33Techniques> {
         ]),
       )),
       // the cultivation method
-      Positioned(left: 10, right: 10, top: 70, height: 88, child: Pressable(
+      Positioned(left: 10, right: 10, top: _methodTop, height: _methodH, child: Pressable(
         sink: 0,
         semantics: t.chMethodCardLabel(m.name, elemNames[m.element]!, '${m.tier}', mLv.toString()),
         onTap: () {
@@ -109,7 +112,7 @@ class _F33TechniquesState extends State<F33Techniques> {
             _sel = m.id;
           });
         },
-        child: KitCard(selected: true, padding: const EdgeInsets.only(left: 2), child: Row(children: [
+        child: KitCard(selected: true, padding: const EdgeInsets.only(left: 2), child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           SizedBox(width: 60, height: 60, child: Stack(clipBehavior: Clip.none, children: [
             Positioned.fill(child: KitImage(Art.ui('kit/rarity/slot_empty'))),
             Positioned(left: 7, top: 7, width: 46, height: 46, child: KitImage(Art.ui('items/techniques/${m.icon}'))),
@@ -118,15 +121,15 @@ class _F33TechniquesState extends State<F33Techniques> {
           const SizedBox(width: 8),
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             lblSt(m.element == Elem.none ? t.chMethodCaps : '${t.chMethodCaps} · ${elemNames[m.element]}', size: 9.5),
-            const SizedBox(height: 2),
+            const SizedBox(height: charLabelGap),
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(m.name, size: 14.5)),
-            const SizedBox(height: 2),
+            const SizedBox(height: 6),
             gapRow([
               if (m.qiBonus > 0) Tag.jade(t.chQiBonusChip(fmtPct(m.qiBonus))),
               if (m.bias != '—') Tag(text: m.bias),
               Tag(text: t.chTierShort('${m.tier}')),
             ], align: MainAxisAlignment.start),
-            const SizedBox(height: 2),
+            const SizedBox(height: 7),
             Row(children: [
               St.thin(t.chLevelShort('$mLv'), size: 10.5, color: K.goldEdge),
               const SizedBox(width: 6),
@@ -135,17 +138,18 @@ class _F33TechniquesState extends State<F33Techniques> {
               St.thin(mCost == null ? t.chMaxLevel : t.chToNextLevel('$mHave', '${mCost.$1}', '${mLv + 1}'), size: 10, color: K.muted),
             ]),
           ])),
+          const SizedBox(width: 6),
           _method2Slot(t, methodSlot2),
         ])),
       )),
       // combat-art slots
-      Positioned(left: 0, right: 0, top: 166, child: Semantics(label: t.chArtSlotsLabel, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Positioned(left: 0, right: 0, top: _slotsTop, child: Semantics(label: t.chArtSlotsLabel, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         for (var i = 0; i < 3; i++) ...[if (i > 0) const SizedBox(width: 30), _slot(i, sel, t)],
       ]))),
       // school line
-      Positioned(left: 14, right: 14, top: 266, child: _school(t)),
+      Positioned(left: 14, right: 14, top: _schoolTop, child: _school(t)),
       // tabs
-      Positioned(left: 14, top: 302, child: Row(children: [
+      Positioned(left: 14, top: _tabsTop, child: Row(children: [
         TextTabs(width: 118, gap: 4, selected: _tab, tabs: [TextTab(t.chTabArts), TextTab(t.chTabMethods)], onSelect: (i) {
           g.audio.sfx('ui_tab');
           setState(() {
@@ -158,7 +162,7 @@ class _F33TechniquesState extends State<F33Techniques> {
             : t.chLearnedOf('${s.knownMethods.length}', '$methodsInGame'), style: baloo(10.5, color: K.cream))]),
       ])),
       // the manual library
-      Positioned(left: 10, right: 10, top: 338, height: 282, child: Semantics(label: t.chLibraryLabel, child: KitWindow(
+      Positioned(left: 10, right: 10, top: _libTop, height: _cardTop - charBoxGap - _libTop, child: Semantics(label: t.chLibraryLabel, child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -4), child: SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
           clipBehavior: Clip.hardEdge, // the v1.0 library (26 manuals) scrolls: keep its rows and labels inside the window
@@ -167,9 +171,23 @@ class _F33TechniquesState extends State<F33Techniques> {
         )),
       ))),
       // selected card
-      if (sel != null) Positioned(left: 10, right: 10, top: 622, height: 120, child: _tab == 0 ? _artCard(sel, t) : _methodCard(sel, t)),
+      if (sel != null) Positioned(left: 10, right: 10, top: _cardTop, height: _cardH, child: _tab == 0 ? _artCard(sel, t) : _methodCard(sel, t)),
     ];
   }
+
+  // ------------------------------------------------------------------ the column, top to bottom
+  // (every section charGap from the next; the art slots' level chips stand 8 px above their medallions,
+  // the tabs sit 4 px into the library window's frame like folder tabs)
+  static const _methodTop = 70.0, _methodH = 108.0;
+  static const _slotsTop = _methodTop + _methodH - charFrameFoot + charGap + 8;
+  static const _slotsH = 60 + 6 + 15 + charLabelGap + 19.0; // medallion, name, element tag
+  static const _schoolTop = _slotsTop + _slotsH + charGap;
+  static const _schoolH = 36.0;
+  static const _tabsTop = _schoolTop + _schoolH + charGap;
+  static const _libTop = _tabsTop + 40 - 4;
+  static const _cardH = 126.0;
+  static const _labelH = 20.0; // two lines of a locked manual's source
+  static const _cardTop = charFramedBottom - _cardH;
 
   // ------------------------------------------------------------------ method slot 2 (VB 1)
   /// The second cultivation-method slot (06-Techniques: VB 1, the second method at 50% effect, never the
@@ -195,7 +213,7 @@ class _F33TechniquesState extends State<F33Techniques> {
         });
         if (pick == null) toast(g, t.chMethod2NoneKnown);
       },
-      child: SizedBox(width: 56, height: 56, child: Column(children: [
+      child: SizedBox(width: 64, height: 62, child: Column(children: [
         SizedBox(width: 40, height: 40, child: Stack(clipBehavior: Clip.none, children: [
           if (!open)
             Medallion(size: 40, locked: true, child: Glyph(Glyphs.lock, size: 18, color: K.tanDim2))
@@ -207,7 +225,10 @@ class _F33TechniquesState extends State<F33Techniques> {
           if (open) Positioned(right: -9, top: -7, child: _chip(share, const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose)),
         ])),
         const SizedBox(height: 2),
-        FittedBox(fit: BoxFit.scaleDown, child: St.thin(open ? t.chMethodSlot2(share) : t.chMethodSlot2(u.at), size: 9, color: open ? K.muted : K.dim)),
+        // up to two lines under the medallion ("Slot 2 · Kehampaan 1" drew at 6 px on one)
+        SizedBox(width: 64, height: 20, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: 64,
+            child: Text(open ? t.chMethodSlot2(share) : t.chMethodSlot2(u.at), maxLines: 2, textAlign: TextAlign.center,
+                style: baloo(9, color: open ? K.muted : K.dim, height: 1.05).copyWith(shadows: KOutline.thin)))))),
       ])),
     );
   }
@@ -269,15 +290,20 @@ class _F33TechniquesState extends State<F33Techniques> {
             if (a != null) ...[
               Positioned(left: 0, right: 0, top: -8, child: Center(child: _chip(t.chLevelShort('${sim.techLevel(a.id)}'),
                   const [K.goldEdge, Color(0xFFD6A443)], K.rose, K.rose))),
-              Positioned(left: -6, bottom: -2, child: _chip(t.chSecondsShort(_secs(sim.artCooldown(a))), const [K.rose1, K.rose], K.goldEdge, K.goldRim)),
-              Positioned(right: -6, bottom: -2, child: _chip(fmtNum(sim.artCost(a) * g.state.qiMax), const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose)),
+              // cooldown and Qi cost side by side, 3 px apart, centred on the 88 px column (a translated "3.4 giây"
+              // ran under the Qi chip when each hung off its own side)
+              Positioned(left: -14, right: -14, bottom: -2, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                _chip(t.chSecondsShort(_secs(sim.artCooldown(a))), const [K.rose1, K.rose], K.goldEdge, K.goldRim),
+                const SizedBox(width: 3),
+                _chip(fmtNum(sim.artCost(a) * g.state.qiMax), const [Color(0xFF1A8E98), Color(0xFF0E5A62)], K.white, K.rose),
+              ])))),
             ],
           ])),
           const SizedBox(height: 6),
           // shrinks to the 88 px column ("Puño de la Montaña" ran into the next slot's name)
           FittedBox(fit: BoxFit.scaleDown, child: St.thin(a?.name ?? (open ? t.chSlotEmpty : t.chSlotN('${i + 1}')), size: 11,
               color: a == null ? K.dim : K.white)),
-          const SizedBox(height: 3),
+          const SizedBox(height: charLabelGap),
           if (a != null)
             Tag(text: mode == artModeAuto ? elemNames[a.element]! : mode == artModeBoss ? t.chModeBoss : t.chModeOff,
                 border: mode == artModeOff ? const Color(0xFFE0533D) : _elemBorder[a.element] ?? K.roseRim,
@@ -343,28 +369,43 @@ class _F33TechniquesState extends State<F33Techniques> {
   Widget _grid(String? sel, L10n t) {
     final s = g.state;
     final tiles = <Widget>[];
+    final locked = <bool>[]; // per tile: a locked manual (its source name hangs under it)
     if (_tab == 0) {
       final e = sim.methodElement;
       bool keep(ArtDef a) => !_schoolFilter || a.element == e;
       for (final id in s.knownArts) {
         final a = arts[id];
-        if (a != null && keep(a)) tiles.add(_artTile(a, sel == id, t));
+        if (a != null && keep(a)) {
+          tiles.add(_artTile(a, sel == id, t));
+          locked.add(false);
+        }
       }
       for (final a in arts.values) {
-        if (!s.knownArts.contains(a.id) && keep(a)) tiles.add(_lockedTile(a.icon, a.source, a.name, t));
+        if (!s.knownArts.contains(a.id) && keep(a)) {
+          tiles.add(_lockedTile(a.icon, a.source, a.name, t));
+          locked.add(true);
+        }
       }
     } else {
       for (final id in s.knownMethods) {
         final m = cultivationMethods[id];
-        if (m != null) tiles.add(_methodTile(m, sel == id, t));
+        if (m != null) {
+          tiles.add(_methodTile(m, sel == id, t));
+          locked.add(false);
+        }
       }
       for (final m in cultivationMethods.values) {
-        if (!s.knownMethods.contains(m.id)) tiles.add(_lockedTile('items/techniques/${m.icon}', m.source.split(' (').first, m.name, t));
+        if (!s.knownMethods.contains(m.id)) {
+          tiles.add(_lockedTile('items/techniques/${m.icon}', m.source.split(' (').first, m.name, t));
+          locked.add(true);
+        }
       }
     }
     final rows = <Widget>[];
     for (var i = 0; i < tiles.length; i += 4) {
-      if (i > 0) rows.add(const SizedBox(height: 18));
+      // charGap between what hangs under a row (the level chips 6 px, a locked manual's source name up to two lines)
+      // and what stands over the next (the E tags, 9 px)
+      if (i > 0) rows.add(SizedBox(height: (locked.sublist(i - 4, i).contains(true) ? charLabelGap + _labelH : 6) + charGap + 9));
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         for (var j = i; j < i + 4; j++) j < tiles.length ? tiles[j] : const SizedBox(width: 64),
       ]));
@@ -408,9 +449,12 @@ class _F33TechniquesState extends State<F33Techniques> {
         label: t.chTileLocked(name, source),
         child: SizedBox(width: 64, height: 64, child: Stack(clipBehavior: Clip.none, children: [
           GearSlot(size: 64, rarity: SlotRarity.mortal, icon: icon, dimIcon: true, locked: true, lockLeft: 11, lockSize: 22),
-          // as wide as a grid column less a 4 px gap: neighbouring boss names ran into each other ("Sword Saints D2Kraken Matriarch")
-          Positioned(left: -6, right: -6, top: 64 + 15 - 10, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
-              child: St.thin(source, size: 9.5, color: K.muted, align: TextAlign.center)))),
+          // as wide as a grid column less a 4 px gap: neighbouring boss names ran into each other ("Sword Saints D2Kraken Matriarch");
+          // a long name takes a second line (the rows leave room for it) before it shrinks
+          Positioned(left: -7, right: -7, top: 64 + charLabelGap, child: Center(child: SizedBox(width: 78, height: _labelH,
+              child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: SizedBox(width: 78,
+                  child: Text(source, maxLines: 2, textAlign: TextAlign.center,
+                      style: baloo(9.5, color: K.muted, height: 1.0).copyWith(shadows: KOutline.thin))))))),
         ])),
       );
 
@@ -418,21 +462,23 @@ class _F33TechniquesState extends State<F33Techniques> {
   Widget _cardFrame(Widget icon, Widget head, String desc, List<Widget> right, Widget bottom) => KitCard(
         selected: true,
         padding: const EdgeInsets.symmetric(horizontal: 2),
+        // (3 px on top balance the level-up button's drop shadow at the foot: equal padding on screen)
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Transform.translate(offset: const Offset(0, -2), child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          const SizedBox(height: 3),
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             icon,
             const SizedBox(width: 8),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
               head,
-              const SizedBox(height: 2),
+              const SizedBox(height: charLabelGap),
               bodyText(desc, size: 10.5, maxLines: 2),
             ])),
-            const SizedBox(width: 4),
+            const SizedBox(width: 6),
             Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
-              for (var i = 0; i < right.length; i++) ...[if (i > 0) const SizedBox(height: 3), right[i]],
+              for (var i = 0; i < right.length; i++) ...[if (i > 0) const SizedBox(height: charLabelGap), right[i]],
             ]),
-          ])),
-          const SizedBox(height: 3),
+          ]),
+          const SizedBox(height: 6),
           bottom,
         ]),
       );
@@ -489,9 +535,10 @@ class _F33TechniquesState extends State<F33Techniques> {
       ]),
       a.desc,
       [
-        Tag(text: t.chQiCostChip(artPct(cost), fmtNum(cost * g.state.qiMax)), border: K.qi2, color: K.qi1,
+        // icons over words: the Qi drop and a clock say what the numbers are (the name keeps the room)
+        Tag(text: '${artPct(cost)} · ${fmtNum(cost * g.state.qiMax)}', border: K.qi2, color: K.qi1,
             icon: KitImage(Art.ui('kit/rarity/stat_qi'), width: 12, height: 12)),
-        Tag(text: t.chCooldownChip(_secs(sim.artCooldown(a)))),
+        Tag(text: t.chSecondsShort(_secs(sim.artCooldown(a))), icon: Glyph(_clock, size: 11, color: K.tan)),
       ],
       _levelRow(id, t),
     ));
