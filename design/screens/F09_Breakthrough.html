@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakthrough Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+/* Breakthrough screen mockup (proposal, not yet a canvas board).
+   A full screen that replaces the Hub / Train while the attempt runs. The bar fills while the pool drains;
+   the cost is never shown. Near full the screen heats up (shake, glow, heartbeat, faster qi). */
+:root{--ink:#2A1008;--gold:#E8B657;--cream:#FFF3D6;
+  --c1:#C8FBFF;--c2:#5FD3E0;--c3:#1A8E98;--hot:#FFD36A;--tint:95,211,224}
+.body-track{--c1:#FFC2B4;--c2:#F0503A;--c3:#A81A0E;--hot:#FFB347;--tint:240,80,58}
+*{box-sizing:border-box}
+body{margin:0;background:#15121E;color:var(--cream);font-family:"Nunito",system-ui,sans-serif;font-weight:700}
+.page{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:28px 16px 48px}
+.st{font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;line-height:1;white-space:nowrap;
+  text-shadow:1.6px 0 var(--ink),-1.6px 0 var(--ink),0 1.6px var(--ink),0 -1.6px var(--ink),1.2px 1.2px var(--ink),-1.2px 1.2px var(--ink),1.2px -1.2px var(--ink),-1.2px -1.2px var(--ink),0 3px 0 var(--ink)}
+.st.thin{text-shadow:1px 0 var(--ink),-1px 0 var(--ink),0 1px var(--ink),0 -1px var(--ink),0 2px 0 var(--ink)}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.brush{font-family:"Ma Shan Zheng",serif;font-weight:400}
+
+/* ---------- phone ---------- */
+.phone{position:relative;width:390px;height:844px;border-radius:40px;overflow:hidden;flex:none;background:#08060C;
+  box-shadow:0 0 0 10px #0B0910,0 0 0 12px #2B2636,0 30px 60px rgba(0,0,0,.6)}
+.shake{position:absolute;inset:-20px}            /* moved by JS for the shake */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) brightness(.32) saturate(.55);transform:scale(1.12)}
+.dim{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 47%,rgba(var(--tint),.18),transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 35%,rgba(4,2,8,.92) 85%)}
+.rays{position:absolute;left:50%;top:47%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;opacity:calc(.08 + var(--p) * .5);
+  background:repeating-conic-gradient(from 0deg,rgba(var(--tint),.0) 0deg 9deg,rgba(var(--tint),.22) 11deg 13deg,rgba(var(--tint),0) 15deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:spin 40s linear infinite}
+.hot .rays{background:repeating-conic-gradient(from 0deg,rgba(255,211,106,0) 0deg 8deg,rgba(255,211,106,.26) 10deg 13deg,rgba(255,211,106,0) 15deg 22deg);animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* converging qi motes */
+.motes{position:absolute;left:50%;top:47%;width:0;height:0}
+.mote{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c2) 60%,transparent 70%);
+  box-shadow:0 0 8px var(--c2);animation:suck var(--d,2.4s) linear infinite;animation-delay:var(--dl);opacity:0}
+.hot .mote{background:radial-gradient(circle,#fff,var(--hot) 60%,transparent 70%);box-shadow:0 0 10px var(--hot)}
+@keyframes suck{0%{transform:rotate(var(--a)) translateX(var(--r)) scale(1.1);opacity:0}15%{opacity:1}
+  100%{transform:rotate(calc(var(--a) + 140deg)) translateX(18px) scale(.3);opacity:0}}
+
+/* hero + aura */
+.heroWrap{position:absolute;left:50%;top:47%;width:250px;height:250px;margin:-125px 0 0 -125px}
+.aura{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(var(--tint),calc(.25 + var(--p)*.5)) 0%,transparent 62%);animation:breath 2.2s ease-in-out infinite}
+.hot .aura{background:radial-gradient(circle,rgba(255,226,140,.85) 0%,rgba(255,180,60,.35) 35%,transparent 62%);animation-duration:var(--beat,.8s)}
+@keyframes breath{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+.hero{position:absolute;left:50%;bottom:16px;width:178px;transform:translateX(-50%);filter:drop-shadow(0 0 calc(4px + var(--p)*14px) rgba(var(--tint),.9))}
+.hot .hero{filter:drop-shadow(0 0 18px rgba(255,220,130,.95)) brightness(1.08)}
+.swirl{position:absolute;inset:6px;opacity:calc(.15 + var(--p)*.55);animation:spin 6s linear infinite reverse}
+.hot .swirl{animation-duration:1.6s}
+
+/* the progress ring around the hero (the only measure shown) */
+.ring{position:absolute;left:50%;top:47%;width:330px;height:330px;margin:-165px 0 0 -165px;overflow:visible}
+.ring .track{fill:none;stroke:rgba(26,8,4,.75);stroke-width:14}
+.ring .rim{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.7}
+.ring .fill{fill:none;stroke:url(#gq);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--c2))}
+.body-track .ring .fill{stroke:url(#gb)}
+.hot .ring .fill{stroke:url(#gh);filter:drop-shadow(0 0 10px var(--hot))}
+.ring .node{fill:#1A0804;stroke:var(--gold);stroke-width:1.5}
+.ring .node.lit{fill:var(--c1);filter:drop-shadow(0 0 5px var(--c2))}
+.hot .ring .node.lit{fill:#FFF3C0;filter:drop-shadow(0 0 6px var(--hot))}
+.ring .head{fill:#fff;filter:drop-shadow(0 0 8px #fff)}
+
+/* header */
+.head{position:absolute;left:0;right:0;top:54px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.seals{display:flex;align-items:center;gap:12px}
+.seal{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:6px;background:radial-gradient(circle at 35% 30%,#F04A30,#9E1208);
+  border:2px solid #FFE7A0;box-shadow:0 0 0 1.5px var(--ink),0 3px 0 rgba(20,8,4,.45);color:#FFE7A0;font:400 19px/.92 "Ma Shan Zheng",serif;transform:rotate(-6deg)}
+.seal.faded{filter:grayscale(.5) brightness(.75)}
+.seal.next{animation:sealPulse 1.6s ease-in-out infinite}
+.hot .seal.next{animation-duration:.5s}
+@keyframes sealPulse{0%,100%{box-shadow:0 0 0 1.5px var(--ink),0 0 0 rgba(255,211,106,0)}50%{box-shadow:0 0 0 1.5px var(--ink),0 0 22px rgba(255,211,106,.9)}}
+.arrow{font-size:22px;color:var(--gold);opacity:.85}
+.title{font-size:28px}
+.flavor{font-size:14px;color:#E8D8B8;min-height:18px;transition:color .3s}
+.hot .flavor{color:#FFE7A0;font-size:16px;letter-spacing:.5px}
+
+/* bottom: own pool draining + stop */
+.foot{position:absolute;left:24px;right:24px;bottom:42px;display:flex;flex-direction:column;gap:10px}
+.poolRow{display:flex;justify-content:space-between;align-items:flex-end}
+.pool{position:relative;height:16px;border-radius:9px;background:#1A0804;border:2px solid var(--gold);box-shadow:0 0 0 1.5px var(--ink);overflow:hidden}
+.pool span{position:absolute;inset:0 auto 0 0;border-radius:7px;background:linear-gradient(var(--c1),var(--c2) 55%,var(--c3))}
+.pool i{position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 10px,rgba(255,255,255,.18) 10px 12px);animation:flow .6s linear infinite}
+@keyframes flow{to{background-position:-24px 0}}
+.low .pool{animation:lowBlink .45s steps(2) infinite}
+@keyframes lowBlink{50%{border-color:#F0503A}}
+.stop{align-self:center;margin-top:6px;padding:9px 20px;border-radius:20px;background:rgba(26,8,4,.75);border:1.5px solid rgba(232,182,87,.55);
+  font:800 13px/1 "Baloo 2",sans-serif;color:#E8D8B8;position:relative;overflow:hidden;cursor:pointer;user-select:none}
+.stop b{position:absolute;inset:0 auto 0 0;width:0;background:rgba(240,80,58,.45)}
+.stop span{position:relative}
+
+/* edge cracks of light near full */
+.edge{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 60px 10px rgba(255,211,106,.55);transition:opacity .3s}
+.hot .edge{opacity:calc((var(--p) - .8) * 5);animation:edgeBeat var(--beat,.8s) ease-in-out infinite}
+@keyframes edgeBeat{50%{box-shadow:inset 0 0 90px 22px rgba(255,211,106,.8)}}
+
+/* ---------- result overlays ---------- */
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash 1.1s ease-out forwards}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+.wave{position:absolute;left:50%;top:47%;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #FFF3C0;opacity:0;pointer-events:none}
+.wave.go{animation:wave 1.2s ease-out forwards}.wave.w2.go{animation-delay:.18s}
+@keyframes wave{0%{transform:scale(.4);opacity:1}100%{transform:scale(22);opacity:0;border-width:1px}}
+
+.win .ov.success{display:flex}
+.win .ring,.win .motes,.win .foot,.win .head{opacity:0;transition:opacity .4s}
+.win .hero{filter:drop-shadow(0 0 26px rgba(255,226,140,1)) brightness(1.12)}
+.win .heroWrap{animation:lift 1.4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes lift{0%{transform:scale(1)}40%{transform:scale(1.14) translateY(-8px)}100%{transform:scale(1.06) translateY(-30px)}}
+.win .rays{opacity:.85;background:repeating-conic-gradient(from 0deg,rgba(255,226,140,0) 0deg 7deg,rgba(255,226,140,.5) 9deg 13deg,rgba(255,226,140,0) 15deg 20deg);animation-duration:24s}
+.success .newSeal{position:absolute;top:58px;left:50%;margin-left:-38px;width:76px;height:76px;font-size:30px;animation:stamp .55s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{0%{transform:scale(3) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+.success .txt{position:absolute;left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:up .5s .8s both}
+@keyframes up{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.success .big{font-size:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 4px;border-radius:12px;background:linear-gradient(#3A190C,#1A0804);border:1.5px solid var(--gold);box-shadow:0 0 0 1px var(--ink);font:800 13px/1 "Baloo 2",sans-serif}
+.chip em{font-style:normal;color:#9AFFD8}
+.chip{animation:up .4s both}.chip:nth-child(1){animation-delay:1.0s}.chip:nth-child(2){animation-delay:1.12s}.chip:nth-child(3){animation-delay:1.24s}
+.btns{position:absolute;left:24px;right:24px;bottom:42px;display:flex;gap:12px;animation:up .4s 1.5s both}
+.btn{flex:1;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;font:800 17px/1 "Baloo 2",sans-serif;cursor:pointer;
+  background:linear-gradient(#FFE08A,#E8A030 60%,#B86A14);box-shadow:inset 0 0 0 2px #FFF3C0,0 0 0 2px var(--ink),0 4px 0 var(--ink);color:#3A1A0C}
+.btn.dark{background:linear-gradient(#5A3220,#2A1008);box-shadow:inset 0 0 0 2px rgba(232,182,87,.8),0 0 0 2px var(--ink),0 4px 0 var(--ink);color:var(--cream)}
+
+/* fail */
+.lose .ov.fail{display:flex}
+.lose .bg{filter:blur(4px) brightness(.22) saturate(0)}
+.lose .rays,.lose .motes,.lose .edge{opacity:0!important}
+.lose .hero{filter:grayscale(.6) brightness(.7) drop-shadow(0 0 10px rgba(240,80,58,.8));animation:recoil .5s ease-out}
+@keyframes recoil{0%{transform:translateX(-50%)}20%{transform:translateX(calc(-50% - 10px)) rotate(-3deg)}100%{transform:translateX(-50%)}}
+.lose .aura{background:radial-gradient(circle,rgba(240,80,58,.35),transparent 60%)}
+.lose .ring .fill{stroke:#F0503A;filter:drop-shadow(0 0 6px #F0503A);stroke-dasharray:6 5}
+.lose .foot,.lose .head{opacity:0}
+.cracks{position:absolute;left:50%;top:47%;width:360px;height:360px;margin:-180px;pointer-events:none}
+.cracks path{fill:none;stroke:#FF7A60;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 4px #F0503A);stroke-dasharray:200;stroke-dashoffset:200;animation:draw .35s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fail .txt{position:absolute;left:0;right:0;top:548px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:up .4s .4s both}
+.fail .seal{position:absolute;top:70px;left:50%;margin-left:-34px;width:68px;height:68px;font-size:26px;filter:saturate(.6);animation:stamp .5s .2s both}
+.fail .btns{animation-delay:.7s}
+
+/* gate roll (realm gates): the bagua dial at the peak */
+.rolling .ov.roll{display:flex}
+.rolling .ring,.rolling .foot{opacity:.15}
+.rolling .head{opacity:0}
+.rolling .edge{opacity:0!important}
+.dial{position:absolute;left:50%;top:47%;width:300px;height:300px;margin:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,8,4,.0) 38%,rgba(26,8,4,.85) 39%,rgba(58,25,12,.95) 60%,rgba(26,8,4,.9) 61%);border:3px solid var(--gold);box-shadow:0 0 0 2px var(--ink),0 0 40px rgba(255,211,106,.5)}
+.dial .tri{position:absolute;left:50%;top:50%;font-size:30px;color:#FFE7A0;text-shadow:0 0 8px rgba(255,211,106,.8)}
+.dial.spin{animation:dialSpin 2.6s cubic-bezier(.15,.7,.25,1) forwards}
+@keyframes dialSpin{to{transform:rotate(1125deg)}}
+.pointer{position:absolute;left:50%;top:calc(47% - 168px);margin-left:-12px;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #FFE7A0;filter:drop-shadow(0 2px 0 var(--ink))}
+.roll .txt{position:absolute;left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* node touch: a burst on the node + a thump through the hero */
+.ring .pop{fill:none;stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out forwards}
+.ring .pop.p2{stroke:var(--c2);stroke-width:2;animation-delay:.08s}
+.hot .ring .pop.p2{stroke:var(--hot)}
+@keyframes pop{0%{transform:scale(.6);opacity:1}100%{transform:scale(5);opacity:0}}
+.ring .spark{stroke:#fff;stroke-width:2;stroke-linecap:round;animation:spark .5s ease-out forwards}
+@keyframes spark{0%{opacity:1;stroke-dashoffset:0}100%{opacity:0}}
+.thump .hero{animation:thump .35s ease-out}
+@keyframes thump{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.07,1.04)}100%{transform:translateX(-50%) scale(1)}}
+.thump .aura{animation:none;transform:scale(1.18);transition:transform .35s}
+
+/* halfway: a bigger beat (ring flares white, a wave off the hero, a banner) */
+.halfwave{position:absolute;left:50%;top:47%;width:60px;height:60px;margin:-30px;border-radius:50%;border:5px solid var(--c1);box-shadow:0 0 20px var(--c2);opacity:0;pointer-events:none}
+.halfwave.go{animation:wave 1s ease-out forwards}
+.flare .ring .fill{stroke:#fff;filter:drop-shadow(0 0 16px #fff)}
+.flare .rays{opacity:.75}
+.banner{position:absolute;left:0;right:0;top:232px;text-align:center;opacity:0;pointer-events:none}
+.banner.go{animation:banner 1.5s ease-out forwards}
+@keyframes banner{0%{opacity:0;transform:scale(1.6)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+
+/* pill tray (restored): the player's consumables, tap to use mid-attempt */
+.tray{display:flex;justify-content:center;gap:14px;margin-bottom:4px}
+.pill{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;width:74px}
+.pill .well{position:relative;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#7A3A1E,#3A190C 60%,#1A0804);
+  box-shadow:inset 0 0 0 2px rgba(255,231,160,.85),0 0 0 2px var(--ink),0 3px 0 rgba(20,8,4,.6);display:grid;place-items:center}
+.pill .well img{width:38px;height:38px}
+.pill .n{position:absolute;right:-7px;bottom:-5px;width:22px;height:22px;display:grid;place-items:center;transform:rotate(45deg);background:var(--ink);border:1.5px solid var(--gold);border-radius:3px}
+.pill .n b{transform:rotate(-45deg);font:800 12px/1 "Baloo 2",sans-serif}
+.pill .nm{font:800 10.5px/1.1 "Baloo 2",sans-serif;color:#E8D8B8;text-align:center}
+.pill.empty{opacity:.4;filter:grayscale(1);cursor:default}
+.pill.live .well{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--ink),0 0 16px var(--hot)}
+.pill .timer{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--hot) var(--t,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 30px,#000 31px);mask:radial-gradient(circle,transparent 30px,#000 31px);opacity:0}
+.pill.live .timer{opacity:1}
+/* restored: pill flight, incense timer, the 止 stop seal */
+.fly{position:absolute;width:46px;height:46px;margin:-23px;pointer-events:none;z-index:5;filter:drop-shadow(0 0 12px #fff)}
+.trail{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#fff,var(--hot) 50%,transparent 70%);pointer-events:none;z-index:4;animation:trail .5s ease-out forwards}
+@keyframes trail{to{transform:scale(.2);opacity:0}}
+.incense{position:absolute;left:326px;top:440px;width:40px;height:136px;opacity:0;transition:opacity .3s;pointer-events:none}
+.fast .incense{opacity:1}
+.incense .stick{position:absolute;left:18px;bottom:16px;width:3px;height:calc(92px * var(--inc,1));background:linear-gradient(90deg,#6A2A14,#B0502A,#6A2A14);border-radius:1px}
+.incense .stick::before{content:"";position:absolute;left:-1px;top:-4px;width:5px;height:6px;border-radius:50%;background:radial-gradient(circle,#FFF3C0,#FF7A30 55%,#B0281A);box-shadow:0 0 8px #FF7A30,0 0 16px #FFB347;animation:ember .5s ease-in-out infinite alternate}
+@keyframes ember{to{box-shadow:0 0 12px #FF9A50,0 0 24px #FFD36A}}
+.incense .base{position:absolute;left:6px;bottom:6px;width:28px;height:13px;border-radius:3px 3px 10px 10px;background:linear-gradient(#C08A3A,#6A3A14);box-shadow:0 0 0 1px #1A0804,inset 0 2px 0 rgba(255,231,160,.6)}
+.incense .smoke{position:absolute;left:12px;width:16px;height:16px;border-radius:50%;background:rgba(230,225,240,.35);filter:blur(4px);bottom:calc(16px + 92px * var(--inc,1));animation:smoke 1.8s linear infinite;opacity:0}
+.incense .smoke.s2{animation-delay:-.9s}
+@keyframes smoke{0%{transform:translate(0,0) scale(.4);opacity:.8}50%{transform:translate(6px,-22px) scale(.9)}100%{transform:translate(-4px,-46px) scale(1.4);opacity:0}}
+.incense .x{position:absolute;left:0;right:0;text-align:center;bottom:-24px;font:400 24px/1 "Ma Shan Zheng",serif;color:#FFE7A0;text-shadow:0 0 10px #FF9A30,0 2px 0 #2A1008}
+.stopSeal{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.stopSeal .s{position:relative;width:28px;height:28px;border:2px solid #B0281A;border-radius:3px;display:grid;place-items:center;font:400 19px/1 "Ma Shan Zheng",serif;color:#E0503A;transform:rotate(-4deg);overflow:hidden;background:rgba(26,8,4,.4)}
+.stopSeal .s b{position:absolute;left:0;right:0;bottom:0;height:0;background:#B0281A}
+.stopSeal .s span{position:relative}
+.stopSeal em{font:700 11px/1 "Nunito",sans-serif;font-style:normal;color:#9C8E80;letter-spacing:.4px}
+.foot .stopSeal{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin-top:2px}
+
+/* ===== no capsules: result actions and gains as objects ===== */
+/* gains = paper talismans (fu) slapped down one by one: swallowtail foot, red double frame, a brushed hanzi */
+.fus{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.fu{position:relative;width:82px;height:122px;padding-top:12px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.35),transparent 60%),repeating-linear-gradient(0deg,rgba(120,80,20,.06) 0 2px,transparent 2px 5px),linear-gradient(#F8E6AE,#E6C46A);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%);filter:drop-shadow(0 3px 0 rgba(20,8,4,.5));animation:slap .45s cubic-bezier(.3,1.5,.5,1) both}
+.fu::before{content:"";position:absolute;inset:5px 5px 16px;border:1.5px solid rgba(176,40,26,.75);outline:1px solid rgba(176,40,26,.4);outline-offset:-4px}
+.fu .h{font:400 36px/1 "Ma Shan Zheng",serif;color:#B0281A}
+.fu .l{font:800 10px/1 "Baloo 2",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#7A5A44}
+.fu .v{font:800 21px/1.05 "Baloo 2",sans-serif;color:#3A1A0C}
+.fu:nth-child(1){--r:-5deg;animation-delay:1.0s}.fu:nth-child(2){--r:2deg;animation-delay:1.18s;margin-top:-6px}.fu:nth-child(3){--r:5deg;animation-delay:1.36s}
+@keyframes slap{0%{opacity:0;transform:translateY(-40px) scale(1.5) rotate(calc(var(--r) * 3))}100%{opacity:1;transform:rotate(var(--r))}}
+.fu{transform:rotate(var(--r))}
+/* a burnt talisman for the setback */
+.burnt{position:relative;margin-top:8px;padding:9px 30px;font:800 13px/1 "Baloo 2",sans-serif;color:#5A1208;
+  background:radial-gradient(ellipse at 0% 50%,#1A0804 0,#5A2A10 9%,transparent 22%),radial-gradient(ellipse at 100% 40%,#1A0804 0,#5A2A10 10%,transparent 24%),linear-gradient(#E8CF8E,#C9A55A);
+  clip-path:polygon(2% 10%,7% 0,14% 14%,22% 2%,78% 4%,86% 0,92% 16%,98% 4%,100% 50%,97% 92%,90% 80%,83% 100%,20% 96%,12% 84%,6% 100%,0 70%);animation:up .4s .6s both;transform:rotate(-2deg)}
+
+/* actions: a gold brush stroke (Continue / Recover) and a vermilion seal you stamp (Again) */
+.acts{position:absolute;left:22px;right:22px;bottom:34px;display:flex;align-items:center;justify-content:center;gap:18px;animation:up .4s 1.6s both}
+.fail .acts{animation-delay:.8s}
+.stroke-btn{position:relative;flex:1;max-width:236px;height:64px;cursor:pointer;filter:drop-shadow(0 3px 0 #1A0804) drop-shadow(0 0 14px rgba(255,200,90,.35));-webkit-tap-highlight-color:transparent}
+.stroke-btn i{position:absolute;inset:0;background:linear-gradient(170deg,#FFF0B0 0%,#F2C35A 40%,#C27A1E 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M9 30 C10 13 40 7 90 9 C140 10 190 5 226 13 C236 16 238 26 231 31 C238 37 234 49 221 51 C180 57 130 53 85 56 C45 58 14 53 9 43 C6 38 6 34 9 30Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M9 30 C10 13 40 7 90 9 C140 10 190 5 226 13 C236 16 238 26 231 31 C238 37 234 49 221 51 C180 57 130 53 85 56 C45 58 14 53 9 43 C6 38 6 34 9 30Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.stroke-btn.ink i{background:linear-gradient(170deg,#6A3A24 0%,#3A190C 50%,#1A0804 100%)}
+.stroke-btn.ink{filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 1px rgba(232,182,87,.9))}
+.stroke-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding-right:18px;font:800 19px/1 "Baloo 2",sans-serif;color:#3A1A0C;letter-spacing:.3px}
+.stroke-btn.ink span{color:#FFF3D6}
+.stroke-btn span em{font:400 22px/1 "Ma Shan Zheng",serif;font-style:normal;opacity:.75}
+.stroke-btn:active{transform:translateY(2px) scale(.98)}
+.again{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.again .stamp{width:66px;height:66px;display:grid;place-items:center;border-radius:6px;transform:rotate(-7deg);
+  background:radial-gradient(circle at 35% 30%,#FF5A3A,#B0180A 70%);box-shadow:inset 0 0 0 3px #FFE7A0,inset 0 0 0 5px #B0180A,inset 0 0 0 6.5px rgba(255,231,160,.7),0 0 0 2px var(--ink),0 4px 0 #1A0804;
+  font:400 40px/1 "Ma Shan Zheng",serif;color:#FFE7A0;animation:againPulse 1.8s 2.2s ease-in-out infinite}
+@keyframes againPulse{0%,100%{box-shadow:inset 0 0 0 3px #FFE7A0,inset 0 0 0 5px #B0180A,inset 0 0 0 6.5px rgba(255,231,160,.7),0 0 0 2px var(--ink),0 4px 0 #1A0804,0 0 0 rgba(255,90,58,0)}
+  50%{box-shadow:inset 0 0 0 3px #FFE7A0,inset 0 0 0 5px #B0180A,inset 0 0 0 6.5px rgba(255,231,160,.7),0 0 0 2px var(--ink),0 4px 0 #1A0804,0 0 24px rgba(255,90,58,.75)}}
+.again b{font:800 13px/1 "Baloo 2",sans-serif;color:#FFE7A0;letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 1px 0 #000}
+.again:active .stamp{transform:rotate(-7deg) scale(.88)}
+
+/* ---------- side panel ---------- */
+.panel{max-width:430px}
+h1{font-family:"Baloo 2",sans-serif;font-weight:800;margin:0 0 6px;font-size:26px}
+.panel p,.panel li{font-size:14px;line-height:1.5;color:#D8D0E4}
+.panel ul{padding-left:18px;margin:6px 0}
+.panel h2{font-family:"Baloo 2",sans-serif;font-size:17px;margin:22px 0 8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{font:800 13px/1 "Baloo 2",sans-serif;padding:9px 13px;border-radius:10px;border:1.5px solid #4A4060;background:#241F33;color:#EDE6F7;cursor:pointer}
+.ctl button.on{border-color:var(--gold);background:#3A2A18;color:#FFE7A0}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="phone" id="phone">
+  <div class="shake" id="shake">
+    <img class="bg" src="../../art/bg/grounds/ground01_bamboo_grove_hermitage.svg" alt="">
+    <div class="dim"></div>
+    <div class="rays"></div>
+  </div>
+  <div class="motes" id="motes"></div>
+  <svg class="ring" viewBox="-165 -165 330 330" id="ring">
+    <defs>
+      <linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8FBFF"/><stop offset="1" stop-color="#2FB8C8"/></linearGradient>
+      <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2B4"/><stop offset="1" stop-color="#E0402A"/></linearGradient>
+      <linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFE7A0"/><stop offset="1" stop-color="#FFB030"/></linearGradient>
+    </defs>
+    <circle class="track" r="150"/>
+    <circle class="rim" r="158"/><circle class="rim" r="142"/>
+    <circle class="fill" id="fill" r="150" transform="rotate(-90)" stroke-dasharray="942.5" stroke-dashoffset="942.5"/>
+    <g id="nodes"></g>
+    <circle class="head" id="headDot" r="5" cx="0" cy="-150"/>
+  </svg>
+  <div class="heroWrap" id="heroWrap">
+    <div class="aura"></div>
+    <img class="hero" id="hero" src="../../art/masters/hero_official/m_meditate_cutout.png" alt="Hero">
+  </div>
+  <div class="edge"></div>
+
+  <div class="head">
+    <span class="lbl" style="color:#E8D8B8" id="kind">Breaking through</span>
+    <div class="seals"><span class="seal faded" id="sealFrom">凝<br>气</span><span class="arrow">➜</span><span class="seal next" id="sealTo">凝<br>气</span></div>
+    <span class="st title" id="title">Qi Condensation 5</span>
+    <span class="flavor" id="flavor">Qi gathers in the dantian…</span>
+  </div>
+
+  <div class="halfwave" id="halfwave"></div>
+  <div class="banner" id="banner"><span class="st" style="font-size:30px;color:#FFF3C0">Halfway!</span></div>
+  <div class="incense"><div class="base"></div><div class="stick"></div><span class="x" id="speed">×2</span><i class="smoke"></i><i class="smoke s2"></i></div>
+
+  <div class="foot">
+    <div class="tray" id="tray">
+      <div class="pill" data-pill="swift"><div class="well"><div class="timer"></div><img src="../../art/ui/items/pills/pill_swift_wind.svg" alt=""><span class="n"><b>3</b></span></div><span class="nm">Swift Breath<br>×2 speed</span></div>
+      <div class="pill" data-pill="surge"><div class="well"><div class="timer"></div><img src="../../art/ui/items/pills/pill_profound_qi.svg" alt=""><span class="n"><b>1</b></span></div><span class="nm">Surging Qi<br>+1 node</span></div>
+      <div class="pill empty" data-pill="dragon"><div class="well"><div class="timer"></div><img src="../../art/ui/items/pills/pill_heaven_earth_qi.svg" alt=""><span class="n"><b>0</b></span></div><span class="nm">Dragon Pulse<br>×3 speed</span></div>
+    </div>
+    <div class="poolRow"><span class="lbl" style="color:#E8D8B8" id="poolLbl">Your Qi</span><span class="st thin" style="font-size:15px" id="poolNum">24.8k</span></div>
+    <div class="pool"><span id="poolBar" style="width:100%"></span><i></i></div>
+    <div class="stopSeal" id="stop"><span class="s"><b id="stopFill"></b><span>止</span></span><em>hold to stop</em></div>
+  </div>
+
+  <!-- success -->
+  <div class="ov success">
+    <span class="seal newSeal" id="newSeal">凝<br>气</span>
+    <div class="txt">
+      <span class="lbl" style="color:#FFE7A0">Breakthrough!</span>
+      <span class="st big" id="winTitle">Qi Condensation 5</span>
+      <div class="fus" id="chips"></div>
+    </div>
+    <div class="acts"><div class="stroke-btn" data-act="reset"><i></i><span>Continue <em>›</em></span></div><div class="again" data-act="again"><span class="stamp">再</span><b>Again</b></div></div>
+  </div>
+
+  <!-- fail -->
+  <div class="ov fail">
+    <svg class="cracks" viewBox="-180 -180 360 360" id="cracks"></svg>
+    <span class="seal" id="failSeal">走<br>火</span>
+    <div class="txt">
+      <span class="lbl" style="color:#FFB0A0">The Qi ran dry</span>
+      <span class="st big" style="font-size:30px" id="failTitle">Qi Deviation</span>
+      <span style="font-size:14px;color:#E8D8B8;max-width:300px" id="failLine">The barrier held. Your Qi is spent and your meridians ache.</span>
+      <div><span class="burnt" id="failChip">Qi Deviation ×1 · Qi rate −10%</span></div>
+    </div>
+    <div class="acts"><div class="stroke-btn ink" data-act="reset"><i></i><span>Recover <em>›</em></span></div></div>
+  </div>
+
+  <!-- gate roll -->
+  <div class="ov roll">
+    <div class="txt"><span class="lbl" style="color:#FFE7A0">The barrier is broken</span><span class="st" style="font-size:26px">Heaven's judgement…</span></div>
+    <div class="pointer"></div>
+    <div class="dial" id="dial"></div>
+  </div>
+
+  <div class="flash" id="flash"></div>
+  <div class="wave" id="wave1"></div><div class="wave w2" id="wave2"></div>
+</div>
+
+<div class="panel">
+  <h1>Breakthrough screen</h1>
+  <p>A proposal for the new full-screen breakthrough. The ring fills while your own pool drains. The cost is never shown, so you only find out at the end whether you had enough. The demo runs in about 12 s; in the game it takes from a few seconds to about 3 minutes, depending on realm and level.</p>
+
+  <h2>Try it</h2>
+  <div class="ctl" id="tracks">
+    <button data-track="qi" class="on">Qi · QC 4 → 5</button>
+    <button data-track="body">Body · Copper Skin 3 → 4</button>
+    <button data-track="gate">Gate · FE 9 → Golden Core</button>
+  </div>
+  <div class="ctl" style="margin-top:8px" id="outcomes">
+    <button data-out="ok" class="on">Enough</button>
+    <button data-out="short">Not enough</button>
+  </div>
+  <div class="ctl" style="margin-top:8px">
+    <button id="play">▶ Start the attempt</button>
+    <button data-jump=".45">Mid</button>
+    <button data-jump=".9">Near full</button>
+  </div>
+
+  <h2>What happens, beat by beat</h2>
+  <ul>
+    <li><b>Charging (0–80%):</b> the Hub fades to this screen. The background goes dark, qi motes spiral into the hero, the ring fills and its 9 meridian nodes light up one by one. Your pool bar drains below. The flavour line changes as it goes: "Qi gathers…", "Meridians strain…", "The barrier thins…".</li>
+    <li><b>Every node:</b> when the ring touches one of the 9 meridian nodes, two rings burst off it, sparks fly, the hero thumps and the screen kicks. Audio: a bell strike that rises in pitch node by node.</li>
+    <li><b>Halfway:</b> a bigger beat. The ring flares white, a wave rolls off the hero, the screen jolts and "Halfway!" pops up.</li>
+    <li><b>Near full (80–100%):</b> everything turns gold. The screen shakes harder and harder, the aura and the screen edges pulse like a quickening heartbeat, the rays spin faster and the next realm's seal throbs. "The barrier trembles!" Audio: the heartbeat speeds up and the drone rises.</li>
+    <li><b>Success:</b> a white flash, two shockwaves and the hero lifts in a golden aura. The new seal stamps in and the gains count up (ATK, Qi rate, HP), slapped down as three paper talismans (fu). Then <i>Continue</i>, a gold brush stroke, or <i>Again</i>, a vermilion 再 seal you stamp. A failure shows its penalty on a burnt talisman and offers <i>Recover</i> as an ink stroke. No capsule shapes anywhere on this screen.</li>
+    <li><b>Running dry:</b> the ring stutters and turns red, light cracks across it, everything desaturates, the hero recoils and the Qi Deviation seal stamps in. Where the ring stopped is your only hint for next time.</li>
+    <li><b>Realm gates:</b> the same build-up, then at the peak the bagua dial spins and lands: Heaven's roll as the climax.</li>
+    <li><b>Pills (tap during the attempt):</b> the tray shows the breakthrough pills you own; ones you don't have are greyed. A tapped pill flies into the hero along an arc of sparks. <i>Swift Breath</i> doubles the speed: a timer runs round its well and an incense stick beside the ring burns down. <i>Surging Qi</i> leaps the ring one node. <i>Dragon Pulse</i> is a ×3 version for later realms. Pills only make it faster: they spend the same Qi, so they never save an attempt that would run dry. Names and icons are placeholders.</li>
+    <li><b>Hold the 止 seal to stop:</b> red ink soaks up through it. You can cancel, but the Qi already put in is lost. So is leaving the screen for more than ~10 s.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+const phone=document.getElementById('phone'),shake=document.getElementById('shake'),fill=document.getElementById('fill'),
+  headDot=document.getElementById('headDot'),nodesG=document.getElementById('nodes'),poolBar=document.getElementById('poolBar'),
+  poolNum=document.getElementById('poolNum'),flavor=document.getElementById('flavor'),motes=document.getElementById('motes');
+const C=2*Math.PI*150, DUR=12000;
+const TRACKS={
+  qi:{from:'凝<br>气',to:'凝<br>气',title:'Qi Condensation 5',kind:'Breaking through',pool:'Your Qi',start:24800,hero:'m_meditate_cutout.png',body:false,
+      chips:[['力','ATK','+9%'],['气','Qi rate','+6%'],['血','HP','+5%']],fail:['走<br>火','Qi Deviation','The barrier held. Your Qi is spent and your meridians ache.','Qi Deviation ×1 · Qi rate −10%','The Qi ran dry']},
+  body:{from:'铜<br>皮',to:'铜<br>皮',title:'Copper Skin 4',kind:'Breaking through',pool:'Your HP',start:3120,hero:'m_train_cutout.png',body:true,
+      chips:[['御','DEF','+7%'],['血','HP','+6%'],['炼','Temper','+5%']],fail:['内<br>伤','Internal Injury','The body gave out before the barrier did.','Internal Injury ×1 · DEF −10%','The body gave out']},
+  gate:{from:'筑<br>基',to:'金<br>丹',title:'Golden Core 1',kind:'Realm breakthrough',pool:'Your Qi',start:412000,hero:'m_meditate_cutout.png',body:false,gate:true,
+      chips:[['力','ATK','×2.2'],['气','Qi rate','×4'],['血','HP','×1.8']],fail:['走<br>火','Qi Deviation','The barrier held. Your Qi is spent and your meridians ache.','Qi Deviation ×1 · Qi rate −10%','The Qi ran dry']}
+};
+let track='qi',outcome='ok',p=0,pool=1,run=false,t0=0,last=0,cost=.8,done=false;
+let litN=0,half=false,kick=0,speed=1,speedUntil=0,speedDur=0,livePill=null;
+const PILLS={swift:{n:3,mult:2,ms:3500,label:'×2'},surge:{n:1,jump:1/9},dragon:{n:0,mult:3,ms:3000,label:'×3'}};
+const SVGNS='http://www.w3.org/2000/svg',ringSvg=document.getElementById('ring');
+function nodeXY(i){const a=-Math.PI/2+(i+1)/9*2*Math.PI;return[150*Math.cos(a),150*Math.sin(a)]}
+// a node is touched: two rings burst off it, sparks fly out, the hero thumps
+function nodePop(i){const[x,y]=nodeXY(i);
+  ['pop','pop p2'].forEach(c=>{const e=document.createElementNS(SVGNS,'circle');e.setAttribute('class',c);e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('r',7);ringSvg.appendChild(e);setTimeout(()=>e.remove(),900);});
+  for(let k=0;k<6;k++){const a=Math.random()*Math.PI*2,l=10+Math.random()*12,e=document.createElementNS(SVGNS,'line');e.setAttribute('class','spark');
+    e.setAttribute('x1',x+Math.cos(a)*8);e.setAttribute('y1',y+Math.sin(a)*8);e.setAttribute('x2',x+Math.cos(a)*(8+l));e.setAttribute('y2',y+Math.sin(a)*(8+l));ringSvg.appendChild(e);setTimeout(()=>e.remove(),600);}
+  kick=Math.max(kick,3+i*.5);phone.classList.remove('thump');void phone.offsetWidth;phone.classList.add('thump');setTimeout(()=>phone.classList.remove('thump'),360);}
+// halfway: the ring flares white, a wave rolls off the hero, a banner pops
+function halfBeat(){kick=9;const w=document.getElementById('halfwave'),b=document.getElementById('banner');
+  [w,b].forEach(e=>{e.classList.remove('go');void e.offsetWidth;e.classList.add('go');});
+  phone.classList.add('flare');setTimeout(()=>phone.classList.remove('flare'),420);}
+function usePill(id,el){const P=PILLS[id];if(!run||done||P.n<=0)return;
+  P.n--;el.querySelector('.n b').textContent=P.n;if(P.n<=0)el.classList.add('empty');
+  // the pill flies from the tray into the hero
+  const r=phone.getBoundingClientRect(),q=el.querySelector('img').getBoundingClientRect(),f=document.createElement('img');f.src=el.querySelector('img').src;f.className='fly';
+  const x0=q.left-r.left+19,y0=q.top-r.top+19;f.style.left=x0+'px';f.style.top=y0+'px';phone.appendChild(f);
+  // plucked off the string: it arcs up into the hero, dropping a trail of sparks
+  for(let k=1;k<8;k++)setTimeout(()=>{const u=k/8,t=document.createElement('i');t.className='trail';t.style.left=(x0+(195-x0)*u)+'px';t.style.top=(y0+(397-y0)*u-Math.sin(u*Math.PI)*70)+'px';phone.appendChild(t);setTimeout(()=>t.remove(),520);},k*55);
+  f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${(195-x0)*.5}px,${(397-y0)*.5-70}px) scale(.8)`},{transform:`translate(${195-x0}px,${397-y0}px) scale(.35)`,opacity:.3}],{duration:460,easing:'ease-in'}).onfinish=()=>{f.remove();
+    burstSmall();
+    if(P.jump){p=Math.min(.999,p+P.jump);}
+    else{speed=P.mult;speedDur=P.ms;speedUntil=performance.now()+P.ms;livePill=el;phone.style.setProperty('--inc',1);el.classList.add('live');
+      document.getElementById('speed').textContent=P.label;phone.classList.add('fast');}};}
+function burstSmall(){const w=document.getElementById('halfwave');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');kick=Math.max(kick,6);}
+function endSpeed(){speed=1;phone.classList.remove('fast');if(livePill){livePill.classList.remove('live');livePill=null;}}
+document.querySelectorAll('.pill').forEach(el=>el.onclick=()=>usePill(el.dataset.pill,el));
+
+// 9 meridian nodes on the ring
+for(let i=0;i<9;i++){const a=-Math.PI/2+(i+1)/9*2*Math.PI;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('class','node');c.setAttribute('r',6);c.setAttribute('cx',(150*Math.cos(a)).toFixed(1));c.setAttribute('cy',(150*Math.sin(a)).toFixed(1));nodesG.appendChild(c);}
+// motes
+for(let i=0;i<34;i++){const m=document.createElement('i');m.className='mote';m.style.setProperty('--a',(Math.random()*360)+'deg');
+  m.style.setProperty('--r',(150+Math.random()*120)+'px');m.style.setProperty('--dl',(-Math.random()*2.4)+'s');motes.appendChild(m);}
+// bagua dial
+const dial=document.getElementById('dial');'☰☱☲☳☴☵☶☷'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.className='tri';s.textContent=ch;
+  const a=i*45;s.style.transform=`translate(-50%,-50%) rotate(${a}deg) translateY(-122px) rotate(${-a}deg)`;dial.appendChild(s);});
+
+function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':Math.round(n)+''}
+function applyTrack(){const T=TRACKS[track];phone.classList.toggle('body-track',T.body);
+  document.getElementById('sealFrom').innerHTML=T.from;document.getElementById('sealTo').innerHTML=T.to;document.getElementById('newSeal').innerHTML=T.to;
+  document.getElementById('title').textContent=T.title;document.getElementById('winTitle').textContent=T.title;document.getElementById('kind').textContent=T.kind;
+  document.getElementById('poolLbl').textContent=T.pool;document.getElementById('hero').src='../../art/masters/hero_official/'+T.hero;
+  document.getElementById('chips').innerHTML=T.chips.map(([h,l,v])=>`<div class="fu"><span class="h">${h}</span><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
+  const f=T.fail;document.getElementById('failSeal').innerHTML=f[0];document.getElementById('failTitle').textContent=f[1];
+  document.getElementById('failLine').textContent=f[2];document.getElementById('failChip').textContent=f[3];document.querySelector('.fail .lbl').textContent=f[4];}
+function flav(p){return p<.3?'Qi gathers in the dantian…':p<.6?'Meridians strain…':p<.8?'The barrier thins…':p<.95?'The barrier trembles!':'NOW!'}
+function draw(){
+  phone.style.setProperty('--p',p.toFixed(3));
+  fill.setAttribute('stroke-dashoffset',(C*(1-p)).toFixed(1));
+  const a=-Math.PI/2+p*2*Math.PI;headDot.setAttribute('cx',(150*Math.cos(a)).toFixed(1));headDot.setAttribute('cy',(150*Math.sin(a)).toFixed(1));
+  headDot.style.opacity=p>0&&!done?1:0;
+  [...nodesG.children].forEach((n,i)=>n.classList.toggle('lit',p>=(i+1)/9-.001));
+  const hot=p>=.8&&!done;phone.classList.toggle('hot',hot);
+  const heat=hot?(p-.8)/.2:0;phone.style.setProperty('--beat',(0.9-heat*.55).toFixed(2)+'s');
+  motes.querySelectorAll('.mote').forEach(m=>m.style.setProperty('--d',(2.4-p*1.2-heat*.7)+'s'));
+  const amp=done?0:(p<.5?0:p<.8?(p-.5)*2:.6+heat*4.5)+kick;kick*=.86;
+  shake.style.transform=`translate(${(Math.random()-.5)*amp*2}px,${(Math.random()-.5)*amp*2}px)`;
+  phone.querySelector('.heroWrap').style.transform=done?'':`translate(${(Math.random()-.5)*amp}px,${(Math.random()-.5)*amp}px)`;
+  poolBar.style.width=(pool*100).toFixed(1)+'%';poolNum.textContent=fmt(TRACKS[track].start*pool);
+  phone.classList.toggle('low',pool<.15&&!done);
+  if(!done)flavor.textContent=flav(p);
+}
+function reset(){run=false;done=false;p=0;pool=1;half=false;litN=0;kick=0;endSpeed();phone.classList.remove('win','lose','rolling','hot','low');
+  ['flash','wave1','wave2'].forEach(id=>document.getElementById(id).classList.remove('go'));dial.classList.remove('spin');document.getElementById('cracks').innerHTML='';draw();}
+function start(from=0){reset();p=from;pool=1-p*cost;litN=Math.floor(p*9+1e-6);half=p>=.5;run=true;last=performance.now();requestAnimationFrame(tick);}
+function tick(now){if(!run)return;const dt=now-last;last=now;
+  // the bar speeds up very slightly near full: tension without changing the real duration much
+  if(speed>1&&now>=speedUntil)endSpeed();
+  if(livePill){const k=Math.max(0,speedUntil-now)/speedDur;phone.style.setProperty('--inc',k.toFixed(3));livePill.style.setProperty('--t',(k*100).toFixed(1)+'%');}
+  p=Math.min(1,p+dt/DUR*speed);pool=Math.max(0,1-p*cost);
+  const lit=Math.min(8,Math.floor(p*9+1e-6));   // node 9 is the finish itself
+  for(;litN<lit;litN++)nodePop(litN);
+  if(!half&&p>=.5){half=true;halfBeat();}
+  if(pool<=0&&p<1){fail();return;}
+  draw();
+  if(p>=1){TRACKS[track].gate?roll():win();return;}
+  requestAnimationFrame(tick);}
+function burst(){['flash','wave1','wave2'].forEach(id=>{const e=document.getElementById(id);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');});}
+function win(){run=false;done=true;phone.classList.remove('rolling');draw();burst();phone.classList.add('win');}
+function fail(){run=false;done=true;draw();
+  const cr=document.getElementById('cracks');let d='';const a0=-Math.PI/2+p*2*Math.PI;
+  for(let k=0;k<5;k++){let a=a0+(Math.random()-.5)*.5,r=150,x=r*Math.cos(a),y=r*Math.sin(a),s=`M${x.toFixed(0)},${y.toFixed(0)}`;
+    for(let j=0;j<4;j++){r+=(k%2?1:-1)*(10+Math.random()*16);a+=(Math.random()-.5)*.25;s+=` L${(r*Math.cos(a)).toFixed(0)},${(r*Math.sin(a)).toFixed(0)}`}d+=`<path d="${s}" style="animation-delay:${k*.05}s"/>`;}
+  cr.innerHTML=d;phone.classList.add('lose');}
+function roll(){run=false;draw();phone.classList.remove('hot');phone.classList.add('rolling');void dial.offsetWidth;dial.classList.add('spin');
+  setTimeout(win,2900);}
+
+document.getElementById('play').onclick=()=>start(0);
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>start(+b.dataset.jump));
+document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-track]').forEach(x=>x.classList.remove('on'));b.classList.add('on');track=b.dataset.track;reset();applyTrack();draw();});
+document.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-out]').forEach(x=>x.classList.remove('on'));b.classList.add('on');outcome=b.dataset.out;cost=outcome==='ok'?.8:1.38;});
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{if(b.dataset.act==='again')start(0);else reset();});
+// hold to stop
+const stop=document.getElementById('stop'),sf=document.getElementById('stopFill');let hold=null,hs=0;
+stop.onpointerdown=()=>{hs=performance.now();hold=setInterval(()=>{const k=Math.min(1,(performance.now()-hs)/900);sf.style.height=k*100+'%';if(k>=1){clearInterval(hold);sf.style.height=0;if(run)fail();}},30)};
+stop.onpointerup=stop.onpointerleave=()=>{clearInterval(hold);sf.style.height=0};
+
+// ?state=charging|hot|win|fail|roll&track=qi|body|gate for screenshots
+const q=new URLSearchParams(location.search);
+if(q.get('track')){track=q.get('track');document.querySelectorAll('[data-track]').forEach(x=>x.classList.toggle('on',x.dataset.track===track));}
+applyTrack();
+const st=q.get('state');
+if(st==='charging'){p=.42;pool=1-p*cost;draw();}
+else if(st==='pill'){p=.56;pool=1-p*cost;draw();phone.classList.add('fast','flare');const el=document.querySelector('[data-pill=swift]');el.classList.add('live');phone.style.setProperty('--inc',.6);el.querySelector('.n b').textContent=2;el.style.setProperty('--t','60%');
+  document.getElementById('banner').style.opacity=1;nodePop(4);}
+else if(st==='hot'){p=.93;pool=1-p*cost;setInterval(draw,50);}
+else if(st==='win'){p=1;pool=.2;win();}
+else if(st==='fail'){cost=1.38;p=.72;pool=0;fail();}
+else if(st==='roll'){p=1;pool=.2;draw();phone.classList.remove('hot');phone.classList.add('rolling');dial.style.transform='rotate(20deg)';}
+else draw();
+</script>
+</body>
+</html>
