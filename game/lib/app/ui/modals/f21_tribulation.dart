@@ -183,7 +183,16 @@ class _F21State extends State<F21Tribulation> {
                 decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(t.tribReward, style: baloo(10, color: K.goldEdge, height: 1.2)),
-                  Text(t.tribRewardLine('${d.essence}', '${d.jade}'), style: baloo(9, color: K.muted, height: 1.33)),
+                  // icons over words: the Thunder Essence and Jade icons + their counts
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    KitImage(Art.ui('items/materials/thunder_essence'), width: 14, height: 14),
+                    const SizedBox(width: 2),
+                    Text('×${d.essence}', style: baloo(10, color: K.cream, height: 1.33)),
+                    const SizedBox(width: 6),
+                    KitImage(Art.ui('hub/cur_jade'), width: 14, height: 14),
+                    const SizedBox(width: 2),
+                    Text('×${d.jade}', style: baloo(10, color: K.cream, height: 1.33)),
+                  ]),
                 ]),
               ),
             ],
@@ -285,10 +294,9 @@ class _F21State extends State<F21Tribulation> {
       ]));
 
   /// Tribulation III: "Strikes 4–9 · Paralysis" / "−20% healing to the end" with the status icon.
-  Widget _paralysisChip(L10n t, TribulationDef d) => Container(
-        padding: const EdgeInsets.fromLTRB(5, 3, 8, 3),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.vio2, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+  Widget _paralysisChip(L10n t, TribulationDef d) => PlaqueBox(
+        height: 36,
+        padding: const EdgeInsets.fromLTRB(3, 0, 5, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(Art.ui('kit/status/st_weaken'), width: 20, height: 20),
           const SizedBox(width: 5),
@@ -299,17 +307,21 @@ class _F21State extends State<F21Tribulation> {
         ]),
       );
 
-  Widget _chip(String text, Color color, Color rim, EdgeInsets pad) => Container(
-        padding: pad,
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: rim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
-        child: St.thin(text, size: 10.5, color: color),
-      );
+  /// A B · hanging plaque chip: rosewood with [color] text for a gold [rim], lacquer red otherwise.
+  Widget _chip(String text, Color color, Color rim, EdgeInsets pad) {
+    final red = rim != K.goldRim;
+    return PlaqueBox(
+      tone: red ? ShapeTone.red : ShapeTone.rose,
+      height: (pad.vertical + 17).roundToDouble(),
+      padding: EdgeInsets.fromLTRB((pad.left - 3).clamp(3.0, 8.0), 0, (pad.right - 3).clamp(3.0, 8.0), 0),
+      child: St.thin(text, size: 10.5, color: red ? K.white : color),
+    );
+  }
 
-  Widget _cyanMini(String text) => Container(
+  Widget _cyanMini(String text) => PlaqueBox(
+        tone: ShapeTone.well,
         height: 18,
-        padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-        decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.qi2, width: 1.5)),
+        padding: const EdgeInsets.symmetric(horizontal: 3),
         child: Text(text, maxLines: 1, style: baloo(10, color: K.qi1, height: 1.5)),
       );
 

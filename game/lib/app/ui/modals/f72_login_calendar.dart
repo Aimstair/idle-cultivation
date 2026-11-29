@@ -209,14 +209,10 @@ class F72LoginCalendar extends StatelessWidget {
   /// The landing animation only on the cell claimed just now.
   Widget _landingIf(LoginDay d, Widget stamp) => d.today && e.d['stampedAt'] != null ? _landing(stamp) : stamp;
 
-  Widget _todayChip(L10n t) => Container(
-        padding: const EdgeInsets.fromLTRB(8, 2, 8, 1),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3FC79A), Color(0xFF0E6A50)]),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: K.jade1, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)],
-        ),
+  Widget _todayChip(L10n t) => PlaqueBox(
+        tone: ShapeTone.jade,
+        height: 19,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: St.thin(t.lgToday, size: 10.5),
       );
 

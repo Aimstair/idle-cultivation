@@ -186,16 +186,16 @@ class F05BodyStage extends StatelessWidget {
 
   String _wait(L10n t, ({int h, int m})? w) => w == null ? t.mWaitNever : w.h == 0 ? t.mWaitMin('${w.m}') : t.mWaitHm('${w.h}', '${w.m}');
 
-  Widget _pchip(String icon, String? text, {(String, String)? rich}) => Container(
-        padding: const EdgeInsets.fromLTRB(5, 3, 7, 3),
-        decoration: BoxDecoration(color: const Color(0xFFFFFDF4), borderRadius: BorderRadius.circular(13), border: Border.all(color: const Color(0xFFC9A86A), width: 1.5)),
+  Widget _pchip(String icon, String? text, {(String, String)? rich}) => PlaqueBox(
+        height: 28,
+        padding: const EdgeInsets.fromLTRB(3, 0, 5, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(Art.ui(icon), width: 20, height: 20),
           const SizedBox(width: 4),
-          if (text != null) Text(text, style: baloo(11, color: K.ink, height: 1.2)),
-          if (rich != null) Text.rich(TextSpan(style: baloo(11, color: K.ink, height: 1.2), children: [
+          if (text != null) Text(text, style: baloo(11, color: K.cream, height: 1.2)),
+          if (rich != null) Text.rich(TextSpan(style: baloo(11, color: K.cream, height: 1.2), children: [
             TextSpan(text: '${rich.$1} → '),
-            TextSpan(text: rich.$2, style: const TextStyle(color: K.jade3)),
+            TextSpan(text: rich.$2, style: const TextStyle(color: K.jadeBar1)),
           ])),
         ]),
       );
@@ -235,10 +235,8 @@ class F05BodyStage extends StatelessWidget {
         Pressable(
           onTap: () => _go(boss),
           semantics: t.bsGoLabel(boss.name),
-          child: SizedBox(width: 44, height: 24, child: Stack(children: [
-            Positioned.fill(child: KitImage(Art.ui('hub/btn_go'))),
-            Positioned.fill(child: Padding(padding: const EdgeInsets.only(bottom: 2), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(t.goalGo, size: 12))))),
-          ])),
+          child: TabletBox(tone: ShapeTone.red, width: 44, height: 26, depth: 2, padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: FittedBox(fit: BoxFit.scaleDown, child: St(t.goalGo, size: 12))),
         )
       else
         const CheckDot(false, glyph: 10),

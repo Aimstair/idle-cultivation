@@ -120,14 +120,10 @@ class F11CombatSettings extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             // estimate footer
-            Container(
+            PlaqueBox(
+              tone: ShapeTone.well,
               height: 30,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: K.jade2, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)],
-              ),
+              width: double.infinity,
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 const PictIcon(Pict.clock, size: 14, color: K.jade1),
                 const SizedBox(width: 8),

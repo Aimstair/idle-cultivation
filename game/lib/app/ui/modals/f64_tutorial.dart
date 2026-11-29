@@ -112,11 +112,11 @@ class F64Tutorial extends StatelessWidget {
       Positioned(right: 12, top: 16, child: Pressable(
         onTap: d?.skip,
         semantics: t.tuSkip,
-        child: Container(
-          height: 34,
+        child: TabletBox(
+          tone: ShapeTone.rose,
+          height: 36,
+          depth: 2,
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-              boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             St.thin(t.tuSkip, size: 12, color: K.muted),
             const SizedBox(width: 4),

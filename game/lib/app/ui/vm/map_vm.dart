@@ -206,12 +206,13 @@ class MapVm {
   List<(String icon, String text)> firstClearParts(int i) {
     final f = maps[i].firstClear;
     final out = <(String, String)>[];
-    if (f.jade > 0) out.add((Art.ui('hub/cur_jade'), 'Jade ×${f.jade}'));
-    if (f.stones > 0) out.add((Art.ui('hub/cur_stone'), 'Spirit Stones ×${f.stones.round()}'));
-    f.items.forEach((id, n) => out.add((Art.ui(items[id]?.icon ?? 'items/materials/manual_fragment'), '${items[id]?.name ?? id} ×$n')));
+    // icons over words: a counted reward is its icon + "×N"; only named one-offs (a manual, gear) keep a name
+    if (f.jade > 0) out.add((Art.ui('hub/cur_jade'), '×${f.jade}'));
+    if (f.stones > 0) out.add((Art.ui('hub/cur_stone'), '×${f.stones.round()}'));
+    f.items.forEach((id, n) => out.add((Art.ui(items[id]?.icon ?? 'items/materials/manual_fragment'), '×$n')));
     for (final id in f.manuals) {
       if (f.fragmentsIfKnown > 0 && (s.knownArts.contains(id) || s.knownMethods.contains(id))) {
-        out.add((Art.ui('items/materials/manual_fragment'), 'Manual Fragment ×${f.fragmentsIfKnown}'));
+        out.add((Art.ui('items/materials/manual_fragment'), '×${f.fragmentsIfKnown}'));
       } else {
         out.add((Art.ui(arts[id]?.icon ?? 'items/materials/manual_fragment'), techniqueName(id)));
       }

@@ -12,6 +12,7 @@ import 'buttons.dart';
 import 'chips.dart';
 import 'glyph.dart';
 import 'motion.dart';
+import 'shapes.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -400,21 +401,26 @@ Widget mini(String text, {MiniKind kind = MiniKind.plain, Widget? icon, Widget? 
     MiniKind.mortal => (const Color(0xFFA69EB8), const Color(0xFFE4DEEC)),
     MiniKind.grey => (const Color(0xFF6A6A72), const Color(0xFFB8B4C0)),
   };
-  return Container(
+  // a B · hanging plaque on a dark well (the tone shows in the text colour); [glow] lights the body
+  Widget w = PlaqueBox(
+    tone: ShapeTone.well,
     height: height,
-    padding: padding,
-    decoration: BoxDecoration(
-      color: const Color(0xBF1A0804),
-      borderRadius: BorderRadius.circular(7),
-      border: Border.all(color: border, width: 1.5),
-      boxShadow: glow,
-    ),
+    padding: plaquePadFor(padding, height),
     child: FitRow(children: [
       if (icon != null) ...[icon, SizedBox(width: gap)],
       Text(text, maxLines: 1, softWrap: false, style: baloo(size, color: color ?? fg, height: 1.2)),
       if (trailing != null) ...[SizedBox(width: gap), trailing],
     ]),
   );
+  if (glow != null && glow.isNotEmpty) {
+    final cap = plaqueCap(height);
+    w = Stack(children: [
+      Positioned(left: cap, right: cap, top: 2, bottom: 2,
+          child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), boxShadow: glow))),
+      w,
+    ]);
+  }
+  return w;
 }
 
 /// `.pill`: 24 px rosewood pill; [children] are icons and [pillText] spans.
@@ -425,9 +431,10 @@ Widget pill(List<Widget> children, {double height = 24, EdgeInsets padding = con
 Widget pillText(String s, {Color color = K.cream, double size = 12}) => Text(s, maxLines: 1, softWrap: false, style: baloo(size, color: color, height: 1.2));
 
 /// The `.lv` / `.n` count chip of the crafting slots (padding 0 4/5, radius 7/8, 1.5 px gold rim).
-Widget countChip(String text, {double size = 10, Color color = K.cream}) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldRim, width: 1.5)),
+Widget countChip(String text, {double size = 10, Color color = K.cream}) => PlaqueBox(
+      height: size + 7,
+      caps: false,
+      padding: const EdgeInsets.symmetric(horizontal: 7.5),
       child: Text(text, maxLines: 1, style: baloo(size, color: color, height: (size + 4) / size)),
     );
 
@@ -435,14 +442,12 @@ enum CornerTone { jade, gold, red }
 
 /// `.tag` (top-left flag on a slot): jade, gold (`.g`) or red (`.r`).
 Widget cornerFlag(String text, {CornerTone tone = CornerTone.jade, double size = 10, EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 5)}) {
-  final deco = switch (tone) {
-    CornerTone.jade => const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jadeBar1, K.jadeBar2])),
-    CornerTone.gold => const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.goldEdge, Color(0xFFD6A443)])),
-    CornerTone.red => const BoxDecoration(gradient: RadialGradient(center: Alignment(-.3, -.4), radius: .8, colors: [Color(0xFFFF9A7A), K.lac2])),
-  };
-  return Container(
-    padding: padding,
-    decoration: deco.copyWith(borderRadius: BorderRadius.circular(8), border: Border.all(color: K.rose, width: 1.5)),
+  // a squared plaque (no end caps: it sits on a slot corner)
+  return PlaqueBox(
+    tone: switch (tone) { CornerTone.jade => ShapeTone.jade, CornerTone.gold => ShapeTone.gold, CornerTone.red => ShapeTone.red },
+    height: 17,
+    caps: false,
+    padding: EdgeInsets.fromLTRB(padding.left + 3.5, 0, padding.right + 3.5, 0),
     child: Text(text, maxLines: 1, style: baloo(size, color: switch (tone) { CornerTone.jade => const Color(0xFF0E3A2C), CornerTone.gold => K.rose, _ => K.white },
         height: 14 / size)),
   );

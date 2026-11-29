@@ -11,6 +11,7 @@ import 'buttons.dart';
 import 'chips.dart';
 import 'ambient.dart';
 import 'motion.dart';
+import 'shapes.dart';
 import 'slots.dart';
 import 'text.dart';
 import 'tokens.dart';
@@ -120,10 +121,11 @@ class Tag extends StatelessWidget {
       : border = K.vio2, color = K.vioText;
 
   @override
-  Widget build(BuildContext context) => Container(
+  // a B · hanging plaque on a dark well; [border] colours the text's meaning only through [color] now
+  Widget build(BuildContext context) => PlaqueBox(
+        tone: ShapeTone.well,
         height: height,
-        padding: padding,
-        decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: border, width: 1.5)),
+        padding: plaquePadFor(padding, height),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           ?icon,
           if (icon != null && text != null) SizedBox(width: gap),
@@ -204,17 +206,18 @@ class GearSlot extends StatelessWidget {
               child: SlotGlint(radius: size * .12, seed: shineSeed * 31 + (icon.hashCode & 0xFFFF))),
         ?overlay,
         if (chip != null)
-          Positioned(right: -4, bottom: -4, child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
+          Positioned(right: -4, bottom: -4, child: PlaqueBox(
+            height: chipFont + 7.5,
+            caps: false,
+            padding: const EdgeInsets.symmetric(horizontal: 8.5),
             child: Text(chip!, style: baloo(chipFont, color: K.cream, height: (chipFont + 4.5) / chipFont)),
           )),
         if (equipped)
-          Positioned(left: -4, top: -4, child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jadeBar1, K.jadeBar2]),
-                borderRadius: BorderRadius.circular(8), border: Border.all(color: K.rose, width: 1.5)),
+          Positioned(left: -4, top: -4, child: PlaqueBox(
+            tone: ShapeTone.jade,
+            height: 18,
+            caps: false,
+            padding: const EdgeInsets.symmetric(horizontal: 8.5),
             child: Text(equippedLabel, style: baloo(size >= 60 ? 10 : 9.5, color: const Color(0xFF0E3A2C), height: 14 / 9.5)),
           )),
         if (locked)
@@ -260,7 +263,7 @@ class TextTabs extends StatelessWidget {
       ]);
 }
 
-/// `.btn` with its own side borders (F34 uses 12 px sides) and any content.
+/// `.btn` (an A · carved tablet) with any content; [side] sets the content margin (F34 uses 12 px sides).
 class BtnBox extends StatelessWidget {
   final BtnTone tone;
   final Widget child;
@@ -272,25 +275,15 @@ class BtnBox extends StatelessWidget {
       this.semantics});
   @override
   Widget build(BuildContext context) {
-    final f = switch (onTap == null && tone != BtnTone.off ? BtnTone.off : tone) {
-      BtnTone.primary => Frame.btn,
-      BtnTone.red => Frame.btnRed,
-      BtnTone.gold => Frame.btnGold,
-      BtnTone.dark => Frame.btnDark,
-      BtnTone.off => Frame.btnOff,
-    };
-    final v = height < 40 ? 11.0 : 14.0;
+    final t = onTap == null ? BtnTone.off : tone;
     return Pressable(
       onTap: onTap,
-      sink: 4,
+      sink: 3,
       semantics: semantics,
-      // CSS centres the content across the whole button (it may run into the side borders): lay it over
-      // the full plaque with a 6 px margin instead of inside the 9-slice border.
-      child: SizedBox(width: width, height: height, child: Stack(children: [
-        Positioned.fill(child: NineSlice(asset: f.path, slice: f.slice, border: EdgeInsets.symmetric(vertical: v, horizontal: side))),
-        Positioned.fill(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: onBtnFace(Center(child: FittedBox(fit: BoxFit.scaleDown, child: child)), v))),
-      ])),
+      // an A · carved tablet; the content is centred across the whole face with a [side]-based margin
+      child: TabletBox(tone: btnShape(t), width: width, height: height, depth: btnDepth(height),
+          padding: EdgeInsets.symmetric(horizontal: (side * .5).clamp(5.0, 10.0)),
+          child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: child))),
     );
   }
 }

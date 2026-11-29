@@ -175,16 +175,12 @@ class _Strip extends StatelessWidget {
         ],
         if (action != null) ...[
           const SizedBox(width: 10),
-          Container(
+          TabletBox(
+            tone: ShapeTone.jade,
             height: 30,
-            padding: const EdgeInsets.symmetric(horizontal: 11),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: K.jade2, width: 1.5),
-            ),
-            child: St.thin(action, size: 12.5, color: K.goldEdge),
+            depth: 2,
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            child: St.thin(action, size: 12.5),
           ),
         ],
       ]),

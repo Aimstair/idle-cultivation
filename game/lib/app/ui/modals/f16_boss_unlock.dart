@@ -193,15 +193,9 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
         Positioned(left: (c.dx - 85).clamp(12.0, 208.0), top: c.dy + 30, child: RegionBanner(width: 170, child: St(name, size: 12))),
       ];
 
-  Widget _pill(List<Widget> kids) => Container(
+  Widget _pill(List<Widget> kids) => PlaqueBox(
         height: 34,
-        padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
-        decoration: BoxDecoration(
-          gradient: KGrad.roseV,
-          borderRadius: BorderRadius.circular(17),
-          border: Border.all(color: K.goldRim, width: 2),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow50, offset: Offset(0, 3), spreadRadius: 1.5)],
-        ),
+        padding: const EdgeInsets.fromLTRB(6, 0, 8, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < kids.length; i++) ...[if (i > 0) const SizedBox(width: 6), kids[i]]]),
       );
 
@@ -356,9 +350,15 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
                       t.mpGroundUnlocked, '${gd.name} · ${gd.meditate ? t.tileCultivate : t.tileTrain} ${fmtMult(sim.groundEffMult(gd))}', valueColor: K.vio3),
                   if (reward.isNotEmpty) ...[
                     const SizedBox(height: 5),
-                    _prow(Row(mainAxisSize: MainAxisSize.min, children: [
-                      for (var i = 0; i < math.min(2, reward.length); i++) Transform.translate(offset: Offset(i * -6.0, 0), child: KitImage(reward[i].$1, width: 26, height: 26)),
-                    ]), t.mpFirstClearReward, reward.map((e) => e.$2).join(' · ')),
+                    _prow(KitImage(Art.ui('kit/rewards/chest_jade'), width: 28, height: 28), t.mpFirstClearReward, reward.map((e) => e.$2).join(' · '),
+                        valueRow: [
+                          for (final (i, r) in reward.indexed) ...[
+                            if (i > 0) const SizedBox(width: 8),
+                            KitImage(r.$1, width: 18, height: 18),
+                            const SizedBox(width: 2),
+                            Text(r.$2, maxLines: 1, style: nunito(12, color: K.ink, weight: FontWeight.w800, height: 1.2)),
+                          ],
+                        ]),
                   ],
                   if (sig != null) ...[
                     const SizedBox(height: 5),
@@ -402,7 +402,8 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
     ]);
   }
 
-  Widget _prow(Widget icon, String label, String value, {Color valueColor = K.ink, bool red = false}) => Container(
+  /// [valueRow] replaces the value text with a row (icon + count rewards); [value] stays its screen-reader text.
+  Widget _prow(Widget icon, String label, String value, {Color valueColor = K.ink, bool red = false, List<Widget>? valueRow}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
           color: red ? const Color(0x14B0281A) : const Color(0x247A5A44),
@@ -415,7 +416,11 @@ class _F16State extends State<F16BossUnlock> with SingleTickerProviderStateMixin
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(label.toUpperCase(), style: lbl(color: red ? K.sealPaper : K.ink2, size: 9)),
             const SizedBox(height: 1),
-            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(12, color: valueColor, weight: FontWeight.w800, height: 1.2)),
+            if (valueRow == null)
+              Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(12, color: valueColor, weight: FontWeight.w800, height: 1.2))
+            else
+              Semantics(label: value, child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: valueRow)))),
           ])),
         ]),
       );

@@ -144,14 +144,9 @@ class F06RealmUp extends StatelessWidget {
         if (essence > 0 || jade > 0)
           Positioned(left: 0, right: 0, top: 582, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Shrink(Text(t.ruTribRewards, style: nunito(11.5, color: K.muted, height: 1.25)), alignment: Alignment.centerRight),
-            const SizedBox(width: 6),
-            KitImage(Art.ui('items/materials/thunder_essence'), width: 20, height: 20),
-            const SizedBox(width: 6),
-            Text(t.ruEssence('$essence'), style: nunito(11.5, weight: FontWeight.w800, height: 1.25)),
-            const SizedBox(width: 6),
-            KitImage(Art.ui('hub/cur_jade'), width: 20, height: 20),
-            const SizedBox(width: 6),
-            Text(t.ruJade('$jade'), style: nunito(11.5, weight: FontWeight.w800, height: 1.25)),
+            // reward plaques: the item / currency icon + the count, no word (icons over words)
+            if (essence > 0) ...[const SizedBox(width: 6), _reward('items/materials/thunder_essence', essence)],
+            if (jade > 0) ...[const SizedBox(width: 6), _reward('hub/cur_jade', jade)],
           ])),
 
         // new paths
@@ -234,15 +229,16 @@ class F06RealmUp extends StatelessWidget {
   /// Room per path: wider when there are fewer, so long names (Golden Bell Cover, Snow Lotus Cold Bath) fit.
   double _pathW(int n) => n <= 2 ? 128 : n == 3 ? 116 : 92;
 
-  Widget _statChip(String icon, String label, String value) => Container(
+  Widget _reward(String icon, int n) => PlaqueBox(
+        tone: ShapeTone.well,
+        height: 24,
+        padding: const EdgeInsets.fromLTRB(2, 0, 4, 0),
+        child: PlaqueRow(gap: 3, children: [KitImage(Art.ui(icon), width: 18, height: 18), St('×${fmtInt(n.toDouble())}', size: 12)]),
+      );
+
+  Widget _statChip(String icon, String label, String value) => PlaqueBox(
         height: 26,
-        padding: const EdgeInsets.fromLTRB(5, 0, 9, 0),
-        decoration: BoxDecoration(
-          gradient: KGrad.roseV,
-          borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: K.goldRim, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
-        ),
+        padding: const EdgeInsets.fromLTRB(3, 0, 6, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(Art.ui(icon), width: icon.contains('cap_') ? 18 : 20, height: icon.contains('cap_') ? 18 : 20),
           const SizedBox(width: 4),

@@ -4,6 +4,7 @@
 import 'package:flutter/widgets.dart';
 import 'chips.dart';
 import 'motion.dart';
+import 'shapes.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -53,7 +54,7 @@ class _HandPainter extends CustomPainter {
 
 enum TapHintStyle { qi, train }
 
-/// The tap hint pill, bobbing 3 px (`tapbob` 1.6 s). Centre it horizontally on the screen.
+/// The tap hint plaque, bobbing 3 px (`tapbob` 1.6 s). Centre it horizontally on the screen.
 class TapHint extends StatelessWidget {
   final String text;
   final TapHintStyle style;
@@ -64,7 +65,7 @@ class TapHint extends StatelessWidget {
     final pill = KitPill(
       height: qi ? 22 : 24,
       padding: qi ? const EdgeInsets.fromLTRB(6, 0, 9, 0) : const EdgeInsets.fromLTRB(7, 0, 10, 0),
-      gradient: qi ? KGrad.roseV : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.vio2, K.vio3]),
+      tone: qi ? ShapeTone.rose : ShapeTone.well,
       extraShadow: qi ? const [] : const [BoxShadow(color: Color(0xCC8C7BD9), blurRadius: 12)],
       children: [HandIcon(size: qi ? 14 : 15), St(text, size: qi ? 11 : 12, color: qi ? K.goldEdge : K.white)],
     );

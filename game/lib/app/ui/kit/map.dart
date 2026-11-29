@@ -3,11 +3,14 @@
 // puffs, the `.fchip` filter chips, cropped portraits (`.bmini`, boss discs) and the dark `.fact` /
 // `.mod` info boxes used by the map sheets and the dungeon screens.
 
+import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'bleed.dart';
 import 'buttons.dart';
+import 'chips.dart';
 import 'motion.dart';
+import 'shapes.dart';
 import 'text.dart';
 import 'glyphs.dart';
 import 'tokens.dart';
@@ -68,14 +71,18 @@ class MapSub extends StatelessWidget {
       this.padding = const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5), this.gap = 4});
   static const red = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac2, Color(0xFF7A0E06)]);
   @override
-  Widget build(BuildContext context) => Container(
-        padding: padding,
-        decoration: BoxDecoration(gradient: gradient, borderRadius: BorderRadius.circular(9), border: Border.all(color: border, width: 1.5),
-            boxShadow: const [BoxShadow(color: Color(0x66140804), offset: Offset(0, 2))]),
+  // a B · hanging plaque: lacquer red for [red], rosewood otherwise
+  Widget build(BuildContext context) {
+    final h = math.max(20.0, padding.vertical + 16).roundToDouble();
+    return PlaqueBox(
+        tone: identical(gradient, red) ? ShapeTone.red : ShapeTone.rose,
+        height: h,
+        padding: plaquePadFor(padding, h),
         child: FitRow(children: [
           for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]],
         ]),
       );
+  }
 }
 
 /// Zone beads (`bead_gold` / `bead_grey`): [lit] of [total].
@@ -142,7 +149,7 @@ class FogLayer extends StatelessWidget {
       ])));
 }
 
-/// `.fchip`: a 28 px filter chip; gold when on.
+/// `.fchip`: a 28 px filter chip (a B · hanging plaque); gold when on.
 class MapFilterChip extends StatelessWidget {
   final String label;
   final Widget? icon;
@@ -157,30 +164,29 @@ class MapFilterChip extends StatelessWidget {
   static const jade = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade1, K.jade2, K.jade3], stops: [0, .55, 1]);
   static const violet = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.vio1, K.vio2, K.vio3], stops: [0, .55, 1]);
   static const red = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.hp1, Color(0xFFE0533D), K.hp3], stops: [0, .55, 1]);
+  ShapeTone get _tone => identical(onGradient, jade) ? ShapeTone.jade
+      : identical(onGradient, red) ? ShapeTone.red
+      : ShapeTone.gold;
   @override
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         semantics: label,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8), // 44 px tap area
-          child: Container(
-            height: 28,
-            padding: const EdgeInsets.symmetric(horizontal: 11),
-            decoration: BoxDecoration(
-              gradient: on ? onGradient : KGrad.roseV,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: K.goldRim, width: 1.5),
-              boxShadow: [
-                const BoxShadow(color: K.rose, spreadRadius: 1),
-                const BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1),
-                if (on) BoxShadow(color: onGlow, blurRadius: 10),
-              ],
+          child: Stack(clipBehavior: Clip.none, children: [
+            if (on)
+              Positioned(left: 6, right: 6, top: 2, bottom: 2, child: IgnorePointer(child: DecoratedBox(
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), boxShadow: [BoxShadow(color: onGlow, blurRadius: 10)])))),
+            PlaqueBox(
+              tone: on ? _tone : ShapeTone.rose,
+              height: 28,
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (icon != null) ...[icon!, const SizedBox(width: 5)],
+                Text(label, maxLines: 1, style: baloo(12, color: on ? onText : K.cream)),
+              ]),
             ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (icon != null) ...[icon!, const SizedBox(width: 5)],
-              Text(label, maxLines: 1, style: baloo(12, color: on ? onText : K.cream)),
-            ]),
-          ),
+          ]),
         ),
       );
 }
