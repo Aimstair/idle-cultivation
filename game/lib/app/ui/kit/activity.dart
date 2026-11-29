@@ -4,6 +4,8 @@
 //   F01 Cultivate active: centre 104 x 114 (92 px icon, bob), jade glow + dashed ring; sides 88 x 102.
 //   F02 Train active:     right 104 x 114 at right 14 (violet glow + ring); centre 88 x 102.
 //   F10 Battle active:    left 88 x 102 with a red glow + 76 px ring; centre stays 104 x 114.
+// A tile's chip (the zone "Grove Z3", a lock's realm) is centred over its icon (user, 2026-11-29; the
+// boards hung it off the icon's top-right corner).
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
@@ -44,11 +46,11 @@ class ActivityTilesBar extends StatelessWidget {
           Positioned(left: 151, bottom: 8, child: _side(TileKind.cultivate, cultivate, 'hub/act_cultivate', K.tileCultivateChip, K.tileCultivate))
         else
           Positioned(left: 143, bottom: 10, child: _big(cultivate, 'hub/act_cultivate', K.tileCultivateChip, K.tileCultivate,
-              glow: active == TileKind.cultivate ? const [Color(0xE6A0FFD6), Color(0x593FC79A), Color(0x003FC79A)] : null, chipRight: -8)),
+              glow: active == TileKind.cultivate ? const [Color(0xE6A0FFD6), Color(0x593FC79A), Color(0x003FC79A)] : null)),
         // Train
         if (active == TileKind.train)
           Positioned(right: 14, bottom: 10, child: _big(train, 'hub/act_train', K.tileTrain, K.tileTrainOn,
-              glow: const [Color(0xE6E6DCFF), Color(0x598C7BD9), Color(0x008C7BD9)], chipRight: -6))
+              glow: const [Color(0xE6E6DCFF), Color(0x598C7BD9), Color(0x008C7BD9)]))
         else
           Positioned(right: 22, bottom: 8, child: _side(TileKind.train, train, 'hub/act_train', K.tileTrain, K.tileTrain)),
       ];
@@ -67,12 +69,12 @@ class ActivityTilesBar extends StatelessWidget {
           ],
           Positioned(left: 4, top: 2, child: KitImage(Art.ui(icon), width: 80, height: 80, opacity: d.locked ? .45 : (glow != null ? 1 : .95))),
           if (d.locked) Positioned(left: 50, top: 44, child: KitImage(Art.ui('kit/map/lock_badge'), width: 24, height: 24)),
-          if (d.chip.isNotEmpty) Positioned(right: -4, top: 0, child: KitChip(d.chip, color: chipColor)),
+          if (d.chip.isNotEmpty) Positioned(left: -20, right: -20, top: 0, child: Center(child: KitChip(d.chip, color: chipColor))),
           Positioned(left: -20, right: -20, bottom: 2, child: St(d.label, size: 15, color: labelColor, align: TextAlign.center)),
         ]),
       ));
 
-  Widget _big(TileData d, String icon, Color chipColor, Color labelColor, {List<Color>? glow, double chipRight = -8}) => _lockable(d, SizedBox(
+  Widget _big(TileData d, String icon, Color chipColor, Color labelColor, {List<Color>? glow}) => _lockable(d, SizedBox(
         width: 104,
         height: 114,
         child: Stack(clipBehavior: Clip.none, children: [
@@ -85,7 +87,7 @@ class ActivityTilesBar extends StatelessWidget {
           Positioned(left: 6, top: 2, child: glow != null
               ? Looping(builder: (c, t) => Transform.translate(offset: Offset(0, Kf.bob(t)), child: KitImage(Art.ui(icon), width: 92, height: 92)))
               : KitImage(Art.ui(icon), width: 92, height: 92, opacity: .95)),
-          if (d.chip.isNotEmpty) Positioned(right: chipRight, top: 6, child: KitChip(d.chip, color: chipColor)),
+          if (d.chip.isNotEmpty) Positioned(left: -20, right: -20, top: 6, child: Center(child: KitChip(d.chip, color: chipColor))),
           Positioned(left: -20, right: -20, bottom: 0, child: St(d.label, size: 16, color: labelColor, align: TextAlign.center)),
         ]),
       ));

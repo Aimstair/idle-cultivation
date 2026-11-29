@@ -11,9 +11,10 @@
 > - The source of truth for every screen is now the final-look boards **F01–F71** (54 boards) on the canvas page *v1.0 screens · final look*. Where this doc and a board disagree, the board wins.
 > - Removed: the always-visible top bar with square Mail/Menu icons, the Qi | Body sub-tabs, the "More" tab, bottom tabs, and the activity chip on every screen.
 > - New: the Hub top bar and round fan **Menu** (F01, F66), the full side-rail lists, **Train** as its own activity screen (F02), the Character sub-nav (F30–F38), secondary-screen chrome, a design-system summary, and a board index (§0.1).
+> - **2026-11-29 (user, after testing on a phone): the F01 board is superseded on these points** (the canvas is not redrawn): the Menu fan moved from the Hub top bar to the top of the right side rail, and the top row is spaced evenly (§1.2); the two side rails mirror each other (12 px edges, one 76 px step, §1.3); the cultivator is centred on the screen by its body, not its sprite box (§2.1, also Train F02); the Qi gauge stands beside the head with its reading on top (§1.8); the event lanterns moved to x 139 / 251 (§2.1); the Battle tile's zone chip is centred over its icon (§1.5).
 > - Recorded decisions: Healing Pill auto-use defaults to 40%; Rebirth confirm = hold 2 s; the Starter Pack offer shows at most once a day; Daily Merit chests at 3/5 and 5/5; achievement ring tiers; Settings sections; Mail rules; the Unlock modal; toasts by importance tier (F71A seal stamp, icon + number gains, 2026-10-25); Memory Fragments I–IX from QC on; a failed roll spends the chance pills (decided 2026-10-21).
 
-Portrait, one-handed. The main actions sit in the bottom half of the screen. There is **no navigation bar**. The **Hub** has side rails of illustrated icons and a round **Menu** button. Every secondary screen has a round **back** button (§1).
+Portrait, one-handed. The main actions sit in the bottom half of the screen. There is **no navigation bar**. The **Hub** has side rails of illustrated icons, the round fan **Menu** at the top of the right rail. Every secondary screen has a round **back** button (§1).
 
 Boards: https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG (page *v1.0 screens · final look*). Sources and a PNG render of each board are in `design/screens/` (`<ID>_<Name>.dc.html` + `.png`). All visible text and control labels are listed in `design/screens/BOARDS-TEXT.md`. The sample save the boards use (Lin Yue, GC 4, Iron Bone 6, Thunder Peak Zone 2) is in `design/screens/SCREENS-BRIEF.md` §2.
 
@@ -140,10 +141,12 @@ The look is a premium mobile RPG menu set in Chinese martial-sect materials, not
 | **Portrait frame** (top-left) with the **realm seal** (金丹) hanging off its corner | Tap → Character overview (F31) |
 | **Name plate**: brush name + English name ("林月 Lin Yue"), realm and level ("Golden Core 4"). The board's thin progress bar with % is **removed** (Vessel Model v2: there is no cap, and the game doesn't show how close the pool is to the next cost) | — |
 | **Currencies**: Spirit Stones bar (48.2K), Jade bar (320) with a green **+** | Tap + (or Jade) → Shop, Jade tab (F51) |
-| **Menu** (round fan icon, top-right, labelled "Menu") | Opens the Menu panel (§1.4) |
+| **Menu** (round fan icon, labelled "Menu"). **Hub:** the first icon of the right side rail (§1.3), no longer in the top bar. **Train** (no side rails) keeps it at the top bar's right end | Opens the Menu panel (§1.4) |
 | **Next Goal** bubble (Hub only, under the name plate) | Red "Next Goal" ribbon, the main-quest step ("Defeat the Bamboo Viper King"), progress (2/3), the reward (×25 Jade) and **Go!**, which jumps to the right screen |
 
 Long-press on the Qi/s readout (location ribbon) → rate breakdown (base, realm, method, Talisman ×, pills, rebirth ×…).
+
+**Hub top row spacing (user, 2026-11-29; supersedes the F01 board, which crowds the plate, the bars and the fan into one row):** with the fan moved to the side rail, the row is spaced evenly on the painted edges: 14 px from the screen's left edge to the plate, 14 px from the plate's roller to the Jade coin, 14 px from the Jade **+** to the right edge. The two bars are 126 px wide (x 244–370) at y 16 and 52, so their hanging coins sit 4 px apart. Train keeps the board's row (bars 96 px wide at x 228, the fan at x 322). Code: `hubTopBar(menu:)` in `ui/kit/hub_bar.dart`.
 
 ### 1.3 Side rails (Hub)
 Illustrated icons with a white outlined label underneath. Status shows as a red number badge, a "!" badge, a ribbon tag ("Best Value!", "FREE") or a timer chip ("1d 13h").
@@ -151,9 +154,11 @@ Illustrated icons with a white outlined label underneath. Status shows as a red 
 | Rail | Icons (top → bottom) | Opens |
 |---|---|---|
 | **Left: your journey** | **Map** (scroll) · **Alchemy** (cauldron) · **Gear** (helmet) · **Pets** (spirit cat) · **Mail** (sealed letter) · **Starter** (gift box, "Best Value!" tag) | World map (F12) · Workers and life skills (F40) · Equipment (F30) · Pets (F37) · Mail (F68) · Starter Pack offer (F52) |
-| **Right: the world** | **Quests** (scroll + check) · **Shop** (jade and coins, "FREE" tag when the Daily Chest is ready) · **Event** (lantern, countdown chip) · **Rebirth** (samsara wheel) · **Ranks** (trophy) | Quests (F54) · Shop (F50) · current event · Rebirth (F23) · Ranks (F56) |
+| **Right: the world** | **Menu** (fan) · **Quests** (scroll + check) · **Shop** (jade and coins, "FREE" tag when the Daily Chest is ready) · **Event** (lantern, countdown chip) · **Rebirth** (samsara wheel) · **Ranks** (trophy) | Menu panel (F66) · Quests (F54) · Shop (F50) · current event · Rebirth (F23) · Ranks (F56) |
 
 - Icons appear when their system unlocks ([00-Registry §1](00-Registry.md)). **Pets** unlocks at NS 1; before that its rail icon is greyed with a lock badge and the label "NS 1" (decided 2026-10-21). **Rebirth** appears at GC 1 and gets a gold ring when rebirth is worthwhile.
+- **Geometry (user, 2026-11-29; supersedes the F01 board's right rail at x 312 with an 84 px pitch):** the two rails mirror each other. Icons are 64 px boxes 12 px from each screen edge (left x 12, right x 314), the first at y 90, one **76 px step** on both sides. An icon that carries a ribbon tag on top gets the tag's room above it so the tag never touches the label over it: +8 px for Shop's FREE tag and Event's timer chip, +14 px for Starter's tilted "Best Value!". The Next Goal sign is centred between the rails (x 87–303, 11 px clear of each).
+- **Menu heads the right rail** (moved out of the top bar, 2026-11-29): the top-right corner is where the fan stood and where a menu is looked for, and as the first icon it never moves when Quests or Rebirth unlock below it. Same 64 px icon and label style as the other rail icons.
 - From GA 5 an **Ascension** preview card appears beside Rebirth (requirements checklist: GA peak, Ascension Pill, Diamond Vajra Body, Final Tribulation). M3+, no board yet.
 
 ### 1.4 Menu panel (F66)
@@ -167,10 +172,11 @@ Three big illustrated tiles at the bottom of **Hub, Train and Battle**, with exa
 
 | Tile | Icon | Chip above it | Activity |
 |---|---|---|---|
-| **Battle** | Crossed jian over a flame crest | Map and zone ("Peak Z2") | Battle |
+| **Battle** | Crossed jian over a flame crest | Map and zone ("Peak Z2"), centred on the icon | Battle |
 | **Cultivate** | Pink lotus | Site multiplier (×1.32) | Meditate |
 | **Train** | Wooden training dummy | Ground multiplier (×1.25) | Train |
 
+- A tile's chip (the Battle zone, a lock's realm) is **centred over its icon** (user, 2026-11-29; the boards hung it off the icon's top-right corner).
 - The active tile glows and its label turns jade. Tapping a tile switches the activity **and** opens its screen. Locked tiles show a padlock and the unlock realm ("MO 5", "QC 1", see F64).
 - One activity at a time ([02-Systems §0b](../02-Systems.md)). **Battle** drains HP and Qi and grows nothing: pools only base-regenerate there (10% rate). A small hint says so the first few times.
 - **Where:** the location ribbon above the hero action names the place (Hub: "水 Moonlit Lake · +96 Qi/s ×1.32"; Train: "炼 Ember Hot Springs ×1.25"). Tapping it opens the Region map with the Meditate or Train filter on (§2.8). The default is your best usable site or ground.
@@ -188,7 +194,7 @@ Three big illustrated tiles at the bottom of **Hub, Train and Battle**, with exa
 The character screens share a bottom row of six round medallions: **Overview · Equipment · Techniques · Bag · Pets · Cosmetics**. The current one glows jade with a dashed halo. **Pets** shows a padlock until NS 1. They share the header pattern of §1.6.
 
 ### 1.8 Pool gauges (Qi and HP)
-- **Hub:** one tall vertical **Qi** gauge beside the meditating hero (droplet crest), labelled **current / max** ("296K / 462K"). **No HP pillar** on the Hub. No glow, no cost tick.
+- **Hub:** one vertical **Qi** gauge beside the meditating hero (droplet crest), labelled **current / max** ("296K / 462K"). **No HP pillar** on the Hub. No glow, no cost tick. **Placement (2026-11-29; supersedes the F01 board's 206 px gauge beside the robe):** with the hero centred and the right rail at x 314, the robe and lotus reach x 320 below the shoulders, so the gauge stands beside the head and shoulders where the body is narrow: x 286–310 (its well x 289–307, ≥ 9 px clear of every robe's outline), y 240–346 with the droplet on top from y 218, 4 px clear of the rail. The reading sits above it, right-aligned to x 310, from y 180 (under the Next Goal sign). The first-use tap hint stays centred over the head and moves left (or shrinks) so it ends 10 px before the reading.
 - **Train:** one tall HP gauge on the right, labelled current / max ("14.2K / 16.8K"), with the state label. **No cap line and no cost tick.**
 - Every pool gauge teaches the Vessel Model: **bright fill** = current pool, **dim segment** = Max not yet refilled. Max has no cap; when the pool is full, the gauge rescales as Max keeps growing.
 - **Refill boost look (2026-10-25):** while a pool is below Max it refills ×4 ([03-Economy](../03-Economy.md)), and its gauge shows it without any text: the fill runs a little brighter and a brighter, faster sheen sweeps up it (a 0.9 s pass every 1.6 s, white ≤ 50%, instead of the idle 1.3 s pass every 7 s at ≤ 22%). At full it eases back to the idle sheen over ~0.6 s. Hub Qi gauge and Train HP gauge (`PoolPillar`, `BarSheen(boost:)` in `ui/kit/ambient.dart`). **Reduce Motion:** no sweep, the refilling fill is just drawn slightly brighter.
@@ -230,7 +236,7 @@ The Hub is the Meditate screen and the home of the game.
 | Element | Action |
 |---|---|
 | Top bar, Next Goal, side rails | §1.2, §1.3 |
-| Hero meditating on a lotus over a stone dais, realm aura | Visual only. The aura and robe change with each major realm |
+| Hero meditating on a lotus over a stone dais, realm aura | Visual only. The aura and robe change with each major realm. **Centred (user, 2026-11-29):** the body (the lotus and crossed legs) sits on the screen's centre line x 195 for every robe. The sprites' boxes are uneven (long hair flowing to one side: the Qi Condensation lotus sat 16 px right of centre, the Mortal one 10 px), so the hero is placed by its measured body axis, not its box (`heroAxis` in `ui/kit/hero_image.dart`, written by `game/tool/hero_axis.py`). Train (F02) centres its hero the same way (the board's box sat 6 px left) |
 | Qi gauge (current / max; no HP pillar) | §1.8 |
 | **Location ribbon**: element glyph medallion (水), site name, "+96 Qi/s", × multiplier | Tap → Region map with the Meditate filter (§2.8) |
 | **Tap the hero** (while Meditating) | Each tap adds one second of the Qi rate ("+96 Qi" at "+96 Qi/s"; max 10 taps/s), "+N" floats up. No hold, no cooldown |
@@ -238,7 +244,7 @@ The Hub is the Meditate screen and the home of the game.
 | **Auto** button and activity tiles | §1.5 |
 | Activity hint | If the activity isn't Meditate: "Qi only grows while Meditating" + **Meditate now** |
 | Buff and injury chips (under the profile plaque) | §1.9 |
-| **Event lanterns** (while the launch event runs) | Two red lanterns hang by cords from under the Next Goal sign (x 100 and 292): decoration only, no tap; they sway (±4°, 3.6 s) and hang still under Reduce Motion. They show exactly while *Opening of the Mountain Gate* runs (Remote Config `event_start_yyyymmdd` + `event_days`, default 14) and are gone when it ends. The cords clear the rails, the Qi gauge, the hero's head and the widest tap hint (Indonesian); the lanterns step aside while the way-back chip shows ([13-Sect-Events §2](13-Sect-Events.md)) |
+| **Event lanterns** (while the launch event runs) | Two red lanterns hang by cords from under the Next Goal sign, either side of the head (x 139 and 251 since 2026-11-29, clear of the Qi reading and gauge; the board's x 292 is where the gauge now stands): decoration only, no tap; they sway (±4°, 3.6 s) and hang still under Reduce Motion. They show exactly while *Opening of the Mountain Gate* runs (Remote Config `event_start_yyyymmdd` + `event_days`, default 14) and are gone when it ends. The lanterns step aside while the first-use tap hint or the way-back chip shows under the sign ([13-Sect-Events §2](13-Sect-Events.md)) |
 
 The cultivation method is changed in Techniques (F33); pills are used from the Bag (F34) or the buttons on the screen that needs them.
 

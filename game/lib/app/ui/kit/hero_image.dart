@@ -12,6 +12,7 @@
 // stage resolve such a path through [DyedHeroImage]; a plain path is a plain asset.
 
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -168,6 +169,38 @@ abstract final class HeroDye {
     }
     return out;
   }
+}
+
+/// The body axis of the Hub and Train hero sprites: (width, height in px, axis as a fraction of the
+/// width). The sprites are trimmed to their alpha box, but hair flowing to one side or an arm held out
+/// widens that box unevenly (the Qi Condensation lotus sits 6.7 % right of its box's centre), so the
+/// box's centre is not where the body sits. The axis is the centre of the opaque base: the lotus, the
+/// crossed legs, the stance's feet. Written by `py tool/hero_axis.py`; test/app/hero_axis_test.dart
+/// checks it against the assets.
+const heroAxis = <String, (int, int, double)>{
+  'hero_f_meditate': (451, 640, 0.506),
+  'hero_f_mortal_meditate': (491, 640, 0.537),
+  'hero_f_mortal_train': (471, 640, 0.506),
+  'hero_f_train': (468, 640, 0.501),
+  'hero_m_gc_train': (442, 640, 0.500),
+  'hero_m_meditate': (466, 640, 0.500),
+  'hero_m_mortal_meditate': (509, 640, 0.549),
+  'hero_m_mortal_train': (455, 640, 0.500),
+  'hero_m_qc_meditate': (445, 640, 0.567),
+  'hero_m_qc_train': (448, 640, 0.508),
+  'hero_m_qs_meditate': (454, 640, 0.510),
+  'hero_m_train': (456, 640, 0.500),
+};
+
+/// [box] moved sideways so that [sprite], drawn in it with BoxFit.contain at the bottom centre, has its
+/// body axis ([heroAxis]) on x = [centreX]. A sprite without an entry is centred by its box.
+Rect centreHeroOnAxis(String sprite, Rect box, double centreX) {
+  final a = heroAxis[sprite];
+  if (a == null) return box.shift(Offset(centreX - box.center.dx, 0));
+  final (w, h, axis) = a;
+  final drawn = math.min(box.width, box.height * w / h); // contain: the drawn width
+  final axisX = box.center.dx - drawn / 2 + axis * drawn;
+  return box.shift(Offset(centreX - axisX, 0));
 }
 
 /// A hero sprite in a robe dye (see the file comment).

@@ -61,14 +61,15 @@ String _src(L10n t, ActiveBuff b) => t.bfSource(b.source.name);
 
 String _left(L10n t, ActiveBuff b) => fmtLeft(t, math.max(60000, (b.secondsLeft * 1000).ceil()));
 
-/// The status row at (40, 67): the buff chip (Hub only, hidden when no buff runs) and the injury chip.
+/// The status row at (40, 63): the buff chip (Hub only, hidden when no buff runs) and the injury chip.
 List<Widget> statusRow(BuildContext context, GameController g, {bool buffs = true}) {
   final list = buffs ? g.sim.activeBuffs : const <ActiveBuff>[];
   final n = g.state.injuries.length;
   if (list.isEmpty && n == 0) return const [];
   final t = L10n.of(context);
   return [
-    Positioned(left: 40, top: 63, child: Row(mainAxisSize: MainAxisSize.min, children: [
+    // 4 px up from the board so its tap box (with the 4 px padding) ends 2 px above the Map rail at y 90
+    Positioned(left: 40, top: 59, child: Row(mainAxisSize: MainAxisSize.min, children: [
       if (list.isNotEmpty) BuffChip(g, list),
       if (list.isNotEmpty && n > 0) const SizedBox(width: 4),
       if (n > 0)
@@ -199,12 +200,12 @@ class _BuffRow extends StatelessWidget {
   }
 }
 
-/// The launch event's two lanterns, hung by red cords from under the Next Goal sign (x 100 and 292: clear of
-/// the rails, the Qi gauge, the hero's head and the widest tap hint, Indonesian, 110-280); decoration only,
-/// swaying unless Reduce Motion is on.
+/// The launch event's two lanterns, hung by red cords from under the Next Goal sign, either side of the head (x 139
+/// and 251, 2026-11-29: clear of the hero's head and of the Qi reading and gauge at x 266+; the Hub hides them while
+/// the first-use tap hint sits under the sign); decoration only, swaying unless Reduce Motion is on.
 class HubLanterns extends StatelessWidget {
   const HubLanterns({super.key});
-  static const _at = <(double, double, double)>[(100, 206, 0), (292, 214, 1.3)]; // cord x, lantern top, sway delay
+  static const _at = <(double, double, double)>[(139, 218, 0), (251, 224, 1.3)]; // cord x, lantern top, sway delay
   static const size = 28.0;
   @override
   Widget build(BuildContext context) => IgnorePointer(child: Stack(clipBehavior: Clip.none, children: [
