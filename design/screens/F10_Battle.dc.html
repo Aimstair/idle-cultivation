@@ -256,6 +256,7 @@ body{margin:0;background:#1A0804}
   </sc-if>
 
   <!-- ===== BATTLE READOUTS ===== -->
+  <!-- SUPERSEDED 2026-11-29 (user, after playing the release build): the 2 x 2 readouts are removed in the app; the arts row moves up under the fighters and the loot panel grows to 3 rows with currency slots (content/14-UI-Tutorial.md §2.2). The canvas board still shows the old layout. -->
   <!-- battle readouts: 2 × 2, never wraps past its box -->
   <div style="position:absolute;left:40px;right:40px;top:418px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;z-index:8">
     <span class="pill" title="Kills per minute in this zone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFE7A0" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7L9 22l-7-7z"/></svg><b>{{kpm}}</b>/min</span>

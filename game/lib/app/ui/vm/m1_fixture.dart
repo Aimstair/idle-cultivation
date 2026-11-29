@@ -118,13 +118,26 @@ class M1Fixture {
     final e = sim.makeEnemy('storm_mantis', z.power)..hp = 0;
     e.hp = e.hpMax * .48;
     sim.enemy = e;
+    // a session's loot panel (F10, user 2026-11-29): 3 rows, newest first, the Spirit Stones of every
+    // kill and the first-clear Jade as currency slots beside the items
     g.recentLoot
       ..clear()
       ..addAll([
+        {'cur': 'stones', 'r': 0, 'n': 5200.0, 'fresh': -99},
         {'id': 'beast_core_t3', 'r': Rarity.spirit.index, 'n': 3, 'fresh': -99},
         {'id': 'thunder_crystal', 'r': Rarity.mortal.index, 'n': 7, 'fresh': -99},
         {'id': 'spirit_crystal', 'r': Rarity.mortal.index, 'n': 2, 'fresh': -99},
         {'id': 'bracers_t3', 'r': Rarity.earth.index, 'n': 1, 'fresh': -99},
+        {'id': 'refining_stone', 'r': Rarity.mortal.index, 'n': 4, 'fresh': -99},
+        {'id': 'boots_t3', 'r': Rarity.spirit.index, 'n': 1, 'fresh': -99},
+        {'cur': 'jade', 'r': 0, 'n': 120, 'fresh': -99},
+        {'id': 'thunder_hawk_blood', 'r': Rarity.mortal.index, 'n': 2, 'fresh': -99},
+        {'id': 'ring_t3', 'r': Rarity.mortal.index, 'n': 1, 'fresh': -99},
+        {'id': 'manual_fragment', 'r': Rarity.mortal.index, 'n': 5, 'fresh': -99},
+        {'id': 'pendant_t3', 'r': Rarity.heaven.index, 'n': 1, 'fresh': -99},
+        {'id': 'robe_t3', 'r': Rarity.mortal.index, 'n': 1, 'fresh': -99},
+        {'id': 'talisman_t3', 'r': Rarity.spirit.index, 'n': 1, 'fresh': -99},
+        {'id': 'beast_core_t2', 'r': Rarity.mortal.index, 'n': 12, 'fresh': -99},
       ]);
     final fxAt = double.tryParse(Uri.base.queryParameters['fxAt'] ?? '');
     // `&hp=0.32&live=1`: start the live fight near the retreat point (to watch the real retreat)

@@ -498,17 +498,28 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     return math.max(0, left / drain / 60);
   }
 
-  void _recordLoot(List loot) {
-    for (final l in loot.cast<Map<String, dynamic>>()) {
-      final i = recentLoot.indexWhere((r) => r['id'] == l['id'] && r['r'] == l['r']);
-      var n = l['n'] as int;
+  /// Entries kept in [recentLoot]: the Battle loot panel shows up to 3 rows of 5 (F10).
+  static const recentLootMax = 15;
+
+  /// Battle's loot feed (F10): items by id + rarity and the currencies a fight pays (`'cur'`: stones,
+  /// jade, lanterns), each stacked for the session and moved to the front (newest first) when it grows.
+  void _recordLoot(List loot, {Map<String, num> currencies = const {}}) {
+    void put(Map<String, dynamic> key, num n) {
+      final i = recentLoot.indexWhere((r) => r['id'] == key['id'] && r['r'] == key['r'] && r['cur'] == key['cur']);
       if (i >= 0) {
-        n += recentLoot[i]['n'] as int;
+        n += recentLoot[i]['n'] as num;
         recentLoot.removeAt(i);
       }
-      recentLoot.insert(0, {'id': l['id'], 'r': l['r'], 'n': n, 'fresh': frame});
+      recentLoot.insert(0, {...key, 'n': n, 'fresh': frame});
     }
-    while (recentLoot.length > 5) {
+
+    currencies.forEach((cur, n) {
+      if (n > 0) put({'cur': cur, 'r': 0}, n);
+    });
+    for (final l in loot.cast<Map<String, dynamic>>()) {
+      put({'id': l['id'], 'r': l['r']}, l['n'] as int);
+    }
+    while (recentLoot.length > recentLootMax) {
       recentLoot.removeLast();
     }
   }
@@ -538,7 +549,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.forHit(e.d, fast: fast); // every hit sounds; fast combat only thins them (11-Audio §6)
         case 'kill':
           killTimes.add(state.playSeconds);
-          _recordLoot(e.d['loot'] as List);
+          _recordLoot(e.d['loot'] as List, currencies: {'stones': e.d['stones'] as double});
           if (!fast || (e.d['enemy'] as Enemy).boss) battleEvents.add(e);
           audio.forKill(e.d, fast: fast);
         case 'spawn':
@@ -575,6 +586,15 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           // F71A Quest complete (tap to claim); board demos stay as drawn
           if (!demoMode) pushQuestToast(this, {...e.d, 'kind': e.d['kind'] ?? 'achievement'});
           audio.sfx('ui_claim', vol: 0.6);
+        case 'lanterns' || 'firstClear':
+          // Lanterns won in a fight and a map's first-clear Jade / Stones join Battle's loot feed
+          if (e.type == 'firstClear') {
+            _recordLoot(const [], currencies: {'jade': e.d['jade'] as num, 'stones': e.d['stones'] as num});
+          } else if (e.d['src'] == 'battle') {
+            _recordLoot(const [], currencies: {'lanterns': e.d['n'] as num});
+          }
+          battleEvents.add(e);
+          audio.forEvent(e.type, e.d, fast: fast);
         case 'tapGained':
           tapFloats.add((at: DateTime.now(), amount: e.d['amount'] as double, kind: e.d['kind'] as String));
           if (tapFloats.length > 8) tapFloats.removeAt(0);

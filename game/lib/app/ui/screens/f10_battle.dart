@@ -1,8 +1,10 @@
 // F10 Battle · a 1:1 port of the ★ Battle · live sim board (design/screens/F10_Battle.dc.html; final
 // look as drawn under F11): no top bar, the map pill and the combat-settings button, the zone progress
-// rail with its hanging medallions, nameplates with HP / Qi bars (retreat tick), the 2 x 2 readouts,
-// the combat-art cooldown medallions with Qi-cost chips and the boss button, the loot feed, Auto, and
-// the activity tiles with the Hub's geometry. The stage itself is Flame (flame/battle_game.dart).
+// rail with its hanging medallions, nameplates with HP / Qi bars (retreat tick), the combat-art cooldown
+// medallions with Qi-cost chips and the boss button, the loot panel (3 rows of item and currency slots,
+// kills and the retreat ETA as icon + number in its header), Auto, and the activity tiles with the Hub's
+// geometry. The stage itself is Flame (flame/battle_game.dart). User 2026-11-29: the 2 x 2 readout pills
+// are gone (rates live on the stage map, F15) and the loot panel fills the space down to the tiles.
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -121,7 +123,7 @@ class _F10BattleState extends State<F10Battle> {
     final wt = g.view.warnT;
     final warn = wt == null ? 0.0 : still ? .8 : Kf.easeOut((wt / .15).clamp(0.0, 1.0)) * (.45 + .55 * (.5 - .5 * math.cos(2 * math.pi * wt / .45)));
     final intro = g.bossIntro;
-    // the readouts and the arts row step out while the boss entrance plays (its name plate sits over them)
+    // the arts row steps out while the boss entrance plays (its name plate sits over it)
     final hud = intro == null ? 1.0 : 1 - math.min(intro.presence, (intro.t / .35).clamp(0.0, 1.0)).toDouble();
     // full bleed (kit/bleed.dart): the Flame view reaches past the stage's sides and top and shifts its
     // render by the same amount, so the fighters stay put while the backdrop fills the phone
@@ -166,11 +168,8 @@ class _F10BattleState extends State<F10Battle> {
           // ===== D5 Void Labyrinth: the path fork, when the Combat settings ask to choose (04-Dungeons D5)
           if (vm.run?.fork != null && g.state.labyrinthManual) Positioned(left: 20, right: 20, top: 244, child: _ForkPanel(g, vm.run!)),
 
-          // ===== readouts 2 x 2
-          Positioned(left: 40, right: 40, top: 418, child: Opacity(opacity: hud, child: _Readouts(vm))),
-
-          // ===== combat arts + boss
-          Positioned(left: 0, right: 0, top: 500, height: 96, child: Opacity(opacity: hud, child: _ArtsRow(vm, onBoss: () {
+          // ===== combat arts + boss (under the fighters' feet; the boss shield rises 8 px over the row)
+          Positioned(left: 0, right: 0, top: BattleLayout.artsTop, height: BattleLayout.artsHeight, child: Opacity(opacity: hud, child: _ArtsRow(vm, onBoss: () {
             if (g.bossIntro != null) return;
             if (vm.bossBtn == BossBtn.ready) {
               // the boss entrance first (war drums, ink band, name plate and seal), then the fight
@@ -181,22 +180,22 @@ class _F10BattleState extends State<F10Battle> {
             }
           }))),
 
-          // ===== loot feed
-          Positioned(left: 0, right: 0, top: 600, height: 112, child: Bleed.horizontal(child: Container(
+          // ===== loot panel: down to the tiles' ledge
+          Positioned(left: 0, right: 0, top: BattleLayout.lootTop, height: BattleLayout.lootHeight, child: Bleed.horizontal(child: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose]),
               border: Border(top: BorderSide(color: Color(0xFFD6A443), width: 2)),
             ),
             foregroundDecoration: const BoxDecoration(border: Border(top: BorderSide(color: K.rose, width: 2))),
           ))),
-          Positioned(left: 12, right: 12, top: 612, child: Row(children: [
-            St(t.bvLoot, size: 13, color: K.goldEdge),
-            const Spacer(),
-            St(vm.killsText, size: 11.5, color: K.tan),
-          ])),
-          Positioned(left: 14, right: 70, top: 636, height: 56, child: Row(children: [
-            for (final l in vm.loot.take(5)) Padding(padding: const EdgeInsets.only(right: 12), child: _LootSlot(l, key: ValueKey('${l.icon}${l.frame}${l.count}'))),
-          ])),
+          Positioned(left: 16, right: 16, top: BattleLayout.lootTop + 10, height: 20, child: _LootHeader(vm)),
+          Positioned(left: BattleLayout.lootLeft, top: BattleLayout.lootGridTop, width: BattleLayout.lootGridWidth, child: Wrap(
+            spacing: BattleLayout.slotGap, runSpacing: BattleLayout.slotRunGap,
+            children: [
+              for (final l in vm.loot.take(BattleLayout.lootSlots))
+                _LootSlot(l, key: ValueKey('${l.icon}${l.rarity.name}${l.count}')),
+            ],
+          )),
 
           // ===== Auto (Routine)
           Positioned(right: 4, top: 660, child: AutoButton(
@@ -242,7 +241,7 @@ class _F10BattleState extends State<F10Battle> {
   Widget _enemyHud(BattleVm vm, Enemy e) {
     final b = game.enemyBox!;
     final left = (b.center.dx - 52).clamp(214.0, 274.0); // ends by x 378: clear of the rounded phone corners
-    final top = math.max(150.0, b.top - 34);
+    final top = BattleGame.enemyPlateTop(b); // the damage numbers stop short of it (battle_game.dart)
     return Positioned(left: left, top: top, width: 104, child: IgnorePointer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         _GlyphDisc(elemHanzi[e.def.element] ?? '', color: elemDisc[e.def.element]!, glyphColor: K.rose),
@@ -717,31 +716,6 @@ class _BossBar extends StatelessWidget {
   }
 }
 
-class _Readouts extends StatelessWidget {
-  final BattleVm vm;
-  const _Readouts(this.vm);
-  Widget _pill(String label, List<Widget> kids) => Semantics(label: label, child: KitPill(padding: const EdgeInsets.fromLTRB(7, 0, 9, 0), children: kids));
-  TextSpan _b(String s) => TextSpan(text: s, style: baloo(12, color: K.goldEdge, height: 1.2));
-  Widget _txt(List<TextSpan> spans) => Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
-      child: Text.rich(TextSpan(children: spans, style: baloo(12, color: K.cream, height: 1.2)), maxLines: 1)));
-  @override
-  Widget build(BuildContext context) {
-    final t = L10n.of(context);
-    final row1 = [
-      _pill(t.bvKpmLabel(vm.kpm), [const PictIcon(Pict.kills, size: 14, color: K.goldEdge), _txt([_b(vm.kpm), TextSpan(text: t.bvPerMin)])]),
-      _pill(t.bvSphLabel(vm.sph), [KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18), _txt([_b(vm.sph), TextSpan(text: t.bvPerHour)])]),
-    ];
-    final row2 = [
-      _pill(t.bvDphLabel(vm.dph), [const PictIcon(Pict.drops, size: 14, color: K.goldEdge), _txt([_b(vm.dph), TextSpan(text: t.bvPerHour)])]),
-      vm.inDungeon
-          ? _pill(t.bvTimeLeftLabel(vm.retreatEta), [const PictIcon(Pict.stopwatch, size: 14, color: K.goldEdge), _txt([_b(vm.retreatEta)])])
-          : _pill(t.bvRetreatLabel(vm.retreatEta), [const PictIcon(Pict.retreat, size: 14, color: Color(0xFFFF8A72)), _txt([TextSpan(text: '${t.bvRetreat} '), _b(vm.retreatEta)])]),
-    ];
-    Widget line(List<Widget> p) => Row(children: [Expanded(child: p[0]), const SizedBox(width: 8), Expanded(child: p[1])]);
-    return IgnorePointer(child: Column(children: [line(row1), const SizedBox(height: 5), line(row2)]));
-  }
-}
-
 class _ArtsRow extends StatelessWidget {
   final BattleVm vm;
   final VoidCallback onBoss;
@@ -811,7 +785,8 @@ class _ArtMedallion extends StatelessWidget {
             )),
         ]))),
         const SizedBox(height: 2),
-        FittedBox(fit: BoxFit.scaleDown, child: St(k.name, size: 10.5, color: k.color)),
+        // 60 of the 68 px: neighbouring names keep 14 px apart however long they run (vi, id, es)
+        SizedBox(width: 60, child: FittedBox(fit: BoxFit.scaleDown, child: St(k.name, size: 10.5, color: k.color))),
       ])),
     );
   }
@@ -843,6 +818,7 @@ class _BossButton extends StatelessWidget {
                 background: const RadialGradient(center: Alignment(0, -.3), radius: .8, colors: [Color(0xFF3E7FD9), Color(0xFF0E1A3A)]))),
           Positioned.fill(child: KitImage(Art.ui(open ? 'kit/map/node_boss' : 'kit/map/node_boss_locked'))),
         ]))),
+        const SizedBox(height: 4), // the tag stands clear of the shield's point
         Transform.translate(offset: const Offset(0, -6), child: open
             ? Container(
                 padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
@@ -856,6 +832,7 @@ class _BossButton extends StatelessWidget {
   }
 }
 
+/// One loot slot (kit ItemSlot, 46 px): pops in when it lands or its stack grows.
 class _LootSlot extends StatelessWidget {
   final LootVm l;
   const _LootSlot(this.l, {super.key});
@@ -865,16 +842,52 @@ class _LootSlot extends StatelessWidget {
         duration: const Duration(milliseconds: 400),
         curve: const Cubic(.3, 1.5, .5, 1),
         builder: (c, k, child) => Opacity(opacity: ((k - .4) / .6).clamp(0.0, 1.0), child: Transform.scale(scale: k, child: child)),
-        child: Semantics(label: l.name, child: SizedBox(width: 46, height: 46, child: Stack(clipBehavior: Clip.none, children: [
-          Positioned.fill(child: KitImage(l.frame)),
-          Positioned(left: 8, top: 8, width: 30, height: 30, child: KitImage(l.icon)),
-          Positioned(right: -5, bottom: -5, child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
-            child: Text(l.count, style: baloo(11, color: K.cream, height: 15 / 11)),
-          )),
-        ]))),
+        child: Semantics(label: '${l.name} ${l.count}', child: ItemSlot(icon: l.icon, rarity: l.rarity, size: BattleLayout.slot, count: l.count)),
       );
+}
+
+/// Kills: two crossed jian (blade, guard, grip), in the kit's pictogram stroke.
+const _crossedSwords = Pict([
+  PictShape.path('M5 4l11 11M13 18l5-5M16 16l3 3'),
+  PictShape.path('M19 4L8 15M6 13l5 5M8 16l-3 3'),
+], stroke: 2.4);
+
+/// The loot panel's header: the title, then this session's kills and the retreat ETA (the dungeon's time
+/// left in a run) as icon + number, no words (user 2026-11-29); the words stay in the semantics.
+class _LootHeader extends StatelessWidget {
+  final BattleVm vm;
+  const _LootHeader(this.vm);
+  @override
+  Widget build(BuildContext context) {
+    final t = L10n.of(context);
+    Widget stat(Widget icon, String value, String label) => Semantics(label: label, child: Row(mainAxisSize: MainAxisSize.min, children: [
+          icon,
+          const SizedBox(width: 4),
+          Text(value, maxLines: 1, style: baloo(12.5, color: K.cream, height: 1.2)),
+        ]));
+    return Row(children: [
+      St(t.bvLoot, size: 13, color: K.goldEdge),
+      const SizedBox(width: 12),
+      Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Row(mainAxisSize: MainAxisSize.min, children: [
+        stat(const PictIcon(_crossedSwords, size: 15, color: K.goldEdge), '${vm.sessionKills}', vm.killsText),
+        const SizedBox(width: 14),
+        vm.inDungeon
+            ? stat(const PictIcon(Pict.stopwatch, size: 14, color: K.goldEdge), vm.retreatEta, t.bvTimeLeftLabel(vm.retreatEta))
+            : stat(const PictIcon(Pict.retreat, size: 14, color: Color(0xFFFF8A72)), vm.retreatEta, t.bvRetreatLabel(vm.retreatEta)),
+      ]))),
+    ]);
+  }
+}
+
+/// The Battle view's lower layout (390 x 844 stage): the arts row under the fighters, then the loot panel
+/// down to the activity tiles' fade (y 726) with 3 rows of 5 slots, clear of the Auto button (x 330+).
+abstract final class BattleLayout {
+  static const artsTop = 424.0, artsHeight = 88.0;
+  static const lootTop = 520.0, lootHeight = 206.0;
+  static const slot = 46.0, slotGap = 12.0, slotRunGap = 10.0;
+  static const cols = 5, rows = 3, lootSlots = cols * rows;
+  static const lootLeft = 18.0, lootGridTop = lootTop + 36;
+  static const lootGridWidth = cols * slot + (cols - 1) * slotGap; // 278: ends at x 296; Auto starts at x 330
 }
 
 

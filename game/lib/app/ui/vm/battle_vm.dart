@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/art.dart';
 import '../kit/monster_art.dart';
+import '../kit/slots.dart' show SlotRarity;
 import '../kit/tokens.dart';
 import 'm1_fixture.dart';
 import 'portraits.dart';
@@ -34,10 +35,13 @@ class SkillVm {
       this.ready = false, this.locked = false, this.color = K.white});
 }
 
+/// One slot of the loot panel: [icon] under ui/ (kit ItemSlot), "×N" (compact numbers for currencies).
 class LootVm {
-  final String icon, frame, count, name;
+  final String icon, count, name;
+  final SlotRarity rarity;
   final int fresh;
-  const LootVm(this.icon, this.frame, this.count, this.name, this.fresh);
+  final bool currency;
+  const LootVm(this.icon, this.rarity, this.count, this.name, this.fresh, {this.currency = false});
 }
 
 class StatusVm {
@@ -295,11 +299,17 @@ class BattleVm {
       };
 
   // ------------------------------------------------------------------ loot feed
+  /// The session's loot, newest first: items (rarity frames) and the currencies the fights paid (Spirit
+  /// Stones, first-clear Jade, event Lanterns) as icon slots with "×N" (icons, not words: user 2026-11-29).
   List<LootVm> get loot => [
         for (final l in g.recentLoot)
-          if (items[l['id']] != null)
-            LootVm(Art.ui(items[l['id']]!.icon), Art.ui('kit/rarity/rarity_${Rarity.values[(l['r'] as int).clamp(0, 4)].name}'),
-                (l['n'] as int) > 1 ? '×${l['n']}' : '1', items[l['id']]!.name, l['fresh'] as int),
+          if (l['cur'] != null)
+            LootVm(switch (l['cur']) { 'jade' => 'hub/cur_jade', 'lanterns' => 'screens/cur_lantern', _ => 'hub/cur_stone' }, SlotRarity.mortal,
+                '×${fmtGain((l['n'] as num).toDouble())}',
+                switch (l['cur']) { 'jade' => t.evJade, 'lanterns' => t.evLanterns, _ => t.evStones }, l['fresh'] as int, currency: true)
+          else if (items[l['id']] != null)
+            LootVm(items[l['id']]!.icon, SlotRarity.values[(l['r'] as int).clamp(0, 4)], '×${fmtGain((l['n'] as num).toDouble())}',
+                items[l['id']]!.name, l['fresh'] as int),
       ];
 
   int get sessionKills => fx?.kills != null ? int.parse(fx!.kills!) : liveKills;
