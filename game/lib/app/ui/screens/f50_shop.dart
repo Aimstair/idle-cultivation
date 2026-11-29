@@ -555,7 +555,7 @@ Widget shopSection(String label, String hint) => SizedBox(height: 16, child: Row
       const SizedBox(width: 8),
       Expanded(child: LayoutBuilder(builder: (context, box) {
         final style = nunito(9.5, color: K.tanDim2, weight: FontWeight.w700, height: 1);
-        final w = (TextPainter(text: TextSpan(text: hint, style: style), textDirection: TextDirection.ltr, maxLines: 1)..layout()).width;
+        final w = textWidth(hint, style);
         // a hint too long for one line takes two (and the gold line gives way) rather than shrink to 6 px (es)
         if (w > box.maxWidth - 24) {
           return FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,

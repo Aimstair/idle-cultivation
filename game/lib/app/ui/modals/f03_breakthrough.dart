@@ -87,6 +87,7 @@ class F03Breakthrough extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(child: RichLine(t.btGatePill(itemName(pill), pillOwned ? t.btGrade(pillGradeNames[math.max(0, grade)]) : t.btPillMissing),
                   style: inkStyle(12.5, height: 1.15), strong: K.ink, colors: RichLine.inkColors, maxLines: 2)),
+              const SizedBox(width: 8), // the pill's name no longer runs into "owned" (es)
               Text(t.btOwned('${sim.count(pill)}'), style: baloo(13, color: pillOwned ? K.jade3 : K.sealPaper, height: 1.25)),
             ])),
             for (final (i, m) in gateItems.entries.indexed)
@@ -219,6 +220,7 @@ class F03Breakthrough extends StatelessWidget {
       const SizedBox(width: 8),
       Expanded(child: RichLine(t.btGateItem(itemName(id), '$need', materialSource(t, id)), style: inkStyle(12, height: 1.15), strong: K.ink,
           colors: RichLine.inkColors, maxLines: 1)),
+      const SizedBox(width: 8),
       Text('$have / $need', style: baloo(13, color: ok ? K.jade3 : K.sealPaper, height: 1.25)),
     ]);
   }
@@ -226,7 +228,7 @@ class F03Breakthrough extends StatelessWidget {
   Widget _kv(String k, String v, Color vc, {bool muted = false}) => Row(children: [
         Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
             child: Text(k, maxLines: 1, style: inkStyle(12, color: muted ? K.ink2 : K.ink)))),
-        const SizedBox(width: 4),
+        const SizedBox(width: 8),
         Text(v, style: inkStyle(12, color: vc, weight: FontWeight.w800)),
       ]);
 

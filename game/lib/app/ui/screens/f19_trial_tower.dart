@@ -155,7 +155,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 // when the name would shrink below 80% the chip keeps only the boss icon and its floor (es drew it at 6 px)
                 Expanded(child: LayoutBuilder(builder: (context, box) {
                   final full = t.twBossChip('$nextBoss', bossName);
-                  final w = (TextPainter(text: TextSpan(text: full, style: baloo(10)), textDirection: TextDirection.ltr, maxLines: 1)..layout()).width + 36;
+                  final w = textWidth(full, baloo(10)) + 36;
                   return Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
                       child: Semantics(label: full, excludeSemantics: true, child: mini(w * .8 <= box.maxWidth ? full : '$nextBoss', gap: 4,
                           icon: KitImage(Art.ui('kit/map/node_boss'), width: 14, height: 14)))));

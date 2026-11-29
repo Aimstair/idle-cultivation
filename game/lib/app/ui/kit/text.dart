@@ -77,6 +77,14 @@ double labelColumnWidth(BuildContext context, List<String> labels, {double size 
   return w;
 }
 
+/// The one-line width of [text] in [style] (to choose between a one-line and a two-line layout).
+double textWidth(String text, TextStyle style) {
+  final tp = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, maxLines: 1)..layout();
+  final w = tp.width;
+  tp.dispose();
+  return w;
+}
+
 /// Outlined brush hanzi (the name plate's 林月, seals' glyphs with an outline).
 class BrushText extends StatelessWidget {
   final String text;
