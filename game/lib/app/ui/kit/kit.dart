@@ -24,6 +24,7 @@ export 'panels.dart';
 export 'plaque.dart';
 export 'rail.dart';
 export 'seals.dart';
+export 'shapes.dart';
 export 'slider.dart';
 export 'slots.dart';
 export 'sound.dart';

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pill Redesign</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+/* Proposal (2026-11-29): replace the stadium "pill" containers and buttons with one reusable,
+   in-style shape family. Three candidate families, A / B / C, each drawn for every role the
+   pills play today, then shown in context. Colours come from game/lib/app/ui/kit/tokens.dart. */
+:root{
+  --rose:#2A1008;--rose1:#5A2A16;--rose2:#3A190C;--rose3:#1A0804;--rim:#E8B657;--rimDim:#8A5A1E;
+  --gold1:#FFF6C8;--gold2:#FFD45A;--gold3:#D69A2A;--gold4:#9A5E14;--goldEdge:#FFE7A0;--goldDeep:#E8A030;
+  --lac1:#FF6A44;--lac2:#C21E10;--lac3:#5A0A04;--jade1:#C8FFE6;--jade2:#3FC79A;--jade3:#0E6A50;
+  --cream:#FFF3D6;--tan:#F2D9A8;--dim:#9A8A7A;--parch1:#FFF8E4;--parch2:#E9CF98;--ink:#3A1A0C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#1E1A2A;color:var(--cream);font-family:"Nunito",system-ui,sans-serif;font-weight:700}
+.st{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;color:#fff;line-height:1;white-space:nowrap;
+  text-shadow:1.4px 0 var(--rose),-1.4px 0 var(--rose),0 1.4px var(--rose),0 -1.4px var(--rose),1px 1px var(--rose),-1px 1px var(--rose),1px -1px var(--rose),-1px -1px var(--rose),0 2.5px 0 var(--rose)}
+.st.dk{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.brush{font-family:"Ma Shan Zheng",serif;font-weight:400}
+.lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+h1{font-family:"Baloo 2";font-weight:800;font-size:30px;margin:0 0 4px}
+h2{font-family:"Baloo 2";font-weight:800;font-size:21px;margin:34px 0 4px}
+p.note{margin:0 0 14px;color:#CFC3B2;font-size:14px;max-width:1000px;line-height:1.45}
+.page{padding:28px 32px 60px;max-width:1500px}
+img.ic{width:18px;height:18px;display:block}
+
+/* ===================== the matrix ===================== */
+table.mx{border-collapse:separate;border-spacing:0 0;width:100%;margin-top:10px}
+.mx th{font-family:"Baloo 2";font-weight:800;font-size:16px;text-align:left;padding:10px 14px;color:var(--gold2);border-bottom:1px solid #3A3248}
+.mx th small{display:block;font:700 12px "Nunito";color:#B8AC9C;margin-top:2px;letter-spacing:0}
+.mx td{padding:12px 14px;border-bottom:1px solid #2C2638;vertical-align:middle}
+.mx td.role{width:170px;font-size:13px;color:#CFC3B2}
+.mx td.role b{display:block;color:var(--cream);font-size:14px}
+.mx tr.bg td:not(.role){background:url("../../art/bg/battle/map01_far.svg") center/cover, #4A6A52}
+.mx tr.bg td{background-color:#3E5A48}
+.cell{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- current pill (for comparison) ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;height:var(--h,26px);padding:0 12px;border-radius:99px;
+  background:linear-gradient(var(--rose2),var(--rose3));border:1.5px solid var(--rim);box-shadow:0 0 0 1px var(--rose),0 2px 0 1px rgba(20,8,4,.5)}
+.pill.gold{background:linear-gradient(var(--goldEdge),var(--goldDeep))}.pill.jade{background:linear-gradient(#5FE0B4,var(--jade3))}
+.pill.red{background:linear-gradient(var(--lac1),var(--lac2))}
+
+/* ---------- shared: every family is 3 nested layers (outline, rim, face) ---------- */
+.k{display:inline-flex;position:relative;filter:drop-shadow(0 2px 0 rgba(20,8,4,.55));vertical-align:middle}
+.k>.o{display:flex;padding:1px;background:var(--rose);flex:1}
+.k>.o>.r{display:flex;padding:1.5px;background:linear-gradient(var(--goldEdge),var(--rim) 45%,var(--gold4));flex:1}
+.k>.o>.r>.f{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:var(--h,26px);padding:0 var(--px,11px);
+  background:linear-gradient(var(--rose1) -30%,var(--rose2) 35%,var(--rose3));position:relative;overflow:hidden}
+/* inner engraved line + top sheen */
+.k>.o>.r>.f::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 45%);pointer-events:none}
+/* fills */
+.k.gold>.o>.r>.f{background:linear-gradient(var(--gold1) -20%,var(--gold2) 30%,var(--goldDeep) 80%,var(--gold3))}
+.k.jade>.o>.r>.f{background:linear-gradient(#9AFFD8 -30%,#2FC49A 40%,var(--jade3))}
+.k.red>.o>.r>.f{background:linear-gradient(var(--lac1) -20%,var(--lac2) 55%,var(--lac3) 120%)}
+.k.off>.o>.r{background:#7A7066}.k.off>.o>.r>.f{background:linear-gradient(#8E8478,#5E564E)}
+.k.well>.o>.r{background:var(--rimDim)}.k.well>.o>.r>.f{background:rgba(26,8,4,.82)}
+/* button depth: a darker base under the face (pressable) */
+.k.btn{filter:drop-shadow(0 3px 0 #1A0804) drop-shadow(0 4px 2px rgba(0,0,0,.35))}
+.k.btn>.o>.r>.f{box-shadow:inset 0 -3px 0 rgba(60,20,4,.35)}
+.k.btn.gold>.o>.r>.f{box-shadow:inset 0 -3px 0 rgba(150,80,10,.45)}
+.k.btn.jade>.o>.r>.f{box-shadow:inset 0 -3px 0 rgba(4,60,40,.45)}
+.k.btn.red>.o>.r>.f{box-shadow:inset 0 -3px 0 rgba(70,6,2,.5)}
+
+/* ---------- A: Carved tablet (chamfered corners, like a jade token) ---------- */
+.A{--c:7px}
+.A>.o,.A>.o>.r,.A>.o>.r>.f{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.A>.o>.r{--c:6.4px}.A>.o>.r>.f{--c:5.6px}
+.A.sm{--c:5px}.A.sm>.o>.r{--c:4.5px}.A.sm>.o>.r>.f{--c:3.9px}
+.A.lg{--c:10px}.A.lg>.o>.r{--c:9.3px}.A.lg>.o>.r>.f{--c:8.4px}
+/* studs: small gold diamonds on the short ends of containers */
+.A.stud::before,.A.stud::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;z-index:2;
+  background:linear-gradient(135deg,var(--gold1),var(--gold3));border:1px solid var(--rose);transform:rotate(45deg)}
+.A.stud::before{left:-3px}.A.stud::after{right:-3px}
+
+/* ---------- B: Hanging plaque (square body + gold end caps, like the Hub banner rollers) ---------- */
+.B>.o,.B>.o>.r,.B>.o>.r>.f{border-radius:3px}
+.B>.o>.r>.f{border-radius:2px}
+.B{margin:0 5px}
+.B::before,.B::after{content:"";position:absolute;top:-3px;bottom:-3px;width:6px;z-index:2;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold4),var(--gold2) 45%,var(--goldEdge) 55%,var(--gold3));border:1px solid var(--rose)}
+.B::before{left:-4px}.B::after{right:-4px}
+.B.sm::before,.B.sm::after{width:5px;top:-2px;bottom:-2px}.B.sm::before{left:-3px}.B.sm::after{right:-3px}
+.B.lg::before,.B.lg::after{width:8px;top:-4px;bottom:-4px}.B.lg::before{left:-6px}.B.lg::after{right:-6px}
+.B.red::before,.B.red::after,.B.jade::before,.B.jade::after{background:linear-gradient(90deg,#4A1A08,#8A4A1E 45%,#B8783A 55%,#5A2A10)}
+
+/* ---------- C: Bracketed frame (square body + gold corner brackets, like the tutorial card) ---------- */
+.C>.o,.C>.o>.r,.C>.o>.r>.f{border-radius:2px}
+.C{margin:3px}
+.C>.o::before,.C>.o::after,.C::before,.C::after{content:"";position:absolute;width:7px;height:7px;z-index:2;border:2px solid var(--goldEdge);filter:drop-shadow(0 0 0 var(--rose)) drop-shadow(1px 1px 0 var(--rose))}
+.C::before{left:-3px;top:-3px;border-right:0;border-bottom:0}
+.C::after{right:-3px;top:-3px;border-left:0;border-bottom:0}
+.C>.o::before{left:-3px;bottom:-3px;border-right:0;border-top:0}
+.C>.o::after{right:-3px;bottom:-3px;border-left:0;border-top:0}
+.C>.o{position:static}
+
+/* sizes */
+.sm{--h:18px;--px:7px}.sm .st{font-size:11px}
+.md{--h:26px}.md .st{font-size:14px}
+.lg{--h:42px;--px:22px}.lg .st{font-size:19px}
+
+/* ===================== context mockups ===================== */
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:12px}
+.phone{position:relative;border-radius:22px;overflow:hidden;background:#15121E;box-shadow:0 0 0 6px #0B0910,0 0 0 7px #2B2636;padding:16px 14px 18px}
+.phone .hd{font-family:"Baloo 2";font-weight:800;font-size:18px;color:var(--gold2);margin-bottom:10px}
+.scene{border-radius:12px;padding:12px;position:relative}
+.scene.grove{background:linear-gradient(#9CC6A8,#5E8C6A 70%,#3C5A40)}
+.scene.hut{background:linear-gradient(#C9A974,#8E6A3E 60%,#4A2E18)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.panel{background:linear-gradient(var(--rose2),var(--rose3));border:1.5px solid var(--rim);border-radius:10px;box-shadow:0 0 0 1px var(--rose);padding:10px 12px;margin:10px 0;position:relative}
+.panel .t{font-family:"Baloo 2";font-weight:800;font-size:15px}
+.parch{background:linear-gradient(var(--parch1),var(--parch2));color:var(--ink);border-radius:8px;border:2px solid #B8863E;box-shadow:0 0 0 1.5px var(--rose);padding:12px 14px;margin:10px 0}
+.parch .t{font-family:"Baloo 2";font-weight:800;font-size:17px;margin:2px 0 4px}
+.parch .s{font-size:12.5px;line-height:1.35}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.offer .panel{text-align:center;margin:0}
+.offer .n{font-family:"Baloo 2";font-weight:800;font-size:14px;margin:4px 0 2px}
+.offer .d{font-size:11px;color:#E9D9C0;min-height:28px}
+.rail{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 2px}
+.medal{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#7A3A1E,#3A190C 60%,#1A0804);border:2px solid var(--rim);box-shadow:0 0 0 1.5px var(--rose);margin:4px auto 0}
+.cap{font-size:11px;color:#B8AC9C;text-align:center;margin-top:8px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.verdict div{background:#251F33;border:1px solid #3A3248;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:#D8CDBE}
+.verdict b{color:var(--gold2);font-family:"Baloo 2";font-size:16px}
+.rec{outline:2px solid var(--gold2);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Replacing the pill shape</h1>
+<p class="note" style="background:#2E2A18;border:1px solid #8A6A1E;border-radius:8px;padding:10px 14px;color:#FFE7A0"><b>Decided 2026-11-29:</b> <b>A · carved tablet for all buttons</b>; <b>B · hanging plaque for info containers, chips, tags and rewards</b>. Rewards show icon + number, never the word. Kit: <code>game/lib/app/ui/kit/shapes.dart</code> (TabletBox, PlaqueBox).</p>
+<p class="note">Today, small containers and buttons are "pills": capsules with fully rounded ends. They read as generic mobile UI, not as part of the rosewood, gold and lacquer world. Below are three in-style shape families. Each one covers every role the pills play now, uses the same colours as the rest of the game, and becomes <b>one reusable kit component</b> (container, chip, tag and button variants, three sizes) that every screen switches to. Pick one, or mix one part of one with another.</p>
+
+<table class="mx">
+<tr><th></th>
+<th>Today: pill<small>stadium capsule, for comparison</small></th>
+<th>A · Carved tablet<small>chamfered corners like a jade token; gold diamond studs on containers</small></th>
+<th>B · Hanging plaque<small>squared body with gold end caps, like the Hub banner's rollers</small></th>
+<th>C · Bracketed frame<small>squared body with gold corner brackets, like the tutorial card</small></th></tr>
+
+<!-- stat / info container -->
+<tr class="bg"><td class="role"><b>Info container</b>icon + value (rates, power, timers)</td>
+<td><div class="cell"><span class="pill md"><img class="ic" src="../../art/ui/hub/cur_stone.svg"><span class="st" style="font-size:14px">342/h</span></span></div></td>
+<td><div class="cell"><span class="k A md stud"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg"><span class="st">342/h</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k B md"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg"><span class="st">342/h</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k C md"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg"><span class="st">342/h</span></span></span></span></span></div></td></tr>
+
+<!-- chip -->
+<tr class="bg"><td class="role"><b>Chip</b>small labels: "MO 5", "Grove Z3", "Boss awaits"</td>
+<td><div class="cell"><span class="pill" style="--h:20px;padding:0 9px"><span class="st" style="font-size:12px">MO 5</span></span><span class="pill" style="--h:20px;padding:0 9px"><span class="st" style="font-size:12px">Grove Z3</span></span></div></td>
+<td><div class="cell"><span class="k A sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">MO 5</span></span></span></span></span><span class="k A sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k B sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">MO 5</span></span></span></span></span><span class="k B sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k C sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">MO 5</span></span></span></span></span><span class="k C sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span></div></td></tr>
+
+<!-- well tag -->
+<tr><td class="role"><b>Tag / reward</b>today: "3,000 Jade total"; new: icon + number, no word</td>
+<td><div class="cell"><span class="pill" style="--h:22px;background:rgba(26,8,4,.82);border-color:#8A5A1E"><span class="st" style="font-size:12px">3,000 Jade total</span></span></div></td>
+<td><div class="cell"><span class="k A sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">3,000</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k B sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">3,000</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k C sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">3,000</span></span></span></span></span></div></td></tr>
+
+<tr><td class="role"><b>Reward line</b>icons instead of words ("500x Jade" → icon ×500)</td><td><div class="cell"><span class="pill" style="--h:22px"><span class="st" style="font-size:12px">500x Jade</span></span><span class="pill" style="--h:22px"><span class="st" style="font-size:12px">1.2K Spirit Stones</span></span></div></td><td><div class="cell"><span class="k A sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×500</span></span></span></span></span><span class="k A sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×1.2K</span></span></span></span></span></div></td><td><div class="cell"><span class="k B sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×500</span></span></span></span></span><span class="k B sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×1.2K</span></span></span></span></span></div></td><td><div class="cell"><span class="k C sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×500</span></span></span></span></span><span class="k C sm well" style="--h:22px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_stone.svg" style="width:15px;height:15px"><span class="st" style="font-size:12px">×1.2K</span></span></span></span></span></div></td></tr>
+
+<!-- small inline buttons -->
+<tr><td class="role"><b>Small button</b>"Go!", "Gear", "Claim"</td>
+<td><div class="cell"><span class="pill red" style="--h:26px"><span class="st" style="font-size:14px">Go!</span></span><span class="pill jade" style="--h:26px"><span class="st" style="font-size:14px">Gear</span></span></div></td>
+<td><div class="cell"><span class="k A md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span><span class="k A md btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Gear</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k B md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span><span class="k B md btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Gear</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k C md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span><span class="k C md btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Gear</span></span></span></span></span></div></td></tr>
+
+<!-- big buttons -->
+<tr><td class="role"><b>Main buttons</b>confirm (jade), buy (gold), secondary (rosewood), disabled</td>
+<td><div class="cell"><span class="pill jade" style="--h:40px;padding:0 22px"><span class="st" style="font-size:18px">Got it</span></span><span class="pill gold" style="--h:40px;padding:0 22px"><span class="st" style="font-size:18px">$4.99</span></span></div></td>
+<td><div class="cell"><span class="k A lg btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span><span class="k A lg btn gold"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span><span class="k A lg btn"><span class="o"><span class="r"><span class="f"><span class="st">Restore</span></span></span></span></span><span class="k A lg btn off"><span class="o"><span class="r"><span class="f"><span class="st">Day 2</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k B lg btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span><span class="k B lg btn gold"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span><span class="k B lg btn"><span class="o"><span class="r"><span class="f"><span class="st">Restore</span></span></span></span></span><span class="k B lg btn off"><span class="o"><span class="r"><span class="f"><span class="st">Day 2</span></span></span></span></span></div></td>
+<td><div class="cell"><span class="k C lg btn jade"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span><span class="k C lg btn gold"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span><span class="k C lg btn"><span class="o"><span class="r"><span class="f"><span class="st">Restore</span></span></span></span></span><span class="k C lg btn off"><span class="o"><span class="r"><span class="f"><span class="st">Day 2</span></span></span></span></span></div></td></tr>
+</table>
+
+<h2>In context</h2>
+<p class="note">The same three families placed in situations from the real screens: the Battle zone header and rail chips, the Next Goal panel, a Shop offer, and a tutorial card.</p>
+
+<div class="ctx">
+<!-- ===== A ===== -->
+<div class="phone">
+ <div class="hd">A · Carved tablet</div>
+ <div class="scene grove">
+  <div class="row" style="justify-content:space-between">
+   <span class="k A md stud" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">Misty Bamboo Grove · 三 ▾</span></span></span></span></span>
+  </div>
+  <div class="row" style="justify-content:flex-end"><span class="k A sm gold" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st dk" style="font-size:12px">Boss awaits</span></span></span></span></span></div>
+ </div>
+ <div class="panel"><div class="row" style="margin:0;justify-content:space-between"><div><div class="lbl" style="color:#E9D9C0">Next goal</div><div class="t">Reach MO 5</div></div><span class="k A md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span></div></div>
+ <div class="offer">
+  <div class="panel"><div class="n">Remove Ads</div><div class="d">All ad rewards instantly.</div><span class="k A md btn gold" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span></div>
+  <div class="panel"><div class="n">Monthly Card</div><div class="d"><span class="k A sm well" style="--h:20px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:11px">3,000</span></span></span></span></span></div><span class="k A md btn gold" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99/mo</span></span></span></span></span></div>
+ </div>
+ <div class="parch"><div class="lbl" style="color:#7A5A44">No cap</div><div class="t">Max Qi never stops growing</div><div class="s">A big pool can pay for several breakthroughs in a row.</div><div class="row" style="justify-content:flex-end;margin-bottom:0"><span class="k A md btn jade" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span></div></div>
+ <div class="rail"><div><span class="k A sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span><div class="medal"></div></div><div><span class="k A sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">QC 1</span></span></span></span></span><div class="medal"></div></div></div>
+</div>
+
+<!-- ===== B ===== -->
+<div class="phone">
+ <div class="hd">B · Hanging plaque</div>
+ <div class="scene grove">
+  <div class="row"><span class="k B md" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">Misty Bamboo Grove · 三 ▾</span></span></span></span></span></div>
+  <div class="row" style="justify-content:flex-end"><span class="k B sm gold" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st dk" style="font-size:12px">Boss awaits</span></span></span></span></span></div>
+ </div>
+ <div class="panel"><div class="row" style="margin:0;justify-content:space-between"><div><div class="lbl" style="color:#E9D9C0">Next goal</div><div class="t">Reach MO 5</div></div><span class="k B md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span></div></div>
+ <div class="offer">
+  <div class="panel"><div class="n">Remove Ads</div><div class="d">All ad rewards instantly.</div><span class="k B md btn gold" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span></div>
+  <div class="panel"><div class="n">Monthly Card</div><div class="d"><span class="k B sm well" style="--h:20px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:11px">3,000</span></span></span></span></span></div><span class="k B md btn gold" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99/mo</span></span></span></span></span></div>
+ </div>
+ <div class="parch"><div class="lbl" style="color:#7A5A44">No cap</div><div class="t">Max Qi never stops growing</div><div class="s">A big pool can pay for several breakthroughs in a row.</div><div class="row" style="justify-content:flex-end;margin-bottom:0"><span class="k B md btn jade" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span></div></div>
+ <div class="rail"><div><span class="k B sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span><div class="medal"></div></div><div><span class="k B sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">QC 1</span></span></span></span></span><div class="medal"></div></div></div>
+</div>
+
+<!-- ===== C ===== -->
+<div class="phone">
+ <div class="hd">C · Bracketed frame</div>
+ <div class="scene grove">
+  <div class="row"><span class="k C md" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">Misty Bamboo Grove · 三 ▾</span></span></span></span></span></div>
+  <div class="row" style="justify-content:flex-end"><span class="k C sm gold" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st dk" style="font-size:12px">Boss awaits</span></span></span></span></span></div>
+ </div>
+ <div class="panel"><div class="row" style="margin:0;justify-content:space-between"><div><div class="lbl" style="color:#E9D9C0">Next goal</div><div class="t">Reach MO 5</div></div><span class="k C md btn red"><span class="o"><span class="r"><span class="f"><span class="st">Go!</span></span></span></span></span></div></div>
+ <div class="offer">
+  <div class="panel"><div class="n">Remove Ads</div><div class="d">All ad rewards instantly.</div><span class="k C md btn gold" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99</span></span></span></span></span></div>
+  <div class="panel"><div class="n">Monthly Card</div><div class="d"><span class="k C sm well" style="--h:20px"><span class="o"><span class="r"><span class="f"><img class="ic" src="../../art/ui/hub/cur_jade.svg" style="width:15px;height:15px"><span class="st" style="font-size:11px">3,000</span></span></span></span></span></div><span class="k C md btn gold" style="--px:14px"><span class="o"><span class="r"><span class="f"><span class="st">$4.99/mo</span></span></span></span></span></div>
+ </div>
+ <div class="parch"><div class="lbl" style="color:#7A5A44">No cap</div><div class="t">Max Qi never stops growing</div><div class="s">A big pool can pay for several breakthroughs in a row.</div><div class="row" style="justify-content:flex-end;margin-bottom:0"><span class="k C md btn jade" style="--px:18px"><span class="o"><span class="r"><span class="f"><span class="st">Got it</span></span></span></span></span></div></div>
+ <div class="rail"><div><span class="k C sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">Grove Z3</span></span></span></span></span><div class="medal"></div></div><div><span class="k C sm" style="--h:20px"><span class="o"><span class="r"><span class="f"><span class="st" style="font-size:12px">QC 1</span></span></span></span></span><div class="medal"></div></div></div>
+</div>
+</div>
+
+<h2>Trade-offs</h2>
+<div class="verdict">
+<div><b>A · Carved tablet (recommended)</b><br>Clearly not a pill even at the smallest size; the cut corners read as carved jade or wood tokens and match the seals and square medallion frames. Works for every role with one shape. The diamond studs mark info containers apart from buttons.</div>
+<div><b>B · Hanging plaque</b><br>The most "on theme": it echoes the Hub banner's rollers and the header ribbons. The end caps take extra width (about 10 px per item), which is tight in rows of chips and on narrow buttons, and they look busy when many sit side by side.</div>
+<div><b>C · Bracketed frame</b><br>Elegant on large buttons and cards, matching the tutorial and panel corners. At chip size the brackets get too small to read and the shape turns back into a plain box; four brackets on every small item is visually noisy.</div>
+</div>
+<p class="note" style="margin-top:16px"><b>Icons over words</b> (your rule): every reward, cost and currency inside these shapes shows the item or currency icon plus the number ("×500" with the Jade icon), never the word. The redesign applies this everywhere it touches; words stay only where there is no icon (names, instructions).</p>
+<p class="note">What stays as it is: round medallions (combat arts, activity tiles, back and close buttons), square seals, tab shapes, the brush-stroke Continue bar on the breakthrough screen, ribbons like "Best Value!" and "Never returns", and the panels and cards themselves. Those are already in style; only the capsule-shaped containers and buttons change.</p>
+</div>
+</body>
+</html>
