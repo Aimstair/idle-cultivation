@@ -284,7 +284,8 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             ColorFiltered(colorFilter: grayBright(.5, .75), child: Seal(from, size: 46)),
             const SizedBox(width: 12),
-            Text('➜', style: nunito(22, color: K.goldRim.withValues(alpha: .85))),
+            // a drawn arrow: '➜' is not in the Nunito subset (drew as an empty box)
+            Glyph(Glyphs.arrowRight, size: 22, color: K.goldRim.withValues(alpha: .85)),
             const SizedBox(width: 12),
             _glowSeal(to, hot ? .5 : 1.6),
           ]),

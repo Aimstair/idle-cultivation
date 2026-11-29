@@ -130,16 +130,19 @@ class _F60RoutineState extends State<F60Routine> {
                 child: toggleArt(def.loop, width: 58, height: 30),
               ),
               const SizedBox(width: 10),
-              Shrink(Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              // the label and the upkeep chip share the row half and half, each shrinking only to its own half
+              // (the chip took its full width first and the label drew at 6 px in es)
+              Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 St.thin(t.lfRepeatFrom1, size: 13),
-                const SizedBox(height: 1),
+                const SizedBox(height: 2),
                 Text(def.loop ? t.lfLoopOn : t.lfLoopOff, style: nunito(10.5, color: K.dim, height: 1.1)),
-              ]), flex: 3),
-              const Spacer(),
-              _chip(Text.rich(TextSpan(children: [
+              ])))),
+              const SizedBox(width: 8),
+              Shrink(alignment: Alignment.centerRight, _chip(Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.lfUpkeepPerLoop} · '),
                 TextSpan(text: _upkeep(t, def), style: const TextStyle(color: K.jade1)),
-              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), height: 24, padding: const EdgeInsets.symmetric(horizontal: 5)),
+              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), height: 24, padding: const EdgeInsets.symmetric(horizontal: 5))),
             ])),
             // reads as
             Positioned(left: 12, top: 578, width: 366, height: 86, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
@@ -302,7 +305,9 @@ class _F60RoutineState extends State<F60Routine> {
         child: Text('${i + 1}', style: baloo(13, color: K.rose, height: 1)),
       )),
       Positioned(left: 70, top: -1.7, child: St(_actName(t, act), size: 15, color: color)),
-      Positioned(left: 70, top: 17, child: _locationPill(t, def, st, act)),
+      // stops 8 px short of the reorder handle (a long ground name ran under it)
+      Positioned(left: 70, right: 44, top: 17, child: Align(alignment: Alignment.centerLeft, heightFactor: 1,
+          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: _locationPill(t, def, st, act)))),
       // ends 8 px before the card's inner edge; the hint shrinks rather than run off it ("= ngưỡng rút lui")
       Positioned(left: 70, right: 8, top: 43, child: Row(children: [
         Text((st.until == 'minutes' ? t.lfFor : t.lfUntil).toUpperCase(), style: lbl(color: K.dim)),

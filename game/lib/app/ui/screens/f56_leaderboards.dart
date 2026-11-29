@@ -209,12 +209,12 @@ class _F56State extends State<F56Leaderboards> {
           Positioned(left: 0, top: 188, width: 390, height: 232, child: Stack(clipBehavior: Clip.none, children: [
             Positioned(left: 125, top: -10, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 3),
                 child: const RadialGlow(width: 140, height: 140, colors: [Color(0xB3FFE08A), Color(0x00FFE08A)]))))),
-            _block(58, 186, 44, 's', '2'),
-            _block(147, 170, 60, 'g', '1'),
-            _block(236, 196, 34, 'b', '3'),
-            if (top3.length > 1) _pod(t, top3[1], 60, 52, 92, 58, 'ach_silver', 96, -2, -19),
+            _block(58, 190, 40, 's', '2'), // 4 px lower than the board: the names above keep clear of the steps
+            _block(147, 176, 54, 'g', '1'),
+            _block(236, 202, 28, 'b', '3'),
+            if (top3.length > 1) _pod(t, top3[1], 60, 50, 92, 58, 'ach_silver', 96, -2, -19),
             if (top3.isNotEmpty) _pod(t, top3[0], 147, 18, 96, 70, 'ach_gold', 116, -10, -23, first: true),
-            if (top3.length > 2) _pod(t, top3[2], 238, 66, 92, 58, 'ach_bronze', 96, -2, -19),
+            if (top3.length > 2) _pod(t, top3[2], 238, 62, 92, 58, 'ach_bronze', 96, -2, -19),
           ])),
           // ranks 4-8; the rest of the top 50 scrolls under them
           Positioned(left: 12, top: 428, width: 366, height: 296, child: ClipRect(child: ListView.builder(
