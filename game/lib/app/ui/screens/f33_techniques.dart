@@ -161,8 +161,8 @@ class _F33TechniquesState extends State<F33Techniques> {
         KitPill(height: 22, children: [Text(_tab == 0 ? t.chLearnedOf('${s.knownArts.length}', '$artsInGame')
             : t.chLearnedOf('${s.knownMethods.length}', '$methodsInGame'), style: baloo(10.5, color: K.cream))]),
       ])),
-      // the manual library
-      Positioned(left: 10, right: 10, top: _libTop, height: _cardTop - charBoxGap - _libTop, child: Semantics(label: t.chLibraryLabel, child: KitWindow(
+      // the manual library (fills down to the frame when no manual is selected, so no empty band is left under it)
+      Positioned(left: 10, right: 10, top: _libTop, height: (sel == null ? charFramedBottom : _cardTop - charBoxGap) - _libTop, child: Semantics(label: t.chLibraryLabel, child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -4), child: SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
           clipBehavior: Clip.hardEdge, // the v1.0 library (26 manuals) scrolls: keep its rows and labels inside the window
@@ -450,10 +450,10 @@ class _F33TechniquesState extends State<F33Techniques> {
         child: SizedBox(width: 64, height: 64, child: Stack(clipBehavior: Clip.none, children: [
           GearSlot(size: 64, rarity: SlotRarity.mortal, icon: icon, dimIcon: true, locked: true, lockLeft: 11, lockSize: 22),
           // as wide as a grid column less a 4 px gap: neighbouring boss names ran into each other ("Sword Saints D2Kraken Matriarch");
-          // a long name takes a second line (the rows leave room for it) before it shrinks
+          // a long name takes a second line (the rows leave room for it); a third ("Manual Fragments (Maps 1–3)") shrinks the label to fit
           Positioned(left: -7, right: -7, top: 64 + charLabelGap, child: Center(child: SizedBox(width: 78, height: _labelH,
               child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: SizedBox(width: 78,
-                  child: Text(source, maxLines: 2, textAlign: TextAlign.center,
+                  child: Text(source, maxLines: 3, textAlign: TextAlign.center,
                       style: baloo(9.5, color: K.muted, height: 1.0).copyWith(shadows: KOutline.thin))))))),
         ])),
       );
