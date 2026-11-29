@@ -52,10 +52,13 @@ Widget glowImage(String path, Rect r, Color glow, double radius, {ColorFilter? f
 
 /// The hero (a [HeroLook]) where the board drew the official sprite [ref] in [refBox] (the board's
 /// untrimmed box): the realm robe's sprite on the same feet line, in the worn dye, with its glow.
-({HeroLook look, Rect box}) placeHero(GameController g, String pose, Rect refBox, {String? refPose}) {
+/// With [centreX] the body axis (kit/hero_image.dart heroAxis) sits on that x whatever the robe: the
+/// Hub and Train centre the cultivator on the screen's centre line (user, 2026-11-29).
+({HeroLook look, Rect box}) placeHero(GameController g, String pose, Rect refBox, {String? refPose, double? centreX}) {
   final look = heroLook(g.sim, pose);
   final ref = boardSprite(g.state.female, refPose ?? pose);
-  return (look: look, box: heroFit(look.sprite, ref, heroRect(ref, refBox)));
+  final box = heroFit(look.sprite, ref, heroRect(ref, refBox));
+  return (look: look, box: centreX == null ? box : centreHeroOnAxis(look.sprite, box, centreX));
 }
 
 Widget heroGlow(HeroLook look, Rect r, Color glow, double radius, {ColorFilter? filter}) =>
@@ -176,8 +179,9 @@ class _HeroTapState extends State<HeroTap> with SingleTickerProviderStateMixin {
       );
 }
 
-/// The Hub top bar (F01/F02 share it).
-List<Widget> topBar(BuildContext context, GameController g, PlayVm vm) {
+/// The Hub top bar (F01/F02 share it). The Hub passes [menu] false: its Menu fan is a side-rail icon
+/// (f01_hub.dart); Train has no rails and keeps the fan in the row.
+List<Widget> topBar(BuildContext context, GameController g, PlayVm vm, {bool menu = true}) {
   final t = vm.t;
   return hubTopBar(
     TopBarData(portrait: vm.portrait, nameHanzi: vm.nameHanzi, name: vm.name, realm: vm.realm, realmSeal: vm.realmSeal,
@@ -189,6 +193,7 @@ List<Widget> topBar(BuildContext context, GameController g, PlayVm vm) {
     menuLabel: t.menu,
     buyJadeLabel: t.buyJade,
     profileLabel: t.profileOpen(vm.name, vm.realm),
+    menu: menu,
   );
 }
 

@@ -24,8 +24,9 @@ class F02Train extends StatelessWidget {
     final t = L10n.of(context);
     final vm = PlayVm(g, t);
     final ground = vm.trainGround;
-    // the training pose in the realm robe and worn dye (vm/hero_look.dart), where the board stands the hero
-    final (look: hero, box: heroBox) = placeHero(g, 'train', const Rect.fromLTWH(90, 178, 210, 315), refPose: 'stand');
+    // the training pose in the realm robe and worn dye (vm/hero_look.dart), where the board stands the hero,
+    // its body on the screen's centre line (the board's box sat 6 px left of it)
+    final (look: hero, box: heroBox) = placeHero(g, 'train', const Rect.fromLTWH(90, 178, 210, 315), refPose: 'stand', centreX: 195);
     final cur = vm.stage(vm.bodyStage);
     final heroW = Stack(clipBehavior: Clip.none, children: [
       Positioned.fromRect(rect: heroBox, child: Semantics(

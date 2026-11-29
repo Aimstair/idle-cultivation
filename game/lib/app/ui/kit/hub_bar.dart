@@ -1,8 +1,12 @@
 // The Hub top bar (F01/F02, 14-UI-Tutorial §1.2): the profile scroll plate (portrait window, brush +
-// English name, realm, the realm seal hanging off its corner; no progress bar), the Spirit Stone and
-// Jade bars, and the Menu fan. Board geometry: plate at (2, 3) 214 x 72, bars at (222, 8) and
-// (222, 40) 108 x 26, Menu at (332, 0) 56 x 70; on phones the bar sits 9 px lower and 12 px in from
-// each side (rounded display corners and the cover crop), so the bars are 96 wide (hubTopBar).
+// English name, realm, the realm seal hanging off its corner; no progress bar) and the Spirit Stone and
+// Jade bars. Board geometry: plate at (2, 3) 214 x 72, bars at (222, 8) and (222, 40) 108 x 26, Menu at
+// (332, 0) 56 x 70; on phones the bar sits 9 px lower and 12 px in from each side (rounded display
+// corners and the cover crop).
+// The Hub (user, 2026-11-29; supersedes the F01 board): the Menu fan left the top row for the right
+// side rail, and the row is spaced evenly: 14 px from the screen's left edge to the plate, 14 px from
+// the plate to the coins, 14 px from the Jade "+" to the right edge; the coins 4 px apart. Train keeps
+// the fan at the row's end (it has no side rails), with the narrower 96 px bars.
 
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
@@ -174,13 +178,28 @@ class TopBarData {
       required this.stones, required this.jade, this.stonesN, this.jadeN, this.frame});
 }
 
+/// The top bar's rows: the bars 36 px apart, so the two hanging coins (32 px) never touch.
+const double _stonesTop = 16, _jadeTop = 52;
+
+/// The even gaps of the Menu-less row, measured on the painted edges: 14 px from the screen's left edge
+/// to the plate (box at x 14), 14 px from the plate's right roller (painted to x 219 of its 214 px box)
+/// to the Jade coin's rim (painted 2 px inside its box, which hangs 13 px left of the bar), and 14 px
+/// from the Jade "+" (its box ends 6 px past the bar) to the screen's right edge.
+const double _edge = 14, _gap = 14, _platePainted = 205, _coinRim = 11;
+
 /// The whole Hub top bar, positioned for a 390-wide Stack. Returns a list of Positioned children.
+/// With [menu] (Train) the fan closes the row; without it (Hub: the fan is a side-rail icon) the bars
+/// widen to keep the gaps even.
 List<Widget> hubTopBar(TopBarData d, {VoidCallback? onProfile, VoidCallback? onJade, VoidCallback? onMenu,
-    required String menuLabel, required String buyJadeLabel, required String profileLabel}) => [
-      Positioned(left: 14, top: 12, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
-          realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel, frame: d.frame)),
-      Positioned(left: 228, top: 17, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN, width: 96)),
-      Positioned(left: 228, top: 49, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade,
-          plusLabel: buyJadeLabel, width: 96)),
-      Positioned(left: 322, top: 9, child: MenuButton(label: menuLabel, onTap: onMenu)),
-    ];
+    required String menuLabel, required String buyJadeLabel, required String profileLabel, bool menu = true}) {
+  final left = menu ? 228.0 : _edge + _platePainted + _gap + _coinRim; // 244
+  final width = menu ? 96.0 : 390 - _edge - 6 - left; // 126
+  return [
+    Positioned(left: _edge, top: 12, child: ProfilePlate(portrait: d.portrait, nameHanzi: d.nameHanzi, name: d.name, realm: d.realm,
+        realmSeal: d.realmSeal, onTap: onProfile, semantics: profileLabel, frame: d.frame)),
+    Positioned(left: left, top: _stonesTop, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), value: d.stones, amount: d.stonesN, width: width)),
+    Positioned(left: left, top: _jadeTop, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), value: d.jade, amount: d.jadeN, whole: true, onPlus: onJade,
+        plusLabel: buyJadeLabel, width: width)),
+    if (menu) Positioned(left: 322, top: 9, child: MenuButton(label: menuLabel, onTap: onMenu)),
+  ];
+}

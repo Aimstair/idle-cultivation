@@ -19,13 +19,25 @@ class F01Hub extends StatelessWidget {
   final GameController g;
   const F01Hub(this.g, {super.key});
 
+  /// The side rails (both sides): 12 px from the screen edge, the first icon at y 90, one 76 px step.
+  static const railEdge = 12.0, railTop = 90.0, railStep = 76.0;
+  /// The room above an icon with a ribbon tag on top (Shop's FREE, Event's timer chip) and above the
+  /// Starter box's tilted "Best Value!" tag.
+  static const _tag = 8.0, _tagTilted = 14.0;
+
+  /// The Qi gauge: x 286-310 (its well 289-307), from y 240 (the drop on top from y 218) to y 346; the
+  /// reading right-aligned to x 310 from y 180.
+  static const _qiLeft = 286.0, _qiRight = 310.0, _qiTop = 240.0, _qiBottom = 346.0, _qiReadTop = 180.0;
+
   @override
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     final vm = PlayVm(g, t);
     final ground = vm.meditateGround;
-    // the realm robe in the worn dye (vm/hero_look.dart), on the board's feet line
-    final (look: hero, box: heroBox) = placeHero(g, 'meditate', const Rect.fromLTWH(70, 208, 250, 344));
+    // the realm robe in the worn dye (vm/hero_look.dart), on the board's feet line, its body (the lotus)
+    // on the screen's centre line x 195 whatever the robe (user, 2026-11-29: the sprites' boxes are
+    // uneven, kit/hero_image.dart heroAxis)
+    final (look: hero, box: heroBox) = placeHero(g, 'meditate', const Rect.fromLTWH(70, 208, 250, 344), centreX: 195);
     // the cultivator, built once so the bob below only moves it: tap = one second of the Qi rate; a tap
     // squashes softly and sends a gold qi ring from the dantian (the core glow at 195, 402)
     final heroW = Semantics(
@@ -98,33 +110,39 @@ class F01Hub extends StatelessWidget {
         }))),
 
         // the launch event's lanterns hanging from the Next Goal sign (decoration, only while the event runs;
-        // their cords clear the tap hint in every language; not while the wider way-back chip sits there)
-        if (vm.eventLanterns && !PlayView.recovering(g.state)) const Positioned.fill(child: HubLanterns()),
+        // not while the first-use tap hint or the wider way-back chip sits under the sign)
+        if (vm.eventLanterns && !vm.showTapHint && !PlayView.recovering(g.state)) const Positioned.fill(child: HubLanterns()),
 
         // ===== UI kit: top bar
-        ...topBar(context, g, vm),
+        ...topBar(context, g, vm, menu: false), // the Menu fan is the right rail's first icon
         // status row: active buffs (the sheet lists them all) and injuries
         ...statusRow(context, g),
 
-        // next goal bubble
-        Positioned(left: 98, top: 92, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps
+        // next goal bubble, centred between the rails (11 px clear of each)
+        Positioned(left: 87, top: 92, child: GestureDetector(onTap: () => _open('/quests?tab=path'), child: _GoalBubble(vm.goal, t))), // the bubble opens the Path tab, Go! jumps
 
-        // side rails (14-UI-Tutorial §1.3): icons appear as their systems unlock (00-Registry §1), stacked
-        // at the board's pitch; Pets shows locked until NS 1; the M2 systems (Mail, Event, Ranks) stand as
-        // on the board. None during the first tutorial steps (F64 board).
-        if (vm.railsShown) ..._rails(context, vm, t),
+        // side rails (14-UI-Tutorial §1.3): icons appear as their systems unlock (00-Registry §1); Pets shows
+        // locked until NS 1; the M2 systems (Mail, Event, Ranks) stand as on the board. During the first
+        // tutorial steps (F64 board) only the Menu fan shows (it was in the top bar, always reachable).
+        ..._rails(context, vm, t),
 
-        // Qi gauge: current / max, no HP pillar on the Hub, no cap, no cost hint
-        Positioned(left: 290, top: 296, child: PoolPillar(current: vm.qi, max: vm.qiMax, qi: true, width: 24, height: 206, glow: true,
-            semantics: t.qiGaugeLabel(fmtNum(vm.qi), fmtNum(vm.qiMax)))),
-        Positioned(left: 262, top: 506, width: 80, child: IgnorePointer(child: Column(children: [
-          CountUp(vm.qi, format: fmtNum, build: (s) => St(s, size: 14, color: K.qiText, align: TextAlign.center)),
+        // Qi gauge: current / max, no HP pillar on the Hub, no cap, no cost hint. With the cultivator centred
+        // and the right rail mirroring the left (user, 2026-11-29) the gauge stands where the body is narrow,
+        // beside the head and shoulders (the robe and the lotus reach x 320 lower down): its well (x 289-307)
+        // stays 4 px clear of every robe's outline down to y 346 and the rail starts at x 314. The reading
+        // sits on top, right-aligned to the gauge, under the Next Goal sign.
+        Positioned(left: _qiLeft, top: _qiTop, child: PoolPillar(current: vm.qi, max: vm.qiMax, qi: true, width: 24, height: _qiBottom - _qiTop,
+            glow: true, semantics: t.qiGaugeLabel(fmtNum(vm.qi), fmtNum(vm.qiMax)))),
+        Positioned(right: 390 - _qiRight, top: _qiReadTop, child: IgnorePointer(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          CountUp(vm.qi, format: fmtNum, build: (s) => St(s, size: 14, color: K.qiText, align: TextAlign.right)),
           const SizedBox(height: 3),
-          St.thin(t.poolOfMax(fmtNum(vm.qiMax)), size: 11, color: K.qi1, align: TextAlign.center),
+          St.thin(t.poolOfMax(fmtNum(vm.qiMax)), size: 11, color: K.qi1, align: TextAlign.right),
         ]))),
 
         // tap hint (first use) and the "+N" floats
-        if (vm.showTapHint && !PlayView.recovering(g.state)) Positioned(left: 0, right: 0, top: 180, child: Center(child: TapHint(t.tapToGatherQi))),
+        // centred over the head; a long one (Indonesian) moves left to keep clear of the Qi reading
+        if (vm.showTapHint && !PlayView.recovering(g.state))
+          Positioned(left: 0, right: 0, top: 180, height: 26, child: CustomSingleChildLayout(delegate: const _HintLayout(), child: FittedBox(fit: BoxFit.scaleDown, child: TapHint(t.tapToGatherQi)))),
         // a Mortal Body's retreat rests here: back to battle at the resume point (recovery_chip.dart)
         recoveryChip(g, context, top: 174),
         Positioned.fill(child: TapFloatLayer(floats: [for (final f in g.tapFloats) if (f.kind == 'qi') f], origin: const Offset(228, 372),
@@ -163,6 +181,10 @@ class F01Hub extends StatelessWidget {
     );
   }
 
+  /// The two side rails mirror each other (user, 2026-11-29; supersedes the board's 84 px right pitch
+  /// and x 312): 12 px from each screen edge (left 12, right 314), one 76 px step, and an icon carrying a
+  /// ribbon tag on top (Shop's FREE, Event's timer, Starter's Best Value) gets the tag's room above it so
+  /// the tag never touches the label over it.
   List<Widget> _rails(BuildContext context, PlayVm vm, L10n t) {
     final left = <(Widget, double)>[
       if (vm.mapRail) (RailIcon(icon: Art.ui('hub/map'), label: t.railMap, onTap: () {
@@ -178,30 +200,34 @@ class F01Hub extends StatelessWidget {
           : RailIcon(icon: Art.ui('hub/pets'), label: vm.petsAt, locked: true, semantics: t.lockedUntil(t.railPets, vm.petsAt),
               onTap: () => g.audio.sfx('ui_error')), 0),
       (RailIcon(icon: Art.ui('hub/mail'), label: t.railMail, badge: vm.mailBadge, onTap: () => _open('/mail')), 0),
-      // the Starter gift box sits 14 px lower for its "Best Value!" tag
+      // the Starter gift box's tilted "Best Value!" tag
       if (vm.starterOffer) (RailIcon(icon: Art.ui('hub/starter'), label: t.railStarter, bestValueTag: t.tagBestValue,
-          motion: RailMotion.wobble, onTap: () => openStarterOffer(g)), 14),
+          motion: RailMotion.wobble, onTap: () => openStarterOffer(g)), _tagTilted),
     ];
-    // right rail: 84 px pitch so a status tag never touches the label above
-    final right = <Widget>[
-      if (vm.questsRail) RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge, onTap: () => _open('/quests')),
-      RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null, onTap: () => openShop(g)),
-      RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway, onTap: () {
+    // Menu first: the top-right corner, where the fan stood in the top bar and where a menu is looked for,
+    // and it never moves as the other icons unlock below it
+    final right = <(Widget, double)>[
+      (RailIcon(icon: Art.ui('hub/menu'), label: t.menu, onTap: () => openMenu(g)), 0),
+      if (vm.questsRail) (RailIcon(icon: Art.ui('hub/quests'), label: t.railQuests, badge: vm.questsBadge, onTap: () => _open('/quests')), 0),
+      (RailIcon(icon: Art.ui('hub/shop'), label: t.railShop, freeTag: vm.shopFree ? t.tagFree : null, onTap: () => openShop(g)),
+          vm.shopFree ? _tag : 0),
+      (RailIcon(icon: Art.ui('hub/event'), label: t.railEvent, chip: vm.eventChip, motion: RailMotion.sway, onTap: () {
         g.audio.sfx('ui_tap');
         g.router?.push('/event');
-      }),
-      if (vm.rebirthRail) RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth')),
-      RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => _open('/ranks')),
+      }), vm.eventChip != null ? _tag : 0),
+      if (vm.rebirthRail) (RailIcon(icon: Art.ui('hub/rebirth'), label: t.railRebirth, onTap: () => g.router?.push('/rebirth')), 0),
+      (RailIcon(icon: Art.ui('hub/ranks'), label: t.railRanks, onTap: () => _open('/ranks')), 0),
     ];
+    // during the first tutorial steps (F64 board) only the Menu fan shows
+    final shown = vm.railsShown ? [(railEdge, left), (390 - railEdge - 64, right)] : [(390 - railEdge - 64, right.sublist(0, 1))];
     final out = <Widget>[];
-    var y = 90.0;
-    for (final (w, extra) in left) {
-      y += extra;
-      out.add(Positioned(left: 12, top: y, child: w));
-      y += 76;
-    }
-    for (var i = 0; i < right.length; i++) {
-      out.add(Positioned(left: 312, top: 90 + 84.0 * i, child: right[i]));
+    for (final (x, rail) in shown) {
+      var y = railTop;
+      for (final (w, extra) in rail) {
+        y += extra;
+        out.add(Positioned(left: x, top: y, child: w));
+        y += railStep;
+      }
     }
     return out;
   }
@@ -259,3 +285,22 @@ class _GoalBubble extends StatelessWidget {
       );
 }
 
+
+/// Places the first-use tap hint centred on the cultivator (x 195), or further left when it is long, so
+/// it ends 10 px before the Qi reading (a six-character reading starts at x 263), never past the left
+/// rail (x 88 at least); a hint longer than that room shrinks to fit.
+class _HintLayout extends SingleChildLayoutDelegate {
+  const _HintLayout();
+  static const _maxRight = 253.0, _minLeft = 88.0;
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => c.loosen().copyWith(maxWidth: _maxRight - _minLeft);
+  @override
+  Offset getPositionForChild(Size size, Size child) {
+    final centred = size.width / 2 - child.width / 2;
+    final x = centred + child.width <= _maxRight ? centred : (_maxRight - child.width).clamp(_minLeft, centred);
+    return Offset(x, 0);
+  }
+
+  @override
+  bool shouldRelayout(_HintLayout old) => false;
+}
