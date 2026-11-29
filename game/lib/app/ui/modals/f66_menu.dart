@@ -9,6 +9,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
+import '../../../core/model.dart' show Activity;
 import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
@@ -45,6 +46,7 @@ class F66Menu extends StatelessWidget {
     final t = L10n.of(context);
     final vm = PlayVm(g, t);
     final s = g.state;
+    final fromRail = s.activity != Activity.train; // opened from the Hub's rail, not Train's top bar
     final pavOpen = g.sim.isUnlocked('sword_pavilion');
     final pavLeft = Duration(milliseconds: g.sim.pavilionNextRefreshMs - g.sim.clock());
     /// A sheet over the Hub (info_sheets.dart), the menu closing under it.
@@ -71,12 +73,19 @@ class F66Menu extends StatelessWidget {
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: _close, child: const Bleed(child: ColoredBox(color: Color(0xB3100608))))), // the whole phone (kit/bleed.dart)
       // the fan that opened this, lit above the dim
-      Positioned(left: 316, top: 3, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
-          child: const RadialGlow(width: 70, height: 70, colors: [Color(0xE6FFE08A), Color(0x00FFE08A)]))))),
-      Positioned(left: 322, top: 9, child: MenuButton(label: t.menu, onTap: _close)),
+      // on the Hub the fan is the right rail's first icon (x 314, y 90); on Train it is still in the top bar
+      if (fromRail) ...[
+        Positioned(left: 311, top: 87, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
+            child: const RadialGlow(width: 70, height: 70, colors: [Color(0xE6FFE08A), Color(0x00FFE08A)]))))),
+        Positioned(left: 314, top: 90, child: RailIcon(icon: Art.ui('hub/menu'), label: t.menu, onTap: _close)),
+      ] else ...[
+        Positioned(left: 316, top: 3, child: IgnorePointer(child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
+            child: const RadialGlow(width: 70, height: 70, colors: [Color(0xE6FFE08A), Color(0x00FFE08A)]))))),
+        Positioned(left: 322, top: 9, child: MenuButton(label: t.menu, onTap: _close)),
+      ],
 
-      Positioned(left: 14, top: 85, width: 362, height: 556, child: Semantics(label: t.menu, child: Stack(clipBehavior: Clip.none, children: [
-        Positioned(right: 16, top: -14, child: CustomPaint(size: const Size(24, 14), painter: _Pointer())),
+      Positioned(left: 14, top: fromRail ? 180 : 85, width: 362, height: 556, child: Semantics(label: t.menu, child: Stack(clipBehavior: Clip.none, children: [
+        Positioned(right: 18, top: -14, child: CustomPaint(size: const Size(24, 14), painter: _Pointer())),
         Positioned.fill(child: KitWindow(width: 362, height: 556, child: const SizedBox())),
         // the close and the seal stay 12 px inside the screen (rounded display corners)
         Positioned(right: -2, top: -10, child: RoundButton(RoundKind.close, onTap: _close, semantics: t.mClose)),
