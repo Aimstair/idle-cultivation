@@ -71,7 +71,7 @@ class F06RealmUp extends StatelessWidget {
     }
     final essence = (d['essence'] as num?)?.toInt() ?? 0, jade = (d['jade'] as num?)?.toInt() ?? 0;
     // the new realm's robe (vm/hero_look.dart) where the board shows the Golden Core robe
-    final (look: hero, box: heroBox) = modalHero(g.sim, 'stand', const Rect.fromLTWH(77, 112, 236, 354), refPose: body ? 'stand' : 'golden_core');
+    final (look: hero, box: heroBox) = modalHero(g.sim, 'stand', const Rect.fromLTWH(82, 106, 226, 340) /* a little smaller than the board's 236 x 354: room for the lines below */, refPose: body ? 'stand' : 'golden_core');
 
     return SizedBox(
       width: 390,
@@ -127,7 +127,7 @@ class F06RealmUp extends StatelessWidget {
         ])))),
 
         // title
-        Positioned(left: 0, right: 0, top: 474, child: Column(children: [
+        Positioned(left: 0, right: 0, top: 462, child: Column(children: [
           Text((body ? t.ruBodyReached : t.ruRealmReached).toUpperCase(), style: lbl(color: K.goldEdge).copyWith(letterSpacing: 2,
               shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])),
           const SizedBox(height: 4),
@@ -138,11 +138,11 @@ class F06RealmUp extends StatelessWidget {
         ])),
 
         // stat jumps
-        Positioned(left: 8, right: 8, top: 548, child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Positioned(left: 8, right: 8, top: 540, child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           for (final (i, c) in chips.indexed) ...[if (i > 0) const SizedBox(width: 6), _statChip(c.$1, c.$2, c.$3)],
         ]))),
         if (essence > 0 || jade > 0)
-          Positioned(left: 0, right: 0, top: 582, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Positioned(left: 0, right: 0, top: 574, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             Shrink(Text(t.ruTribRewards, style: nunito(11.5, color: K.muted, height: 1.25)), alignment: Alignment.centerRight),
             // reward plaques: the item / currency icon + the count, no word (icons over words)
             if (essence > 0) ...[const SizedBox(width: 6), _reward('items/materials/thunder_essence', essence)],
@@ -158,7 +158,7 @@ class F06RealmUp extends StatelessWidget {
 
         // memory fragment (this block sits 8 px above the board: off the bottom edge on phones)
         if (fragment != null)
-          Positioned(left: 22, top: 708, child: Pressable(
+          Positioned(left: 22, top: 716, child: Pressable(
             sink: 0,
             onTap: () {
               closeModal(g, e);
@@ -166,7 +166,7 @@ class F06RealmUp extends StatelessWidget {
               g.router?.push('/memory?f=$fragment'); // the Past Life journal (F65) at this fragment
             },
             semantics: t.ruMemoryLabel(romans[fragment]),
-            child: KitParchment(width: 346, height: 62 /* 58 left the label + quote 3 px short */, padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
+            child: KitParchment(width: 274 /* clear of the Continue seal at 306 */, height: 62 /* 58 left the label + quote 3 px short */, padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: [
               Transform.translate(offset: const Offset(-8, 0), child: KitImage(Art.ui('kit/rewards/quest_story'), width: 40, height: 40)),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(t.ruMemory(romans[fragment]).toUpperCase(), style: lbl(color: K.ink2, size: 9.5)),
@@ -177,17 +177,17 @@ class F06RealmUp extends StatelessWidget {
           )),
 
         // consolidating
-        Positioned(left: 22, right: 110, top: 784, child: Row(children: [
+        Positioned(left: 22, right: 110, top: 788, child: Row(children: [
           Expanded(child: KitBar(poolMax <= 0 ? 0 : pool / poolMax, tone: body ? BarTone.hp : BarTone.qi, height: 12)),
           const SizedBox(width: 8),
           St.thin(t.ruConsolidating, size: 11, color: body ? K.hp1 : K.qiText),
         ])),
         // stops short of the Continue seal (left 306); a long pool line wraps to a second line
-        Positioned(left: 22, right: 94, top: 802, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
+        Positioned(left: 22, right: 94, top: 806, child: Text(body ? t.ruNewPoolHp(fmtNum(pool), fmtNum(poolMax)) : t.ruNewPoolQi(fmtNum(pool), fmtNum(poolMax)),
             maxLines: 2, overflow: TextOverflow.ellipsis, style: nunito(10.5, color: K.muted, height: 1.2))),
 
         // continue
-        Positioned(left: 306, top: 768, child: Pressable(
+        Positioned(left: 306, top: 772, child: Pressable(
           onTap: () => closeModal(g, e),
           semantics: t.ruContinue,
           sink: 3,
@@ -273,6 +273,7 @@ class F06RealmUp extends StatelessWidget {
           if (p.badge != null) Positioned(right: 4, top: -4, child: KitChip(p.badge!, size: 10, thin: true)),
           Positioned(left: -pad, right: -pad, top: 62, child: Column(children: [
             FittedBox(fit: BoxFit.scaleDown, child: St(p.name, size: 11, align: TextAlign.center)),
+            if (p.sub != null) const SizedBox(height: 2),
             if (p.sub != null) St(p.sub!, size: 9.5, color: K.vioText, align: TextAlign.center),
           ])),
         ]),

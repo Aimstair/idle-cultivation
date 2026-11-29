@@ -42,6 +42,15 @@ abstract final class K {
   static const tileTrain = Color(0xFFDCD6F5), tileTrainOn = Color(0xFFE6DCFF);
 }
 
+/// Spacing scale (2026-11-29 spacing pass): the gaps between components, sections and text lines.
+/// xs 4 (icon to its label, chips in a row), sm 8 (lines in a card, items in a row), md 12 (card inner
+/// padding, card to card), lg 16 (section to section), xl 24 (block to block).
+abstract final class KSpace {
+  static const double xs = 4, sm = 8, md = 12, lg = 16, xl = 24;
+  /// Inner padding of a dark card / panel: the same on top and bottom.
+  static const card = EdgeInsets.symmetric(horizontal: md, vertical: 10);
+}
+
 /// Gradients used across boards.
 abstract final class KGrad {
   static const roseV = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose2, K.rose3]);

@@ -159,7 +159,8 @@ class _F63CreateState extends State<F63Create> {
       })),
       const Positioned(left: 60, top: 11, child: Seal('启程', size: 42, fontSize: 16.5)),
       Positioned(left: 112, top: 14, child: St(t.crTitle, size: 21)),
-      Positioned(left: 113, top: 40, child: Text(t.crSub, style: nunito(11.5, color: K.muted, height: 1))),
+      Positioned(left: 113, right: 14, top: 40, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, // ends 14 px in (id ran off)
+          child: Text(t.crSub, maxLines: 1, style: nunito(11.5, color: K.muted, height: 1)))),
 
       // the chosen body, standing in the light
       Positioned(left: 55, top: 150, child: IgnorePointer(child: Looping(builder: (c, tm) {
@@ -199,8 +200,11 @@ class _F63CreateState extends State<F63Create> {
             setState(() => dye = d.id);
           }),
       ])),
-      Positioned(left: 14, top: 612, child: St.thin(dyeName(t, dye), size: 12, color: K.jade1)),
-      Positioned(left: 150, top: 612, child: Text(t.crDyeHint, style: nunito(10.5, color: K.dim, height: 1))),
+      Positioned(left: 14, top: 612, width: 128, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+          child: St.thin(dyeName(t, dye), size: 12, color: K.jade1))),
+      // right-aligned 14 px in from the edge like the robe hint above (es ran off the screen)
+      Positioned(left: 150, right: 14, top: 612, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight,
+          child: Text(t.crDyeHint, maxLines: 1, style: nunito(10.5, color: K.dim, height: 1)))),
 
       // name + brush name
       Positioned(left: 14, top: 640, child: Lbl(t.crName, drop: false)),

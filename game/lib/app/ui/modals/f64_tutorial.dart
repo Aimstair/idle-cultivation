@@ -151,8 +151,9 @@ class _Coach extends StatelessWidget {
               child: CustomPaint(size: const Size(26, 14), painter: _Arrow(sp.arrowDown))),
         Positioned(right: 2, top: 2, child: PaperSeal(sp.seal, size: 34)),
         Positioned(left: 4, top: 2, child: Text(sp.label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-        Positioned(left: 4, top: 16, right: 42, child: Text(sp.title, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
-            style: baloo(18, color: K.ink))),
+        // shrinks to stay 8 px clear of the seal (a long translation ran under it: id "Ketuk untuk membuka meridian")
+        Positioned(left: 4, top: 16, right: 44, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+            child: Text(sp.title, maxLines: 1, softWrap: false, style: baloo(18, color: K.ink)))),
         // the body starts below the seal (2-36), so it takes the card's full width
         Positioned(left: 4, right: 6, top: 42, child: RichLine(sp.body, strong: K.ink, style: nunito(11.5, color: K.ink, height: 1.3))),
         if (sp.foot != null && onNext == null) Positioned(left: 4, bottom: 2, child: Text(sp.foot!, style: nunito(10, color: K.ink2, height: 1.2))),

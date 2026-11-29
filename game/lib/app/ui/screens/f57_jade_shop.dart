@@ -67,7 +67,7 @@ class F57JadeShop extends StatelessWidget {
         child: St(at, size: 12, color: K.muted));
 
     return SingleChildScrollView(
-      child: SizedBox(width: 390, height: 1144, child: Stack(clipBehavior: Clip.none, children: [
+      child: SizedBox(width: 390, height: 1186, child: Stack(clipBehavior: Clip.none, children: [
         ...c.header(context),
         ...c.tabs(),
 
@@ -91,7 +91,8 @@ class F57JadeShop extends StatelessWidget {
           // stops 10 px inside the card's right rim (240 wide ran into it); three lines above the Settings chip
           Positioned(left: 108, top: 28, width: 226, child: Text(t.shAutoBtDesc, maxLines: 3, overflow: TextOverflow.ellipsis,
               style: nunito(10, color: K.muted, height: 1.25).copyWith(letterSpacing: -.2))),
-          Positioned(left: 108, top: 72, child: Pressable(
+          // stops 8 px short of the price button at 242 (es "Activar / desactivar en Ajustes" ran under it)
+          Positioned(left: 108, top: 72, width: 126, child: Align(alignment: Alignment.centerLeft, heightFactor: 1, child: Pressable(
             onTap: () => g.router?.push('/settings'),
             semantics: t.shOnOffSettings,
             child: TabletBox(
@@ -99,9 +100,9 @@ class F57JadeShop extends StatelessWidget {
               height: 22,
               depth: 2,
               padding: const EdgeInsets.symmetric(horizontal: 7),
-              child: St(t.shOnOffSettings, size: 9.5, color: K.jade1),
+              child: FittedBox(fit: BoxFit.scaleDown, child: St(t.shOnOffSettings, size: 9.5, color: K.jade1)),
             ),
-          )),
+          ))),
           Positioned(left: 242, top: 58, child: owned
               ? BtnBox(tone: BtnTone.off, width: 104, height: 42, child: St(t.shOwnedBtn, size: 14, color: K.muted))
               : jadeBtn(autoBreakthroughJade, () => ShopActions.jadeBuy(g, t, 'auto_breakthrough'), w: 104, h: 42, coin: 22, size: 16,
@@ -116,35 +117,35 @@ class F57JadeShop extends StatelessWidget {
             _Lim(bagLim),
             bagPrice == null ? locked(t.shMaxed) : jadeBtn(bagPrice, () => ShopActions.jadeBuy(g, t, 'bag_slots'))),
         // Karma respec lives on F24 (sim/karma.dart respecPerks: first free, then a Rebirth token or respecJade)
-        _item(340, KitImage(Art.ui('hub/rebirth'), width: 34, height: 34, filter: karmaOpen ? null : grayBright(.6, .8)), t.shKarmaTitle,
+        _item(348, KitImage(Art.ui('hub/rebirth'), width: 34, height: 34, filter: karmaOpen ? null : grayBright(.6, .8)), t.shKarmaTitle,
             _ds(t.shKarmaDesc), _Lim(t.shKarmaLim('$respecJade'), jade: true),
             karmaOpen ? jadeBtn(respecJade, () => g.router?.push('/karma')) : locked(unlockById('rebirth').at)),
 
         // ===== Daily
-        Positioned(left: 14, top: 404, width: 362, child: shopSection(t.shSecDaily, t.shHintDaily(reset))),
-        _item(422, KitImage(Art.ui('kit/map/node_dungeon'), width: 34, height: 34), t.shEntryTitle, _ds(t.shEntryDesc),
+        Positioned(left: 14, top: 416, width: 362, child: shopSection(t.shSecDaily, t.shHintDaily(reset))),
+        _item(434, KitImage(Art.ui('kit/map/node_dungeon'), width: 34, height: 34), t.shEntryTitle, _ds(t.shEntryDesc),
             _Lim('${t.shToday(dunBought, dungeonJadeEntriesPerDay)} ', pips: (dunBought, dungeonJadeEntriesPerDay), after: ' · ${t.shByAd(adLeft)}'),
             !dunOpen
                 ? locked(unlockById('dungeon_1').at)
                 : jadeBtn(dungeonEntryJade, sim.canBuyEntry(dun.id) ? () => ShopActions.jadeBuy(g, t, 'dungeon_entry', dungeon: dun.id) : null)),
-        _item(484, KitImage(Art.ui('items/swords/saber_t2_moonlit'), width: 34, height: 34), t.shPavTitle, _ds(t.shPavDesc),
+        _item(504, KitImage(Art.ui('items/swords/saber_t2_moonlit'), width: 34, height: 34), t.shPavTitle, _ds(t.shPavDesc),
             _Lim('${t.shToday(pavUsed, pavilionRefreshPerDay)} ', pips: (pavUsed, pavilionRefreshPerDay)),
             !pavOpen
                 ? locked(unlockById('pavilion_rotating').at)
                 : jadeBtn(pavilionRefreshJade, sim.canRefreshPavilion ? () => ShopActions.jadeBuy(g, t, 'pavilion_refresh') : null)),
-        _item(546, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc('$adSkipSpeedupJade')),
+        _item(574, const SvgArtIcon(_noAdArt, size: 28), t.shAdSkipTitle, _ds(t.shAdSkipDesc('$adSkipSpeedupJade')),
             _Lim(t.shSameCap), // each ad's own daily cap, shared with Jade (sim/cosmetics.dart grantAdWithJade)
             jadeBtn(adSkipJade, () => showAdSkip(context, g))),
 
         // ===== Boosts (M2)
-        Positioned(left: 14, top: 610, width: 362, child: shopSection(t.shSecBoosts, t.shHintBoosts(t.shHours((boostSeconds / 3600).round()), t.shHours((boostMaxSeconds / 3600).round()), '$boostPerDay'))),
-        _boost(12, 628, 'qi_surge', KitImage(Art.ui('hub/act_cultivate'), width: 24, height: 24), t.shQiSurge, t.shQiSurgeDesc, jadeBtn),
-        _boost(201, 628, 'temper_surge', KitImage(Art.ui('hub/act_train'), width: 24, height: 24), t.shTemperSurge, t.shTemperSurgeDesc, jadeBtn),
-        _boost(12, 720, 'fortune_charm', const SvgArtIcon(_charmArt, size: 24), t.shFortune, t.shFortuneDesc, jadeBtn),
-        _boost(201, 720, 'artisan_focus', KitImage(Art.ui('screens/skill_forging'), width: 24, height: 24), t.shArtisan, t.shArtisanDesc, jadeBtn),
+        Positioned(left: 14, top: 642, width: 362, child: shopSection(t.shSecBoosts, t.shHintBoosts(t.shHours((boostSeconds / 3600).round()), t.shHours((boostMaxSeconds / 3600).round()), '$boostPerDay'))),
+        _boost(12, 660, 'qi_surge', KitImage(Art.ui('hub/act_cultivate'), width: 24, height: 24), t.shQiSurge, t.shQiSurgeDesc, jadeBtn),
+        _boost(201, 660, 'temper_surge', KitImage(Art.ui('hub/act_train'), width: 24, height: 24), t.shTemperSurge, t.shTemperSurgeDesc, jadeBtn),
+        _boost(12, 754, 'fortune_charm', const SvgArtIcon(_charmArt, size: 24), t.shFortune, t.shFortuneDesc, jadeBtn),
+        _boost(201, 754, 'artisan_focus', KitImage(Art.ui('screens/skill_forging'), width: 24, height: 24), t.shArtisan, t.shArtisanDesc, jadeBtn),
 
         // ===== Instant
-        Positioned(left: 14, top: 814, width: 362, child: shopSection(t.shSecInstant, t.shHintInstant)),
+        Positioned(left: 14, top: 848, width: 362, child: shopSection(t.shSecInstant, t.shHintInstant)),
         _inst(12, Glyph(_hourglass, size: 32, color: K.goldEdge), t.shSpeedTitle('${(speedupSeconds / 60).round()}'), t.shSpeedDesc,
             slot < 0 ? locked(t.shNoJob, w: 96, h: 36) : jadeBtn(speedupJade, () => ShopActions.jadeBuy(g, t, 'speedup', slot: slot), w: 96, h: 36, coin: 18, size: 14)),
         _inst(137, const SvgArtIcon(_stopwatchArt, size: 32), t.shFinishTitle, t.shFinishDesc('$finishNowJadePer30', '${(finishNowStepSeconds / 60).round()}'),
@@ -155,29 +156,31 @@ class F57JadeShop extends StatelessWidget {
             jadeBtn(injuryCureJade, s.injuries.isEmpty ? null : () => CosmActions.cure(g, t), w: 96, h: 36, coin: 18, size: 14)),
 
         // ===== Other: the Name Talisman (one rename after the free first one; F56 name sheet, sim/naming.dart)
-        Positioned(left: 14, top: 950, width: 362, child: shopSection(t.shSecOther, t.shHintOther)),
-        _item(968, KitImage(Art.ui('screens/name_talisman'), width: 34, height: 34), t.nameTalisman, _ds(t.shNameDesc),
+        Positioned(left: 14, top: 986, width: 362, child: shopSection(t.shSecOther, t.shHintOther)),
+        _item(1004, KitImage(Art.ui('screens/name_talisman'), width: 34, height: 34), t.nameTalisman, _ds(t.shNameDesc),
             _Lim(t.shNameLim('${s.nameTalismans}'), jade: s.nameTalismans > 0),
             jadeBtn(nameTalismanJade, () => ShopActions.jadeBuy(g, t, 'name_talisman'), label: t.rnBuyLabel('$nameTalismanJade'))),
 
-        Positioned(left: 24, top: 1036, width: 342, child: c.promise()),
-        Positioned(left: 95, top: 1072, child: c.restore(context)),
-        Positioned(left: 0, top: 1128, child: c.footer(t.shJadeFooter)),
+        Positioned(left: 24, top: 1078, width: 342, child: c.promise()),
+        Positioned(left: 95, top: 1114, child: c.restore(context)),
+        Positioned(left: 0, top: 1170, child: c.footer(t.shJadeFooter)),
       ])),
     );
   }
 
-  Widget _ds(String s) => Text(s, maxLines: 1, softWrap: false, style: nunito(10, color: K.muted, height: 1.15));
+  Widget _ds(String s) => Text(s, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.muted, height: 1.15));
 
-  /// `.card.item`: 366 x 56 row, icon well, name / line / limit chip, the price button.
-  Widget _item(double top, Widget icon, String name, Widget ds, Widget lim, Widget btn) => shopCard(12, top, 366, 56, [
-        Positioned(left: 2, right: 2, top: -4, bottom: -4, child: Row(children: [
+  /// `.card.item`: 366 x 62 row (56 on the board: the limit tag sat on the frame), icon well, name / line /
+  /// limit chip, the price button.
+  Widget _item(double top, Widget icon, String name, Widget ds, Widget lim, Widget btn) => shopCard(12, top, 366, 62, [
+        Positioned(left: 2, right: 2, top: -3, bottom: -3, child: Row(children: [
           _Well(size: 40, radius: 11, child: icon),
           const SizedBox(width: 8),
           Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
             St(name, size: 13),
             const SizedBox(height: 1),
             ds,
+            const SizedBox(height: 2),
             lim,
           ])),
           const SizedBox(width: 8),
@@ -218,7 +221,7 @@ class F57JadeShop extends StatelessWidget {
   }
 
   /// `.inst`: a 116 x 110 instant tile.
-  Widget _inst(double left, Widget icon, String name, String desc, Widget btn) => shopCard(left, 830, 116, 110, [
+  Widget _inst(double left, Widget icon, String name, String desc, Widget btn) => shopCard(left, 866, 116, 110, [
         Positioned(left: 30, top: -2, width: 32, height: 32, child: Center(child: icon)),
         Positioned(left: -6, right: -6, top: 30, child: St(name, size: 11.5, align: TextAlign.center)),
         Positioned(left: -8, right: -8, top: 45, child: Text(desc, maxLines: 1, textAlign: TextAlign.center, style: nunito(9, color: K.tanDim2, height: 1.15))),

@@ -185,7 +185,7 @@ class _F17State extends State<F17Dungeons> {
           Text(c.desc, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.dim, height: 1.2)),
         ])),
         // loot at the selected tier
-        Positioned(left: 0, right: 0, top: 70, height: 36, child: Semantics(label: t.dnLootAt(_romanOf(c, tier)), child: Row(children: [
+        Positioned(left: 0, right: 0, top: 68, height: 36, child: Semantics(label: t.dnLootAt(_romanOf(c, tier)), child: Row(children: [
           // wraps in its 34 px column and scales down when a translation needs more lines than the row holds
           SizedBox(width: 34, height: 36, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SizedBox(width: 34,
               child: Text('${t.dnLoot}\n×${vm.lootMult(c, tier)}'.toUpperCase(),
@@ -208,11 +208,11 @@ class _F17State extends State<F17Dungeons> {
             ),
         ]))),
         // tier selector
-        Positioned(left: 0, right: 0, top: 112, child: Semantics(label: t.dnTierGroup, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        Positioned(left: 0, right: 0, top: 116, child: Semantics(label: t.dnTierGroup, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           for (var i = 0; i < c.tiers.length; i++) _tierBtn(t, c, i, i == tier),
         ]))),
         // actions
-        Positioned(left: 0, right: 0, top: 166, height: 44, child: Row(children: [
+        Positioned(left: 0, right: 0, top: 168, height: 44, child: Row(children: [
           Semantics(label: t.dnEntriesLeft('$entries', '${vm.entriesMax}'), child: Beads(entries.clamp(0, vm.entriesMax), total: vm.entriesMax, size: 14)),
           const SizedBox(width: 6),
           St.thin('$entries/${vm.entriesMax}', size: 11, color: K.goldEdge),

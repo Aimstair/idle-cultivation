@@ -213,7 +213,7 @@ List<({String icon, String name, String? sub, String? badge, bool isNew})> newPa
 }
 
 /// Memory Fragment lines by realm (content/memories.dart, 01-GDD "Memory Fragments": working lines I-V).
-final memoryLines = <int, String>{for (final m in memories) if (m.line != null) m.n: m.line!};
+Map<int, String> get memoryLines => {for (final m in memories) if (m.line != null) m.n: m.line!}; // a getter: the lines follow a language switch
 
 /// Effect of [n] stacks of an injury ("Qi rate ×0.64 · ATK −10%").
 ({String rate, String stat}) injuryEffect(InjuryType t, int n) {

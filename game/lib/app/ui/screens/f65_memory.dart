@@ -170,19 +170,19 @@ class _F65MemoryState extends State<F65Memory> {
 
   Widget _card(BuildContext context, L10n t, MemoryDef m, bool newest) {
     final label = newest ? t.mfNewest(memoryNumerals[m.n], realmName(m.n)) : t.mfOpenLabel(memoryNumerals[m.n], realmName(m.n));
-    return KitParchment(height: 236, child: Stack(clipBehavior: Clip.none, children: [
-      Positioned(left: -14, top: -18, child: _sealArt(m.n, size: 54, font: 17)),
-      Positioned(left: 44, top: -10, child: Text(label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-      Positioned(left: 44, top: 4, right: 36, child: Text(m.title ?? realmName(m.n), maxLines: 1, overflow: TextOverflow.ellipsis,
+    return KitParchment(height: 242 /* 6 px more: the label no longer sits on the top rim */, child: Stack(clipBehavior: Clip.none, children: [
+      Positioned(left: -14, top: -12, child: _sealArt(m.n, size: 54, font: 17)),
+      Positioned(left: 44, top: -4, child: Text(label.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
+      Positioned(left: 44, top: 10, right: 36, child: Text(m.title ?? realmName(m.n), maxLines: 1, overflow: TextOverflow.ellipsis,
           style: baloo(17, color: K.ink))),
-      Positioned(right: -4, top: -5, child: PaperSeal('忆${_cn[m.n]}', size: 34)),
-      const Positioned(left: -6, top: 28, child: _Vignette()),
-      Positioned(left: 112, right: -2, top: 30, child: Text('"${m.line ?? t.mfUnwritten}"', maxLines: 5, overflow: TextOverflow.ellipsis,
+      Positioned(right: -4, top: 1, child: PaperSeal('忆${_cn[m.n]}', size: 34)),
+      const Positioned(left: -6, top: 34, child: _Vignette()),
+      Positioned(left: 112, right: -2, top: 36, child: Text('"${m.line ?? t.mfUnwritten}"', maxLines: 5, overflow: TextOverflow.ellipsis,
           style: nunito(12, color: K.ink, height: 1.35).copyWith(fontStyle: FontStyle.italic))),
       // stops 8 px inside the parchment's right rim (a long realm name ran onto it)
-      Positioned(left: 112, right: 8, top: 132, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+      Positioned(left: 112, right: 8, top: 138, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
           child: Text(t.mfRememberedAt(realmName(m.n)), maxLines: 1, style: nunito(10, color: K.ink2, height: 1.2)))),
-      Positioned(left: -2, right: -2, top: 156, child: Row(children: [
+      Positioned(left: -2, right: -2, top: 162, child: Row(children: [
         BtnBox(tone: BtnTone.dark, width: 150, height: 40, semantics: t.mfReplay, onTap: () {
           g.audio.sfx('ui_tap');
           GoRouter.of(context).push('/intro?replay=1');

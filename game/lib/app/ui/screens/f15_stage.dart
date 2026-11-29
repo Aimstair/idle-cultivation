@@ -338,9 +338,9 @@ class _F15StageState extends State<F15Stage> {
               const SizedBox(height: 8),
               for (final id in zone.roster) ...[
                 _monRow(t, id),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6), // the monster plaques no longer nearly touch
               ],
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Row(children: [
                 for (final d in drops) ...[
                   Semantics(label: d.$3, child: SizedBox(width: 36, height: 36, child: Stack(children: [

@@ -37,7 +37,8 @@ class F58Event extends StatelessWidget {
           // header
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.mBack)),
           const Positioned(left: 60, top: 11, child: Seal('开山', size: 42, fontSize: 16.5)),
-          Positioned(left: 110, top: 14, child: St(t.evShort, size: 19)),
+          Positioned(left: 110, top: 14, width: 148, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: St(t.evShort, size: 19))), // clear of the lantern counter at 264 (es ran under it)
           Positioned(left: 110, top: 38, child: Text(eventHanzi, style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
           Positioned(left: 180, top: 43, child: St.thin(active ? t.evDayOf(sim.eventDay, sim.eventDays) : t.evEndedShort, size: 10.5, color: K.hpText)),
           Positioned(left: 264, top: 12, child: CurrencyBar(coin: Art.ui('screens/cur_lantern'), value: fmtInt(ev.lanterns))),
@@ -94,20 +95,31 @@ class F58Event extends StatelessWidget {
           Positioned(left: 12, top: 658, child: _wheelPlaque(context, t, sim)),
 
           // end of the event
-          Positioned(left: 12, top: 726, child: FrameBox(Frame.card, width: 366, height: 76, child: Stack(clipBehavior: Clip.none, children: [
-            const Positioned(left: 2, top: 4, child: PictIcon(Pict.clock, size: 18, color: K.goldEdge)),
-            Positioned(left: 26, top: 2, width: 310, child: RichLine(t.evEndRules(left), style: nunito(10.5, color: K.muted, height: 1.25),
-                colors: const {'g': K.goldEdge})),
-            Positioned(left: 3, top: 33, child: KitImage(Art.ui('kit/map/lock_badge'), width: 16, height: 16)),
-            Positioned(left: 26, top: 35, width: sim.topUpOpen ? 230 : 310, child: Text(t.evTopUpRule('$topUpLastDays', '$topUpJade', '$topUpLanterns', '$topUpPerDay'),
-                style: nunito(10, color: K.tanDim2, height: 1.25).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
-            if (sim.topUpOpen && paidSpinsAllowed(CosmActions.region))
-              Positioned(right: -2, top: 30, child: BtnBox(tone: BtnTone.gold, width: 92, height: 30, side: 12,
-                  onTap: sim.topUpBlock(region: CosmActions.region) == null ? () => CosmActions.topUp(g, t) : null,
-                  semantics: t.evTopUpLabel(topUpJade, topUpLanterns),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [jadeIcon(14), const SizedBox(width: 2), St('$topUpJade', size: 12),
-                    St.thin(' → ${sim.topUpsToday}/$topUpPerDay', size: 9, color: K.gold1)]))),
-          ]))),
+          // two stacked lines that scale down together when a translation wraps to more lines (es ran the
+          // rules onto the top-up line)
+          Positioned(left: 12, top: 726, child: FrameBox(Frame.card, width: 366, height: 76, padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: ShrinkBox(alignment: Alignment.centerLeft, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const PictIcon(Pict.clock, size: 16, color: K.goldEdge),
+              const SizedBox(width: 6),
+              Expanded(child: RichLine(t.evEndRules(left), style: nunito(10.5, color: K.muted, height: 1.25), colors: const {'g': K.goldEdge})),
+            ]),
+            const SizedBox(height: 4),
+            Row(children: [
+              KitImage(Art.ui('kit/map/lock_badge'), width: 16, height: 16),
+              const SizedBox(width: 6),
+              Expanded(child: Text(t.evTopUpRule('$topUpLastDays', '$topUpJade', '$topUpLanterns', '$topUpPerDay'),
+                  style: nunito(10, color: K.tanDim2, height: 1.25).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
+              if (sim.topUpOpen && paidSpinsAllowed(CosmActions.region)) ...[
+                const SizedBox(width: 6),
+                BtnBox(tone: BtnTone.gold, width: 92, height: 30, side: 12,
+                    onTap: sim.topUpBlock(region: CosmActions.region) == null ? () => CosmActions.topUp(g, t) : null,
+                    semantics: t.evTopUpLabel(topUpJade, topUpLanterns),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [jadeIcon(14), const SizedBox(width: 2), St('$topUpJade', size: 12),
+                      St.thin(' → ${sim.topUpsToday}/$topUpPerDay', size: 9, color: K.gold1)])),
+              ],
+            ]),
+          ])))),
 
           // footer
           Positioned(left: 24, top: 808, width: 342, child: Row(children: [
@@ -227,12 +239,12 @@ class F58Event extends StatelessWidget {
       child: SizedBox(width: 70, height: 110, child: Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: FrameBox(Frame.card)),
         Positioned(left: 12, top: 12, right: 12, bottom: 12, child: Stack(clipBehavior: Clip.none, children: [
-          Positioned(left: 0, right: 0, top: 0, child: Center(child: SizedBox(width: 38, height: 38, child: icon))),
-          Positioned(left: -4, right: -4, top: 40, child: Column(children: [
-            for (final l in name.split('\n')) SizedBox(height: 10, child: OverflowBox(maxHeight: 14, child: St.thin(l, size: 9.5, align: TextAlign.center))),
+          Positioned(left: 0, right: 0, top: -1, child: Center(child: SizedBox(width: 36, height: 36, child: FittedBox(child: icon)))),
+          Positioned(left: -4, right: -4, top: 37, child: Column(children: [ // 11 px lines: two-line names no longer touch
+            for (final l in name.split('\n')) SizedBox(height: 11, child: OverflowBox(maxHeight: 14, child: St.thin(l, size: 9.5, align: TextAlign.center))),
           ])),
-          Positioned(left: -4, right: -4, top: 61, child: Text(lim, maxLines: 1, textAlign: TextAlign.center, style: nunito(8.5, color: K.dim, height: 1))),
-          Positioned(left: -1, right: -1, top: 70, height: 17, child: TabletBox(
+          Positioned(left: -4, right: -4, top: 60.5, child: Text(lim, maxLines: 1, textAlign: TextAlign.center, style: nunito(8.5, color: K.dim, height: 1))),
+          Positioned(left: -1, right: -1, top: 71, height: 17, child: TabletBox(
             tone: off ? ShapeTone.off : ShapeTone.gold, height: 17, depth: 2, padding: const EdgeInsets.symmetric(horizontal: 3),
             child: FitRow(children: [
               lanternIcon(11), const SizedBox(width: 1),

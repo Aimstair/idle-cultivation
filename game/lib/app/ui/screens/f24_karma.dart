@@ -220,9 +220,9 @@ class _F24KarmaState extends State<F24Karma> {
             Positioned(left: -4, bottom: -4, child: _costChip('${p.cost}', locked)),
             if (locked) Positioned(right: -6, top: -6, child: KitImage(Art.ui('kit/map/lock_badge'), width: 20, height: 20)),
           ])),
-          const SizedBox(height: 3),
+          const SizedBox(height: 7), // clear of the cost and rank tags hanging 4 px under the node
           SizedBox(width: 62, child: Text(p.name, textAlign: TextAlign.center, maxLines: 2,
-              style: baloo(9.5, color: locked ? K.dim : K.white, height: 1.05).copyWith(shadows: KOutline.thin))),
+              style: baloo(9.5, color: locked ? K.dim : K.white, height: 1.1).copyWith(shadows: KOutline.thin))),
         ]),
       ])),
     );

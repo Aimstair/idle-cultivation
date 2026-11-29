@@ -175,13 +175,13 @@ class _F13RegionState extends State<F13Region> {
           Positioned(right: 12, top: 12, child: Pressable(onTap: () => showRegionInfo(context, g, widget.region), semantics: t.mpAbout,
               child: Medallion(size: 44, child: KitImage(Art.ui('kit/controls/btn_info'), width: 30, height: 30)))),
           // filters
-          Positioned(left: 0, right: 0, top: 54, child: Semantics(label: t.mpShow, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Positioned(left: 0, right: 0, top: 58, child: Semantics(label: t.mpShow, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             for (final f in MapFilter.values) ...[
               if (f != MapFilter.all) const SizedBox(width: 6),
               _filterChip(t, f),
             ],
           ]))),
-          if (kind != null) Positioned(left: 0, right: 0, top: 98, child: Center(child: _bestChip(t, kind))),
+          if (kind != null) Positioned(left: 14, right: 14, top: 102, child: Center(child: _bestChip(t, kind))), // 14 px side margins like the cards
           // sheets
           if (selMap != null && selGround == null) Positioned.fill(child: _islandSheet(t, selMap!)),
           if (selGround != null) Positioned.fill(child: _groundSheet(t, selGround!)),
@@ -578,7 +578,7 @@ class _F13RegionState extends State<F13Region> {
           v,
         ])));
     Widget box(Widget child, {Gradient? grad, Color border = K.roseRim, EdgeInsets pad = const EdgeInsets.fromLTRB(9, 4.5, 9, 4.5)}) =>
-        DarkBox(padding: pad, gradient: grad, border: border, child: child);
+        DarkBox(padding: pad, gradient: grad, border: border, child: Center(child: child));
     Widget k(String s, [Color c = K.tanDim2]) => Text(s.toUpperCase(), maxLines: 1, style: baloo(9, color: c, spacing: .6, height: 1.1));
     final action = gd.meditate ? t.mpMeditateHere : t.mpTrainHere;
     return Stack(children: [
@@ -623,16 +623,16 @@ class _F13RegionState extends State<F13Region> {
           const SizedBox(width: 6),
           fact(t.mpUpkeep, Text(gd.upkeep <= 0 ? t.mpFree : t.mpUpkeepPerHour(fmtNum(gd.upkeep)), style: baloo(12, color: K.jade1))),
         ])),
-        Positioned(left: 16, right: 16, top: 152, child: Row(children: [
-          box(Column(children: [k(t.mpBase), const SizedBox(height: 1), St(fmtMult(gd.mult), size: 15)])),
+        Positioned(left: 16, right: 16, top: 152, child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [ // one height for the three boxes
+          box(Column(mainAxisSize: MainAxisSize.min, children: [k(t.mpBase), const SizedBox(height: 1), St(fmtMult(gd.mult), size: 15)])),
           const SizedBox(width: 6),
-          Text('+', style: baloo(16, color: K.goldRim)),
+          Center(child: Text('+', style: baloo(16, color: K.goldRim))),
           const SizedBox(width: 6),
           box(pad: const EdgeInsets.symmetric(horizontal: 9, vertical: 7), Row(mainAxisSize: MainAxisSize.min, children: [
             if (gd.meditate) KitImage(vm.elemIcon(gd.element), width: 22, height: 22)
             else KitImage(Art.ui('screens/${exercises[gd.focus]?.icon ?? 'ex_stone_lifting'}'), width: 22, height: 22),
             const SizedBox(width: 5),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               k(gd.meditate ? t.mpElemMatch(elemNames[gd.element]!) : t.mpFocus),
               const SizedBox(height: 1),
               gd.meditate
@@ -641,16 +641,16 @@ class _F13RegionState extends State<F13Region> {
             ]),
           ])),
           const SizedBox(width: 6),
-          Text('=', style: baloo(16, color: K.goldRim)),
+          Center(child: Text('=', style: baloo(16, color: K.goldRim))),
           const SizedBox(width: 6),
           Expanded(child: box(
             grad: gd.meditate
                 ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)])
                 : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.vio3, Color(0xFF2E2266)]),
             border: gd.meditate ? K.jade2 : K.vio2,
-            Column(children: [k(t.mpEffective, gd.meditate ? K.jade1 : K.vioText), const SizedBox(height: 1), St(fmtMult(eff), size: 22, color: gd.meditate ? K.jade1 : K.vioText)]),
+            Column(mainAxisSize: MainAxisSize.min, children: [k(t.mpEffective, gd.meditate ? K.jade1 : K.vioText), const SizedBox(height: 1), St(fmtMult(eff), size: 22, color: gd.meditate ? K.jade1 : K.vioText)]),
           )),
-        ])),
+        ]))),
         Positioned(left: 16, right: 16, top: 206, child: Row(children: [
           PictIcon(diff >= 0 ? Pict.upShort : Pict.down, size: 14, color: const Color(0xFF5FE0B0)),
           const SizedBox(width: 6),

@@ -152,8 +152,14 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 mini(safe ? t.twSafe : t.twRisky, kind: safe ? MiniKind.jade : MiniKind.red),
                 const SizedBox(width: 8),
                 // a long boss name shrinks its chip instead of pushing the row past the panel
-                Expanded(child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
-                    child: mini(t.twBossChip('$nextBoss', bossName), gap: 4, icon: KitImage(Art.ui('kit/map/node_boss'), width: 14, height: 14))))),
+                // when the name would shrink below 80% the chip keeps only the boss icon and its floor (es drew it at 6 px)
+                Expanded(child: LayoutBuilder(builder: (context, box) {
+                  final full = t.twBossChip('$nextBoss', bossName);
+                  final w = textWidth(full, baloo(10)) + 36;
+                  return Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
+                      child: Semantics(label: full, excludeSemantics: true, child: mini(w * .8 <= box.maxWidth ? full : '$nextBoss', gap: 4,
+                          icon: KitImage(Art.ui('kit/map/node_boss'), width: 14, height: 14)))));
+                })),
               ]),
             )),
             // weekly chest track
@@ -307,7 +313,12 @@ class _F19TrialTowerState extends State<F19TrialTower> {
               child: Text(glyph, style: brush(11, color: K.rose)),
             ),
             const SizedBox(width: 4),
-            Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(name, size: 12))),
+            // a foe's long name wraps onto a second line before it shrinks (es "Fuego Fatuo Estático" drew at 6 px)
+            Flexible(child: hero || name.length <= 14
+                ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(name, size: 12))
+                : LayoutBuilder(builder: (context, box) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                    child: ConstrainedBox(constraints: BoxConstraints(maxWidth: box.maxWidth * 1.25), // two lines, at 80% or more
+                        child: Text(name, maxLines: 2, style: baloo(11, height: 1.05).copyWith(shadows: KOutline.thin)))))),
           ]),
           const SizedBox(height: 3),
           KitBar(hp, tone: BarTone.hp, height: 8),
@@ -361,7 +372,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
     final reached = g.state.tw.weekBest >= c.floor;
     final isNext = i == nextIdx;
     final art = c.floor >= 100 ? 'chest_gold' : c.floor >= 50 ? 'chest_jade' : 'chest_wood';
-    final reward = [t.twJade('${c.jade}'), if (c.fragments > 0) t.twFrag('${c.fragments}'), if (c.egg) t.twEgg].join('\n');
+    final reward = [t.twJade('${c.jade}'), if (c.fragments > 0) t.twFrag('${c.fragments}'), if (c.egg) t.twEgg].join(', ');
     return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
       if (isNext)
         Positioned(left: 7, top: -3, child: Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm),
@@ -372,9 +383,16 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 dropColor: K.shadow50, filter: !reached && !isNext ? grayBright(.6, .6) : null))),
         const SizedBox(height: 1),
         St('${c.floor}', size: 11, color: isNext ? K.jadeBar1 : K.white),
-        const SizedBox(height: 1),
-        // 52 of the 56 px between chests: neighbouring rewards keep a gap ("20 Tiên ngọc" wraps)
-        SizedBox(width: 52, child: Text(reward, textAlign: TextAlign.center, style: nunito(9, color: K.muted, height: 1.15))),
+        const SizedBox(height: 2),
+        // icons over words: the Jade / fragment / egg icon + the count, one reward a line (52 of the 56 px between chests)
+        Semantics(label: reward, excludeSemantics: true, child: SizedBox(width: 52, child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (final (icon, n) in [('hub/cur_jade', '×${c.jade}'), if (c.fragments > 0) ('items/materials/manual_fragment', '×${c.fragments}'),
+              if (c.egg) ('items/materials/beast_egg', '')])
+            SizedBox(height: 12, child: FitRow(alignment: Alignment.center, children: [
+              KitImage(Art.ui(icon), width: 12, height: 12),
+              if (n.isNotEmpty) ...[const SizedBox(width: 2), Text(n, style: baloo(9.5, color: K.cream, height: 1.2))],
+            ])),
+        ]))),
       ]),
       if (reached) Positioned(left: 30, top: -6, child: KitImage(Art.ui('kit/rewards/stamp_claimed'), width: 30, height: 24,
           semanticLabel: t.twClaimed)),

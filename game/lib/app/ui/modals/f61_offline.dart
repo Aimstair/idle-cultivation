@@ -148,14 +148,14 @@ class _F61OfflineState extends State<F61Offline> {
           const SizedBox(height: 3),
           for (final (i, line) in [...name.split('\n'), ?sub].indexed)
             SizedBox(width: 52, child: FittedBox(fit: BoxFit.scaleDown, child: Text(line, maxLines: 1,
-                style: nunito(9.5, color: sub != null && i == 1 ? K.goldEdge : K.muted, weight: sub != null && i == 1 ? FontWeight.w800 : FontWeight.w700,
-                    height: 1.05)))),
+                style: nunito(9.5, color: sub != null && i == name.split('\n').length ? K.goldEdge : K.muted,
+                    weight: sub != null && i == name.split('\n').length ? FontWeight.w800 : FontWeight.w700, height: 1.05)))),
         ]));
     for (final gr in sum.gear.take(2)) {
       final id = gr['id'] as String;
       cells.add(cell(SlotRarity.values[(gr['r'] as int).clamp(0, 4)], items[id]?.icon ?? '', _twoWords(itemName(id)), isNew: true));
     }
-    if (sum.stonesGained > 0) cells.add(cell(SlotRarity.mortal, 'hub/cur_stone', t.lfSpiritStones, sub: '+${fmtNum(sum.stonesGained)}'));
+    if (sum.stonesGained > 0) cells.add(cell(SlotRarity.mortal, 'hub/cur_stone', t.lfSpiritStones.length > 14 ? _twoWords(t.lfSpiritStones) : t.lfSpiritStones, sub: '+${fmtNum(sum.stonesGained)}'));
     final gearIds = {for (final gr in sum.gear) gr['id']};
     for (final e in sum.itemsGained.entries) {
       if (cells.length >= 5) break;

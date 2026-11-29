@@ -754,7 +754,7 @@ class _ArtMedallion extends StatelessWidget {
     }
     return Semantics(
       label: k.label,
-      child: SizedBox(width: 68, height: 76, child: Column(children: [
+      child: SizedBox(width: 68, height: 82, child: Column(children: [
         Transform.scale(scale: pop, child: SizedBox(width: 54, height: 54, child: Stack(clipBehavior: Clip.none, children: [
           face,
           if (k.cost != null)
@@ -768,9 +768,13 @@ class _ArtMedallion extends StatelessWidget {
               child: Text(k.cost!, style: baloo(10, height: 14 / 10)),
             )),
         ]))),
-        const SizedBox(height: 2),
-        // 60 of the 68 px: neighbouring names keep 14 px apart however long they run (vi, id, es)
-        SizedBox(width: 60, child: FittedBox(fit: BoxFit.scaleDown, child: St(k.name, size: 10.5, color: k.color))),
+        const SizedBox(height: 6), // clear of the cost tag hanging 4 px under the medallion
+        // 62 of the 68 px: neighbouring names keep 12 px apart; a long name wraps onto a second line before
+        // it shrinks (es "Atadura de Enredaderas" drew at 5 px on one line)
+        SizedBox(width: 62, height: 22, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 62),
+            child: Text(k.name, textAlign: TextAlign.center, maxLines: 2,
+                style: baloo(k.name.length > 12 ? 9.5 : 10.5, color: k.color, height: 1.1).copyWith(shadows: k.name.length > 12 ? KOutline.thin : KOutline.st))))),
       ])),
     );
   }
