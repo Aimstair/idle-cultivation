@@ -33,7 +33,7 @@ class OverlayHost extends StatelessWidget {
         listenable: g,
         builder: (context, _) {
           // nothing opens over the launch (F00): queued modals and the offline return wait for the Hub
-          final path = g.router?.routerDelegate.currentConfiguration.uri.path ?? '/';
+          final path = g.routePath;
           final launching = path == Boot.route;
           final m = launching ? null : g.modals.modal;
           return Stack(children: [

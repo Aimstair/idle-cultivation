@@ -53,7 +53,8 @@ class F31Overview extends StatelessWidget {
       // name plate
       Positioned(left: 88, top: 70, width: 128, height: 32, child: Stack(children: [
         Positioned.fill(child: _framed(KitImage(Art.ui('hub/plate_name')))),
-        Positioned(left: 10, top: 0, bottom: 0, child: Row(children: [
+        // a long name shrinks inside the plate (10 px in from each rolled end)
+        Positioned(left: 10, top: 0, bottom: 0, width: 108, child: FitRow(children: [
           if (pv.nameHanzi.isNotEmpty) ...[
             Text(pv.nameHanzi, style: brush(16, color: K.goldEdge).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)])),
             const SizedBox(width: 6),
@@ -61,13 +62,13 @@ class F31Overview extends StatelessWidget {
           St(pv.name, size: 11, color: K.tan),
         ])),
       ])),
-      // realm and body
-      Positioned(left: 92, top: 104, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+      // realm and body: a long (translated) realm shrinks short of the power panel (x 240)
+      Positioned(left: 92, top: 104, width: 142, child: FitRow(children: [
         St(pv.realm, size: 13, color: K.goldEdge),
         const SizedBox(width: 6),
         Text(realms[s.realm].hanzi, style: brush(14, color: K.goldEdge).copyWith(shadows: KOutline.drop15)),
       ])),
-      Positioned(left: 92, top: 123, child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+      Positioned(left: 92, top: 123, width: 142, child: FitRow(children: [
         St(pv.bodyTitle, size: 13, color: K.vioText),
         const SizedBox(width: 6),
         Text(body.hanzi, style: brush(14, color: K.vioText).copyWith(shadows: KOutline.drop15)),

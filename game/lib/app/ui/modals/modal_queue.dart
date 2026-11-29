@@ -42,9 +42,10 @@ class ModalQueue {
   List<ModalEntry> get entries => List.unmodifiable(_q);
 
   /// The entry shown now: lowest priority value; within the player's flow the newest, else the oldest.
+  /// A tip goes once it has been on screen [tipSeconds] (time it waited behind a seal strip, a modal or
+  /// a screen without a lane does not count: [tipSeen]).
   ModalEntry? get head {
-    final now = DateTime.now();
-    _q.removeWhere((e) => e.board == 'tip' && now.difference(e.at).inSeconds >= tipSeconds && e.d['sticky'] != true);
+    _q.removeWhere((e) => e.board == 'tip' && (e.d['seenMs'] as int? ?? 0) >= tipSeconds * 1000 && e.d['sticky'] != true);
     ModalEntry? best;
     for (final e in _q) {
       if (best == null || e.priority < best.priority ||
@@ -65,6 +66,22 @@ class ModalQueue {
   ModalEntry? get tip {
     final h = head;
     return h != null && h.board == 'tip' ? h : null;
+  }
+
+  /// The toast lane drew [tip] this frame: adds the time since its last frame to its on-screen time (a
+  /// gap over a second means it was hidden, so it only restarts the count). Returns when this
+  /// showing began, for the strip's entrance.
+  DateTime tipSeen(ModalEntry tip) {
+    final now = DateTime.now();
+    final last = tip.d['lastSeen'] as DateTime?;
+    final gap = last == null ? 1 << 30 : now.difference(last).inMilliseconds;
+    if (gap <= 1000) {
+      tip.d['seenMs'] = (tip.d['seenMs'] as int? ?? 0) + gap;
+    } else {
+      tip.d['showFrom'] = now;
+    }
+    tip.d['lastSeen'] = now;
+    return tip.d['showFrom'] as DateTime;
   }
 
   ModalEntry open(String board, {Map<String, dynamic> d = const {}, int pri = ModalPri.flow}) {
