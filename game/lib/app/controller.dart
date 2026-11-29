@@ -166,7 +166,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   /// Music and ambience for what is on screen (11-Audio §2/§4): the title on the intro, the map theme on
   /// the world/region/stage maps, battle / boss / dungeon music, or the hub (day or night by ground).
   /// Menus, the shop, the bag and every other view keep the music of the current activity, so music
-  /// never stops; the tribulation cards (F21/F22) bring the storm.
+  /// never stops; the tribulation cards (F21/F22) bring the storm; the breakthrough run (F09) its war drums
+  /// while the ring fills, then the hub again under the result's stinger.
   void syncAudioScene() {
     final path = router?.routeInformationProvider.value.uri.path ?? '/';
     final s = state;
@@ -183,6 +184,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       scene = AudioScene.of('title');
     } else if (top == 'F21' || top == 'F22') {
       scene = AudioScene.of('tribulation');
+    } else if (btScreen && (sim.btRun?.running ?? false)) {
+      scene = AudioScene.of('breakthrough', ground: sim.btRun!.body ? s.trainGround : s.meditateGround);
     } else if (path.startsWith('/map') || path.startsWith('/dungeons')) {
       scene = AudioScene.of('map');
     } else if (path.startsWith('/tower')) {
@@ -422,8 +425,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   GoRouter? router;
   /// A route to open once init finishes (board demos).
   String? initialRoute;
-  /// F09 is showing (the run pauses when it is not; the app going away pauses it too).
-  bool btScreen = false;
+  /// F09 is showing (the run pauses when it is not; the app going away pauses it too). While it shows a
+  /// running breakthrough, the breakthrough loop plays (syncAudioScene).
+  bool get btScreen => _btScreen;
+  set btScreen(bool v) {
+    if (v == _btScreen) return;
+    _btScreen = v;
+    syncAudioScene();
+  }
+
+  bool _btScreen = false;
 
   /// The path of the route on top ('/' = the activity screens). go_router's
   /// `currentConfiguration.uri` leaves out pushed routes (it would still read '/' with F09, Gear or the
@@ -604,6 +615,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           audio.forEvent(e.type, e.d, fast: fast); // every other event has its sound too (audio.dart)
       }
     }
+    // a breakthrough run starts (again) or ends: its loop comes in, or leaves for the hub under the result
+    if (evs.any((e) => e.type == 'btStart' || e.type == 'btEnd')) syncAudioScene();
   }
 
   void _drainNotices() {

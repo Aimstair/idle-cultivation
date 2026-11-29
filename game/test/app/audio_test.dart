@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:idle_cultivation/app/audio.dart';
+import 'package:idle_cultivation/app/audio_lengths.g.dart';
 import 'package:idle_cultivation/app/ui/kit/kit.dart';
 import 'package:idle_cultivation/core/data.dart';
 import 'package:idle_cultivation/core/model.dart';
@@ -100,6 +101,38 @@ void main() {
       expect(AudioScene.of('tower').music, 'mus_dungeon');
       expect(AudioScene.of('tribulation').music, 'mus_tribulation');
       expect(AudioScene.of('tribulation').bed, 'amb_storm');
+    });
+
+    test('the breakthrough run (F09) has its own loop over the ground bed, kept low; it is bundled', () {
+      final s = AudioScene.of('breakthrough', ground: 'moonlit_lake_pavilion');
+      expect(s.music, 'mus_breakthrough');
+      expect(s.bed, 'amb_lake_night');
+      expect(s.bedGain, lessThan(1));
+      expect(audioLengths['mus_breakthrough'], inInclusiveRange(30000, 60000), reason: 'a 30-60 s seamless loop');
+    });
+
+    test('the breakthrough loop crossfades in from the hub, and leaves quickly (1.2 s) when the run ends', () {
+      final hub = AudioScene.of('hub', ground: 'humble_hut');
+      a.setScene(hub);
+      for (var i = 0; i < 60; i++) {
+        a.tick(0.05);
+      }
+      a.setScene(AudioScene.of('breakthrough', ground: 'humble_hut'));
+      expect(a.musicPlaying, 'mus_breakthrough');
+      for (var i = 0; i < 30; i++) {
+        a.tick(0.05); // 1.5 s: the hub is still fading out (2 s)
+      }
+      expect(log, isNot(contains('stop loop mus_hub_day')));
+      for (var i = 0; i < 20; i++) {
+        a.tick(0.05);
+      }
+      expect(log, contains('stop loop mus_hub_day'));
+      a.setScene(hub);
+      expect(a.musicPlaying, 'mus_hub_day');
+      for (var i = 0; i < 26; i++) {
+        a.tick(0.05); // 1.3 s
+      }
+      expect(log, contains('stop loop mus_breakthrough'));
     });
 
     test('a scene change crossfades to the new track and stops the old one once silent', () {

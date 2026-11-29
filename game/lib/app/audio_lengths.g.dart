@@ -60,6 +60,7 @@ const audioLengths = <String, int>{
   'miss': 250,
   'mus_battle': 122182,
   'mus_boss': 82286,
+  'mus_breakthrough': 58182,
   'mus_dungeon': 109714,
   'mus_hub_day': 160000,
   'mus_hub_night': 157091,

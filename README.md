@@ -20,7 +20,7 @@
 | — | [M1 plan](M1-PLAN.md) | M1 Alpha technical plan: scope, architecture, backend, monetization, assets, sprints, account setup (draft 2026-10-21) |
 | 9 | [Master Sheets](09-Master-Sheets.md) | Prompt pack for the first approved art: hero, monsters + boss, 12 icons |
 | 10 | [Character Prompt Pack](10-Character-Prompt-Pack.md) | Every monster, boss and pet for v1.0 (195 rows) with copy-paste prompts in the official GPT style; checklist in `art/character_manifest.csv` |
-| 11 | [Audio Plan](11-Audio.md) | Music (8 loops + 10 stingers), 8 ambience beds, ~75 SFX: direction, prompts, tools and licences, mixing rules, file specs |
+| 11 | [Audio Plan](11-Audio.md) | Music (9 loops + 10 stingers), 8 ambience beds, ~75 SFX: direction, prompts, tools and licences, mixing rules, file specs |
 | — | `tools/inbox.py` | Drop-folder tool for character art: `next` builds art/_review/next.html, `process` cleans and stages everything saved into art/_inbox/, `approve` / `redo` update the checklist |
 | — | [Screens (canvas)](https://claude.ai/artifact/6uwPXJEDkExMrk9tvCgooG) | **The source of truth for the UI:** the final-look boards F00–F71 (page *v1.0 screens · final look*; F00 Launch added 2026-10-25), sources and PNGs in `design/screens/`. Screen-by-screen spec and board index: [content/14-UI-Tutorial](content/14-UI-Tutorial.md) |
 | 8 | [Art Bible](08-Art-Bible.md) | Chibi style rules, color system, layered characters, AI prompt templates, asset list |
