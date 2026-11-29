@@ -117,7 +117,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
             alignment: Alignment.centerLeft, child: St(title, size: 14, color: K.goldEdge))),
         const SizedBox(width: 8),
         if (chip)
-          Shrink(Container(padding: const EdgeInsets.fromLTRB(8, 2, 8, 2), decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8)),
+          Shrink(PlaqueBox(tone: ShapeTone.well, height: 20, padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Text(note, maxLines: 1, style: nunito(10.5, color: K.muted))), flex: 4)
         else
           Expanded(child: Text(note, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10.5, color: K.tanDim2))),
@@ -160,8 +160,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
       ])),
       // what is worn
       Positioned(right: 6, top: 8, width: 90, child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Container(height: 22, padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5), alignment: Alignment.center,
-            decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5)),
+        PlaqueBox(tone: ShapeTone.well, height: 22, padding: const EdgeInsets.symmetric(horizontal: 3),
             child: Text(t.cosWearing.toUpperCase(), style: lbl(color: K.goldEdge).copyWith(fontSize: 9))),
         const SizedBox(height: 6),
         Row(mainAxisSize: MainAxisSize.min, children: [
@@ -269,10 +268,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
           SizedBox(width: 60, height: 20, child: OverflowBox(minWidth: 0, maxWidth: 100, maxHeight: 20, child: pill)),
         ])),
         if (worn) Positioned(left: 0, right: 0, top: -2, child: Center(child: Transform.rotate(angle: -8 * math.pi / 180,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-              decoration: BoxDecoration(gradient: KGrad.seal, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.goldEdge, width: 1.5),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+            child: PlaqueBox(tone: ShapeTone.red, height: 17, padding: const EdgeInsets.symmetric(horizontal: 3),
               child: Text(t.cosWearing, style: baloo(9.5, color: K.goldEdge, height: 14 / 9.5)),
             )))),
         if (d.neverReturns && !owned) Positioned(left: -4, top: -6, child: Transform.rotate(angle: -4 * math.pi / 180,
@@ -282,24 +278,16 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
     );
   }
 
-  /// `.pb`: the 20 px pill under a card (gold price, jade Equip, dark Equipped / how).
+  /// `.pb`: the 20 px tablet / plaque under a card (gold price, jade Equip, dark Equipped / how).
   Widget _pb(String text, {Widget? icon, bool jade = false, bool dark = false, bool small = false}) {
-    final grad = dark
-        ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.rose1, K.rose])
-        : jade
-            ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade1, K.jade2, K.jade3], stops: [0, .55, 1])
-            : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold1, K.gold2, K.gold3], stops: [0, .55, 1]);
-    return Container(
-      height: 20,
-      padding: EdgeInsets.symmetric(horizontal: small ? 4 : 7),
-      decoration: BoxDecoration(gradient: grad, borderRadius: BorderRadius.circular(10), border: Border.all(color: dark ? K.roseRim : K.rose, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.shadow, offset: Offset(0, 2))]),
-      child: FitRow(children: [
-        if (icon != null) ...[icon, const SizedBox(width: 3)],
-        Text(text, maxLines: 1, style: baloo(small ? 8.5 : 10.5, color: dark ? K.muted : jade ? K.white : K.rose, height: 1)
-            .copyWith(letterSpacing: small ? -.1 : 0)),
-      ]),
-    );
+    final row = FitRow(children: [
+      if (icon != null) ...[icon, const SizedBox(width: 3)],
+      Text(text, maxLines: 1, style: baloo(small ? 8.5 : 10.5, color: dark ? K.muted : jade ? K.white : K.rose, height: 1)
+          .copyWith(letterSpacing: small ? -.1 : 0)),
+    ]);
+    // dark = info (Equipped / how to get): B · plaque; jade Equip and the gold price are buttons: A · tablet
+    if (dark) return PlaqueBox(tone: ShapeTone.well, height: 20, padding: EdgeInsets.symmetric(horizontal: small ? 2 : 3), child: row);
+    return TabletBox(tone: jade ? ShapeTone.jade : ShapeTone.gold, height: 20, depth: 2, padding: const EdgeInsets.symmetric(horizontal: 6), child: row);
   }
 
   /// One aura of the row: the disc, its name and a chip.
@@ -323,10 +311,8 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
       chip = KitMini('$price', tone: MiniTone.gold, icon: jadeIcon(14));
       tap = () => CosmActions.buy(g, t, d.id);
     } else {
-      chip = Container(
-        height: 18, padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-        decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: K.roseRim, width: 1.5)),
-        child: Text(d.how, maxLines: 1, softWrap: false, style: baloo(9, color: K.dim, height: 1.6)),
+      chip = PlaqueBox(tone: ShapeTone.well, height: 18, padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: Text(d.how, maxLines: 1, softWrap: false, style: baloo(9, color: K.dim, height: 1.2)),
       );
     }
     final lockedLook = !owned && price == null;

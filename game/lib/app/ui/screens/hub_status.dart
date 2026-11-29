@@ -176,9 +176,10 @@ class _BuffRow extends StatelessWidget {
             Flexible(child: Text(buffName(t, b), maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(13.5, color: K.cream, height: 1.15))),
             if (!bad) ...[
               const SizedBox(width: 6),
-              Container(
-                padding: const EdgeInsets.fromLTRB(5, 1, 5, 0),
-                decoration: BoxDecoration(color: const Color(0x8C0E6A50), borderRadius: BorderRadius.circular(6)),
+              PlaqueBox(
+                tone: ShapeTone.well,
+                height: 16,
+                padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: Text(_src(t, b), maxLines: 1, style: nunito(9.5, color: K.jade1, height: 1.2)),
               ),
             ],

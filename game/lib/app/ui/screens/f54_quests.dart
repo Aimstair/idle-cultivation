@@ -487,10 +487,9 @@ void questBack(BuildContext context, GameController g) {
 void toastQuest(GameController g, String text) => g.act((sm) => sm.notice('info', text), sfx: 'ui_tap');
 
 /// The header's right chip (`.chip.st.thin`, padding 4 9 3, 11.5 px, gold).
-Widget headerChip(Widget lead, String text) => Container(
-      padding: const EdgeInsets.fromLTRB(9, 3.5, 9, 3.5),
-      decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+Widget headerChip(Widget lead, String text) => PlaqueBox(
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 5),
       child: Row(mainAxisSize: MainAxisSize.min, children: [lead, const SizedBox(width: 5), St.thin(text, size: 11.5, color: K.goldEdge)]),
     );
 

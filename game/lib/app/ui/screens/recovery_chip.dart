@@ -52,26 +52,22 @@ class _RecoveryChip extends StatelessWidget {
     final pct = '${(to * 100).round()}';
     final now = '${(hpPct * 100).floor()}';
     final glow = ready ? beat! : 0.0;
+    // B · hanging plaque (info container): squared rosewood body with gold end caps; the ready glow sits behind it
     Widget pill = Container(
       // 214 wide: clear of the side rails' icons and badges (Hub x 0-78 / 312-390, Train's body nodes and
       // HP gauge) with the seal's overhang
       height: 48,
       width: 214,
-      padding: const EdgeInsets.fromLTRB(44, 7, 14, 0),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xF23A190C), Color(0xF21A0804)]),
-        borderRadius: const BorderRadius.all(Radius.circular(24)),
+        borderRadius: const BorderRadius.all(Radius.circular(4)),
         boxShadow: [
-          const BoxShadow(color: K.rose, spreadRadius: 1.5),
           const BoxShadow(color: Color(0x59000000), blurRadius: 14, offset: Offset(0, 6)),
           if (glow > 0) BoxShadow(color: Color.fromRGBO(255, 212, 90, .55 * glow), blurRadius: 16, spreadRadius: 2),
         ],
       ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(24)),
-        border: Border.all(color: Color.lerp(const Color(0xB3E8B657), K.goldEdge, glow)!, width: 1.5),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: PlaqueBox(height: 48, width: 214, padding: const EdgeInsets.fromLTRB(38, 0, 8, 0), child: Align(alignment: Alignment.topLeft, child: Padding(
+        padding: const EdgeInsets.only(top: 7),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         FitRow(children: [
           St(ready ? t.rcReady : t.pvRecovering, size: 13.5, color: ready ? K.goldEdge : K.white),
           if (!ready) ...[const SizedBox(width: 6), St.thin('$now%', size: 12, color: K.hp1)],
@@ -95,6 +91,7 @@ class _RecoveryChip extends StatelessWidget {
           ))),
         ),
       ]),
+      ))),
     );
     final w = Stack(clipBehavior: Clip.none, children: [
       pill,

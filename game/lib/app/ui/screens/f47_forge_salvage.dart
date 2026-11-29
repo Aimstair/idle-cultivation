@@ -203,15 +203,10 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
     return v;
   }
 
-  Widget _chip(List<Widget> children, {bool locked = false}) => Container(
+  Widget _chip(List<Widget> children, {bool locked = false}) => PlaqueBox(
+        tone: locked ? ShapeTone.well : ShapeTone.rose,
         height: 32,
-        padding: const EdgeInsets.fromLTRB(7, 0, 10, 0),
-        decoration: BoxDecoration(
-          gradient: KGrad.roseV,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: locked ? K.roseRim : K.goldRim, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
-        ),
+        padding: const EdgeInsets.fromLTRB(3, 0, 5, 0),
         child: FitRow(children: [
           for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(width: 6), c],
         ]),
@@ -228,12 +223,10 @@ class _F47ForgeSalvageState extends State<F47ForgeSalvage> {
       if (back.isNotEmpty) behind(back.first, 100, -28),
       if (back.length > 1) behind(back[1], 208, 28),
       anvilPiece(front.def.icon, size: 88, left: 151, top: 66),
-      Positioned(left: 224, top: 132, child: Container(
+      Positioned(left: 224, top: 132, child: PlaqueBox(
         height: 22,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(11), border: Border.all(color: K.goldEdge, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)]),
-        child: Text('×${picked.length}', style: baloo(13, color: K.goldEdge, height: 20 / 13)),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Text('×${picked.length}', style: baloo(13, color: K.goldEdge, height: 1.2)),
       )),
     ];
   }

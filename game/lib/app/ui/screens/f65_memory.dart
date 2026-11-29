@@ -104,10 +104,9 @@ class _F65MemoryState extends State<F65Memory> {
             Positioned(left: 112, top: 14, child: St(t.mfTitle, size: 21)),
             Positioned(left: 113, top: 40, width: 196, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: Text(t.mfSub, maxLines: 1, style: nunito(11, color: K.muted, height: 1)))),
-            Positioned(right: 12, top: 20, child: Container(
-              padding: const EdgeInsets.fromLTRB(9, 4, 9, 4),
-              decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+            Positioned(right: 12, top: 20, child: PlaqueBox(
+              height: 26,
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 KitImage(Art.ui('kit/rewards/quest_story'), width: 16, height: 16),
                 const SizedBox(width: 5),

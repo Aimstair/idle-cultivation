@@ -280,17 +280,10 @@ class _F44State extends State<F44Fields> {
       );
 
   Widget _timerChip(String text, {bool gold = false, bool plant = false, bool stone = false}) => Positioned(left: 0, right: 0, top: 88,
-      child: Center(child: Container(
+      child: Center(child: PlaqueBox(
+        tone: gold ? ShapeTone.gold : ShapeTone.rose,
         height: 20,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          gradient: gold
-              ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold1, K.gold2, K.gold3], stops: [0, .55, 1])
-              : KGrad.roseV,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: gold ? K.gold1 : plant ? K.jade2 : K.goldRim, width: 1.5),
-          boxShadow: [const BoxShadow(color: K.rose, spreadRadius: 1), if (gold) const BoxShadow(color: Color(0xE6FFD45A), blurRadius: 12)],
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (stone) ...[KitImage(Art.ui('hub/cur_stone'), width: 14, height: 14), const SizedBox(width: 3)],
           Text(text, style: baloo(11, color: gold ? K.rose : plant ? K.jade1 : K.cream, height: 1.2)),

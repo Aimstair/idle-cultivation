@@ -139,7 +139,7 @@ class _F60RoutineState extends State<F60Routine> {
               _chip(Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.lfUpkeepPerLoop} · '),
                 TextSpan(text: _upkeep(t, def), style: const TextStyle(color: K.jade1)),
-              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), padding: const EdgeInsets.fromLTRB(8, 3.5, 8, 3.5)),
+              ]), style: baloo(11, color: K.goldEdge, height: 1.2).copyWith(shadows: KOutline.thin)), height: 24, padding: const EdgeInsets.symmetric(horizontal: 5)),
             ])),
             // reads as
             Positioned(left: 12, top: 578, width: 366, height: 86, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
@@ -226,15 +226,11 @@ class _F60RoutineState extends State<F60Routine> {
         const SizedBox(width: 6),
         St.thin(running ? t.lfRunningLoop('${g.state.routineLoops + 1}') : g.state.routine == null ? t.lfNotSaved : t.lfPaused,
             size: 11.5, color: K.goldEdge),
-      ]), padding: const EdgeInsets.fromLTRB(9, 6, 9, 1));
+      ]), height: 24, padding: const EdgeInsets.symmetric(horizontal: 5));
 
   /// `.chip` with custom padding.
-  Widget _chip(Widget child, {EdgeInsets padding = const EdgeInsets.fromLTRB(6, 1.5, 6, 1.5)}) => Container(
-        padding: padding,
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
-        child: child,
-      );
+  Widget _chip(Widget child, {double height = 20, EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 3)}) =>
+      PlaqueBox(height: height, padding: padding, child: child);
 
   Widget _preset(L10n t, String id, RoutineDef def) {
     final p = routinePreset(id);
@@ -244,19 +240,11 @@ class _F60RoutineState extends State<F60Routine> {
       sink: 2,
       semantics: t.lfPresetLabel(name),
       onTap: () => g.act((sm) => sm.applyRoutinePreset(id), sfx: 'ui_tap'),
-      child: Container(
+      child: TabletBox(
+        tone: on ? ShapeTone.jade : ShapeTone.rose,
         height: 34,
-        padding: const EdgeInsets.only(top: 4),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: K.rose, width: 2),
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: on ? const [K.jadeBar1, K.jadeBar2, K.jade3] : const [K.rose1, K.rose], stops: on ? const [0, .55, 1] : null),
-          boxShadow: [const BoxShadow(color: K.shadow50, offset: Offset(0, 2)), if (on) const BoxShadow(color: Color(0xB33FC79A), blurRadius: 10)],
-        ),
-        foregroundDecoration: BoxDecoration(borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: on ? const Color(0xE6FFF6C8) : const Color(0x8CE8B657), width: 1.5)),
+        pressed: on,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (on) ...[const Glyph(CraftGlyphs.tick, size: 12, color: K.rose3), const SizedBox(width: 4)],
           Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(name, size: 11.5, color: on ? K.white : K.muted))),
@@ -363,11 +351,9 @@ class _F60RoutineState extends State<F60Routine> {
         sink: 0,
         semantics: semantics,
         onTap: onTap,
-        child: Container(
+        child: PlaqueBox(
           height: 24,
-          padding: const EdgeInsets.fromLTRB(6, 0, 8, 0),
-          decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-              boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+          padding: const EdgeInsets.fromLTRB(2, 0, 4, 0),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(width: 5), c],
             const SizedBox(width: 2),

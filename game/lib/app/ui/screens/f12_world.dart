@@ -97,10 +97,9 @@ class _F12WorldState extends State<F12World> {
     context.canPop() ? context.pop() : context.go('/');
   }
 
-  Widget _chipDim(String text) => Container(
-        padding: const EdgeInsets.fromLTRB(10, 2.5, 10, 2.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+  Widget _chipDim(String text) => PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: St.thin(text, size: 11, color: K.muted),
       );
 

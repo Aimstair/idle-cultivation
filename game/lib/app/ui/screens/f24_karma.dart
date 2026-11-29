@@ -129,11 +129,11 @@ class _F24KarmaState extends State<F24Karma> {
             Positioned(left: 14, top: 494, width: 362, height: 196, child: Semantics(label: t.kmSelected(p.name), child: KitCard(child: _card(t, p)))),
             // footer chips
             Positioned(left: 14, width: 362, top: 708, child: Row(children: [
-              Shrink(Pressable(sink: 0, semantics: t.kmRespecConfirm, onTap: () => _respec(t), child: Container(
-                  height: 26,
+              Shrink(Pressable(sink: 0, semantics: t.kmRespecConfirm, onTap: () => _respec(t), child: TabletBox(
+                  tone: _respecArmed ? ShapeTone.red : ShapeTone.rose,
+                  height: 28,
+                  depth: 2,
                   padding: const EdgeInsets.symmetric(horizontal: 9),
-                  decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7),
-                      border: Border.all(color: _respecArmed ? K.goldEdge : K.roseRim, width: 1.5)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     const Glyph(GlyphDef(strokes: ['M4 12a8 8 0 1 0 2.3-5.7', 'M4 4v5h5']), size: 12, color: K.tan),
                     const SizedBox(width: 5),
