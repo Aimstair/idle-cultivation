@@ -73,10 +73,10 @@ class F37Pets extends StatelessWidget {
             Positioned(left: 256, top: 78, child: St.thin(t.ptPassiveSlots.toUpperCase(), size: 10, color: K.muted, spacing: 1)),
             for (var i = 0; i < 3; i++) Positioned(left: 256, top: 96 + 70.0 * i, width: 122, height: 60, child: _passiveSlot(context, t, i)), // board x 262
             // the active pet's role
-            if (ad != null) Positioned(left: 10, right: 10, top: 345, height: 64, child: _roleCard(t, ad, active!)),
+            if (ad != null) Positioned(left: 10, right: 10, top: _roleTop, height: _roleH, child: _roleCard(t, ad, active!)),
             // roster
             // the count follows the (translated) title 8 px after it instead of a fixed x 78 ("Danh sách" ran under it)
-            Positioned(left: 14, top: 416, child: Row(children: [
+            Positioned(left: 14, top: _rosterTop, height: 28, child: Row(children: [
               St(t.ptRoster, size: 15),
               const SizedBox(width: 8),
               pill([Text.rich(TextSpan(children: [
@@ -84,16 +84,23 @@ class F37Pets extends StatelessWidget {
                 TextSpan(text: ' ${t.ptOfTotal('$petRosterSize')}'),
               ]), style: baloo(11, color: K.cream, height: 1.2))], height: 22),
             ])),
-            Positioned(right: 14, top: 413, child: _incubator(context, t)),
-            const Positioned(left: 10, right: 10, top: 444, height: 278, child: KitWindow(child: SizedBox.expand())),
-            // the grid sits over the frame (as on the board, the last row's labels touch its rim); it scrolls past 12 pets
-            Positioned(left: 26, width: 338, top: 459, height: 256, child: _roster(context, t)),
-            Positioned(left: 14, right: 14, top: 725, height: 24, child: _pity(t)),
+            Positioned(right: 14, top: _rosterTop, child: _incubator(context, t)),
+            const Positioned(left: 10, right: 10, top: _winTop, height: _winH, child: KitWindow(child: SizedBox.expand())),
+            // the grid scrolls inside the window's rim (past 12 pets), clear of its frame
+            Positioned(left: 26, width: 338, top: _winTop + charWinRim, height: _winH - 2 * charWinRim, child: _roster(context, t)),
+            Positioned(left: 14, right: 14, top: _pityTop, height: 24, child: _pity(t)),
             Positioned(left: 0, bottom: 0, child: characterNav(context, g, t, CharTab.pets)),
             toastLane(g, top: 120),
           ]));
         },
       );
+
+  // the column under the spring stone: charGap between the sections on screen
+  static const _roleTop = 342 + charGap - charFrameTop, _roleH = 64.0; // under the chips (y 342)
+  static const _rosterTop = _roleTop + _roleH - charFrameFoot + charGap;
+  static const _winTop = _rosterTop + 28 + charGap - charFrameTop;
+  static const _pityTop = charContentBottom - 24; // a plaque: its art fills the box
+  static const _winH = _pityTop - charGap + charFrameFoot - _winTop;
 
   /// The Beast Cores the header counts: the highest tier owned (the feed grid's core).
   String _bestCore() {
@@ -257,8 +264,9 @@ class F37Pets extends StatelessWidget {
     final undiscovered = [for (final d in pets) if (sim.ownedPet(d.id) == null) d];
     final tiles = <Widget>[for (final p in owned) _ownedTile(context, t, p), for (final d in undiscovered) _lockedTile(t, d)];
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 14), // room for the first row's Evolve! / Active tags and the labels under the side tiles
-      child: Wrap(spacing: (314 - 4 * 64) / 3, runSpacing: 16, children: tiles), // rows 3 px closer pay for the top room
+      padding: const EdgeInsets.fromLTRB(12, 14, 12, 3 + _nameH + 6), // room for the first row's Evolve! / Active tags (9 above) and the last row's names
+      // a name (3 + two lines under its tile) charGap above the next row's tags (9 over)
+      child: Wrap(spacing: (314 - 4 * 64) / 3, runSpacing: 3 + _nameH + charGap + 9, children: tiles),
     );
   }
 
@@ -279,11 +287,16 @@ class F37Pets extends StatelessWidget {
                 child: Text(t.ptTagEvolve, style: baloo(9.5, height: 13 / 9.5).copyWith(shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])),
               )))),
           Positioned(right: -4, bottom: -4, child: countChip(t.ptLv('${p.level}'), size: 10.5)),
-          // 80 of the 85 px column pitch, shrinking past it: neighbouring names ran into each other
-          Positioned(left: -8, right: -8, bottom: -15, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
-              child: St.thin(petShortName(d.name(p.stage)), size: 9, align: TextAlign.center)))),
+          // 80 of the 85 px column pitch, a second line before it shrinks: neighbouring names ran into each other
+          Positioned(left: -8, right: -8, top: 64 + 3, child: _tileName(petShortName(d.name(p.stage)), K.white)),
         ])));
   }
+
+  /// A tile's name under it: up to two lines in the 80 px column, shrinking only past that.
+  static Widget _tileName(String s, Color c) => SizedBox(height: _nameH, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+      child: SizedBox(width: 80, child: Text(s, maxLines: 2, textAlign: TextAlign.center,
+          style: baloo(9, color: c, height: 1.0).copyWith(shadows: KOutline.thin))))));
+  static const _nameH = 18.0;
 
   Widget _violetFlag(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -298,8 +311,7 @@ class F37Pets extends StatelessWidget {
           Positioned.fill(child: KitImage(rarityFrame(SlotRarity.mortal))),
           Positioned(left: 9, top: 8, child: KitImage(petArt(d), width: 46, height: 46, fit: BoxFit.contain, filter: silhouette)),
           Positioned(right: -5, top: -5, child: KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22)),
-          Positioned(left: -8, right: -8, bottom: -15, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
-              child: St.thin(petSourceShort(d), size: 9, color: K.muted, align: TextAlign.center)))),
+          Positioned(left: -8, right: -8, top: 64 + 3, child: _tileName(petSourceShort(d), K.muted)),
         ])),
       );
 

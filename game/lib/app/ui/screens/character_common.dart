@@ -126,3 +126,58 @@ Text bodyText(String s, {double size = 11, Color color = K.muted, FontWeight wei
         TextAlign align = TextAlign.left}) =>
     Text(s, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis, textAlign: align,
         style: nunito(size, color: color, weight: weight, height: height));
+
+// ---- the Character screens' spacing (F30-F38), one set for all the tabs (2026-11-29)
+/// The clear space between two sections (cards, windows, rows of controls), visible edge to visible edge.
+const charGap = 8.0;
+
+/// The space from a container's visible rim to its content: the same at the top, the bottom and the sides.
+const charPad = 10.0;
+
+/// A small caps label sits this far above its value, a title this far above its body text.
+const charLabelGap = 4.0;
+
+/// [KitWindow]: its rim drawn inside the box, out to the inner gold line (of the 22 px nine-slice border).
+const charWinRim = 11.0;
+
+/// A titled window: the visible foot of its banner (the 36 px banner frame drawn at top 2), from the window's top.
+const charWinBanner = 33.0;
+
+/// The kit's frames (KitWindow, KitCard, KitParchment) draw their visible edge this far inside their box at
+/// the top and at the foot: two framed boxes [charBoxGap] apart show [charGap] between them.
+const charFrameTop = 2.0, charFrameFoot = 2.5;
+const charBoxGap = charGap - charFrameTop - charFrameFoot;
+
+/// The sub-nav ledge's visible top (characterNav at y 744: its ledge art shows from 2.5 px under it), and the
+/// visible foot of a Character screen's content, [charGap] above it.
+const charNavLedge = 746.5;
+const charContentBottom = charNavLedge - charGap;
+
+/// The box foot of a framed section that ends the content ([charContentBottom] on screen).
+const charFramedBottom = charContentBottom + charFrameFoot;
+
+/// A [KitWindow] with a centred banner [title]: [child] sits [charPad] under the banner and [charPad]
+/// above the inner rim, 21 px in from the sides (the rim plus [charPad]). With [scroll], content taller than
+/// the window scrolls: it runs under the padding bands, which fade it out, so at rest (and scrolled to the end)
+/// it keeps the same [charPad] at the top and the bottom.
+Widget titledWindow(String title, double bannerW, Widget child, {bool scroll = false}) => Stack(clipBehavior: Clip.none, children: [
+      const Positioned.fill(child: KitWindow(child: SizedBox.expand())),
+      if (!scroll)
+        Positioned(left: charWinRim + charPad, right: charWinRim + charPad, top: charWinBanner + charPad, bottom: charWinRim + charPad,
+            child: child)
+      else
+        Positioned(left: charWinRim + charPad, right: charWinRim + charPad, top: charWinBanner, bottom: charWinRim,
+            child: LayoutBuilder(builder: (c, box) {
+              final f = charPad / box.maxHeight;
+              return ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                    colors: const [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+                    stops: [0, f, 1 - f, 1]).createShader(r),
+                child: SingleChildScrollView(physics: const ClampingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(vertical: charPad), child: child),
+              );
+            })),
+      Positioned(left: 0, right: 0, top: 2, child: Center(child: FrameBox(Frame.banner, width: bannerW, height: 36,
+          child: Center(child: St(title, size: 14))))),
+    ]);

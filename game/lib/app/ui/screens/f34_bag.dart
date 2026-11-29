@@ -108,7 +108,7 @@ class _F34BagState extends State<F34Bag> {
         });
       })),
       // grid
-      Positioned(left: 10, right: 10, top: 104, height: 434, child: Semantics(label: t.chGridLabel('${list.length}'), child: KitWindow(
+      Positioned(left: 10, right: 10, top: 104, height: _autoTop - charBoxGap - 104, child: Semantics(label: t.chGridLabel('${list.length}'), child: KitWindow(
         child: Transform.translate(offset: const Offset(0, -2), child: _tab == 3 && list.isEmpty
             ? Center(child: bodyText(t.chEggsEmpty('${realms[unlockById('pets').realm].name} 1'), size: 12, align: TextAlign.center))
             // the top padding keeps the first row's E / NEW / lock badges (they sit above their slots) inside the clip
@@ -116,11 +116,16 @@ class _F34BagState extends State<F34Bag> {
                 child: _grid(vm, t, list, sel, used, cap))),
       ))),
       // auto-salvage
-      Positioned(left: 10, right: 10, top: 541, height: 52, child: _autoSalvage(vm, t)),
+      Positioned(left: 10, right: 10, top: _autoTop, height: _autoH, child: _autoSalvage(vm, t)),
       // selected item
-      if (sel != null) Positioned(left: 10, right: 10, top: 597, height: 149, child: _selected(vm, t, sel)),
+      if (sel != null) Positioned(left: 10, right: 10, top: _selTop, height: _selH, child: _selected(vm, t, sel)),
     ];
   }
+
+  // bottom up from the sub-nav, charGap between the sections on screen
+  static const _selH = 149.0, _autoH = 52.0;
+  static const _selTop = charFramedBottom - _selH;
+  static const _autoTop = _selTop - charBoxGap - _autoH;
 
   String _sortName(L10n t) => switch (_sort) { 'rarity' => t.chSortRarity, 'slot' => t.chSortSlot, _ => t.chSortNewest };
 
