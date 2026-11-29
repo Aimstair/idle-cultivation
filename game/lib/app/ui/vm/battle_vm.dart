@@ -299,13 +299,16 @@ class BattleVm {
       };
 
   // ------------------------------------------------------------------ loot feed
+  /// Currency counts read as whole numbers below 1K ("×1", not "×1.9"; a kill's stones are fractional early on).
+  static double _whole(double n) => n >= 1000 ? n : (n < 1 ? 1 : n.floorToDouble());
+
   /// The session's loot, newest first: items (rarity frames) and the currencies the fights paid (Spirit
   /// Stones, first-clear Jade, event Lanterns) as icon slots with "×N" (icons, not words: user 2026-11-29).
   List<LootVm> get loot => [
         for (final l in g.recentLoot)
           if (l['cur'] != null)
             LootVm(switch (l['cur']) { 'jade' => 'hub/cur_jade', 'lanterns' => 'screens/cur_lantern', _ => 'hub/cur_stone' }, SlotRarity.mortal,
-                '×${fmtGain((l['n'] as num).toDouble())}',
+                '×${fmtGain(_whole((l['n'] as num).toDouble()))}',
                 switch (l['cur']) { 'jade' => t.evJade, 'lanterns' => t.evLanterns, _ => t.evStones }, l['fresh'] as int, currency: true)
           else if (items[l['id']] != null)
             LootVm(items[l['id']]!.icon, SlotRarity.values[(l['r'] as int).clamp(0, 4)], '×${fmtGain((l['n'] as num).toDouble())}',
