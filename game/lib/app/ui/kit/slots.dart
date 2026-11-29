@@ -3,6 +3,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
+import 'shapes.dart';
 import 'tokens.dart';
 
 enum SlotRarity { mortal, spirit, earth, heaven, immortal, empty }
@@ -27,9 +28,10 @@ class ItemSlot extends StatelessWidget {
         Positioned.fill(child: KitImage(rarityFrame(icon == null ? SlotRarity.empty : rarity))),
         if (icon != null) Positioned(left: size * .17, top: size * .17, width: size * .66, height: size * .66, child: KitImage(Art.ui(icon!))),
         if (count != null)
-          Positioned(right: -4, bottom: -4, child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
+          Positioned(right: -4, bottom: -4, child: PlaqueBox(
+            height: 19,
+            caps: false,
+            padding: const EdgeInsets.symmetric(horizontal: 8.5),
             child: Text(count!, style: baloo(11, color: K.cream, height: 16 / 11)),
           )),
         if (locked) Positioned(right: -4, top: -4, child: KitImage(Art.ui('kit/map/lock_badge'), width: 20, height: 20)),

@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'ambient.dart';
 import 'art.dart';
 import 'buttons.dart';
+import 'shapes.dart';
 import 'seals.dart';
 import 'text.dart';
 import 'tokens.dart';
@@ -115,7 +116,7 @@ class FitLines extends StatelessWidget {
       ]);
 }
 
-/// `bar_currency` with the coin hanging off its left end and the value right-aligned (Jade adds `btn_plus`).
+/// The currency plaque with the coin hanging off its left end and the value right-aligned (Jade adds `btn_plus`).
 /// With [amount] the number counts to each new value (kit/ambient.dart CountUp) instead of jumping:
 /// fmtNum, or whole numbers when [whole] (Jade).
 class CurrencyBar extends StatelessWidget {
@@ -133,7 +134,8 @@ class CurrencyBar extends StatelessWidget {
         width: width,
         height: 26,
         child: Stack(clipBehavior: Clip.none, children: [
-          Positioned.fill(child: KitImage(Art.ui('hub/bar_currency'))),
+          // a B · hanging plaque (the pill redesign of 2026-11-29); the coin hangs over its left cap
+          const Positioned.fill(child: PlaqueBox(height: 26, child: SizedBox.shrink())),
           Positioned(left: -13, top: -3, child: KitImage(coin, width: 32, height: 32)),
           // a very long value (a whole-number Jade purse) shrinks before it reaches the coin
           Positioned(left: 22, right: 26, top: 6, child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,

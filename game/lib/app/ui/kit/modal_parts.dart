@@ -9,6 +9,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'buttons.dart';
+import 'shapes.dart';
 import 'text.dart';
 import 'tokens.dart';
 
@@ -345,7 +346,8 @@ class MGlyphPainter extends CustomPainter {
 
 // ------------------------------------------------------------------ helper buttons with a tag
 
-/// `.tag` under a helper button: `.st.thin` 10.5 px on a gradient pill, 1.5 px white rim + rosewood ring.
+/// `.tag` under a helper button: `.st.thin` 10.5 px on a B · hanging plaque whose fill follows [colors]
+/// (jade, hp → red, qi → dark well, violet and rose → rosewood).
 class TagPill extends StatelessWidget {
   final String text;
   final List<Color> colors;
@@ -358,16 +360,19 @@ class TagPill extends StatelessWidget {
   static const violet = [K.vio1, K.vio2, K.vio3];
   static const violet2 = [K.vio2, K.vio3];
   static const rose = [K.rose1, K.rose];
+  ShapeTone get _tone {
+    if (identical(colors, jade)) return ShapeTone.jade;
+    if (identical(colors, hp)) return ShapeTone.red;
+    if (identical(colors, qi)) return ShapeTone.well; // no cyan / violet plaques: the dark well and rosewood
+    if (colors.isNotEmpty && (colors.first == K.gold1 || colors.first == K.gold2)) return ShapeTone.gold;
+    return ShapeTone.rose;
+  }
+
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(6, 0, 6, 1),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors,
-              stops: colors.length == 3 ? const [0, .6, 1] : null),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: K.white, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)],
-        ),
+  Widget build(BuildContext context) => PlaqueBox(
+        tone: _tone,
+        height: (size + 8).roundToDouble(),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: St.thin(text, size: size, color: color),
       );
 }
@@ -402,9 +407,10 @@ class CountChip extends StatelessWidget {
   final String text;
   const CountChip(this.text, {super.key});
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 5),
-        decoration: BoxDecoration(color: K.rose, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
+  Widget build(BuildContext context) => PlaqueBox(
+        height: 19,
+        caps: false,
+        padding: const EdgeInsets.symmetric(horizontal: 8.5),
         child: Text(text, maxLines: 1, style: baloo(11, color: K.cream, height: 16 / 11)),
       );
 }

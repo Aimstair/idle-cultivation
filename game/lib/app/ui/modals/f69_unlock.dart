@@ -144,9 +144,10 @@ class F69Unlock extends StatelessWidget {
     }
   }
 
-  Widget _uchip(String icon, String text) => Container(
-        padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
-        decoration: BoxDecoration(color: const Color(0x991A0804), borderRadius: BorderRadius.circular(9), border: Border.all(color: K.roseRim, width: 1.5)),
+  Widget _uchip(String icon, String text) => PlaqueBox(
+        tone: ShapeTone.well,
+        height: 22,
+        padding: const EdgeInsets.symmetric(horizontal: 3),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(icon, width: 14, height: 14),
           const SizedBox(width: 4),
@@ -166,13 +167,10 @@ class F69Unlock extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12.5),
               border: Border.all(color: const Color(0x40FFE7A0), width: 1))))),
-          Positioned(left: 0, right: 0, top: -9, child: Center(child: Container(
-            padding: const EdgeInsets.fromLTRB(10, 1.5, 10, 1.5),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.goldEdge, Color(0xFFD6A443), K.roseRim], stops: [0, .55, 1]),
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: K.rose, width: 1.5),
-            ),
+          Positioned(left: 0, right: 0, top: -9, child: Center(child: PlaqueBox(
+            tone: ShapeTone.gold,
+            height: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Text(t.unPreset, style: baloo(11, color: K.rose, height: 1)),
           ))),
           Positioned(left: 10, top: 18, width: 274, child: Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

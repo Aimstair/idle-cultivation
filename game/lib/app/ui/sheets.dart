@@ -59,15 +59,12 @@ Widget _button(String label, VoidCallback? onTap, {Color color = K.lac2}) => Ges
       onTap: onTap == null ? null : () => KitSound.tap(onTap, 'ui_tap'),
       child: Opacity(
         opacity: onTap == null ? 0.45 : 1,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: K.rose, width: 2),
-            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(color, K.white, 0.25)!, color]),
-            boxShadow: const [BoxShadow(color: K.goldRim, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 3))],
-          ),
-          child: FittedBox(fit: BoxFit.scaleDown, child: St(label, size: 13, align: TextAlign.center)),
+        // an A · carved tablet; [color] picks the fill (lacquer red; rosewood for rose / violet; jade for teal / green)
+        child: TabletBox(
+          tone: color == K.lac2 ? ShapeTone.red : color == K.rose1 || color == const Color(0xFF6E5DC0) ? ShapeTone.rose : ShapeTone.jade,
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(label, size: 13, align: TextAlign.center))),
         ),
       ),
     );

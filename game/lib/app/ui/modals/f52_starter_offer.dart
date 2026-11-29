@@ -84,10 +84,10 @@ class F52StarterOffer extends StatelessWidget {
                 border: Border.all(color: const Color(0x40FFE7A0), width: 1)))),
             Positioned(left: 14, top: 9, child: St.thin(t.soValue, size: 10.5, color: K.muted, spacing: 1)),
             Positioned(left: 14, top: 27, child: St(t.soWorth, size: 16, color: K.muted)),
-            Positioned(left: 100, top: -12, child: Transform.rotate(angle: -0.1047, child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 2.5, 8, 2.5),
-              decoration: BoxDecoration(gradient: KGrad.badge, borderRadius: BorderRadius.circular(10), border: Border.all(color: K.white, width: 2),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)]),
+            Positioned(left: 100, top: -12, child: Transform.rotate(angle: -0.1047, child: PlaqueBox(
+              tone: ShapeTone.red,
+              height: 22,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
               child: St(t.soDiscount, size: 12.5),
             ))),
             Positioned(right: 8, top: 7, child: g.state.starterBought

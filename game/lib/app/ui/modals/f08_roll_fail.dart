@@ -109,14 +109,15 @@ class F08RollFail extends StatelessWidget {
           onTap: () => _tryAgain(),
           sink: ready ? 4 : 0,
           semantics: ready ? t.rfTryAgain : t.rfTryLabel(fmtNum(need)),
-          child: FrameBox(ready ? Frame.btnRed : Frame.btnOff, width: 214, height: 56, child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: FitRow(alignment: Alignment.center, children: [
+          child: TabletBox(tone: ready ? ShapeTone.red : ShapeTone.off, width: 214, height: 56, depth: btnDepth(56),
+              padding: const EdgeInsets.symmetric(horizontal: 8), child: Center(child: FitRow(alignment: Alignment.center, children: [
             Opacity(opacity: ready ? 1 : .85, child: Text(t.breakthroughGlyph, style: brush(22, color: ready ? K.goldEdge : const Color(0xFFE9E2F0))
                 .copyWith(shadows: [const Shadow(blurRadius: 2, color: K.rose), Shadow(offset: const Offset(0, 2), color: ready ? K.lacInk : K.rose)]))),
             const SizedBox(width: 6),
             St(t.rfTryAgain, size: 15, color: ready ? K.white : const Color(0xFFE9E2F0)),
             const SizedBox(width: 6),
             btnChip(t.rfQiChip(fmtNum(s.qi)), K.tanDim, size: 10),
-          ])))),
+          ]))),
         )),
         Positioned(left: 290, top: 714, child: HelperButton(
           size: 56,

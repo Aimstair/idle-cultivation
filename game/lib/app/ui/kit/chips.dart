@@ -1,63 +1,75 @@
-// Small labels: `.chip`, `.pill`, `.mini`, `.bdg`, the rail ribbon tags ("Best Value!", "FREE"),
+// Small labels: `.chip`, `.pill`, `.mini` (B · hanging plaques, kit/shapes.dart), `.bdg`, the rail ribbon tags ("Best Value!", "FREE"),
 // the offer corner `.tag`, the `.pips` roll bar.
 
+import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
+import 'shapes.dart';
 import 'text.dart';
 import 'tokens.dart';
 
-/// `.chip`: gold-rimmed rosewood label (padding 2 6 1, radius 8, `.st` text).
+/// `.chip`: a small B · hanging plaque label ("MO 5", "Grove Z3", `.st` text). [tone] is the plaque fill
+/// (rosewood by default); [color] the text colour.
 class KitChip extends StatelessWidget {
   final String text;
   final Color color;
   final double size;
   final bool thin;
-  const KitChip(this.text, {super.key, this.color = K.goldEdge, this.size = 11, this.thin = false});
+  final ShapeTone tone;
+  const KitChip(this.text, {super.key, this.color = K.goldEdge, this.size = 11, this.thin = false, this.tone = ShapeTone.rose});
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(6, 1, 6, 2),
-        decoration: BoxDecoration(
-          gradient: KGrad.roseV,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: K.goldRim, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)],
-        ),
+  Widget build(BuildContext context) => PlaqueBox(
+        tone: tone,
+        height: (size + 9).roundToDouble(),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: thin ? St.thin(text, size: size, color: color) : St(text, size: size, color: color),
       );
 }
 
-/// `.pill`: a 24 px tall rosewood pill (icon + label), e.g. "38,420 power", the tap hints.
+/// `.pill` (now a B · hanging plaque, the pill redesign of 2026-11-29): a 24 px info container (icon +
+/// value), e.g. "38,420 power", the tap hints. [padding] is the room between the end caps and the content;
+/// [extraShadow] glows behind the plaque body.
 class KitPill extends StatelessWidget {
   final List<Widget> children;
   final double height;
   final EdgeInsets padding;
-  final Gradient gradient;
+  final ShapeTone tone;
   final List<BoxShadow> extraShadow;
   final double gap;
   const KitPill({super.key, required this.children, this.height = 24, this.padding = const EdgeInsets.fromLTRB(6, 0, 9, 0),
-      this.gradient = KGrad.roseV, this.extraShadow = const [], this.gap = 5});
+      this.tone = ShapeTone.rose, this.extraShadow = const [], this.gap = 5});
   @override
-  Widget build(BuildContext context) => Container(
-        height: height,
-        padding: padding,
-        decoration: BoxDecoration(
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(height / 2),
-          border: Border.all(color: K.goldRim, width: 1.5),
-          boxShadow: [
-            const BoxShadow(color: K.rose, spreadRadius: 1),
-            ...extraShadow,
-            const BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1),
-          ],
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]],
-        ]),
-      );
+  Widget build(BuildContext context) {
+    // the old pill's inner room minus what its round ends ate: content keeps ~3 px clear of each cap
+    final inner = EdgeInsets.fromLTRB(_room(padding.left), 0, _room(padding.right), 0);
+    Widget w = PlaqueBox(tone: tone, height: height, padding: inner, child: Row(mainAxisSize: MainAxisSize.min, children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]],
+    ]));
+    if (extraShadow.isNotEmpty) {
+      final cap = plaqueCap(height);
+      w = Stack(children: [
+        Positioned(left: cap, right: cap, top: 2, bottom: 2,
+            child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), boxShadow: extraShadow))),
+        w,
+      ]);
+    }
+    return w;
+  }
+
+  static double _room(double p) => (p - 3).clamp(3.0, 8.0);
+}
+
+/// The [PlaqueBox] padding that keeps the content where an old 1.5 px-rimmed pill of [height] with
+/// [old] padding had it (so a converted chip keeps its width).
+EdgeInsets plaquePadFor(EdgeInsets old, double height, {bool caps = true}) {
+  final cap = caps ? plaqueCap(height) : 0.0;
+  double f(double v) => math.max(2.0, v + 3.5 - cap);
+  return EdgeInsets.fromLTRB(f(old.left), 0, f(old.right), 0);
 }
 
 enum MiniTone { plain, jade, red, violet, gold }
 
-/// `.mini`: a 15 px tag on a dark well (`.mini.j / .r / .v / .g`).
+/// `.mini`: a small B · hanging plaque tag (`.mini.j / .r / .v / .g`): a dark well for plain, the tone's
+/// fill otherwise.
 class KitMini extends StatelessWidget {
   final String text;
   final MiniTone tone;
@@ -65,20 +77,21 @@ class KitMini extends StatelessWidget {
   const KitMini(this.text, {super.key, this.tone = MiniTone.plain, this.icon});
   @override
   Widget build(BuildContext context) {
-    final (border, color) = switch (tone) {
-      MiniTone.plain => (K.roseRim, K.tan),
-      MiniTone.jade => (K.jade2, const Color(0xFFB8FFE0)),
-      MiniTone.red => (const Color(0xFFE0533D), K.hpText),
-      MiniTone.violet => (K.vio2, K.vioText),
-      MiniTone.gold => (K.goldEdge, K.goldEdge),
+    final (shape, color) = switch (tone) {
+      MiniTone.plain => (ShapeTone.well, K.tan),
+      MiniTone.jade => (ShapeTone.jade, K.white),
+      MiniTone.red => (ShapeTone.red, K.white),
+      MiniTone.violet => (ShapeTone.well, K.vioText), // no violet plaque: a dark well with violet text
+      MiniTone.gold => (ShapeTone.gold, const Color(0xFF4A2A08)),
     };
-    return Container(
-      height: 15 + 3,
-      padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-      decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(7), border: Border.all(color: border, width: 1.5)),
+    final shadow = shape == ShapeTone.well || shape == ShapeTone.gold ? null : const [Shadow(color: K.rose, blurRadius: 1.5), Shadow(color: K.rose, offset: Offset(0, 1))];
+    return PlaqueBox(
+      tone: shape,
+      height: 18,
+      padding: const EdgeInsets.symmetric(horizontal: 3),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[icon!, const SizedBox(width: 3)],
-        Text(text, maxLines: 1, softWrap: false, style: baloo(10, color: color, height: 1.5)),
+        Text(text, maxLines: 1, softWrap: false, style: baloo(10, color: color, height: 1.5).copyWith(shadows: shadow)),
       ]),
     );
   }

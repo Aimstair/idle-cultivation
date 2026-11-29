@@ -152,7 +152,8 @@ class F66Menu extends StatelessWidget {
                 showDebug(context, g);
               },
               semantics: t.muDebug,
-              child: _IdRow(children: [Text(t.muDebug, style: _idStyle.copyWith(color: K.jade1))]),
+              child: TabletBox(tone: ShapeTone.rose, height: 30, depth: 2, padding: const EdgeInsets.symmetric(horizontal: 9),
+                  child: Text(t.muDebug, style: _idStyle.copyWith(color: K.jade1))),
             ),
           ],
         ])),
@@ -179,10 +180,12 @@ class _IdRow extends StatelessWidget {
   final bool spread;
   const _IdRow({required this.children, this.spread = false});
   @override
-  Widget build(BuildContext context) => Container(
+  // a B · hanging plaque (dark well): the id and version are info, not buttons
+  Widget build(BuildContext context) => PlaqueBox(
+        tone: ShapeTone.well,
         height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(color: const Color(0x991A0804), borderRadius: BorderRadius.circular(9), border: Border.all(color: K.roseRim, width: 1.5)),
+        width: spread ? double.infinity : null,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: Row(mainAxisSize: spread ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: spread ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: children),
       );

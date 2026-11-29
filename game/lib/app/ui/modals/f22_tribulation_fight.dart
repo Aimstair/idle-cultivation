@@ -264,10 +264,9 @@ class F22TribulationFight extends StatelessWidget {
       ));
 
   /// A status chip over the scene (Paralysis): icon, name, effect.
-  Widget _statusChip(String icon, String name, String sub) => Container(
-        padding: const EdgeInsets.fromLTRB(5, 3, 8, 3),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.vio2, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: Color(0x668C7BD9), blurRadius: 10)]),
+  Widget _statusChip(String icon, String name, String sub) => PlaqueBox(
+        height: 30,
+        padding: const EdgeInsets.fromLTRB(3, 0, 6, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           KitImage(icon, width: 20, height: 20),
           const SizedBox(width: 5),
@@ -561,10 +560,9 @@ class F22TribulationFight extends StatelessWidget {
     ]));
   }
 
-  Widget _resistChip(String text, bool violet) => Container(
-        padding: const EdgeInsets.fromLTRB(7, 3, 7, 3),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: violet ? K.vio2 : K.goldRim, width: 1.5), boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+  Widget _resistChip(String text, bool violet) => PlaqueBox(
+        height: 22,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: St.thin(text, size: 10, color: violet ? K.vioText : K.hpText),
       );
 

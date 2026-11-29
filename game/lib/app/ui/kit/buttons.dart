@@ -1,22 +1,25 @@
-// Buttons: `.btn` (primary jade, red, gold, dark, off) as 9-slice plaques that sink 4 px when pressed,
+// Buttons: `.btn` (primary jade, red, gold, dark, off) as carved tablets (kit/shapes.dart, the pill
+// redesign of 2026-11-29) that sink when pressed,
 // the round kit buttons (`btn_back`, `btn_close`, `btn_info`, `btn_plus`), `.rbtn` glyph buttons and
 // `.med` medallions (dark / jade on / gold / locked).
 
 import 'package:flutter/widgets.dart';
 import 'art.dart';
 import 'motion.dart';
+import 'shapes.dart';
 import 'sound.dart';
 import 'text.dart';
 import 'tokens.dart';
 
 enum BtnTone { primary, red, gold, dark, off }
 
-Frame _frame(BtnTone t) => switch (t) {
-      BtnTone.primary => Frame.btn,
-      BtnTone.red => Frame.btnRed,
-      BtnTone.gold => Frame.btnGold,
-      BtnTone.dark => Frame.btnDark,
-      BtnTone.off => Frame.btnOff,
+/// The tablet fill of each button tone (jade confirm, red, gold buy, rosewood secondary, disabled).
+ShapeTone btnShape(BtnTone t) => switch (t) {
+      BtnTone.primary => ShapeTone.jade,
+      BtnTone.red => ShapeTone.red,
+      BtnTone.gold => ShapeTone.gold,
+      BtnTone.dark => ShapeTone.rose,
+      BtnTone.off => ShapeTone.off,
     };
 
 /// Press feedback used by every kit button: the face moves down (UI-STYLE-SPEC "pressed = move down")
@@ -89,7 +92,8 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
       );
 }
 
-/// `.btn` text button (min height 48). The label is `.st` text; [child] replaces it for icon + label rows.
+/// `.btn` text button (min height 48), drawn as an A · carved tablet. The label is `.st` text; [child]
+/// replaces it for icon + label rows. Without [width] it fills the width it is given (like the old plaque).
 class KitButton extends StatelessWidget {
   final String? label;
   final Widget? child;
@@ -107,16 +111,20 @@ class KitButton extends StatelessWidget {
     final t = onTap == null ? BtnTone.off : tone;
     return Pressable(
       onTap: onTap,
-      sink: 4,
+      sink: 3,
       semantics: semantics ?? label,
       sound: sound,
-      child: FrameBox(_frame(t), width: width, height: height,
+      child: TabletBox(tone: btnShape(t), width: width, height: height, depth: btnDepth(height),
+          padding: EdgeInsets.symmetric(horizontal: height < 40 ? 7 : 10),
           // the content shrinks to fit rather than overflow (longer translations, game/L10N.md)
-          child: Center(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: FittedBox(fit: BoxFit.scaleDown,
-              child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white))))),
+          child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+              child: child ?? St(label ?? '', size: fontSize, color: t == BtnTone.off ? K.muted : K.white)))),
     );
   }
 }
+
+/// The press base under a tablet button of height [h] (2 px on small inline buttons, 3 on main ones).
+double btnDepth(double h) => h < 36 ? 2 : 3;
 
 enum RoundKind { back, close, info, plus }
 

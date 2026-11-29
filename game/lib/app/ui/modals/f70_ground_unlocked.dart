@@ -87,10 +87,9 @@ class F70GroundUnlocked extends StatelessWidget {
                 med ? t.grKindElement(kind, elemNames[gr.element] ?? '') : t.grKindFocus(kind, exercises[gr.focus]?.name ?? ''),
                 style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25)))),
             const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
-              decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+            PlaqueBox(
+              height: 26,
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               child: St('${med ? t.grMeditate : t.grTrain} $multText', size: 13, color: const Color(0xFFB8FFE0)),
             ),
           ])),
@@ -122,13 +121,10 @@ class F70GroundUnlocked extends StatelessWidget {
                 Row(children: [
                   Expanded(child: Text(med ? t.grQiWhile(fmtMult(multOld), fmtMult(multNew)) : t.grHpWhile(fmtMult(multOld), fmtMult(multNew)),
                       style: nunito(10.5, color: K.muted, weight: FontWeight.w800, height: 1.25))),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(8, 1.5, 8, 1.5),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
-                      borderRadius: BorderRadius.circular(9),
-                      border: Border.all(color: K.jade2, width: 1.5),
-                    ),
+                  PlaqueBox(
+                    tone: ShapeTone.well,
+                    height: 24,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: St(gain >= 0 ? pctPlus(gain) : '−${pct(-gain)}', size: 13, color: K.jadeBar1),
                   ),
                 ]),
