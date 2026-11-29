@@ -349,7 +349,27 @@ class BattleGame extends FlameGame implements AmbientHost {
     add(c);
   }
 
-  void _float(String text, Offset at, _FloatKind kind, {double delay = 0}) => add(_Float(text, at, kind, delay: delay));
+  void _float(String text, Offset at, _FloatKind kind, {double delay = 0, double rise = 44}) => add(_Float(text, at, kind, delay: delay, rise: rise));
+
+  /// Top of the enemy's nameplate (f10_battle.dart places it here): over the sprite, kept under the rail.
+  static double enemyPlateTop(Rect b) => math.max(150.0, b.top - 34);
+
+  /// The rise of the enemy's damage numbers: they start on the body and stop short of its nameplate.
+  static const enemyFloatRise = 30.0;
+
+  /// Where the damage numbers on the enemy start: on its body, low enough that their rise ends 8 px under
+  /// the nameplate (its status row included) or, for a boss, under the boss bar and its chips.
+  double _enemyFloatY(Rect b) {
+    final en = sim.enemy;
+    final double hudBottom;
+    if (en != null && en.boss) {
+      hudBottom = 136 + 56; // boss name + bar (f10 _BossBar) and its phase / channel chips
+    } else {
+      final status = en != null && (en.st.values.any((v) => v > 0) || en.shield > 0);
+      hudBottom = enemyPlateTop(b) + 32 + (status ? 25 : 0);
+    }
+    return math.max(b.top + b.height * .3, hudBottom + 8 + enemyFloatRise);
+  }
 
   /// A fight callout centred on [x] (kept on screen): a small F71A seal strip in the stage, [seal] one
   /// hanzi; [threat] (the boss's moves) takes the muted seal and a red rim.
@@ -402,13 +422,13 @@ class BattleGame extends FlameGame implements AmbientHost {
         } else {
           e?.attack();
           if (d['dodged'] == true) {
-            _float(text.dodge, const Offset(64, 206), _FloatKind.muted);
+            _float(text.dodge, const Offset(170, 252), _FloatKind.muted);
           } else {
             hero.hurt();
-            _float('−${_num(d['amount'] as double)}', Offset(64 + _rng.nextDouble() * 20 - 10, 206), _FloatKind.taken);
-            if (d['poison'] == true) _float(text.poison, const Offset(40, 236), _FloatKind.status);
+            _float('−${_num(d['amount'] as double)}', Offset(170 + _rng.nextDouble() * 14, 252), _FloatKind.taken);
+            if (d['poison'] == true) _float(text.poison, const Offset(170, 284), _FloatKind.status);
             final st = d['status'] as String?;
-            if (st != null) _float(text.statusName(st), const Offset(52, 236), _FloatKind.status);
+            if (st != null) _float(text.statusName(st), const Offset(170, 284), _FloatKind.status);
           }
         }
       case 'kill':
@@ -419,7 +439,9 @@ class BattleGame extends FlameGame implements AmbientHost {
           if (st > 0) {
             // a resource gain (F71A): the Spirit Stone icon + "+N", rising in place (no counter on Battle)
             final b = e.box;
-            add(_Gain('+${fmtGain(st)}', Offset(b.center.dx, b.top + b.height * .4), _ui));
+            // under the killing blow's number (which starts at _enemyFloatY and rises), never on it
+            final y = math.min(b.bottom - 14, math.max(b.top + b.height * .7, _enemyFloatY(b) + 40));
+            add(_Gain('+${fmtGain(st)}', Offset(b.center.dx, y), _ui));
           }
         }
         enemy = null;
@@ -505,25 +527,27 @@ class BattleGame extends FlameGame implements AmbientHost {
     if (support != null || e == null) return;
     final delay = art != null && player.has(art) ? player.hitAt(art) / 1000 : 0.12;
     final b = e.box;
-    final top = Offset(b.center.dx - 24 + _rng.nextDouble() * 20 - 10, b.top - 8 + _rng.nextDouble() * 12 - 6);
+    final y0 = _enemyFloatY(b);
+    const rise = enemyFloatRise;
+    final top = Offset(b.center.dx - 24 + _rng.nextDouble() * 20 - 10, y0 + _rng.nextDouble() * 10);
     if (d['miss'] == true) {
-      _float(text.miss, Offset(b.center.dx - 20, b.top + 10), _FloatKind.muted, delay: delay);
+      _float(text.miss, Offset(b.center.dx - 20, y0), _FloatKind.muted, delay: delay, rise: rise);
       return;
     }
     if (d['dodged'] == true) {
-      _float(text.dodge, Offset(b.center.dx - 22, b.top + 10), _FloatKind.muted, delay: delay);
+      _float(text.dodge, Offset(b.center.dx - 22, y0), _FloatKind.muted, delay: delay, rise: rise);
       return;
     }
     final amt = d['amount'] as double;
     if (amt <= 0) return;
     final crit = d['crit'] == true;
-    _float(crit ? '${_num(amt)}!' : _num(amt), top, crit ? _FloatKind.crit : _FloatKind.normal, delay: delay);
+    _float(crit ? '${_num(amt)}!' : _num(amt), top, crit ? _FloatKind.crit : _FloatKind.normal, delay: delay, rise: rise);
     Future.delayed(Duration(milliseconds: (delay * 1000).round()), () => e.hit());
     if (art == null && crit) add(_Slash(b.center));
     final st = d['status'] as String?;
     if (st != null) {
       final label = switch (st) { 'root' => text.rooted, 'freeze' => text.frozen, 'stun' => text.stunned, 'burn' => text.burning, _ => text.statusName(st) };
-      _float(label, Offset(b.center.dx - 22, b.top + b.height * .6), _FloatKind.status, delay: delay + .1);
+      _float(label, Offset(b.center.dx - 22, math.max(b.top + b.height * .6, y0 + 30)), _FloatKind.status, delay: delay + .1, rise: rise);
     }
   }
 }
@@ -801,10 +825,12 @@ class _Float extends PositionComponent {
   final Offset at;
   final _FloatKind kind;
   final double delay;
+  /// How far it rises (px): the enemy's stop short of its nameplate.
+  final double rise;
   double life = 0;
   late final TextPainter _stroke, _fill;
   late final double _dur;
-  _Float(this.text, this.at, this.kind, {this.delay = 0}) : super(priority: 50) {
+  _Float(this.text, this.at, this.kind, {this.delay = 0, this.rise = 44}) : super(priority: 50) {
     final fs = switch (kind) {
       _FloatKind.normal => 22.0,
       _FloatKind.crit => 32.0,
@@ -848,12 +874,12 @@ class _Float extends PositionComponent {
       a = k < .12 ? k / .12 : k > .78 ? (1 - k) / .22 : 1;
       s = k < .12 ? .4 + 1.05 * k / .12 : k < .26 ? 1.45 - .45 * (k - .12) / .14 : 1;
       rot = (k < .12 ? -8 + 11 * k / .12 : k < .26 ? 3 * (1 - (k - .12) / .14) : 0) * math.pi / 180;
-      dy = k > .26 ? -40 * (k - .26) / .74 : 0;
+      dy = k > .26 ? -math.min(40, rise) * (k - .26) / .74 : 0;
     } else {
       // popA: from 8 px below at .5, pop to 1.18 (14%), settle (28%), rise 44 px
       a = k < .14 ? k / .14 : k > .75 ? (1 - k) / .25 : 1;
       s = k < .14 ? .5 + .68 * k / .14 : k < .28 ? 1.18 - .18 * (k - .14) / .14 : 1;
-      dy = k < .14 ? 8 * (1 - k / .14) : -44 * (k - .14) / .86;
+      dy = k < .14 ? 8 * (1 - k / .14) : -rise * (k - .14) / .86;
     }
     c.save();
     c.translate(at.dx, at.dy + dy);
