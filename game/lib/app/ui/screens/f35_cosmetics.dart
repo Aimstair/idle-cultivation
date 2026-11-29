@@ -67,7 +67,7 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
               setState(() => _tab = i);
             },
             child: FrameBox(i == _tab ? Frame.tabOn : Frame.tab, width: 118, height: 40, padding: const EdgeInsets.only(bottom: 9),
-                child: Center(child: St.thin(l, size: 13, color: i == 2 ? K.dim : K.white))),
+                child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(l, size: 13, color: i == 2 ? K.dim : K.white)))),
           ),
         ],
       ])),
@@ -111,7 +111,10 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
 
   Widget _head(double top, String title, String note, {bool chip = false, VoidCallback? seeAll}) => Positioned(
       left: 14, right: 14, top: top, child: Row(children: [
-        Shrink(St(title, size: 14, color: K.goldEdge), flex: 3),
+        // the title keeps its own width (up to 150, then shrinks); as a flex-3 child it held 3/4 of the row
+        // even when short, and the note beside it was cut to "Your realm a..."
+        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 150), child: FittedBox(fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft, child: St(title, size: 14, color: K.goldEdge))),
         const SizedBox(width: 8),
         if (chip)
           Shrink(Container(padding: const EdgeInsets.fromLTRB(8, 2, 8, 2), decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8)),
@@ -164,7 +167,8 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
         Row(mainAxisSize: MainAxisSize.min, children: [
           set == null ? swatchDot(dye.colors, ring: true) : const SizedBox(width: 16, height: 16, child: Center(child: SizedBox())),
           const SizedBox(width: 5),
-          Flexible(child: St.thin(set == null ? dye.name : _shortSet(cosmeticById(set)!), size: 11)),
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight,
+              child: St.thin(set == null ? dye.name : _shortSet(cosmeticById(set)!), size: 11))),
         ]),
         const SizedBox(height: 6),
         Row(mainAxisSize: MainAxisSize.min, children: [
@@ -335,7 +339,9 @@ class _F35CosmeticsState extends State<F35Cosmetics> {
             : auraDisc(d.colors, glow: worn, locked: lockedLook,
                 badge: lockedLook ? KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22) : null),
         const SizedBox(height: 3),
-        SizedBox(width: 94, height: 12, child: OverflowBox(maxWidth: 110, maxHeight: 16, child: St.thin(name, size: 10.5, align: TextAlign.center))),
+        // up to 110 px, then it shrinks (long Spanish / Indonesian names ran into the neighbouring card)
+        SizedBox(width: 94, height: 12, child: OverflowBox(maxWidth: 110, maxHeight: 16, child: FittedBox(fit: BoxFit.scaleDown,
+            child: St.thin(name, size: 10.5, align: TextAlign.center)))),
         const SizedBox(height: 3),
         SizedBox(width: 84, height: 18, child: OverflowBox(minWidth: 0, maxWidth: 110, maxHeight: 18, child: chip)),
       ])),

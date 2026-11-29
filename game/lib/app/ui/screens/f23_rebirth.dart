@@ -257,7 +257,7 @@ class _F23RebirthState extends State<F23Rebirth> with TickerProviderStateMixin {
           St('+${qi + body}', size: 21, color: K.karma1),
         ]),
         const SizedBox(height: 2),
-        St.thin(t.lfKarmaSplit('$qi', '$body'), size: 11, color: const Color(0xFFC9B8FF)),
+        FittedBox(fit: BoxFit.scaleDown, child: St.thin(t.lfKarmaSplit('$qi', '$body'), size: 11, color: const Color(0xFFC9B8FF))),
         const SizedBox(height: 2),
         Text(t.lfKarmaBalance('${balance + qi + body}'), maxLines: 1, style: nunito(10, color: K.muted, height: 1.1)),
       ]));

@@ -19,7 +19,19 @@ class KitTabs extends StatelessWidget {
   final int selected;
   final ValueChanged<int>? onSelect;
   final double tabWidth, gap, fontSize;
-  const KitTabs({super.key, required this.tabs, required this.selected, this.onSelect, this.tabWidth = 84, this.gap = 4, this.fontSize = 13});
+  /// Tabs in a sideways-scrolling strip grow to their label (never under [tabWidth]) instead of
+  /// shrinking it ("Cửa hàng Tiên ngọc" drew at 6 px in 84).
+  final bool grow;
+  const KitTabs({super.key, required this.tabs, required this.selected, this.onSelect, this.tabWidth = 84, this.gap = 4, this.fontSize = 13,
+      this.grow = false});
+
+  /// The width a tab labelled [label] takes when [grow] is on.
+  static double grownWidth(String label, {double tabWidth = 84, double fontSize = 13}) {
+    final tp = TextPainter(text: TextSpan(text: label, style: baloo(fontSize)), textDirection: TextDirection.ltr, maxLines: 1)..layout();
+    final w = tp.width;
+    tp.dispose();
+    return w + 24 > tabWidth ? (w + 24).ceilToDouble() : tabWidth;
+  }
 
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
@@ -33,7 +45,8 @@ class KitTabs extends StatelessWidget {
             child: Opacity(
               opacity: i == selected ? 1 : .78,
               child: Stack(clipBehavior: Clip.none, children: [
-                FrameBox(i == selected ? Frame.tabOn : Frame.tab, width: tabWidth, height: 40, padding: const EdgeInsets.only(bottom: 9),
+                FrameBox(i == selected ? Frame.tabOn : Frame.tab,
+                    width: grow ? grownWidth(tabs[i].label, tabWidth: tabWidth, fontSize: fontSize) : tabWidth, height: 40, padding: const EdgeInsets.only(bottom: 9),
                     child: Center(child: FittedBox(fit: BoxFit.scaleDown,
                         child: St(tabs[i].label, size: fontSize, color: i == selected ? K.white : K.muted)))),
                 if (tabs[i].badge != null) Positioned(right: -4, top: -6, child: KitBadge(tabs[i].badge!)),

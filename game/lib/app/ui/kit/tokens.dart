@@ -90,7 +90,8 @@ TextStyle nunito(double size, {Color color = K.cream, FontWeight weight = FontWe
 
 /// `.brush`: Ma Shan Zheng (hanzi seals, glyphs).
 TextStyle brush(double size, {Color color = K.goldEdge, double height = 1}) => TextStyle(
-    fontFamily: KFont.brush, fontFamilyFallback: KFont.headFallback, fontSize: size, color: color, height: height,
+    // Baloo first: the brush subset has the English letters only, so a Vietnamese place name drew gaps
+    fontFamily: KFont.brush, fontFamilyFallback: const [KFont.baloo, ...KFont.headFallback], fontSize: size, color: color, height: height,
     leadingDistribution: TextLeadingDistribution.even);
 
 /// `.lbl`: small caps section label (Baloo 2 800, 10.5 px, letter-spacing 1, uppercase).

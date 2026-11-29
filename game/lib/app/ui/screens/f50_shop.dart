@@ -92,8 +92,14 @@ class ShopChrome {
   List<Widget> header(BuildContext context) => [
         Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => g.openOverlay(null), semantics: t.mBack)),
         const Positioned(left: 60, top: 11, child: Seal('宝阁', size: 42, fontSize: 16.5)),
-        Positioned(left: 112, top: 22, child: St(t.shTitle, size: 21)),
-        Positioned(left: 170, top: 27, child: Text('珍宝阁', style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
+        // the brush name follows the title 6 px after it (at a fixed x 170 it ran over "Cửa hàng"), and the
+        // pair shrinks before it reaches the currency bars
+        Positioned(left: 112, top: 20, width: 146, height: 30, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+            child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+              St(t.shTitle, size: 21),
+              const SizedBox(width: 6),
+              Text('珍宝阁', style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)])),
+            ]))),
         Positioned(left: 264, top: 12, child: CurrencyBar(coin: Art.ui('hub/cur_stone'), amount: g.state.stones)),
         Positioned(left: 264, top: 44, child: CurrencyBar(coin: Art.ui('hub/cur_jade'), amount: g.state.jade.toDouble(), whole: true, onPlus: onJade, plusLabel: t.buyJade)),
       ];
@@ -137,7 +143,14 @@ class _TabStrip extends StatefulWidget {
 }
 
 class _TabStripState extends State<_TabStrip> {
-  late final _sc = ScrollController(initialScrollOffset: widget.c.tab == ShopTab.jadeShop ? 190 : 0);
+  // the Jade Shop board shows the strip scrolled to just past the first two tabs (190 px with the board's
+  // 84 px tabs; tabs grow with longer labels)
+  late final _sc = ScrollController(initialScrollOffset: widget.c.tab == ShopTab.jadeShop ? _jadeShopOffset : 0);
+
+  double get _jadeShopOffset {
+    final t = widget.c.t;
+    return KitTabs.grownWidth(t.shTabFeatured) + KitTabs.grownWidth(t.shTabJade) + 8 + 14;
+  }
   @override
   void dispose() {
     _sc.dispose();
@@ -155,6 +168,7 @@ class _TabStripState extends State<_TabStrip> {
         padding: const EdgeInsets.only(right: 48),
         child: KitTabs(
           tabs: [for (final l in labels) KitTab(l)],
+          grow: true,
           selected: widget.c.tab.index,
           onSelect: (i) => widget.c.onTab(ShopTab.values[i]),
         ),

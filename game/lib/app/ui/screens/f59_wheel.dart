@@ -82,7 +82,9 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
           // header
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => leaveScreen(context, g), semantics: t.mBack)),
           const Positioned(left: 60, top: 11, child: Seal('福轮', size: 42, fontSize: 16.5)),
-          Positioned(left: 110, top: 14, child: St(t.whTitle, size: 19)),
+          // up to the tokens pill (x 264) less 8 px, shrinking past it
+          Positioned(left: 110, top: 14, width: 146, height: 22, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: St(t.whTitle, size: 19))),
           Positioned(left: 110, top: 38, child: Text('转运轮', style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
           // stops 6 px short of the Jade bar coin (x 251) instead of running under it
           Positioned(left: 162, top: 43, width: 83, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
@@ -274,9 +276,14 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
           Text(sub, maxLines: 1, textAlign: TextAlign.center, style: nunito(9, color: K.muted, height: 1.15)),
         ]));
     return FrameBox(Frame.card, width: 366, height: 100, child: Stack(clipBehavior: Clip.none, children: [
-      Positioned(left: 2, top: 1, child: St(t.whMilestones, size: 14)),
-      Positioned(left: 86, top: 4, child: Text(t.whMilestonesNote, style: nunito(9.5, color: K.tanDim2))),
-      Positioned(right: 0, top: 0, child: KitChip(t.whSpinOf(math.min(ev.spins, target), target), size: 10.5)),
+      // title, note and chip share the row: the note follows the title and ends 6 px before the chip
+      Positioned(left: 2, right: 0, top: 0, child: Row(children: [
+        St(t.whMilestones, size: 14),
+        const SizedBox(width: 8),
+        Expanded(child: Text(t.whMilestonesNote, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(9.5, color: K.tanDim2))),
+        const SizedBox(width: 6),
+        KitChip(t.whSpinOf(math.min(ev.spins, target), target), size: 10.5),
+      ])),
       Positioned(left: 10, right: 10, top: 33, height: 12, child: Stack(clipBehavior: Clip.none, children: [
         Positioned.fill(child: KitBar(fill / 322, height: 8)),
         node(10, 24),

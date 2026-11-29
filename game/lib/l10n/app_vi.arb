@@ -457,7 +457,7 @@
   "lfReadsFight": "chiến đấu ở <b>{place}</b> {until}",
   "lfReadsTrain": "luyện thể ở <b>{place}</b> {until}",
   "lfReadsMeditate": "đả tọa ở <b>{place}</b> {until}",
-  "lfReadsThen": ", sau đó",
+  "lfReadsThen": ", sau đó ",
   "lfReadsRepeat": "Lặp lại.",
   "lfWelcomeBack": "Xuất quan trở về",
   "lfAwayFor": "Ngươi đã vắng <g>{time}</g>",

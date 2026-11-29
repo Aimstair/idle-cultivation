@@ -81,8 +81,12 @@ class F58Event extends StatelessWidget {
           Positioned(left: 12, top: 414, child: _earn(t, sim, ev)),
 
           // event shop
-          Positioned(left: 14, top: 520, child: St(t.evShopTitle, size: 14)),
-          Positioned(left: 104, top: 523, child: Text(t.evShopNote, style: nunito(10, color: K.tanDim2).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
+          // the note follows the (translated) title 8 px after it instead of a fixed x 104
+          Positioned(left: 14, right: 14, top: 520, child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+            St(t.evShopTitle, size: 14),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t.evShopNote, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.tanDim2).copyWith(fontFamilyFallback: const [KFont.baloo, ...KFont.bodyFallback]))),
+          ])),
           Positioned(left: 12, top: 540, width: 366, height: 110, child: Stack(clipBehavior: Clip.none, children: [
             for (final (i, id) in const ['opening_ceremony', 'founder', 'token', 'materials', 'stones'].indexed)
               Positioned(left: 74.0 * i, top: 0, child: _tile(t, sim, id)),
@@ -132,7 +136,9 @@ class F58Event extends StatelessWidget {
             Positioned(left: 0, right: 0, top: 0, height: 50, child: Center(child: art)),
             if (spark) Positioned.fill(child: sparks(const [(60, 8, 0), (112, 30, .8)])),
             if (spark2) Positioned.fill(child: sparks(const [(118, 10, .4), (62, 40, 1.1)])),
-            Positioned(left: 0, right: 0, top: 54, child: St(name, size: 12.5, align: TextAlign.center)),
+            // shrinks to the card's inner width ("Khung Nguyên Lão Khai Sơn" ran past the frame)
+            Positioned(left: 0, right: 0, top: 54, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+                child: St(name, size: 12.5, align: TextAlign.center)))),
             Positioned(left: 4, right: 4, top: 68, child: Text(desc, maxLines: 1, textAlign: TextAlign.center, style: nunito(10, color: K.muted, height: 1.2))),
             Positioned(left: 0, right: 0, top: 82, child: Center(child: g.sim.owns(id) ? evPill(t.evOwned, tone: PillTone.jade) : how)),
           ])),
@@ -270,7 +276,9 @@ class F58Event extends StatelessWidget {
           Positioned(left: 6 - 2.5, top: -6 - 2.5, child: Opacity(opacity: .6, child: RadialGlow(width: 72, height: 72, colors: const [Color(0xB3FFC478), Color(0x00FFC478)]))),
           Positioned(left: 18 - 2.5, top: 6 - 2.5, child: Looping(builder: (c, tm) => Transform.rotate(angle: Kf.spin(tm, 12),
               child: KitImage(Art.ui('screens/token_wheel'), width: 48, height: 48, dropShadow: const Offset(0, 3), dropColor: K.shadow50)))),
-          Positioned(left: 84 - 2.5, top: 10 - 2.5, child: St(t.whTitle, size: 19)),
+          // ends 8 px before the token pill (right 59.5, about 50 wide), shrinking past that
+          Positioned(left: 84 - 2.5, top: 10 - 2.5, width: 366 - 81.5 - 59.5 - 58, height: 22, child: FittedBox(fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft, child: St(t.whTitle, size: 19))),
           Positioned(left: 84 - 2.5, top: 34 - 2.5, child: St.thin(t.evWheelLine(ev.tokens, math.min(ev.spins, target), target,
               target == 50 ? t.evToTheAura : t.evToTheOther), size: 11, color: K.hpText)),
           Positioned(right: 62 - 2.5, top: 11 - 2.5, child: evPill('×${ev.tokens}', icon: tokenIcon(13), height: 18, fill: const Color(0x991A0804))),

@@ -321,7 +321,8 @@ class _F42AlchemyState extends State<F42Alchemy> {
         ]),
         const SizedBox(height: 4),
         Row(children: [
-          SizedBox(width: 50, child: St.thin(t.lfQuality.toUpperCase(), size: 9, color: K.muted, spacing: 1)),
+          SizedBox(width: 50, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+              child: St.thin(t.lfQuality.toUpperCase(), size: 9, color: K.muted, spacing: 1))),
           const SizedBox(width: 6),
           Expanded(child: Semantics(label: t.lfQualityLabel(_p(odds[0]), _p(odds[1]), _p(odds[2]), _p(odds[3])),
               child: SegmentBar(shares: odds, fills: SegmentBar.quality))),

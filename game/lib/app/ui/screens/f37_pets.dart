@@ -75,11 +75,15 @@ class F37Pets extends StatelessWidget {
             // the active pet's role
             if (ad != null) Positioned(left: 10, right: 10, top: 345, height: 64, child: _roleCard(t, ad, active!)),
             // roster
-            Positioned(left: 14, top: 418, child: St(t.ptRoster, size: 15)),
-            Positioned(left: 78, top: 416, child: pill([Text.rich(TextSpan(children: [
-              TextSpan(text: '${sim.petsOwned}', style: const TextStyle(color: K.goldEdge)),
-              TextSpan(text: ' ${t.ptOfTotal('$petRosterSize')}'),
-            ]), style: baloo(11, color: K.cream, height: 1.2))], height: 22)),
+            // the count follows the (translated) title 8 px after it instead of a fixed x 78 ("Danh sách" ran under it)
+            Positioned(left: 14, top: 416, child: Row(children: [
+              St(t.ptRoster, size: 15),
+              const SizedBox(width: 8),
+              pill([Text.rich(TextSpan(children: [
+                TextSpan(text: '${sim.petsOwned}', style: const TextStyle(color: K.goldEdge)),
+                TextSpan(text: ' ${t.ptOfTotal('$petRosterSize')}'),
+              ]), style: baloo(11, color: K.cream, height: 1.2))], height: 22),
+            ])),
             Positioned(right: 14, top: 413, child: _incubator(context, t)),
             const Positioned(left: 10, right: 10, top: 444, height: 278, child: KitWindow(child: SizedBox.expand())),
             // the grid sits over the frame (as on the board, the last row's labels touch its rim); it scrolls past 12 pets
@@ -275,7 +279,9 @@ class F37Pets extends StatelessWidget {
                 child: Text(t.ptTagEvolve, style: baloo(9.5, height: 13 / 9.5).copyWith(shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])),
               )))),
           Positioned(right: -4, bottom: -4, child: countChip(t.ptLv('${p.level}'), size: 10.5)),
-          Positioned(left: -10, right: -10, bottom: -15, child: St.thin(petShortName(d.name(p.stage)), size: 9, align: TextAlign.center)),
+          // 80 of the 85 px column pitch, shrinking past it: neighbouring names ran into each other
+          Positioned(left: -8, right: -8, bottom: -15, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+              child: St.thin(petShortName(d.name(p.stage)), size: 9, align: TextAlign.center)))),
         ])));
   }
 
@@ -292,7 +298,8 @@ class F37Pets extends StatelessWidget {
           Positioned.fill(child: KitImage(rarityFrame(SlotRarity.mortal))),
           Positioned(left: 9, top: 8, child: KitImage(petArt(d), width: 46, height: 46, fit: BoxFit.contain, filter: silhouette)),
           Positioned(right: -5, top: -5, child: KitImage(Art.ui('kit/map/lock_badge'), width: 22, height: 22)),
-          Positioned(left: -10, right: -10, bottom: -15, child: St.thin(petSourceShort(d), size: 9, color: K.muted, align: TextAlign.center)),
+          Positioned(left: -8, right: -8, bottom: -15, child: Center(child: FittedBox(fit: BoxFit.scaleDown,
+              child: St.thin(petSourceShort(d), size: 9, color: K.muted, align: TextAlign.center)))),
         ])),
       );
 

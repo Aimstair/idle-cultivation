@@ -367,8 +367,10 @@ class _F44State extends State<F44Fields> {
           const SizedBox(width: 10),
           mini(fmtCount(sim.count(h.id).toDouble()), kind: MiniKind.gold, height: 20, icon: KitImage(Art.ui(items[h.id]!.icon), width: 16, height: 16)),
         ],
-        const Spacer(),
-        Shrink(Text(t.fdNeverWither, style: nunito(9, color: K.dim)), alignment: Alignment.centerRight),
+        const SizedBox(width: 8),
+        // all the room left (a Spacer beside it halved that and shrank the note to 5 px); wraps to 2 lines
+        Expanded(child: Text(t.fdNeverWither, textAlign: TextAlign.right, maxLines: 2, overflow: TextOverflow.ellipsis,
+            style: nunito(9, color: K.dim, height: 1.1))),
       ]),
     );
   }

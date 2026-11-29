@@ -252,7 +252,7 @@ class _GoalBubble extends StatelessWidget {
               semantics: t.goalGo,
               child: SizedBox(width: 44, height: 24, child: Stack(children: [
                 Positioned.fill(child: KitImage(Art.ui('hub/btn_go'))),
-                Positioned.fill(child: Padding(padding: const EdgeInsets.only(bottom: 2), child: Center(child: St(t.goalGo, size: 12)))),
+                Positioned.fill(child: Padding(padding: const EdgeInsets.only(bottom: 2), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(t.goalGo, size: 12))))),
               ])),
             )),
           ]),

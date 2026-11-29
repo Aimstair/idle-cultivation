@@ -1906,7 +1906,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get lfReadsThen => ', luego';
+  String get lfReadsThen => ', luego ';
 
   @override
   String get lfReadsRepeat => 'Repetir.';

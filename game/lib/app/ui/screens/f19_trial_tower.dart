@@ -103,14 +103,19 @@ class _F19TrialTowerState extends State<F19TrialTower> {
             const Positioned(left: 0, right: 0, top: 0, height: 96, child: IgnorePointer(child: EdgeBand.top(outer: Color(0xE6100608), child: DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xE6100608), Color(0x00100608)])))))),
             // header
-            ...lifeHeader(context, g, seal: '试炼', title: t.twTitle, backLabel: t.lfBack),
-            Positioned(right: 14, top: 20, child: Semantics(label: t.twResetLabel(_span(t, sim.towerResetIn)), child: pill([
+            // the title and the reset pill share the row: the title shrinks before it reaches the pill
+            ...lifeHeader(context, g, seal: '试炼', title: '', backLabel: t.lfBack),
+            Positioned(left: 112, right: 14, top: 18, height: 32, child: Row(children: [
+              Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(t.twTitle, size: 21))),
+              const SizedBox(width: 8),
+              Semantics(label: t.twResetLabel(_span(t, sim.towerResetIn)), child: pill([
               Glyph(Glyphs.timer, size: 14, color: K.goldEdge, width: 2.4),
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${t.twReset} '),
                 TextSpan(text: _span(t, sim.towerResetIn), style: const TextStyle(color: K.goldEdge)),
               ]), style: baloo(12, color: K.cream, height: 1.2)),
-            ]))),
+            ])),
+            ])),
             // floor plaque
             Positioned(left: 85, top: 72, width: 220, height: 46, child: FrameBox(Frame.banner, height: 46, child: Center(child: Row(
                 mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -138,9 +143,10 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 KitImage(Art.ui('kit/rarity/stat_atk'), width: 20, height: 20),
                 const SizedBox(width: 8),
                 // the board's flex row wraps both readouts onto two lines ("Recommended / 41,200 power")
-                SizedBox(width: 90, child: RichLineLite(t.twRecommended(fmtNum(rec)), maxLines: 2, style: nunito(11, color: K.muted, height: 1.2))),
+                // ("Của ngươi" needs 52 px of its own line in Vietnamese)
+                SizedBox(width: 86, child: RichLineLite(t.twRecommended(fmtNum(rec)), maxLines: 2, style: nunito(11, color: K.muted, height: 1.2))),
                 const SizedBox(width: 4),
-                SizedBox(width: 46, child: RichLineLite(safe ? t.twYoursOk(fmtNum(mine)) : t.twYoursLow(fmtNum(mine)), maxLines: 2,
+                SizedBox(width: 56, child: RichLineLite(safe ? t.twYoursOk(fmtNum(mine)) : t.twYoursLow(fmtNum(mine)), maxLines: 2,
                     style: nunito(11, color: K.muted, height: 1.2))),
                 const SizedBox(width: 8),
                 mini(safe ? t.twSafe : t.twRisky, kind: safe ? MiniKind.jade : MiniKind.red),
@@ -227,7 +233,7 @@ class _F19TrialTowerState extends State<F19TrialTower> {
   );
 
   Widget _pool(String k, Color kc, double v, String cur, String max, BarTone tone, String warn) => Row(children: [
-        SizedBox(width: 22, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St.thin(k, size: 11, color: kc))),
+        SizedBox(width: labelColumnWidth(context, [L10n.of(context).dnHp, L10n.of(context).dnQi]), child: St.thin(k, size: 11, color: kc)),
         const SizedBox(width: 6),
         Expanded(child: KitBar(v, tone: tone, height: 10)),
         const SizedBox(width: 6),
@@ -277,7 +283,8 @@ class _F19TrialTowerState extends State<F19TrialTower> {
                 filter: i == boxes.length - 1 && boxes.length > 1 ? grayBright(0, .92) : null)))))),
       const Positioned(left: 172, top: 104, child: St('VS', size: 22, color: K.goldEdge)),
       // hero plate
-      Positioned(left: 42, top: 14, width: 96, child: _plate(g.state.name, '金', true, hpPct, qiPct)),
+      // ends 6 px before the "Next · Floor" pill (x 132), starting further left so a long name keeps its size
+      Positioned(left: 20, top: 14, width: 106, child: _plate(g.state.name, '金', true, hpPct, qiPct)),
       for (final o in plates) Positioned(left: o.dx, top: o.dy, width: plateW, child: _plate(m.name, elemHanzi[m.element] ?? '', false, 1, null, e: m.element)),
     ]);
   }
@@ -366,7 +373,8 @@ class _F19TrialTowerState extends State<F19TrialTower> {
         const SizedBox(height: 1),
         St('${c.floor}', size: 11, color: isNext ? K.jadeBar1 : K.white),
         const SizedBox(height: 1),
-        Text(reward, textAlign: TextAlign.center, style: nunito(9, color: K.muted, height: 1.15)),
+        // 52 of the 56 px between chests: neighbouring rewards keep a gap ("20 Tiên ngọc" wraps)
+        SizedBox(width: 52, child: Text(reward, textAlign: TextAlign.center, style: nunito(9, color: K.muted, height: 1.15))),
       ]),
       if (reached) Positioned(left: 30, top: -6, child: KitImage(Art.ui('kit/rewards/stamp_claimed'), width: 30, height: 24,
           semanticLabel: t.twClaimed)),

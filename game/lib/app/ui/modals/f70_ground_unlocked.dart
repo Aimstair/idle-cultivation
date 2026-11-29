@@ -82,9 +82,11 @@ class F70GroundUnlocked extends StatelessWidget {
           )),
           Positioned(left: 28, top: 170, width: 294, child: Row(children: [
             if (el != null) ...[KitImage(el, width: 26, height: 26), const SizedBox(width: 6)],
-            Shrink(Text(med ? t.grKindElement(kind, elemNames[gr.element] ?? '') : t.grKindFocus(kind, exercises[gr.focus]?.name ?? ''),
-                style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25))),
-            const Spacer(),
+            // all the room left before the chip (a Spacer beside it halved that and shrank the line to 7 px)
+            Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(
+                med ? t.grKindElement(kind, elemNames[gr.element] ?? '') : t.grKindFocus(kind, exercises[gr.focus]?.name ?? ''),
+                style: nunito(12, color: K.muted, weight: FontWeight.w800, height: 1.25)))),
+            const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
               decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),

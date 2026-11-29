@@ -105,7 +105,8 @@ class F66Menu extends StatelessWidget {
             Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 if (vm.nameHanzi.isNotEmpty) ...[Text(vm.nameHanzi, style: brush(15)), const SizedBox(width: 6)],
-                Flexible(child: St(s.name, size: 12.5)),
+                // a 16-letter name shrinks instead of running under the realm ("Kim Đan 4" in Vietnamese)
+                Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(s.name, size: 12.5))),
                 const SizedBox(width: 6),
                 St.thin('${realmAbbr(s.realm)} ${s.level}', size: 11, color: K.goldEdge),
               ]),
@@ -253,8 +254,10 @@ class _EntryTile extends StatelessWidget {
         Positioned(left: e.image != null ? 19 : 17, top: e.image != null ? 2 : 0, child: art),
         if (e.locked) Positioned(left: 58, top: 36, child: KitImage(Art.ui('kit/map/lock_badge'), width: 26, height: 26, dropShadow: const Offset(0, 2), dropColor: K.shadow50)),
         if (e.badge != null) Positioned(right: 12, top: 0, child: KitBadge(e.badge!)),
-        Positioned(left: -4, right: -4, top: 66, child: St(e.label, size: 12.5, align: TextAlign.center)),
-        Positioned(left: -12, right: -12, top: 82, child: Text(e.sub, maxLines: 1, softWrap: false, overflow: TextOverflow.visible, textAlign: TextAlign.center,
+        Positioned(left: -4, right: -4, top: 66, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(e.label, size: 12.5, align: TextAlign.center)))),
+        // 102 px (the cell and 2 px of each gap), wrapping to a second line rather than running
+        // into its neighbour ("Âm thanh · thông báo · tài khoản"); the next row starts 24 px lower
+        Positioned(left: -2, right: -2, top: 82, child: Text(e.sub, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
             style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.1))),
       ])),
     );
