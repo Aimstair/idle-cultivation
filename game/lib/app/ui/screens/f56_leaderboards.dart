@@ -137,8 +137,9 @@ class _F56State extends State<F56Leaderboards> {
         'tower' => (t.rkThisWeek, t.rkResetsIn(left)),
         _ => (t.rkAllTime, t.rkAllTimeSub),
       };
+      // the power board's Jade rewards show the Jade icon + ×N, not the word (user rule 2026-11-29)
       final rewards = switch (board) {
-        'power' => t.rkRewards('$rankTop100Jade', '$rankTop1000Jade'),
+        'power' => t.rkRewards('', ''),
         'tower' => t.rkRewardsTower,
         _ => t.rkRewardsRealm,
       };
@@ -190,8 +191,9 @@ class _F56State extends State<F56Leaderboards> {
             Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: St(v.failed && data != null ? '$line2 ${t.rkOfflineTag}' : line2, size: 13, color: K.goldEdge))),
           ])),
-          Positioned(left: 0, top: 19, width: 300, child: RichLine(rewards, maxLines: 1,
-              colors: const {'j': K.jade1}, style: nunito(10.5, color: K.muted, height: 1.2))),
+          Positioned(left: 0, top: 19, width: 300, child: board == 'power'
+              ? _jadeRewards(rewards)
+              : RichLine(rewards, maxLines: 1, colors: const {'j': K.jade1}, style: nunito(10.5, color: K.muted, height: 1.2))),
           Positioned(right: -4, top: -9, child: KitImage(Art.ui('kit/rewards/chest_gold'), width: 44, height: 44, dropShadow: const Offset(0, 2),
               dropColor: K.shadow50)),
         ]))),
@@ -528,4 +530,28 @@ class _Crown extends CustomPainter {
 
   @override
   bool shouldRepaint(_Crown o) => false;
+}
+
+/// The season reward line with each Jade amount as the Jade icon + ×N (placeholders  / ).
+Widget _jadeRewards(String line) {
+  final style = nunito(10.5, color: K.muted, height: 1.2);
+  final spans = <InlineSpan>[];
+  final buf = StringBuffer();
+  void flush() {
+    if (buf.isNotEmpty) spans.add(TextSpan(text: buf.toString()));
+    buf.clear();
+  }
+  for (final ch in line.runes) {
+    if (ch == 1 || ch == 2) {
+      flush();
+      spans
+        ..add(WidgetSpan(alignment: PlaceholderAlignment.middle,
+            child: Padding(padding: const EdgeInsets.only(right: 2), child: KitImage(Art.ui('hub/cur_jade'), width: 13, height: 13))))
+        ..add(TextSpan(text: '×${ch == 1 ? rankTop100Jade : rankTop1000Jade}', style: nunito(10.5, color: K.jade1, weight: FontWeight.w800, height: 1.2)));
+    } else {
+      buf.writeCharCode(ch);
+    }
+  }
+  flush();
+  return Text.rich(TextSpan(style: style, children: spans), maxLines: 1, overflow: TextOverflow.ellipsis);
 }

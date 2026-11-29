@@ -4554,7 +4554,7 @@ class L10nId extends L10n {
 
   @override
   String rkRewards(String a, String b) {
-    return '100 besar: bingkai gelar + <j>Giok ×$a</j> · 1.000 besar: <j>Giok ×$b</j>';
+    return '100 besar: bingkai gelar + $a · 1.000 besar: $b';
   }
 
   @override

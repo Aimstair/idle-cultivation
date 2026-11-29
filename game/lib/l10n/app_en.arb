@@ -2294,7 +2294,7 @@
   "@rkAllTimeSub": {"description": "F56 season strip (Realm), second part"},
   "rkOfflineTag": "· offline",
   "@rkOfflineTag": {"description": "F56 season strip: showing the last ranks fetched, the server can't be reached"},
-  "rkRewards": "Top 100: title frame + <j>Jade ×{a}</j> · Top 1,000: <j>Jade ×{b}</j>",
+  "rkRewards": "Top 100: title frame + {a} · Top 1,000: {b}",
   "@rkRewards": {"description": "F56 season rewards", "placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}},
   "rkRewardsRealm": "Top 100: title frame",
   "@rkRewardsRealm": {"description": "F56 rewards (Realm board)"},

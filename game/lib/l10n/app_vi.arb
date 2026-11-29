@@ -1147,7 +1147,7 @@
   "rkAllTime": "Mọi thời",
   "rkAllTimeSub": "· cảnh giới cao nhất từng đạt",
   "rkOfflineTag": "· ngoại tuyến",
-  "rkRewards": "Top 100: khung danh hiệu + <j>Tiên ngọc ×{a}</j> · Top 1,000: <j>Tiên ngọc ×{b}</j>",
+  "rkRewards": "Top 100: khung danh hiệu + {a} · Top 1,000: {b}",
   "rkRewardsRealm": "Top 100: khung danh hiệu",
   "rkRewardsTower": "Top 10: <j>Khung Tháp Chủ</j> · Top 100: danh hiệu Tháp Chủ",
   "rkYou": "NGƯƠI",

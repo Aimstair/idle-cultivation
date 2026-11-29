@@ -7018,7 +7018,7 @@ abstract class L10n {
   /// F56 season rewards
   ///
   /// In en, this message translates to:
-  /// **'Top 100: title frame + <j>Jade ×{a}</j> · Top 1,000: <j>Jade ×{b}</j>'**
+  /// **'Top 100: title frame + {a} · Top 1,000: {b}'**
   String rkRewards(String a, String b);
 
   /// F56 rewards (Realm board)

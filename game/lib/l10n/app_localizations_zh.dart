@@ -4493,7 +4493,7 @@ class L10nZh extends L10n {
 
   @override
   String rkRewards(String a, String b) {
-    return '前 100：称号头像框 + <j>仙玉 ×$a</j> · 前 1,000：<j>仙玉 ×$b</j>';
+    return '前 100：称号头像框 + $a · 前 1,000：$b';
   }
 
   @override

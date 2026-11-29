@@ -1147,7 +1147,7 @@
   "rkAllTime": "Sepanjang masa",
   "rkAllTimeSub": "· ranah tertinggi",
   "rkOfflineTag": "· offline",
-  "rkRewards": "100 besar: bingkai gelar + <j>Giok ×{a}</j> · 1.000 besar: <j>Giok ×{b}</j>",
+  "rkRewards": "100 besar: bingkai gelar + {a} · 1.000 besar: {b}",
   "rkRewardsRealm": "100 besar: bingkai gelar",
   "rkRewardsTower": "10 besar: <j>Bingkai Tuan Menara</j> · 100 besar: gelar Tuan Menara",
   "rkYou": "KAU",

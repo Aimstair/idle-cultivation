@@ -4565,7 +4565,7 @@ class L10nEs extends L10n {
 
   @override
   String rkRewards(String a, String b) {
-    return 'Top 100: marco de título + <j>Jade ×$a</j> · Top 1,000: <j>Jade ×$b</j>';
+    return 'Top 100: marco de título + $a · Top 1,000: $b';
   }
 
   @override

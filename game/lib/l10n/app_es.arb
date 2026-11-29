@@ -1147,7 +1147,7 @@
   "rkAllTime": "Histórico",
   "rkAllTimeSub": "· reino más alto alcanzado",
   "rkOfflineTag": "· sin conexión",
-  "rkRewards": "Top 100: marco de título + <j>Jade ×{a}</j> · Top 1,000: <j>Jade ×{b}</j>",
+  "rkRewards": "Top 100: marco de título + {a} · Top 1,000: {b}",
   "rkRewardsRealm": "Top 100: marco de título",
   "rkRewardsTower": "Top 10: <j>Marco del Señor de la Torre</j> · Top 100: título Señor de la Torre",
   "rkYou": "TÚ",

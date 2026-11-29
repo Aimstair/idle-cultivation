@@ -4550,7 +4550,7 @@ class L10nEn extends L10n {
 
   @override
   String rkRewards(String a, String b) {
-    return 'Top 100: title frame + <j>Jade ×$a</j> · Top 1,000: <j>Jade ×$b</j>';
+    return 'Top 100: title frame + $a · Top 1,000: $b';
   }
 
   @override

@@ -1147,7 +1147,7 @@
   "rkAllTime": "历史",
   "rkAllTimeSub": "· 曾达最高境界",
   "rkOfflineTag": "· 离线",
-  "rkRewards": "前 100：称号头像框 + <j>仙玉 ×{a}</j> · 前 1,000：<j>仙玉 ×{b}</j>",
+  "rkRewards": "前 100：称号头像框 + {a} · 前 1,000：{b}",
   "rkRewardsRealm": "前 100：称号头像框",
   "rkRewardsTower": "前 10：<j>塔主头像框</j> · 前 100：塔主称号",
   "rkYou": "你",

@@ -4550,7 +4550,7 @@ class L10nVi extends L10n {
 
   @override
   String rkRewards(String a, String b) {
-    return 'Top 100: khung danh hiệu + <j>Tiên ngọc ×$a</j> · Top 1,000: <j>Tiên ngọc ×$b</j>';
+    return 'Top 100: khung danh hiệu + $a · Top 1,000: $b';
   }
 
   @override
