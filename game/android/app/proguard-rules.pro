@@ -15,3 +15,13 @@
 -keep class androidx.work.impl.** { *; }
 -keep class androidx.work.** { *; }
 -dontwarn androidx.work.**
+# Plugins called through JNI (shared_preferences 2.5+ via package:jni) look methods up by their JVM
+# signature, which includes kotlin.coroutines.Continuation for suspend funs. R8 renamed it (to "i10"),
+# so every SharedPreferences call failed in release with NoSuchMethodError (found 2026-11-29).
+-keep class kotlin.coroutines.Continuation { *; }
+-keep class kotlin.jvm.functions.** { *; }
+-keep class com.github.dart_lang.jni.** { *; }
+# package:jni also loads Kotlin runtime classes by name (CoroutineSingletons, Result, ...): keep the whole
+# Kotlin stdlib and coroutines rather than chase them one by one.
+-keep class kotlin.** { *; }
+-keep class kotlinx.coroutines.** { *; }
