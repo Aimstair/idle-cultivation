@@ -250,10 +250,9 @@ class _GoalBubble extends StatelessWidget {
             Positioned(left: 162, top: 47, child: Pressable(
               onTap: goal.go,
               semantics: t.goalGo,
-              child: SizedBox(width: 44, height: 24, child: Stack(children: [
-                Positioned.fill(child: KitImage(Art.ui('hub/btn_go'))),
-                Positioned.fill(child: Padding(padding: const EdgeInsets.only(bottom: 2), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(t.goalGo, size: 12))))),
-              ])),
+              // A · carved tablet (every button; no pills, user 2026-11-29)
+              child: TabletBox(tone: ShapeTone.red, width: 44, height: 26, depth: 2.5, padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: St(t.goalGo, size: 12))),
             )),
           ]),
         ),
