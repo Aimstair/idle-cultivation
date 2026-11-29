@@ -4,6 +4,8 @@ Everything you hear in *Idle Cultivation* for **v1.0**: what to make, how it sho
 
 > **Update 2026-10-19:** audio is now **synthesised in code** by Claude (`tools/audio/`, physical instrument models), not generated in Suno/ElevenLabs. The ids, moods and specs below still apply; the prompts in §2–§4 are kept as the creative brief and as a fallback. **The full v1.0 set is done (117 files):** 8 music loops, 10 stingers, 8 ambience beds, 91 SFX in `audio/music|stingers|ambience|sfx/` (13 of them added by the "every action, softly" pass, §4); listen via `audio/index.html`. Rebuild: `py tools/audio/build_m0.py`, `build_music.py`, `build_stingers.py`, `build_ambience.py`, `build_sfx.py`, then `make_index.py`, then `build_calm.py` (the 2026-10-25 calm pass, §6) (seeded, so builds are reproducible; WAVs are git-ignored). Loudness is matched per category (stingers −17 dB RMS, ambience −22, SFX −16 to −24 by category). `py tools/audio/qa.py <folder> out.png` checks levels, clipping, loop seams and draws spectrograms.
 
+> **Update 2026-11-29 (user: "a dedicated music background for the breakthrough screen that sounds more intense and exciting"):** a 9th loop, **`mus_breakthrough`**, plays while the F09 run fills the ring. Build: `py tools/audio/build_music.py bt` → `audio/music/mus_breakthrough.wav`, then `py game/tool/build_assets.py` (encodes it to −18 LUFS OGG with the other music, copies it to `game/assets/m1/audio/` and regenerates `audio_lengths.g.dart`). Wiring in §6.
+
 ## 1. Direction
 
 **Pillars**
@@ -16,7 +18,7 @@ Everything you hear in *Idle Cultivation* for **v1.0**: what to make, how it sho
 
 **Don'ts:** no rock or EDM drums, no modern synth leads, no lyrics, no copyrighted melodies or "in the style of" a named composer or game.
 
-## 2. Music (8 loops + 10 stingers)
+## 2. Music (9 loops + 10 stingers)
 
 Loops are 2–3 minutes, instrumental, and loop seamlessly (I trim and crossfade the loop points; see §7).
 
@@ -30,6 +32,7 @@ Loops are 2–3 minutes, instrumental, and loop seamlessly (I trim and crossfade
 | `mus_dungeon` | Secret Realm | Dungeons, Trial Tower | Mysterious, low drones, sparse percussion, echoing bells | 2:00 |
 | `mus_tribulation` | Heavenly Tribulation | Tribulation fights | Epic and ominous: big drums, thunder, choir, rising erhu | 1:30 |
 | `mus_map` | Journey | World, region and stage maps | Adventurous, open, dizi melody over guzheng | 1:30 |
+| `mus_breakthrough` | Breaking Through | The breakthrough run (F09) while the ring fills | Intense and driving but in-world, pushing through a barrier: 132 bpm, four 8-bar pushes each a key higher (A → C → D → E) on one guzheng ostinato, taiko heartbeat that quickens, pipa tremolo, xiao then dizi then erhu + low choir, reversed gong swells and two bowls beating a quarter tone apart; a taiko roll lands on bar 1's gong, so the loop restarts as the next push. No cymbals, dizi under A5, master low-passed at 9.5 kHz | 0:58 |
 
 | id | Stinger | When | Length |
 |---|---|---|---|
@@ -60,6 +63,7 @@ Paste the style line, then the track line. Generate 2–4 versions, pick the bes
 | `mus_dungeon` | mysterious ancient tomb exploration, low drones, echoing temple bells, sparse percussion, distant guqin, eerie but calm, 70 bpm |
 | `mus_tribulation` | epic heavenly tribulation, thunder, huge drums, wordless choir, rising erhu, ominous and grand, 120 bpm |
 | `mus_map` | open adventure journey, soaring dizi melody over guzheng, light hand percussion, bright and hopeful, 95 bpm |
+| `mus_breakthrough` | intense cultivation breakthrough, driving Chinese war drums, rising guzheng ostinato, pipa tremolo, dizi and erhu lines, low gong swells, building energy, not harsh, seamless loop, 132 bpm |
 | stingers | *(style line)* + short victory fanfare / short sad failure motif / short sparkling treasure jingle … *(one line per stinger, add "short 3-second musical sting, ends cleanly")* |
 
 ## 3. Ambience beds (8 loops, ~60 s each)
@@ -129,7 +133,7 @@ Total: about **$15** if everything is generated within one month. **Before payin
 | Rule | Value |
 |---|---|
 | Buses | Music (two decks, 2 s equal-power crossfade) · Ambience (two decks, 3 s crossfade) · Stingers (2 voices) · SFX/UI pool (8 players, max 4 ringing). Settings sliders: Music, Effects, Ambience; plus mute |
-| Scene → music + bed | Hub: `mus_hub_day`, or `mus_hub_night` on Moonlit Lake / Yin Altar / Observatory, with the ground's bed. Battle: `mus_battle`, `mus_boss` (boss zone) or `mus_dungeon`, with the map's bed at 60%. World/region/stage maps and dungeon list: `mus_map`. Trial Tower: `mus_dungeon` + `amb_eerie`. Tribulation (F21/F22): `mus_tribulation` + `amb_storm`. Launch, intro and character creation: `mus_title`. Every other view keeps the current activity's scene |
+| Scene → music + bed | Hub: `mus_hub_day`, or `mus_hub_night` on Moonlit Lake / Yin Altar / Observatory, with the ground's bed. Battle: `mus_battle`, `mus_boss` (boss zone) or `mus_dungeon`, with the map's bed at 60%. World/region/stage maps and dungeon list: `mus_map`. Trial Tower: `mus_dungeon` + `amb_eerie`. Tribulation (F21/F22): `mus_tribulation` + `amb_storm`. Breakthrough run (F09, while the ring fills): `mus_breakthrough` + the ground's bed at 50%; when the run ends (success, fail, cancel) or the screen closes, the hub music comes back, the breakthrough loop leaving in 1.2 s (not 2 s) so the release, `stg_realm` or `stg_fail` lands clean over the returning hub (ducked as usual); Again brings the loop back. Launch, intro and character creation: `mus_title`. Every other view keeps the current activity's scene |
 | Default levels | Music slider 70% → 0.42, Ambience 50% → 0.6 (the beds are mastered 8 dB under the music), Effects 85% × the per-sound mix gain (0.2–0.6: ticks and plain hits lowest, rare rewards highest) |
 | Loudness targets | Music −18 LUFS integrated, ambience −26 LUFS, SFX peaks ≤ −1 dBTP; all files normalised so nothing jumps |
 | Ducking | Music eases to 55% within 0.3 s under a stinger and returns over 1.5 s once the stinger ends |
@@ -151,4 +155,4 @@ Total: about **$15** if everything is generated within one month. **Before payin
 2. **For M1 alpha:** everything else in §2–§4 for maps 1–8 (all music loops, all stingers, `amb_bamboo`, `amb_village`, `amb_lake_night`, `amb_fire`, `amb_storm`, `amb_marsh`, `amb_ice`, `amb_eerie`, all SFX).
 3. **Later:** event and seasonal music, sect sounds, M3 realm themes.
 
-**Totals:** 8 music loops, 10 stingers, 8 ambience beds, about 75 SFX planned (91 built, with the 13 "every action" sounds).
+**Totals:** 9 music loops, 10 stingers, 8 ambience beds, about 75 SFX planned (91 built, with the 13 "every action" sounds).

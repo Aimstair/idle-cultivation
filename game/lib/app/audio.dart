@@ -86,6 +86,9 @@ class AudioScene {
   const AudioScene(this.music, [this.bed, this.bedGain = 1]);
   String get key => '$music|$bed|$bedGain';
 
+  /// The breakthrough run's loop (F09, 11-Audio §2): intense, so it leaves quickly when the run ends.
+  static const breakthroughMusic = 'mus_breakthrough';
+
   /// Grounds whose music is the night hub (11-Audio §2).
   static const nightGrounds = {'moonlit_lake_pavilion', 'yin_spirit_altar', 'starlight_observatory'};
 
@@ -106,8 +109,9 @@ class AudioScene {
     8: 'amb_ice', 9: 'amb_fire', 10: 'amb_eerie', 11: 'amb_lake_night', 12: 'amb_storm', 13: 'amb_fire', 14: 'amb_bamboo', 15: 'amb_eerie',
     16: 'amb_lake_night', 17: 'amb_fire'};
 
-  /// kind: hub | battle | map | title | tower | tribulation. Battle beds sit lower, under the busier
-  /// battle music. Every other screen (menus, shop, bag...) keeps the scene of the current activity.
+  /// kind: hub | battle | map | title | tower | tribulation | breakthrough. Battle beds sit lower, under
+  /// the busier battle music. The breakthrough run (F09) drives its own war-drum loop over the ground's
+  /// bed, kept low. Every other screen (menus, shop, bag...) keeps the scene of the current activity.
   static AudioScene of(String kind, {String? ground, int map = 0, bool boss = false, bool dungeon = false}) {
     switch (kind) {
       case 'title':
@@ -118,6 +122,8 @@ class AudioScene {
         return const AudioScene('mus_dungeon', 'amb_eerie', 0.5);
       case 'tribulation':
         return const AudioScene('mus_tribulation', 'amb_storm', 0.7);
+      case 'breakthrough':
+        return AudioScene(breakthroughMusic, groundBeds[ground], 0.5);
       case 'battle':
         final music = dungeon ? 'mus_dungeon' : boss ? 'mus_boss' : 'mus_battle';
         return AudioScene(music, dungeon ? 'amb_eerie' : mapBeds[map], 0.6);
@@ -135,22 +141,26 @@ class _Deck {
   final List<double> gain = [1, 1];
   int cur = 0;
   double fade;
+  /// Each player's fade time (s): [fade], or a quicker [switchTo] `out` for the track leaving.
+  late final List<double> fades = [fade, fade];
   _Deck(this.v, this.fade);
 
   String? get playing => track[cur];
 
-  void switchTo(String? id, double g) {
+  void switchTo(String? id, double g, {double? out}) {
     if (id == track[cur]) {
       gain[cur] = g;
       return;
     }
     target[cur] = 0; // the old track fades out, then stops (tick)
+    fades[cur] = out ?? fade;
     if (id == null) return;
     cur = 1 - cur;
     track[cur] = id;
     gain[cur] = g;
     lvl[cur] = 0;
     target[cur] = 1;
+    fades[cur] = fade;
     v[cur].play(id, volume: 0);
   }
 }
@@ -297,7 +307,8 @@ class GameAudio {
     final s = _scene;
     _pending = false;
     if (s == null) return;
-    _music.switchTo(s.music, 1);
+    // the breakthrough loop leaves in 1.2 s, so the run's result (release, realm stinger) lands clean
+    _music.switchTo(s.music, 1, out: _music.playing == AudioScene.breakthroughMusic ? 1.2 : null);
     _amb.switchTo(s.bed, s.bedGain);
     _kick();
   }
@@ -334,7 +345,7 @@ class GameAudio {
       if (d.track[i] == null) continue;
       final t = d.target[i];
       if (d.lvl[i] != t) {
-        final step = dt / d.fade;
+        final step = dt / d.fades[i];
         d.lvl[i] = d.lvl[i] < t ? math.min(t, d.lvl[i] + step) : math.max(t, d.lvl[i] - step);
         moving = true;
       }

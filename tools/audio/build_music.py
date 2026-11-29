@@ -1,7 +1,7 @@
 """Builds the music loops (11-Audio.md §2) other than the M0 pair into audio/music/.
 
   py tools/audio/build_music.py                 all tracks
-  py tools/audio/build_music.py night boss      some tracks (night, title, map, boss, dungeon, trib)
+  py tools/audio/build_music.py night boss      some tracks (night, title, map, boss, dungeon, trib, bt)
 """
 import os, sys
 import numpy as np
@@ -282,7 +282,88 @@ def tribulation():
     save("mus_tribulation", x)
 
 
-TRACKS = {"night": night, "title": title, "map": journey, "boss": boss, "dungeon": dungeon, "trib": tribulation}
+# =================================================================== breakthrough (A yu-mode, rising keys), 132 bpm, 32 bars
+# F09, the breakthrough run (user 2026-11-29: "more intense and exciting" than the hub music under it).
+# Pushing through a barrier: four 8-bar pushes, each a key higher (A -> C -> D -> E, i-III-iv-v), on one
+# driving guzheng ostinato; each push adds a layer (pipa tremolo + xiao, small drums + dizi, double-time
+# taiko + erhu + choir). Reversed gong swells and a beating pair of bowls (a quarter tone apart) carry
+# the strain into every new push; the last bar's taiko roll lands on bar 0's gong, so the loop restarts
+# as the next push. Exciting, not harsh: no cymbals, the dizi is low-passed and stays under A5, the
+# master stops at 9.5 kHz.
+def breakthrough():
+    s = Song(132, 32, tail=6, seed=91)
+    roots = [45, 48, 50, 52]                      # A2, C3, D3, E3: one 8-bar push each
+    osti = [0, 7, 12, 7, 10, 7, 12, 15]           # yu-mode ostinato (A E A E G E A C), 16ths
+    for bar in range(32):
+        sec = bar // 8
+        r = roots[sec]
+        last = bar % 8 == 7
+        # ---- guzheng ostinato: every 16th, the first of each beat leaning in, louder push by push
+        for e in range(16):
+            m = r + osti[e % 8] + (12 if (sec >= 2 and e % 8 in (2, 6) and bar % 2) else 0)
+            sig = pluck(midi(m), 0.5, bright=0.55, tau=0.32, pos=0.12, noise=0.15, rng=s.rng)
+            g = (0.42 if e % 4 == 0 else 0.27) * (0.85 + 0.07 * sec)
+            s.bus("zheng").add(sig, s.at(bar, e * 0.25) + s.rng.uniform(-.004, .004), g, -0.3)
+        # ---- bass: the root on the 8ths, the 5th on the "and" of 4
+        for e in range(8):
+            m = r - 12 + (7 if e == 7 else 0)
+            sig = pluck(midi(m), 0.45, bright=0.4, tau=0.3, pos=0.2, rng=s.rng)
+            s.bus("bass").add(sig, s.at(bar, e / 2), 0.62 if e % 2 == 0 else 0.42, 0.0)
+        # ---- taiko: a heartbeat that quickens push by push
+        hits = {0: (0, 1.5, 2, 3), 1: (0, 0.75, 1.5, 2, 3), 2: (0, 0.75, 1.5, 2, 3, 3.5), 3: tuple(k / 2 for k in range(8))}[sec]
+        if sec < 2 and bar % 2:
+            hits = hits + (3.5,)
+        for b in hits:
+            acc = b in (0, 2)
+            s.bus("taiko").add(taiko(1.4, 88, 38, 0.5 if acc else 0.32, s.rng), s.at(bar, b),
+                               (0.85 if acc else 0.5), s.rng.uniform(-.15, .15))
+        if bar % 2 == 0:
+            s.bus("taiko").add(drum_low(1.0, 70, 36, 0.55, s.rng), s.at(bar), 0.55, 0.0)
+        # ---- small drums on the backbeat from the third push, flams into each push
+        if sec >= 2:
+            for b in (1, 3):
+                s.bus("drum").add(drum_small(rng=s.rng), s.at(bar, b), 0.34, 0.2)
+        if last and bar != 31:
+            for k in range(8):
+                s.bus("drum").add(drum_small(rng=s.rng), s.at(bar, 2 + k * 0.25), 0.18 + k * 0.035, -0.2)
+        # ---- pipa tremolo from the second push: the 5th, then the octave, every 32nd note
+        if sec >= 1:
+            top = r + 12 + (7 if bar % 2 == 0 else 12)
+            for e in range(32):
+                sig = pluck(midi(top), 0.22, bright=0.6, tau=0.12, pos=0.1, noise=0.12, rng=s.rng)
+                swell = 0.6 + 0.4 * (e / 31)
+                s.bus("pipa").add(sig, s.at(bar, e * 0.125), (0.2 if e % 4 else 0.28) * swell, 0.35)
+    # the last bar: a taiko roll that rises into bar 0's gong (the loop restarts as the next push)
+    for k in range(16):
+        s.bus("taiko").add(taiko(0.8, 120, 60, 0.18, s.rng), s.at(31, k * 0.25), 0.28 + k * 0.035, (k % 2 - 0.5) * 0.4)
+    # ---- each push opens on a gong, a reversed gong swells into it, and two bowls beat against each other
+    for sec, r in enumerate(roots):
+        s.bus("fx").add(gong(82, 6, s.rng, rise=0.02), s.at(sec * 8), 0.42, 0.0)
+        sw = gong(78, 3.4, np.random.default_rng(sec))[::-1] * smooth(tvec(3.4) / 3.4)
+        s.bus("fx").add(sw, s.at(sec * 8) - 3.4 if sec else s.L - 3.4, 0.26, 0.0)
+        f = midi(r + 24)
+        s.bus("bowl").add(bowl(f, 9, s.rng), s.at(sec * 8, 0.02), 0.2, -0.4)
+        s.bus("bowl").add(bowl(f * 2 ** (0.5 / 12), 9, s.rng), s.at(sec * 8, 0.04), 0.16, 0.4)
+    # ---- melodies, one voice per push
+    xiao = lambda f, d: flute(f, d, "xiao", s.rng, swell=0.2)
+    s.phrase("xiao", [(67, 4), (70, 2), (72, 2), (75, 6), (72, 2), (70, 4), (67, 2), (65, 2), (67, 8)], 8, xiao, 0.36, 0.2)
+    dizi = lambda f, d: flute(f, d, "dizi", s.rng, swell=0.15)
+    s.phrase("dizi", [(74, 2), (77, 2), (79, 4), (81, 3), (79, 1), (77, 2), (74, 2), (72, 4), (74, 2), (77, 2), (79, 2), (81, 2), (81, 4)],
+             16, dizi, 0.34, 0.2)
+    eh = lambda f, d, **k: erhu(f, d, s.rng, vib_cents=40, vib_rate=6.2, att=0.1, swell=0.4, **k)
+    s.phrase("erhu", [(64, 4, {"glide": (-2, 0.3, 0.0)}), (67, 4), (69, 4), (71, 4), (74, 8, {"glide": (-2, 0.4, 0.0)}), (76, 8)],
+             24, eh, 0.46, 0.15)
+    for i, v in enumerate([[52, 59, 64], [55, 59, 64], [57, 64, 69], [59, 64, 71]]):
+        for m in v:
+            s.bus("choir").add(choir(midi(m), 2 * 4 * s.beat + 1.0, s.rng, voices=4, att=0.5, vowel="o"), s.at(24 + i * 2) - 0.2, 0.14, 0.0)
+    x = s.mix(rt60=2.2, wet=0.22, damp=3600, lp_hz=9500,
+              eq={"dizi": lambda x: lp(x, 6000), "xiao": lambda x: lp(x, 5000), "erhu": lambda x: lp(x, 6500),
+                  "pipa": lambda x: lp(x, 5500), "zheng": lambda x: lp(x, 7000), "bass": lambda x: lp(x, 1200),
+                  "drum": lambda x: lp(x, 5000)})
+    save("mus_breakthrough", x)
+
+
+TRACKS = {"night": night, "title": title, "map": journey, "boss": boss, "dungeon": dungeon, "trib": tribulation, "bt": breakthrough}
 
 if __name__ == "__main__":
     want = sys.argv[1:] or list(TRACKS)
