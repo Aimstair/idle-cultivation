@@ -53,7 +53,9 @@ class F71ToastLane extends StatelessWidget {
     final c = g.modals.toasts;
     final now = DateTime.now();
     final cur = c.current;
-    final tip = g.modals.modal == null ? g.modals.tip : null;
+    // one strip at a time: a tip waits while a seal strip shows (they never stack over the Hub's goal
+    // bubble and rail labels), and its time on screen only runs while it is drawn (ModalQueue.tipSeen)
+    final tip = g.modals.modal == null && cur == null ? g.modals.tip : null;
     final gains = c.liveGains(now);
     return Stack(clipBehavior: Clip.none, children: [
       if (gains.isNotEmpty) Positioned.fill(child: IgnorePointer(child: _GainLayer(c, gains, at, now, still))),
@@ -64,7 +66,7 @@ class F71ToastLane extends StatelessWidget {
               cur.onTap!(context);
             }))),
       if (tip != null)
-        Positioned(left: 0, right: 0, top: at.stripTop + (cur != null ? 58 : 0), child: Align(alignment: Alignment.topCenter,
+        Positioned(left: 0, right: 0, top: at.stripTop, child: Align(alignment: Alignment.topCenter,
             child: _Strip(_tipToast(t, tip), t, still, onTap: () => _tipTap(t, tip)))),
     ]);
   }
@@ -76,7 +78,7 @@ class F71ToastLane extends StatelessWidget {
       'site' => SealToast(ToastTier.info, '地', groundById(tip.d['id'] as String).meditate ? t.tipBetterSite : t.tipBetterGround, action: t.tipSwitch),
       _ => SealToast(ToastTier.info, '體', t.tipBodyWeak, action: t.tileTrain),
     };
-    s.shown = tip.at;
+    s.shown = g.modals.tipSeen(tip);
     s.sticky = true;
     return s;
   }
@@ -105,6 +107,9 @@ class _Strip extends StatelessWidget {
   final bool still;
   final VoidCallback? onTap;
   const _Strip(this.s, this.t, this.still, {this.onTap});
+
+  /// The widest a strip gets: 20 px in from each side of the stage (the seal overhangs 6 px more).
+  static const maxWidth = 350.0;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +156,8 @@ class _Strip extends StatelessWidget {
         border: Border.all(color: const Color(0xB3E8B657), width: 1.5),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        St(line, size: 15.5),
+        // a long line (a translated tip) shrinks rather than pushing the strip past [maxWidth]
+        Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(line, size: 15.5))),
         if (s.count > 1) ...[
           const SizedBox(width: 8),
           Container(
@@ -184,7 +190,7 @@ class _Strip extends StatelessWidget {
       ]),
     );
     Widget w = Stack(clipBehavior: Clip.none, children: [
-      pill,
+      ConstrainedBox(constraints: const BoxConstraints(maxWidth: maxWidth), child: pill),
       Positioned(left: -6, top: -6, child: Opacity(opacity: so, child: Transform.scale(scale: ss, child: _StampSeal(s.seal, muted: s.muted)))),
     ]);
     w = Opacity(opacity: op.clamp(0.0, 1.0), child: Transform.translate(offset: Offset(0, dy), child: w));

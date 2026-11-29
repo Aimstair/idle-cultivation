@@ -4,6 +4,7 @@
 // (222, 40) 108 x 26, Menu at (332, 0) 56 x 70; on phones the bar sits 9 px lower and 12 px in from
 // each side (rounded display corners and the cover crop), so the bars are 96 wide (hubTopBar).
 
+import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'ambient.dart';
 import 'art.dart';
@@ -22,8 +23,17 @@ class ProfilePlate extends StatelessWidget {
   const ProfilePlate({super.key, required this.portrait, required this.nameHanzi, required this.name, required this.realm,
       required this.realmSeal, this.onTap, this.semantics = '', this.frame});
 
+  /// The parchment's text width (x 77 to 184, 2 px in from the roller's shade at 186).
+  static const plateTextWidth = 107.0;
+
+  /// How the realm line sits on the plate: one line at 13.5 (shrunk to 80% at most) or two lines.
+  static LineFit realmFitOf(String realm) => LineFit.of(realm, size: 13.5, width: plateTextWidth, minScale: .8, twoLineMax: 11);
+
   @override
-  Widget build(BuildContext context) => Pressable(
+  Widget build(BuildContext context) {
+    final realmFit = realmFitOf(realm);
+    final two = realmFit.lines.length > 1;
+    return Pressable(
         onTap: onTap,
         sink: 0,
         semantics: semantics,
@@ -43,19 +53,66 @@ class ProfilePlate extends StatelessWidget {
             Positioned.fill(child: frame == null
                 ? KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72)
                 : ColorFiltered(colorFilter: frame!, child: KitImage(Art.ui('hub/plate_profile'), width: 214, height: 72))),
-            // a long name (16 letters, F63) shrinks to the plate's scroll (its right rim sits near x 204)
-            Positioned(left: 76, top: 17, width: 126, height: 21, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+            // the text keeps to the parchment (plate_profile.svg: x 76-186), clear of the right roller: a
+            // long name (16 letters, F63) shrinks, a long realm (Spanish "Establecimiento de la Fundación 9")
+            // breaks into two smaller lines and the name row moves up to make room
+            Positioned(left: 76, top: two ? 14 : 17, width: plateTextWidth + 1, height: two ? 19 : 21, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
                 child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              BrushText(nameHanzi, size: 17),
+              BrushText(nameHanzi, size: two ? 16 : 17),
               const SizedBox(width: 6),
               St(name, size: 11),
             ]))),
-            Positioned(left: 77, top: 41, width: 126, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
-                child: St(realm, size: 13.5, color: K.goldEdge))),
+            Positioned(left: 77, top: two ? 35 : 41, width: plateTextWidth, child: FitLines(realmFit, color: K.goldEdge)),
             Positioned(left: 0, top: 46, child: MiniSeal(realmSeal)),
           ]),
         ),
       );
+  }
+}
+
+/// A line of St text laid out for a box [width] wide: whole at [size] when it fits, else scaled down to
+/// [minScale] at most, else broken at the space that best balances two lines (the last word, a level
+/// number, stays with its line) at up to [twoLineMax].
+class LineFit {
+  final List<String> lines;
+  final double size;
+  final double width;
+  const LineFit(this.lines, this.size, this.width);
+
+  static double _w(String s, double size) =>
+      (TextPainter(text: TextSpan(text: s, style: baloo(size)), textDirection: TextDirection.ltr, maxLines: 1)..layout()).width + 2; // + the outline
+
+  factory LineFit.of(String text, {required double size, required double width, double minScale = .8, double? twoLineMax}) {
+    final w = _w(text, size);
+    if (w <= width) return LineFit([text], size, width);
+    final words = text.split(' ');
+    if (w * minScale <= width || words.length < 2) return LineFit([text], size * math.max(minScale, width / w), width);
+    var best = <String>[text];
+    var bestW = double.infinity;
+    for (var i = 1; i < words.length; i++) {
+      final a = words.take(i).join(' '), b = words.skip(i).join(' ');
+      final m = math.max(_w(a, size), _w(b, size));
+      if (m < bestW) {
+        bestW = m;
+        best = [a, b];
+      }
+    }
+    return LineFit(best, math.min(twoLineMax ?? size, size * width / bestW), width);
+  }
+}
+
+/// Draws a [LineFit]: each line is still wrapped in a scale-down box, so no font metric can overflow it.
+class FitLines extends StatelessWidget {
+  final LineFit fit;
+  final Color color;
+  const FitLines(this.fit, {super.key, this.color = K.white});
+  @override
+  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (final (i, l) in fit.lines.indexed) ...[
+          if (i > 0) const SizedBox(height: 1),
+          SizedBox(width: fit.width, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(l, size: fit.size, color: color))),
+        ],
+      ]);
 }
 
 /// `bar_currency` with the coin hanging off its left end and the value right-aligned (Jade adds `btn_plus`).

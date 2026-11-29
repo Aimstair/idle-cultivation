@@ -98,6 +98,11 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       _demo(demo);
       // `&female=1`: the board state with Lin Yue's female sprites (store screenshots, tools/store/)
       if (q['female'] == '1') state.female = true;
+      // `&realm=3&level=9`: the board state at another realm (captures of the long realm names on the Hub plate)
+      if (int.tryParse(q['realm'] ?? '') case final rq?) {
+        state.realm = rq.clamp(0, realms.length - 1);
+        state.level = (int.tryParse(q['level'] ?? '') ?? state.level).clamp(1, 9);
+      }
       // board demos show no tutorial (the F64 fixtures turn it on); the tap hints show as on F01/F02
       if (!ShellDirector.fixtureTutorial) state.tutorialSkipped = true;
       state.playerId = '7F3K-92QA';
@@ -419,6 +424,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   String? initialRoute;
   /// F09 is showing (the run pauses when it is not; the app going away pauses it too).
   bool btScreen = false;
+
+  /// The path of the route on top ('/' = the activity screens). go_router's
+  /// `currentConfiguration.uri` leaves out pushed routes (it would still read '/' with F09, Gear or the
+  /// shop pushed over the Hub), so this reads the last match, pushed or not.
+  String get routePath {
+    final c = router?.routerDelegate.currentConfiguration;
+    if (c == null) return '/';
+    final last = c.isError ? null : c.lastOrNull;
+    return last?.matchedLocation ?? c.uri.path;
+  }
   int _awayAtMs = 0;
 
   /// Opens a full-screen view by name ('character' = Gear), or closes the current one with null.

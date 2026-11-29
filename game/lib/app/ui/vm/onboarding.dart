@@ -61,8 +61,12 @@ class ShellDirector with WidgetsBindingObserver {
   bool _busy = false, _started = false;
   DateTime _last = DateTime.fromMillisecondsSinceEpoch(0);
 
-  /// The current route path ('/' = the activity screens).
-  String get path => g.router?.routerDelegate.currentConfiguration.uri.path ?? '/';
+  /// The current route path ('/' = the activity screens; pushed routes count, F09 included).
+  String get path => g.routePath;
+
+  /// Nothing of the director's (tutorial steps, tips, Memory Fragment I, offers) shows while the
+  /// breakthrough run (F09) is on screen: it all waits for the Hub / Train the player returns to.
+  bool get _held => path != '/' || g.btScreen || g.modals.modal != null || g.pendingOffline != null;
 
   bool get _quietDemo => g.demoMode && !fixtureTutorial;
   /// Set by the F64 board fixture.
@@ -101,7 +105,7 @@ class ShellDirector with WidgetsBindingObserver {
       }
       if (_quietDemo) return;
       _advanceTutorial();
-      if (path != '/' || g.modals.modal != null || g.pendingOffline != null) return;
+      if (_held) return;
       _memory();
       if (step != null) return;
       if (_loginCalendar()) return;
@@ -130,7 +134,7 @@ class ShellDirector with WidgetsBindingObserver {
   /// The guided step to draw now (null = nothing on screen).
   TutorialStep? get step {
     if (st.tutorialDone || _quietDemo) return null;
-    if (path != '/' || g.modals.modal != null || g.pendingOffline != null) return null;
+    if (_held) return null;
     final s = g.state;
     final sim = g.sim;
     final onBattle = g.view.key(s, sim) == PlayKey.battle; // a retreat recovers on Train (play_view.dart)

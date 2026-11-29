@@ -201,7 +201,7 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     final r = sim.btRun;
-    if (r == null) return const SizedBox(width: 390, height: 844, child: ColoredBox(color: Color(0xFF08060C)));
+    if (r == null) return const SizedBox(width: 390, height: 844, child: Bleed(child: ColoredBox(color: Color(0xFF08060C))));
     final still = reduceMotion(context);
     final body = r.body;
     final p = r.p;
@@ -272,11 +272,11 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
             opacity: _bannerOpacity(_now - _halfAt),
             child: Center(child: Transform.scale(scale: _now - _halfAt < .22 ? 1.6 - (_now - _halfAt) / .22 * .6 : 1,
                 child: St(t.btHalfway, size: 30, color: const Color(0xFFFFF3C0))))))),
-        // ---- heartbeat edge near full
-        if (hot && !still) Positioned.fill(child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(boxShadow: [
-          BoxShadow(color: Color.fromRGBO(255, 211, 106, (heat * .5 + .25) * (.6 + .4 * math.sin(_now * 2 * math.pi / beat).abs())),
-              blurRadius: 60 + 30 * heat, spreadRadius: -20, blurStyle: BlurStyle.inner),
-        ])))),
+        // ---- heartbeat edge near full (the mockup's `box-shadow: inset`): a gold glow along the phone's
+        // edges, fading inward, over the whole bleed (kit/bleed.dart). Not a BlurStyle.inner BoxShadow:
+        // that fills the box inset by its spread, leaving a dark band at the edges and a flat wash inside.
+        if (hot && !still) Positioned.fill(child: IgnorePointer(child: Bleed(child: CustomPaint(painter: _EdgeGlowPainter(
+            Color.fromRGBO(255, 211, 106, (heat * .5 + .25) * (.6 + .4 * math.sin(_now * 2 * math.pi / beat).abs())), 30 + 15 * heat))))),
         // ---- header
         if (_phase == _Phase.run) Positioned(left: 0, right: 0, top: 54, child: Column(children: [
           Text(t.btBreaking.toUpperCase(), style: lbl(color: const Color(0xFFE8D8B8))),
@@ -318,8 +318,8 @@ class _F09State extends State<F09Breakthrough> with SingleTickerProviderStateMix
         if (win) ..._winLayer(t, r, to),
         if (fail) ..._failLayer(t, r),
         // flash + shockwaves
-        if (_now - _flashAt < 1.1) Positioned.fill(child: IgnorePointer(child: ColoredBox(
-            color: K.white.withValues(alpha: _flashOpacity(_now - _flashAt))))),
+        if (_now - _flashAt < 1.1) Positioned.fill(child: IgnorePointer(child: Bleed(child: ColoredBox(
+            color: K.white.withValues(alpha: _flashOpacity(_now - _flashAt)))))),
         if (_now - _flashAt < 1.4) Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _WavePainter((_now - _flashAt) / 1.2, const Color(0xFFFFF3C0), 6, 20)))),
         if (_now - _flashAt - .18 < 1.2 && _now - _flashAt > .18)
           Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _WavePainter((_now - _flashAt - .18) / 1.2, const Color(0xFFFFF3C0), 6, 20)))),
@@ -560,6 +560,26 @@ class _Stats {
 }
 
 // ==================================================================== painters and parts
+/// An inset glow: [color] at the box's edges fading inward over about 2 x [sigma] (CSS `box-shadow: inset 0 0 Npx`).
+class _EdgeGlowPainter extends CustomPainter {
+  final Color color;
+  final double sigma;
+  _EdgeGlowPainter(this.color, this.sigma);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = Offset.zero & size;
+    canvas.clipRect(r);
+    final frame = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(r.inflate(sigma * 4))
+      ..addRect(r);
+    canvas.drawPath(frame, Paint()..color = color..maskFilter = MaskFilter.blur(BlurStyle.normal, sigma));
+  }
+
+  @override
+  bool shouldRepaint(_EdgeGlowPainter o) => o.color != color || o.sigma != sigma;
+}
+
 class _RingPainter extends CustomPainter {
   final double p, now;
   final Color c1, c2, hotC;
