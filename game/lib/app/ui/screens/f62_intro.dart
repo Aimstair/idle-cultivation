@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/modal_vm.dart' show spriteRect;
 
 class F62Intro extends StatefulWidget {
@@ -115,11 +116,11 @@ class _F62IntroState extends State<F62Intro> {
         // Skip ▸ (top-right of frames 1-3; the title card has none on the board, a tap starts the tutorial)
         if (frame < 4) Positioned(right: 14, top: 16, child: GestureDetector(
           onTap: _skip,
-          child: Semantics(button: true, label: t.inSkip, child: Container(
+          child: Semantics(button: true, label: t.inSkip, child: TabletBox(
+            tone: ShapeTone.rose,
             height: 34,
+            depth: 3,
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               St.thin(t.inSkip, size: 12.5, color: K.muted),
               const SizedBox(width: 5),
@@ -157,11 +158,10 @@ class _F62IntroState extends State<F62Intro> {
             Shadow(blurRadius: 18, color: Color(0xE6FFC850)),
           ])),
       ])),
-      Positioned(left: 18, top: 60, child: Transform.rotate(angle: -4 * math.pi / 180, child: Container(
+      Positioned(left: 18, top: 60, child: Transform.rotate(angle: -4 * math.pi / 180, child: PlaqueBox(
         width: 110,
-        padding: const EdgeInsets.fromLTRB(0, 3.5, 0, 3.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+        height: 22,
+        padding: const EdgeInsets.symmetric(horizontal: 2),
         child: St.thin(t.inPastTitle, size: 11, color: K.goldEdge, align: TextAlign.center),
       ))),
     ]);

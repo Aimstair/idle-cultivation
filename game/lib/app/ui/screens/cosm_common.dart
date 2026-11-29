@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import '../../../core/data.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 
 // ------------------------------------------------------------------ CSS filters as colour matrices
 typedef Cm = List<double>;
@@ -131,20 +132,21 @@ Widget auraDisc(List<int> c, {double size = 60, bool glow = false, bool locked =
   return Stack(clipBehavior: Clip.none, children: [w, if (badge != null) Positioned(right: -6, top: -6, child: badge)]);
 }
 
-/// F58 `.pill` (17 px): a dark well with a gold / jade / dim rim, an icon and a label.
+/// F58 tag (17 px): a B · hanging plaque (dark well, gold end caps) with an icon and a label; the tone
+/// sets the label colour. Costs and rewards show the currency icon + number, never the word.
 enum PillTone { plain, gold, jade, dim }
 
-Widget evPill(String text, {Widget? icon, PillTone tone = PillTone.gold, double height = 17, double size = 9.5, Color? fill}) {
-  final (border, color) = switch (tone) {
-    PillTone.plain => (K.roseRim, K.tan),
-    PillTone.gold => (K.goldRim, K.goldEdge),
-    PillTone.jade => (K.jade2, const Color(0xFFB8FFE0)),
-    PillTone.dim => (K.roseRim, K.dim),
+Widget evPill(String text, {Widget? icon, PillTone tone = PillTone.gold, double height = 17, double size = 9.5}) {
+  final color = switch (tone) {
+    PillTone.plain => K.tan,
+    PillTone.gold => K.goldEdge,
+    PillTone.jade => const Color(0xFFB8FFE0),
+    PillTone.dim => K.dim,
   };
-  return Container(
+  return PlaqueBox(
+    tone: ShapeTone.well,
     height: height,
-    padding: const EdgeInsets.fromLTRB(4, 0, 7, 0),
-    decoration: BoxDecoration(color: fill ?? const Color(0xC71A0804), borderRadius: BorderRadius.circular(9), border: Border.all(color: border, width: 1.5)),
+    padding: const EdgeInsets.fromLTRB(3, 0, 4, 0),
     child: FitRow(children: [
       if (icon != null) ...[icon, const SizedBox(width: 3)],
       Text(text, maxLines: 1, softWrap: false, style: baloo(size, color: color, height: 1)),

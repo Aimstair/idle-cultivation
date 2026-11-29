@@ -12,6 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/cosmetics_vm.dart';
 import 'character_common.dart' show leaveScreen;
 import 'cosm_common.dart';
@@ -197,14 +198,10 @@ class _F59WheelState extends State<F59Wheel> with SingleTickerProviderStateMixin
       ]))),
       Positioned(left: am.dx - 32, top: am.dy - 5, width: 64, height: 10, child: OverflowBox(maxHeight: 20,
           child: St.thin(_prizeLabel(t, sim, w), size: 10.5, align: TextAlign.center, color: chase ? K.gold1 : K.white))),
-      Positioned(left: od.dx - 23, top: od.dy - 8.5, child: Transform.rotate(angle: rot * math.pi / 180, child: Container(
-        width: 46, height: 17, alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: chase ? null : const Color(0xD11A0804),
-          gradient: chase ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac1, K.lac2, Color(0xFF8A0E06)], stops: [0, .6, 1]) : null,
-          borderRadius: BorderRadius.circular(9),
-          border: Border.all(color: chase ? K.gold1 : K.goldRim, width: 1.5),
-        ),
+      Positioned(left: od.dx - 23, top: od.dy - 8.5, child: Transform.rotate(angle: rot * math.pi / 180, child: PlaqueBox(
+        tone: chase ? ShapeTone.red : ShapeTone.well,
+        width: 46, height: 17,
+        padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Text(_pct(w.pct), style: baloo(10, color: chase ? K.white : K.cream, height: 1)),
       ))),
     ];

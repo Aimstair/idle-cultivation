@@ -11,6 +11,7 @@ import '../modals/breakthrough_flow.dart';
 import '../modals/f71_toasts.dart' show ToastPlaces;
 import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/play_vm.dart';
 import 'play_common.dart';
 import 'recovery_chip.dart';
@@ -289,16 +290,12 @@ class _Pager extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         semantics: semantics,
-        child: Container(
+        child: TabletBox(
+          tone: ShapeTone.rose,
           width: 18,
           height: 30,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            gradient: KGrad.roseV,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: K.goldRim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2))],
-          ),
+          depth: 2,
+          padding: EdgeInsets.zero,
           child: St(left ? '‹' : '›', size: 17, color: K.goldEdge, align: TextAlign.center),
         ),
       );
@@ -465,14 +462,10 @@ class _Medallion extends StatelessWidget {
             ),
             if (star) Positioned(right: -5, top: -6, child: KitImage(Art.ui('kit/map/star_full'), width: 20, height: 20, dropShadow: const Offset(0, 1),
                 dropColor: K.shadow50)),
-            Positioned(left: -14, right: -14, top: 44, child: Center(child: Container(
-              padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-              decoration: BoxDecoration(
-                gradient: on ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.vio2, K.vio3]) : KGrad.roseV,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: K.goldRim, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)],
-              ),
+            Positioned(left: -14, right: -14, top: 44, child: Center(child: PlaqueBox(
+              tone: on ? ShapeTone.gold : ShapeTone.rose,
+              height: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 3),
               child: St.thin(chip, size: 10.5, color: on ? K.white : chipColor),
             ))),
           ]),

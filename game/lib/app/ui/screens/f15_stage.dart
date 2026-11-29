@@ -13,6 +13,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
@@ -100,15 +101,9 @@ class _F15StageState extends State<F15Stage> {
           const Positioned(left: 0, right: 0, top: 0, height: 110, child: IgnorePointer(child: EdgeBand.top(outer: Color(0x990E0814), child: DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x990E0814), Color(0x000E0814)])))))),
           Positioned(left: 10, top: 12, child: RoundButton(RoundKind.back, onTap: () => _back(context), semantics: t.mpBackTo(r.name))),
-          Positioned(left: 0, right: 0, top: 13, child: Center(child: Container(
+          Positioned(left: 0, right: 0, top: 13, child: Center(child: PlaqueBox(
             height: 36,
-            padding: const EdgeInsets.fromLTRB(7, 0, 12, 0),
-            decoration: BoxDecoration(
-              gradient: KGrad.roseV,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: K.goldRim, width: 2),
-              boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow50, offset: Offset(0, 3), spreadRadius: 1.5)],
-            ),
+            padding: const EdgeInsets.fromLTRB(3, 0, 6, 0),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               KitImage(vm.elemIcon(m.element), width: 24, height: 24, semanticLabel: elemNames[m.element]),
               const SizedBox(width: 6),
@@ -142,10 +137,9 @@ class _F15StageState extends State<F15Stage> {
     return '${zone.name} ${zone.glyph} · $state';
   }
 
-  Widget _dimChip(List<Widget> kids) => Container(
-        padding: const EdgeInsets.fromLTRB(9, 2.5, 9, 2.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+  Widget _dimChip(List<Widget> kids) => PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: Row(mainAxisSize: MainAxisSize.min, children: [for (var k = 0; k < kids.length; k++) ...[if (k > 0) const SizedBox(width: 5), kids[k]]]),
       );
 
@@ -187,14 +181,10 @@ class _F15StageState extends State<F15Stage> {
       if (!open) Positioned(left: c.dx + 22, top: c.dy + 18, child: IgnorePointer(child: KitImage(Art.ui('kit/map/lock_badge'), width: 30, height: 30,
           dropShadow: const Offset(0, 2), dropColor: K.shadow50))),
       if (beaten) Positioned(left: c.dx - 16, top: c.dy - 14, child: const IgnorePointer(child: BeatSeal(size: 62))),
-      Positioned(left: c.dx - 24, top: c.dy + 38, width: 48, child: IgnorePointer(child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 1.5, 0, 1.5),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac1, K.lac2, Color(0xFF7A0E06)], stops: [0, .6, 1]),
-          borderRadius: BorderRadius.circular(7),
-          border: Border.all(color: K.goldEdge, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)],
-        ),
+      Positioned(left: c.dx - 24, top: c.dy + 38, width: 48, child: IgnorePointer(child: PlaqueBox(
+        tone: ShapeTone.red,
+        height: 19,
+        padding: const EdgeInsets.symmetric(horizontal: 2),
         child: St(t.bvBossTag, size: 11, align: TextAlign.center),
       ))),
       // plates keep 12 px from the screen edges (rounded phone corners)
@@ -406,10 +396,10 @@ class _F15StageState extends State<F15Stage> {
 
   Widget _monRow(L10n t, String id) {
     final mon = monsters[id]!;
-    return Container(
+    return PlaqueBox(
+      tone: ShapeTone.well,
       height: 24,
-      padding: const EdgeInsets.fromLTRB(3, 0, 8, 0),
-      decoration: BoxDecoration(color: const Color(0x991A0804), borderRadius: BorderRadius.circular(12), border: Border.all(color: K.roseRim, width: 1.5)),
+      padding: const EdgeInsets.fromLTRB(2, 0, 4, 0),
       child: Row(children: [
         SizedBox(width: 30, height: 21, child: OverflowBox(maxHeight: 30, maxWidth: 30, child: CropCircle(img: MonsterArt.path(mon), size: 30,
             imgRect: portraitCrop(MonsterArt.sprite(mon), 30), border: 1.5, ring: elemDiscColor(mon.element), ringWidth: 1))),

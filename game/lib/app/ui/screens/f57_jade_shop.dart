@@ -9,6 +9,7 @@ import '../../../core/data.dart';
 import '../../../core/sim.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../kit/modal_parts.dart';
 import '../kit/svg_art.dart';
 import '../vm/shop_vm.dart';
@@ -94,10 +95,11 @@ class F57JadeShop extends StatelessWidget {
           Positioned(left: 108, top: 72, child: Pressable(
             onTap: () => g.router?.push('/settings'),
             semantics: t.shOnOffSettings,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
-              decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-                  boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+            child: TabletBox(
+              tone: ShapeTone.rose,
+              height: 22,
+              depth: 2,
+              padding: const EdgeInsets.symmetric(horizontal: 7),
               child: St(t.shOnOffSettings, size: 9.5, color: K.jade1),
             ),
           )),
@@ -197,10 +199,10 @@ class F57JadeShop extends StatelessWidget {
       Positioned(left: 0, top: 0, child: _Well(size: 32, radius: 9, child: icon)),
       Positioned(left: 36, top: 1, child: St(name, size: 12)),
       if (on)
-        Positioned(left: 36, top: 15, child: Container(
+        Positioned(left: 36, top: 15, child: PlaqueBox(
+          tone: ShapeTone.well,
           height: 16,
-          padding: const EdgeInsets.fromLTRB(5, 0, 7, 0),
-          decoration: BoxDecoration(color: const Color(0x8C0E6A50), borderRadius: BorderRadius.circular(8), border: Border.all(color: K.jade2, width: 1.5)),
+          padding: const EdgeInsets.fromLTRB(2, 0, 3, 0),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Looping(builder: (c, tm) => Opacity(opacity: Kf.pulse(tm, 1.6), child: Container(width: 6, height: 6,
                 decoration: const BoxDecoration(shape: BoxShape.circle, color: K.jadeBar1, boxShadow: [BoxShadow(color: K.jadeBar1, blurRadius: 5)])))),
@@ -261,11 +263,10 @@ class _Lim extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = jade ? const Color(0xFFB8FFE0) : K.tan;
     TextStyle st() => baloo(9, color: color, height: 1);
-    return Container(
+    return PlaqueBox(
+      tone: ShapeTone.well,
       height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(color: const Color(0xBF1A0804), borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: jade ? K.jade2 : K.roseRim, width: 1.5)),
+      padding: const EdgeInsets.symmetric(horizontal: 3),
       child: FitRow(children: [
         Text(text, maxLines: 1, style: st()),
         if (pips != null)

@@ -13,6 +13,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/gear_vm.dart';
 import 'character_common.dart';
 import 'life_common.dart';
@@ -268,10 +269,10 @@ class F37Pets extends StatelessWidget {
           if (role == 'active') Positioned(left: -4, top: -4, child: cornerFlag(t.ptTagActive)),
           if (role == 'passive') Positioned(left: -4, top: -4, child: _violetFlag(t.ptTagPassive)),
           if (sim.petEvolveReady(p)) Positioned(left: 0, right: 0, top: -9, child: Center(child: Transform.rotate(angle: -6 * 3.14159 / 180,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(7), border: Border.all(color: K.rose, width: 1.5),
-                    gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold2, Color(0xFFF07A1A)])),
+              child: PlaqueBox(
+                tone: ShapeTone.gold,
+                height: 17,
+                padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: Text(t.ptTagEvolve, style: baloo(9.5, height: 13 / 9.5).copyWith(shadows: const [Shadow(offset: Offset(0, 1), color: K.rose)])),
               )))),
           Positioned(right: -4, bottom: -4, child: countChip(t.ptLv('${p.level}'), size: 10.5)),
@@ -298,9 +299,10 @@ class F37Pets extends StatelessWidget {
 
   Widget _pity(L10n t) {
     final p = sim.capturePityShown;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(color: const Color(0xB81A0804), borderRadius: BorderRadius.circular(9), border: Border.all(color: K.roseRim, width: 1.5)),
+    return PlaqueBox(
+      tone: ShapeTone.well,
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(children: [
         KitImage(Art.ui('kit/map/node_boss'), width: 16, height: 16),
         const SizedBox(width: 6),

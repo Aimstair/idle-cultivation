@@ -14,6 +14,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../modals/f32_item_compare.dart';
 import '../vm/gear_vm.dart';
 import 'character_common.dart';
@@ -116,11 +117,9 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
             align: TextAlign.center, color: K.cream))
       else ...[
         Positioned(left: 12, top: 306, width: 366, height: 36, child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Flexible(child: Container(
+          Flexible(child: PlaqueBox(
             height: 26,
-            padding: const EdgeInsets.fromLTRB(8, 0, 10, 0),
-            decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(13), border: Border.all(color: K.goldRim, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+            padding: const EdgeInsets.fromLTRB(4, 0, 6, 0),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Glyph(Glyphs.timer, size: 14),
               const SizedBox(width: 5),
@@ -158,19 +157,15 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
     ];
   }
 
-  Widget _rarPill(GearVm vm, Rarity r) => Container(
-        padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: GearVm.rarityPill(r)),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: K.rose, width: 1.5),
-        ),
-        child: St.thin(vm.rarityName(r), size: 10.5),
+  Widget _rarPill(GearVm vm, Rarity r) => PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: St.thin(vm.rarityName(r), size: 10.5, color: GearVm.rarityColor(r)),
       );
 
-  Widget _typeChip(GearVm vm, Item it) => Container(
-        padding: const EdgeInsets.fromLTRB(4, 1.5, 6, 1.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5)),
+  Widget _typeChip(GearVm vm, Item it) => PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.fromLTRB(2, 0, 3, 0),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Glyph(switch (it.def.swordType) { 'saber' => Glyphs.typeSaber, 'great' => Glyphs.typeGreat, _ => Glyphs.typeJian }, size: 12, color: K.cream),
           const SizedBox(width: 3),
@@ -258,14 +253,10 @@ class _F53SwordPavilionState extends State<F53SwordPavilion> {
         St(t.chDamageMult(fmtMult(vm.swordDmg(it))), size: 15, color: K.hpText),
         if (d != null && d.abs() >= 0.005) ...[
           const SizedBox(width: 5),
-          Container(
-            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0, .6, 1],
-                  colors: d > 0 ? const [K.jadeBar1, K.jadeBar2, K.jade3] : const [K.hp1, K.lac2, Color(0xFF6A0C06)]),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: K.rose, width: 1.5),
-            ),
+          PlaqueBox(
+            tone: d > 0 ? ShapeTone.jade : ShapeTone.red,
+            height: 19,
+            padding: const EdgeInsets.symmetric(horizontal: 3),
             child: St.thin('${d > 0 ? '+' : '−'}${d.abs().toStringAsFixed(2)}', size: 11),
           ),
         ],

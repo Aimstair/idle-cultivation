@@ -11,6 +11,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../kit/modal_parts.dart';
 import '../vm/cosmetics_vm.dart';
 import 'character_common.dart' show leaveScreen;
@@ -41,11 +42,9 @@ class F58Event extends StatelessWidget {
           Positioned(left: 110, top: 38, child: Text(eventHanzi, style: brush(15).copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose)]))),
           Positioned(left: 180, top: 43, child: St.thin(active ? t.evDayOf(sim.eventDay, sim.eventDays) : t.evEndedShort, size: 10.5, color: K.hpText)),
           Positioned(left: 264, top: 12, child: CurrencyBar(coin: Art.ui('screens/cur_lantern'), value: fmtInt(ev.lanterns))),
-          Positioned(left: 264, top: 44, child: Container(
-            width: 108, height: 26,
-            decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(13), border: Border.all(color: K.goldRim, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Positioned(left: 264, top: 44, child: PlaqueBox(
+            width: 108, height: 26, padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: FitRow(children: [
               const PictIcon(Pict.clock, size: 14, color: K.goldEdge),
               const SizedBox(width: 5),
               St.thin(active ? t.evEnds(left) : t.evEndedShort, size: 11.5),
@@ -67,9 +66,9 @@ class F58Event extends StatelessWidget {
           // the four exclusives
           _ex(context, t, 12, 154, 'opening_ceremony', t.evExSetName, t.evExSetDesc,
               KitImage(Art.ui('items/armor/robe_t5'), width: 50, height: 50, dropShadow: const Offset(0, 2), dropColor: K.shadow50),
-              evPill(t.evShopCost(fmtInt(eventShopItem('opening_ceremony').lanterns)), icon: lanternIcon(13)), glow: 0, spark: true),
+              evPill(fmtInt(eventShopItem('opening_ceremony').lanterns), icon: lanternIcon(13)), glow: 0, spark: true),
           _ex(context, t, 201, 154, 'founder', t.evExFrameName, t.evExFrameDesc, frameArt(g, 'founder', 50),
-              evPill(t.evShopCost(fmtInt(eventShopItem('founder').lanterns)), icon: lanternIcon(13))),
+              evPill(fmtInt(eventShopItem('founder').lanterns), icon: lanternIcon(13))),
           _ex(context, t, 12, 282, 'dawn_sect', t.evExAuraName, t.evExAuraDesc,
               KitImage(Art.ui('screens/aura_dawn'), width: 52, height: 52, dropShadow: const Offset(0, 2), dropColor: K.shadow50),
               evPill(t.evWheelSure('${wheelMilestones[2]}'), icon: tokenIcon(13), tone: PillTone.jade), glow: 1),
@@ -228,14 +227,9 @@ class F58Event extends StatelessWidget {
             for (final l in name.split('\n')) SizedBox(height: 10, child: OverflowBox(maxHeight: 14, child: St.thin(l, size: 9.5, align: TextAlign.center))),
           ])),
           Positioned(left: -4, right: -4, top: 61, child: Text(lim, maxLines: 1, textAlign: TextAlign.center, style: nunito(8.5, color: K.dim, height: 1))),
-          Positioned(left: -1, right: -1, top: 70, height: 16, child: Container(
-            decoration: BoxDecoration(
-              gradient: off
-                  ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF5A4A3A), Color(0xFF2A1A10)])
-                  : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold1, K.gold2, K.gold3], stops: [0, .55, 1]),
-              borderRadius: BorderRadius.circular(9), border: Border.all(color: K.rose, width: 1.5),
-              boxShadow: off ? null : const [BoxShadow(color: K.shadow, offset: Offset(0, 1.5))]),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Positioned(left: -1, right: -1, top: 70, height: 17, child: TabletBox(
+            tone: off ? ShapeTone.off : ShapeTone.gold, height: 17, depth: 2, padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: FitRow(children: [
               lanternIcon(11), const SizedBox(width: 1),
               St.thin(fmtInt(it.lanterns), size: 10, color: off ? K.tanDim2 : K.white, spacing: -.2),
             ]),
@@ -273,7 +267,7 @@ class F58Event extends StatelessWidget {
           Positioned(left: 84 - 2.5, top: 10 - 2.5, child: St(t.whTitle, size: 19)),
           Positioned(left: 84 - 2.5, top: 34 - 2.5, child: St.thin(t.evWheelLine(ev.tokens, math.min(ev.spins, target), target,
               target == 50 ? t.evToTheAura : t.evToTheOther), size: 11, color: K.hpText)),
-          Positioned(right: 62 - 2.5, top: 11 - 2.5, child: evPill('×${ev.tokens}', icon: tokenIcon(13), height: 18, fill: const Color(0x991A0804))),
+          Positioned(right: 62 - 2.5, top: 11 - 2.5, child: evPill('×${ev.tokens}', icon: tokenIcon(13), height: 18)),
           Positioned(right: 11 - 2.5, top: 11 - 2.5, child: Medallion(size: 38, child: const Glyph(CraftGlyphs.chevron, size: 16, color: K.goldEdge))),
         ])),
       ),

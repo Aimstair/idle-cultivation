@@ -14,6 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../info_sheets.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/hero_look.dart';
 import '../vm/map_vm.dart';
 import '../vm/portraits.dart';
@@ -251,10 +252,9 @@ class _F13RegionState extends State<F13Region> {
     });
   }
 
-  Widget _dimChip(List<Widget> kids) => Container(
-        padding: const EdgeInsets.fromLTRB(10, 2.5, 10, 2.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.dim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+  Widget _dimChip(List<Widget> kids) => PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: Row(mainAxisSize: MainAxisSize.min, children: [kids[0], const SizedBox(width: 5), kids[1]]),
       );
 
@@ -276,15 +276,10 @@ class _F13RegionState extends State<F13Region> {
         }
       },
       semantics: kind == 'meditate' ? t.mpBestSiteLabel(b.name, fmtMult(sim.groundEffMult(b)), where) : t.mpBestGroundLabel(b.name, fmtMult(sim.groundEffMult(b)), where),
-      child: Container(
+      child: PlaqueBox(
+        tone: ShapeTone.jade,
         height: 26,
-        padding: const EdgeInsets.fromLTRB(8, 0, 10, 0),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.jade3, Color(0xFF0A3F30)]),
-          borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: K.jade2, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1), BoxShadow(color: K.shadow50, offset: Offset(0, 2), spreadRadius: 1)],
-        ),
+        padding: const EdgeInsets.fromLTRB(4, 0, 6, 0),
         child: FitRow(children: [
           const PictIcon(Pict.star, size: 13, color: K.gold2, outline: K.rose),
           const SizedBox(width: 6),
@@ -469,10 +464,9 @@ class _F13RegionState extends State<F13Region> {
         child: KitImage(_groundIcon(gd), width: 60, height: 60, dropShadow: const Offset(0, 3), dropColor: K.shadow50),
       )),
       if (sealed) Positioned(left: at.dx + 14, top: at.dy - 30, child: IgnorePointer(child: KitImage(Art.ui('kit/map/lock_badge'), width: 24, height: 24))),
-      Positioned(left: at.dx - 30, top: at.dy + 26, child: IgnorePointer(child: Container(
-        padding: const EdgeInsets.fromLTRB(8, 1.5, 8, 1.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: jade ? K.jade2 : K.vio2, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
+      Positioned(left: at.dx - 30, top: at.dy + 26, child: IgnorePointer(child: PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: St(fmtMult(sim.groundEffMult(gd)), size: 13, color: jade ? K.jade1 : K.vioText),
       ))),
       Positioned(left: plateX - 140, top: at.dy + 54, width: 280, child: IgnorePointer(child: Column(children: [

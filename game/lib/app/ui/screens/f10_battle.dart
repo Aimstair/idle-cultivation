@@ -16,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../../flame/battle_game.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../modals/f11_combat_settings.dart';
 import '../modals/f71_toasts.dart' show ToastPlaces;
 import '../vm/battle_vm.dart';
@@ -388,15 +389,9 @@ class _MapPill extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         semantics: L10n.of(context).bvMapPillLabel(vm.placeName),
-        child: Container(
+        child: PlaqueBox(
           height: 34,
-          padding: const EdgeInsets.fromLTRB(3, 0, 12, 0),
-          decoration: BoxDecoration(
-            gradient: KGrad.roseV,
-            borderRadius: BorderRadius.circular(17),
-            border: Border.all(color: K.goldRim, width: 2),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5), BoxShadow(color: K.shadow50, offset: Offset(0, 3), spreadRadius: 1.5)],
-          ),
+          padding: const EdgeInsets.fromLTRB(2, 0, 6, 0),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             KitImage(vm.elemIcon, width: 28, height: 28),
             const SizedBox(width: 6),
@@ -556,16 +551,10 @@ class _Rail extends StatelessWidget {
   }
 
   Widget _plaque(String text) => Stack(clipBehavior: Clip.none, children: [
-        Container(
+        PlaqueBox(
+          tone: ShapeTone.gold,
           height: 18,
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.goldEdge, Color(0xFFD6A443), K.roseRim], stops: [0, .55, 1]),
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: K.rose, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.shadow50, offset: Offset(0, 2))],
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 3),
           child: FittedBox(fit: BoxFit.scaleDown, child: St(text, size: 11.5)),
         ),
         const Positioned(left: 47, bottom: -6, child: CustomPaint(size: Size(10, 5), painter: _Tri())),
@@ -687,11 +676,7 @@ class _BossBar extends StatelessWidget {
     final adds = (e.v['adds'] ?? 0) > 0 || (e.v['sum'] ?? 0) > 0;
     return IgnorePointer(child: Column(children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(6, 1.5, 6, 1.5),
-          decoration: BoxDecoration(color: K.lac2, borderRadius: BorderRadius.circular(6), border: Border.all(color: K.goldEdge, width: 1.5)),
-          child: St(t.bvBossTag, size: 10),
-        ),
+        PlaqueBox(tone: ShapeTone.red, height: 18, padding: const EdgeInsets.symmetric(horizontal: 3), child: St(t.bvBossTag, size: 10)),
         const SizedBox(width: 6),
         St(e.def.name, size: 14),
       ]),
@@ -844,12 +829,8 @@ class _BossButton extends StatelessWidget {
           Positioned.fill(child: KitImage(Art.ui(open ? 'kit/map/node_boss' : 'kit/map/node_boss_locked'))),
         ]))),
         Transform.translate(offset: const Offset(0, -6), child: open
-            ? Container(
-                padding: const EdgeInsets.fromLTRB(7, 1.5, 7, 1.5),
-                decoration: BoxDecoration(color: b == BossBtn.cooling ? const Color(0xFF4A3E5A) : K.lac2, borderRadius: BorderRadius.circular(7),
-                    border: Border.all(color: K.goldEdge, width: 1.5)),
-                child: St(tag, size: 11),
-              )
+            ? PlaqueBox(tone: b == BossBtn.cooling ? ShapeTone.off : ShapeTone.red, height: 19, padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: St(tag, size: 11))
             : FittedBox(fit: BoxFit.scaleDown, child: St(vm.bossName, size: 10.5, color: K.dim))),
       ])),
     );

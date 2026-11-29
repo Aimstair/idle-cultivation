@@ -12,6 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/quests_vm.dart';
 import 'f54_quests.dart';
 
@@ -108,18 +109,10 @@ class _F55HonoursState extends State<F55Honours> {
     ]);
   }
 
-  Widget _chip(String label, bool on) => Container(
+  Widget _chip(String label, bool on) => PlaqueBox(
+        tone: on ? ShapeTone.gold : ShapeTone.rose,
         height: 26,
-        padding: const EdgeInsets.fromLTRB(10, 3, 10, 0),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          gradient: on
-              ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.gold1, K.gold2, K.gold3], stops: [0, .55, 1])
-              : KGrad.roseV,
-          borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: on ? K.goldEdge : K.roseRim, width: 1.5),
-          boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)],
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 5),
         child: on
             ? Text(label, maxLines: 1, style: baloo(11.5, color: const Color(0xFF4A2A08)))
             : St.thin(label, size: 11.5, color: K.muted),

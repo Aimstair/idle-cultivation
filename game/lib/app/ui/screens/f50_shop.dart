@@ -12,6 +12,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../kit/modal_parts.dart';
 import '../../services/store.dart';
 import '../vm/shop_vm.dart';
@@ -400,11 +401,14 @@ class _MonthlyTicket extends StatelessWidget {
           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
               child: RichLine(line, maxLines: 1, style: nunito(11.5, color: K.muted, height: 1.25))),
       ])),
-      Positioned(left: 118, top: 84, child: Container(
-        padding: const EdgeInsets.fromLTRB(7, 2.5, 7, 2.5),
-        decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.goldRim, width: 1.5),
-            boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
-        child: St(active ? t.shDaysLeft(sim.monthlyDaysLeft) : t.shJadeTotal(fmtInt(total)), size: 10.5, color: K.jade1),
+      // B · plaque tag; the total shows the Jade icon + number (icons over words)
+      Positioned(left: 118, top: 84, child: PlaqueBox(
+        height: 20,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: active
+            ? St(t.shDaysLeft(sim.monthlyDaysLeft), size: 10.5, color: K.jade1)
+            : Semantics(label: t.shJadeTotal(fmtInt(total)), excludeSemantics: true, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                KitImage(Art.ui('hub/cur_jade'), width: 13, height: 13), const SizedBox(width: 3), St(fmtInt(total), size: 10.5, color: K.jade1)])),
       )),
       Positioned(left: 232, top: 76, child: active
           ? offButton(t.shActive, width: 122, height: 44)

@@ -13,6 +13,7 @@ import '../../../core/sim.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../controller.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../vm/gear_vm.dart';
 import 'character_common.dart';
 import 'life_common.dart';
@@ -386,11 +387,10 @@ class _F38State extends State<F38PetDetail> {
         ],
         if (r.kind == 'stones' && p.stage == 1) ...[
           const SizedBox(width: 6),
-          Container(
+          PlaqueBox(
             height: 17,
-            padding: const EdgeInsets.fromLTRB(6, 0, 6, 0),
-            decoration: BoxDecoration(color: K.paper, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.ink2, width: 1.5)),
-            child: Text(t.ptStage3Later(d.sigName, '$petSigCount'), style: baloo(10, color: K.ink2, height: 1.4)),
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: Text(t.ptStage3Later(d.sigName, '$petSigCount'), style: baloo(10, color: K.cream, height: 1.2)),
           ),
           const SizedBox(width: 7),
         ],
@@ -404,10 +404,11 @@ class _F38State extends State<F38PetDetail> {
         Row(children: [
           Text(t.ptEvolveTo(next), style: baloo(14, color: K.ink)),
           const SizedBox(width: 6),
-          Container(
-            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-            decoration: BoxDecoration(color: K.paper, borderRadius: BorderRadius.circular(7), border: Border.all(color: K.sealPaper, width: 1.5)),
-            child: Text(t.ptStageN('${p.stage + 1}'), style: baloo(10, color: K.sealPaper, height: 1.5)),
+          PlaqueBox(
+            tone: ShapeTone.red,
+            height: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: Text(t.ptStageN('${p.stage + 1}'), style: baloo(10, color: K.cream, height: 1.2)),
           ),
         ]),
         const SizedBox(height: 3),

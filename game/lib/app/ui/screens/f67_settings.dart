@@ -23,6 +23,7 @@ import '../../services/prefs.dart';
 import '../../services/save_code.dart';
 import '../info_sheets.dart';
 import '../kit/kit.dart';
+import '../kit/shapes.dart';
 import '../../version.g.dart';
 import '../modals/modal_queue.dart';
 import '../vm/shop_vm.dart';
@@ -287,12 +288,7 @@ class _F67SettingsState extends State<F67Settings> {
         Text(label, maxLines: 1, style: nunito(12, color: K.cream, weight: FontWeight.w800, height: 1)),
         if (chip != null) ...[
           const SizedBox(width: 9),
-          Container(
-            padding: const EdgeInsets.fromLTRB(6, 0.5, 6, 0.5),
-            decoration: BoxDecoration(gradient: KGrad.roseV, borderRadius: BorderRadius.circular(8), border: Border.all(color: K.jade2, width: 1.5),
-                boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1)]),
-            child: St(chip, size: 9.5, color: K.jade1),
-          ),
+          PlaqueBox(height: 18, padding: const EdgeInsets.symmetric(horizontal: 3), child: St(chip, size: 9.5, color: K.jade1)),
         ],
         if (sub != null) ...[const SizedBox(width: 7), Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: nunito(10.5, color: subColor ?? K.dim, weight: FontWeight.w800, height: 1)))],
