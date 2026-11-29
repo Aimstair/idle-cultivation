@@ -53,7 +53,7 @@ class _F21State extends State<F21Tribulation> {
     final d = p.def;
     final into = realmAt(d.intoRealm), from = realmAt(d.intoRealm - 1);
     // the current realm robe and dye (vm/hero_look.dart) where the board stands the Golden Core robe
-    final (look: hero, box: heroBox) = modalHero(sim, 'stand', const Rect.fromLTWH(140, 236, 110, 165), refPose: 'golden_core');
+    final (look: hero, box: heroBox) = modalHero(sim, 'stand', const Rect.fromLTWH(140, 228, 110, 165), refPose: 'golden_core');
     final cool = p.cooldown > 0;
     final healN = p.healingPills;
     final first = !s.tribCleared.contains(d.id);
@@ -92,7 +92,8 @@ class _F21State extends State<F21Tribulation> {
         backAt(() => closeModal(g, widget.e), t.mBack),
         Positioned(left: 60, top: 11, child: Seal(t.tribSeal, size: 44, fontSize: 17)),
         Positioned(left: 112, top: 22, child: St(t.tribTitle, size: 20)),
-        Positioned(left: 113, top: 45, child: St.thin(t.tribSub(d.numeral, d.name, realmShortLevel(from.index, 9), into.name), size: 10.5, color: K.karma1)),
+        Positioned(left: 113, right: 14, top: 45, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, // ends 14 px in (es ran off)
+            child: St.thin(t.tribSub(d.numeral, d.name, realmShortLevel(from.index, 9), into.name), size: 10.5, color: K.karma1))),
 
         // the storm eye
         Positioned(left: 55, top: 60, child: Semantics(label: d.mirror ? t.tribDemonEyeLabel : t.tribStrikesLabel('${d.strikes}'),
@@ -100,7 +101,7 @@ class _F21State extends State<F21Tribulation> {
                 glyph: d.mirror ? t.tribDemonGlyph : null))),
 
         // the cultivator waits on the summit
-        Positioned(left: 120, top: 250, child: IgnorePointer(child: Looping(builder: (c, tm) {
+        Positioned(left: 120, top: 242, child: IgnorePointer(child: Looping(builder: (c, tm) {
           final b = Kf.breathe(tm);
           return Opacity(opacity: b.opacity, child: Transform.scale(scale: b.scale,
               child: const RadialGlow(width: 150, height: 150, colors: [Color(0x73FFE7A0), Color(0x00FFE7A0)])));
@@ -115,22 +116,22 @@ class _F21State extends State<F21Tribulation> {
               ]))))),
         Positioned.fromRect(rect: heroBox, child: KitImage(hero.path, width: heroBox.width, height: heroBox.height, fit: BoxFit.contain, alignment: Alignment.bottomCenter,
             semanticLabel: t.tribHeroLabel(s.name))),
-        const Positioned(left: 140, top: 392, child: IgnorePointer(child: RadialGlow(width: 110, height: 14, colors: [Color(0xB30A0414), Color(0x000A0414)]))),
-        Positioned(left: 262, top: 300, child: _chip(t.tribRealmBody(realmShortLevel(s.realm, s.level), bodyLevel(t, s.bodyStage, s.bodyLayer)), K.goldEdge, K.goldRim,
+        const Positioned(left: 140, top: 384, child: IgnorePointer(child: RadialGlow(width: 110, height: 14, colors: [Color(0xB30A0414), Color(0x000A0414)]))),
+        Positioned(left: 262, top: 292, child: _chip(t.tribRealmBody(realmShortLevel(s.realm, s.level), bodyLevel(t, s.bodyStage, s.bodyLayer)), K.goldEdge, K.goldRim,
             const EdgeInsets.fromLTRB(7, 3, 7, 3))),
-        Positioned(left: 24, top: 330, child: _chip(t.tribPending, K.hpText, const Color(0xFFE0533D), const EdgeInsets.fromLTRB(7, 4, 7, 2))),
+        Positioned(left: 24, top: 322, child: _chip(t.tribPending, K.hpText, const Color(0xFFE0533D), const EdgeInsets.fromLTRB(7, 4, 7, 2))),
         // Tribulation III: Paralysis from the 4th strike on
         if (d.paralysisFrom > 0)
-          Positioned(left: 14, top: 282, child: Semantics(label: t.tribParalysisLine('${d.paralysisFrom}–${d.strikes}', pct(1 - d.paralysisHeal)),
+          Positioned(left: 14, top: 274, child: Semantics(label: t.tribParalysisLine('${d.paralysisFrom}–${d.strikes}', pct(1 - d.paralysisHeal)),
               child: _paralysisChip(t, d))),
 
         // Heaven asks
-        const Positioned(left: 14, top: 392, child: KitWindow(width: 362, height: 148, child: SizedBox())),
+        const Positioned(left: 14, top: 384, child: KitWindow(width: 362, height: 152, child: SizedBox())),
         if (m != null)
-          Positioned(left: 36, top: 414, width: 318, child: Semantics(label: t.tribDemonLabel, child: _demon(t, p, m)))
+          Positioned(left: 36, top: 406, width: 318, child: Semantics(label: t.tribDemonLabel, child: _demon(t, p, m)))
         else
-        Positioned(left: 36, top: 414, width: 318, child: Semantics(label: t.tribAsksLabel, child: Column(children: [
-          SizedBox(height: 18, child: Row(children: [
+        Positioned(left: 36, top: 406, width: 318, child: Semantics(label: t.tribAsksLabel, child: Column(children: [
+          SizedBox(height: 16, child: Row(children: [
             Expanded(child: Text(t.tribAsks.toUpperCase(), style: lbl().copyWith(color: K.white, shadows: KOutline.thin))),
             SizedBox(width: 70, child: Text(t.tribNeeded.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
             SizedBox(width: 70, child: Text(t.tribYours.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
@@ -139,13 +140,13 @@ class _F21State extends State<F21Tribulation> {
           _askRow('kit/rarity/stat_hp', t.tribMaxHp, fmtNum(p.recHp), fmtNum(p.maxHp), ok[0]),
           _askRow('kit/rarity/stat_def', t.chStatDef, fmtNum(p.recDef), fmtNum(p.defense), ok[1]),
           _askRow('kit/status/st_shield', t.tribResist, pct(p.recResist), pct(p.resist), ok[2]),
-          SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: Text(
+          SizedBox(height: 17, child: Align(alignment: Alignment.centerLeft, child: Text(
               resistLine.isEmpty ? t.tribDamageOnly(fmtNum(p.totalDamage)) : t.tribResistLine(resistLine, fmtNum(p.totalDamage)),
               maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1)))),
         ]))),
 
         // current pools
-        Positioned(left: 14, top: 546, child: Semantics(label: t.tribPoolsLabel, child: RimPanel(
+        Positioned(left: 14, top: 544, child: Semantics(label: t.tribPoolsLabel, child: RimPanel(
           width: 362,
           height: 60,
           radius: 11,
@@ -161,7 +162,7 @@ class _F21State extends State<F21Tribulation> {
         ))),
 
         // survival
-        Positioned(left: 14, top: 614, child: RimPanel(
+        Positioned(left: 14, top: 612, child: RimPanel(
           width: 362,
           height: 62,
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -171,6 +172,7 @@ class _F21State extends State<F21Tribulation> {
           child: Row(children: [
             Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               St(pct(p.survival), size: 26, color: const Color(0xFFFFB09A)),
+              const SizedBox(height: 3),
               Text(_rating(t, p.rating).toUpperCase(), style: lbl(color: K.hpText, size: 9.5).copyWith(shadows: KOutline.thin)),
             ]),
             const SizedBox(width: 10),
@@ -200,7 +202,7 @@ class _F21State extends State<F21Tribulation> {
         )),
 
         // the hero action
-        Positioned(left: 14, top: 688, child: ActionPlaque(
+        Positioned(left: 14, top: 684, child: ActionPlaque(
           width: 362,
           height: 64,
           glyph: t.tribSeal,
@@ -217,7 +219,7 @@ class _F21State extends State<F21Tribulation> {
         )),
 
         // postpone & refill, heal first
-        Positioned(left: 14, top: 762, width: 362, child: Row(children: [
+        Positioned(left: 14, top: 758, width: 362, child: Row(children: [
           // BtnBox lays the two-line label over the whole plaque (KitButton's 9-slice border leaves it 22 px)
           Expanded(child: BtnBox(
             height: 50,
@@ -245,7 +247,7 @@ class _F21State extends State<F21Tribulation> {
                 dim: healN == 0),
           ),
         ])),
-        Positioned(left: 14, width: 362, top: 818, child: Text(t.tribLossRule(fmtClock(g.sim.injuryLength(injuryStackSeconds)).replaceAll(':00', ''), '${(tribRetrySeconds / 60).round()}'),
+        Positioned(left: 14, width: 362, top: 816, child: Text(t.tribLossRule(fmtClock(g.sim.injuryLength(injuryStackSeconds)).replaceAll(':00', ''), '${(tribRetrySeconds / 60).round()}'),
             textAlign: TextAlign.center, style: nunito(9.5, color: K.tanDim2, height: 1.25))),
       ]),
     );
@@ -266,9 +268,9 @@ class _F21State extends State<F21Tribulation> {
     final line = [
       if (m.ward) t.tribDemonWardOn(pct(heartDemonWardHp)) else if (wardOwned == 0) t.tribDemonWardNone(pct(heartDemonWardHp)),
       t.tribDemonTimes(win ?? t.tribNever, fall ?? t.tribNever),
-    ].join(' · ');
+    ];
     return Column(children: [
-      SizedBox(height: 18, child: Row(children: [
+      SizedBox(height: 16, child: Row(children: [
         Expanded(child: Text(t.tribDemonAsks.toUpperCase(), style: lbl().copyWith(color: K.white, shadows: KOutline.thin))),
         SizedBox(width: 70, child: Text(t.tribDemonYou.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
         SizedBox(width: 70, child: Text(t.tribDemonIt.toUpperCase(), textAlign: TextAlign.right, style: lbl(color: K.tanDim2, size: 9.5))),
@@ -277,13 +279,14 @@ class _F21State extends State<F21Tribulation> {
       _vsRow('kit/rarity/stat_hp', t.mHp, fmtNum(p.hp), fmtNum(m.hp), p.hp >= m.hp),
       _vsRow('kit/rarity/stat_atk', t.chStatAtk, fmtNum(g.sim.atk), fmtNum(m.atk), g.sim.atk >= m.atk),
       _vsRow('kit/rarity/stat_def', t.chStatDef, fmtNum(p.defense), fmtNum(m.def), p.defense >= m.def),
+      // the ward and the two times on a line each (one line drew at 6 px in id), inside the window's frame
       SizedBox(height: 20, child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
-          child: Text(line, maxLines: 1, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1))))),
+          child: Text(line.join('\n'), maxLines: 2, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.05))))),
     ]);
   }
 
   /// One "you vs it" row: your number jade when it is ahead, the mirror's in its red-violet.
-  Widget _vsRow(String icon, String k, String yours, String its, bool ahead) => SizedBox(height: 27, child: Row(children: [
+  Widget _vsRow(String icon, String k, String yours, String its, bool ahead) => SizedBox(height: 24, child: Row(children: [
         KitImage(Art.ui(icon), width: 18, height: 18),
         const SizedBox(width: 6),
         Expanded(child: Text(k, style: nunito(11, color: K.muted, weight: FontWeight.w800, height: 1))),
@@ -325,7 +328,7 @@ class _F21State extends State<F21Tribulation> {
         child: Text(text, maxLines: 1, style: baloo(10, color: K.qi1, height: 1.5)),
       );
 
-  Widget _askRow(String icon, String k, String need, String yours, bool ok) => SizedBox(height: 27, child: Row(children: [
+  Widget _askRow(String icon, String k, String need, String yours, bool ok) => SizedBox(height: 25, child: Row(children: [
         KitImage(Art.ui(icon), width: 18, height: 18),
         const SizedBox(width: 6),
         Expanded(child: Text(k, style: nunito(11, color: K.muted, weight: FontWeight.w800, height: 1))),
@@ -416,7 +419,7 @@ class StormEye extends StatelessWidget {
                 .copyWith(shadows: const [Shadow(offset: Offset(0, 2), color: K.rose), Shadow(color: Color(0xCCC0306A), blurRadius: 12)])))
           else
             St('$strikes', size: 50, color: K.gold1, align: TextAlign.center),
-          Transform.translate(offset: const Offset(0, -2), child: Text(label.toUpperCase(),
+          Transform.translate(offset: const Offset(0, 2), child: Text(label.toUpperCase(),
               style: lbl(color: K.karma1).copyWith(letterSpacing: 2, shadows: KOutline.thin))),
         ])),
       ]),
