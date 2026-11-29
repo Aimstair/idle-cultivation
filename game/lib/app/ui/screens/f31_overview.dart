@@ -112,7 +112,7 @@ class F31Overview extends StatelessWidget {
         ])),
       )),
       // stats
-      Positioned(left: 10, right: 10, top: 212, height: 190, child: _win(t.chStatsTitle, 150, _stats(vm, t))),
+      Positioned(left: 10, right: 10, top: 212, height: 190, child: _win(t.chStatsTitle, 150, _stats(context, vm, t))),
       // multipliers
       // a save with more sources than the window holds scrolls inside it instead of running off its frame
       Positioned(left: 10, right: 10, top: 416, height: 324, child: _win(t.chMultipliersTitle, 170,
@@ -126,13 +126,14 @@ class F31Overview extends StatelessWidget {
             child: Center(child: St(title, size: 14))))),
       ]);
 
-  Widget _stats(GearVm vm, L10n t) {
+  Widget _stats(BuildContext context, GearVm vm, L10n t) {
     final sim = g.sim, s = g.state;
     final hpMax = sim.hpMaxEff;
+    final kw = labelColumnWidth(context, [t.chStatHp, t.chStatQi], min: 26);
     Widget pool(String icon, String label, double cur, double max, BarTone tone, Color c) => Row(children: [
           KitImage(Art.ui('kit/rarity/$icon'), width: 20, height: 20),
           const SizedBox(width: 6),
-          SizedBox(width: 26, child: St.thin(label, size: 11)),
+          SizedBox(width: kw, child: St.thin(label, size: 11)),
           const SizedBox(width: 6),
           Expanded(child: KitBar(max <= 0 ? 0 : cur / max, tone: tone, height: 13)),
           const SizedBox(width: 6),

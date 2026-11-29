@@ -340,9 +340,10 @@ class _F30EquipmentState extends State<F30Equipment> {
           // "Greatsword" is wider than the 84 px column: the chip shrinks to fit
           FittedBox(fit: BoxFit.scaleDown, child: Tag.gold(vm.swordTypeName(it), icon: const Glyph(Glyphs.swordMini, size: 10, color: K.goldEdge))),
           const SizedBox(height: 3),
-          // one line, shrunk to the column: a long trait ("+15% Damage, 10% SPD") ran onto the Bracers slot
-          SizedBox(width: 84, child: FittedBox(fit: BoxFit.scaleDown,
-              child: bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate, height: 1.1, align: TextAlign.center))),
+          // one line (a second ran onto the Bracers slot), allowed 10 px past each side of the column (x 4-108,
+          // short of the hero) before it shrinks: "+15% Damage, -10% SPD" drew at 6 px in 84
+          SizedBox(width: 84, height: 12, child: OverflowBox(maxWidth: 104, child: FittedBox(fit: BoxFit.scaleDown,
+              child: bodyText(vm.swordTraitOf(it), size: 9.5, color: K.tileCultivate, height: 1.1, align: TextAlign.center)))),
         ],
       ])),
     );

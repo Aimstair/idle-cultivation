@@ -179,7 +179,7 @@ class _F56State extends State<F56Leaderboards> {
               setState(() => board = k);
               lb.refresh(k);
             }, child: Opacity(opacity: k == board ? 1 : .8, child: FrameBox(k == board ? Frame.tabOn : Frame.tab, height: 40,
-                padding: const EdgeInsets.only(bottom: 9), child: Center(child: St(label, size: 13)))))),
+                padding: const EdgeInsets.only(bottom: 9), child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: St(label, size: 13))))))),
           ],
         ])),
         // season strip: the period, when it ends, its rewards

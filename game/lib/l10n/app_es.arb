@@ -457,7 +457,7 @@
   "lfReadsFight": "lucha en <b>{place}</b> {until}",
   "lfReadsTrain": "entrena en <b>{place}</b> {until}",
   "lfReadsMeditate": "medita en <b>{place}</b> {until}",
-  "lfReadsThen": ", luego",
+  "lfReadsThen": ", luego ",
   "lfReadsRepeat": "Repetir.",
   "lfWelcomeBack": "Bienvenido de tu reclusión",
   "lfAwayFor": "Estuviste fuera <g>{time}</g>",

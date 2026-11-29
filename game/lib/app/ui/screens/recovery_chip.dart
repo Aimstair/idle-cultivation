@@ -53,9 +53,11 @@ class _RecoveryChip extends StatelessWidget {
     final now = '${(hpPct * 100).floor()}';
     final glow = ready ? beat! : 0.0;
     Widget pill = Container(
+      // 214 wide: clear of the side rails' icons and badges (Hub x 0-78 / 312-390, Train's body nodes and
+      // HP gauge) with the seal's overhang
       height: 48,
-      width: 236,
-      padding: const EdgeInsets.fromLTRB(46, 7, 16, 0),
+      width: 214,
+      padding: const EdgeInsets.fromLTRB(44, 7, 14, 0),
       decoration: BoxDecoration(
         gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xF23A190C), Color(0xF21A0804)]),
         borderRadius: const BorderRadius.all(Radius.circular(24)),
@@ -70,17 +72,17 @@ class _RecoveryChip extends StatelessWidget {
         border: Border.all(color: Color.lerp(const Color(0xB3E8B657), K.goldEdge, glow)!, width: 1.5),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
+        FitRow(children: [
           St(ready ? t.rcReady : t.pvRecovering, size: 13.5, color: ready ? K.goldEdge : K.white),
           if (!ready) ...[const SizedBox(width: 6), St.thin('$now%', size: 12, color: K.hp1)],
         ]),
         const SizedBox(height: 1),
-        St.thin(ready ? t.pvToBattle : t.rcBackAt(pct), size: 10.5, color: K.tan),
+        FitRow(children: [St.thin(ready ? t.pvToBattle : t.rcBackAt(pct), size: 10.5, color: K.tan)]),
         const SizedBox(height: 3),
         // HP from the retreat point to the resume point
         Container(
           height: 6,
-          width: 170,
+          width: double.infinity,
           decoration: BoxDecoration(color: K.rose3, borderRadius: BorderRadius.circular(3), border: Border.all(color: K.goldRim, width: 1)),
           child: ClipRRect(borderRadius: BorderRadius.circular(2), child: Align(alignment: Alignment.centerLeft, child: FractionallySizedBox(
             widthFactor: prog,

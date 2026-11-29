@@ -195,7 +195,10 @@ class F69Unlock extends StatelessWidget {
         const SizedBox(height: 4),
         St(label, size: 10.5, color: color, align: TextAlign.center),
         const SizedBox(height: 4),
-        Text(sub, maxLines: 1, softWrap: false, overflow: TextOverflow.visible, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.2)),
+        // may use the arrow's room (92 of the 96 px between step centres) and shrinks past it, so a longer
+        // translation ("đến khi Khí huyết < 30%") no longer runs into the next step's line
+        SizedBox(width: 70, height: 12, child: OverflowBox(maxWidth: 92, child: FittedBox(fit: BoxFit.scaleDown,
+            child: Text(sub, maxLines: 1, softWrap: false, style: nunito(9.5, color: K.tanDim2, weight: FontWeight.w800, height: 1.2))))),
       ]));
 
   Widget _arrow() => Padding(padding: const EdgeInsets.only(top: 14),

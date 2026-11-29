@@ -36,7 +36,8 @@ class F52StarterOffer extends StatelessWidget {
             if (n != null) Positioned(right: -4, bottom: -4, child: CountChip(n)),
           ])),
           const SizedBox(height: 6),
-          St.thin(name, size: 10),
+          // up to 56 px (4 px short of the next slot's name), then it shrinks ("Linh Pháp Bào")
+          SizedBox(width: 52, height: 12, child: OverflowBox(maxWidth: 56, child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(name, size: 10)))),
         ]));
 
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [

@@ -274,7 +274,9 @@ class _F33TechniquesState extends State<F33Techniques> {
             ],
           ])),
           const SizedBox(height: 6),
-          St.thin(a?.name ?? (open ? t.chSlotEmpty : t.chSlotN('${i + 1}')), size: 11, color: a == null ? K.dim : K.white),
+          // shrinks to the 88 px column ("Puño de la Montaña" ran into the next slot's name)
+          FittedBox(fit: BoxFit.scaleDown, child: St.thin(a?.name ?? (open ? t.chSlotEmpty : t.chSlotN('${i + 1}')), size: 11,
+              color: a == null ? K.dim : K.white)),
           const SizedBox(height: 3),
           if (a != null)
             Tag(text: mode == artModeAuto ? elemNames[a.element]! : mode == artModeBoss ? t.chModeBoss : t.chModeOff,

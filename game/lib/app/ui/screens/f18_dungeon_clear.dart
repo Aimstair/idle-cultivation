@@ -190,7 +190,7 @@ class F18DungeonClear extends StatelessWidget {
   }
 
   Widget _stat(String v, String k, Color c) => SizedBox(width: 100, child: Column(children: [
-        St(v, size: 17, color: c),
+        FittedBox(fit: BoxFit.scaleDown, child: St(v, size: 17, color: c)), // "58% Khí huyết" is wider than the column
         const SizedBox(height: 2),
         Text(k.toUpperCase(), maxLines: 1, style: baloo(9.5, color: K.muted, spacing: 1, height: 1.1).copyWith(shadows: KOutline.thin)),
       ]));

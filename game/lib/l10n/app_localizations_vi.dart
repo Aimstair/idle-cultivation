@@ -1905,7 +1905,7 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get lfReadsThen => ', sau đó';
+  String get lfReadsThen => ', sau đó ';
 
   @override
   String get lfReadsRepeat => 'Lặp lại.';

@@ -324,7 +324,7 @@ class _F21State extends State<F21Tribulation> {
       ]));
 
   Widget _poolRow(String k, Color kc, double v, BarTone tone, String val, Widget? tag) => Row(children: [
-        SizedBox(width: 22, child: St.thin(k, size: 11, color: kc)),
+        SizedBox(width: labelColumnWidth(context, [L10n.of(context).mHp, L10n.of(context).mQi]), child: St.thin(k, size: 11, color: kc)),
         const SizedBox(width: 6),
         Expanded(child: KitBar(v, tone: tone, height: 10)),
         const SizedBox(width: 6),

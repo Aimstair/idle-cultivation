@@ -153,7 +153,7 @@ class F40Workers extends StatelessWidget {
       const SizedBox(width: 6),
       Expanded(child: Transform.translate(offset: const Offset(0, -2), child: Column(mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start, children: [
-        St(title, size: 13),
+        FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: St(title, size: 13)), // "Alquimia · Píldora de ..." ran under the timer
         const SizedBox(height: 2),
         Text(desc, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(9, color: K.muted, height: 1.25)),
         const SizedBox(height: 2),

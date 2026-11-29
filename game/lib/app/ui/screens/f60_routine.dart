@@ -145,8 +145,9 @@ class _F60RoutineState extends State<F60Routine> {
             Positioned(left: 12, top: 578, width: 366, height: 86, child: KitParchment(child: Stack(clipBehavior: Clip.none, children: [
               const Positioned(right: -6, top: -7, child: PaperSeal('功课', size: 32)),
               Positioned(left: -2, top: -8, child: Text(t.lfReadsAs.toUpperCase(), style: lbl(color: K.ink2, size: 9.5))),
-              Positioned(left: -2, right: 26, top: 6, child: RichLineLite(_reads(t, def), strong: K.ink,
-                  style: nunito(11.5, color: K.ink, height: 1.3))),
+              // a longer translation needs a fourth line: it shrinks to the parchment instead of running past it
+              Positioned(left: -2, right: 26, top: 6, bottom: -4, child: ShrinkBox(child: RichLineLite(_reads(t, def), strong: K.ink,
+                  style: nunito(11.5, color: K.ink, height: 1.3)))),
             ]))),
             // safety notes
             Positioned(left: 16, top: 672, width: 358, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -314,12 +315,14 @@ class _F60RoutineState extends State<F60Routine> {
       )),
       Positioned(left: 70, top: -1.7, child: St(_actName(t, act), size: 15, color: color)),
       Positioned(left: 70, top: 17, child: _locationPill(t, def, st, act)),
-      Positioned(left: 70, top: 43, child: Row(children: [
+      // ends 8 px before the card's inner edge; the hint shrinks rather than run off it ("= ngưỡng rút lui")
+      Positioned(left: 70, right: 8, top: 43, child: Row(children: [
         Text((st.until == 'minutes' ? t.lfFor : t.lfUntil).toUpperCase(), style: lbl(color: K.dim)),
         const SizedBox(width: 6),
         _untilPill(t, def, st, act),
         const SizedBox(width: 6),
-        Text(_untilHint(t, st, act), style: nunito(10.5, color: K.dim, height: 1.2)),
+        Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+            child: Text(_untilHint(t, st, act), style: nunito(10.5, color: K.dim, height: 1.2)))),
       ])),
       Positioned(right: -1, top: 15, child: Pressable(
         sink: 2,

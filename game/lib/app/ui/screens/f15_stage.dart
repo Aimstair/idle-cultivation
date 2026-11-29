@@ -187,8 +187,10 @@ class _F15StageState extends State<F15Stage> {
       if (!open) Positioned(left: c.dx + 22, top: c.dy + 18, child: IgnorePointer(child: KitImage(Art.ui('kit/map/lock_badge'), width: 30, height: 30,
           dropShadow: const Offset(0, 2), dropColor: K.shadow50))),
       if (beaten) Positioned(left: c.dx - 16, top: c.dy - 14, child: const IgnorePointer(child: BeatSeal(size: 62))),
-      Positioned(left: c.dx - 24, top: c.dy + 38, width: 48, child: IgnorePointer(child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 1.5, 0, 1.5),
+      // 48 wide like the board, wider (centred) when the word is ("THỦ LĨNH" ran past both ends)
+      Positioned(left: c.dx - 45, top: c.dy + 38, width: 90, child: IgnorePointer(child: Center(child: Container(
+        constraints: const BoxConstraints(minWidth: 48),
+        padding: const EdgeInsets.fromLTRB(5, 1.5, 5, 1.5),
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.lac1, K.lac2, Color(0xFF7A0E06)], stops: [0, .6, 1]),
           borderRadius: BorderRadius.circular(7),
@@ -196,7 +198,7 @@ class _F15StageState extends State<F15Stage> {
           boxShadow: const [BoxShadow(color: K.rose, spreadRadius: 1.5)],
         ),
         child: St(t.bvBossTag, size: 11, align: TextAlign.center),
-      ))),
+      )))),
       // plates keep 12 px from the screen edges (rounded phone corners)
       Positioned(left: c.dx.clamp(95.0, 295.0) - 120, top: c.dy + 64, width: 240, child: IgnorePointer(child: Column(children: [
         RegionBanner(width: 166, child: St(boss.name, size: 13)),
@@ -359,10 +361,13 @@ class _F15StageState extends State<F15Stage> {
                   ]))),
                   const SizedBox(width: 4),
                 ],
-                const Spacer(),
-                KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18),
-                const SizedBox(width: 3),
-                Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: St.thin(fmtNum(stones), size: 11))),
+                // all the room right of the drops (a Spacer beside it halved that: "2000" drew at 4 px)
+                Expanded(child: Align(alignment: Alignment.centerRight, child: FittedBox(fit: BoxFit.scaleDown,
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      KitImage(Art.ui('hub/cur_stone'), width: 18, height: 18),
+                      const SizedBox(width: 3),
+                      St.thin(fmtNum(stones), size: 11),
+                    ])))),
               ]),
               const SizedBox(height: 7),
               DefaultTextStyle(
@@ -375,13 +380,15 @@ class _F15StageState extends State<F15Stage> {
               ),
               const SizedBox(height: 9),
               Row(children: [
-                Expanded(child: KitButton(
+                // the label wraps onto a second line before the button shrinks it ("Chiến đấu ở đây" drew at 8 px)
+                Expanded(child: LayoutBuilder(builder: (context, box) => KitButton(
                   tone: BtnTone.red,
                   height: 48,
                   onTap: open ? () => _battleHere(z) : null,
                   semantics: t.mpBattleHereLabel('${z + 1}'),
-                  child: St(t.mpBattleHere, size: 12, color: open ? K.white : K.muted),
-                )),
+                  child: SizedBox(width: box.maxWidth - 28, child: Text(t.mpBattleHere, maxLines: 2, textAlign: TextAlign.center,
+                      style: baloo(12, color: open ? K.white : K.muted, height: 1.05).copyWith(shadows: KOutline.st))),
+                ))),
                 const SizedBox(width: 8),
                 KitButton(
                   tone: BtnTone.dark,

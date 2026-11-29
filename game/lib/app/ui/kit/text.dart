@@ -2,6 +2,8 @@
 // `.lbl` small caps, and the SVG-style stroked text of the hero plaques (`paint-order: stroke`,
 // `textLength`).
 
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'tokens.dart';
 
@@ -58,6 +60,21 @@ class ShrinkBox extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) => c.maxWidth.isFinite && c.maxHeight.isFinite
       ? FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: SizedBox(width: c.maxWidth, child: child))
       : child);
+}
+
+/// The width of a label column (the "HP" / "Qi" in front of pool bars): what the longest of [labels]
+/// needs as `.st.thin` text at [size], never less than [min]. Rows that share it stay aligned when a
+/// translation is longer than the board's ("Khí huyết", "Linh khí") instead of running under the bar.
+double labelColumnWidth(BuildContext context, List<String> labels, {double size = 11, double min = 22}) {
+  var w = min;
+  for (final l in labels) {
+    final tp = TextPainter(text: TextSpan(text: l, style: baloo(size)), textDirection: TextDirection.ltr, maxLines: 1,
+        textScaler: MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling)
+      ..layout();
+    w = math.max(w, tp.width.ceilToDouble() + 1);
+    tp.dispose();
+  }
+  return w;
 }
 
 /// Outlined brush hanzi (the name plate's 林月, seals' glyphs with an outline).

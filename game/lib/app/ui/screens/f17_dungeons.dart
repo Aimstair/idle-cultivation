@@ -114,9 +114,11 @@ class _F17State extends State<F17Dungeons> {
           const SizedBox(width: 8),
           Expanded(child: ShrinkBox(alignment: Alignment.centerLeft, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-              Flexible(child: St.thin(vm.modTitle, size: 12, color: K.goldEdge)),
+              // the title gets most of the row and shrinks rather than running under "this week"
+              Flexible(flex: 5, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                  child: St.thin(vm.modTitle, size: 12, color: K.goldEdge))),
               const SizedBox(width: 6),
-              Flexible(child: Text(t.dnThisWeek, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.muted, height: 1))),
+              Flexible(flex: 2, child: Text(t.dnThisWeek, maxLines: 1, overflow: TextOverflow.ellipsis, style: nunito(10, color: K.muted, height: 1))),
             ]),
             const SizedBox(height: 2),
             Text.rich(TextSpan(style: nunito(10.5, color: K.muted, height: 1.1), children: m.id == 'surge'
@@ -184,8 +186,10 @@ class _F17State extends State<F17Dungeons> {
         ])),
         // loot at the selected tier
         Positioned(left: 0, right: 0, top: 70, height: 36, child: Semantics(label: t.dnLootAt(_romanOf(c, tier)), child: Row(children: [
-          SizedBox(width: 34, child: Text('${t.dnLoot}\n×${vm.lootMult(c, tier)}'.toUpperCase(),
-              style: baloo(9.5, color: K.muted, spacing: 1, height: 1.1).copyWith(shadows: KOutline.thin))),
+          // wraps in its 34 px column and scales down when a translation needs more lines than the row holds
+          SizedBox(width: 34, height: 36, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SizedBox(width: 34,
+              child: Text('${t.dnLoot}\n×${vm.lootMult(c, tier)}'.toUpperCase(),
+                  style: baloo(9.5, color: K.muted, spacing: 1, height: 1.1).copyWith(shadows: KOutline.thin))))),
           const SizedBox(width: 6),
           for (final l in loot) ...[_lootSlot(l), const SizedBox(width: 6)],
           const Spacer(),
@@ -397,11 +401,12 @@ class _F17State extends State<F17Dungeons> {
       );
 
   Widget _pools(L10n t, DungeonVm vm) {
+    final kw = labelColumnWidth(context, [t.dnHp, t.dnQi]);
     Widget row(String k, Color kc, double v, double mx, BarTone tone, String warn) {
       final pct = mx <= 0 ? 0 : (v / mx * 100).round();
       final low = pct < 70;
       return Row(children: [
-        SizedBox(width: 22, child: St.thin(k, size: 11, color: kc)),
+        SizedBox(width: kw, child: St.thin(k, size: 11, color: kc)),
         const SizedBox(width: 6),
         Expanded(child: KitBar(mx <= 0 ? 0 : v / mx, tone: tone, height: 6)),
         const SizedBox(width: 6),
