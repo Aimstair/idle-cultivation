@@ -396,7 +396,7 @@ class _F33TechniquesState extends State<F33Techniques> {
       }
       for (final m in cultivationMethods.values) {
         if (!s.knownMethods.contains(m.id)) {
-          tiles.add(_lockedTile('items/techniques/${m.icon}', m.source.split(' (').first, m.name, t));
+          tiles.add(_lockedTile('items/techniques/${m.icon}', m.source, m.name, t));
           locked.add(true);
         }
       }
@@ -445,15 +445,19 @@ class _F33TechniquesState extends State<F33Techniques> {
     );
   }
 
+  /// The tile caption drops a bracketed tail ("Manual Fragments (Maps 1–3)" → "Manual Fragments"; also full-width
+  /// brackets) so it stays two readable lines instead of shrinking to ~7 px.
+  static String _tileSource(String s) => s.replaceFirst(RegExp(r'\s*[（(][^（(]*[)）]\s*$'), '');
+
   Widget _lockedTile(String icon, String source, String name, L10n t) => Semantics(
         label: t.chTileLocked(name, source),
         child: SizedBox(width: 64, height: 64, child: Stack(clipBehavior: Clip.none, children: [
           GearSlot(size: 64, rarity: SlotRarity.mortal, icon: icon, dimIcon: true, locked: true, lockLeft: 11, lockSize: 22),
           // as wide as a grid column less a 4 px gap: neighbouring boss names ran into each other ("Sword Saints D2Kraken Matriarch");
-          // a long name takes a second line (the rows leave room for it); a third ("Manual Fragments (Maps 1–3)") shrinks the label to fit
+          // a long name takes a second line (the rows leave room for it); a bracketed tail ("Manual Fragments (Maps 1–3)") is left to the screen reader and the card
           Positioned(left: -7, right: -7, top: 64 + charLabelGap, child: Center(child: SizedBox(width: 78, height: _labelH,
               child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: SizedBox(width: 78,
-                  child: Text(source, maxLines: 3, textAlign: TextAlign.center,
+                  child: Text(_tileSource(source), maxLines: 2, textAlign: TextAlign.center,
                       style: baloo(9.5, color: K.muted, height: 1.0).copyWith(shadows: KOutline.thin))))))),
         ])),
       );

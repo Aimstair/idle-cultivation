@@ -32,8 +32,8 @@ class F72LoginCalendar extends StatelessWidget {
     final vm = QuestsVm(g, t);
     final nc = sim.loginShowsNewcomer;
     final choice = !nc && sim.loginChoiceDue;
-    final top = nc ? 122.0 : 112.0;
-    final height = nc ? 616.0 : 620.0;
+    final top = nc ? 116.0 : 112.0;
+    final height = nc ? 628.0 : 620.0;
     final day = sim.loginDayNumber;
     final open = sim.loginClaimable;
     final String title, sub, line;
@@ -146,7 +146,7 @@ class F72LoginCalendar extends StatelessWidget {
     final out = <Widget>[];
     for (final d in days.take(newcomerLength - 1)) {
       final i = d.day - 1;
-      final x = 27.0 + (i % 3) * 104, y = 150.0 + (i ~/ 3) * 120;
+      final x = 27.0 + (i % 3) * 104, y = 162.0 + (i ~/ 3) * 120; // the Today plaque (top -10) clears the two-line intro
       final today = d.today && open;
       final two = d.reward.length > 1;
       final size = two ? 40.0 : 52.0;
@@ -175,7 +175,7 @@ class F72LoginCalendar extends StatelessWidget {
     // day 7: the grand gift
     final d7 = days.last;
     final today7 = d7.today && open;
-    out.add(Positioned(left: 27, top: 390, width: 304, height: 96, child: Semantics(
+    out.add(Positioned(left: 27, top: 402, width: 304, height: 96, child: Semantics(
       label: '${t.lgDay('7')}, ${t.lgDay7Line(fmtCount(d7.reward['jade'] ?? 0))}${d7.claimed ? ', ${t.lgClaimed}' : ''}',
       child: Stack(clipBehavior: Clip.none, children: [
         if (today7) Positioned.fill(child: _todayGlow(304, 96, 14)),
@@ -201,8 +201,8 @@ class F72LoginCalendar extends StatelessWidget {
         if (today7) Positioned(left: 0, right: 0, top: -10, child: Center(child: _todayChip(t))),
       ]),
     )));
-    out.add(_button(t, vm, day, open, 504));
-    out.add(_foot(t.lgNewcomerFoot, 572));
+    out.add(_button(t, vm, day, open, 516));
+    out.add(_foot(t.lgNewcomerFoot, 584));
     return out;
   }
 
