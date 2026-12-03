@@ -410,6 +410,10 @@ class _F33TechniquesState extends State<F33Techniques> {
         for (var j = i; j < i + 4; j++) j < tiles.length ? tiles[j] : const SizedBox(width: 64),
       ]));
     }
+    // the last row's hanging labels (source names / level chips) sit outside its 64 px tiles: leave room for them
+    // so the scroll end shows them whole instead of cutting them at the window edge
+    final lastLocked = tiles.isNotEmpty && locked.sublist(((tiles.length - 1) ~/ 4) * 4).contains(true);
+    rows.add(SizedBox(height: lastLocked ? charLabelGap + _labelH : 6));
     return Column(children: rows);
   }
 
@@ -445,9 +449,13 @@ class _F33TechniquesState extends State<F33Techniques> {
     );
   }
 
-  /// The tile caption drops a bracketed tail ("Manual Fragments (Maps 1–3)" → "Manual Fragments"; also full-width
-  /// brackets) so it stays two readable lines instead of shrinking to ~7 px.
-  static String _tileSource(String s) => s.replaceFirst(RegExp(r'\s*[（(][^（(]*[)）]\s*$'), '');
+  /// The tile caption keeps only the name before the first bracket ("Manual Fragments (Maps 1–3)" → "Manual Fragments",
+  /// "Flame Ape (Map 4) / D1" → "Flame Ape"; also full-width brackets) so it stays two readable lines instead of
+  /// shrinking or being cut. The full source stays with the screen reader and the card.
+  static String _tileSource(String s) {
+    final head = s.split(RegExp(r'\s*[（(]')).first.trim();
+    return head.isEmpty ? s : head;
+  }
 
   Widget _lockedTile(String icon, String source, String name, L10n t) => Semantics(
         label: t.chTileLocked(name, source),

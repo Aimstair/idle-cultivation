@@ -12,6 +12,7 @@ import '../modals/f71_toasts.dart' show ToastPlaces;
 import '../vm/cosmetics_vm.dart' show heroAuraColor;
 import '../kit/kit.dart';
 import '../vm/play_vm.dart';
+import 'f01_hub.dart' show F01Hub;
 import 'play_common.dart';
 import 'recovery_chip.dart';
 
@@ -93,7 +94,11 @@ class F02Train extends StatelessWidget {
         }))),
 
         // ===== top bar (the Hub's)
-        ...topBar(context, g, vm),
+        // the same top row as the Hub (user, 2026-12-04: the fan crowded the bars here), with the Menu fan at the
+        // Hub's right-rail spot so it stays put when switching tabs
+        ...topBar(context, g, vm, menu: false),
+        Positioned(left: 390 - F01Hub.railEdge - 64, top: F01Hub.railTop,
+            child: RailIcon(icon: Art.ui('hub/menu'), label: t.menu, onTap: () => openMenu(g))),
         ...injuryChip(context, g),
 
         // ===== body header: stage seal, stage + layer, 9 layer pips, Tempering/s chip
@@ -101,14 +106,13 @@ class F02Train extends StatelessWidget {
         Positioned(left: 12, top: 94, child: Seal(cur.hanzi, size: 46, fontSize: 18)),
         Positioned(left: 68, top: 94, child: St(vm.bodyTitle, size: 21)),
         Positioned(left: 69, top: 122, child: Semantics(label: t.layerOfNineLabel('${vm.layer}'), child: LayerPips(vm.layer))),
-        // the board puts this label at x 250, over the 9th pip; it sits right after the pips instead
-        Positioned(left: 279, top: 124, child: St.thin(t.layerOfNine('${vm.layer}'), size: 10.5, color: K.vioText)),
+        // (no "Layer n / 9" text: the title ends in the layer and the 9 pips show the rest; the Menu rail icon stands there)
 
         // ===== left rail: the stage ladder
         ..._ladder(vm, t),
 
         // ===== right rail: HP pool (current / max, no cap line, no cost tick)
-        Positioned(left: 340, top: 172, child: PoolPillar(current: vm.hp, max: vm.hpMax, qi: false, width: 26, height: 212,
+        Positioned(left: 340, top: 188, child: PoolPillar(current: vm.hp, max: vm.hpMax, qi: false, width: 26, height: 196, // its heart clear of the Menu label
             semantics: t.hpGaugeLabel(fmtNum(vm.hp), fmtNum(vm.hpMax)))),
         Positioned(left: 316, top: 392, width: 68, child: IgnorePointer(child: Column(children: [
           CountUp(vm.hp, format: fmtNum, build: (s) => St(s, size: 15, color: K.hp1, align: TextAlign.center)),
@@ -194,9 +198,9 @@ class F02Train extends StatelessWidget {
       // the board's three exercise medallions: a window over the unlocked exercises (6 in v1.0) and the
       // next locked one as its "unlocks at" hint, paged with ‹ › when there are more
       Positioned(left: 0, top: 516, width: 226, height: 80, child: _ExerciseWindow(g, vm.exerciseRow)),
-      Positioned(left: 194, top: 544, child: IgnorePointer(child: Transform.rotate(angle: math.pi / 2,
+      Positioned(left: 202, top: 544, child: IgnorePointer(child: Transform.rotate(angle: math.pi / 2,
           child: KitImage(Art.ui('kit/controls/divider_small'), width: 60, height: 12, opacity: .9)))),
-      Positioned(left: 231, top: 524, child: _Medallion(
+      Positioned(left: 243, top: 524, child: _Medallion(
         icon: bath.icon,
         chip: bath.active ? t.bathActiveChip(fmtNum(bath.mult), '${bath.minutesLeft}') : t.ownedChip('${bath.owned}'),
         chipColor: bath.active ? K.vio1 : K.white,
@@ -208,7 +212,7 @@ class F02Train extends StatelessWidget {
           g.act((sm) => sm.useBath(bath.id), sfx: 'ui_tap');
         },
       )),
-      Positioned(left: 293, top: 524, child: _Medallion(
+      Positioned(left: 303, top: 524, child: _Medallion(
         icon: blood.icon,
         chip: t.ownedChip('${blood.owned}'),
         dim: blood.owned == 0,
@@ -251,7 +255,7 @@ class _ExerciseWindowState extends State<_ExerciseWindow> {
     final maxStart = math.max(0, list.length - 3);
     final active = list.indexWhere((e) => e.active);
     final start = (_start ?? (active < 0 ? 0 : active - 1)).clamp(0, maxStart);
-    const xs = <double>[25.0, 87, 149];
+    const xs = <double>[26.0, 86, 146]; // 5 px from each pager tab, 8 px between medallions
     void page(int d) {
       g.audio.sfx('ui_page');
       setState(() => _start = (start + d).clamp(0, maxStart));
@@ -275,7 +279,7 @@ class _ExerciseWindowState extends State<_ExerciseWindow> {
           ));
         }),
       if (start > 0) Positioned(left: 3, top: 22, child: _Pager(left: true, semantics: t.exercisePrev, onTap: () => page(-1))),
-      if (start < maxStart) Positioned(left: 200, top: 22, child: _Pager(left: false, semantics: t.exerciseNext, onTap: () => page(1))),
+      if (start < maxStart) Positioned(left: 203, top: 22, child: _Pager(left: false, semantics: t.exerciseNext, onTap: () => page(1))),
     ]);
   }
 }

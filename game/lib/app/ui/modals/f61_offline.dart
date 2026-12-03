@@ -37,8 +37,11 @@ class _F61OfflineState extends State<F61Offline> {
     final s = g.state;
     final full = s.qi >= s.qiMax - 1e-6;
     final lines = _lines(t);
+    final spoils = _spoils(t);
+    // nothing dropped: one line instead of the 74 px item row, and everything under it moves up (no empty band)
+    final d = spoils == null ? 56.0 : 0.0;
     // the actions follow the info lines (0-3 of them) and the window ends under the footer: no empty band
-    final actTop = 356 + 28.0 * lines.length + 8;
+    final actTop = 356 - d + 28.0 * lines.length + 8;
     final footTop = actTop + 68;
     return SizedBox(width: 390, height: 844, child: Stack(clipBehavior: Clip.none, children: [
       const Positioned.fill(child: Bleed(child: ColoredBox(color: Color(0xB8100608)))), // the whole phone (kit/bleed.dart)
@@ -81,9 +84,9 @@ class _F61OfflineState extends State<F61Offline> {
         Positioned(left: 0, top: 200, child: RichLineLite(
             sum.kills > 0 ? t.lfSpoilsKills('${sum.kills}', _mapName().toUpperCase()) : t.lfSpoils, strong: K.hpText,
             style: lbl().copyWith(fontSize: 10.5))),
-        Positioned(left: 0, top: 216, width: 322, child: _spoils(t)),
+        Positioned(left: 0, top: 216, width: 322, child: spoils ?? Text(t.lfNoSpoils, style: nunito(11, color: K.dim))),
         // the Qi pool ribbon
-        Positioned(left: -6, top: 300, width: 334, height: 46, child: FrameBox(Frame.ribbon, child: Center(child: FitRow(alignment: Alignment.center,
+        Positioned(left: -6, top: 300 - d, width: 334, height: 46, child: FrameBox(Frame.ribbon, child: Center(child: FitRow(alignment: Alignment.center,
             children: [
           KitImage(Art.ui('kit/rarity/stat_qi'), width: 26, height: 26, dropShadow: const Offset(0, 1), dropColor: K.shadow50),
           const SizedBox(width: 8),
@@ -91,7 +94,7 @@ class _F61OfflineState extends State<F61Offline> {
           const SizedBox(width: 8),
           St.thin('${fmtNum(s.qi)} / ${fmtNum(s.qiMax)}', size: 11.5, color: K.goldEdge),
         ])))),
-        for (final (i, l) in lines.indexed) Positioned(left: 0, top: 356 + 28.0 * i, width: 322, child: l),
+        for (final (i, l) in lines.indexed) Positioned(left: 0, top: 356 - d + 28.0 * i, width: 322, child: l),
         // actions
         Positioned(left: 0, top: actTop, child: BtnBox(
           width: 150,
@@ -138,7 +141,7 @@ class _F61OfflineState extends State<F61Offline> {
         ]),
       );
 
-  Widget _spoils(L10n t) {
+  Widget? _spoils(L10n t) {
     final cells = <Widget>[];
     Widget cell(SlotRarity r, String icon, String name, {String? count, String? sub, bool isNew = false}) => SizedBox(width: 52, child: Column(children: [
           SizedBox(width: 50, height: 50, child: Stack(clipBehavior: Clip.none, children: [
@@ -163,7 +166,7 @@ class _F61OfflineState extends State<F61Offline> {
       cells.add(cell(materialFrame(e.key), items[e.key]?.icon ?? '', _twoWords(_plural(_bare(itemName(e.key)), e.value.toDouble())),
           count: '${e.value}'));
     }
-    if (cells.isEmpty) return Text(t.lfNoSpoils, style: nunito(11, color: K.dim));
+    if (cells.isEmpty) return null;
     return Row(mainAxisAlignment: cells.length >= 4 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.start,
         children: [for (final (i, c) in cells.take(5).indexed) ...[if (i > 0 && cells.length < 4) const SizedBox(width: 14), c]]);
   }
