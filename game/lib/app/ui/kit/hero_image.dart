@@ -178,18 +178,38 @@ abstract final class HeroDye {
 /// crossed legs, the stance's feet. Written by `py tool/hero_axis.py`; test/app/hero_axis_test.dart
 /// checks it against the assets.
 const heroAxis = <String, (int, int, double)>{
+  'hero_f_gc_meditate': (450, 640, 0.507),
+  'hero_f_gc_train': (444, 640, 0.503),
   'hero_f_meditate': (451, 640, 0.506),
   'hero_f_mortal_meditate': (491, 640, 0.537),
   'hero_f_mortal_train': (471, 640, 0.506),
+  'hero_f_ns_meditate': (455, 640, 0.522),
+  'hero_f_ns_train': (463, 640, 0.497),
+  'hero_f_qc_meditate': (452, 640, 0.532),
+  'hero_f_qc_train': (465, 640, 0.509),
+  'hero_f_qs_meditate': (440, 640, 0.506),
+  'hero_f_qs_train': (472, 640, 0.500),
+  'hero_f_sf_meditate': (438, 640, 0.501),
+  'hero_f_sf_train': (446, 640, 0.510),
   'hero_f_train': (468, 640, 0.501),
+  'hero_f_vb_meditate': (459, 640, 0.511),
+  'hero_f_vb_train': (457, 640, 0.498),
+  'hero_m_gc_meditate': (431, 640, 0.505),
   'hero_m_gc_train': (442, 640, 0.500),
   'hero_m_meditate': (466, 640, 0.500),
   'hero_m_mortal_meditate': (509, 640, 0.549),
   'hero_m_mortal_train': (455, 640, 0.500),
+  'hero_m_ns_meditate': (467, 640, 0.509),
+  'hero_m_ns_train': (448, 640, 0.501),
   'hero_m_qc_meditate': (445, 640, 0.567),
   'hero_m_qc_train': (448, 640, 0.508),
   'hero_m_qs_meditate': (454, 640, 0.510),
+  'hero_m_qs_train': (453, 640, 0.500),
+  'hero_m_sf_meditate': (450, 640, 0.500),
+  'hero_m_sf_train': (459, 640, 0.500),
   'hero_m_train': (456, 640, 0.500),
+  'hero_m_vb_meditate': (574, 640, 0.493),
+  'hero_m_vb_train': (430, 640, 0.510),
 };
 
 /// [box] moved sideways so that [sprite], drawn in it with BoxFit.contain at the bottom centre, has its
